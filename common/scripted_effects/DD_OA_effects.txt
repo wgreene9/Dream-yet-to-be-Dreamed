@@ -1,0 +1,5349 @@
+#选举
+DD_on_new_term_election_effect = {
+	country_event = { id = DD_MOR.27 }
+	country_event = { id = DD_MJO.11 }
+	country_event = { id = DD_ALG.27 }
+	country_event = { id = DD_BRA.17 }
+}
+DD_on_death_election_effect = {
+	country_event = { id = DD_MOR.277 }
+	country_event = { id = DD_MJO.111 }
+	country_event = { id = DD_ALG.28 }
+	country_event = { id = DD_BRA.18 }
+}
+#阶层用的
+DD_estate_on_action_effect = {
+	#骑士特权，授予要塞
+	if = {
+		limit = {
+			owner = {
+				has_estate_privilege = DD_estate_knight_give_a_castle
+			}
+			has_fort_building_trigger = yes
+			is_overseas = no
+			is_capital = no
+		}
+		add_province_modifier = {
+			name = DD_estate_knight_give_a_castle_modifier_prov
+			duration = -1
+		}
+	}
+	else_if = {
+		limit = {
+			has_province_modifier = DD_estate_knight_give_a_castle_modifier_prov
+		}
+		remove_province_modifier = DD_estate_knight_give_a_castle_modifier_prov
+	}
+	#异教徒特权，绿绿省份无惩罚
+	if = {
+		limit = {
+			owner = {
+				has_estate_privilege = DD_estate_muslim_work_together
+			}
+			religion_group = muslim
+		}
+		add_province_modifier = {
+			name = DD_estate_muslim_work_together_modifier_prov
+			duration = -1
+		}
+	}
+	else_if = {
+		limit = {
+			has_province_modifier = DD_estate_muslim_work_together_modifier_prov
+		}
+		remove_province_modifier = DD_estate_muslim_work_together_modifier_prov
+	}
+	#绿绿特权，异教税
+	if = {
+		limit = {
+			owner = {
+				has_estate_privilege = DD_estate_muslim_higher_tax
+			}
+			religion_group = muslim
+		}
+		add_province_modifier = {
+			name = DD_estate_muslim_higher_tax_modifier
+			duration = -1
+		}
+	}
+	else_if = {
+		limit = {
+			has_province_modifier = DD_estate_muslim_higher_tax_modifier
+		}
+		remove_province_modifier = DD_estate_muslim_higher_tax_modifier
+	}
+}
+#省份宗教改变时
+DD_on_province_religion_converted_effect = {
+	DD_estate_on_action_effect = yes
+	remove_province_modifier = NYDD_BOH_death_alive_modifier3
+	remove_province_modifier = NYDD_ML2_union_of_island_modifier2
+	if = {
+		limit = {
+			region = maghreb_region
+			owner = {
+				mission_completed = NYDD_AFR_bad_root
+			}
+			religion = owner
+			NOT = {
+				culture_group = owner
+			}
+		}
+		add_province_modifier = {
+			name = NYDD_AFR_bad_root_modifier
+			duration = -1
+		}
+	}
+	if = {
+		limit = {
+			owner = {
+				has_country_flag = DD_ASU_14b_flag
+			}
+			OR = {
+				culture_group = adulusian_cg
+				culture = adalusi
+			}
+		}
+		change_culture = owner
+	}
+}
+#移除文化相关的永久修正
+DD_remove_culture_modifier_effect = {
+	remove_province_modifier = NYDD_AFR_bad_root_modifier
+	remove_province_modifier = DD_BRI_20a_modifier
+	remove_province_modifier = NYDD_BRA_eastern_land_modifier
+	remove_province_modifier = NYDD_BRA_eastern_land_modifier2
+	remove_province_modifier = NYDD_BRA_eastern_land_modifier3
+	remove_province_modifier = NYDD_BRA_nationist_reform_modifier
+	remove_province_modifier = NYDD_ML2_union_of_island_modifier2
+}
+#省份文化改变时
+DD_on_province_culture_converted_effect = {
+	if = {
+		limit = {
+			culture_group = germanic
+			owner = {
+				OR = {
+					has_government_attribute = NYDD_BRA_nationist_reform
+					overlord = {
+						has_government_attribute = NYDD_BRA_nationist_reform
+					}
+				}
+			}
+		}
+		add_province_modifier = {
+			name = NYDD_BRA_nationist_reform_modifier
+			duration = -1
+		}
+	}
+	if = {
+		limit = {
+			culture_group = gaelic
+			owner = {
+				has_country_flag = EDG_mission_BRI_2_11_province_modifier_allow
+			}
+		}
+		add_province_modifier = {
+			name = EDG_mission_BRI_2_11_province_modifier
+			duration = -1
+		}
+	}
+	else = {
+		remove_province_modifier = EDG_mission_BRI_2_11_province_modifier
+	}
+	if = {
+		limit = {
+			has_province_modifier = DD_viking_settement_modifier
+		}
+		remove_province_modifier = DD_viking_settement_modifier
+		add_base_tax = -1
+	}
+	if = {
+		limit = {
+			has_province_modifier = DD_FRA_34b_modifier
+		}
+		remove_province_modifier = DD_FRA_34b_modifier
+		add_random_development = 1
+	}
+	remove_province_modifier = DD_AFR_plantation_modifier
+	remove_province_modifier = DD_AFR_plantation_modifier2
+	DD_save_iberian_culture = yes
+	if = {
+		limit = {
+			owner = {
+				mission_completed = NYDD_AFR_clear_land
+			}
+			culture = africa_culture
+			region = maghreb_region
+		}
+		if = {
+			limit = {
+				owner = {
+					mission_completed = NYDD_AFR_new_nation
+				}
+			}
+			add_province_modifier = {
+				name = NYDD_AFR_new_nation_modifier
+				duration =-1
+			}
+		}
+		else = {
+			add_province_modifier = {
+				name = NYDD_AFR_clear_land_modifier
+				duration =-1
+			}
+		}
+
+	}
+	DD_estate_on_action_effect = yes
+	DD_remove_culture_modifier_effect = yes
+}
+#省份拥有者改变时 高亮
+DD_on_province_owner_change_effect = {
+	if = {
+		limit = {
+			owner = {
+				is_colonial_nation = no
+				has_country_flag = DD_colony_1a
+			}
+			OR = {
+				continent = north_america
+				continent = south_america
+				continent = new_world
+				region = australia_region
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					has_country_flag = DD_colony_2a
+				}
+			}
+			add_province_modifier = {
+				name = DD_colony_1a_modifier
+				duration = 3650
+			}
+			province_event = {
+				id = DD_colony.3
+				days = 3650
+			}
+		}
+		else = {
+			add_province_modifier = {
+				name = DD_colony_1a_modifier
+				duration = -1
+			}
+		}
+	}
+	if = {
+		limit = {
+			owner = {
+				has_country_flag = DD_move_capital_to_new_world_flag
+			}
+			NOT = {
+				OR = {
+					continent = north_america
+					continent = south_america
+					continent = new_world
+					region = australia_region
+				}
+			}
+		}
+		add_province_modifier = {
+			name = DD_move_capital_to_new_world_effect_modifier
+			duration = -1
+		}
+	}
+	if = {
+		limit = {
+			region = carribeans_region
+			owner = {
+				OR = {
+					mission_completed = NYDD_ML2_uncharted_island
+					overlord = {
+						mission_completed = NYDD_ML2_uncharted_island
+					}
+				}
+			}
+		}
+		add_province_modifier = {
+			name = NYDD_ML2_uncharted_island_modifier2
+			duration = -1
+		}
+	}
+	if = {
+		limit = {
+			has_courthouse_building_trigger = yes
+			owner = { has_country_flag = NYDD_BOH_new_law_bonus_flag }
+		}
+		add_province_modifier = {
+			name = NYDD_BOH_new_law_modifier2
+			duration = -1
+		}
+	}
+	if = {
+		limit = {
+			has_courthouse_building_trigger = yes
+			FROM = { has_country_flag = NYDD_BOH_centralize_flag }
+		}
+		add_province_modifier = {
+			name = NYDD_BOH_centralize_modifier
+			duration = -1
+		}
+	}
+	if = {
+		limit = {
+			owner = {
+				mission_completed = NYDD_BOH_death_alive
+				NOT = {
+					religion = ROOT
+				}
+			}
+		}
+		add_province_modifier = {
+			name = NYDD_BOH_death_alive_modifier3
+			duration = 9125
+		}
+	}
+	if = {
+		limit = {
+			region = baltic_region
+			owner = {
+				has_country_flag = DD_BRA_81b
+			}
+		}
+		add_province_modifier = {
+			name = DD_BRA_81b_modifier
+			duration = -1
+		}
+	}
+	if = {
+		limit = {
+			region = low_countries_region
+			owner = {
+				has_country_flag = DD_BRA_66b
+			}
+		}
+		add_province_modifier = {
+			name = DD_BRA_66b_modifier
+			duration = -1
+		}
+	}
+	if = {
+		limit = {
+			culture_group = germanic
+			owner = {
+				OR = {
+					has_government_attribute = NYDD_BRA_nationist_reform
+					overlord = {
+						has_government_attribute = NYDD_BRA_nationist_reform
+					}
+				}
+			}
+		}
+		add_province_modifier = {
+			name = NYDD_BRA_nationist_reform_modifier
+			duration = -1
+		}
+	}
+	if = {
+		limit = {
+			has_province_flag = DD_german_settle_prov
+			owner = {
+				OR = {
+					mission_completed = NYDD_BRA_eastern_land
+					overlord = {
+						mission_completed = NYDD_BRA_eastern_land
+					}
+				}
+			}
+			OR = {
+				culture = prussian
+				culture = east_germanic
+				culture = russland_germanic
+				culture = baltic_german
+			}
+			NOT = {
+				OR = {
+					has_province_modifier = NYDD_BRA_eastern_land_modifier
+					has_province_modifier = NYDD_BRA_eastern_land_modifier2
+					has_province_modifier = NYDD_BRA_eastern_land_modifier3
+				}
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					OR = {
+						mission_completed = NYDD_BRA_end_darkness
+						overlord = {
+							mission_completed = NYDD_BRA_end_darkness
+						}
+					}
+				}
+			}
+			add_province_modifier = {
+				name = NYDD_BRA_eastern_land_modifier3
+				duration = -1
+			}
+		}
+		else_if = {
+			limit = {
+				owner = {
+					OR = {
+						mission_completed = NYDD_BRA_keep_eastern
+						overlord = {
+							mission_completed = NYDD_BRA_keep_eastern
+						}
+					}
+				}
+			}
+			add_province_modifier = {
+				name = NYDD_BRA_eastern_land_modifier2
+				duration = -1
+			}
+		}
+		else = {
+			add_province_modifier = {
+				name = NYDD_BRA_eastern_land_modifier
+				duration = -1
+			}
+		}
+	}
+	if = {
+		limit = {
+			region = baltic_region
+			owner = {
+				OR = {
+					has_country_flag = DD_BRA_88a
+					overlord = {
+						has_country_flag = DD_BRA_88a
+					}
+				}
+			}
+		}
+		add_province_modifier = {
+			name = DD_BRA_88a_modifier
+			duration = -1
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				region = north_german_region
+				region = south_german_region
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					OR = {
+						mission_completed = NYDD_BRA_develop_economy
+						mission_completed = JHC_GER_urbanization
+						mission_completed = JHC_GER_protected_markets
+					}
+				}
+			}
+			if = {
+				limit = {
+					owner = {
+						mission_completed = JHC_GER_protected_markets
+						mission_completed = NYDD_BRA_develop_economy
+						mission_completed = JHC_GER_urbanization
+					}
+				}
+				add_province_modifier = {
+					name = DD_GER_inside_modifier3
+					duration = -1
+				}
+			}
+			else_if = {
+				limit = {
+					owner = {
+						calc_true_if = {
+							amount = 2
+							mission_completed = JHC_GER_protected_markets
+							mission_completed = NYDD_BRA_develop_economy
+							mission_completed = JHC_GER_urbanization
+						}
+					}
+				}
+				add_province_modifier = {
+					name = DD_GER_inside_modifier2
+					duration = -1
+				}
+			}
+			else = {
+				add_province_modifier = {
+					name = DD_GER_inside_modifier1
+					duration = -1
+				}
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					has_country_flag = DD_GER_road_acts_pass
+				}
+			}
+			add_province_modifier = {
+				name = DD_BRA_74a_modifier
+				duration = -1
+			}
+		}
+		if = {
+			limit = {
+				has_country_flag = DD_BRA_75a
+			}
+			add_province_modifier = {
+				name = DD_BRA_75a_modifier
+				duration = -1
+			}
+		}
+	}
+	if = {
+		limit = {
+			owner = {
+				has_country_flag = DD_GER_need_adm_reform_flag
+			}
+			OR = {
+				region = north_german_region
+				region = south_german_region
+			}
+			NOT = {
+				OR = {
+					area = mittelmark_area
+					area = neumark_area
+				}
+			}
+			NOT = {
+				culture = markish_germanic
+			}
+		}
+		add_province_modifier = {
+			name = DD_BRA_automany_modifier
+			duration = -1
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						culture = pommeranian
+						owner = {
+							has_country_modifier = DD_GER_pommeranian_modifier
+						}
+					}
+					AND = {
+						culture = austrian
+						owner = {
+							has_country_modifier = DD_GER_austrian_modifier
+						}
+					}
+					AND = {
+						culture = bavarian
+						owner = {
+							has_country_modifier = DD_GER_bavarian_modifier
+						}
+					}
+					AND = {
+						culture = swiss
+						owner = {
+							has_country_modifier = DD_GER_swiss_modifier
+						}
+					}
+					AND = {
+						culture = swabian
+						owner = {
+							has_country_modifier = DD_GER_swabian_modifier
+						}
+					}
+					AND = {
+						culture = franconian
+						owner = {
+							has_country_modifier = DD_GER_franconian_modifier
+						}
+					}
+					AND = {
+						culture = saxon
+						owner = {
+							has_country_modifier = DD_GER_saxon_modifier
+						}
+					}
+					AND = {
+						culture = hessian
+						owner = {
+							has_country_modifier = DD_GER_hessian_modifier
+						}
+					}
+					AND = {
+						culture = lower_saxon
+						owner = {
+							has_country_modifier = DD_GER_lower_saxon_modifier
+						}
+					}
+				}
+			}
+			add_province_modifier = {
+				name = DD_BRA_automany_modifier_integrate
+				duration = -1
+			}
+		}
+	}
+	if = {
+		limit = {
+			owner = {
+				NOT = {
+					culture_group = germanic
+				}
+			}
+			OR = {
+				has_province_modifier = DD_german_settle_modifier_small
+				has_province_modifier = DD_german_settle_modifier_medium
+				has_province_modifier = DD_german_settle_modifier_big
+			}
+		}
+		remove_province_modifier = DD_german_settle_modifier_small
+		remove_province_modifier = DD_german_settle_modifier_medium
+		remove_province_modifier = DD_german_settle_modifier_big
+	}
+	if = {
+		limit = {
+			culture_group = gaelic
+			owner = {
+				has_country_flag = EDG_mission_BRI_2_11_province_modifier_allow
+			}
+		}
+		add_province_modifier = {
+			name = EDG_mission_BRI_2_11_province_modifier
+			duration = -1
+		}
+	}
+	if = {
+		limit = {
+			region = british_isles_region
+			owner = {
+				has_country_flag = NYDD_FRA_develop_england_modifier5
+			}
+		}
+		add_province_modifier = {
+			name = NYDD_FRA_develop_england_modifier5
+			duration = -1
+		}
+	}
+	if = {
+		limit = {
+			owner = {
+				has_country_flag = DD_FRA_400a
+			}
+			OR = {
+				area = lowlands_area
+				area = highlands_area
+				area = kingdom_of_the_isles_area
+			}
+		}
+		add_province_modifier = {
+			name = DD_FRA_40a_modifier
+			duration = -1
+		}
+	}
+	if = {
+		limit = {
+			owner = {
+				has_country_flag = DD_FRA_46a_flag
+			}
+			OR = {
+				region = north_german_region
+				region = south_german_region
+			}
+		}
+		add_nationalism = -5
+	}
+	if = {
+		limit = {
+			owner = {
+				mission_completed = NYDD_FRA_develop_england
+			}
+			region = british_isles_region
+		}
+		add_province_modifier = {
+			name = NYDD_FRA_develop_england_modifier4
+			duration = -1
+		}
+	}
+	if = {
+		limit = {
+			owner = {
+				has_country_flag = DD_FRA_80a_flag3
+			}
+			OR = {
+				region = north_german_region
+				region = south_german_region
+			}
+		}
+		add_province_modifier = {
+			name = DD_FRA_80a_modifier
+			duration = -1
+		}
+	}
+	if = {
+		limit = {
+			region = iberia_region
+			owner = {
+				has_country_flag = DD_FRA_53a
+			}
+		}
+		add_province_modifier = {
+			name = DD_FRA_53a_modifier
+			duration = -1
+		}
+	}
+	if = {
+		limit = {
+			owner = {
+				has_country_modifier = NYDD_FRA_face_empire_modifier
+			}
+			is_part_of_hre = yes
+		}
+		owner = {
+			extend_country_modifier = {
+				name = NYDD_FRA_face_empire_modifier
+				duration = 180
+			}
+		}
+	}
+	if = {
+		limit = {
+			region = low_countries_region
+			owner = {
+				has_country_flag = DD_FRA_45a
+			}
+		}
+		add_province_modifier = {
+			name = DD_FRA_45a_modifier
+			duration = -1
+		}
+	}
+	if = {
+		limit = {
+			region = british_isles_region
+			owner = {
+				has_country_flag = DD_FRA_39a
+			}
+		}
+		add_province_modifier = {
+			name = DD_FRA_39a_modifier
+			duration = -1
+		}
+	}
+	if = {
+		limit = {
+			owner = {
+				tag = AFR
+				ai = yes
+				overlord_of = ALG
+				ALG = {
+					has_country_flag = DD_ALG_allow_morrocan_land_flag
+				}
+			}
+			NOT = {
+				OR = {
+					culture = maolitaniya_culture
+					culture = africa_culture
+				}
+			}
+			OR = {
+				area = ouled_nail_area
+				area = hautes_plaines_area
+				area = barbary_coast_area
+				area = algiers_area
+				area = north_saharan_area
+				area = tafilalt_area
+				area = sus_area
+				area = southern_morocco_area
+				area = western_morocco_area
+				area = marrekesh_area
+				area = northern_morocco_area
+			}
+		}
+		cede_province = ALG
+		if = {
+			limit = {
+				is_core = AFR
+			}
+			add_core = ALG
+			remove_core = AFR
+		}
+	}
+	DD_estate_on_action_effect = yes
+	if = {
+		limit = {
+			region = maghreb_region
+			owner = {
+				has_country_flag = DD_ADU_24a3
+			}
+		}
+		add_nationalism = -5
+	}
+	if = {
+		limit = {
+			DD_is_syria_prov = yes
+			owner = {
+				mission_completed = NYDD_ADU_syria
+			}
+		}
+		add_province_modifier = {
+			name = NYDD_ADU_syria_modifier
+			duration = -1
+		}
+	}
+	if = {
+		limit = {
+			region = persia_region
+			NOT = {
+				religion = owner
+			}
+			owner = {
+				OR = {
+					mission_completed = NYDD_ADU_great_conquer_again
+					overlord = {
+						mission_completed = NYDD_ADU_great_conquer_again
+					}
+				}
+			}
+		}
+		add_province_modifier = {
+			name = NYDD_ADU_great_conquer_again_modifier
+			duration = -1
+		}
+	}
+	if = {
+		limit = {
+			owner = {
+				has_country_flag = DD_ADU_centralize_flag
+			}
+			DD_ADU_has_active_adm_center = yes
+		}
+		add_province_modifier = {
+			name = DD_ADU_adm_center_modifier
+			duration = -1
+		}
+	}
+	if = {
+		limit = {
+			region = egypt_region
+			owner = {
+				mission_completed = NYDD_ADU_recover_egy
+				has_country_flag = DD_ADU_centralize_flag
+			}
+		}
+		add_province_modifier = {
+			name = NYDD_ADU_recover_egy_modifier
+			duration = -1
+		}
+	}
+	if = {
+		limit = {
+			region = iberia_region
+			NOT = {
+				religion = owner
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					has_country_flag = DD_ADU_tolerance_flag
+				}
+			}
+			add_province_modifier = {
+				name = DD_ADU_18a_modifier
+				duration = -1
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					has_country_flag = DD_ADU_religious_flag
+				}
+			}
+			remove_province_modifier = estate_dhimmi_guaranteed_autonomy_mod
+			add_province_modifier = {
+				name = DD_ADU_18b_modifier
+				duration = -1
+			}
+		}
+	}
+	if = {
+		limit = {
+			region = iberia_region
+			owner = {
+				has_government_attribute = iberia_region_less_governing_cost
+			}
+		}
+		add_province_modifier = {
+			name = NYDD_ASU_autonomy_reform_modifier
+			duration = -1
+		}
+	}
+	if = {
+		limit = {
+			owner = {
+				check_variable = {
+					cas_conquer_var = 0
+				}
+			}
+			NOT = {
+				religion_group = christian
+			}
+			NOT = {
+				has_province_flag = cas_conquer_var
+			}
+		}
+		owner = {
+			change_variable = {
+				cas_conquer_var = 1
+			}
+		}
+		set_permanent_province_flag = cas_conquer_var_flag
+	}
+	if = {
+		limit = {
+			region = italy_region
+			owner = {
+				has_country_flag = DD_ASU_60a
+			}
+		}
+		add_province_modifier = {
+			name = DD_ASU_60a_modifier2
+			duration = -1
+		}
+	}
+	if = {
+		limit = {
+			region = france_region
+		}
+		if = {
+			limit = {
+				owner = {
+					has_country_flag = DD_ASU_41a_flag4
+				}
+			}
+			add_province_modifier = {
+				name = DD_ASU_41a_modifier4
+				duration = -1
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					owner = {
+						has_country_flag = DD_ASU_41a_flag3
+					}
+				}
+				add_province_modifier = {
+					name = DD_ASU_41a_modifier3
+					duration = -1
+				}
+			}
+			if = {
+				limit = {
+					owner = {
+						has_country_flag = DD_ASU_41a_flag2
+					}
+				}
+				add_province_modifier = {
+					name = DD_ASU_41a_modifier2
+					duration = -1
+				}
+			}
+			if = {
+				limit = {
+					owner = {
+						has_country_flag = DD_ASU_41a_flag
+					}
+				}
+				add_province_modifier = {
+					name = DD_ASU_41a_modifier
+					duration = -1
+				}
+			}
+		}
+
+		if = {
+			limit = {
+				owner = {
+					has_country_flag = DD_ASU_41b_flag4
+				}
+			}
+			add_province_modifier = {
+				name = DD_ASU_41b_modifier4
+				duration = -1
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					owner = {
+						has_country_flag = DD_ASU_41b_flag3
+					}
+				}
+				add_province_modifier = {
+					name = DD_ASU_41b_modifier3
+					duration = -1
+				}
+			}
+			if = {
+				limit = {
+					owner = {
+						has_country_flag = DD_ASU_41b_flag2
+					}
+				}
+				add_province_modifier = {
+					name = DD_ASU_41b_modifier2
+					duration = -1
+				}
+			}
+			if = {
+				limit = {
+					owner = {
+						has_country_flag = DD_ASU_41b_flag
+					}
+				}
+				add_province_modifier = {
+					name = DD_ASU_41b_modifier
+					duration = -1
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			region = iberia_region
+			owner = {
+				mission_completed = NYDD_MOR_reconquest
+			}
+		}
+		add_province_modifier = {
+			name = DD_MOR_17a_modifier2
+			duration = -1
+		}
+	}
+	if = {
+		limit = {
+			region = maghreb_region
+			owner = {
+				has_country_flag = DD_remove_maghreb_terrain_debuff_flag
+			}
+		}
+		if = {
+			limit = {
+				has_terrain = desert
+			}
+			add_province_modifier = {
+				name = DD_remove_desert_debuff_modifier
+				duration = -1
+				hidden = yes
+			}
+		}
+		if = {
+			limit = {
+				has_terrain = coastal_desert
+			}
+			add_province_modifier = {
+				name = DD_remove_desert_debuff_modifier2
+				duration = -1
+				hidden = yes
+			}
+		}
+		if = {
+			limit = {
+				has_terrain = hills
+			}
+			add_province_modifier = {
+				name = DD_remove_desert_debuff_modifier3
+				duration = -1
+				hidden = yes
+			}
+		}
+		if = {
+			limit = {
+				has_terrain = drylands
+			}
+			add_province_modifier = {
+				name = DD_remove_desert_debuff_modifier4
+				duration = -1
+				hidden = yes
+			}
+		}
+		if = {
+			limit = {
+				has_terrain = highlands
+			}
+			add_province_modifier = {
+				name = DD_remove_desert_debuff_modifier5
+				duration = -1
+				hidden = yes
+			}
+		}
+		if = {
+			limit = {
+				has_terrain = coastline
+			}
+			add_province_modifier = {
+				name = DD_remove_desert_debuff_modifier6
+				duration = -1
+				hidden = yes
+			}
+		}
+	}
+	if = {
+		limit = {
+			region = egypt_region
+			owner = {
+				mission_completed = NYDD_AFR_east_conquest
+				has_country_modifier = NYDD_AFR_prepare_conquest_modifier
+			}
+		}
+		add_nationalism = 5
+	}
+	if = {
+		limit = {
+			owner = {
+				mission_completed = NYDD_AFR_clear_land
+			}
+			culture = africa_culture
+			region = maghreb_region
+		}
+		if = {
+			limit = {
+				owner = {
+					mission_completed = NYDD_AFR_new_nation
+				}
+			}
+			add_province_modifier = {
+				name = NYDD_AFR_new_nation_modifier
+				duration =-1
+			}
+		}
+		else = {
+			add_province_modifier = {
+				name = NYDD_AFR_clear_land_modifier
+				duration =-1
+			}
+		}
+	}
+	if = {
+		limit = {
+			region = maghreb_region
+			owner = {
+				mission_completed = NYDD_AFR_bad_root
+			}
+			religion = owner
+			NOT = {
+				culture_group = owner
+			}
+		}
+		add_province_modifier = {
+			name = NYDD_AFR_bad_root_modifier
+			duration = -1
+		}
+	}
+	if = {
+		limit = {
+			region = maghreb_region
+			owner = {
+				mission_completed = NYDD_MJO_rule_sand
+			}
+		}
+		add_province_modifier = {
+			name = NYDD_MJO_rule_sand_modifier
+			duration = -1
+		}
+	}
+	if = {
+		limit = {
+			region = iberia_region
+			has_port = yes
+			owner = {
+				mission_completed = NYDD_MJO_stop_the_pirate
+			}
+		}
+		add_province_modifier = {
+			name = NYDD_MJO_stop_the_pirate_modifier
+			duration = -1
+		}
+	}
+	if = {
+		limit = {
+			has_port = yes
+			owner = {
+				has_government_attribute = cheaper_coastal_province_core_DD
+			}
+		}
+		add_province_modifier = {
+			name = gov_coastal_government_DD
+			duration = -1
+			hidden = yes
+		}
+	}
+	if = {
+		limit = {
+			region = iberia_region
+			is_core = ASU
+			owner = {
+				has_country_flag = DD_ARA.3.c3.flag
+			}
+		}
+		add_province_modifier = {
+			name = DD_ARA.3.c3_buff
+			duration = 3650
+		}
+	}
+}
+#统治者，君主，死亡
+DD_on_monarch_death_effect = {
+	if = {
+		limit = {
+			has_country_flag = DD_BRI_normal_world_flag
+			NOT = {
+				has_country_flag = DD_BRI_normal_world_flag_past
+			}
+		}
+		set_country_flag = DD_BRI_normal_world_flag_past
+		country_event = {
+			id = EDG_flavor_BRI_mission.1
+			days = 1
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = DD_BOH_rangna_ruler_alive
+		}
+		clr_country_flag = DD_BOH_rangna_ruler_alive
+		country_event = {
+			id = DD_BOH.6
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = DD_BRI_not_choose_witch_flag
+		}
+		country_event = {
+			id = EDG_flavor_BRI_mission.100
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = val_mil_unite_spain_end
+		}
+		country_event = {
+			id = val_events.17
+		}
+	}
+	if = {
+		limit = {
+			tag = HUN
+			ai = yes
+			is_subject = no
+			exists = yes
+			SLO = {
+				exists = yes
+				is_subject = no
+				#ai = yes
+				has_ruler_flag = DD_start_ruler
+			}
+		}
+		SLO = {
+			country_event = {
+				id = DD_HUN.1
+			}
+		}
+	}
+	if = {
+		limit = {
+			tag = SLO
+			ai = yes
+			is_subject = no
+			exists = yes
+			HUN = {
+				exists = yes
+				is_subject = no
+				#ai = yes
+				has_ruler_flag = DD_start_ruler
+			}
+		}
+		HUN = {
+			country_event = {
+				id = DD_HUN.1
+			}
+		}
+	}
+	clr_country_flag = CHP_start_ruler_flag
+	if = {
+		limit = {
+			has_country_flag = DD_FRA_milai_flag
+		}
+		clr_country_flag = DD_FRA_milai_flag
+		country_event = {
+			id = DD_FRA.32
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = DD_ALG_16a
+		}
+		clr_country_flag = DD_ALG_16a
+		country_event = {
+			id = DD_ALG.17
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = KHO_start_flag
+		}
+		clr_country_flag = KHO_start_flag
+		country_event = {
+			id = DD_TIM.1
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = DD_FEZ_start_flag
+			has_country_flag = DD_FEZ.a.flag
+		}
+		clr_country_flag = DD_FEZ_start_flag
+		country_event = {
+			id = DD_FEZ.20
+		}
+	}
+	if = {
+		limit = {
+		  	has_country_flag = DD_ARA.4.a.flag
+		}
+		clr_country_flag = DD_ARA.4.a.flag
+		random_country = {
+			limit = {
+				OR = {
+					tag = ARA
+					was_tag = ARA
+				}
+			}
+			inherit = ROOT
+		}
+	}
+	if = {
+		limit = {
+			has_country_modifier = DD_AFR_12a_modifier
+		}
+		country_event = {
+			id = DD_AFR.19
+		}
+	}
+	if = {
+		limit = {
+			tag = LOR
+		}
+		country_event = {
+			id = DD_FRA.5
+		}
+	}
+	if = {
+		limit = {
+			tag = AFR
+			has_country_modifier = DD_AFR_1a_modifier
+		}
+		country_event = {
+			id = DD_AFR.2
+		}
+	}
+	if = {
+		limit = {
+			ai = yes
+			is_at_war = yes
+			tag = ASU
+			NOT = {
+				mission_completed = NYDD_ASU_new_law
+			}
+		}
+		set_country_flag = wait_for_peace_flag
+	}
+	if = {
+		limit = {
+			tag = ASU
+			OR = {
+				ai = no
+				is_at_war = no
+			}
+			NOT = {
+				mission_completed = NYDD_ASU_new_law
+			}
+		}
+		country_event = {
+			id = DD_ASU.8
+		}
+	}
+	if = {
+		limit = {
+			has_country_modifier = DD_ASU_4b_modifier
+		}
+		country_event = {
+			id = DD_ASU.5
+		}
+	}
+
+	if = {
+		limit = {
+			tag = SWA
+			overlord_of = SIC
+			overlord_of = BRB
+		}
+		country_event = {
+			id = DD_SWA.1
+		}
+	}
+}
+#新的统治者，君主
+DD_on_new_monarch_effect = {
+	if = {
+		limit = {
+			has_country_flag = NYDD_BOH_back_to_live_flag
+		}
+		change_ruler_stat = {
+			amount = 1
+			type = adm
+		}
+	}
+	if = {
+		limit = {
+			mission_completed = NYDD_BOH_god_warrior
+		}
+		change_ruler_stat = {
+			amount = 1
+			type = mil
+		}
+	}
+	if = {
+		limit = {
+			has_government_attribute = select_gongxiang_every_ruler
+		}
+		country_event = {
+			id = DD_FRA.36
+			days = 30
+			random = 30
+		}
+	}
+	if = {
+		limit = {
+			tag = FRA
+			NOT = {
+				has_country_flag = DD_FRA_abolish_wartax_falg
+			}
+		}
+		country_event = {
+			id = DD_FRA.42
+			days = 15
+			random = 15
+		}
+	}
+	if = {
+		limit = {
+			has_government_attribute = new_general_ruler_at_least_2
+		}
+		while = {
+			limit = {
+				NOT = {
+					adm = 2
+				}
+			}
+			change_adm = 1
+		}
+		while = {
+			limit = {
+				NOT = {
+					dip = 2
+				}
+			}
+			change_dip = 1
+		}
+		while = {
+			limit = {
+				NOT = {
+					mil = 2
+				}
+			}
+			change_mil = 1
+		}
+	}
+	if = {
+		limit = {
+			has_reform = DD_ARA_shengzuo_reform
+		}
+		country_event = {
+			id = DD_ARA.63
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				ruler_has_personality = DD_ARA_tiaojiezhe_personality
+				heir_has_personality = DD_ARA_tiaojiezhe_personality
+				has_heir_flag = migeer
+			}
+		}
+		ZHAYIDA = yes
+	}
+	if = {
+		limit = {
+			has_government_attribute = holy_bloodline_caliph
+			Umayyad = yes
+			NOT = {
+				adm = 6
+				dip = 6
+				mil = 6
+			}
+		}
+		random_list = {
+			1 = {
+				change_adm = 1
+				modifier = {
+					factor = 0
+					adm = 6
+				}
+			}
+			1 = {
+				change_dip = 1
+				modifier = {
+					factor = 0
+					dip = 6
+				}
+			}
+			1 = {
+				change_mil = 1
+				modifier = {
+					factor = 0
+					mil = 6
+				}
+			}
+		}
+	}
+	#施瓦本联通巴伐利亚
+	SWA = {
+		country_event = {
+			id = DD_SWA.3
+		}
+	}
+	#阿斯继承人事件
+	country_event = {
+		id = DD_ASU.51
+	}
+	country_event = {
+		id = DD_ASU.53
+	}
+	country_event = {
+		id = DD_ASU.55
+	}
+	if = {
+		limit = {
+			has_country_flag = NYDD_AFR_east_africa_modifier_flag2
+			NOT = {	has_country_flag = NYDD_AFR_east_africa_modifier_flag3 }
+		}
+		set_country_flag = NYDD_AFR_east_africa_modifier_flag3
+		add_ruler_modifier = {
+			name = NYDD_AFR_east_africa_modifier3
+		}
+	}
+	else_if = {
+		limit = {
+			has_country_flag = NYDD_AFR_east_africa_modifier_flag
+			NOT = { has_country_flag = NYDD_AFR_east_africa_modifier_flag2 }
+		}
+		set_country_flag = NYDD_AFR_east_africa_modifier_flag2
+		add_ruler_modifier = {
+			name = NYDD_AFR_east_africa_modifier2
+		}
+	}
+
+}
+#新继承人登场
+DD_on_new_heir_effect = {
+	country_event = {
+		id = DD_ASU.52
+		days = 730
+		random = 1825
+	}
+	country_event = {
+		id = DD_ASU.54
+		days = 730
+		random = 1825
+	}
+}
+#懒得改历史文件，用OA
+DD_change_history = {
+
+	118 = {
+		add_province_triggered_modifier = catholic_rome
+	}
+	#不能写在外交关系里，会导致他们四个被吞并。只好开局再触发了。
+	NSE = {
+		create_subject = {
+			subject_type = vassal
+			subject = VL0
+		}
+		create_subject = {
+			subject_type = self_governing_colony
+			subject = VL1
+		}
+		create_subject = {
+			subject_type = self_governing_colony
+			subject = VL2
+		}
+		create_subject = {
+			subject_type = self_governing_colony
+			subject = VL3
+		}
+		#换成殖民地理念
+		VL0 = {	swap_free_idea_group = yes }
+		VL1 = {	swap_free_idea_group = yes }
+		VL2 = {	swap_free_idea_group = yes }
+		VL3 = {	swap_free_idea_group = yes }
+	}
+	#诺斯人文兰视野
+	every_country = {
+		limit = {
+			OR = {
+				culture_group = scandinavian
+			}
+		}
+		discover_province = 1477
+		discover_province = 1610
+		discover_province = 1924
+		discover_province = 1482
+		discover_province = 1483
+		discover_province = 1493
+		discover_province = 1490
+		discover_province = 1491
+		discover_province = 1492
+		discover_province = 1494
+		discover_province = 1476
+		labrador_area = {
+			discover_country = PREV
+		}
+		greenland_area = {
+			discover_country = PREV
+		}
+		newfoundland_area = {
+			discover_country = PREV
+		}
+		lower_acadia_area = {
+			discover_country = PREV
+		}
+		cote_nord_area = {
+			discover_country = PREV
+		}
+		upper_acadia_area = {
+			discover_country = PREV
+		}
+		notre_dame_mountains_area = {
+			discover_country = PREV
+		}
+	}
+	2981 = {
+		add_core = SAV
+		remove_core = MFA
+	}
+	4727 = {
+		add_core = SAV
+	}
+	102 = {
+		remove_core = SAV
+	}
+	SOR = {
+		set_ruler_culture = czech
+	}
+	#改开局视野
+	eastern_europe_superregion = {
+		discover_country = CMN
+	}
+	#巴尔干历史
+	LAT = {	DD_change_primary_culture = { culture = BYZ_thrace } }
+	SSL = {	DD_change_primary_culture = { culture = BYZ_sesali } }
+	#北德核心添加，懒得改历史了
+	53 = { add_core = LUN }
+	55 = { add_core = OLD }
+	1874 = { add_core = BRE }
+	4771 = { add_core = VER	}
+	54 = { add_core = VER }
+	4141 = { add_core = DTT }
+	1775 = { add_core = SHL }
+	1857 = { add_core = LAU }
+	44 = { add_core = HAM }
+	69 = { add_core = RVA }
+	thuringia_area = { add_core = THU }
+	4741 = { add_core = ANH }
+	#喀尔巴阡
+	WAL = { DD_change_primary_culture = { culture = wallachia } }
+	MOL = { DD_change_primary_culture = { culture = moldavian } }
+	#神秘波兰人
+	POL = { DD_change_primary_culture = { culture = mazowsze_WS } }
+	#德意志文化，懒得改历史了
+	DNZ = {	DD_change_primary_culture = { culture = baltic_german } }
+	WOL = { add_accepted_culture = mecklenburgisch_germanic }
+	HSA = {
+		add_accepted_culture = mecklenburgisch_germanic
+		add_accepted_culture = hannoverian
+	}
+	RUG = { DD_change_primary_culture = { culture = mecklenburgisch_germanic } }
+	MAG = { DD_change_primary_culture = { culture = markish_germanic } }
+	RUP = { DD_change_primary_culture = { culture = markish_germanic } }
+	SLZ = { DD_change_primary_culture = { culture = salzburg_germanic } }
+	BRA = { DD_change_primary_culture = { culture = markish_germanic } }
+	GLG = { DD_change_primary_culture = { culture = schlesien_germanic } }
+	STY = { DD_change_primary_culture = { culture = styria_germanic } }
+	TIR = { DD_change_primary_culture = { culture = tirol_germanic } }
+	ALS = { DD_change_primary_culture = { culture = elsasserditsch_germanic } }
+	MLH = { DD_change_primary_culture = { culture = elsasserditsch_germanic } }
+	EFR = { DD_change_primary_culture = { culture = friso_saxon_germanic } }
+	MKL = { DD_change_primary_culture = { culture = mecklenburgisch_germanic } }
+	SLZ = { DD_change_primary_culture = { culture = salzburg_germanic } }
+	every_country = {
+		limit = {
+			capital_scope = {
+				culture = hessisc_germanic
+			}
+		}
+		DD_change_primary_culture = { culture = hessisc_germanic }
+	}
+	#南法文化，懒得改历史了。
+	GUY = { DD_change_primary_culture = { culture = gascon } }
+	PRO = { DD_change_primary_culture = { culture = provencal_french } }
+	AUV = { DD_change_primary_culture = { culture = auvergnat_french } }
+	PIC = { DD_change_primary_culture = { culture = picard_french } }
+	BOU = { DD_change_primary_culture = { culture = berrich_french } }
+	BER = { DD_change_primary_culture = { culture = berrich_french } }
+	TOU = { DD_change_primary_culture = { culture = languedocien_french } }
+	AVI = { DD_change_primary_culture = { culture = provencal_french } }
+	CHP = {
+		DD_change_primary_culture = { culture = champine_french }
+		set_country_flag = CHP_start_ruler_flag
+	}
+}
+#全局，开局一次
+DD_on_startup_effect_once = {
+	DD_start_prov_name_change = yes
+	DD_change_history = yes
+	LOM = {
+		set_estate_privilege = estate_nobles_supremacy_over_crown
+	}
+	LUX = {
+		define_ruler = {
+			max_age = 30
+			dynasty = this
+		}
+	}
+	1104 = {
+		add_permanent_province_modifier = {
+			name = DD_1104_ivory_modifier
+			duration = -1
+		}
+	}
+	1105 = {
+		add_permanent_province_modifier = {
+			name = DD_1104_ivory_modifier
+			duration = -1
+		}
+	}
+	ML2 = {
+		country_event = {
+			id = DD_ML2.1
+		}
+	}
+	373 = {
+		add_permanent_province_modifier = {
+			name = DD_insular_catholic_373_holy_site_modifier
+			duration = -1
+		}
+		add_province_triggered_modifier = DD_insular_catholic_373_holy_site_modifier_trigger
+	}
+	every_country = {
+		limit = {
+			culture = irish
+			capital_scope = {
+				is_ireland_province_group = yes
+			}
+			religion_group = christian
+		}
+		change_religion = insular_catholic
+	}
+	every_province = {
+		limit = {
+			is_ireland_province_group = yes
+			religion_group = christian
+		}
+		change_religion = insular_catholic
+	}
+	CRO = {
+		#暂且占位，之后记得改
+		add_country_modifier = {
+			name = DD_CRO_start_modifier
+			duration = 3650
+		}
+	}
+	every_country = {
+		limit = {
+			OR = {
+				tag = EN1
+				tag = EN2
+				tag = EN3
+				tag = EN4
+				tag = EN5
+			}
+		}
+		set_country_flag = DD_is_english_tag
+		swap_non_generic_missions = yes
+	}
+	ELY = {
+		country_event = {
+			id = DD_ELY.1
+		}
+	}
+	#十字军国家不能重建拜占庭
+	LAE = {	set_country_flag = DD_is_crusader_tag }
+	LAT = {	set_country_flag = DD_is_crusader_tag }
+	SAN = {	set_country_flag = DD_is_crusader_tag }
+	SSL = {	set_country_flag = DD_is_crusader_tag }
+	ATH = {	set_country_flag = DD_is_crusader_tag }
+	MOE = {	set_country_flag = DD_is_crusader_tag }
+
+	CMN = {
+		country_event = {
+			id = DD_CMN.1
+			days = 60
+			random = 60
+		}
+	}
+	LSW = {
+		add_country_modifier = {
+			name = NYDD_LSW_start_modifier
+			duration = -1
+		}
+	}
+	WUU = {
+		country_event = {
+			id = DD_WUU.1
+			days = 365
+		}
+	}
+	ETH = {
+		random = {
+			chance = 50
+			country_event = {
+				id = DD_ETH.1
+				days = 18250
+			}
+		}
+	}
+	TBR = {
+		country_event = {
+			id = DD_TIM.4
+			days = 730
+			random = 730
+		}
+	}
+	JLR = {
+		country_event = {
+			id = DD_TIM.5
+			days = 730
+			random = 730
+		}
+	}
+	1 = {
+		set_variable = {
+			north_fed_unity = 0
+		}
+	}
+	BRA = {
+		country_event = {
+			id = DD_BRA.1
+		}
+	}
+	NSE = {
+		if = {
+			limit = {
+				NOT = {
+					has_idea_group = exploration_ideas
+				}
+			}
+			add_idea_group = exploration_ideas
+		}
+	}
+	every_country = {
+		set_ruler_flag = DD_start_ruler
+	}
+	LOM = {
+		country_event = {
+			id = DD_LOM.10
+		}
+	}
+	KOJ = {
+		country_event = {
+			id = DD_KOJ.1
+		}
+	}
+	LAT = {
+		country_event = {
+			id = DD_LAT.1
+			days = 30
+		}
+	}
+	ASU = {
+		country_event = {
+			id = DD_ASU.1
+		}
+	}
+	ML1 = {
+		country_event = {
+			id = DD_ML1.1
+		}
+	}
+	BRA = {
+		save_global_event_target_as = north_fed_leader
+	}
+	british_isles_region = {
+		limit = {
+			culture_group = scandinavian
+			NOT = {
+				has_province_modifier = DD_viking_settement_modifier
+			}
+			NOT = {
+				OR = {
+					area = kingdom_of_the_isles_area
+					province_id = 369
+				}
+			}
+		}
+		add_base_tax = 1
+		add_permanent_province_modifier = {
+			name = DD_viking_settement_modifier
+			duration = -1
+		}
+	}
+
+	emperor = {
+		hre_inheritable = yes
+	}
+	AFG = {
+		set_ruler_flag = AFG_start_ruler_flag
+	}
+	KHO = {
+		set_country_flag = KHO_start_flag
+	}
+	FEZ = {
+		country_event = {
+			id = DD_FEZ.20
+			days = 7300
+		}
+	}
+	AST = {
+		declare_war_with_cb = {
+			casus_belli = cb_civil_war_triggered_DD
+			who = GOL
+		}
+	}
+	ARA = {
+		country_event = {
+			id = DD_ARA.1
+			days = 1
+		}
+		add_heir_personality = DD_ARA_pannizhe_personality
+	}
+	CST = {
+		country_event = {
+			id = DD_CST.1
+		}
+	}
+	BOH = {
+		country_event = {
+			id = DD_BOH.1
+			days = 10
+			random = 10
+		}
+	}
+	ETH = {
+		add_country_modifier = {
+			name = DD_EHT_start_modifier
+			duration = 36500
+		}
+		every_owned_province = {
+			limit = {
+				NOT = {
+					religion = ETH
+				}
+			}
+			add_province_modifier = {
+				name = DD_EHT_start_modifier_prov
+				duration = -1
+			}
+		}
+	}
+	HSN = {
+		every_owned_province = {
+			limit = {
+				OR = {
+					area = lower_nubia_area
+					region = horn_of_africa_region
+				}
+			}
+			add_local_autonomy = 50
+			add_nationalism = 15
+		}
+	}
+	every_country = {
+		limit = {
+			technology_group = chinese
+		}
+		every_province = {
+			limit = {
+				OR = {
+					superregion = persia_superregion
+					superregion = near_east_superregion
+					region = central_asia_region
+					province_id = 1326
+					province_id = 2334
+					province_id = 1335
+					province_id = 4247
+					province_id = 1334
+					province_id = 1332
+					province_id = 1336
+					province_id = 4328
+					province_id = 2200
+					province_id = 4170
+					province_id = 4172
+					province_id = 4177
+					province_id = 4179
+					province_id = 4276
+					province_id = 1779
+					province_id = 1320
+					province_id = 151
+					province_id = 149
+					province_id = 1324
+					province_id = 1323
+					province_id = 1322
+					province_id = 1321
+					province_id = 1319
+					province_id = 1317
+					province_id = 1932
+					province_id = 1316
+					province_id = 1315
+					province_id = 1314
+					province_id = 163
+					area = tannu_uriankhai_area
+					area = buryatia_area
+					area = irkutsk_area
+					owned_by = SHY
+					owned_by = NOG
+					owned_by = KAZ
+					owned_by = SIB
+					owned_by = PRM
+					owned_by = AST
+					owned_by = GOL
+					owned_by = CRI
+
+				}
+			}
+		}
+	}
+	1127 = {
+		add_permanent_province_modifier = {
+			name = DD_sahara_route_modifier
+			duration = -1
+		}
+	}
+	2475 = {
+		add_permanent_province_modifier = {
+			name = DD_sahara_route_modifier
+			duration = -1
+		}
+	}
+	2474 = {
+		add_permanent_province_modifier = {
+			name = DD_sahara_route_modifier
+			duration = -1
+		}
+	}
+	1111 = {
+		add_permanent_province_modifier = {
+			name = DD_sahara_route_modifier
+			duration = -1
+		}
+	}
+	1128 = {
+		add_permanent_province_modifier = {
+			name = DD_sahara_route_modifier
+			duration = -1
+		}
+	}
+	every_country = {
+		limit = {
+			OR = {
+				tag = SEW
+				tag = BDH
+				tag = GRA
+			}
+		}
+		country_event = {
+			id = DD_ADU.1
+		}
+	}
+	SWA = {
+		set_estate_privilege = estate_nobles_strong_duchies
+		every_subject_country = {
+			add_liberty_desire = -50
+		}
+	}
+	every_country = {
+		set_variable = {
+			annexed_heathen_var = 0
+		}
+		set_variable = {
+			num_of_battles_won_var = 0
+		}
+	}
+	SOS = {
+		country_event = {
+			id = DD_SOS.1
+			days = 1
+		}
+	}
+
+	every_country = {
+		limit = {
+			OR = {
+				tag = FEZ
+				tag = ALG
+			}
+		}
+		country_event = {
+			id = DD_MOR.2
+			days = 1
+		}
+	}
+	AFR = {
+		country_event = {
+			id = DD_AFR.1
+		}
+	}
+	FRA = {
+		country_event = {
+			id = DD_FRA.20
+		}
+	}
+	EN1 = {
+		country_event = {
+			id = DD_ENG.1
+		}
+	}
+	ASU = {
+		set_country_flag = DD_ASU_normal_path_flag
+	}
+	every_country = {
+		set_variable = {
+			which = num_of_raided_coasts
+			value = 0
+		}
+	}
+	every_country = {
+		limit = {
+			OR = {
+				tag = MJO
+				tag = ML1
+				tag = ML2
+			}
+			government = republic
+		}
+		add_government_reform = the_pirate_ways_reform
+	}
+}
+#游戏开始时。开局
+DD_on_startup_effect = {
+
+	if = {
+		limit = {
+			has_country_flag = DD_FRA_116a
+		}
+		country_event = {
+			id = DD_FRA.118
+			days = 3
+		}
+	}
+	if = {
+		limit = {
+			NOT = {
+				has_global_flag = has_start_flag
+			}
+		}
+		DD_on_startup_effect_once = yes
+		set_global_flag = has_start_flag
+	}
+	# if = {
+	# 	limit = {
+	# 		NOT = {
+	# 			has_global_flag = has_start_flag_global
+	# 		}
+	# 	}
+	# 	DD_on_startup_effect_once_global = yes
+	# 	set_global_flag = has_start_flag_global
+	# }
+
+}
+#劫掠海岸
+DD_on_raid_coast_effect = {
+	change_variable = {
+		which = num_of_raided_coasts
+		value = 1
+	}
+	if = {
+		limit = {
+			tag = ML2
+		}
+		add_government_power = {
+			mechanic_type = DD_ML2_infarmy_mechanic
+			power_type = DD_ML2_infarmy_power
+			value = 0.5
+		}
+		FROM = {
+			every_neighbor_province = {
+				set_province_flag = DD_ML2_has_raid_flag
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_country_modifier = DD_ML2_exploration
+		}
+		random = {
+			chance = 10
+			random_owned_province = {
+				limit = {
+					is_city = no
+				}
+				add_colonysize = 100
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_country_modifier = DD_ML2_look_for_treasure_modifier
+		}
+		add_treasury = 10
+		add_manpower = 0.1
+	}
+	if = {
+		limit = {
+			is_subject_of_type = NYDD_pirate_subject
+		}
+		overlord = {
+			add_treasury = 5
+			add_sailors = 50
+		}
+	}
+	if = {
+		limit = {
+			has_country_modifier = NYDD_ML2_no_way_escape_modifier
+		}
+		extend_country_modifier = {
+			name = NYDD_ML2_no_way_escape_modifier
+			duration = 30
+		}
+	}
+}
+DD_colony_modernize = {
+	owner = {
+		country_event = { id = DD_colony.1 }
+		country_event = { id = DD_colony.2 }
+		country_event = { id = DD_colony.4 }
+	}
+}
+#殖民地建立时
+DD_on_colony_established_effect = {
+	hidden_effect = {
+		DD_colony_modernize = yes
+		if = {
+			limit = {
+				region = carribeans_region
+				owner = {
+					mission_completed = NYDD_ML2_uncharted_island
+				}
+			}
+			add_colonysize = 100
+		}
+		if = {
+			limit = {
+				colonial_region = colonial_louisiana
+				owner = {
+					has_country_flag = DD_lousina_100_flag
+				}
+			}
+			add_colonysize = 100
+		}
+		if = {
+			limit = {
+				owner = {
+					has_country_flag = DD_lousina_200_flag
+				}
+			}
+			add_colonysize = 200
+		}
+		if = {
+			limit = {
+				owner = {
+					mission_completed = NYDD_FRA_assm
+				}
+			}
+			if = {
+				limit = { native_size = 10 }
+				add_colonysize = 10
+			}
+			if = {
+				limit = { native_size = 9 }
+				add_colonysize = 10
+			}
+			if = {
+				limit = { native_size = 8 }
+				add_colonysize = 10
+			}
+			if = {
+				limit = { native_size = 7 }
+				add_colonysize = 10
+			}
+			if = {
+				limit = { native_size = 6 }
+				add_colonysize = 10
+			}
+			if = {
+				limit = { native_size = 5 }
+				add_colonysize = 10
+			}
+			if = {
+				limit = { native_size = 4 }
+				add_colonysize = 10
+			}
+			if = {
+				limit = { native_size = 3 }
+				add_colonysize = 10
+			}
+			if = {
+				limit = { native_size = 2 }
+				add_colonysize = 10
+			}
+			if = {
+				limit = { native_size = 1 }
+				add_colonysize = 10
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					is_colonial_nation = no
+					has_country_flag = DD_colony_1a
+				}
+			}
+			if = {
+				limit = {
+					owner = {
+						has_country_flag = DD_colony_2a
+					}
+				}
+				add_province_modifier = {
+					name = DD_colony_1a_modifier
+					duration = 3650
+				}
+				province_event = {
+					id = DD_colony.3
+					days = 3650
+				}
+			}
+			else = {
+				add_province_modifier = {
+					name = DD_colony_1a_modifier
+					duration = -1
+				}
+			}
+		}
+		if = {
+			limit = {
+				region = canada_region
+				owner = {
+					OR = {
+						has_country_flag = DD_canada_region_50
+						overlord = {
+							has_country_flag = DD_canada_region_50
+						}
+					}
+				}
+			}
+			add_colonysize = 50
+		}
+		if = {
+			limit = {
+				region = brazil_region
+				owner = {
+					OR = {
+						has_country_flag = DD_brazil_colony_100_flag
+						overlord = {
+							has_country_flag = DD_brazil_colony_100_flag
+						}
+					}
+				}
+			}
+			add_colonysize = 100
+		}
+		if = {
+			limit = {
+				continent = north_america
+				owner = {
+					OR = {
+						has_country_flag = DD_coloy_100_flag
+						overlord = {
+							has_country_flag = DD_coloy_100_flag
+						}
+					}
+				}
+			}
+			add_colonysize = 100
+		}
+		if = {
+			limit = {
+				region = colombia_region
+				owner = {
+					OR = {
+						has_country_flag = DD_colombia_100_flag
+						overlord = {
+							has_country_flag = DD_colombia_100_flag
+						}
+					}
+				}
+			}
+			add_colonysize = 100
+		}
+		if = {
+			limit = {
+				colonial_region = colonial_eastern_america
+				owner = {
+					OR = {
+						has_country_flag = colonize_east_amei_100_flag
+						overlord = {
+							has_country_flag = colonize_east_amei_100_flag
+						}
+					}
+				}
+			}
+			add_colonysize = 100
+		}
+		if = {
+			limit = {
+				owner = {
+					#mission_completed = NYDD_MJO_set_sail
+					check_variable = {
+						which = colony_var
+						value = 1
+					}
+				}
+			}
+			add_colonysize = 200
+			owner = {
+				change_variable = {
+					which = colony_var
+					value = -1
+				}
+			}
+		}
+	}
+}
+#殖民地完成时
+DD_on_colony_finished_effect = {
+
+}
+#殖民地增长人口时
+DD_on_colonist_boosting_colony_effect = {
+	province_event = {
+		id = DD_colony.20
+	}
+}
+#授予议席时
+DD_on_parliament_seat_given_effect = {
+	if = {
+		limit = {
+			region = iberia_region
+			owner = {
+				mission_completed = NYDD_MJO_levelup_local
+				NOT = {
+					num_of_owned_provinces_with = {
+						value = 13
+						region = iberia_region
+						has_seat_in_parliament = yes
+						has_province_modifier = NYDD_MJO_levelup_local_modifier2
+					}
+				}
+			}
+		}
+		add_province_modifier = {
+			name = NYDD_MJO_levelup_local_modifier2
+			duration = -1
+		}
+	}
+}
+#撤销议席时
+DD_on_parliament_seat_lost_effect = {
+	remove_province_modifier = NYDD_MJO_levelup_local_modifier2
+}
+#战斗胜利，国家
+DD_on_battle_won_country_effect = {
+	if = {
+		limit = {
+			has_government_mechanic = DD_ML2_infarmy_mechanic
+		}
+		add_government_power = {
+			mechanic_type = DD_ML2_infarmy_mechanic
+			power_type = DD_ML2_infarmy_power
+			value = 0.5
+		}
+	}
+	if = {
+		limit = {
+			from = {
+				has_government_mechanic = DD_ML2_infarmy_mechanic
+			}
+		}
+		FROM = {
+			add_government_power = {
+				mechanic_type = DD_ML2_infarmy_mechanic
+				power_type = DD_ML2_infarmy_power
+				value = -1
+			}
+		}
+	}
+	if = {
+		limit = {
+			ALG = {
+				NOT = {
+					has_country_flag = DD_ALG_battle_AFR_flag
+				}
+				has_country_flag = DD_ALG_21a3
+			}
+			OR = {
+				FROM = {
+					tag = AFR
+				}
+				tag = AFR
+			}
+			OR = {
+				FROM = {
+					tag = ALG
+				}
+				tag = ALG
+			}
+		}
+		ALG = {
+			set_country_flag = DD_ALG_battle_AFR_flag
+			country_event = {
+				id = DD_ALG.29
+			}
+		}
+	}
+	if = {
+		limit = {
+			mission_completed = NYDD_ALG_not_a_slave
+			FROM = {
+				tag = AFR
+			}
+		}
+		change_variable = {
+			alg_win_afr_var = 1
+		}
+	}
+	if = {
+		limit = {
+			ALG = {
+				NOT = {
+					has_country_flag = DD_ALG_has_fight_TLC_flag
+				}
+			}
+			OR = {
+				FROM = {
+					tag = TLC
+				}
+				tag = TLC
+			}
+			OR = {
+				FROM = {
+					tag = ALG
+				}
+				tag = ALG
+			}
+		}
+		ALG = {
+			set_country_flag = DD_ALG_has_fight_TLC_flag
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				tag = ML1
+				was_tag = ML1
+			}
+			FROM = {
+				religion_group = christian
+			}
+		}
+		country_event = {
+			id = DD_ML1.12
+			days = 1
+		}
+	}
+}
+#战斗胜利，省份
+DD_on_battle_won_province_effect = {
+	if = {
+		limit = {
+			owner = {
+				has_country_modifier = DD_FRA_37b_modifier1
+				NOT = {
+					has_country_modifier = DD_FRA_37b_modifier1_2
+				}
+			}
+		}
+		owner = {
+			add_country_modifier = {
+				name = DD_FRA_37b_modifier1_2
+				duration = 365
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_province_modifier = DD_FRA_integrate_RHL_modifier
+			from = {
+				tag = REB
+			}
+		}
+		remove_province_modifier = DD_FRA_integrate_RHL_modifier
+		clr_province_flag = province_can_not_make_core_flag
+		if = {
+			limit = {
+				owner = {
+					NOT = {
+						is_core = ROOT
+					}
+				}
+			}
+			owner = {
+				add_territorial_core = ROOT
+			}
+		}
+		change_culture = rhinland_french
+	}
+}
+#战斗胜利，单位
+DD_on_battle_won_unit_effect = {
+	if = {
+		limit = {
+			is_ruler_commanding_unit = yes
+			unit_owner = {
+				has_country_modifier = NYDD_ML2_oh_captain_my_captain_modifier
+			}
+		}
+		unit_owner = {
+			add_republican_tradition = 0.25
+			add_treasury = 10
+		}
+	}
+}
+#抓到旗舰
+DD_on_flagship_captured_effect = {
+
+}
+#围城胜利，省份，占领，踩地
+DD_on_siege_won_province_effect = {
+	if = {
+		limit = {
+			culture_group = byzantine
+			OR = {
+				region = balkan_region
+				region = anatolia_region
+			}
+			controller = {
+				OR = {
+					mission_completed = LSK_mission_3_1
+				}
+				NOT = {
+					is_core = ROOT
+				}
+				NOT = {
+					owns = ROOT
+				}
+			}
+		}
+		controller = {
+			add_territorial_core = ROOT
+		}
+	}
+	if = {
+		limit = {
+			superregion = china_superregion
+			controller = {
+				OR = {
+					has_country_flag = DD_unite_china_full_core_flag
+					has_country_modifier = DD_WUU_2a_modifier
+				}
+			}
+			controller = {
+				OR = {
+					is_in_war = {
+						attacker_leader = this
+						casus_belli = cb_chinese_unification
+					}
+					is_in_war = {
+						defender_leader = this
+						casus_belli = cb_chinese_unification
+					}
+				}
+				#NOT = { is_core = ROOT }
+			}
+		}
+		controller = {
+			add_core = ROOT
+		}
+	}
+	if = {
+		limit = {
+			has_province_modifier = DD_FRA_134a_modifier2
+			controller = {
+				has_country_flag = DD_FRA_2nd_civil_war_flag
+			}
+			is_capital = no
+		}
+		cede_province = controller
+		add_core = controller
+	}
+	if = {
+		limit = {
+			region = south_german_region
+			controller = {
+				NOT = {
+					owns = ROOT
+				}
+				has_country_flag = DD_FRA_52a
+			}
+			NOT = {
+				has_province_modifier = DD_FRA_52a_modifier
+			}
+		}
+		add_province_modifier = {
+			name = DD_FRA_52a_modifier
+			duration = 1825
+		}
+	}
+	if = {
+		limit = {
+			region = maghreb_region
+			controller = {
+				NOT = {
+					is_core = ROOT
+				}
+				NOT = {
+					owns = ROOT
+				}
+				has_country_modifier = DD_ADU_7a_modifier
+			}
+		}
+		if = {
+			limit = {
+				controller = {
+					has_country_flag = DD_ADU_24a2
+				}
+			}
+			controller = {
+				remove_claim = ROOT
+				add_core = ROOT
+			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					owner = {
+						religion_group = christian
+					}
+					controller = {
+						has_country_flag = DD_ADU_24a1
+					}
+				}
+			}
+			controller = {
+				remove_claim = ROOT
+				add_territorial_core = ROOT
+			}
+		}
+
+	}
+	if = {
+		limit = {
+			is_city = yes
+			is_capital = no
+			new_world_prov = yes
+			OR = {
+				AND = {
+					controller = {
+						has_country_modifier = DD_colony_invation_modifier
+					}
+					owner = {
+						DD_is_new_world_native = yes
+					}
+				}
+				AND = {
+					owner = {
+						has_country_modifier = DD_colony_invation_modifier
+					}
+					controller = {
+						DD_is_new_world_native = yes
+					}
+				}
+			}
+		}
+		cede_province = controller
+	}
+	if = {
+		limit = {
+			controller = {
+				has_country_flag = DD_ADU_3b_flag
+			}
+			owner = {
+				religion_group = christian
+			}
+		}
+		controller = {
+			country_event = {
+				id = DD_ADU.14
+				days = 1
+			}
+		}
+	}
+	if = {
+		limit = {
+			#has_global_flag = DD_FRA_untie_war_flag
+			region = iberia_region
+			controller = {
+				has_country_modifier = DD_MOR_14a_modifier
+				NOT = { is_core = ROOT }
+			}
+		}
+		controller = {
+			add_territorial_core = ROOT
+			if = {
+				limit = { is_claim = ROOT}
+				remove_claim = ROOT
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_global_flag = DD_FRA_untie_war_flag
+			OR = {
+				region = france_region
+				culture_group = french
+			}
+			controller = {
+				#culture_group = french
+				OR = {
+					is_in_war = {
+						attacker_leader = this
+						casus_belli = cb_untie_france_DD
+					}
+					is_in_war = {
+						defender_leader = this
+						casus_belli = cb_untie_france_DD
+					}
+				}
+				NOT = { is_core = ROOT }
+			}
+		}
+		controller = {
+			add_territorial_core = ROOT
+			if = {
+				limit = { is_claim = ROOT }
+				remove_claim = ROOT
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				region = iberia_region
+			}
+			controller = {
+				has_country_flag = val_mil_unite_spain_start
+				#culture_group = french
+				OR = {
+					is_in_war = {
+						attacker_leader = this
+						casus_belli = cb_VAL_iberia_unification
+					}
+					is_in_war = {
+						defender_leader = this
+						casus_belli = cb_VAL_iberia_unification
+					}
+				}
+				NOT = { is_core = ROOT }
+			}
+		}
+		controller = {
+			add_territorial_core = ROOT
+			if = {
+				limit = { is_claim = ROOT }
+				remove_claim = ROOT
+			}
+		}
+	}
+}
+#围城胜利，国家，占领，踩地
+DD_on_siege_won_country_effect = {
+
+	if = {
+		limit = {
+			has_mission = NYDD_ASU_mountain_speak
+			FROM = {
+				province_id = 210
+				owner = {
+					tag = NAV
+					ai = yes
+					is_subject = no
+				}
+			}
+		}
+		country_event = {
+			id = DD_ASU.61
+		}
+	}
+}
+#月度脉冲
+DD_on_monthly_pulse_effect = {
+	country_event = {
+		id = DD_BRA.9
+	}
+	if = {
+		limit = {
+			NOT = {
+				has_global_flag = DD_north_fed_dismatle_flag
+			}
+			has_saved_global_event_target = north_fed_leader
+			tag = event_target:north_fed_leader
+		}
+		DD_north_fed_unity_add_effect = yes
+		if = {
+			limit = {
+				DD_germaen_war_or_northfed_exist = yes
+			}
+			DD_german_nervous_calc_effect = yes
+		}
+	}
+
+}
+#一年脉冲，用来触发趣味事件。
+DD_on_yearly_pulse_effect = {
+	#阿拉贡拉丁派洗文化
+	country_event = {
+		id = DD_ARA.67
+	}
+	#阿拉贡半岛派洗文化
+	country_event = {
+		id = DD_ARA.78
+	}
+	if = {
+		limit = {
+			tag = ML2
+		}
+		every_province = {
+			limit = {
+				has_active_triggered_province_modifier = DD_ML2_pirate_den_modifier_trigger
+			}
+			DD_ML2_gain_den_income = yes
+		}
+		random = {
+			chance = 10
+			random_province = {
+				limit = {
+					has_active_triggered_province_modifier = DD_ML2_pirate_den_modifier_trigger
+				}
+				save_event_target_as = ml2_den_destroy_prov
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = DD_BRA_start_german_east_flag
+		}
+		country_event = {
+			id = DD_BRA.22
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = DD_FRA_spread_anglois_flag
+			has_country_flag = DD_FRA_faster_integrate_english_flag
+		}
+		country_event = {
+			id = DD_FRA.58
+		}
+	}
+
+}
+DD_on_yearly_pulse_5_effect = {
+	country_event = {
+		id = DD_ML1.13
+	}
+	country_event = {
+		id = DD_MJO.15
+	}
+}
+#二年脉冲
+DD_on_bi_yearly_pulse_effect = {
+	if = {
+		limit = {
+			is_emperor = yes
+			NOT = {
+				has_global_flag = DD_north_fed_dismatle_flag
+			}
+		}
+		random_country = {
+			limit = {
+				ai = yes
+			}
+			country_event = {
+				id = DD_BRA.7
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = DD_FRA_spread_anglois_flag
+			NOT = {
+				has_country_flag = DD_FRA_lower_integrate_english_flag
+			}
+			NOT = {
+				has_country_flag = DD_FRA_faster_integrate_english_flag
+			}
+		}
+		country_event = {
+			id = DD_FRA.58
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = DD_FRA_spread_anglois_flag
+			mission_completed = NYDD_FRA_unite_army
+		}
+		country_event = {
+			id = DD_FRA.58
+		}
+	}
+	country_event = {
+		id = DD_FEZ.2
+	}
+	if = {
+		limit = {
+			has_country_flag = DD_italyya_culture_spread_flag
+			NOT = {
+				has_country_flag = DD_ADU_tolerance_flag
+			}
+		}
+		country_event = {
+			id = DD_ADU.34
+		}
+	}
+}
+#三年脉冲
+DD_on_thri_yearly_pulse_effect = {
+
+}
+#四年脉冲
+DD_on_four_year_pulse_effect = {
+	if = {
+		limit = {
+			has_country_flag = DD_FRA_spread_anglois_flag
+			has_country_flag = DD_FRA_lower_integrate_english_flag
+		}
+		country_event = {
+			id = DD_FRA.58
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = DD_italyya_culture_spread_flag
+			has_country_flag = DD_ADU_tolerance_flag
+		}
+		country_event = {
+			id = DD_ADU.34
+		}
+	}
+}
+#传教完成时，转教
+DD_on_province_religion_changed_effect = {
+	DD_BOH_change_religion_effect = yes
+	owner = {
+		if = {
+			limit = {
+				check_variable = {
+					which = num_change_religion
+					value = 1
+				}
+			}
+			change_variable = {
+				which = num_change_religion
+				value = 1
+			}
+		}
+		else = {
+			set_variable = {
+				which = num_change_religion
+				value = 1
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_province_modifier = NYDD_BRA_poland_rebel_modifier
+		}
+		add_nationalism = -10
+	}
+	remove_province_modifier = DD_AFR_plantation_modifier
+	remove_province_modifier = DD_AFR_plantation_modifier2
+	if = {
+		limit = {
+			region = mashriq_region
+			NOT = {
+				has_province_flag = DD_FEZ_arabia_religion_reward_prov
+			}
+			owner = {
+				has_country_flag = DD_FEZ_5_10
+			}
+		}
+		set_permanent_province_flag = DD_FEZ_arabia_religion_reward_prov
+		owner = {
+			add_adm_power = 5
+			add_dip_power = 5
+			add_mil_power = 5
+			add_papal_influence = 5
+		}
+	}
+	if = {
+		limit = {
+			region = arabia_region
+			NOT = {
+				has_province_flag = DD_FEZ_arabia_religion_reward_prov
+			}
+			owner = {
+				has_country_flag = DD_FEZ_arabia_religion_reward_flag
+			}
+		}
+		set_permanent_province_flag = DD_FEZ_arabia_religion_reward_prov
+		owner = {
+			add_adm_power = 5
+			add_dip_power = 5
+			add_mil_power = 5
+			add_years_of_income = 0.1
+		}
+	}
+	if = {
+		limit = {
+			region = anatolia_region
+			owner = {
+				has_country_flag = DD_SP7_bandao_2_7.flag
+			}
+		}
+		owner = {
+			add_adm_power = 25
+			add_dip_power = 25
+			add_mil_power = 25
+		}
+	}
+	if = {
+		limit = {
+			owner = {
+				culture_group = adulusian_cg
+				OR = {
+					has_country_flag = DD_ADU_franja_flag
+					overlord = {
+						has_country_flag = DD_ADU_franja_flag
+					}
+				}
+			}
+			culture_group = french
+		}
+		change_culture = franja
+	}
+	if = {
+		limit = {
+			owner = {
+				has_country_modifier = NYDD_AFR_time_to_dosth_modifier
+			}
+		}
+		add_nationalism = -10
+		add_unrest = -2
+	}
+	if = {
+		limit = {
+			owner = {
+				has_country_flag = DD_ADU_22a_2_flag
+			}
+			region = iberia_region
+		}
+		change_culture = muzhalaipu
+	}
+	if = {
+		limit = {
+			owner = {
+				has_country_flag = DD_ADU_22a_3_flag
+			}
+			region = iberia_region
+		}
+		change_culture = adalusi
+	}
+	if = {
+		limit = {
+			owner = {
+				culture_group = adulusian_cg
+				has_country_flag = DD_ADU_22a_4_flag
+			}
+			NOT = {
+				culture_group = adulusian_cg
+			}
+		}
+		DD_andulusi_culture_change_effect = yes
+	}
+	if = {
+		limit = {
+			owner = {
+				has_country_flag = DD_ASU_14c_flag
+			}
+			OR = {
+				culture = adalusi
+				culture = andalucian
+				culture_group = adulusian_cg
+			}
+		}
+		change_culture = morrisco_iberian
+	}
+	if = {
+		limit = {
+			has_province_modifier = NYDD_CAS_for_the_lord_modifier
+		}
+		remove_province_modifier = NYDD_CAS_for_the_lord_modifier
+		owner = {
+			add_papal_influence = 1
+			add_church_power = 5
+			add_fervor = 2
+		}
+	}
+	if = {
+		limit = {
+			region = maghreb_region
+			owner = {
+				OR = {
+					has_country_flag = DD_ASU_maolitaniya_spread_flag
+					overlord = {
+						has_country_flag = DD_ASU_maolitaniya_spread_flag
+					}
+				}
+			}
+		}
+		change_culture = maolitaniya_culture
+	}
+	if = {
+		limit = {
+			region = iberia_region
+			NOT = {
+				culture_group = maghrebi
+			}
+			owner = {
+				has_country_flag = muzhalaipu_spread_flag
+			}
+		}
+		change_culture = muzhalaipu
+	}
+	if = {
+		limit = {
+			owner = {
+				mission_completed = NYDD_AFR_white_horse
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					religion_group = owner
+				}
+			}
+			add_nationalism = -5
+		}
+		else = {
+			add_nationalism = -10
+		}
+	}
+	owner = {
+		add_government_power = {
+			mechanic_type = DD_AFR_holy_war_mechanic
+			power_type = DD_AFR_holy_war_power
+			value = 1
+		}
+		add_government_power = {
+			mechanic_type = DD_MOR_holy_war_mechanic
+			power_type = DD_MOR_holy_war_power
+			value = 1
+		}
+
+		if = {
+			limit = {
+				mission_completed = NYDD_MOR_church
+			}
+			add_government_power = {
+				mechanic_type = DD_MOR_holy_war_mechanic
+				power_type = DD_MOR_holy_war_power
+				value = 1
+			}
+		}
+	}
+
+}
+#断盟，断绝盟约
+DD_on_alliance_broken_effect = {
+	if = {
+		limit = {
+			has_country_modifier = NYDD_FRA_ASU_modifier
+			FROM = {
+				has_country_modifier = NYDD_FRA_ASU_modifier
+			}
+		}
+		remove_country_modifier = NYDD_FRA_ASU_modifier
+		FROM = {
+			remove_country_modifier = NYDD_FRA_ASU_modifier
+		}
+	}
+	if = {
+		limit = {
+			has_country_modifier = NYDD_AFR_east_africa_modifier_friend1
+			FROM = {
+				has_country_modifier = NYDD_AFR_east_africa_modifier_friend1
+			}
+		}
+		remove_country_modifier = NYDD_AFR_east_africa_modifier_friend1
+		FROM = {
+			remove_country_modifier = NYDD_AFR_east_africa_modifier_friend1
+		}
+	}
+	if = {
+		limit = {
+			has_country_modifier = NYDD_ASU_protech_roma_modifier
+			FROM = {
+				has_country_modifier = NYDD_ASU_protech_roma_modifier
+			}
+		}
+		remove_country_modifier = NYDD_ASU_protech_roma_modifier
+		FROM = {
+			remove_country_modifier = NYDD_ASU_protech_roma_modifier
+		}
+	}
+}
+#附属关系，附庸，获得附庸
+DD_on_dependency_gained_effect = {
+	if = {
+		limit = {
+			FROM = {
+				tag = event_target:north_fed_leader
+			}
+		}
+		country_event = {
+			id = DD_BRA.94
+		}
+	}
+	if = {
+		limit = {
+			FROM = {
+				OR = {
+					is_subject_of_type = DD_german_fed_subject
+					is_subject_of_type = DD_german_ally_subject
+				}
+			}
+			OR = {
+				NOT = {
+					tag = event_target:north_fed_leader
+				}
+				has_global_flag = DD_north_fed_dismatle_flag
+			}
+		}
+		FROM = {
+			grant_independence = yes
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = NYAB_HMU_allow_dao_subject_flag
+			FROM = {
+				is_colonial_nation = no
+				NOT = {
+					#想了大半天，原来是套娃了。
+					is_subject_of_type = NYAB_dao_subject
+					is_subject_of_type = tributary_state
+					is_subject_of_type = daimyo_vassal
+				}
+			}
+		}
+		create_subject = {
+			subject_type = NYAB_dao_subject
+			subject = FROM
+		}
+		FROM = {
+			if = {
+				limit = {
+					NOT = { has_reform = papacy_reform }
+					NOT = { has_reform = celestial_empire }
+					NOT = { has_reform = shogunate }
+				}
+				if = {
+					limit = { NOT = { government = republic } }
+					change_government = republic
+				}
+				add_government_reform = NYAB_dao_reform
+				set_country_flag = has_eyalet_color # Enables decision to restore color
+				set_country_flag = has_overriden_color_flag
+				change_country_color = { country = ROOT }
+			}
+			#NYAB_HMU_make_a_dao_effect = yes
+		}
+	}
+	if = {
+		limit = {
+			FROM = {
+				OR = {
+					is_subject_of_type = personal_union
+					is_subject_of_type = integrated_personal_union
+					is_subject_of_type = theodoro_personal_union
+				}
+			}
+		}
+		FROM = {
+			change_government = monarchy
+			add_government_reform = feudalism_reform
+		}
+	}
+	if = {
+		limit = {
+			tag = BRA
+		}
+		country_event = {
+			id = DD_BRA.91
+		}
+	}
+	if = {
+		limit = {
+			has_mission = NYDD_BRA_heal_pain
+			FROM = {
+				is_subject_of_type = DD_german_ally_subject
+			}
+		}
+		country_event = {
+			id = DD_BRA.28
+		}
+	}
+	FROM = {
+		clr_country_flag = DD_FRA_wool_union_part_flag
+	}
+	if = {
+		limit = {
+			has_country_modifier = NYDD_FRA_zongcan_modifier
+			calc_true_if = {
+				amount = 10
+				all_subject_country = {
+					is_subject_of_type = appanage
+				}
+			}
+		}
+		add_country_modifier = {
+			name = NYDD_FRA_zongcan_modifier2_10
+			duration = -1
+		}
+	}
+	if = {
+		limit = {
+			has_country_modifier = NYDD_FRA_zongcan_modifier
+			calc_true_if = {
+				amount = 10
+				all_subject_country = {
+					is_subject_of_type = DD_FRA_appanage2
+				}
+			}
+		}
+		add_country_modifier = {
+			name = NYDD_FRA_zongcan_modifier3_10
+			duration = -1
+		}
+	}
+	if = {
+		limit = {
+			FROM = {
+				OR = {
+					is_subject_of_type = DD_german_fed_subject
+					is_subject_of_type = DD_german_ally_subject
+				}
+			}
+		}
+		FROM = {
+			DD_german_fed_subject_effect = yes
+		}
+	}
+	if = {
+		limit = {
+			NOT = {
+				tag = PAP
+			}
+			FROM = {
+				tag = CAJ
+				is_subject_of_type = DD_PAP_subject
+			}
+		}
+		FROM = {
+			grant_independence = yes
+		}
+	}
+	#染色机制
+	if = {
+		limit = {
+			has_country_flag = overlord_color_toggled_from_ui
+			FROM = {
+				NOT = { is_playing_custom_nation = yes }
+				NOT = { is_colonial_nation = yes }
+				is_subject_other_than_tributary_trigger = yes
+			}
+		}
+		FROM = {
+			change_country_color = {
+				country = ROOT
+			}
+			set_country_flag = color_toggled_from_ui
+		}
+	}
+	FROM = {
+		swap_non_generic_missions = yes
+	}
+}
+DD_on_dependency_lost_effect = {
+	if = {
+		limit = {
+			NOT = {
+				has_global_flag = DD_north_fed_dismatle_flag
+			}
+			has_saved_global_event_target = north_fed_leader
+			tag = event_target:north_fed_leader
+			FROM = {
+				OR = {
+					is_subject_of_type = DD_german_fed_subject
+					is_subject_of_type = DD_german_ally_subject
+				}
+			}
+		}
+		1 = {
+			change_variable = {
+				north_fed_unity = -5
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_country_modifier = NYDD_FRA_zongcan_modifier
+			NOT = {
+				calc_true_if = {
+					amount = 10
+					all_subject_country = {
+						is_subject_of_type = appanage
+					}
+				}
+			}
+		}
+		remove_country_modifier = NYDD_FRA_zongcan_modifier2_10
+	}
+	if = {
+		limit = {
+			has_country_modifier = NYDD_FRA_zongcan_modifier
+			NOT = {
+				calc_true_if = {
+					amount = 10
+					all_subject_country = {
+						is_subject_of_type = DD_FRA_appanage2
+					}
+				}
+			}
+		}
+		remove_country_modifier = NYDD_FRA_zongcan_modifier3_10
+	}
+	if = {
+		limit = {
+			FROM = {
+				has_country_flag = color_toggled_from_ui
+			}
+		}
+		FROM = {
+			restore_country_color = yes
+			clr_country_flag = color_toggled_from_ui
+		}
+	}
+	if = {
+		limit = {
+			FROM = {
+				OR = {
+					is_subject_of_type = DD_german_fed_subject
+					is_subject_of_type = DD_german_ally_subject
+				}
+			}
+		}
+		FROM = {
+			DD_german_fed_subject_lost_effect = yes
+		}
+	}
+}
+#获得或者失去北德邦联成员
+DD_german_fed_subject_effect = {
+	if = {
+		limit = {
+			has_global_flag = DD_BRA_has_taiff_union_flag
+			NOT = {
+				has_global_flag = DD_north_fed_reform_1_2
+			}
+		}
+		add_country_modifier = {
+			name = DD_BRA_4a_modifier
+			duration = -1
+			desc = until_north_fed_dismntle
+		}
+		1876 = {
+			add_trade_modifier = {
+				who = PREV
+				duration = -1
+				power = -10
+				key = DD_BRA_4a_modifier
+			}
+		}
+		134 = {
+			add_trade_modifier = {
+				who = PREV
+				duration = -1
+				power = -10
+				key = DD_BRA_4a_modifier
+			}
+		}
+		59 = {
+			add_trade_modifier = {
+				who = PREV
+				duration = -1
+				power = 20
+				key = DD_BRA_4a_modifier
+			}
+		}
+		45 = {
+			add_trade_modifier = {
+				who = PREV
+				duration = -1
+				power = 20
+				key = DD_BRA_4a_modifier
+			}
+		}
+	}
+	DD_german_fed_subject_add_effect = {
+		reform = 1_1
+	}
+	DD_german_fed_subject_add_effect = {
+		reform = 2_1
+	}
+	DD_german_fed_subject_add_effect = {
+		reform = 3_1
+	}
+	DD_german_fed_subject_add_effect = {
+		reform = 1_2
+	}
+	DD_german_fed_subject_add_effect = {
+		reform = 2_2
+	}
+	DD_german_fed_subject_add_effect = {
+		reform = 3_2
+	}
+
+	DD_german_fed_subject_add_effect = {
+		reform = 1_3
+	}
+	DD_german_fed_subject_add_effect = {
+		reform = 2_3
+	}
+	DD_german_fed_subject_add_effect = {
+		reform = 3_3
+	}
+	DD_german_fed_subject_add_effect = {
+		reform = 1_4
+	}
+	DD_german_fed_subject_add_effect = {
+		reform = 2_4
+	}
+	DD_german_fed_subject_add_effect = {
+		reform = 3_4
+	}
+}
+DD_german_fed_subject_lost_effect = {
+	if = {
+		limit = {
+			has_global_flag = DD_BRA_has_taiff_union_flag
+		}
+		remove_country_modifier = DD_BRA_4a_modifier
+		1876 = {
+			remove_trade_modifier = {
+				who = PREV
+				key = DD_BRA_4a_modifier
+			}
+		}
+		134 = {
+			remove_trade_modifier = {
+				who = PREV
+				key = DD_BRA_4a_modifier
+			}
+		}
+	}
+	remove_country_modifier = DD_north_fed_reform_1_1_subject
+	remove_country_modifier = DD_north_fed_reform_2_1_subject
+	remove_country_modifier = DD_north_fed_reform_3_1_subject
+	remove_country_modifier = DD_north_fed_reform_1_2_subject
+	remove_country_modifier = DD_north_fed_reform_2_2_subject
+	remove_country_modifier = DD_north_fed_reform_3_2_subject
+
+	remove_country_modifier = DD_north_fed_reform_1_3_subject
+	remove_country_modifier = DD_north_fed_reform_2_3_subject
+	remove_country_modifier = DD_north_fed_reform_3_3_subject
+	remove_country_modifier = DD_north_fed_reform_1_4_subject
+	remove_country_modifier = DD_north_fed_reform_2_4_subject
+	remove_country_modifier = DD_north_fed_reform_3_4_subject
+}
+DD_german_fed_subject_add_effect = {
+	if = {
+		limit = {
+			has_global_flag = DD_north_fed_reform_$reform$
+		}
+		add_country_modifier = {
+			name = DD_north_fed_reform_$reform$_subject
+			duration = -1
+		}
+	}
+}
+#集中发展度
+DD_on_concentrate_development_effect = {
+
+}
+#剥削发展度
+DD_on_dev_exploited_effect = {
+	if = {
+		limit = {
+			owner = {
+				has_country_modifier = NYDD_GAL_perpare_modifier
+			}
+			region = iberia_region
+			NOT = {
+				province_id = 367
+			}
+			367 = {
+				NOT = {
+					development = 20
+				}
+			}
+		}
+		367 = {
+			add_base_$type$ = 1
+		}
+	}
+}
+DD_on_adm_exploited_effect = {
+	DD_on_dev_exploited_effect = {
+		type = tax
+	}
+	if = {
+		limit = {
+			culture = moroccan
+			owner = {
+				is_subject_of = AFR
+				has_country_flag = NYDD_ALG_care_tribal
+			}
+		}
+		owner = {
+			add_treasury = 25
+			overlord = {
+				add_treasury = 50
+			}
+		}
+	}
+
+}
+DD_on_dip_exploited_effect = {
+	DD_on_dev_exploited_effect = {
+		type = production
+	}
+}
+DD_on_mil_exploited_effect = {
+	DD_on_dev_exploited_effect = {
+		type = manpower
+	}
+	if = {
+		limit = {
+			culture = moroccan
+			owner = {
+				is_subject_of = AFR
+				has_country_flag = NYDD_ALG_care_tribal
+			}
+		}
+		owner = {
+			add_manpower = 1
+			overlord = {
+				add_treasury = 50
+			}
+		}
+
+	}
+}
+#当发展度提升时
+#总集
+DD_on_each_development_effect = {
+	if = {
+		limit = {
+			DD_LOM_is_holyp_prov = yes
+			owner = {
+				has_country_flag = DD_LOM_republic_holy_union_path_flag
+			}
+		}
+		owner = {
+			change_variable = {
+				which = lom_devlop_holyp_prov
+				value = 1
+			}
+		}
+	}
+	if = {
+		limit = {
+			owner = {
+				OR = {
+					mission_completed = NYDD_BOH_never_apart
+				}
+			}
+		}
+		random = {
+			chance = 10
+			add_base_$type$ = 1
+		}
+	}
+	if = {
+		limit = {
+			owner = {
+				has_government_attribute = developing_10_devprov_more
+			}
+		}
+		random = {
+			chance = 25
+			add_base_$type$ = 1
+		}
+	}
+	if = {
+		limit = {
+			owner = {
+				OR = {
+					has_government_mechanic = cultural_unity_mechanic
+					AND = {
+						is_subject = yes
+						overlord = {
+							has_government_mechanic = cultural_unity_mechanic
+						}
+					}
+				}
+			}
+			DD_culture_target_and_prov = yes
+		}
+		owner = {
+			add_government_power = {
+				mechanic_type = cultural_unity_mechanic
+				power_type = cultural_unity
+				value = 2
+			}
+			if = {
+				limit = {
+					is_subject = yes
+				}
+				overlord = {
+					add_government_power = {
+						mechanic_type = cultural_unity_mechanic
+						power_type = cultural_unity
+						value = 2
+					}
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			owner = {
+				has_country_modifier = NYDD_FRA_reconect_modifier
+			}
+			OR = {
+				culture = anglois
+				culture = english
+			}
+		}
+		random = {
+			chance = 20
+			add_base_$type$ = 1
+		}
+	}
+	if = {
+		limit = {
+			has_province_modifier = NYDD_FRA_building_modifier
+		}
+		random = {
+			chance = 20
+			add_base_$type$ = 1
+		}
+		if = {
+			limit = {
+				development = 30
+			}
+			remove_province_modifier = NYDD_FRA_building_modifier
+			add_province_modifier = {
+				name = NYDD_FRA_building_modifier
+				duration = -1
+			}
+		}
+	}
+	if = {
+		limit = {
+			owner = {
+				has_reform = NYDD_EN9_federation_reform
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					improved_times = 0
+				}
+			}
+			change_variable = {
+				improved_times = 1
+			}
+		}
+		else = {
+			set_variable = {
+				improved_times = 1
+			}
+		}
+	}
+	if = {
+		limit = {
+			region = france_region
+			owner = {
+				has_country_modifier = DD_ASU_42a_modifier
+			}
+		}
+		add_nationalism = -2
+	}
+	if = {
+		limit = {
+			owner = {
+				has_government_mechanic = DD_TLC_union_mechanic
+			}
+		}
+		if = {
+			limit = {
+				culture = owner
+			}
+			owner = {
+				add_government_power = {
+					mechanic_type = DD_TLC_union_mechanic
+					power_type = DD_TLC_union_power
+					value = -0.5
+				}
+			}
+		}
+		else = {
+			owner = {
+				add_government_power = {
+					mechanic_type = DD_TLC_union_mechanic
+					power_type = DD_TLC_union_power
+					value = 1
+				}
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					mission_completed = NYDD_TLC_union
+				}
+			}
+			if = {
+				limit = {
+					culture = owner
+				}
+				owner = {
+					add_government_power = {
+						mechanic_type = DD_TLC_union_mechanic
+						power_type = DD_TLC_union_power
+						value = -0.5
+					}
+				}
+			}
+			else = {
+				owner = {
+					add_government_power = {
+						mechanic_type = DD_TLC_union_mechanic
+						power_type = DD_TLC_union_power
+						value = 1
+					}
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						culture = owner
+					}
+				}
+				random = {
+					chance = 20
+					add_base_$type$ = 1
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_province_modifier = NYDD_ADU_islam_iberia_modifier
+				has_province_modifier = NYDD_AFR_heal_past_modifier
+				AND = {
+					owner = {
+						has_country_flag = DD_ADU_centralize_flag
+						mission_completed = NYDD_ADU_heart_of_empire
+					}
+					DD_ADU_has_active_adm_center = yes
+				}
+				AND = {
+					region = maghreb_region
+					owner = {
+						has_country_flag = NYDD_ALG_dev_possible
+					}
+				}
+			}
+		}
+		random = {
+			chance = 20
+			add_base_$type$ = 1
+		}
+	}
+}
+DD_on_adm_development_effect = {
+	DD_on_each_development_effect = {
+		type = tax
+	}
+}
+DD_on_dip_development_effect = {
+	DD_on_each_development_effect = {
+		type = production
+	}
+}
+DD_on_mil_development_effect = {
+	DD_on_each_development_effect = {
+		type = manpower
+	}
+}
+#当宣战时
+DD_on_war_declaration_effect = {
+	if = {
+		limit = {
+			has_country_flag = DD_call_favor_subject_into_war_flag
+			any_subject_country = {
+				DD_need_favor_subject_trigger = yes
+			}
+		}
+		DD_call_favor_subject_into_war_effect = yes
+	}
+	if = {
+		limit = {
+			has_country_modifier = NYDD_BOH_victory_modifier
+			FROM = {
+				OR = {
+					religion_group = DD_confucianism_group
+					religion_group = eastern_religion_group
+				}
+			}
+		}
+		extend_country_modifier = {
+			name = NYDD_BOH_victory_modifier
+			duration = 365
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				tag = NSE
+				tag = SWE
+			}
+			from = {
+				tag = NOV
+			}
+		}
+		country_event = {
+			id = DD_RUS.6
+			days = 1
+		}
+	}
+	if = {
+		limit = {
+			FROM = {
+				is_subject = no
+				has_country_flag = DD_FRA_wool_union_part_flag
+			}
+			has_mission = NYDD_FRA_chaos_rule
+		}
+		every_country = {
+			limit = {
+				NOT = {
+					truce_with = ROOT
+				}
+				has_country_flag = DD_FRA_wool_union_part_flag
+			}
+			join_all_defensive_wars_of = FROM
+		}
+	}
+	if = {
+		limit = {
+			has_mission = NYDD_ADU_great_conquer_again
+			FROM = {
+				OR = {
+					tag = CAS
+					tag = LON
+					tag = ASU
+				}
+				owns = 219
+			}
+			NOT = {
+				is_year = 1460
+			}
+		}
+		country_event = {
+			id = DD_ADU.19
+			days = 3
+			random = 2
+		}
+	}
+	if = {
+		limit = {
+			FROM = {
+				tag = ASU
+			}
+			has_country_flag = DD_ADU_3d_flag
+			has_global_flag = DD_ADU_ally_flag
+		}
+		every_country = {
+			limit = {
+				has_country_flag = DD_ADU_3d_flag
+			}
+			join_all_offensive_wars_of = ROOT
+			join_all_defensive_wars_of = ROOT
+			clr_country_flag = DD_ADU_3d_flag
+		}
+	}
+	if = {
+		limit = {
+			has_country_modifier = NYDD_ASU_italy_ambition_modifier
+			NOT = {
+				has_country_modifier = DD_ASU_60a_modifier
+			}
+			FROM = {
+				capital_scope = {
+					region = italy_region
+				}
+			}
+		}
+		extend_country_modifier = {
+			name = NYDD_ASU_italy_ambition_modifier
+			duration = 365
+		}
+	}
+	if = {
+		limit = {
+			has_country_modifier = NYDD_CAS_cross_the_deadroad_modifier
+			FROM = {
+				NOT = {
+					religion_group = ROOT
+				}
+			}
+		}
+		extend_country_modifier = {
+			name = NYDD_CAS_cross_the_deadroad_modifier
+			duration = 730
+		}
+		if = {
+			limit = {
+				mission_completed = NYDD_CAS_eastern_holywar
+				FROM = {
+					OR = {
+						religion_group = eastern_religion_group
+						religion_group = DD_confucianism_group
+						religion_group = dharmic
+					}
+				}
+			}
+			extend_country_modifier = {
+				name = NYDD_CAS_cross_the_deadroad_modifier
+				duration = 730
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_country_modifier = NYDD_MOR_tripoli_modifier
+			FROM = {
+				tag = HSN
+			}
+			NOT = {
+				has_country_flag = NYDD_MOR_tripoli_modifier_had
+			}
+		}
+		set_country_flag = NYDD_MOR_tripoli_modifier_had
+		extend_country_modifier = {
+			name = NYDD_MOR_tripoli_modifier
+			duration = 3650
+		}
+	}
+	if = {
+		limit = {
+			mission_completed = NYDD_MJO_prepare_navy
+			FROM = {
+				any_owned_province = {
+					region = british_isles_region
+				}
+			}
+			NOT = {
+				has_country_flag = NYDD_MJO_prepare_navy_had
+			}
+		}
+		set_country_flag = NYDD_MJO_prepare_navy_had
+		add_country_modifier = {
+			name = NYDD_MJO_prepare_navy_modifier
+			duration = 3650
+		}
+	}
+}
+
+#主要战争胜利
+DD_on_main_war_won_effect = {
+	clr_country_flag = DD_CMN_1a
+	FROM = {
+		clr_country_flag = DD_CMN_1a
+	}
+	if = {
+		limit = {
+			has_country_modifier = NYDD_BOH_victory_modifier
+			FROM = {
+				OR = {
+					religion_group = DD_confucianism_group
+					religion_group = eastern_religion_group
+				}
+			}
+		}
+		extend_country_modifier = {
+			name = NYDD_BOH_victory_modifier
+			duration = 1825
+		}
+	}
+	if = {
+		limit = {
+			NOT = {
+				has_global_flag = DD_north_fed_dismatle_flag
+			}
+			has_saved_global_event_target = north_fed_leader
+			FROM = {
+				tag = event_target:north_fed_leader
+			}
+		}
+		1 = {
+			change_variable = {
+				north_fed_unity = -10
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_country_modifier = NYDD_FRA_face_empire_modifier
+			FROM = {
+				is_emperor = yes
+			}
+		}
+		extend_country_modifier = {
+			name = NYDD_FRA_face_empire_modifier
+			duration = 730
+		}
+	}
+	if = {
+		limit = {
+			ROOT = {
+				tag = ARA
+				has_country_flag = allow_cb_ARA_conqust_ASU
+			}
+			FROM = {
+				tag = ASU
+			}
+		}
+		ARA = {
+			country_event = { id = DD_ARA.30 }
+		}
+	}
+	if = {
+		limit = {
+			mission_completed = NYDD_MOR_tuer_revege
+		}
+		change_variable = {
+			which = mor_war_win_heathen_var
+			value = 1
+		}
+	}
+}
+DD_on_force_conversion_effect = {
+	FROM = {
+		if = {
+			limit = {
+				ROOT = {
+					has_country_modifier = NYDD_MOR_sword_of_islam_modifier
+				}
+			}
+			export_to_variable = {
+				variable_name = root_development
+				value = total_development
+				who = ROOT
+			}
+			ROOT = {
+				while = {
+					limit = {
+						check_variable = {
+							which = root_development
+							value = 1
+						}
+					}
+					subtract_variable = {
+						which = root_development
+						value = 1
+					}
+					add_adm_power = 1
+					add_dip_power = 1
+					add_mil_power = 1
+				}
+			}
+		}
+	}
+}
+#接纳文化
+DD_on_culture_promoted_effect = {
+	add_government_power = {
+		mechanic_type = DD_TLC_union_mechanic
+		power_type = DD_TLC_union_power
+		value = 5
+	}
+	add_government_power = {
+		mechanic_type = DD_BOH_nationalism_mechanic
+		power_type = DD_BOH_nationalism_power
+		value = 10
+	}
+}
+#排斥文化
+DD_on_culture_demoted_effect = {
+	add_government_power = {
+		mechanic_type = DD_TLC_union_mechanic
+		power_type = DD_TLC_union_power
+		value = -10
+	}
+	add_government_power = {
+		mechanic_type = DD_BOH_nationalism_mechanic
+		power_type = DD_BOH_nationalism_power
+		value = -10
+	}
+}
+DD_on_parliament_debate_succeeded_effect = {
+	if = {
+		limit = {
+			has_government_attribute = TLC_pass_issue_gain_unity
+		}
+		add_government_power = {
+			mechanic_type = DD_TLC_union_mechanic
+			power_type = DD_TLC_union_power
+			value = 10
+		}
+	}
+}
+DD_on_parliament_debate_failed_effect = {
+	if = {
+		limit = {
+			has_government_attribute = TLC_pass_issue_gain_unity
+		}
+		add_government_power = {
+			mechanic_type = DD_TLC_union_mechanic
+			power_type = DD_TLC_union_power
+			value = -10
+		}
+	}
+}
+DD_on_parliament_seat_given_effect = {
+	if = {
+		limit = {
+			owner = {
+				has_government_attribute = TLC_give_parliament_seats_unity
+			}
+		}
+		owner = {
+			add_government_power = {
+				mechanic_type = DD_TLC_union_mechanic
+				power_type = DD_TLC_union_power
+				value = 1
+			}
+		}
+	}
+}
+DD_on_parliament_seat_lost_effect = {
+	if = {
+		limit = {
+			owner = {
+				has_government_attribute = TLC_give_parliament_seats_unity
+			}
+		}
+		owner = {
+			add_government_power = {
+				mechanic_type = DD_TLC_union_mechanic
+				power_type = DD_TLC_union_power
+				value = -2
+			}
+		}
+	}
+}
+#烧地，焚掠，好烧啊。
+DD_on_raze_effect = {
+	if = {
+		limit = {
+			has_government_mechanic = DD_ML2_infarmy_mechanic
+		}
+		owner = {
+			add_government_power = {
+				mechanic_type = DD_ML2_infarmy_mechanic
+				power_type = DD_ML2_infarmy_power
+				value = 0.5
+			}
+		}
+	}
+	if = {
+		limit = {
+			owner = {
+				mission_completed = NYDD_CAS_bageda
+			}
+		}
+		add_nationalism = -5
+		if = {
+			limit = {
+				has_tax_building_trigger = yes
+			}
+			owner = {
+				add_treasury = 10
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					religion = owner
+				}
+			}
+			add_nationalism = -5
+			if = {
+				limit = {
+					has_building = temple
+				}
+				remove_building = temple
+				owner = {
+					add_treasury = 50
+				}
+			}
+			else_if = {
+				limit = {
+					has_building = cathedral
+				}
+				remove_building = cathedral
+				owner = {
+					add_treasury = 100
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			region = egypt_region
+		}
+		owner = {
+			if = {
+				limit = {
+					NOT = {
+						check_variable = {
+							egy_raze_var = 1
+						}
+					}
+				}
+				set_variable = {
+					egy_raze_var = 1
+				}
+			}
+			else = {
+				change_variable = {
+					egy_raze_var = 1
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			NOT = {
+				religion_group = owner
+			}
+			owner = {
+				mission_completed = NYDD_CAS_for_the_lord
+			}
+		}
+		add_province_modifier = {
+			name = NYDD_CAS_for_the_lord_modifier
+			duration = 3650
+		}
+	}
+}
+#吞并国家
+DD_on_annexed_effect = {
+	if = {
+		limit = {
+			has_country_flag = DD_LAT_1a_flag
+		}
+		clr_country_flag = DD_LAT_1a_flag
+	}
+	if = {
+		limit = {
+			FROM = {
+				tag = event_target:north_fed_leader
+			}
+		}
+		country_event = {
+			id = DD_BRA.94
+		}
+	}
+	if = {
+		limit = {
+			has_country_modifier = NYDD_BRA_north_fed_modifier
+			from = {
+				is_subject_of_type = DD_german_fed_subject
+			}
+		}
+		every_subject_country = {
+			limit = {
+				is_subject_of_type = DD_german_fed_subject
+			}
+			remove_opinion = {
+				who = ROOT
+				modifier = opinion_annex_vassal
+			}
+		}
+	}
+	if = {
+		limit = {
+			tag = event_target:north_fed_leader
+			from = {
+				is_part_of_hre = yes
+			}
+		}
+		DD_change_german_nervous = {
+			amount = 5
+		}
+	}
+	#国家没了自然buff也没了。
+	if = {
+		limit = {
+			FROM = {
+				has_country_modifier = NYDD_FRA_ASU_modifier
+			}
+		}
+		every_country = {
+			remove_country_modifier = NYDD_FRA_ASU_modifier
+		}
+	}
+	if = {
+		limit = {
+			FROM = {
+				has_country_modifier = NYDD_AFR_east_africa_modifier_friend1
+			}
+		}
+		every_country = {
+			remove_country_modifier = NYDD_AFR_east_africa_modifier_friend1
+		}
+	}
+	if = {
+		limit = {
+			FROM = {
+				has_country_modifier = NYDD_ASU_protech_roma_modifier
+			}
+		}
+		every_country = {
+			remove_country_modifier = NYDD_ASU_protech_roma_modifier
+		}
+	}
+	#国家没了自然buff也没了。
+	if = {
+		limit = {
+			has_country_modifier = NYDD_FRA_face_empire_modifier
+			FROM = {
+				is_part_of_hre = yes
+			}
+		}
+		extend_country_modifier = {
+			name = NYDD_FRA_face_empire_modifier
+			duration = 365
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = DD_ALG_4b
+			FROM = {
+				tag = TLC
+			}
+		}
+		clr_country_flag = DD_ALG_4b
+		every_owned_province = {
+			limit = {
+				is_core = TLC
+			}
+			remove_core = TLC
+			add_local_autonomy = -25
+			add_devastation = -25
+			add_province_modifier = {
+				name = NYDD_ALG_forward_modifier
+				duration = 3650
+			}
+		}
+	}
+	if = {
+		limit = {
+			exists = TLT
+			FROM = {
+				tag = MOR
+			}
+		}
+		TLT = {
+			country_event = {
+				id = DD_ADU.58
+				days = 3
+				random = 4
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_country_modifier = NYDD_ASU_italy_ambition_modifier
+			NOT = {
+				has_country_modifier = DD_ASU_60a_modifier
+			}
+			FROM = {
+				capital_scope = {
+					region = italy_region
+				}
+			}
+		}
+		extend_country_modifier = {
+			name = NYDD_ASU_italy_ambition_modifier
+			duration = 1825
+		}
+	}
+	if = {
+		limit = {
+			FROM = {
+				NOT = {
+					religion_group = ROOT
+				}
+			}
+		}
+		change_variable = {
+			annexed_heathen_var = 1
+		}
+	}
+
+}
+#海岸炮击
+DD_on_naval_barrage_effect = {
+	if = {
+		limit = {
+			has_country_modifier = NYDD_ADU_sicily_modifier
+		}
+		random = {
+			chance = 25
+			FROM = {
+				change_controller = ROOT
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_mission = NYDD_ASU_sicily2
+			NOT = {
+				mission_completed = NYDD_ASU_sicily2
+			}
+			FROM = {
+				NOT = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				OR = {
+					area = sicily_area
+					area = western_sicily_area
+				}
+			}
+
+		}
+		country_event = {
+			id = DD_ASU.58
+		}
+	}
+}
+#普通炮击
+DD_on_barrage_effect = {
+	if = {
+		limit = {
+			has_country_modifier = DD_FRA_37d_modifier2
+		}
+		change_siege = 1
+	}
+	if = {
+		limit = {
+			tag = SPA
+			has_mission = NYDD_ASU_sicily2
+			NOT = {
+				mission_completed = NYDD_ASU_sicily2
+			}
+			FROM = {
+				NOT = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				OR = {
+					area = sicily_area
+					area = western_sicily_area
+				}
+			}
+		}
+		country_event = {
+			id = DD_ASU.58
+		}
+	}
+}
+#法院建造和摧毁
+DD_on_courthouse_built = {
+	if = {
+		limit = {
+			owner = {
+				has_country_flag = DD_courthouse_reduce_nationlism_flag
+			}
+		}
+		add_nationalism = -5
+	}
+}
+DD_on_courthouse_destroyed = {
+	if = {
+		limit = {
+			owner = {
+				has_country_flag = DD_courthouse_reduce_nationlism_flag
+			}
+		}
+		add_nationalism = 5
+	}
+}
+#建教堂
+DD_temple_built_effect = {
+	if = {
+		limit = {
+			owner = {
+				has_country_flag = DD_temple_reduce_nationlism_flag
+			}
+		}
+		add_nationalism = -5
+	}
+}
+DD_temple_destroyed_effect = {
+	if = {
+		limit = {
+			owner = {
+				has_country_flag = DD_temple_reduce_nationlism_flag
+			}
+		}
+		add_nationalism = 5
+	}
+}
+# El Dorado
+# FROM = country doing the exploring, ROOT = province discovered
+#探索海岸
+DD_on_explore_coast_effect = {
+	if = {
+		limit = {
+			FROM = {
+				has_country_modifier = NYDD_FRA_strange_sea_modifier
+			}
+		}
+		FROM = {
+			extend_country_modifier = {
+				name = NYDD_FRA_strange_sea_modifier
+				duration = 90
+			}
+		}
+	}
+}
+
+#建造要塞
+DD_fort_on_built_effect = {
+	if = {
+		limit = {
+			FROM = {
+				has_estate_privilege = DD_estate_knight_give_a_castle
+			}
+		}
+		add_province_modifier = {
+			name = DD_estate_knight_give_a_castle_modifier_prov
+			duration = -1
+		}
+	}
+}
+#摧毁要塞
+DD_fort_on_destroyed_effect = {
+	remove_province_modifier = DD_estate_knight_give_a_castle_modifier_prov
+}
+#新时代，更换时代
+DD_on_new_age_effect = {
+	#时代能力
+	remove_country_modifier = ab_boombeach_ability
+	remove_country_modifier = ab_holyrangna_modifier
+	remove_country_modifier = ab_latincrusader_modifier
+	remove_country_modifier = ab_englishcomercia_modifier
+	remove_country_modifier = ab_NSE_modifier
+
+	remove_country_modifier = ab_musketeer_ability
+	remove_country_modifier = ab_BRA_ability
+	remove_country_modifier = ab_gual_ability
+
+	#时代修正
+	remove_country_modifier = NYDD_FRA_unite_army_modifier
+	remove_country_modifier = NYDD_FRA_unite_army_modifier2
+	remove_country_modifier = NYDD_FRA_unite_army_modifier3
+	remove_country_modifier = NYDD_FRA_unite_army_modifier4
+
+	#时代事件
+	country_event = {
+		id = DD_FRA.113
+	}
+}
+DD_on_institution_embracement_effect = {
+	if = {
+		limit = {
+			has_country_flag = DD_colony_1a
+			has_institution = new_world_i
+			NOT = {
+				has_country_flag = DD_colony_2a
+			}
+		}
+		country_event = {
+			id = DD_colony.2
+		}
+	}
+}
+#迁都时
+DD_on_capital_moved_effect = {
+	if = {
+		limit = {
+			owner = {
+				mission_completed = NYDD_TLC_capital
+			}
+		}
+		FROM = {
+			remove_province_modifier = NYDD_TLC_capital_modifier
+		}
+		ROOT = {
+			add_province_modifier = {
+				name = NYDD_TLC_capital_modifier
+				duration = -1
+			}
+		}
+	}
+}
+#建造工厂，工场
+DD_on_manufactory_built_effect = {
+	if = {
+		limit = {
+			owner = {
+				has_country_flag = on_manufactory_built_1dev_flag
+			}
+		}
+		add_base_production = 1
+	}
+}
+#摧毁工厂，工场
+DD_on_manufactory_destroyed_effect = {
+	if = {
+		limit = {
+			owner = {
+				has_country_flag = on_manufactory_built_1dev_flag
+			}
+		}
+		add_base_production = -1
+	}
+}
+#招募提督，
+DD_on_admiral_recruited_effect = {
+	if = {
+		limit = {
+			OR = {
+				has_country_modifier = NYDD_ADU_invade_italy_modifier
+				has_country_modifier = DD_FRA_37d_modifier4
+			}
+		}
+		add_navy_tradition = 5
+	}
+	if = {
+		limit = {
+		}
+	}
+}
+#招募将军
+DD_on_general_recruited_effect = {
+	if = {
+		limit = {
+			has_country_modifier = DD_FRA_37d_modifier1
+		}
+		add_army_tradition = 5
+	}
+	if = {
+		limit = {
+			has_country_modifier = NYDD_FRA_zongcan_modifier4
+		}
+		if = {
+			limit = {
+				has_country_modifier = NYDD_FRA_zongcan_modifier5
+			}
+			extend_country_modifier = {
+				name = NYDD_FRA_zongcan_modifier5
+				duration = 365
+			}
+		}
+		else = {
+			add_country_modifier = {
+				name = NYDD_FRA_zongcan_modifier5
+				duration = 365
+			}
+		}
+	}
+	if = {
+		limit = {
+			mission_completed = NYDD_FRA_new_army
+		}
+		add_army_professionalism = 0.005
+	}
+}
+
+#释放国家
+DD_on_country_released_effect = {
+	restore_country_color = yes
+	restore_country_name = yes
+	swap_non_generic_missions = yes
+}
+
+DD_on_hre_dismantled_effect = {
+	if = {
+		limit = {
+			any_country = {
+				has_country_modifier = NYDD_FRA_face_empire_modifier
+			}
+		}
+		random_country = {
+			limit = {
+				has_country_modifier = NYDD_FRA_face_empire_modifier
+			}
+			extend_country_modifier = {
+				name = NYDD_FRA_face_empire_modifier
+				duration = 7300
+			}
+		}
+	}
+}
+
+#贸易中心升级时
+DD_on_center_of_trade_upgrade_effect = {
+	if = {
+		limit = { owner = { has_country_modifier = NYDD_FRA_blue_sea_modiifer } }
+		add_base_production = 1
+	}
+}
+DD_on_center_of_trade_downgrade_effect = {
+	if = {
+		limit = { owner = { has_country_modifier = NYDD_FRA_blue_sea_modiifer } }
+		add_base_production = -1
+	}
+}
+DD_on_reduce_war_exhaustion_effect = {
+	if = {
+		limit = {
+			has_country_modifier = DD_FRA_37b_modifier1
+		}
+		add_war_exhaustion = -0.5
+	}
+	add_war_exhaustion = -0.5
+}
+#加入贸易公司
+DD_on_added_to_trade_company_effect = {
+	if = {
+		limit = {
+			owner = {
+				has_country_flag = DD_FRA_49a
+				NOT = {
+					religion = ROOT
+				}
+			}
+		}
+		add_province_modifier = {
+			name = DD_FRA_49a_modifier
+			duration = -1
+		}
+	}
+	if = {
+		limit = {
+			owner = {
+				has_country_flag = DD_FRA_49b
+				NOT = {
+					religion = ROOT
+				}
+			}
+		}
+		add_province_modifier = {
+			name = DD_FRA_49b_modifier
+			duration = -1
+		}
+	}
+}
+#移除贸易公司
+DD_on_removed_from_company_effect = {
+	remove_province_modifier = DD_FRA_49a_modifier
+	remove_province_modifier = DD_FRA_49b_modifier
+}
+#招募顾问时
+DD_on_advisor_hired_effect = {
+	if = {
+		limit = {
+			has_country_flag = EDG_theologian_provide_1_tolerance_own_flag
+			NOT = {
+				has_country_modifier = EDG_mission_BRI_4_7_modifier
+			}
+		}
+		add_country_modifier = {
+			name = EDG_mission_BRI_4_7_modifier
+			duration = 3650
+		}
+	}
+}
+#获得天命，夺取天命
+DD_on_mandate_of_heaven_gained_effect = {
+
+	if = {
+		limit = {
+			has_mission = NYAB_HMU_fly_fish_to_dragon_door
+			NOT = {
+				mission_completed = NYAB_HMU_fly_fish_to_dragon_door
+			}
+			#tag = HMU
+		}
+		change_government = republic
+		add_government_reform = NYAB_gonghe_reform
+		add_republican_tradition = 100
+		country_event = {
+			id = NYAB_MIN.101
+			days = 1
+		}
+	}
+}
+
+#连任
+DD_election_reelect_effect = {
+	if = {
+		limit = {
+		  has_government_mechanic = NYAB_HMU_absulute_mechanic
+		}
+		add_government_power = {
+		  mechanic_type = NYAB_HMU_absulute_mechanic
+		  power_type = NYAB_HMU_absulute_mechanic_power
+		  value = 10
+		}
+	}
+}
+#选举，候选人
+DD_election_every_new_ruler_effect = {
+	if = {
+		limit = {
+		  has_government_mechanic = NYAB_HMU_absulute_mechanic
+		}
+		add_government_power = {
+		  mechanic_type = NYAB_HMU_absulute_mechanic
+		  power_type = NYAB_HMU_absulute_mechanic_power
+		  value = -5
+		}
+	}
+}
+DD_election_adm_ruler_effect = {
+	DD_election_every_new_ruler_effect = yes
+	if = {
+		limit = {
+			has_government_attribute = diff_pai_get_bouns
+		}
+		add_ruler_modifier = {
+			name = DD_LOM_gov_republic_modifier
+			duration = -1
+		}
+		add_disaster_progress = {
+			value = -10
+			disaster = DD_LOM_republic_pai_angry_disater
+		}
+	}
+}
+DD_election_dip_ruler_effect = {
+	DD_election_every_new_ruler_effect = yes
+	if = {
+		limit = {
+			has_government_attribute = diff_pai_get_bouns
+		}
+		add_ruler_modifier = {
+			name = DD_LOM_gov_holy_modifier
+			duration = -1
+		}
+		add_disaster_progress = {
+			value = -10
+			disaster = DD_LOM_holy_pai_angry_disater
+		}
+	}
+}
+DD_election_mil_ruler_effect = {
+	DD_election_every_new_ruler_effect = yes
+	if = {
+		limit = {
+			has_government_attribute = diff_pai_get_bouns
+		}
+		add_ruler_modifier = {
+			name = DD_LOM_gov_empire_modifier
+			duration = -1
+		}
+		add_disaster_progress = {
+			value = -10
+			disaster = DD_LOM_empire_pai_angry_disater
+		}
+	}
+}
+DD_election_rng_ruler_effect = {
+	DD_election_every_new_ruler_effect = yes
+}
+
+DD_on_all_tech_taken_effect = {
+
+}
+DD_on_adm_tech_taken_effect = {
+	DD_on_all_tech_taken_effect = yes
+}
+DD_on_dip_tech_taken_effect = {
+	DD_on_all_tech_taken_effect = yes
+}
+DD_on_mil_tech_taken_effect = {
+	DD_on_all_tech_taken_effect = yes
+	if = {
+		limit = {
+			mil_tech = 7
+			has_country_modifier = DD_BOH_17a_modifier
+		}
+		clr_country_flag = DD_BOH_chelei_allowed_flag
+		remove_country_modifier = DD_BOH_17a_modifier
+	}
+}
+#州权力集中化 集权
+DD_on_centralized_state_effect = {
+	owner = {
+		if = {
+			limit = {
+				NOT = {
+					check_variable = {
+						which = centralized_state_times
+						value = 1
+					}
+				}
+			}
+			set_variable = {
+				which = centralized_state_times
+				value = 1
+			}
+		}
+		else = {
+			change_variable = {
+				which = centralized_state_times
+				value = 1
+			}
+		}
+	}
+}
+
+#接纳文化时
+DD_on_culture_promoted_effect = {
+	if = {
+		limit = {
+			has_government_attribute = accept_culture_2_unrest_nationlism
+		}
+		every_owned_province = {
+			limit = {
+				NOT = {
+					culture = ROOT
+				}
+			}
+			add_unrest = -2
+			add_nationalism = -5
+		}
+	}
+}
+#排斥文化时
+DD_on_culture_demoted_effect = {
+	if = {
+		limit = {
+			has_government_attribute = accept_culture_2_unrest_nationlism
+		}
+		every_owned_province = {
+			limit = {
+				NOT = {
+					culture = ROOT
+				}
+			}
+			add_unrest = 2
+			add_nationalism = 5
+		}
+	}
+}
+#焚掠省份
+DD_on_raze_effect = {
+	if = {
+		limit = {
+			owner = {
+				has_country_flag = DD_raze_prov_change_religion_flag
+			}
+		}
+		change_religion = owner
+	}
+}
+#连任皇帝
+DD_on_successive_emperor_effect = {
+	add_government_power = {
+		mechanic_type = DD_BOH_LUX_mechanic
+		power_type = DD_BOH_LUX_power
+		value = 10
+	}
+}
+#迁都
+DD_on_capital_moved_effect = {
+	if = {
+		limit = {
+			owner = {
+				has_country_flag = DD_colony_1a
+			}
+			OR = {
+				continent = north_america
+				continent = south_america
+				continent = new_world
+				region = australia_region
+			}
+		}
+		owner = {
+			DD_move_capital_to_new_world_effect = yes
+		}
+	}
+	if = {
+		limit = {
+			owner = {
+				has_country_flag = DD_move_capital_to_new_world_flag
+			}
+			NOT = {
+				OR = {
+					continent = north_america
+					continent = south_america
+					continent = new_world
+					region = australia_region
+				}
+			}
+		}
+		owner = {
+			set_country_flag = DD_colony_1a
+			set_country_flag = DD_colony_2a
+			clr_country_flag = DD_move_capital_to_new_world_flag
+			every_owned_province = {
+				remove_province_modifier = DD_move_capital_to_new_world_effect_modifier
+				if = {
+					limit = {
+						OR = {
+							continent = north_america
+							continent = south_america
+							continent = new_world
+							region = australia_region
+						}
+					}
+					add_province_modifier = {
+						name = DD_colony_2a_modifier
+						duration = -1
+					}
+				}
+			}
+		}
+	}
+}
+#招募雇佣兵
+DD_on_mercenary_recruited_effect = {
+	if = {
+		limit = {
+			NOT = {
+				FROM = { has_not_free_mercs_trait = yes }
+				is_not_free_merc_company = yes
+				OR = {
+					FROM = { NOT = { has_country_flag = oyo_cavalry_do_not_consume_ap } }
+					ROOT = { NOT = { mercenary_company = merc_oyo_cavalry } }
+				}
+			}
+			OR = {
+				mercenary_company = DD_LOM_investigation_agent
+				mercenary_company = DD_ML2_merc_1
+				mercenary_company = DD_ML2_merc_2
+				mercenary_company = DD_ML2_merc_3
+				mercenary_company = DD_ML2_merc_4
+				mercenary_company = DD_ML2_merc_5
+				mercenary_company = DD_ML2_merc_6
+				mercenary_company = DD_ML2_merc_7
+				mercenary_company = DD_ML2_merc_8
+				mercenary_company = DD_ML2_merc_9
+				mercenary_company = DD_ML2_merc_10
+			}
+		}
+		if = {
+			limit = {
+				FROM = {
+					OR = {
+						has_country_flag = fifty_percent_merc_army_professionalism_cost
+						has_country_modifier = pol_cheap_ap_mercs_modifier
+					}
+				}
+			}
+			FROM = { add_army_professionalism = 0.025 }
+		}
+		else = {
+			FROM = { add_army_professionalism = 0.05 }
+		}
+	}
+}

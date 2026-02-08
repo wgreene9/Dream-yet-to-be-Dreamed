@@ -1,0 +1,110 @@
+# For Government Reforms to identify properly influence and loyalty modifiers, remember to put disqualifying triggers before the has_reform
+
+estate_muslim = {
+	icon = 6
+	# If true, country will get estate
+	trigger = {
+		NOT = {
+			religion_group = muslim
+		}
+		NOT = {
+			has_country_flag = disable_estate_muslim
+		}
+		OR = {
+			has_government_attribute = enables_estate_muslim
+			has_country_flag = enable_estate_muslim
+		}
+		any_owned_province = {
+			NOT = {
+				religion_group = ROOT
+			}
+		}
+	}
+	other_religion_group_only = yes
+
+	province_independence_weight = {
+		factor = 1
+		modifier = {
+			factor = 0.1
+			NOT = {
+				religion_group = christian
+			}
+		}
+	}
+
+	# These scale with loyalty & power
+	country_modifier_happy = {
+		tolerance_of_heathens_capacity = 1
+		tolerance_heathen = 1
+	}
+	country_modifier_neutral = {
+		tolerance_heathen = 0.5
+	}	
+	country_modifier_angry = {
+		tolerance_of_heathens_capacity = -1
+		tolerance_heathen = -2
+		global_unrest = 2
+	}
+	land_ownership_modifier = {
+		estate_muslim_loyalty_modifier = 0.2
+	}
+
+	# Influence modifiers
+	base_influence = 0
+	influence_modifier = {
+		desc = EST_VAL_RELIGIOUS_MINORITY
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 5
+				NOT = { religion_group = christian }
+			}
+		}
+		influence = 10		
+	}
+	influence_modifier = {
+		desc = EST_VAL_RULED_BY_RELIGIOUS_MINORITY
+		trigger = {
+			NOT = { dominant_religion = ROOT }
+			any_owned_province = {
+				NOT = { religion_group = christian }
+			}
+		}
+		influence = 20
+	}
+
+	#
+	loyalty_modifier = {
+		desc = EST_VAL_HEATHEN_PEACE_LOYALTY
+		trigger = {
+			NOT = {
+				any_known_country = {
+					war_with = ROOT
+					NOT = { religion_group = ROOT }
+				}
+			}
+		}
+		loyalty = 10
+	}
+	privileges = {
+		DD_estate_muslim_landright
+		DD_estate_muslim_work_together
+		DD_estate_muslim_higher_tax
+		DD_estate_muslim_advisor
+	}
+
+	agendas = {
+		estate_dhimmi_develop_x
+		estate_dhimmi_build_temple_in_y
+		estate_dhimmi_build_university_in_y
+		estate_dhimmi_stop_converting_province_x
+		estate_dhimmi_increase_autonomy_in_province_x
+		estate_dhimmi_three_privileges
+		estate_dhimmi_relations_with_X
+		estate_dhimmi_hire_advisor
+		estate_dhimmi_fire_advisor
+	}
+
+	color = { 220 220 20 }
+	
+	influence_from_dev_modifier = 1.0
+}

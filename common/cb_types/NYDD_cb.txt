@@ -1,0 +1,326 @@
+
+
+cb_DD_eastern_holy_war = {
+	valid_for_subject = no
+	holy_war = yes
+	prerequisites = {
+		has_country_flag = DD_BOH_unlock_eastern_holy_war_cb_flag
+		OR = {
+			full_idea_group = religious_ideas
+			FROM = {
+				is_neighbor_of = ROOT
+			}
+		}
+		FROM = {
+			OR = {
+				religion_group = eastern_religion_group
+				religion_group = DD_confucianism_group
+			}
+		}
+	}
+
+	war_goal = cb_DD_eastern_holy_war_wg
+	ai_peace_desire = -25
+}
+cb_DD_brother_war = {
+	valid_for_subject = no
+	is_triggered_only = yes
+
+	war_goal = cb_DD_brother_war_wg
+	ai_peace_desire = -25
+}
+cb_FRA_recouquet_subject = {
+	valid_for_subject = no
+	is_triggered_only = yes
+
+	war_goal = cb_FRA_recouquet_subject_wg
+}
+cb_FRA_public_war_DD = {
+	valid_for_subject = no
+	is_triggered_only = yes
+
+	ai_peace_desire = -100
+	war_goal = cb_FRA_public_war_DD_wg
+}
+cb_FRA_italy_war1_DD = {
+	valid_for_subject = no
+
+	prerequisites = {
+		OR = {
+			has_country_flag = cb_FRA_italy_war1_DD_allow
+			has_country_flag = DD_FRA_italy_war_flag
+			has_country_flag = DD_FRA_italy_new_papal_flag
+		}
+		NOT = { has_country_flag = DD_FRA_allow_cb_FRA_hre_war3_DD }
+		NOT = { has_country_flag = DD_FRA_allow_cb_FRA_hre_war5_DD }
+		FROM = {
+			any_owned_province = {
+				region = italy_region
+			}
+		}
+	}
+	war_goal = cb_FRA_italy_war1_DD_wg
+}
+cb_FRA_italy_war2_DD = {
+	valid_for_subject = no
+
+	prerequisites = {
+		has_country_flag = DD_FRA_italy_dip_flag
+		NOT = { has_country_flag = DD_FRA_allow_cb_FRA_hre_war4_DD }
+		NOT = { has_country_flag = DD_FRA_allow_cb_FRA_hre_war5_DD }
+		FROM = {
+			any_owned_province = {
+				region = italy_region
+			}
+		}
+	}
+	war_goal = cb_FRA_italy_war2_DD_wg
+}
+cb_FRA_italy_war3_DD = {
+	valid_for_subject = no
+
+	prerequisites = {
+		has_country_flag = DD_FRA_allow_cb_FRA_hre_war3_DD
+		FROM = {
+			any_owned_province = {
+				region = italy_region
+			}
+		}
+	}
+	war_goal = cb_FRA_italy_war3_DD_wg
+}
+cb_FRA_italy_war4_DD = {
+	valid_for_subject = no
+
+	prerequisites = {
+		has_country_flag = DD_FRA_allow_cb_FRA_hre_war4_DD
+		FROM = {
+			any_owned_province = {
+				region = italy_region
+			}
+		}
+	}
+	war_goal = cb_FRA_italy_war4_DD_wg
+}
+cb_FRA_italy_war5_DD = {
+	valid_for_subject = no
+
+	prerequisites = {
+		has_country_flag = DD_FRA_allow_cb_FRA_hre_war5_DD
+		FROM = {
+			any_owned_province = {
+				region = italy_region
+			}
+		}
+	}
+	war_goal = cb_FRA_italy_war5_DD_wg
+}
+cb_FRA_hre_war_DD = {
+	valid_for_subject = no
+
+	prerequisites = {
+		has_country_flag = DD_FRA_allow_cb_FRA_hre_war_DD
+		FROM = {
+			is_part_of_hre = yes
+		}
+	}
+	war_goal = cb_FRA_hre_war_DD_wg
+}
+cb_FRA_hre_war2_DD = {
+	valid_for_subject = no
+
+	prerequisites = {
+		has_country_flag = DD_FRA_allow_cb_FRA_hre_war2_DD
+		FROM = {
+			is_part_of_hre = yes
+		}
+	}
+	war_goal = cb_FRA_hre_war2_DD_wg
+}
+
+cb_great_conqust_DD = {
+	valid_for_subject = no
+	is_triggered_only = yes
+	prerequisites = {
+
+	}
+	ai_peace_desire = -100
+	war_goal = cb_great_conqust_wg
+}
+cb_DD_ARA_falanke = { #法兰克征服
+	prerequisites = {
+		OR = {
+			AND = {
+				mission_completed = DD_SP7_lading_ex_3_6
+				FROM = {
+					OR = {
+						is_part_of_hre = yes
+						capital_scope = {
+							region = north_german_region
+						}
+						capital_scope = {
+							region = south_german_region
+						}
+					}
+				}
+			}
+			AND = {
+				mission_completed = DD_SP7_lading_ex_3_11
+				FROM = {
+					capital_scope = {
+						OR = {
+							superregion = europe_superregion
+							superregion = eastern_europe_superregion
+						}
+					}
+				}
+			}
+			AND = {
+				mission_completed = DD_SP7_lading_ex_3_16
+			}
+		}
+	}
+
+	war_goal = cb_DD_ARA_falanke_wg
+}
+cb_ARA_conqust_ASU = {
+	valid_for_subject = no
+
+	prerequisites = {
+		has_country_flag = allow_cb_ARA_conqust_ASU
+		FROM = {
+			OR = {
+				tag = ASU
+				tag = CAS
+				tag = GAL
+				tag = LON
+			}
+		}
+	}
+
+	war_goal = cb_ARA_conqust_ASU_wg
+}
+
+
+cb_reconquest = {
+	valid_for_subject = no
+
+	prerequisites = {
+		has_country_flag = ab_reconquest_ability
+		current_age = age_of_discovery
+		capital_scope = {
+			region = iberia_region
+		}
+		FROM = {
+			is_neighbor_of = ROOT
+			capital_scope = {
+				region = iberia_region
+			}
+		}
+	}
+
+	war_goal = cb_reconquest_wg
+}
+
+cb_MOR_holy_war = {
+	valid_for_subject = no
+
+	prerequisites = {
+		has_country_flag = allow_cb_MOR_holy_war
+		FROM = {
+			NOT = {
+				religion = ROOT
+			}
+			OR = {
+				is_neighbor_of = ROOT
+				cb_on_religious_enemies = yes
+			}
+		}
+	}
+
+	war_goal = cb_MOR_holy_war_wg
+}
+cb_LON_stop_the_sun = {
+	valid_for_subject = no
+
+	prerequisites = {
+		has_country_flag = allow_cb_LON_stop_the_sun
+		FROM = {
+			religion_group = christian
+			any_owned_province = {
+				region = maghreb_region
+			}
+		}
+	}
+
+	war_goal = cb_LON_stop_the_sun_wg
+}
+
+cb_claim_personal_union = {
+	valid_for_subject = no
+	is_triggered_only = yes
+
+	war_goal = cb_claim_personal_union_wg
+}
+
+cb_civil_war_triggered_DD = {
+	valid_for_subject = no
+	is_triggered_only = yes
+	prerequisites = {
+
+	}
+	ai_peace_desire = -1000
+	war_goal = cb_civil_war_triggered_DD_wargoal
+}
+cb_DD_pirate_raid = {
+	valid_for_subject = no
+	is_triggered_only = yes
+	war_goal = DD_raid_war
+}
+cb_DD_return_home = {
+	valid_for_subject = no
+
+	prerequisites = {
+		has_country_flag = DD_allow_cb_DD_return_home_flag
+		OR = {
+			FROM = {
+				NOT = {
+					culture_group = british
+				}
+				NOT = {
+					culture_group = gaelic
+				}
+				any_owned_province = {
+					region = british_isles_region
+				}
+			}
+		}
+	}
+	war_goal = DD_return_home_wg
+}
+cb_untie_france_DD = {
+	valid_for_subject = no
+
+	prerequisites = {
+		has_global_flag = DD_FRA_untie_war_flag
+		OR = {
+			AND = {
+				capital_scope = {
+					region = france_region
+				}
+				culture_group = french
+			}
+			has_country_flag = DD_ARA.64.a.flag
+		}
+		FROM = {
+			NOT = {
+				is_subject_of = ROOT
+			}
+			any_owned_province = {
+				region = france_region
+			}
+		}
+	}
+
+	war_goal = cb_untie_france_DD_wargoal
+}

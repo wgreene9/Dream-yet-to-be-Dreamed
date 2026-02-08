@@ -1,0 +1,259 @@
+DD_FRA_war_mechanic = {
+	alert_icon_gfx = GFX_alerticons_government_mechanics
+	alert_icon_index = 13
+	available = {
+		#has_dlc = "Domination"
+	}
+
+	powers = {
+		DD_FRA_war_power = {
+			gui = DD_FRA_war_gui
+			min = 0
+			max = 100
+			#monarch_power = MIL
+			base_monthly_growth = -0.1
+			show_before_interactions = yes
+			scaled_modifier = {
+				modifier = {
+					global_manpower_modifier = 0.4
+					land_maintenance_modifier = -0.4
+					morale_damage_received = -0.2
+					war_taxes_cost_modifier = -1
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_modifier = DD_FRA_66a_modifier
+				}
+				modifier = {
+					global_manpower_modifier = -0.2
+					land_maintenance_modifier = 0.2
+					morale_damage_received = 0.1
+					war_taxes_cost_modifier = 0.5
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+
+				}
+				modifier = {
+					war_exhaustion = 0.2
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				modifier = {
+					war_exhaustion = -0.1
+				}
+				trigger = {
+					mission_completed = NYDD_FRA_war_never_change
+				}
+				start_value = 0
+				end_value = 100
+			}
+			reverse_scaled_modifier = {
+				modifier = {
+					years_of_nationalism = -10
+				}
+				trigger = {
+					has_country_modifier = DD_FRA_37c_modifier1
+				}
+				start_value = 0
+				end_value = 100
+			}
+			#ai 保护，防止自爆
+			range_modifier = {
+				trigger = {
+					ai = yes
+					has_government_power = {
+						mechanic_type = DD_FRA_war_mechanic
+						power_type = DD_FRA_war_power
+						value = 90
+					}
+				}
+				modifier = {
+					monthly_DD_FRA_war_power = -1
+				}
+				start_value = 0
+				end_value = 100
+			}
+			#ai 保护，防止自爆
+			range_modifier = {
+				trigger = {
+					ai = yes
+					NOT = {
+						has_government_power = {
+							mechanic_type = DD_FRA_war_mechanic
+							power_type = DD_FRA_war_power
+							value = 10
+						}
+					}
+				}
+				modifier = {
+					monthly_DD_FRA_war_power = 1
+				}
+				start_value = 0
+				end_value = 100
+			}
+			on_max_reached = {
+				country_event = {
+					id = DD_FRA.66
+				}
+			}
+			on_min_reached = {
+				country_event = {
+					id = DD_FRA.67
+				}
+			}
+		}
+
+	}
+	interactions = {
+		reduce_DD_FRA_war_power = {
+			gui = DD_FRA_war_gui_1
+			#cost_type = DD_FRA_war_power
+			icon = GFX_prussian_militarization_rewrite_military_manual
+			center = no
+			trigger = {
+				ai = no
+				if = {
+					limit = {
+						mission_completed = NYDD_FRA_education
+					}
+					adm_power_cost = 25
+				}
+				else = {
+					adm_power_cost = 50
+				}
+				has_government_power = {
+					mechanic_type = DD_FRA_war_mechanic
+					power_type = DD_FRA_war_power
+					value = 5
+				}
+			}
+			effect = {
+				custom_tooltip = reduce_DD_FRA_war_power_tt
+				if = {
+					limit = {
+						mission_completed = NYDD_FRA_education
+					}
+					adm_power_cost = 25
+				}
+				else = {
+					adm_power_cost = 50
+				}
+				custom_tooltip = " "
+				add_government_power = {
+					mechanic_type = DD_FRA_war_mechanic
+					power_type = DD_FRA_war_power
+					value = -5
+				}
+				if = {
+					limit = {
+						mission_completed = NYDD_FRA_war_never_change
+					}
+					custom_tooltip = NYDD_FRA_war_never_change_due_to
+					if = {
+						limit = {
+							NOT = { has_country_modifier = reduce_DD_FRA_war_power_modifier }
+						}
+						add_country_modifier = {
+							name = reduce_DD_FRA_war_power_modifier
+							duration = 3650
+						}
+					}
+					else = {
+						custom_tooltip = NYDD_FRA_war_never_change_due_to_reduce
+						hidden_effect = {
+							extend_country_modifier = {
+								name = reduce_DD_FRA_war_power_modifier
+								duration = 3650
+							}
+						}
+					}
+				}
+			}
+			cooldown_years = 0
+			ai_chance = {
+				factor = 0
+			}
+		}
+		boost_DD_FRA_war_power = {
+			gui = DD_FRA_war_gui_3
+			#cost_type = DD_FRA_war_power
+			icon = GFX_militarization_increase_button
+			center = no
+			trigger = {
+				ai = no
+				if = {
+					limit = {
+						mission_completed = NYDD_FRA_education
+					}
+					mil_power_cost = 25
+				}
+				else = {
+					mil_power_cost = 50
+				}
+				NOT = {
+					has_government_power = {
+						mechanic_type = DD_FRA_war_mechanic
+						power_type = DD_FRA_war_power
+						value = 95
+					}
+				}
+			}
+			effect = {
+				custom_tooltip = boost_DD_FRA_war_power_tt
+				if = {
+					limit = {
+						mission_completed = NYDD_FRA_education
+					}
+					mil_power_cost = 25
+				}
+				else = {
+					mil_power_cost = 50
+				}
+				custom_tooltip = " "
+				add_government_power = {
+					mechanic_type = DD_FRA_war_mechanic
+					power_type = DD_FRA_war_power
+					value = 5
+				}
+				custom_tooltip = " "
+				if = {
+					limit = {
+						mission_completed = NYDD_FRA_war_never_change
+					}
+					custom_tooltip = NYDD_FRA_war_never_change_due_to
+					if = {
+						limit = {
+							NOT = { has_country_modifier = boost_DD_FRA_war_power_modifier }
+						}
+						add_country_modifier = {
+							name = boost_DD_FRA_war_power_modifier
+							duration = 3650
+						}
+					}
+					else = {
+						custom_tooltip = NYDD_FRA_war_never_change_due_to_boost
+						hidden_effect = {
+							extend_country_modifier = {
+								name = boost_DD_FRA_war_power_modifier
+								duration = 3650
+							}
+						}
+					}
+				}
+			}
+			cooldown_years = 0
+			ai_chance = {
+				factor = 0
+			}
+		}
+	}
+}

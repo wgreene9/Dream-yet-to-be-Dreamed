@@ -1,0 +1,1449 @@
+NYDD_ML2_mission_1 = {
+	slot = 1
+	generic = no
+	potential = {
+		OR = {
+			tag = ML2
+			was_tag = ML2
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_ML2_union_of_island = {
+		icon = mission_claim_the_canaries
+		position = 2
+		required_missions = {
+			NYDD_ML2_disater
+		}
+		trigger = {
+			baleares_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			area = baleares_area
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+
+			333 = {
+				add_province_modifier = {
+					name = NYDD_ML2_union_of_island_modifier2
+					duration = -1
+				}
+			}
+			4559 = {
+				add_province_modifier = {
+					name = NYDD_ML2_union_of_island_modifier2
+					duration = -1
+				}
+			}
+			baleares_area = {
+				add_local_autonomy = -25
+			}
+		}
+	}
+	NYDD_ML2_no_way_escape = {
+		icon = mission_raid_the_berbers
+		position = 3
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_ML2_no_way_escape_ttt
+				check_variable = {
+					which = num_of_raided_coasts
+					value = 50
+				}
+			}
+		}
+		required_missions = {
+			NYDD_ML2_union_of_island
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_ML2_no_way_escape_modifier
+				duration = 9125
+			}
+			custom_tooltip = NYDD_ML2_no_way_escape_tt
+		}
+	}
+	NYDD_ML2_wolf_on_sea = {
+		icon = mission_raid_christian_trade
+		position = 5
+		trigger = {
+			has_flagship = yes
+			navy_size = 40
+			OR = {
+				num_of_heavy_ship = 10
+				num_of_light_ship = 25
+				num_of_galley = 20
+			}
+			num_of_subjects = 4
+		}
+		required_missions = {
+			NYDD_ML2_no_way_escape
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_ML2_wolf_on_sea_modifier
+				duration = -1
+			}
+			custom_tooltip = NYDD_ML2_wolf_on_sea_tt
+			set_country_flag = DD_allow_vassel_to_pirate_flag
+		}
+	}
+	NYDD_ML2_varange_adventure = {
+		icon = mission_longships
+		position = 7
+		trigger = {
+			num_of_light_ship = 30
+			486 = {
+				OR = {
+					privateer_power = {
+						share = 25
+						country = ROOT
+					}
+					trade_share = {
+						country = ROOT
+						share = 25
+					}
+				}
+			}
+		}
+		required_missions = {
+			NYDD_ML2_never_imagine
+		}
+		provinces_to_highlight = {
+			province_id = 486
+		}
+		effect = {
+			custom_tooltip = NYDD_ML2_varange_adventure_tt
+			add_country_modifier = {
+				name = NYDD_ML2_varange_adventure_modifier
+				duration = -1
+			}
+		}
+	}
+}
+NYDD_ML2_mission_2 = {
+	slot = 2
+	generic = no
+	potential = {
+		OR = {
+			tag = ML2
+			was_tag = ML2
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_ML2_disater = {
+		icon = mission_pirate_flag
+		position = 1
+		trigger = {
+			OR = {
+				navy_size_percentage = 0.9
+				army_size_percentage = 0.9
+			}
+			OR = {
+				220 = {
+					privateer_power = {
+						share = 5
+						country = ROOT
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = NYDD_ML1_control_sea_ttt
+					check_variable = {
+						which = num_of_raided_coasts
+						value = 5
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 220
+		}
+		effect = {
+			capital_scope = {
+				add_unit_construction = {
+					type = heavy_ship
+					cost = 0
+					speed = 0.5
+				}
+			}
+			custom_tooltip = " "
+			baleares_area = {
+				add_permanent_claim = ROOT
+			}
+			corsica_sardinia_area = {
+				add_permanent_claim = ROOT
+			}
+			sicily_area = {
+				add_permanent_claim = ROOT
+			}
+			western_sicily_area = {
+				add_permanent_claim = ROOT
+			}
+			macaronesia_area = {
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+	NYDD_ML2_lonely = {
+		icon = mission_modernized_vikings
+		position = 2
+		trigger = {
+			OR = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					value = 4
+					religion = ROOT
+				}
+				any_country = {
+					religion = ROOT
+					has_opinion = {
+						who = ROOT
+						value = 100
+					}
+				}
+			}
+		}
+		required_missions = {
+			NYDD_ML2_disater
+		}
+		provinces_to_highlight = {
+			owner = {
+				NOT = {
+					tag = ROOT
+				}
+				religion = ROOT
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_ML2_union_of_island_modifier
+				duration = -1
+			}
+			create_explorer = {
+				tradition = 0
+			}
+			custom_tooltip = " "
+			if = {
+				limit = {
+					num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+						value = 4
+						religion = ROOT
+					}
+				}
+				TT_NYDD_complete_by_cover_religion_tt_yes = yes
+				add_country_modifier = {
+					name = NYDD_ML2_lonely_modifier2
+					duration = 7300
+				}
+			}
+			else = {
+				TT_NYDD_complete_by_cover_religion_tt_no = yes
+				tooltip = {
+					add_country_modifier = {
+						name = NYDD_ML2_lonely_modifier2
+						duration = 7300
+					}
+				}
+			}
+			if = {
+				limit = {
+					any_country = {
+						religion = ROOT
+						has_opinion = {
+							who = ROOT
+							value = 100
+						}
+					}
+				}
+				TT_NYDD_complete_by_dip_tt_yes = yes
+				add_country_modifier = {
+					name = NYDD_ML2_lonely_modifier
+					duration = 7300
+				}
+			}
+			else = {
+				TT_NYDD_complete_by_dip_tt_no = yes
+				tooltip = {
+					add_country_modifier = {
+						name = NYDD_ML2_lonely_modifier
+						duration = 7300
+					}
+				}
+			}
+		}
+	}
+	NYDD_ML2_new_home = {
+		icon = mission_north_sea_empire
+		position = 4
+		trigger = {
+			baleares_area = {
+				type = all
+				owned_by = ROOT
+				is_state_core = ROOT
+				NOT = {
+					unrest = 1
+				}
+				NOT = {
+					local_autonomy_above_min = 10
+				}
+			}
+		}
+		required_missions = {
+			NYDD_ML2_lonely
+		}
+		provinces_to_highlight = {
+			area = baleares_area
+			OR = {
+				NOT = {
+					owned_by = ROOT
+				}
+				NOT = {
+					is_state_core = ROOT
+				}
+				unrest = 1
+				local_autonomy_above_min = 10
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_ML2.6
+			}
+		}
+	}
+	NYDD_ML2_never_imagine = {
+		icon = mission_northumberland_coast
+		position = 6
+		trigger = {
+			num_of_explorers = 1
+			carribeans_region = {
+				has_discovered = ROOT
+			}
+		}
+		required_missions = {
+			NYDD_ML2_voyage
+		}
+		provinces_to_highlight = {
+			region = carribeans_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			custom_tooltip = NYDD_ML2_uncharted_island_tt
+			add_country_modifier = {
+				name = NYDD_ML2_uncharted_island_modifier
+				duration = 9125
+			}
+		}
+	}
+	NYDD_ML2_uncharted_island = {
+		icon = mission_rb_conquer_the_isles
+		position = 7
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 5
+				is_city = yes
+				region = carribeans_region
+			}
+		}
+		required_missions = {
+			NYDD_ML2_never_imagine
+		}
+		provinces_to_highlight = {
+			region = carribeans_region
+			has_discovered = ROOT
+			OR = {
+				NOT = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				is_city = no
+			}
+		}
+		effect = {
+			custom_tooltip = NYDD_ML2_uncharted_island_tt
+			carribeans_region = {
+				limit = {
+					owned_by = ROOT
+				}
+				add_province_modifier = {
+					name = NYDD_ML2_uncharted_island_modifier2
+					duration = -1
+				}
+			}
+			TT_NYDD_modifier_affect_future_province_tt = yes
+		}
+	}
+	NYDD_ML2_a_thief_end = {
+		icon = mission_rb_take_gibraltar
+		position = 8
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 5
+				is_city = yes
+				OR = {
+					province_id = 486
+					province_id = 487
+					province_id = 488
+					province_id = 489
+					province_id = 492
+					province_id = 482
+					province_id = 491
+				}
+			}
+		}
+		required_missions = {
+			NYDD_ML2_varange_adventure
+			NYDD_ML2_uncharted_island
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 486
+				province_id = 487
+				province_id = 488
+				province_id = 489
+				province_id = 492
+				province_id = 482
+				province_id = 491
+			}
+			OR = {
+				NOT = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				is_city = no
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_ML2.7
+			}
+			custom_tooltip = " "
+			NYDD_ML2_a_thief_end = yes
+		}
+	}
+}
+NYDD_ML2_mission_3 = {
+	slot = 3
+	generic = no
+	potential = {
+		OR = {
+			tag = ML2
+			was_tag = ML2
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+
+	NYDD_ML2_build_treasury = {
+		icon = mission_high_income
+		position = 2
+		trigger = {
+			has_adm_advisor = yes
+			calc_true_if = {
+				amount = 3
+				desc = NYDD_ML2_build_treasury_ttt
+				all_province = {
+					has_active_triggered_province_modifier = DD_ML2_pirate_den_modifier_trigger
+				}
+			}
+		}
+		required_missions = {
+			NYDD_ML2_disater
+			NYDD_ML2_old_puzzle
+		}
+		provinces_to_highlight = {
+			province_has_center_of_trade_of_level = 1
+			NOT = {
+				owned_by = ROOT
+			}
+			NOT = {
+				has_active_triggered_province_modifier = DD_ML2_pirate_den_modifier_trigger
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_ML2_build_treasury_modifier
+				duration = 9125
+			}
+			custom_tooltip = NYDD_ML2_build_treasury_tt
+			set_country_flag = DD_ML2_merc_flag_1
+			hidden_effect = {
+				set_variable = {
+					which = ml2_maybe_merc
+					value = 0
+				}
+			}
+		}
+	}
+	NYDD_ML2_full_of_treasure = {
+		icon = mission_war_chest
+		position = 3
+		trigger = {
+			treasury = 1000
+			calc_true_if = {
+				amount = 10
+				desc = NYDD_ML2_build_treasury_ttt
+				all_province = {
+					has_active_triggered_province_modifier = DD_ML2_pirate_den_modifier_trigger
+				}
+			}
+		}
+		required_missions = {
+			NYDD_ML2_build_treasury
+		}
+		effect = {
+			custom_tooltip = NYDD_ML2_full_of_treasure_tt
+			add_country_modifier = {
+				name = NYDD_ML2_full_of_treasure_modifier
+				duration = 9125
+			}
+		}
+	}
+	NYDD_ML2_all_your_treasure_belong_to_us = {
+		icon = mission_rb_inland_india
+		position = 4
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_ML2_all_your_treasure_belong_to_us_ttt2
+				check_variable = {
+					ml2_total_income_from_den = 10000
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = NYDD_ML2_all_your_treasure_belong_to_us_ttt
+				check_variable = {
+					which = num_of_raided_coasts
+					value = 100
+				}
+			}
+			151 = {
+				OR = {
+					country_or_non_sovereign_subject_holds = ROOT
+					custom_trigger_tooltip = {
+						tooltip = NYDD_ML2_from_isle_to_isle_ttt
+						has_province_flag = DD_ML2_has_raid_flag
+					}
+				}
+			}
+			118 = {
+				OR = {
+					country_or_non_sovereign_subject_holds = ROOT
+					custom_trigger_tooltip = {
+						tooltip = NYDD_ML2_from_isle_to_isle_ttt
+						has_province_flag = DD_ML2_has_raid_flag
+					}
+				}
+			}
+			baleares_area = {
+				type = all
+				owned_by = ROOT
+			}
+		}
+		required_missions = {
+			NYDD_ML2_full_of_treasure
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 118
+				province_id = 151
+			}
+			NOT = {
+				AND = {
+					country_or_non_sovereign_subject_holds = ROOT
+					has_province_flag = DD_ML2_has_raid_flag
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = NYDD_ML2_all_your_treasure_belong_to_us_tt
+			country_event = {
+				id = DD_ML2.11
+			}
+			custom_tooltip = " "
+			baleares_area = {
+				center_of_trade = 1
+			}
+		}
+	}
+	NYDD_ML2_voyage = {
+		icon = mission_exploration
+		position = 5
+		trigger = {
+			#num_of_explorers = 1
+			# 1293 = {
+			# 	custom_trigger_tooltip = {
+			# 		tooltip = NYDD_ML2_voyage_ttt1
+			# 		num_of_units_in_province = {
+			# 			amount = 10
+			# 			type = light_ship
+			# 		}
+			# 	}
+			# }
+			# 1293 = {
+			# 	custom_trigger_tooltip = {
+			# 		tooltip = NYDD_ML2_voyage_ttt2
+			# 		num_of_units_in_province = {
+			# 			amount = 5
+			# 			type = heavy_ship
+			# 		}
+			# 	}
+			# }
+			num_of_heavy_ship = 5
+			num_of_transport = 20
+			1293 = {
+				has_ruler_leader_from = ROOT
+			}
+		}
+		required_missions = {
+			NYDD_ML2_new_home
+			NYDD_ML2_oh_captain_my_captain
+		}
+		provinces_to_highlight = {
+			province_id = 1293
+		}
+		effect = {
+			country_event = {
+				id = DD_ML2.8
+			}
+		}
+	}
+	NYDD_ML2_infamous = {
+		icon = mission_explore_the_world
+		position = 7
+		trigger = {
+			has_government_power = {
+				mechanic_type = DD_ML2_infarmy_mechanic
+				power_type = DD_ML2_infarmy_power
+				value = 50
+			}
+			japan_region = {
+				custom_trigger_tooltip = {
+					tooltip = NYDD_ML2_from_isle_to_isle_ttt
+					has_province_flag = DD_ML2_has_raid_flag
+				}
+			}
+			china_superregion = {
+				custom_trigger_tooltip = {
+					tooltip = NYDD_ML2_from_isle_to_isle_ttt
+					has_province_flag = DD_ML2_has_raid_flag
+				}
+			}
+			east_indies_superregion = {
+				custom_trigger_tooltip = {
+					tooltip = NYDD_ML2_from_isle_to_isle_ttt
+					has_province_flag = DD_ML2_has_raid_flag
+				}
+			}
+			india_superregion = {
+				custom_trigger_tooltip = {
+					tooltip = NYDD_ML2_from_isle_to_isle_ttt
+					has_province_flag = DD_ML2_has_raid_flag
+				}
+			}
+		}
+		required_missions = {
+			NYDD_ML2_voyage
+		}
+		provinces_to_highlight = {
+			OR = {
+				AND = {
+					region = japan_region
+					NOT = {
+						japan_region = {
+							has_province_flag = DD_ML2_has_raid_flag
+						}
+					}
+				}
+				AND = {
+					superregion = china_superregion
+					NOT = {
+						china_superregion = {
+							has_province_flag = DD_ML2_has_raid_flag
+						}
+					}
+				}
+				AND = {
+					superregion = east_indies_superregion
+					NOT = {
+						east_indies_superregion = {
+							has_province_flag = DD_ML2_has_raid_flag
+						}
+					}
+				}
+				AND = {
+					superregion = india_superregion
+					NOT = {
+						india_superregion = {
+							has_province_flag = DD_ML2_has_raid_flag
+						}
+					}
+				}
+			}
+		}
+		effect = {
+			DD_halve_hegemony_effect = yes
+			add_country_modifier = {
+				name = NYDD_ML2_infamous_modifier
+				duration = -1
+			}
+			add_power_projection = {
+				type = mission_rewards_power_projection
+				amount = 50
+			}
+		}
+	}
+	NYDD_ML2_legend_never_die = {
+		icon = mission_norse_faith
+		position = 9
+		trigger = {
+			mission_completed = NYDD_ML2_wolf_on_sea
+			mission_completed = NYDD_ML2_all_your_treasure_belong_to_us
+			mission_completed = NYDD_ML2_glory_inheritance
+			is_hegemon = yes
+			OR = {
+				in_golden_age = yes
+				has_had_golden_age = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = NYDD_ML2_legend_never_die_ttt
+				NOT = {
+					any_country = {
+						navy_size = ROOT
+					}
+				}
+			}
+		}
+		required_missions = {
+			NYDD_ML2_a_thief_end
+			NYDD_ML2_infamous
+			NYDD_ML2_sacrifice_the_weak
+		}
+		provinces_to_highlight = {
+			owner = {
+				NOT = {
+					tag = ROOT
+				}
+				navy_size = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_ML2.10
+			}
+			custom_tooltip = " "
+			custom_tooltip = NYDD_ML2_legend_never_die_tt
+			set_global_flag = DD_fear_sea_flag
+		}
+	}
+}
+NYDD_ML2_mission_4 = {
+	slot = 4
+	generic = no
+	potential = {
+		OR = {
+			tag = ML2
+			was_tag = ML2
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_ML2_old_puzzle = {
+		icon = mission_eric_the_pirate
+		position = 1
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_ML2_old_puzzle_ttt
+				always = no
+			}
+		}
+		required_missions = {
+
+		}
+		effect = {
+			add_republican_tradition = 10
+		}
+	}
+	NYDD_ML2_no_more_old_way = {
+		icon = mission_pirate_fleet
+		position = 2
+		trigger = {
+			220 = {
+				OR = {
+					trade_share = {
+						country = ROOT
+						share = 20
+					}
+					privateer_power = {
+						share = 15
+						country = ROOT
+					}
+					is_strongest_trade_power = ROOT
+				}
+			}
+			224 = {
+				OR = {
+					trade_share = {
+						country = ROOT
+						share = 20
+					}
+					privateer_power = {
+						share = 15
+						country = ROOT
+					}
+					is_strongest_trade_power = ROOT
+				}
+			}
+
+		}
+		required_missions = {
+			NYDD_ML2_old_puzzle
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 220
+				province_id = 224
+			}
+			NOT = {
+				AND = {
+					OR = {
+						trade_share = {
+							country = ROOT
+							share = 20
+						}
+						privateer_power = {
+							share = 15
+							country = ROOT
+						}
+						is_strongest_trade_power = ROOT
+					}
+				}
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_ML2_no_more_old_way_modifier
+				duration = 9125
+			}
+			custom_tooltip = NYDD_ML1_control_sea_tt
+			set_country_flag = DD_allow_make_raid_cb_flag
+			if = {
+				limit = {
+					ruler_has_personality = reaver_personality
+				}
+				remove_ruler_personality = reaver_personality
+				add_ruler_personality = legendary_pirate_personality
+			}
+		}
+	}
+	NYDD_ML2_oh_captain_my_captain = {
+		icon = mission_eric_the_pirate
+		position = 4
+		trigger = {
+			OR = {
+				ruler_has_personality = legendary_pirate_personality
+				ruler_age = 60
+				AND = {
+					adm = 4
+					dip = 4
+					mil = 4
+				}
+			}
+		}
+		required_missions = {
+			NYDD_ML2_no_more_old_way
+		}
+		effect = {
+			custom_tooltip = NYDD_ML2_oh_captain_my_captain_tt
+			add_country_modifier = {
+				name = NYDD_ML2_oh_captain_my_captain_modifier
+				duration = -1
+			}
+			if = {
+				limit = {
+					ruler_has_personality = babbling_buffoon_personality
+				}
+				remove_ruler_personality = babbling_buffoon_personality
+				add_ruler_personality = fierce_negotiator_personality
+			}
+			if = {
+				limit = {
+					ruler_has_personality = embezzler_personality
+				}
+				remove_ruler_personality = embezzler_personality
+				add_ruler_personality = conqueror_personality
+			}
+		}
+	}
+	NYDD_ML2_far_away_from_home = {
+		icon = mission_corsairs_of_the_north_sea
+		position = 6
+		trigger = {
+			denmark_area = {
+				type = all
+				OR = {
+					country_or_non_sovereign_subject_holds = ROOT
+					custom_trigger_tooltip = {
+						tooltip = NYDD_ML2_from_isle_to_isle_ttt
+						has_province_flag = DD_ML2_has_raid_flag
+					}
+				}
+			}
+			jutland_area = {
+				type = all
+				OR = {
+					country_or_non_sovereign_subject_holds = ROOT
+					custom_trigger_tooltip = {
+						tooltip = NYDD_ML2_from_isle_to_isle_ttt
+						has_province_flag = DD_ML2_has_raid_flag
+					}
+				}
+			}
+		}
+		required_missions = {
+			NYDD_ML2_voyage
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = denmark_area
+				area = jutland_area
+			}
+			NOT = {
+				AND = {
+					OR = {
+						country_or_non_sovereign_subject_holds = ROOT
+						custom_trigger_tooltip = {
+							tooltip = NYDD_ML2_from_isle_to_isle_ttt
+							has_province_flag = DD_ML2_has_raid_flag
+						}
+					}
+				}
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					12 = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+				}
+				12 = {
+					add_province_modifier = {
+						name = NYDD_ML2_pirate_home_modifier
+						duration = -1
+					}
+				}
+			}
+			else = {
+				12 = {
+					DD_ML2_level_up_den_effect = yes
+					hidden_effect = {
+						add_province_triggered_modifier = DD_ML2_pirate_den_modifier_trigger
+					}
+				}
+			}
+			12 = {
+				add_trade_modifier = {
+					who = ROOT
+					duration = -1
+					power = 50
+					key = NYDD_ML2_far_away_from_home_title
+				}
+			}
+			custom_tooltip = NYDD_ML2_far_away_from_home_tt
+			hidden_effect = {
+				scandinavia_region = {
+					limit = {
+						has_port = yes
+					}
+					add_permanent_claim = ROOT
+				}
+			}
+		}
+	}
+	NYDD_ML2_exile_salute_you = {
+		icon = mission_sea_battles
+		position = 7
+		trigger = {
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = NYDD_ML2_exile_salute_you_ttt
+					any_war_enemy_country = {
+						capital_scope = {
+							region = scandinavia_region
+						}
+						num_of_cities = 10
+						ROOT = {
+							war_score_against = {
+								who = PREV
+								value = 90
+							}
+						}
+					}
+				}
+				calc_true_if = {
+					amount = 15
+					scandinavia_region = {
+						type = all
+						OR = {
+							country_or_non_sovereign_subject_holds = ROOT
+							custom_trigger_tooltip = {
+								tooltip = NYDD_ML2_from_isle_to_isle_ttt
+								has_province_flag = DD_ML2_has_raid_flag
+							}
+						}
+					}
+				}
+			}
+		}
+		required_missions = {
+			NYDD_ML2_far_away_from_home
+		}
+		provinces_to_highlight = {
+			region = scandinavia_region
+			NOT = {
+				AND = {
+					country_or_non_sovereign_subject_holds = ROOT
+					custom_trigger_tooltip = {
+						tooltip = NYDD_ML2_from_isle_to_isle_ttt
+						has_province_flag = DD_ML2_has_raid_flag
+					}
+				}
+			}
+
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_ML2_exile_salute_you_modifier
+				duration = -1
+			}
+			if = {
+				limit = {
+					any_war_enemy_country = {
+						capital_scope = {
+							region = scandinavia_region
+						}
+						num_of_cities = 10
+						ROOT = {
+							war_score_against = {
+								who = PREV
+								value = 90
+							}
+						}
+					}
+				}
+				TT_NYDD_complete_by_war_tt_yes = yes
+				custom_tooltip = NYDD_ML2_exile_salute_you_tt
+				hidden_effect = {
+					every_war_enemy_country = {
+						limit = {
+							capital_scope = {
+								region = scandinavia_region
+							}
+							num_of_cities = 10
+							ROOT = {
+								war_score_against = {
+									who = PREV
+									value = 90
+								}
+							}
+						}
+						every_owned_province = {
+							limit = {
+								controlled_by = root
+								development = 4
+							}
+							add_devastation = 25
+							if = {
+								limit = {
+									base_tax = 2
+								}
+								add_base_tax = -1
+								root = {
+									add_adm_power = 10
+									add_treasury = 10
+								}
+							}
+							if = {
+								limit = {
+									base_production = 2
+								}
+								add_base_production = -1
+								root = {
+									add_dip_power = 10
+									add_treasury = 10
+								}
+							}
+							if = {
+								limit = {
+									base_manpower = 2
+								}
+								add_base_manpower = -1
+								root = {
+									add_mil_power = 10
+									add_treasury = 10
+								}
+							}
+							ROOT = {
+								add_government_power = {
+									mechanic_type = DD_ML2_infarmy_mechanic
+									power_type = DD_ML2_infarmy_power
+									value = 0.5
+								}
+							}
+						}
+					}
+				}
+			}
+			else = {
+				TT_NYDD_complete_by_war_tt_no = yes
+				custom_tooltip = NYDD_ML2_exile_salute_you_tt
+			}
+			if = {
+				limit = {
+					calc_true_if = {
+						amount = 15
+						scandinavia_region = {
+							type = all
+							OR = {
+								country_or_non_sovereign_subject_holds = ROOT
+								custom_trigger_tooltip = {
+									tooltip = NYDD_ML2_from_isle_to_isle_ttt
+									has_province_flag = DD_ML2_has_raid_flag
+								}
+							}
+						}
+					}
+					NOT = {
+						any_war_enemy_country = {
+							capital_scope = {
+								region = scandinavia_region
+							}
+							num_of_cities = 10
+							ROOT = {
+								war_score_against = {
+									who = PREV
+									value = 90
+								}
+							}
+						}
+					}
+				}
+				TT_NYDD_complete_by_else_tt_yes = yes
+				1975 = {
+					add_trade_modifier = {
+						who = ROOT
+						duration = -1
+						power = 50
+						key = NYDD_ML2_exile_salute_you_title
+					}
+				}
+			}
+			else = {
+				tooltip = {
+					TT_NYDD_complete_by_else_tt_no = yes
+					1975 = {
+						add_trade_modifier = {
+							who = ROOT
+							duration = -1
+							power = 50
+							key = NYDD_ML2_exile_salute_you_title
+						}
+					}
+				}
+			}
+		}
+	}
+	NYDD_ML2_sacrifice_the_weak = {
+		icon = mission_rb_unite_the_clans
+		position = 8
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_ML2_sacrifice_the_weak_ttt
+				scandinavia_region = {
+					type = all
+					OR = {
+						has_port = no
+						country_or_non_sovereign_subject_holds = ROOT
+						custom_trigger_tooltip = {
+							tooltip = NYDD_ML2_from_isle_to_isle_ttt
+							has_province_flag = DD_ML2_has_raid_flag
+						}
+					}
+				}
+			}
+			45 = {
+				OR = {
+					trade_share = {
+						country = ROOT
+						share = 25
+					}
+					privateer_power = {
+						share = 25
+						country = ROOT
+					}
+				}
+			}
+			1975 = {
+				OR = {
+					trade_share = {
+						country = ROOT
+						share = 25
+					}
+					privateer_power = {
+						share = 25
+						country = ROOT
+					}
+				}
+			}
+			1926 = {
+				OR = {
+					trade_share = {
+						country = ROOT
+						share = 25
+					}
+					privateer_power = {
+						share = 25
+						country = ROOT
+					}
+				}
+			}
+		}
+		required_missions = {
+			NYDD_ML2_exile_salute_you
+			NYDD_ML2_from_isle_to_isle
+		}
+		provinces_to_highlight = {
+			region = scandinavia_region
+			has_port = yes
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			NOT = {
+				has_province_flag = DD_ML2_has_raid_flag
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_ML2_sacrifice_the_weak_modifier
+				duration = -1
+			}
+			every_country = {
+				limit = {
+					NOT = {
+						tag = ROOT
+					}
+					is_great_power = yes
+				}
+				reverse_add_casus_belli = {
+					type = cb_DD_pirate_raid
+					target = ROOT
+					months = 1200
+				}
+			}
+		}
+	}
+}
+NYDD_ML2_mission_5 = {
+	slot = 5
+	generic = no
+	potential = {
+		OR = {
+			tag = ML2
+			was_tag = ML2
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_ML2_trian_sailor = {
+		icon = mission_expanded_leidang
+		position = 2
+		trigger = {
+			num_of_marines = 15
+		}
+		required_missions = {
+			NYDD_ML2_old_puzzle
+		}
+		effect = {
+			add_sailors = 5000
+			add_country_modifier = {
+				name = NYDD_ML2_trian_sailor_modifier
+				duration = 9125
+			}
+			add_country_modifier = {
+				name = NYDD_ML2_trian_sailor_modifier3
+				duration = -1
+			}
+		}
+	}
+	NYDD_ML2_viking_education = {
+		icon = mission_norwegian_ship
+		position = 3
+		trigger = {
+			has_dip_advisor = yes
+			baleares_area = {
+				type = all
+				owned_by = ROOT
+				has_dock_building_trigger = yes
+				has_shipyard_building_trigger = yes
+			}
+		}
+		required_missions = {
+			NYDD_ML2_trian_sailor
+		}
+		provinces_to_highlight = {
+			area = baleares_area
+			OR = {
+				NOT = {
+					owned_by = ROOT
+				}
+				has_dock_building_trigger = no
+				has_shipyard_building_trigger = no
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_ML2_trian_sailor_modifier2
+				duration = -1
+			}
+			baleares_area = {
+				upgrade_dock_building = yes
+				upgrade_shipyard_building = yes
+				add_province_modifier = {
+					name = NYDD_ML2_viking_education_modifier
+					duration = -1
+				}
+			}
+			define_advisor = {
+				type = naval_reformer
+				skill = 2
+				cost_multiplier = 0.5
+			}
+		}
+	}
+	NYDD_ML2_glory_inheritance = {
+		icon = mission_danish_navy
+		position = 5
+		trigger = {
+			num_of_marines = 50
+			naval_reformer = 3
+			OR = {
+				full_idea_group = naval_ideas
+				full_idea_group = maritime_ideas
+				full_idea_group = exploration_ideas
+				full_idea_group = expansion_ideas
+				naval_reformer = 5
+			}
+		}
+		required_missions = {
+			NYDD_ML2_viking_education
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_ML2_glory_inheritance_modifier
+				duration = -1
+			}
+			if = {
+				limit = {
+					OR = {
+						full_idea_group = naval_ideas
+						full_idea_group = maritime_ideas
+					}
+				}
+				custom_tooltip = NYDD_ML2_glory_inheritance_ttyes1
+				add_country_modifier = {
+					name = NYDD_ML2_glory_inheritance_modifier2
+					duration = -1
+				}
+			}
+			else = {
+				tooltip = {
+					custom_tooltip = NYDD_ML2_glory_inheritance_ttno1
+					add_country_modifier = {
+						name = NYDD_ML2_glory_inheritance_modifier2
+						duration = -1
+					}
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						full_idea_group = exploration_ideas
+						full_idea_group = expansion_ideas
+					}
+				}
+				custom_tooltip = NYDD_ML2_glory_inheritance_ttyes2
+				add_country_modifier = {
+					name = NYDD_ML2_glory_inheritance_modifier3
+					duration = -1
+				}
+			}
+			else = {
+				tooltip = {
+					custom_tooltip = NYDD_ML2_glory_inheritance_ttno2
+					add_country_modifier = {
+						name = NYDD_ML2_glory_inheritance_modifier3
+						duration = -1
+					}
+				}
+			}
+		}
+	}
+	NYDD_ML2_from_isle_to_isle = {
+		icon = mission_rb_cod_wars
+		position = 7
+		trigger = {
+			371 = {
+				range = ROOT
+				OR = {
+					country_or_non_sovereign_subject_holds = ROOT
+					custom_trigger_tooltip = {
+						tooltip = NYDD_ML2_from_isle_to_isle_ttt
+						has_province_flag = DD_ML2_has_raid_flag
+					}
+				}
+			}
+			370 = {
+				range = ROOT
+				OR = {
+					country_or_non_sovereign_subject_holds = ROOT
+					custom_trigger_tooltip = {
+						tooltip = NYDD_ML2_from_isle_to_isle_ttt
+						has_province_flag = DD_ML2_has_raid_flag
+					}
+				}
+			}
+		}
+		required_missions = {
+			NYDD_ML2_far_away_from_home
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 370
+				province_id = 371
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+				custom_trigger_tooltip = {
+					tooltip = NYDD_ML2_from_isle_to_isle_ttt
+					has_province_flag = DD_ML2_has_raid_flag
+				}
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_ML2.9
+			}
+		}
+	}
+}
+

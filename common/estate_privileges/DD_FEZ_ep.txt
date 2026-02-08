@@ -1,0 +1,28 @@
+DD_FEZ_desert_privilege = {
+	icon = privilege_gold_mint
+	land_share = 0
+	max_absolutism = -5
+	loyalty = 0.1
+	influence = 0.1
+	is_valid = {
+		OR = {
+			tag = FEZ
+			was_tag = FEZ
+		}
+	}
+	can_select = {
+		mission_completed = DD_FEZ_2_13
+	}
+	
+	benefits = {
+		placed_merchant_power = 10
+		global_trade_power = 0.1
+	}
+
+	modifier_by_land_ownership = { 
+		merchants = 10
+	}
+	ai_will_do = {
+		factor = 0
+	}
+}

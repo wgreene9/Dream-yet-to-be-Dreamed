@@ -1,0 +1,1056 @@
+namespace = DD_colony
+
+#1 殖民开拓
+country_event = {
+	id = DD_colony.1
+	title = DD_colony_1_t
+	desc = DD_colony_1_d
+	picture = COLONIZATION_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		NOT = {
+			has_country_flag = DD_colony_1a
+		}
+		NOT = {
+			has_institution = new_world_i
+		}
+		is_colonial_nation = no
+	}
+
+	option = {
+		name = DD_colony_1a
+		custom_tooltip = DD_colony_1a_tt
+		set_country_flag = no_colonial_nations
+		set_country_flag = DD_colony_1a
+		# tooltip = {
+		# 	add_province_modifier = {
+		# 		name = DD_colony_1a_modifier
+		# 		duration = -1
+		# 	}
+		# }
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					OR = {
+						continent = south_america
+						continent = north_america
+						continent = new_world
+						region = australia_region
+					}
+				}
+				add_province_modifier = {
+					name = DD_colony_1a_modifier
+					duration = -1
+				}
+			}
+		}
+	}
+
+
+}
+#2 殖民地规范化
+country_event = {
+	id = DD_colony.2
+	title = DD_colony_2_t
+	desc = DD_colony_2_d
+	picture = COLONIZATION_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		has_institution = new_world_i
+		NOT = {
+			has_country_flag = DD_colony_2a
+		}
+	}
+	after = {
+		set_country_flag = DD_colony_2a
+		every_owned_province = {
+			limit = {
+				has_province_modifier = DD_colony_1a_modifier
+			}
+			remove_province_modifier = DD_colony_1a_modifier
+			add_province_modifier = {
+				name = DD_colony_1a_modifier
+				duration = 3650
+			}
+		}
+	}
+	option = {
+		name = DD_colony_2a
+		trigger = {
+			ai = no
+		}
+		custom_tooltip = DD_colony_2a_tt
+		clr_country_flag = no_colonial_nations
+		set_country_flag = DD_colony_keep_flag
+		set_country_flag = colonial_alaska_no
+		set_country_flag = colonial_australia_no
+		set_country_flag = colonial_brazil_no
+		set_country_flag = colonial_california_no
+		set_country_flag = colonial_canada_no
+		set_country_flag = colonial_colombia_no
+		set_country_flag = colonial_eastern_america_no
+		set_country_flag = colonial_la_plata_no
+		set_country_flag = colonial_louisiana_no
+		set_country_flag = colonial_mexico_no
+		set_country_flag = colonial_peru_no
+		set_country_flag = colonial_the_carribean_no
+	}
+	option = {
+		name = DD_colony_2b
+		custom_tooltip = DD_colony_2b_tt
+		clr_country_flag = no_colonial_nations
+		set_country_flag = DD_colony_crowncoloy_flag
+		custom_tooltip = DD_colony_tips
+	}
+	# option = {
+	# 	name = DD_colony_2c
+	# 	custom_tooltip = DD_colony_2c_tt
+	# 	set_country_flag = DD_colony_tradecompany_flag
+	# 	#custom_tooltip = DD_colony_tips2
+	# }
+}
+#3 10年后升级为殖民地规范
+province_event = {
+	id = DD_colony.3
+	title = DD_colony_3_t
+	desc = DD_colony_3_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	hidden = yes
+	immediate = {
+		remove_province_modifier = DD_colony_1a_modifier
+		add_province_modifier = {
+			name = DD_colony_2a_modifier
+			duration = -1
+		}
+	}
+	option = {
+		name = DD_colony_3a
+
+	}
+}
+#4 殖民主义发展
+country_event = {
+	id = DD_colony.4
+	title = DD_colony_4_t
+	desc = DD_colony_4_d
+	picture = COLONIZATION_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		full_idea_group = exploration_ideas
+		full_idea_group = expansion_ideas
+		has_country_flag = DD_colony_2a
+		had_country_flag = {
+			flag = DD_colony_2a
+			days = 18250
+		}
+	}
+	after = {
+		set_country_flag = DD_colony_4a
+	}
+
+	option = {
+		name = DD_colony_4a
+		custom_tooltip = DD_colony_4a_tt
+	}
+}
+#5
+country_event = {
+	id = DD_colony.5
+	title = DD_colony_5_t
+	desc = DD_colony_5_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_colony_5a
+
+	}
+}
+#6
+country_event = {
+	id = DD_colony.6
+	title = DD_colony_6_t
+	desc = DD_colony_6_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_colony_6a
+
+	}
+}
+#7
+country_event = {
+	id = DD_colony.7
+	title = DD_colony_7_t
+	desc = DD_colony_7_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_colony_7a
+
+	}
+}
+#8
+country_event = {
+	id = DD_colony.8
+	title = DD_colony_8_t
+	desc = DD_colony_8_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_colony_8a
+
+	}
+}
+#9
+country_event = {
+	id = DD_colony.9
+	title = DD_colony_9_t
+	desc = DD_colony_9_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_colony_9a
+
+	}
+}
+#10 福音之地
+country_event = {
+	id = DD_colony.10
+	title = DD_colony_10_t
+	desc = DD_colony_10_d
+	picture = POPE_PREACHING_eventPicture
+
+	fire_only_once = yes
+	trigger = {
+		tag = PAP
+		current_age = age_of_reformation
+		has_institution = new_world_i
+		NOT = {
+			has_global_flag = NW0
+		}
+		NOT = {
+			is_year = 1600
+		}
+	}
+	immediate = {
+		hidden_effect = {
+			set_global_flag = NW0
+		}
+	}
+	major = yes
+	mean_time_to_happen = {
+		days = 3650
+	}
+	option = {
+		name = DD_colony_10a
+		random_province = {
+			limit = {
+				is_empty = yes
+				has_port = yes
+				OR = {
+					region = colombia_region
+					region = brazil_region
+				}
+			}
+			area = {
+				limit = {
+					is_empty = yes
+					has_port = yes
+				}
+				cede_province = ROOT
+				add_core = NW0
+				change_culture = ROOT
+				change_religion = ROOT
+			}
+		}
+		release = NW0
+		hidden_effect = {
+			NW0 = {
+				change_government = theocracy
+				add_government_reform = leading_clergy_reform
+				DD_set_new_world_country_effect = yes
+				capital_scope = {
+					region = {
+						discover_country = NW0
+					}
+				}
+			}
+		}
+	}
+}
+#11 密西西比开拓者
+country_event = {
+	id = DD_colony.11
+	title = DD_colony_11_t
+	desc = DD_colony_11_d
+	picture = COLONIZATION_eventPicture
+
+	fire_only_once = yes
+	trigger = {
+		if = {
+			limit = {
+				mission_completed = NYDD_FRA_new_world
+				ai = no
+			}
+			mission_completed = NYDD_FRA_new_world
+		}
+		else = {
+			has_mission = NYDD_FRA_new_world
+			current_age = age_of_reformation
+			has_institution = new_world_i
+			NOT = {
+				has_global_flag = NW1
+			}
+			NOT = {
+				is_year = 1600
+			}
+		}
+		OR = {
+			west_florida_area = {
+				is_empty = yes
+				has_port = yes
+			}
+			lower_louisiana_area = {
+				is_empty = yes
+				has_port = yes
+			}
+		}
+	}
+	immediate = {
+		hidden_effect = {
+			set_global_flag = NW1
+		}
+	}
+	major = yes
+	mean_time_to_happen = {
+		days = 3650
+	}
+	option = {
+		name = DD_colony_11a
+		trigger = {
+			any_province = {
+				is_empty = yes
+				has_port = yes
+				OR = {
+					area = lower_louisiana_area
+					area = west_florida_area
+				}
+			}
+		}
+		random_province = {
+			limit = {
+				is_empty = yes
+				has_port = yes
+				OR = {
+					area = lower_louisiana_area
+					area = west_florida_area
+				}
+			}
+			cede_province = ROOT
+			add_core = NW1
+			change_culture = ROOT
+			change_religion = ROOT
+		}
+		release = NW1
+		hidden_effect = {
+			NW1 = {
+				change_government = republic
+				add_government_reform = merchants_reform
+				DD_set_new_world_country_effect = yes
+			}
+		}
+		create_subject = {
+			subject_type = private_enterprise
+			subject = NW1
+		}
+	}
+	option = {
+		name = DD_colony_11b
+		trigger = {
+			ai = no
+		}
+		add_prestige = -10
+	}
+}
+#12 新世纪的自由之土
+country_event = {
+	id = DD_colony.12
+	title = DD_colony_12_t
+	desc = DD_colony_12_d
+	picture = COLONIZATION_eventPicture
+
+	fire_only_once = yes
+	trigger = {
+		culture_group = british
+		capital_scope = {
+			region = british_isles_region
+		}
+		current_age = age_of_reformation
+		has_institution = new_world_i
+		NOT = {
+			has_global_flag = NW2
+		}
+		NOT = {
+			is_year = 1600
+		}
+	}
+	immediate = {
+		hidden_effect = {
+			set_global_flag = NW2
+		}
+	}
+	major = yes
+	mean_time_to_happen = {
+		days = 3650
+	}
+	option = {
+		name = DD_colony_12a
+		random_province = {
+			limit = {
+				is_empty = yes
+				has_port = yes
+				OR = {
+					region = northeast_america_region
+					region = southeast_america_region
+				}
+			}
+			random_empty_neighbor_province = {
+				limit = {
+					is_empty = yes
+					has_port = yes
+				}
+				cede_province = ROOT
+				add_core = NW2
+				change_culture = ROOT
+				change_religion = ROOT
+			}
+			cede_province = ROOT
+			add_core = NW2
+			change_culture = ROOT
+			change_religion = ROOT
+		}
+		release = NW2
+		hidden_effect = {
+			NW2 = {
+				change_government = republic
+				add_government_reform = american_republic
+				DD_set_new_world_country_effect = yes
+				change_primary_culture = american
+				capital_scope = {
+					region = {
+						discover_country = NW2
+					}
+				}
+			}
+		}
+	}
+}
+#13 不堪重负
+country_event = {
+	id = DD_colony.13
+	title = DD_colony_13_t
+	desc = DD_colony_13_d
+	picture = COLONIZATION_eventPicture
+
+	fire_only_once = yes
+	trigger = {
+		capital_scope = {
+			region = iberia_region
+		}
+		is_year = 1500
+		is_institution_enabled = new_world_i
+		NOT = {
+			has_global_flag = NW3
+		}
+		NOT = {
+			is_year = 1600
+		}
+	}
+	immediate = {
+		hidden_effect = {
+			set_global_flag = NW3
+		}
+	}
+	major = yes
+	mean_time_to_happen = {
+		days = 3650
+	}
+
+	option = {
+		name = DD_colony_13a
+		random_province = {
+			limit = {
+				is_empty = yes
+				has_port = yes
+				OR = {
+					region = colombia_region
+				}
+			}
+			random_empty_neighbor_province = {
+				limit = {
+					is_empty = yes
+					has_port = yes
+				}
+				cede_province = ROOT
+				add_core = NW3
+				change_culture = granada_iberian
+				change_religion = sunni
+			}
+			cede_province = ROOT
+			add_core = NW3
+			change_culture = granada_iberian
+			change_religion = sunni
+		}
+		release = NW3
+		hidden_effect = {
+			NW3 = {
+				change_government = republic
+				DD_set_new_world_country_effect = yes
+				DD_colony_13a = yes
+				change_religion = sunni
+				change_primary_culture = granada_iberian
+			}
+		}
+	}
+}
+#14 墨西哥的征服者
+country_event = {
+	id = DD_colony.14
+	title = DD_colony_14_t
+	desc = DD_colony_14_d
+	picture = COLONIZATION_eventPicture
+
+	fire_only_once = yes
+	trigger = {
+		OR = {
+			tag = SPA
+			tag = SP7
+		}
+		is_year = 1500
+		is_institution_enabled = new_world_i
+		NOT = {
+			has_global_flag = NW4
+		}
+		eastern_mexico_area = {
+			OR = {
+				is_empty = yes
+				owner = {
+					religion_group = pagan
+					ai = yes
+					DD_is_new_world_native = yes
+				}
+			}
+		}
+		NOT = {
+			is_year = 1600
+		}
+	}
+	immediate = {
+		hidden_effect = {
+			set_global_flag = NW4
+		}
+	}
+	major = yes
+	mean_time_to_happen = {
+		days = 3650
+	}
+	option = {
+		name = DD_colony_14a
+		trigger = {
+			eastern_mexico_area = {
+				OR = {
+					is_empty = yes
+					owner = {
+						religion_group = pagan
+						ai = yes
+						DD_is_new_world_native = yes
+					}
+				}
+			}
+		}
+		add_yearly_manpower = -1
+		add_years_of_income = -0.5
+		random_province = {
+			limit = {
+				area = eastern_mexico_area
+				OR = {
+					is_empty = yes
+					owner = {
+						religion_group = pagan
+						ai = yes
+						DD_is_new_world_native = yes
+					}
+				}
+			}
+			cede_province = ROOT
+			add_core = NW4
+		}
+		release = NW4
+		hidden_effect = {
+			NW4 = {
+				change_government = republic
+				add_government_reform = NYDD_counquer_reform
+				DD_set_new_world_country_effect = yes
+				add_country_modifier = {
+					name = DD_colony_invation_modifier
+					duration = 3650
+				}
+				DD_colony_14a = yes
+				define_ruler_to_general = {
+					fire = 4
+					shock = 5
+					manuever = 5
+					siege = 4
+				}
+				add_ruler_personality = conqueror_personality
+				add_ruler_personality = zealot_personality
+				mexico_region = {
+					limit = {
+						is_empty = no
+					}
+					add_claim = NW4
+					discover_country = NW4
+				}
+			}
+		}
+		create_subject = {
+			subject_type = DD_conquer_subject
+			subject = NW4
+		}
+	}
+	option = {
+		name = DD_colony_14b
+		add_prestige = -10
+	}
+}
+#15 黄金的远征
+country_event = {
+	id = DD_colony.15
+	title = DD_colony_15_t
+	desc = DD_colony_15_d
+	picture = COLONIZATION_eventPicture
+
+	fire_only_once = yes
+	trigger = {
+		OR = {
+			tag = SPA
+			tag = SP7
+		}
+		is_year = 1500
+		is_institution_enabled = new_world_i
+		exists = NW4
+		NOT = {
+			has_global_flag = NW5
+		}
+		peru_region = {
+			has_port = yes
+			OR = {
+				owner = {
+					religion_group = pagan
+					ai = yes
+					DD_is_new_world_native = yes
+				}
+				is_empty = yes
+			}
+			NOT = {
+				area = quito_area
+			}
+		}
+		NOT = {
+			is_year = 1600
+		}
+	}
+	immediate = {
+		hidden_effect = {
+			set_global_flag = NW5
+		}
+	}
+	major = yes
+	mean_time_to_happen = {
+		days = 3650
+	}
+	option = {
+		name = DD_colony_15a
+		trigger = {
+			peru_region = {
+				has_port = yes
+				OR = {
+					owner = {
+						religion_group = pagan
+						ai = yes
+						DD_is_new_world_native = yes
+					}
+					is_empty = yes
+				}
+				NOT = {
+					area = quito_area
+				}
+			}
+		}
+		add_yearly_manpower = -1
+		add_years_of_income = -0.5
+		random_province = {
+			limit = {
+				region = peru_region
+				has_port = yes
+				OR = {
+					owner = {
+						religion_group = pagan
+						ai = yes
+						DD_is_new_world_native = yes
+					}
+					is_empty = yes
+				}
+				NOT = {
+					area = quito_area
+				}
+			}
+			cede_province = ROOT
+			add_core = NW5
+		}
+		release = NW5
+		hidden_effect = {
+			NW5 = {
+				change_government = republic
+				add_government_reform = NYDD_counquer_reform
+				DD_set_new_world_country_effect = yes
+				add_country_modifier = {
+					name = DD_colony_invation_modifier
+					duration = 3650
+				}
+				DD_colony_15a = yes
+				define_ruler_to_general = {
+					fire = 4
+					shock = 5
+					manuever = 5
+					siege = 4
+
+				}
+				add_ruler_personality = conqueror_personality
+				add_ruler_personality = zealot_personality
+				peru_region = {
+					limit = {
+						is_empty = no
+					}
+					add_claim = NW5
+					discover_country = NW5
+				}
+			}
+		}
+		create_subject = {
+			subject_type = DD_conquer_subject
+			subject = NW5
+		}
+	}
+	option = {
+		name = DD_colony_15b
+		add_prestige = -10
+	}
+}
+#16
+country_event = {
+	id = DD_colony.16
+	title = DD_colony_16_t
+	desc = DD_colony_16_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_colony_16a
+
+	}
+}
+#17
+country_event = {
+	id = DD_colony.17
+	title = DD_colony_17_t
+	desc = DD_colony_17_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_colony_17a
+
+	}
+}
+#18
+country_event = {
+	id = DD_colony.18
+	title = DD_colony_18_t
+	desc = DD_colony_18_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_colony_18a
+
+	}
+}
+#19
+country_event = {
+	id = DD_colony.19
+	title = DD_colony_19_t
+	desc = DD_colony_19_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_colony_19a
+		random_province = {
+			limit = {
+				OR = {
+					continent = north_america
+					continent = south_america
+					continent = oceania
+					continent = new_world
+				}
+			}
+			cede_province = ROOT
+			province_event = {
+				id = DD_colony.20
+				days = 10
+			}
+		}
+	}
+}
+#20
+province_event = {
+	id = DD_colony.20
+	hidden = yes
+	is_triggered_only = yes
+	trigger = {
+		NOT = {
+			has_province_flag = NYCE_have_trigger_S_colony_flag
+		}
+		is_city = no
+		colonysize = 400
+		OR = {
+			continent = north_america
+			continent = south_america
+			continent = oceania
+			continent = new_world
+		}
+		owner = {
+			OR = {
+				is_colonial_nation = yes
+				capital_scope = {
+					NOT = {
+						OR = {
+							continent = north_america
+							continent = south_america
+							continent = oceania
+						}
+					}
+				}
+			}
+		}
+		NOT = {
+			is_mod_active = "Colonial Expanded"
+		}
+    }
+	immediate = {
+		NYCE_colony_S_modifier_effect = yes
+		set_permanent_province_flag = NYCE_have_trigger_S_colony_flag
+		hidden_effect = {
+			save_event_target_as = NYCE_colony_prov_changed_1
+			if = {
+				limit = {
+					NOT = {
+						has_province_flag = NYCE_colony_nothinghere
+					}
+				}
+				owner = {
+					country_event = {
+						id = DD_colony.21
+					}
+				}
+			}
+		}
+	}
+	option = {
+    }
+}
+#21
+country_event = {#殖民地特色修正——这个用来播报修正
+	id = DD_colony.21
+	title = DD_colony_21_t
+	desc = DD_colony_21_d
+	picture = COLONIZATION_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = DD_colony_21a
+		ai_chance = {
+			factor = 1
+		}
+		goto = NYCE_colony_prov_changed_1
+		custom_tooltip = DD_colony_21a_tt
+		if = {
+			limit = {
+				from = {
+					has_province_modifier = NYCE_colony_shipport_modifier
+				}
+			}
+			tooltip = {
+				add_province_modifier = {
+					name = NYCE_colony_shipport_modifier
+					duration = -1
+				}
+			}
+		}
+		if = {
+			limit = {
+				from = {
+					has_province_modifier = NYCE_colony_tradecenter_modifier
+				}
+			}
+			tooltip = {
+				add_province_modifier = {
+					name = NYCE_colony_tradecenter_modifier
+					duration = -1
+				}
+			}
+		}
+		if = {
+			limit = {
+				from = {
+					has_province_modifier = NYCE_colony_liufang_modifier
+				}
+			}
+			tooltip = {
+				add_province_modifier = {
+					name = NYCE_colony_liufang_modifier
+					duration = -1
+				}
+			}
+		}
+		if = {
+			limit = {
+				from = {
+					has_province_modifier = NYCE_colony_war_nanming_modifier
+				}
+			}
+			tooltip = {
+				add_province_modifier = {
+					name = NYCE_colony_war_nanming_modifier
+					duration = -1
+				}
+			}
+		}
+		if = {
+			limit = {
+				from = {
+					has_province_modifier = NYCE_colony_mine_modifier
+				}
+			}
+			tooltip = {
+				add_province_modifier = {
+					name = NYCE_colony_mine_modifier
+					duration = -1
+				}
+			}
+		}
+		if = {
+			limit = {
+				from = {
+					has_province_modifier = NYCE_colony_plantation_modifier
+				}
+			}
+			tooltip = {
+				add_province_modifier = {
+					name = NYCE_colony_plantation_modifier
+					duration = -1
+				}
+			}
+		}
+		if = {
+			limit = {
+				from = {
+					has_province_modifier = NYCE_colony_glacier_modifier
+				}
+			}
+			tooltip = {
+				add_province_modifier = {
+					name = NYCE_colony_glacier_modifier
+					duration = -1
+				}
+			}
+		}
+		if = {
+			limit = {
+				from = {
+					has_province_modifier = NYCE_colony_highlands_modifier
+				}
+			}
+			tooltip = {
+				add_province_modifier = {
+					name = NYCE_colony_highlands_modifier
+					duration = -1
+				}
+			}
+		}
+		if = {
+			limit = {
+				from = {
+					has_province_modifier = NYCE_colony_good_place_modifier
+				}
+			}
+			tooltip = {
+				add_province_modifier = {
+					name = NYCE_colony_good_place_modifier
+					duration = -1
+				}
+			}
+		}
+		if = {
+			limit = {
+				from = {
+					has_province_modifier = NYCE_colony_slave_center_modifier
+				}
+			}
+			tooltip = {
+				add_province_modifier = {
+					name = NYCE_colony_slave_center_modifier
+					duration = -1
+				}
+			}
+		}
+		if = {
+			limit = {
+				from = {
+					has_province_modifier = NYCE_colony_block_modifier
+				}
+			}
+			tooltip = {
+				add_province_modifier = {
+					name = NYCE_colony_block_modifier
+					duration = -1
+				}
+			}
+		}
+		if = {
+			limit = {
+				from = {
+					has_province_modifier = NYCE_colony_dreamland_modifier
+				}
+			}
+			tooltip = {
+				add_province_modifier = {
+					name = NYCE_colony_dreamland_modifier
+					duration = -1
+				}
+			}
+		}
+    }
+}

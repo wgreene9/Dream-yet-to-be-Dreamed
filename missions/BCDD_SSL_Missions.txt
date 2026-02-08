@@ -1,0 +1,4123 @@
+LSK_conquer_mission_branch1 = {
+	slot = 1
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+		OR = {
+			tag = SSL
+			tag = LSK
+		}
+	}
+
+	LSK_mission_1_1 = {
+		icon = control_the_church
+		position = 1
+		provinces_to_highlight = {
+			AND = {
+				owned_by = PAP
+				NOT = {
+					PAP = {
+						has_opinion = {
+							who = ROOT
+							value = 100
+						}
+					}
+				}
+			}
+		}
+
+		trigger = {
+			if = {
+				limit = {
+					religion = catholic
+				}
+				OR = {
+					reverse_has_opinion = {
+						who = PAP
+						value = 100
+					}
+					papal_influence = 20
+					invested_papal_influence = 20
+					PAP = {
+						is_subject_of = ROOT
+					}
+				}
+			}
+			else = {
+				stability = 2
+			}
+		}
+
+		effect = {
+			ROOT = {
+				define_advisor = {
+					type = inquisitor
+					skill = 2
+					culture = ROOT
+					religion = ROOT
+					discount = yes
+					cost_multiplier = 0.5
+				}
+				custom_tooltip = " "
+				define_advisor = {
+					type = diplomat
+					skill = 2
+					culture = ROOT
+					religion = ROOT
+					discount = yes
+					cost_multiplier = 0.5
+				}
+			}
+		}
+	}
+	LSK_mission_1_2 = {
+		icon = sway_the_pope
+		position = 2
+		required_missions = { LSK_mission_1_1 }
+		provinces_to_highlight = { province_id = 148 }
+
+		trigger = {
+			148 = {
+				owned_by = ROOT
+				religion = catholic
+				has_tax_building_trigger = yes
+			}
+		}
+
+		effect = {
+			add_treasury = 150
+			custom_tooltip = " "
+			if = {
+				limit = {
+					religion = catholic
+					148 = { has_cardinal = no }
+				}
+				148 = { add_cardinal = yes }
+
+			}
+			else = {
+				148 = {
+					add_base_tax = 2
+				}
+			}
+		}
+	}
+	LSK_mission_religion_1_1 = {
+		icon = league_of_the_public_weal
+		position = 3
+		required_missions = {
+			LSK_mission_1_2
+			LSK_mission_religion_2_1
+		}
+		provinces_to_highlight = {
+			OR = {
+				culture_group = byzantine
+				culture_group = south_slavic
+				culture = turkish
+			}
+			NOT = {
+				religion = ROOT
+			}
+		}
+
+		trigger = {
+			151 = {
+				religion = ROOT
+				has_tax_building_trigger = yes
+			}
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				OR = {
+					culture_group = byzantine
+					culture_group = south_slavic
+					culture = turkish
+				}
+				religion = ROOT
+				value = 30
+			}
+		}
+
+		effect = {
+			add_stability_or_adm_power = yes
+			custom_tooltip = " "
+			151 = {
+				add_province_triggered_modifier = LSK_Latin_Patriarchate_of_Constantinople
+			}
+		}
+	}
+	LSK_mission_religion_1_2 = {  #帝国委员会
+		icon = standardize_relazioni
+		position = 4
+		required_missions = { LSK_mission_religion_1_1 }
+		provinces_to_highlight = {
+			owned_by = ROOT
+			religion = root
+			OR = {
+				NOT = {
+					development = 10
+				}
+				has_tax_building_trigger = no
+			}
+		}
+
+		trigger = {
+			OR = {
+				monthly_adm = 12
+				estate_loyalty = {
+					estate = estate_church
+					loyalty = 60
+				}
+			}
+			num_of_owned_provinces_with = {
+				has_tax_building_trigger = yes
+				development = 10
+				religion = root
+				value = 20
+			}
+		}
+
+		effect = {
+			change_government_reform_progress = 50
+			custom_tooltip = " "
+			ROOT = {
+				define_advisor = {
+					type = theologian
+					skill = 3
+					culture = ROOT
+					religion = ROOT
+					discount = yes
+					cost_multiplier = 0.5
+				}
+			}
+			custom_tooltip = " "
+			hidden_effect = {
+				unlock_government_reform = { government_reform = LSK_lation_empire_council_reform }
+			}
+			if = {
+				limit = {
+					reform_level = 4
+				}
+				add_government_reform = LSK_lation_empire_council_reform
+			}
+			else = {
+				custom_tooltip = LSK_mission_religion_1_2_tooltip_effect
+				tooltip = {
+					add_government_reform = LSK_lation_empire_council_reform
+				}
+			}
+		}
+	}
+
+	LSK_mission_1_3 = { #品都斯
+		icon = mission_portuguese_interference
+		position = 5
+		required_missions = { LSK_mission_3_1 }
+		provinces_to_highlight = {
+			OR = {
+				province_id = 144
+				province_id = 4699
+				province_id = 4698
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			144 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			4699 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			4698 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			albania_area = { add_permanent_claim = ROOT }
+			custom_tooltip = " "
+			144 = {
+				add_province_modifier = {
+					name = LSK_modifier_30
+					duration = -1
+				}
+			}
+			144 = {
+				add_local_autonomy = -25
+				add_nationalism = -10
+			}
+			4699 = {
+				add_local_autonomy = -25
+				add_nationalism = -10
+			}
+			4698 = {
+				add_local_autonomy = -25
+				add_nationalism = -10
+			}
+
+		}
+	}
+	LSK_mission_1_4 = {
+		icon = mission_galleys_in_port
+		position = 6
+		required_missions = { LSK_mission_1_3 }
+		provinces_to_highlight = {
+			area = albania_area
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			albania_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			rascia_area = { add_permanent_claim = ROOT }
+			apulia_area = { add_permanent_claim = ROOT }
+			calabria_area = { add_permanent_claim = ROOT }
+			custom_tooltip = " "
+			albania_area = {
+				add_local_autonomy = -25
+				add_nationalism = -10
+			}
+			custom_tooltip = " "
+			4174 = {
+				add_province_modifier = {
+					name = LSK_modifier_33
+					duration = -1
+				}
+			}
+		}
+	}
+	LSK_mission_1_5 = {
+		icon = mam_highway_empire
+		position = 7
+		required_missions = {
+			LSK_mission_1_4
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = apulia_area
+				area = calabria_area
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				OR = {
+					area = apulia_area
+					area = calabria_area
+				}
+				value = 5
+			}
+		}
+
+		effect = {
+			naples_area = { add_permanent_claim = ROOT }
+			sicily_area = { add_permanent_claim = ROOT }
+			western_sicily_area = { add_permanent_claim = ROOT }
+			custom_tooltip = " "
+			add_country_modifier = {
+				name = LSK_modifier19
+				duration = 7300
+			}
+		}
+	}
+	LSK_mission_1_6 = {
+		icon = hispaniae
+		position = 8
+		required_missions = { LSK_mission_1_5 }
+		provinces_to_highlight = {
+			OR = {
+				area = naples_area
+				area = sicily_area
+				area = western_sicily_area
+				area = apulia_area
+				area = calabria_area
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				OR = {
+					area = apulia_area
+					area = calabria_area
+					area = sicily_area
+					area = western_sicily_area
+					area = naples_area
+				}
+				value = 10
+			}
+			owns = 123 #Calabria
+			owns = 122 #Salento
+		}
+
+		effect = {
+			lazio_area = { add_permanent_claim = ROOT }
+			central_italy_area = { add_permanent_claim = ROOT }
+			custom_tooltip = " "
+			#custom_tooltip = LSK_mission_enhence_Lord_of_Latin_effect6
+
+
+			country_event_with_effect_insight = {
+				id = DD_LSK.13
+				effect = "
+					123 = {
+						change_culture = griko
+						add_base_tax = 1
+						add_base_production = 1
+					}
+					122 = {
+						change_culture = griko
+						add_base_tax = 1
+						add_base_production = 1
+					}
+
+					custom_tooltip = BYZ_3_other_provs
+
+					add_years_of_trade_income = {
+						years = 1
+						custom_tooltip = BYZ_add_1_years_of_trade_income
+					}
+				"
+			}
+		}
+	}
+	LSK_mission_1_7 = {  #庇护教廷
+		icon = nagyszombat_university
+		position = 9
+		required_missions = { LSK_mission_1_6 }
+		provinces_to_highlight = {
+			province_id = 118
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			OR = {
+				118 = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				AND = {
+					118 = {
+						owned_by = PAP
+					}
+					PAP = {
+						is_subject = no
+						is_at_war = no
+						NOT = {
+							army_size = ROOT
+						}
+						NOT = {
+							total_development = 150
+						}
+						OR = {
+							has_opinion = {
+								who = ROOT
+								value = 150
+							}
+							alliance_with = ROOT
+						}
+					}
+				}
+
+			}
+		}
+
+		effect = {
+			italy_region = { add_permanent_claim = ROOT }
+			custom_tooltip = " "
+			custom_tooltip = LSK_mission_enhence_Lord_of_Latin_effect0
+			if = {
+				limit = {
+					118 = {
+						owned_by = PAP
+					}
+					PAP = {
+						is_subject = no
+						is_at_war = no
+						NOT = {
+							army_size = ROOT
+						}
+						NOT = {
+							total_development = 150
+						}
+						OR = {
+							has_opinion = {
+								who = ROOT
+								value = 150
+							}
+							alliance_with = ROOT
+						}
+					}
+				}
+				custom_tooltip = SSL_Lord_of_Latin_PAP_enable_tooltip
+				create_subject = {
+					subject_type = Lord_of_Latin_Empire_vassal
+					subject = PAP
+				}
+				PAP = {
+					add_country_modifier = {
+						name = LSK_modifier18
+						duration = -1
+					}
+				}
+				hidden_effect = {
+					PAP = {
+						change_country_color = { country = ROOT }
+					}
+				}
+			}
+			else = {
+				custom_tooltip = SSL_Lord_of_Latin_PAP_disable_tooltip
+				tooltip = {
+					create_subject = {
+						subject_type = Lord_of_Latin_Empire_vassal
+						subject = PAP
+					}
+					PAP = {
+						add_country_modifier = {
+							name = LSK_modifier18
+							duration = -1
+						}
+					}
+				}
+			}
+
+		}
+	}
+	LSK_mission_1_8 = { #意大利
+		icon = mission_monarch_in_throne_room
+		position = 10
+		required_missions = { LSK_mission_1_7 LSK_mission_3_4 LSK_mission_2_7 }
+		provinces_to_highlight = {
+			region = italy_region
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				region = italy_region
+				value = 45
+			}
+		}
+
+		effect = {
+
+			country_event_with_effect_insight = {
+				id = DD_LSK.97
+				effect = "
+					add_country_modifier = {
+						name = LSK_modifier_95
+						duration = -1
+					}
+					france_region = { add_permanent_claim = ROOT }
+					low_countries_region = { add_permanent_claim = ROOT }
+					iberia_region = { add_permanent_claim = ROOT }
+					british_isles_region = { add_permanent_claim = ROOT }
+
+				"
+			}
+			custom_tooltip = " "
+			custom_tooltip = LSK_mission_enhence_Lord_of_Latin_effect7
+			custom_tooltip = LSK_mission_enhence_Lord_of_Latin_effect8
+			custom_tooltip = LSK_mission_enhence_Lord_of_Latin_effect9
+			if = {
+				limit = {
+					has_country_flag = Greek_province_add_buff_effect_flag_update1
+
+				}
+				custom_tooltip = LSK_enforce_or_tolerate_follow_upenable_a_tooltip
+				add_country_modifier = {
+					name = LSK_modifier17_a
+					duration = -1
+				}
+			}
+			else = {
+				custom_tooltip = LSK_enforce_or_tolerate_follow_updisable_a_tooltip
+				tooltip = {
+					add_country_modifier = {
+						name = LSK_modifier17_a
+						duration = -1
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					has_country_flag = Greek_province_add_buff_effect_flag_update2
+
+				}
+				custom_tooltip = LSK_enforce_or_tolerate_follow_upenable_b_tooltip
+				add_country_modifier = {
+					name = LSK_modifier17_b
+					duration = -1
+				}
+			}
+			else = {
+				custom_tooltip = LSK_enforce_or_tolerate_follow_updisable_b_tooltip
+				tooltip = {
+					add_country_modifier = {
+						name = LSK_modifier17_b
+						duration = -1
+					}
+				}
+			}
+		}
+	}
+
+	LSK_mission_1_9 = { #达尔马提亚
+		icon = mission_ne_great_lakes_conquest
+		position = 11
+		required_missions = { LSK_mission_3_5 }
+		provinces_to_highlight = {
+			OR = {
+				area = rascia_area
+				area = east_adriatic_coast_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			rascia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			east_adriatic_coast_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			add_government_power = {
+				mechanic_type = LSK_holy_dedication_power_mechanic
+				power_type = DD_LSK_holy_dedication_power
+				value = 10
+			}
+			custom_tooltip = " "
+			137 = {
+				add_province_modifier = {
+					name = LSK_modifier_31
+					duration = -1
+				}
+			}
+			1766 = {
+				add_province_modifier = {
+					name = LSK_modifier_32
+					duration = -1
+				}
+			}
+		}
+	}
+
+	LSK_mission_1_10 = { #洗礼 伊利里亚
+		icon = mission_balkan_conquest
+		position = 12
+		required_missions = {
+			LSK_mission_1_9
+			LSK_mission_2_9
+			LSK_mission_3_6
+		}
+		provinces_to_highlight = {
+			region = balkan_region
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				region = balkan_region
+				religion = root
+				value = 45
+			}
+		}
+
+		effect = {
+			ROOT = {
+				define_advisor = {
+					type = quartermaster
+					skill = 3
+					culture = ROOT
+					religion = ROOT
+					discount = yes
+					cost_multiplier = 0.5
+				}
+			}
+			custom_tooltip = " "
+			custom_tooltip = enhenced_Lord_of_Latin_Empire_effect_tooltip
+			set_country_flag = enhenced_Lord_of_Latin_Empire_flag
+			add_country_modifier = {
+				name = LSK_modifier29
+				duration = 9125
+			}
+			carinthia_area = { add_permanent_claim = ROOT }
+			inner_austria_area = { add_permanent_claim = ROOT }
+			austria_proper_area = { add_permanent_claim = ROOT }
+		}
+	}
+
+	LSK_mission_1_11 = {#直面帝国
+		icon = lead_the_empire
+		position = 13
+		required_missions = { LSK_mission_1_10 }
+		provinces_to_highlight = {
+			OR = {
+				area = carinthia_area
+				area = inner_austria_area
+				area = austria_proper_area
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			OR = {
+				emperor = {
+					is_rival = ROOT
+				}
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					OR = {
+						area = carinthia_area
+						area = inner_austria_area
+						area = austria_proper_area
+					}
+					value = 5
+				}
+			}
+		}
+
+		effect = {
+			country_event_with_effect_insight = {
+				id = DD_LSK.5
+				effect = "
+					south_german_region = { add_permanent_claim = ROOT }
+					north_german_region = { add_permanent_claim = ROOT }
+					poland_region = { add_permanent_claim = ROOT }
+
+					custom_tooltip = LSK_mission_enhence_Lord_of_Latin_effect12
+				"
+			}
+			#custom_tooltip = LSK_mission_enhence_Lord_of_Latin_effect4
+		}
+	}
+
+	LSK_mission_1_12 = {
+		icon = mission_apostolic_kingdom
+		position = 15
+		required_missions = { LSK_mission_1_11 }
+		provinces_to_highlight = {
+			is_capital = yes
+			owner = {
+				OR = {
+					is_emperor = yes
+					is_elector = yes
+				}
+			}
+			NOT = { controlled_by = ROOT }
+		}
+
+		trigger = {
+			OR = {
+				AND = {
+					ROOT = { is_emperor = yes }
+					hre_reform_passed = emperor_perpetual_diet
+				}
+				AND = {
+					ROOT = { is_emperor = no }
+					num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+						OR = {
+							region = north_german_region
+							region = south_german_region
+						}
+						value = 40
+					}
+				}
+			}
+		}
+
+		effect = {
+			scandinavia_region = { add_permanent_claim = ROOT }
+			custom_tooltip = " "
+			change_ruler_stat = {
+				type = dip
+				amount = 1
+			}
+			change_ruler_stat = {
+				type = mil
+				amount = 1
+			}
+			custom_tooltip = " "
+			if = {
+				limit = {
+					is_emperor = yes
+					hre_reform_passed = emperor_erbkaisertum
+				}
+				custom_tooltip = LSK_mission_1_12_effect_enable_a_tooltip
+				tooltip = {
+					add_imperial_influence = 20
+					add_country_modifier = {
+						name = "LSK_modifier_86a"
+						duration = -1
+					}
+				}
+				hidden_effect = {
+					add_imperial_influence = 20
+					add_country_modifier = {
+						name = "LSK_modifier_86a"
+						duration = -1
+					}
+				}
+			}
+			else = {
+				custom_tooltip = LSK_mission_1_12_effect_disable_a_tooltip
+				tooltip = {
+					add_imperial_influence = 20
+					add_country_modifier = {
+						name = "LSK_modifier_86a"
+						duration = -1
+					}
+				}
+			}
+			if = {
+				limit = {
+					ROOT = { is_emperor = no }
+					num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+						OR = {
+							region = north_german_region
+							region = south_german_region
+						}
+						value = 40
+					}
+				}
+				custom_tooltip = LSK_mission_1_12_effect_enable_b_tooltip
+				tooltip = {
+					add_government_power = {
+						mechanic_type = LSK_holy_dedication_power_mechanic
+						power_type = DD_LSK_holy_dedication_power
+						value = 10
+					}
+					add_country_modifier = {
+						name = "LSK_modifier_86b"
+						duration = -1
+					}
+				}
+				hidden_effect = {
+					add_government_power = {
+						mechanic_type = LSK_holy_dedication_power_mechanic
+						power_type = DD_LSK_holy_dedication_power
+						value = 10
+					}
+					add_country_modifier = {
+						name = "LSK_modifier_86b"
+						duration = -1
+					}
+				}
+			}
+			else = {
+				custom_tooltip = LSK_mission_1_12_effect_disable_b_tooltip
+				tooltip = {
+					add_government_power = {
+						mechanic_type = LSK_holy_dedication_power_mechanic
+						power_type = DD_LSK_holy_dedication_power
+						value = 20
+					}
+					add_country_modifier = {
+						name = "LSK_modifier_86b"
+						duration = -1
+					}
+				}
+			}
+		}
+	}
+
+	LSK_mission_1_13 = {
+		icon = mission_livonian_knights
+		position = 16
+		required_missions = {
+			LSK_mission_1_12
+			LSK_mission_2_13
+		}
+		provinces_to_highlight = {
+			region = scandinavia_region
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				region = scandinavia_region
+				value = 15
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = "LSK_modifier_96"
+				duration = -1
+			}
+
+		}
+	}
+}
+LSK_conquer_mission_branch2 = {
+	slot = 2
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+		OR = {
+			tag = SSL
+			tag = LSK
+		}
+	}
+
+	LSK_mission_mil_2_1 = {  #雇佣兵
+		icon = ned_in_flanders_fields
+		position = 1
+		provinces_to_highlight = {  }
+
+		trigger = {
+			OR = {
+				num_of_allies = 2
+				prestige = 20
+				any_ally = {
+					has_opinion = {
+						who = ROOT
+						value = 100
+					}
+					custom_trigger_tooltip = {
+						tooltip = SSL_is_catholic
+						religion = catholic
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = "LSK_modifier12"
+				duration = 7300
+			}
+		}
+	}
+	LSK_mission_religion_2_1 = {
+		icon = mission_strengthen_basqaqs
+		position = 2
+		required_missions = { LSK_mission_1_1 }
+		provinces_to_highlight = { province_id = 151 }
+
+		trigger = {
+			151 = {
+				owned_by = ROOT
+				religion = catholic
+				has_tax_building_trigger = yes
+			}
+		}
+
+		effect = {
+			add_treasury = 200
+			custom_tooltip = " "
+			if = {
+				limit = {
+					religion = catholic
+					151 = { has_cardinal = no }
+				}
+				151 = { add_cardinal = yes }
+			}
+			else = {
+				151 = {
+					add_base_tax = 2
+				}
+			}
+		}
+	}
+	LSK_mission_government_2_1 = { #培养官僚
+		icon = misison_uppsala_university
+		position = 3
+		required_missions = { LSK_mission_religion_2_1 }
+		provinces_to_highlight = {  }
+
+		trigger = {
+			OR = {
+				full_idea_group = innovativeness_ideas
+				innovativeness = 25
+				capital_scope = { development = 30 }
+			}
+			OR = {
+				ruler_total_stats = {
+					amount = 12
+				}
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					has_courthouse_building_trigger = yes
+					value = 15
+				}
+			}
+		}
+
+		effect = {
+			change_government_reform_progress = 50
+			custom_tooltip = " "
+			ROOT = {
+				define_advisor = {
+					type = master_of_mint
+					skill = 3
+					culture = ROOT
+					religion = ROOT
+					discount = yes
+					cost_multiplier = 0.5
+				}
+			}
+			custom_tooltip = " "
+			hidden_effect = {
+				unlock_government_reform = { government_reform = LSK_lation_empire_bureaucracy_reform }
+			}
+			if = {
+				limit = {
+					reform_level = 3
+				}
+				add_government_reform = LSK_lation_empire_bureaucracy_reform
+			}
+			else = {
+				custom_tooltip = LSK_mission_reform_unlock_tooltip_effect1
+				tooltip = {
+					add_government_reform = LSK_lation_empire_bureaucracy_reform
+				}
+			}
+
+
+		}
+	}
+	LSK_mission_religion_2_2 = { #基督之庇
+		icon = mission_spread_the_reformation
+		position = 4
+		required_missions = { LSK_mission_religion_1_1 }
+		provinces_to_highlight = {
+			OR = {
+				region = baltic_region
+				region = north_german_region
+				region = south_german_region
+				region = poland_region
+			}
+			OR = {
+				NOT = { religion = root }
+				NOT = { owner = { religion = root } }
+			}
+			NOT = {
+				root = {
+					calc_true_if = {
+						amount = 75
+						all_province = {
+							OR = {
+								region = north_german_region
+								region = south_german_region
+								region = balkan_region
+								region = italy_region
+							}
+							religion = root
+						}
+					}
+				}
+			}
+			NOT = {
+				root = {
+					calc_true_if = {
+						amount = 200
+						all_province = {
+							OR = {
+								region = north_german_region
+								region = south_german_region
+								region = balkan_region
+								region = italy_region
+							}
+							owner = { religion = root }
+						}
+					}
+				}
+			}
+		}
+
+		trigger = {
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = emp_bav_center_of_counter_reformation_tooltip2
+					had_global_flag = {
+						flag = reformation_started
+						days = 18250
+					}
+				}
+				mission_completed = LSK_mission_3_8
+			}
+
+			calc_true_if = {
+				desc = LSK_defend_the_catholic_league_ct
+				amount = 75
+				all_province = {
+					OR = {
+						region = north_german_region
+						region = south_german_region
+						region = balkan_region
+						region = italy_region
+					}
+					religion = root
+				}
+			}
+			calc_true_if = {
+				desc = LSK_defend_the_catholic_league_bt
+				amount = 200
+				all_province = {
+					OR = {
+						region = north_german_region
+						region = south_german_region
+						region = balkan_region
+						region = italy_region
+					}
+					owner = { religion = root }
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = rig_defend_the_catholic_league_at
+			set_country_flag = improved_expansionist_zealotry
+		}
+	}
+
+	LSK_mission_2_3 = { #攻占雅典
+		icon = mission_northumberland_coast
+		position = 5
+		required_missions = { LSK_mission_3_1 }
+		provinces_to_highlight = {
+			OR = {
+				province_id = 146
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			OR = {
+				146 = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				AND = {
+					146 = {
+						owned_by = ATH
+					}
+					ATH = {
+						is_subject = no
+						is_at_war = no
+						ai = yes
+						NOT = {
+							army_size = ROOT
+						}
+						NOT = {
+							num_of_cities = 5
+						}
+						OR = {
+							has_opinion = {
+								who = ROOT
+								value = 150
+							}
+							alliance_with = ROOT
+						}
+					}
+				}
+
+			}
+
+		}
+		effect = {
+			146 = {
+				if = {
+					limit = {
+						NOT = {
+							is_core = ROOT
+						}
+					}
+					add_territorial_core = ROOT
+				}
+				else = {
+					add_local_autonomy = -25
+				}
+			}
+			custom_tooltip = " "
+			if = {
+				limit = {
+					146 = {
+						owned_by = ATH
+					}
+					ATH = {
+						is_subject = no
+						is_at_war = no
+						ai = yes
+						NOT = {
+							army_size = ROOT
+						}
+						NOT = {
+							num_of_cities = 5
+						}
+						OR = {
+							has_opinion = {
+								who = ROOT
+								value = 150
+							}
+							alliance_with = ROOT
+						}
+					}
+				}
+				custom_tooltip = SSL_Balkan_ATH_enable_tooltip
+				create_subject = {
+					subject_type = vassal
+					subject = ATH
+				}
+				else = {
+					custom_tooltip = SSL_Balkan_ATH_disable_tooltip
+					tooltip = {
+						create_subject = {
+							subject_type = vassal
+							subject = ATH
+						}
+					}
+				}
+			}
+		}
+	}
+	LSK_mission_2_4 = {
+		icon = fortress_of_belgrade
+		position = 6
+		required_missions = { LSK_mission_2_3 }
+		provinces_to_highlight = {
+			OR = {
+				province_id = 145
+				province_id = 4701
+				province_id = 1773
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			145 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			4701 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			1773 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = LSK_modifier_56
+				duration = 7300
+			}
+			145 = {
+				add_local_autonomy = -25
+				add_nationalism = -10
+			}
+			4701 = {
+				add_local_autonomy = -25
+				add_nationalism = -10
+			}
+			1773 = {
+				add_local_autonomy = -25
+				add_nationalism = -10
+			}
+		}
+	}
+	LSK_mission_2_5 = { #雅典
+		icon = mission_parthenon
+		position = 7
+		required_missions = { LSK_mission_2_4 }
+		provinces_to_highlight = { province_id = 146 }
+
+		trigger = {
+			146 = {
+				country_or_subject_holds = ROOT
+				development = 16
+				num_of_buildings_in_province = 1
+			}
+		}
+
+		effect = {
+			146 = {
+				add_permanent_province_modifier = {
+					name = "LSK_modifier6"
+					duration = -1
+				}
+			}
+			if = {
+				limit = { has_institution = renaissance }
+				add_adm_power = 200
+				add_mil_power = 200
+				add_dip_power = 200
+				add_prestige_or_monarch_power = { amount = 20 }
+			}
+			else = {
+				146 = {
+					add_institution_embracement = {
+						which = renaissance
+						value = 100
+					}
+				}
+				add_adm_power = 50
+				add_mil_power = 50
+				add_dip_power = 50
+				add_prestige_or_monarch_power = { amount = 10 }
+			}
+			if = {
+				limit = {
+					exists = ATH
+				}
+				if = {
+					limit = {
+						ATH = {
+							vassal_of = ROOT
+							NOT = {
+								liberty_desire = 40
+							}
+							has_opinion = {
+								who = ROOT
+								value = 180
+							}
+						}
+						ROOT = {
+							army_size = 30
+						}
+					}
+					custom_tooltip = SSL_Balkan_ATH_enable_tooltip2
+					inherit = ATH
+				}
+				else = {
+					custom_tooltip = SSL_Balkan_ATH_disable_tooltip2
+					tooltip = {
+						inherit = ATH
+					}
+				}
+			}
+		}
+	}
+	LSK_mission_2_6 = { #纷争
+		icon = mission_consulate_of_the_sea
+		position = 8
+		required_missions = {
+			LSK_mission_3_3
+			LSK_mission_2_5
+		}
+		provinces_to_highlight = {  }
+
+		trigger = {
+			religious_unity = 0.9
+			OR = {
+				AND = {
+					OR = {
+						has_estate_privilege = estate_church_enforced_one_faith
+						has_estate_privilege = estate_church_one_faith_one_culture
+						inquisitor = 2
+					}
+				}
+				AND = {
+					OR = {
+						has_estate_privilege = estate_burghers_enforced_interfaith_dialogue
+						theologian = 2
+					}
+				}
+
+			}
+
+		}
+
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						has_estate_privilege = estate_church_enforced_one_faith
+						has_estate_privilege = estate_church_one_faith_one_culture
+						inquisitor = 2
+					}
+				}
+				custom_tooltip = LSK_enforce_or_tolerate_enable_a_tooltip
+				add_country_modifier = {
+					name = LSK_modifier14_a
+					duration = 7300
+				}
+				hidden_effect = {
+					every_owned_province = {
+						limit = {
+							has_province_modifier = LSK_pro_modifier2a
+						}
+						remove_province_modifier = LSK_pro_modifier2a
+						add_province_modifier = {
+							name = LSK_pro_modifier2a_type1
+							duration = -1
+						}
+					}
+				}
+
+				set_country_flag = Greek_province_add_buff_effect_flag_update1 #强制
+			}
+			else = {
+				custom_tooltip = LSK_enforce_or_tolerate_disable_a_tooltip
+				tooltip = {
+					add_country_modifier = {
+						name = LSK_modifier14_a
+						duration = 7300
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					OR = {
+						has_estate_privilege = estate_burghers_enforced_interfaith_dialogue
+						theologian = 2
+					}
+				}
+				custom_tooltip = LSK_enforce_or_tolerate_enable_b_tooltip
+				hidden_effect = {
+					every_owned_province = {
+						limit = {
+							has_province_modifier = LSK_pro_modifier2a
+						}
+						remove_province_modifier = LSK_pro_modifier2a
+
+						add_province_modifier = {
+							name = LSK_pro_modifier2a_type2
+							duration = -1
+						}
+					}
+				}
+				set_country_flag = Greek_province_add_buff_effect_flag_update2 #宽容
+				add_country_modifier = {
+					name = LSK_modifier14_b
+					duration = 7300
+				}
+				add_country_modifier = {
+					name = LSK_modifier14_b_religion_cov
+					duration = -1
+				}
+				custom_tooltip = LSK_enforce_or_tolerate_disable_b_tooltip_ex
+			}
+			else = {
+
+				custom_tooltip = LSK_enforce_or_tolerate_disable_b_tooltip
+				tooltip = {
+					add_country_modifier = {
+						name = LSK_modifier14_b
+						duration = 7300
+					}
+					add_country_modifier = {
+						name = LSK_modifier14_b_religion_cov
+						duration = -1
+					}
+				}
+				custom_tooltip = LSK_enforce_or_tolerate_disable_b_tooltip_ex
+			}
+
+
+		}
+	}
+	LSK_mission_2_7 = { #帝国新生
+		icon = mission_engelbrekt
+		position = 9
+		required_missions = { LSK_mission_2_6 }
+		provinces_to_highlight = {
+			OR = {
+				province_id = 151 # Constantinople
+				province_id = 149	# Edirne
+				province_id = 144  # Epiros
+				province_id = 147	# Salonica
+				province_id = 148	# Macedonia
+				province_id = 146	# Athens
+				province_id = 145	# Morea
+				province_id = 1773	# Achea
+				province_id = 1853	# Kozani
+			}
+			OR = {
+				AND = {
+					ROOT = {
+						has_country_flag = Greek_province_add_buff_effect_flag_update1
+					}
+					OR = {
+						NOT = { owned_by = ROOT }
+						NOT = {
+							religion = ROOT
+						}
+					}
+				}
+				AND = {
+					ROOT = {
+						NOT = {
+							has_country_flag = Greek_province_add_buff_effect_flag_update1
+						}
+					}
+					NOT = { owned_by = ROOT }
+				}
+			}
+
+		}
+
+		trigger = {
+			legitimacy_equivalent = 85
+			owns_core_province = 149	# Edirne
+			owns_core_province = 144  # Epiros
+			owns_core_province = 147	# Salonica
+			owns_core_province = 148	# Macedonia
+			owns_core_province = 146	# Athens
+			owns_core_province = 145	# Morea
+			owns_core_province = 1773	# Achea
+			owns_core_province = 1853	# Kozani
+			owns_core_province = 151  # Constantinople
+			151 = {		# Constantinople
+				is_state = yes
+			}
+			is_at_war = no
+			is_free_or_tributary_trigger = yes
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = LSK_mission_2_7_trigger_tooltip1
+					has_country_flag = Greek_province_add_buff_effect_flag_update1
+					149 = { religion = ROOT }
+					144 = { religion = ROOT }
+					147 = { religion = ROOT }
+					148 = { religion = ROOT }
+					146 = { religion = ROOT }
+					145 = { religion = ROOT }
+					1773 = { religion = ROOT }
+					1853 = { religion = ROOT }
+					151 = { religion = ROOT }
+				}
+				custom_trigger_tooltip = {
+					tooltip = LSK_mission_2_7_trigger_tooltip2
+					has_country_flag = Greek_province_add_buff_effect_flag_update2 #宽容
+					stability = 2
+					religious_unity = 1
+				}
+			}
+		}
+
+		effect = {
+			country_event_with_effect_insight = {
+				id = DD_LSK.2
+				effect = "
+					151 = {
+						add_province_modifier = {
+							name = LSK_modifier11
+							duration = -1
+						}
+					}
+					add_prestige_or_monarch_power = { amount = 50 }
+					add_war_exhaustion = -10
+					add_country_modifier = {
+						name = LSK_modifier_87
+						duration = -1
+					}
+					DD_change_primary_culture = {
+						culture = greek
+					}
+					custom_tooltip = DD_BYZ_nation_tt
+				"
+			}
+
+			if = {
+				limit = {
+					has_country_flag = Greek_province_add_buff_effect_flag_update1
+
+				}
+				custom_tooltip = LSK_enforce_or_tolerate_follow_upenable_a_tooltip
+				add_country_modifier = {
+					name = LSK_modifier15_a
+					duration = -1
+				}
+			}
+			else = {
+				custom_tooltip = LSK_enforce_or_tolerate_follow_updisable_a_tooltip
+				tooltip = {
+					add_country_modifier = {
+						name = LSK_modifier15_a
+						duration = -1
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					has_country_flag = Greek_province_add_buff_effect_flag_update2
+
+				}
+				custom_tooltip = LSK_enforce_or_tolerate_follow_upenable_b_tooltip
+				add_country_modifier = {
+					name = LSK_modifier15_b
+					duration = -1
+				}
+			}
+			else = {
+				custom_tooltip = LSK_enforce_or_tolerate_follow_updisable_b_tooltip
+				tooltip = {
+					add_country_modifier = {
+						name = LSK_modifier15_b
+						duration = -1
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					NOT = {
+						has_disaster = LTE_nominal_empire_dis
+					}
+				}
+				clr_country_flag = enable_LTE_nominal_empire_dis_flag #名义上的帝国 将不再触发
+				custom_tooltip = disable_LTE_nominal_empire_dis_tooltip
+			}
+		}
+	}
+	LSK_mission_2_8 = { #希腊火
+		icon = byz_greek_fire
+		position = 10
+		required_missions = {
+			LSK_mission_3_4
+			LSK_mission_2_7
+		}
+		provinces_to_highlight = {  }
+
+		trigger = {
+			AND = {
+				is_in_deficit = no
+				has_adm_advisor_3 = yes
+				has_dip_advisor_3 = yes
+				has_mil_advisor_3 = yes
+			}
+		}
+
+		effect = {
+			change_government_reform_progress = 50
+
+			custom_tooltip = " "
+			add_country_modifier = {
+				name = "LSK_modifier_89"
+				duration = 9125
+			}
+
+			set_country_flag = enable_LSK_modifier_89_ex_flag
+			tooltip = {
+				custom_tooltip = LSK_mission_reform_unlock_tooltip_effect2
+				add_government_reform = LSK_lation_empire_military_doctrines_reform
+			}
+			hidden_effect = {
+				unlock_government_reform = { government_reform = LSK_lation_empire_military_doctrines_reform }
+			}
+			custom_tooltip = " "
+			custom_tooltip = LSK_mission_2_8_effect_tooltip
+			tooltip = {
+				add_country_modifier = {
+					name = LSK_modifier_89_ex
+					duration = 9125
+				}
+
+			}
+		}
+	}
+
+	LSK_mission_2_9 = { #塞尔维亚
+		icon = mch_bypass_great_wall
+		position = 11
+		required_missions = { LSK_mission_3_5 }
+		provinces_to_highlight = {
+			OR = {
+				area = macedonia_area
+				area = serbia_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			macedonia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			serbia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			add_government_power = {
+				mechanic_type = LSK_holy_dedication_power_mechanic
+				power_type = DD_LSK_holy_dedication_power
+				value = 10
+			}
+			add_army_tradition_or_mil_power = {
+				amount = 20
+			}
+			custom_tooltip = " "
+			4239 = {
+				add_province_modifier = {
+					name = LSK_modifier_34
+					duration = -1
+				}
+			}
+			3001 = {
+				add_province_modifier = {
+					name = LSK_modifier_35
+					duration = -1
+				}
+			}
+		}
+	}
+
+	LSK_mission_2_10 = { #喀尔巴恰
+		icon = mission_potosi_silver
+		position = 12
+		required_missions = { LSK_mission_3_6 }
+		provinces_to_highlight = {
+			region = carpathia_region
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				region = carpathia_region
+				value = 18
+			}
+		}
+
+		effect = {
+			add_power_projection = {
+				type = mission_rewards_power_projection amount = 25
+			}
+			custom_tooltip = " "
+			add_country_modifier = {
+				name = LSK_modifier25
+				duration = 9125
+			}
+			crimea_region = { add_permanent_claim = ROOT }
+			ruthenia_region = { add_permanent_claim = ROOT }
+		}
+	}
+
+	LSK_mission_2_11 = { #第聂伯河的圣行
+		icon = mission_retake_ceuta
+		position = 13
+		required_missions = { LSK_mission_2_10 }
+		provinces_to_highlight = {
+			OR = {
+				region = crimea_region
+				region = ruthenia_region
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				OR = {
+					region = crimea_region
+					region = ruthenia_region
+				}
+				religion = root
+				value = 40
+			}
+		}
+
+		effect = {
+			country_event_with_effect_insight = {
+				id = DD_LSK.7
+				effect = "
+					add_country_modifier = {
+						name = LSK_modifier26
+						duration = 9125
+					}
+					russia_region = { add_permanent_claim = ROOT }
+					ural_region = { add_permanent_claim = ROOT }
+				"
+			}
+		}
+	}
+
+	LSK_mission_2_12 = { #莫斯科教区
+		icon = mission_saint_basils_cathedral
+		position = 14
+		required_missions = { LSK_mission_2_11 }
+		provinces_to_highlight = {
+			OR = {
+				area = moscow_area
+				area = oka_area
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			moscow_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			oka_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			295 = {
+				religion = root
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = LSK_modifier27
+				duration = 9125
+			}
+			custom_tooltip = LSK_mission_enhence_Lord_of_Latin_effect3
+			295 = {
+				add_province_modifier = {
+					name = LSK_Latin_Patriarchate_Moscow
+					duration = -1
+				}
+			}
+		}
+	}
+
+	LSK_mission_2_13 = { #罗斯归正
+		icon = show_piety
+		position = 15
+		required_missions = { LSK_mission_2_12 }
+		provinces_to_highlight = {
+			OR = {
+				region = russia_region
+				region = ural_region
+				region = crimea_region
+				region = ruthenia_region
+			}
+			OR = {
+				NOT = {
+					religion = root
+				}
+				NOT = { country_or_non_sovereign_subject_holds = ROOT }
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				OR = {
+					region = russia_region
+					region = ural_region
+					region = crimea_region
+					region = ruthenia_region
+				}
+				religion = ROOT
+				value = 75
+			}
+		}
+
+		effect = {
+			country_event_with_effect_insight = {
+				id = DD_LSK.17
+				effect = "
+					add_government_power = {
+						mechanic_type = LSK_holy_dedication_power_mechanic
+						power_type = DD_LSK_holy_dedication_power
+						value = 10
+					}
+					add_country_modifier = {
+						name = LSK_modifier_94
+						duration = -1
+					}
+				"
+			}
+
+
+		}
+	}
+}
+LSK_conquer_mission_branch3 = {
+	slot = 3
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+		OR = {
+			tag = SSL
+			tag = LSK
+		}
+	}
+
+	LSK_mission_mil_3_1 = {
+		icon = mission_marwari_horses
+		position = 2
+		required_missions = { LSK_mission_mil_2_1 LSK_mission_4_1 }
+		provinces_to_highlight = {  province_id = 147 }
+
+		trigger = {
+			147 = {
+				has_manpower_building_trigger = yes
+				has_forcelimit_building_trigger = yes
+				base_manpower = 10
+			}
+		}
+		effect = {
+			147 = {
+				add_province_modifier = {
+					name = "LSK_modifier2"
+					duration = -1
+				}
+			}
+		}
+	}
+
+	LSK_mission_mil_3_2 = { #开局军事事件
+		icon = mission_portuguese_oman
+		position = 3
+		provinces_to_highlight = {  }
+
+		trigger = {
+			OR = {
+				army_size_percentage = 0.9
+				army_size = 15
+			}
+			OR = {
+				is_monarch_leader = yes
+				has_mil_advisor = yes
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = LSK_modifier16
+				duration = 9125
+			}
+			create_general = { tradition = 50 culture = root }
+			custom_tooltip = " "
+			northern_greece_area = { add_permanent_claim = ROOT }
+			macedonia_area = { add_permanent_claim = ROOT }
+			morea_area = { add_permanent_claim = ROOT }
+		}
+	}
+
+	LSK_mission_3_1 = {
+		icon = mission_trade_with_cathay
+		position = 4
+		required_missions = { LSK_mission_mil_3_2 }
+		provinces_to_highlight = {
+			province_id = 148
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			OR = {
+				tag = LSK
+				was_tag = LSK
+			}
+			148 = { owned_by = ROOT }
+		}
+
+		effect = {
+			custom_tooltip = LSK_mission_3_1_tt
+			if = {
+				limit = { 148 = { NOT = { religion = catholic }  }  }
+				148 = {
+					add_province_modifier = {
+						name = "LSK_pro_modifier1a"
+						duration = -1
+					}
+				}
+				custom_tooltip = LSK_mission_3_1_effect_tooltip
+			}
+			else = {
+				148 = {
+					add_province_modifier = {
+						name = "LSK_pro_modifier1b"
+						duration = -1
+					}
+				}
+			}
+			thrace_area = { add_permanent_claim = ROOT }
+			bulgaria_area = { add_permanent_claim = ROOT }
+			custom_tooltip = " "
+			custom_tooltip = LSK_mission_3_1_effect_tooltip2
+			hidden_effect = {
+				remove_country_modifier = LSK_modifier0
+				add_country_modifier = {
+					name = "LSK_modifier0_half"
+					duration = -1
+				}
+			}
+		}
+	}
+
+	LSK_mission_3_2 = { #色雷斯
+		icon = prosper_in_piedmont
+		position = 5
+		required_missions = { LSK_mission_3_1 }
+		provinces_to_highlight = {
+			area = thrace_area
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				area = thrace_area
+				value = 3
+			}
+		}
+
+		effect = {
+			silistria_area = { add_permanent_claim = ROOT }
+			hudavendigar_area = { add_permanent_claim = ROOT }
+			custom_tooltip = LSK_mission_3_2_effect
+			hidden_effect = {
+				thrace_area = {
+					limit = {
+						NOT = { religion = catholic }
+						owned_by = ROOT
+					}
+					add_province_modifier = {
+						name = "LSK_pro_modifier2a"
+						duration = -1
+					}
+				}
+				thrace_area = {
+					limit = {
+						religion = catholic
+						owned_by = ROOT
+					}
+					add_province_modifier = {
+						name = "LSK_pro_modifier2b"
+						duration = -1
+					}
+				}
+			}
+
+		}
+	}
+
+	LSK_mission_3_3 = { #君士坦丁堡
+		icon = take_constantinople
+		position = 7
+		required_missions = { LSK_mission_3_2 }
+		provinces_to_highlight = {
+			province_id = 151
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+
+		}
+
+		trigger = {
+			151 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			country_event_with_effect_insight = {
+				id = DD_LSK.12
+				effect = "
+					add_stability_or_adm_power = yes
+					151 = {
+						add_province_modifier = {
+							name = LSK_modifier4
+							duration = -1
+						}
+					}
+					add_country_modifier = {
+						name = LSK_modifier13
+						duration = 7300
+					}
+					custom_tooltip = enable_potential_LTE_nominal_empire_dis_tooltip
+					custom_tooltip = LSK_mission_3_3_effect
+				"
+			}
+
+		}
+	}
+
+	LSK_mission_3_4 = { #圣父下的帝国
+		icon = the_latin_empire
+		position = 9
+		required_missions = { LSK_mission_3_3 }
+		provinces_to_highlight = {
+			province_id = 151
+		}
+
+		trigger = {
+			151 = {
+				is_state_core = ROOT
+				is_state = yes
+				owned_by = ROOT
+			}
+			total_development = 150
+			OR = {
+				is_defender_of_faith = yes
+				any_ally = {
+					custom_trigger_tooltip = {
+						tooltip = SSL_is_catholic
+						religion = catholic
+					}
+					OR = {
+						is_great_power = yes
+						is_defender_of_faith = yes
+					}
+				}
+			}
+		}
+
+		effect = {
+			remove_country_modifier = LSK_modifier0_half
+			change_ruler_stat = {
+				type = adm
+				amount = 1
+			}
+			change_ruler_stat = {
+				type = dip
+				amount = 1
+			}
+			change_ruler_stat = {
+				type = mil
+				amount = 1
+			}
+			hidden_effect = { set_government_rank = 3 }
+			custom_tooltip = become_an_empire_tt
+			country_event_with_effect_insight = {
+				id = DD_LSK.4
+				effect = "
+					151 = {
+						move_capital_effect = yes
+					}
+					add_war_exhaustion = -10
+					swap_free_idea_group = yes
+					add_government_reform = DD_LSK_Latin_Empire_reform
+					custom_tooltip = DD_LSK_Latin_Empire_reform_tooltip
+				"
+			}
+
+		}
+	}
+
+	LSK_mission_3_5 = { #多瑙河的圣战
+		icon = shield_of_christendom
+		position = 10
+		required_missions = { LSK_mission_3_4 }
+		provinces_to_highlight = {  }
+
+		trigger = {
+			army_size = 40
+			OR = {
+				num_of_generals = 3
+				num_of_generals_with_traits = 1
+			}
+		}
+
+		effect = {
+			add_government_power = {
+            	mechanic_type = LSK_holy_dedication_power_mechanic
+            	power_type = DD_LSK_holy_dedication_power
+            	value = 10
+        	}
+			custom_tooltip = " "
+			country_event_with_effect_insight = {
+				id = DD_LSK.1
+				effect = "
+					add_yearly_manpower = 1
+					add_country_modifier = {
+						name = LSK_modifier20
+						duration = 7300
+					}
+					balkan_region = { add_permanent_claim = ROOT }
+					custom_tooltip = LSK_mission_3_5_effect_tooltip
+					custom_tooltip = LSK_mission_enhence_Lord_of_Latin_effect10
+				"
+			}
+		}
+	}
+
+	LSK_mission_3_6 = { #保加利亚
+		icon = protect_against_austria
+		position = 11
+		required_missions = { LSK_mission_3_5 }
+		provinces_to_highlight = {
+			OR = {
+				area = bulgaria_area
+				area = silistria_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			bulgaria_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			silistria_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			add_papal_influence = 50
+			carpathia_region = { add_permanent_claim = ROOT }
+			custom_tooltip = " "
+			4704 = {
+				add_province_modifier = {
+					name = LSK_modifier_36
+					duration = -1
+				}
+			}
+			2750 = {
+				add_province_modifier = {
+					name = LSK_modifier_37
+					duration = -1
+				}
+			}
+		}
+	}
+
+	LSK_mission_3_7 = { #的黎波里
+		icon = mission_al-wadi_al-kabir
+		position = 12
+		required_missions = { LSK_mission_4_9 }
+		provinces_to_highlight = {
+			OR = {
+				province_id = 151
+				province_id = 148
+				province_id = 146
+				province_id = 318
+				area = cyrenaica_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			cyrenaica_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			151 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			148 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			146 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			318 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = "LSK_modifier_91"
+				duration = -1
+			}
+			151 = {
+				add_province_modifier = {
+					name = "LSK_modifier10"
+					duration = -1
+				}
+			}
+			148 = {
+				add_province_modifier = {
+					name = "LSK_modifier10"
+					duration = -1
+				}
+			}
+			146 = {
+				add_province_modifier = {
+					name = "LSK_modifier10"
+					duration = -1
+				}
+			}
+			318 = {
+				add_province_modifier = {
+					name = "LSK_modifier10"
+					duration = -1
+				}
+			}
+
+			maghreb_region = { add_permanent_claim = ROOT }
+			custom_tooltip = " "
+			custom_tooltip = LSK_mission_enhence_Lord_of_Latin_effect11
+		}
+	}
+
+	LSK_mission_3_8 = {
+		icon = ark_of_the_covenant
+		position = 13
+		required_missions = { LSK_mission_4_10 }
+		provinces_to_highlight = {
+			province_id = 1227
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			1227 = {
+				country_or_non_sovereign_subject_holds = ROOT
+				religion = root
+			}
+		}
+
+		effect = {
+			country_event_with_effect_insight = {
+				id = DD_LSK.98
+				effect = "
+					add_stability_or_adm_power = yes
+					add_country_modifier = {
+						name = LSK_modifier_98
+						duration = -1
+					}
+				"
+			}
+			horn_of_africa_region = { add_permanent_claim = ROOT }
+			custom_tooltip = " "
+			custom_tooltip = LSK_mission_enhence_Lord_of_Latin_effect5
+		}
+	}
+
+	LSK_mission_3_9 = {
+		icon = the_fountain_of_youth
+		position = 14
+		required_missions = { LSK_mission_3_8 }
+		provinces_to_highlight = {
+			region = horn_of_africa_region
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				region = horn_of_africa_region
+				religion = root
+				value = 20
+			}
+		}
+
+		effect = {
+			country_event_with_effect_insight = {
+				id = DD_LSK.99
+				effect = "
+					add_prestige_or_monarch_power = { amount = 25 }
+					add_country_modifier = {
+						name = LSK_modifier_99
+						duration = -1
+					}
+				"
+			}
+		}
+	}
+
+	LSK_mission_3_10 = {
+		icon = spread_piety
+		position = 16
+		required_missions = {
+			LSK_mission_3_9
+			LSK_mission_4_13
+			LSK_mission_5_10
+			LSK_mission_2_13
+			LSK_mission_1_12
+		}
+		provinces_to_highlight = {  }
+
+		trigger = {
+				num_of_states = 25
+				if = {
+					limit = { has_estate = estate_nobles }
+					num_of_estate_agendas_completed = {
+						estate = estate_nobles
+						value = 3
+					}
+				}
+				else = {
+					NOT = { has_estate = estate_nobles }
+				}
+				if = {
+					limit = { has_estate = estate_burghers }
+					num_of_estate_agendas_completed = {
+						estate = estate_burghers
+						value = 3
+					}
+				}
+				else = {
+					NOT = { has_estate = estate_burghers }
+				}
+				if = {
+					limit = { has_estate = estate_church }
+					num_of_estate_agendas_completed = {
+						estate = estate_church
+						value = 3
+					}
+				}
+				else = {
+					NOT = { has_estate = estate_church }
+				}
+				if = {
+					limit = { has_dlc = "Emperor" }
+					is_hegemon = yes
+				}
+				total_development = 1000
+				army_size = 150
+				OR = {
+					has_had_golden_age = yes
+					in_golden_age = yes
+				}
+		}
+
+		effect = {
+			change_ruler_stat = {
+				type = adm
+				amount = 1
+			}
+			change_ruler_stat = {
+				type = dip
+				amount = 1
+			}
+			change_ruler_stat = {
+				type = mil
+				amount = 1
+			}
+			#override_country_name = Regnum_Caeleste_in_Terra
+			country_event_with_effect_insight = {
+				id = DD_LSK.100
+				effect = "
+
+					add_splendor = 200
+					add_country_modifier = {
+						name = LSK_modifier_100
+						duration = -1
+					}
+				"
+			}
+		}
+	}
+}
+LSK_conquer_mission_branch4 = {
+	slot = 4
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+		OR = {
+			tag = SSL
+			tag = LSK
+		}
+	}
+
+	LSK_mission_4_1 = {
+		icon = mission_demand_garjat_fealty
+		position = 1
+		provinces_to_highlight = {
+			province_id = 147
+		}
+
+		trigger = {
+			147 = {
+				development = 16
+				num_of_buildings_in_province = 2
+			}
+		}
+
+		effect = {
+			147 = {
+				add_province_modifier = {
+					name = "LSK_modifier1"
+					duration = 9125
+				}
+			}
+			capital_scope = {
+				add_scaled_local_adm_power = 5
+				add_scaled_local_dip_power = 5
+				add_scaled_local_mil_power = 5
+			}
+		}
+	}
+
+	LSK_mission_4_2 = {
+		icon = mission_grand_bengali_shipyards
+		position = 2
+		required_missions = {
+			LSK_mission_4_1
+			LSK_mission_5_1
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 1320
+				province_has_center_of_trade_of_level = 1
+				trade_goods = wine
+			}
+		}
+
+		trigger = {
+			1320 = { #constantinople
+				trade_share = {
+					country = ROOT
+					share = 50
+				}
+			}
+			trade_goods_produced_amount = {
+				trade_goods = wine
+				amount = 10
+			}
+			num_of_centers_of_trade = 8
+		}
+
+		effect = {
+			ROOT = {
+				define_advisor = {
+					type = trader
+					skill = 3
+					culture = ROOT
+					religion = ROOT
+					discount = yes
+					cost_multiplier = 0.5
+				}
+			}
+			custom_tooltip = " "
+			change_price = {
+				trade_goods = wine
+				key = SSL_Wine_value
+				value = 0.5
+				duration = 14600
+			}
+			custom_tooltip = " "
+			add_years_of_owned_provinces_production_income = {
+				years = 10
+				trigger = {
+					trade_goods = wine
+				}
+				custom_tooltip = SSL_prod_from_wine
+			}
+			custom_tooltip = " "
+			custom_tooltip = DD_LSK_num_of_centers_of_trade_develop
+			hidden_effect = {
+				random_owned_province = {
+					limit = {
+						province_has_center_of_trade_of_level = 1
+					}
+					add_base_production = 1
+					type = random
+					amount = 8
+				}
+			}
+		}
+	}
+
+	LSK_mission_4_3 = {
+		icon = imperial_navy
+		position = 3
+		required_missions = {
+			LSK_mission_4_2
+			LSK_mission_5_2
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 1320
+				province_id = 377
+				province_id = 358
+			}
+			NOT = {
+				trade_share = {
+					country = ROOT
+					share = 80
+				}
+			}
+		}
+		trigger = {
+			1320 = { #constantinople
+				trade_share = {
+					country = ROOT
+					share = 50
+				}
+			}
+			377 = { #aleppo
+				trade_share = {
+					country = ROOT
+					share = 50
+				}
+			}
+			358 = { #Alexandria
+				trade_share = {
+					country = ROOT
+					share = 50
+				}
+			}
+			num_of_owned_provinces_with = {
+				has_manufactory_trigger = yes
+				value = 10
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = LSK_modifier_38
+				duration = -1
+			}
+			hidden_effect = {
+				unlock_estate_privilege = {
+					estate_privilege = estate_burghers_BYZ_single_market
+				}
+			}
+			custom_tooltip = BYZ_unlock_mercantilism_privilege
+
+			custom_tooltip = " "
+
+			add_mercantilism = 3
+
+			custom_tooltip = " "
+
+
+			custom_tooltip = DD_LSK_distribute_0_10_0_dev_in_manufactories
+			hidden_effect = {
+				random_owned_province = {
+					limit = {
+						has_manufactory_trigger = yes
+					}
+					add_base_production = 1
+					type = random
+					amount = 10
+				}
+			}
+		}
+	}
+
+	LSK_mission_dev_4_1 = { #高原
+		icon = mission_found_the_city_of_agra
+		position = 4
+		required_missions = { LSK_mission_5_3 }
+		provinces_to_highlight = {
+			OR = {
+				area = erzurum_area
+				area = north_kurdistan_area
+			}
+			OR = {
+				NOT = { country_or_non_sovereign_subject_holds = ROOT }
+				AND = {
+					country_or_non_sovereign_subject_holds = ROOT
+					has_fort_building_trigger = no
+				}
+			}
+		}
+
+		trigger = {
+			erzurum_area= {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			north_kurdistan_area= {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				OR = {
+					area = erzurum_area
+					area = north_kurdistan_area
+				}
+				has_fort_building_trigger = yes
+				value = 3
+			}
+		}
+
+		effect = {
+			custom_tooltip = SSL_forts_modifier_effect
+			hidden_effect = {
+				erzurum_area= {
+					limit = {
+						has_fort_building_trigger = yes
+					}
+					add_province_modifier = {
+						name = LSK_modifier_53
+						duration = -1
+					}
+				}
+				north_kurdistan_area= {
+					limit = {
+						has_fort_building_trigger = yes
+					}
+					add_province_modifier = {
+						name = LSK_modifier_53
+						duration = -1
+					}
+				}
+			}
+
+		}
+	}
+
+	LSK_mission_dev_4_2 = {
+		icon = mission_colonial
+		position = 5
+		required_missions = { LSK_mission_3_1 }
+		provinces_to_highlight = { province_id = 148 }
+
+		trigger = {
+			148 = {
+				country_or_non_sovereign_subject_holds = ROOT
+				development = 20
+				num_of_buildings_in_province = 2
+			}
+		}
+
+		effect = {
+			148 = {
+				add_province_modifier = {
+					name = "LSK_modifier7"
+					duration = -1
+				}
+			}
+		}
+	}
+
+	LSK_mission_4_4 = { #阿德里安堡
+		icon = fortify_malta
+		position = 6
+		required_missions = { LSK_mission_3_2 }
+		provinces_to_highlight = { province_id = 149 }
+
+		trigger = {
+			149 = {
+				country_or_non_sovereign_subject_holds = ROOT
+				base_manpower = 10
+				has_fort_building_trigger = yes
+			}
+		}
+
+		effect = {
+			149 = {
+				add_province_modifier = {
+					name = "LSK_modifier5"
+					duration = -1
+				}
+			}
+		}
+	}
+
+	LSK_mission_4_5 = { #黑海进军
+		icon = mission_look_west
+		position = 7
+		required_missions = { LSK_mission_5_4 }
+		provinces_to_highlight = {
+			OR = {
+				area = hudavendigar_area
+				area = kastamonu_area
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			hudavendigar_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			kastamonu_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = LSK_modifier22
+				duration = 9125
+			}
+			erzurum_area = { add_permanent_claim = ROOT }
+			north_kurdistan_area = { add_permanent_claim = ROOT }
+			caucasia_region = { add_permanent_claim = ROOT }
+		}
+	}
+
+	LSK_mission_4_6 = { #埃里温
+		icon = arm_etchmiadzin_cathedral
+		position = 8
+		required_missions = { LSK_mission_4_5 }
+		provinces_to_highlight = {
+			area = armenia_area
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			armenia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			419 = {
+				religion = root
+			}
+		}
+
+		effect = {
+			419 = {
+				add_province_modifier = {
+					name = LSK_Latin_Patriarchate_Yerevan
+					duration = -1
+				}
+			}
+		}
+	}
+
+	LSK_mission_4_7 = {
+		icon = mission_potosi_silver
+		position = 9
+		required_missions = { LSK_mission_4_6 }
+		provinces_to_highlight = {
+			region = caucasia_region
+			OR = {
+				NOT = {
+					religion = root
+				}
+				NOT = { country_or_non_sovereign_subject_holds = ROOT }
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				region = caucasia_region
+				religion = root
+				value = 18
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = "LSK_modifier_90"
+				duration = -1
+			}
+			custom_tooltip = " "
+			add_government_power = {
+				mechanic_type = LSK_holy_dedication_power_mechanic
+				power_type = DD_LSK_holy_dedication_power
+				value = 10
+			}
+		}
+	}
+
+	LSK_mission_4_8 = {
+		icon = chater_the_voc
+		position = 10
+		required_missions = { LSK_mission_3_4 }
+		provinces_to_highlight = {
+			OR = {
+				province_id = 151
+				province_id = 316
+			}
+		}
+		trigger = {
+			151	= {
+				owned_by = ROOT
+				has_trade_building_trigger = yes
+				has_shipyard_building_trigger = yes
+				base_production = 12
+			}
+			316	= {
+				country_or_non_sovereign_subject_holds = ROOT
+				has_trade_building_trigger = yes
+				has_shipyard_building_trigger = yes
+				base_production = 8
+			}
+		}
+
+		effect = {
+			151 = {
+				upgrade_trade_building = yes
+				add_province_modifier = {
+					name = "LSK_modifier8"
+					duration = -1
+				}
+			}
+			316 = {
+				upgrade_trade_building = yes
+				add_province_modifier = {
+					name = "LSK_modifier9"
+					duration = -1
+				}
+			}
+		}
+	}
+
+	LSK_mission_4_9 = { #海路保障
+		icon = capture_adriatic_ports
+		position = 11
+		required_missions = { LSK_mission_3_5 }
+		provinces_to_highlight = { }
+
+		trigger = {
+			num_ships_protecting_trade = 15
+			num_of_transport = 25
+			navy_size = 50
+		}
+
+		effect = {
+			country_event_with_effect_insight = {
+				id = DD_LSK.3
+				effect = "
+					add_yearly_sailors = 3
+					add_country_modifier = {
+						name = LSK_modifier21
+						duration = 7300
+					}
+					delta_area = { add_permanent_claim = ROOT }
+					cyrenaica_area = { add_permanent_claim = ROOT }
+					bahari_area = { add_permanent_claim = ROOT }
+					palestine_area = { add_permanent_claim = ROOT }
+				"
+			}
+		}
+	}
+
+	LSK_mission_4_10 = {
+		icon = mission_onward_to_gaur
+		position = 12
+		required_missions = { LSK_mission_4_9 }
+		provinces_to_highlight = {
+			OR = {
+				area = bahari_area
+				area = delta_area
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				OR = {
+					area = bahari_area
+					area = delta_area
+				}
+				value = 4
+			}
+		}
+
+		effect = {
+			358 = {
+				add_province_modifier = {
+					name = LSK_Latin_Patriarchate_Alexandria
+					duration = -1
+				}
+			}
+			add_power_projection = {
+				type = mission_rewards_power_projection amount = 25
+			}
+			custom_tooltip = " "
+			add_country_modifier = {
+				name = LSK_modifier28
+				duration = 9125
+			}
+			egypt_region = { add_permanent_claim = ROOT }
+			red_sea_coast_area = { add_permanent_claim = ROOT }
+			upper_nubia_area = { add_permanent_claim = ROOT }
+			dongola_area = { add_permanent_claim = ROOT }
+			aussa_area = { add_permanent_claim = ROOT }
+			tigray_area = { add_permanent_claim = ROOT }
+			central_ethiopia_area = { add_permanent_claim = ROOT }
+		}
+	}
+
+	LSK_mission_4_11 = {
+		icon = mission_pue_sky_city
+		position = 13
+		required_missions = { LSK_mission_4_10 }
+		provinces_to_highlight = {
+			region = egypt_region
+			OR = {
+				NOT = {
+					religion = root
+				}
+				NOT = { country_or_non_sovereign_subject_holds = ROOT }
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				region = egypt_region
+				religion = root
+				value = 24
+			}
+		}
+
+		effect = {
+			country_event_with_effect_insight = {
+				id = DD_LSK.15
+				effect = "
+					add_country_modifier = {
+						name = LSK_modifier_92
+						duration = -1
+					}
+					add_papal_influence = 50
+				"
+			}
+		}
+	}
+
+	LSK_mission_4_12 = {
+		icon = chivalry_is_not_dead
+		position = 14
+		required_missions = { LSK_mission_5_8 }
+		provinces_to_highlight = {
+			area = iraq_arabi_area
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			iraq_arabi_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			410 = {
+				religion = root
+			}
+		}
+
+		effect = {
+			410 = {
+				add_province_modifier = {
+					name = LSK_Latin_Patriarchate_Baghdad
+					duration = -1
+				}
+			}
+			persia_region = { add_permanent_claim = ROOT }
+			custom_tooltip = " "
+			custom_tooltip = LSK_mission_enhence_Lord_of_Latin_effect2
+		}
+	}
+
+	LSK_mission_4_13 = { #波斯之役
+		icon = mam_city_thousand_minarets
+		position = 15
+		required_missions = { LSK_mission_4_12 }
+		provinces_to_highlight = {
+			region = persia_region
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				region = persia_region
+				value = 35
+			}
+		}
+
+		effect = {
+			add_permanent_power_projection = {
+				type = byz_permanent_power_projection
+				amount = 10
+			}
+			add_government_power = {
+				mechanic_type = LSK_holy_dedication_power_mechanic
+				power_type = DD_LSK_holy_dedication_power
+				value = 10
+			}
+			custom_tooltip = " "
+			khorasan_region = { add_permanent_claim = ROOT }
+			central_asia_region = { add_permanent_claim = ROOT }
+			custom_tooltip = " "
+			add_country_modifier = {
+				name = "LSK_modifier_88"
+				duration = -1
+			}
+		}
+	}
+}
+LSK_conquer_mission_branch5 = {
+	slot = 5
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+		OR = {
+			tag = SSL
+			tag = LSK
+		}
+	}
+
+	LSK_mission_5_1 = {
+		icon = develop_provence
+		position = 1
+		provinces_to_highlight = {  province_id = 147 }
+
+		trigger = {
+			sailors = 1200
+			147 = {
+				owned_by = ROOT
+				OR = {
+					has_dock_building_trigger = yes
+					base_production = 8
+				}
+			}
+		}
+
+		effect = {
+			country_event = { id = DD_LSK.9 }
+			custom_tooltip = " "
+			147 = {
+				add_province_modifier = {
+					name = "LSK_modifier3"
+					duration = 9125
+				}
+			}
+		}
+	}
+
+	LSK_mission_5_2 = {
+		icon = mission_bengal_entrepot
+		position = 2
+		required_missions = { LSK_mission_5_1 }
+		provinces_to_highlight = {  }
+
+		trigger = {
+			OR = {
+				navy_size_percentage = 0.9
+				navy_size = 25
+			}
+			OR = {
+				naval_forcelimit = 25
+				num_of_admirals = 2
+				navy_tradition = 20
+			}
+		}
+
+		effect = {
+			ROOT = {
+				define_advisor = {
+					type = naval_reformer
+					skill = 3
+					culture = ROOT
+					religion = ROOT
+					discount = yes
+					cost_multiplier = 0.5
+				}
+			}
+			custom_tooltip = " "
+			add_country_modifier = {
+				name = LSK_modifier_39
+				duration = 9125
+			}
+			aegean_archipelago_area = { add_permanent_claim = ROOT }
+		}
+	}
+
+	LSK_mission_5_3 = { #诸岛
+		icon = restore_the_hospitallers
+		position = 3
+		required_missions = { }
+		provinces_to_highlight = {
+			OR = {
+				area = aegean_archipelago_area
+				province_id = 163
+				province_id = 321
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			OR = {
+				navy_size_percentage = 0.9
+				navy_size = 40
+			}
+			aegean_archipelago_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			163 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			321 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			create_admiral = { tradition = 75 add_fire = 1 culture = root }
+			custom_tooltip = " "
+			aegean_archipelago_area = {
+				add_province_modifier = {
+					name = LSK_modifier_41
+					duration = 9125
+				}
+			}
+			321 = {
+				add_province_modifier = {
+					name = LSK_modifier_41
+					duration = 9125
+				}
+			}
+			163 = {
+				add_province_modifier = {
+					name = LSK_modifier_41
+					duration = 9125
+				}
+			}
+
+		}
+	}
+
+	LSK_mission_dev_5_1 = {
+		icon = mission_fortify_mandu
+		position = 4
+		required_missions = { LSK_mission_5_3 }
+		provinces_to_highlight = {
+			OR = {
+				AND = {
+					OR = {
+						area = hudavendigar_area
+						area = aydin_area
+						area = karaman_area
+						area = rum_area
+						area = kastamonu_area
+						area = dulkadir_area
+						area = cukurova_area
+						area = ankara_area
+						area = germiyan_area
+					}
+					OR = {
+						NOT = { country_or_non_sovereign_subject_holds = ROOT }
+						AND = {
+							country_or_non_sovereign_subject_holds = ROOT
+							devastation = 1
+						}
+					}
+				}
+				AND = {
+					OR = {
+						province_id = 2300
+						province_id = 326
+						province_id = 323
+						province_id = 327
+						province_id = 330
+						province_id = 328
+						province_id = 316
+						province_id = 318
+					}
+					OR = {
+						NOT = { country_or_non_sovereign_subject_holds = ROOT }
+						AND = {
+							country_or_non_sovereign_subject_holds = ROOT
+							NOT = {
+								num_of_times_improved = 4
+							}
+						}
+					}
+				}
+			}
+
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = SSL_Asia_Minor_conquest_trigger_tooltip
+				hudavendigar_area = {
+					type = all
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = {
+						devastation = 1
+					}
+				}
+				aydin_area = {
+					type = all
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = {
+						devastation = 1
+					}
+				}
+				karaman_area = {
+					type = all
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = {
+						devastation = 1
+					}
+				}
+				rum_area = {
+					type = all
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = {
+						devastation = 1
+					}
+				}
+				kastamonu_area = {
+					type = all
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = {
+						devastation = 1
+					}
+				}
+				dulkadir_area = {
+					type = all
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = {
+						devastation = 1
+					}
+				}
+				cukurova_area = {
+					type = all
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = {
+						devastation = 1
+					}
+				}
+				ankara_area = {
+					type = all
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = {
+						devastation = 1
+					}
+				}
+				germiyan_area = {
+					type = all
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = {
+						devastation = 1
+					}
+				}
+			}
+			2300 = {
+				country_or_non_sovereign_subject_holds = ROOT
+				num_of_times_improved = 4
+			}
+			326 = {
+				country_or_non_sovereign_subject_holds = ROOT
+				num_of_times_improved = 4
+			}
+			323 = {
+				country_or_non_sovereign_subject_holds = ROOT
+				num_of_times_improved = 4
+			}
+			327 = {
+				country_or_non_sovereign_subject_holds = ROOT
+				num_of_times_improved = 4
+			}
+			330 = {
+				country_or_non_sovereign_subject_holds = ROOT
+				num_of_times_improved = 4
+			}
+			328 = {
+				country_or_non_sovereign_subject_holds = ROOT
+				num_of_times_improved = 4
+			}
+			316 = {
+				country_or_non_sovereign_subject_holds = ROOT
+				num_of_times_improved = 4
+			}
+			318 = {
+				country_or_non_sovereign_subject_holds = ROOT
+				num_of_times_improved = 4
+			}
+		}
+
+		effect = {
+			custom_tooltip = SSL_Asia_Minor_conquest_effect_tooltip
+			hidden_effect = {
+				hudavendigar_area = {
+					add_province_modifier = {
+						name = LSK_modifier_42
+						duration = -1
+					}
+				}
+				aydin_area = {
+					add_province_modifier = {
+						name = LSK_modifier_42
+						duration = -1
+					}
+
+				}
+				karaman_area = {
+					add_province_modifier = {
+						name = LSK_modifier_42
+						duration = -1
+					}
+				}
+				rum_area = {
+					add_province_modifier = {
+						name = LSK_modifier_42
+						duration = -1
+					}
+				}
+				kastamonu_area = {
+					add_province_modifier = {
+						name = LSK_modifier_42
+						duration = -1
+					}
+				}
+				dulkadir_area = {
+					add_province_modifier = {
+						name = LSK_modifier_42
+						duration = -1
+					}
+				}
+				cukurova_area = {
+					add_province_modifier = {
+						name = LSK_modifier_42
+						duration = -1
+					}
+				}
+				ankara_area = {
+					add_province_modifier = {
+						name = LSK_modifier_42
+						duration = -1
+					}
+				}
+				germiyan_area = {
+					add_province_modifier = {
+						name = LSK_modifier_42
+						duration = -1
+					}
+				}
+				330 = {
+					add_province_modifier = {
+						name = LSK_modifier_42
+						duration = -1
+					}
+
+				}
+			}
+			2300 = {
+				add_province_modifier = {
+					name = LSK_modifier_55
+					duration = -1
+				}
+			}
+			326 = {
+				add_province_modifier = {
+					name = LSK_modifier_49
+					duration = -1
+				}
+			}
+			323 = {
+				add_province_modifier = {
+					name = LSK_modifier_48
+					duration = -1
+				}
+			}
+			327 = {
+				add_province_modifier = {
+					name = LSK_modifier_47
+					duration = -1
+				}
+
+			}
+			330 = {
+				add_province_modifier = {
+					name = LSK_modifier_46
+					duration = -1
+				}
+
+			}
+			328 = {
+				add_province_modifier = {
+					name = LSK_modifier_45
+					duration = -1
+				}
+			}
+			316 = {
+				add_province_modifier = {
+					name = LSK_modifier_44
+					duration = -1
+				}
+			}
+			318 = {
+				add_province_modifier = {
+					name = LSK_modifier_43
+					duration = -1
+				}
+			}
+
+		}
+	}
+
+	LSK_mission_dev_5_2 = { #叙利亚
+		icon = levantine_missions
+		position = 5
+		required_missions = { LSK_mission_dev_5_1 }
+		provinces_to_highlight = {
+			OR = {
+				AND = {
+					OR = {
+						area = aleppo_area
+						area = syria_area
+					}
+					OR = {
+						NOT = { country_or_non_sovereign_subject_holds = ROOT }
+						AND = {
+							country_or_non_sovereign_subject_holds = ROOT
+							devastation = 1
+						}
+					}
+				}
+				AND = {
+					OR = {
+						province_id = 382
+						province_id = 2313
+					}
+					OR = {
+						NOT = { country_or_non_sovereign_subject_holds = ROOT }
+						AND = {
+							country_or_non_sovereign_subject_holds = ROOT
+							NOT = {
+								num_of_times_improved = 4
+							}
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			aleppo_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+				NOT = {
+					devastation = 1
+				}
+			}
+			syria_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+				NOT = {
+					devastation = 1
+				}
+			}
+			382 = {
+				country_or_non_sovereign_subject_holds = ROOT
+				num_of_times_improved = 4
+			}
+			2313 = {
+				country_or_non_sovereign_subject_holds = ROOT
+				num_of_times_improved = 4
+			}
+		}
+
+		effect = {
+			382 = {
+				add_province_modifier = {
+					name = LSK_modifier_51
+					duration = -1
+				}
+			}
+			2313 = {
+				add_province_modifier = {
+					name = LSK_modifier_52
+					duration = -1
+				}
+			}
+			aleppo_area = {
+				add_province_modifier = {
+					name = LSK_modifier_50
+					duration = -1
+				}
+			}
+			syria_area = {
+				add_province_modifier = {
+					name = LSK_modifier_50
+					duration = -1
+				}
+			}
+		}
+	}
+
+	LSK_mission_5_4 = {
+		icon = knights_of_the_new_world
+		position = 6
+		required_missions = { LSK_mission_3_2 }
+		provinces_to_highlight = {
+			area = thrace_area
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			thrace_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			OR = {
+				4779 = {
+					num_of_units_in_province = {
+						who = ROOT
+						amount = 20
+					}
+				}
+				151 = {
+					num_of_units_in_province = {
+						who = ROOT
+						amount = 20
+					}
+				}
+			}
+		}
+
+		effect = {
+			create_general = { tradition = 75 culture = root }
+			custom_tooltip = " "
+			ROOT = {
+				define_advisor = {
+					type = army_organiser
+					skill = 2
+					culture = ROOT
+					religion = ROOT
+					discount = yes
+					cost_multiplier = 0.5
+				}
+			}
+			custom_tooltip = " "
+			aydin_area = { add_permanent_claim = ROOT }
+			germiyan_area = { add_permanent_claim = ROOT }
+			ankara_area = { add_permanent_claim = ROOT }
+			kastamonu_area = { add_permanent_claim = ROOT }
+			karaman_area = { add_permanent_claim = ROOT }
+			rum_area = { add_permanent_claim = ROOT }
+			cukurova_area = { add_permanent_claim = ROOT }
+		}
+	}
+
+	LSK_mission_5_5_pre = { #收复海岸
+		icon = mission_control_the_barbary_coast
+		position = 7
+		required_missions = { LSK_mission_5_4 }
+		provinces_to_highlight = {
+			OR = {
+				area = aydin_area
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			318 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				area = aydin_area
+				value = 3
+			}
+		}
+
+		effect = {
+			318 = {
+				add_province_modifier = {
+					name = LSK_modifier_57
+					duration = -1
+				}
+			}
+			add_yearly_manpower = 1.5
+		}
+	}
+
+	LSK_mission_5_5 = { #安条克
+		icon = byz_reinforce_constantinople
+		position = 8
+		required_missions = { LSK_mission_5_5_pre }
+		provinces_to_highlight = {
+			OR = {
+				province_id = 2302
+				province_id = 327
+				province_id = 2313
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			OR = {
+				2302 = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				AND = {
+					2302 = {
+						owned_by = ATI
+					}
+					ATI = {
+						is_subject = no
+						is_at_war = no
+						ai = yes
+						NOT = {
+							army_size = ROOT
+						}
+						NOT = {
+							total_development = 100
+						}
+						OR = {
+							has_opinion = {
+								who = ROOT
+								value = 150
+							}
+							alliance_with = ROOT
+						}
+					}
+				}
+			}
+			OR = {
+				327 = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				AND = {
+					327 = {
+						owned_by = ATI
+					}
+					ATI = {
+						is_subject = no
+						is_at_war = no
+						ai = yes
+						NOT = {
+							army_size = ROOT
+						}
+						NOT = {
+							total_development = 100
+						}
+						OR = {
+							has_opinion = {
+								who = ROOT
+								value = 150
+							}
+							alliance_with = ROOT
+						}
+					}
+				}
+			}
+			OR = {
+				2313 = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				AND = {
+					2313 = {
+						owned_by = ATI
+					}
+					ATI = {
+						is_subject = no
+						is_at_war = no
+						ai = yes
+						NOT = {
+							army_size = ROOT
+						}
+						NOT = {
+							total_development = 100
+						}
+						OR = {
+							has_opinion = {
+								who = ROOT
+								value = 150
+							}
+							alliance_with = ROOT
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = LSK_modifier_39
+				duration = 9125
+			}
+			2313 = {
+				add_province_modifier = {
+					name = LSK_Latin_Patriarchate_Antioch
+					duration = -1
+				}
+			}
+			mashriq_region = { add_permanent_claim = ROOT }
+			dulkadir_area = { add_permanent_claim = ROOT }
+			if = {
+				limit = {
+					ATI = {
+						is_subject = no
+						is_at_war = no
+						ai = yes
+						NOT = {
+							army_size = ROOT
+						}
+						NOT = {
+							total_development = 100
+						}
+						OR = {
+							has_opinion = {
+								who = ROOT
+								value = 150
+							}
+							alliance_with = ROOT
+						}
+					}
+				}
+				custom_tooltip = SSL_Lord_of_Latin_ATI_enable_tooltip
+				create_subject = {
+					subject_type = Lord_of_Latin_Empire_vassal
+					subject = ATI
+				}
+				hidden_effect = {
+					ATI = {
+						change_country_color = { country = ROOT }
+					}
+				}
+				else = {
+					custom_tooltip = SSL_Lord_of_Latin_ATI_disable_tooltip
+					tooltip = {
+						create_subject = {
+							subject_type = Lord_of_Latin_Empire_vassal
+							subject = ATI
+						}
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					ADS = {
+						is_subject = no
+						is_at_war = no
+						ai = yes
+						NOT = {
+							army_size = ROOT
+						}
+						NOT = {
+							total_development = 100
+						}
+						OR = {
+							has_opinion = {
+								who = ROOT
+								value = 150
+							}
+							alliance_with = ROOT
+						}
+					}
+				}
+				custom_tooltip = SSL_Lord_of_Latin_ADS_enable_tooltip
+				create_subject = {
+					subject_type = Lord_of_Latin_Empire_vassal
+					subject = ADS
+				}
+				hidden_effect = {
+					ADS = {
+						change_country_color = { country = ROOT }
+					}
+				}
+				else = {
+					custom_tooltip = SSL_Lord_of_Latin_ADS_disable_tooltip
+					tooltip = {
+						create_subject = {
+							subject_type = Lord_of_Latin_Empire_vassal
+							subject = ADS
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					DLB = {
+						is_subject = no
+						is_at_war = no
+						ai = yes
+						NOT = {
+							army_size = ROOT
+						}
+						NOT = {
+							total_development = 100
+						}
+						OR = {
+							has_opinion = {
+								who = ROOT
+								value = 150
+							}
+							alliance_with = ROOT
+						}
+					}
+				}
+				custom_tooltip = SSL_Lord_of_Latin_DLB_enable_tooltip
+				create_subject = {
+					subject_type = Lord_of_Latin_Empire_vassal
+					subject = DLB
+				}
+				hidden_effect = {
+					DLB = {
+						change_country_color = { country = ROOT }
+					}
+				}
+				else = {
+					custom_tooltip = SSL_Lord_of_Latin_DLB_disable_tooltip
+					tooltip = {
+						create_subject = {
+							subject_type = Lord_of_Latin_Empire_vassal
+							subject = DLB
+						}
+					}
+				}
+			}
+		}
+	}
+
+	LSK_mission_5_6 = {
+		icon = jerusalem
+		position = 10
+		required_missions = { LSK_mission_5_5 }
+		provinces_to_highlight = {
+			province_id = 379
+		}
+
+		trigger = {
+			OR = {
+				379 = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				AND = {
+					379 = {
+						owned_by = KOJ
+					}
+					KOJ = {
+						is_subject = no
+						is_at_war = no
+						ai = yes
+						NOT = {
+							army_size = ROOT
+						}
+						NOT = {
+							total_development = 150
+						}
+						OR = {
+							has_opinion = {
+								who = ROOT
+								value = 150
+							}
+							alliance_with = ROOT
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_government_power = {
+				mechanic_type = LSK_holy_dedication_power_mechanic
+				power_type = DD_LSK_holy_dedication_power
+				value = 10
+			}
+			custom_tooltip = " "
+			custom_tooltip = LSK_mission_enhence_Lord_of_Latin_effect1
+			379 = {
+				add_province_modifier = {
+					name = LSK_Latin_Patriarchate_Jerusalem
+					duration = -1
+				}
+			}
+
+			add_country_modifier = {
+				name = LSK_modifier23
+				duration = 9125
+			}
+
+			if = {
+				limit = {
+					KOJ = {
+						is_subject = no
+						is_at_war = no
+						ai = yes
+						NOT = {
+							army_size = ROOT
+						}
+						NOT = {
+							total_development = 150
+						}
+						OR = {
+							has_opinion = {
+								who = ROOT
+								value = 150
+							}
+							alliance_with = ROOT
+						}
+					}
+				}
+				custom_tooltip = SSL_Lord_of_Latin_KOJ_enable_tooltip
+				create_subject = {
+					subject_type = Lord_of_Latin_Empire_vassal
+					subject = KOJ
+				}
+				hidden_effect = {
+					KOJ = {
+						change_country_color = { country = ROOT }
+					}
+				}
+				else = {
+					custom_tooltip = SSL_Lord_of_Latin_KOJ_disable_tooltip
+					tooltip = {
+						create_subject = {
+							subject_type = Lord_of_Latin_Empire_vassal
+							subject = KOJ
+						}
+					}
+				}
+			}
+		}
+	}
+
+	LSK_mission_5_7 = {  #统御十字军
+		icon = kingdom_of_heaven
+		position = 12
+		required_missions = {
+			LSK_mission_5_6
+			LSK_mission_4_9
+		}
+		provinces_to_highlight = {
+			area = palestine_area
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			palestine_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			OR = {
+				total_development = 500
+				num_of_subjects = 5
+			}
+		}
+
+		effect = {
+			add_government_power = {
+				mechanic_type = LSK_holy_dedication_power_mechanic
+				power_type = DD_LSK_holy_dedication_power
+				value = 10
+			}
+			arabia_region = { add_permanent_claim = ROOT }
+			custom_tooltip = " "
+			country_event_with_effect_insight = {
+				id = DD_LSK.16
+				effect = "
+					add_country_modifier = {
+						name = LSK_modifier_93
+						duration = -1
+					}
+					custom_tooltip = LSK_mission_5_7_tooltip_effect
+					tooltip = {
+						add_government_reform = DD_LSK_crusader_nobility_reform
+					}
+
+				"
+			}
+		}
+	}
+
+	LSK_mission_5_8 = {
+		icon = mission_saharan_route
+		position = 13
+		required_missions = { LSK_mission_5_7 }
+		provinces_to_highlight = {
+			region = mashriq_region
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				region = mashriq_region
+				value = 15
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = LSK_modifier24
+				duration = 9125
+			}
+		}
+	}
+
+	LSK_mission_5_9 = {
+		icon = mission_the_songhai_campaign
+		position = 14
+		required_missions = { LSK_mission_5_8 }
+		provinces_to_highlight = {
+			region = arabia_region
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				region = arabia_region
+				value = 25
+			}
+		}
+
+		effect = {
+			add_permanent_power_projection = {
+				type = byz_permanent_power_projection
+				amount = 10
+			}
+			custom_tooltip = " "
+			unlock_estate_privilege = {
+				estate_privilege = estate_burghers_hydraulic_rights
+			}
+			custom_tooltip = " "
+			create_general_with_pips = { tradition = 75 add_shock = 1 }
+		}
+	}
+
+	LSK_mission_5_10 = { #伊斯兰之心
+		icon = mission_into_arabia
+		position = 15
+		required_missions = { LSK_mission_5_9 }
+		provinces_to_highlight = {
+			OR = {
+				province_id = 385
+				province_id = 384
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			385 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			384 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			add_government_power = {
+				mechanic_type = LSK_holy_dedication_power_mechanic
+				power_type = DD_LSK_holy_dedication_power
+				value = 10
+			}
+			custom_tooltip = " "
+			country_event_with_effect_insight = {
+				id = DD_LSK.14
+				effect = "
+					custom_tooltip = DD_LSK_14_event_tooltip
+				"
+			}
+
+		}
+	}
+
+	LSK_mission_5_11 = {
+		icon = gory_to_the_black_army
+		position = 16
+		required_missions = {
+			LSK_mission_4_13
+			LSK_mission_5_10
+		}
+		provinces_to_highlight = {
+			OR = {
+				region = arabia_region
+				region = persia_region
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				OR = {
+					region = arabia_region
+					region = persia_region
+				}
+				value = 75
+			}
+		}
+
+		effect = {
+			country_event_with_effect_insight = {
+				id = DD_LSK.8
+				effect = "
+					add_country_modifier = {
+						name = LSK_modifier_97
+						duration = -1
+					}
+					add_splendor = 200
+				"
+			}
+
+		}
+	}
+}

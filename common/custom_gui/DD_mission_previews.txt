@@ -1,0 +1,142 @@
+# custom_button = {
+#     name = select_current_branch_batch_1_missions
+#     potential = {
+#         ai = no #make sure the AI gets an event or something similar where they can choose their branch the moment these buttons get unlocked for the player
+#         has_country_flag = NYAB_allow_branch_mission_flag
+#     }
+#     trigger = { 
+# 		NYAB_mission_preview_select = yes
+# 	}
+#     effect = { NYAB_mission_preview_select_effect = yes }
+#     tooltip = select_current_branch_batch_1_missions_title_NYAB
+# }
+
+# #奥斯曼
+# #1
+# custom_button = {
+#     name = preview_branch_batch_1_missions_1
+#     potential = {
+#         NYAB_mission_preview_1_trigger = yes
+#     }
+#     trigger = {  
+        
+#     }
+#     effect = { 
+#         NYAB_mission_preview_1_effect = yes
+#     }
+#     tooltip = NYAB_branch_mission_tt
+# }
+# custom_button = {
+#     name = preview_branch_batch_1_missions_1_highlighted
+#     potential = {
+#         NYAB_mission_preview_1_highlighted_trigger = yes
+#     }
+#     trigger = {  }
+#     effect = {  
+#         NYAB_mission_preview_1_highlighted_effect = yes
+#     }
+#     tooltip = NYAB_branch_mission_tt2
+# }
+# #2
+# custom_button = {
+#     name = preview_branch_batch_1_missions_2
+#     potential = {
+#         NYAB_mission_preview_2_trigger = yes
+#     }
+#     trigger = { 
+        
+#     }
+#     effect = { 
+#         NYAB_mission_preview_2_effect = yes
+#     }
+#     tooltip = NYAB_branch_mission_tt
+# }
+# custom_button = {
+#     name = preview_branch_batch_1_missions_2_highlighted
+#     potential = {
+#         NYAB_mission_preview_2_highlighted_trigger = yes
+#     }
+#     trigger = {  }
+#     effect = { 
+#         NYAB_mission_preview_2_highlighted_effect = yes
+#     }
+#     tooltip = NYAB_branch_mission_tt2
+# }
+
+
+
+# #莫斯科
+# custom_button = {
+#     name = preview_branch_batch_2_missions_1
+#     potential = {
+#         ai = no
+#         mission_completed = NYAB_MOS_surrender_to_khan
+#         NOT = {
+#             has_country_flag = NYAB_MOS_surrender_path_flag
+#         }
+#         has_country_flag = NYAB_MOS_mission_preview_flag
+#     }
+#     trigger = {  
+#         if = {
+#             limit = {
+#                 GLH = {
+#                     NYAB_be_insulted_trigger = yes
+#                 }
+#             }
+#             custom_trigger_tooltip = {
+#                 tooltip = NYAB_MOS_surrender_to_khan_ttt
+#                 always = no
+#             }
+#         }
+       
+#     }
+#     effect = { 
+#         set_country_flag = NYAB_MOS_surrender_path_flag
+#         clr_country_flag = NYAB_MOS_sword_path_flag
+#         swap_non_generic_missions = yes
+#     }
+#     tooltip = NYAB_MOS_surrender_path_preview_tt
+# }
+# custom_button = {
+#     name = preview_branch_batch_2_missions_1_highlighted
+#     potential = {
+#         ai = no
+#         has_country_flag = NYAB_MOS_surrender_path_flag
+#         has_country_flag = NYAB_MOS_mission_preview_flag
+#     }
+#     trigger = {  }
+#     effect = {  }
+#     tooltip = NYAB_MOS_surrender_path_preview_tt
+# }
+
+# custom_button = {
+#     name = preview_branch_batch_2_missions_2
+#     potential = {
+#         ai = no
+#         mission_completed = NYAB_MOS_surrender_to_khan
+#         NOT = {
+#             has_country_flag = NYAB_MOS_sword_path_flag
+#         }
+#         has_country_flag = NYAB_MOS_mission_preview_flag
+#     }
+#     trigger = { 
+       
+#     }
+#     effect = { 
+#         clr_country_flag = NYAB_MOS_surrender_path_flag
+#         set_country_flag = NYAB_MOS_sword_path_flag
+#         swap_non_generic_missions = yes
+#     }
+#     tooltip = NYAB_MOS_sword_path_preview_tt
+# }
+# custom_button = {
+#     name = preview_branch_batch_2_missions_2_highlighted
+#     potential = {
+#         ai = no
+#         has_country_flag = NYAB_MOS_sword_path_flag
+#         has_country_flag = NYAB_MOS_mission_preview_flag
+#     }
+#     trigger = {  }
+#     effect = {  }
+#     tooltip = NYAB_MOS_surrender_path_preview_tt
+# }

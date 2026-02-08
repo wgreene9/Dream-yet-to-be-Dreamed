@@ -1,0 +1,333 @@
+namespace = DD_culture
+
+#1 普鲁士日耳曼化
+country_event = {
+	id = DD_culture.1
+	title = DD_culture_1_t
+	desc = DD_culture_1_d
+	picture = CULTURE_eventPicture
+
+	fire_only_once = yes
+	major = yes
+	mean_time_to_happen = {
+		years = 20
+		modifier = {
+			factor = 0.5
+			capital_scope = {
+				OR = {
+					area = east_prussia_area
+					area = west_prussia_area
+				}
+			}
+		}
+	}
+	trigger = {
+		culture_group = germanic
+		east_prussia_area = {
+			type = all
+			culture_group = germanic
+			country_or_non_sovereign_subject_holds = ROOT
+		}
+		west_prussia_area = {
+			type = all
+			culture_group = germanic
+			country_or_non_sovereign_subject_holds = ROOT
+		}
+		NOT = {
+			has_global_flag = DD_prussian_appear_flag
+		}
+	}
+
+	option = {
+		name = DD_culture_1a
+		set_global_flag = DD_prussian_appear_flag
+		east_prussia_area = {
+			change_culture = prussian
+			change_original_culture = prussian
+		}
+		west_prussia_area = {
+			change_culture = prussian
+			change_original_culture = prussian
+		}
+		custom_tooltip = " "
+		every_country = {
+			limit = {
+				culture_group = germanic
+				capital_scope = {
+					OR = {
+						area = east_prussia_area
+						area = west_prussia_area
+					}
+				}
+			}
+			DD_change_primary_culture = {
+				culture = prussian
+			}
+		}
+	}
+}
+#2
+country_event = {
+	id = DD_culture.2
+	title = DD_culture_2_t
+	desc = DD_culture_2_d
+	picture = DEATH_OF_HEIR_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_culture_2a
+
+	}
+	option = {
+		name = DD_culture_2b
+		ai_chance = {
+			factor = 2
+		}
+	}
+}
+#3
+country_event = {
+	id = DD_culture.3
+	title = DD_culture_3_t
+	desc = DD_culture_3_d
+	picture = DIPLOMACY_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_culture_3a
+
+	}
+	option = {
+		name = DD_culture_3b
+
+	}
+
+}
+#4
+country_event = {
+	id = DD_culture.4
+	title = DD_culture_4_t
+	desc = DD_culture_4_d
+	picture = DIPLOMACY_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_culture_4a
+
+	}
+	option = {
+		name = DD_culture_4b
+
+	}
+}
+#5
+country_event = {
+	id = DD_culture.5
+	title = DD_culture_5_t
+	desc = DD_culture_5_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_culture_5a
+
+	}
+}
+#6
+country_event = {
+	id = DD_culture.6
+	title = DD_culture_6_t
+	desc = DD_culture_6_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_culture_6a
+
+	}
+}
+#7
+country_event = {
+	id = DD_culture.7
+	title = DD_culture_7_t
+	desc = DD_culture_7_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_culture_7a
+
+	}
+}
+#8
+country_event = {
+	id = DD_culture.8
+	title = DD_culture_8_t
+	desc = DD_culture_8_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_culture_8a
+
+	}
+}
+#9
+country_event = {
+	id = DD_culture.9
+	title = DD_culture_9_t
+	desc = DD_culture_9_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_culture_9a
+
+	}
+}
+#10
+country_event = {
+	id = DD_culture.10
+	title = DD_culture_10_t
+	desc = DD_culture_10_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_culture_10a
+
+	}
+}
+#11
+country_event = {
+	id = DD_culture.11
+	title = DD_culture_11_t
+	desc = DD_culture_11_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_culture_11a
+
+	}
+}
+#12
+country_event = {
+	id = DD_culture.12
+	title = DD_culture_12_t
+	desc = DD_culture_12_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_culture_12a
+
+	}
+}
+#13
+country_event = {
+	id = DD_culture.13
+	title = DD_culture_13_t
+	desc = DD_culture_13_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_culture_13a
+
+	}
+}
+#14
+country_event = {
+	id = DD_culture.14
+	title = DD_culture_14_t
+	desc = DD_culture_14_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_culture_14a
+
+	}
+}
+#15
+country_event = {
+	id = DD_culture.15
+	title = DD_culture_15_t
+	desc = DD_culture_15_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_culture_15a
+
+	}
+}
+#16
+country_event = {
+	id = DD_culture.16
+	title = DD_culture_16_t
+	desc = DD_culture_16_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_culture_16a
+
+	}
+}
+#17
+country_event = {
+	id = DD_culture.17
+	title = DD_culture_17_t
+	desc = DD_culture_17_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_culture_17a
+
+	}
+}
+#18
+country_event = {
+	id = DD_culture.18
+	title = DD_culture_18_t
+	desc = DD_culture_18_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_culture_18a
+
+	}
+}
+#19
+country_event = {
+	id = DD_culture.19
+	title = DD_culture_19_t
+	desc = DD_culture_19_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_culture_19a
+
+	}
+}
+#20
+country_event = {
+	id = DD_culture.20
+	title = DD_culture_20_t
+	desc = DD_culture_20_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_culture_20a
+
+	}
+}

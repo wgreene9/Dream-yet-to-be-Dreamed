@@ -1,0 +1,83 @@
+NYAB_HMU_absulute_mechanic = {
+	available = {
+		#tag = HMU
+	}
+
+	powers = {
+		NYAB_HMU_absulute_mechanic_power = {
+			gui = HMU_mechinc_gui
+			max = 100	#Monarchy direction
+			min = -100	#Parliament direction
+			base_monthly_growth = 0
+			is_good = yes
+			scaled_modifier = {
+				trigger = {
+					has_government_power = {
+						mechanic_type = NYAB_HMU_absulute_mechanic
+						power_type = NYAB_HMU_absulute_mechanic_power
+						value = 0
+					}
+				}
+				modifier = {
+					max_absolutism = 25
+					global_autonomy = -0.2
+					all_power_cost = -0.05
+					republican_tradition = -2
+				}
+				start_value = 0
+				end_value = 100
+			}
+			reverse_scaled_modifier = {
+				trigger = {
+					NOT = {
+						has_government_power = {
+							mechanic_type = NYAB_HMU_absulute_mechanic
+							power_type = NYAB_HMU_absulute_mechanic_power
+							value = 0
+						}
+					}
+				}
+				modifier = {
+					tolerance_own = 4
+					idea_cost = -0.1
+					global_unrest = 4
+					republican_tradition = 2
+				}
+				start_value = -100
+				end_value = 0
+			}
+			reverse_scaled_modifier = {
+				trigger = {
+					has_country_flag = NYAB_HMU_peaceful_future_flag
+					NOT = {
+						has_government_power = {
+							mechanic_type = NYAB_HMU_absulute_mechanic
+							power_type = NYAB_HMU_absulute_mechanic_power
+							value = 0
+						}
+					}
+				}
+				modifier = {
+					global_unrest = -4
+				}
+				start_value = -100
+				end_value = 0
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = NYAB_HMU_powerful_future_flag
+					has_government_power = {
+						mechanic_type = NYAB_HMU_absulute_mechanic
+						power_type = NYAB_HMU_absulute_mechanic_power
+						value = 0
+					}
+				}
+				modifier = {
+					land_forcelimit_modifier = 0.25
+				}
+				start_value = 0
+				end_value = 100
+			}
+		}
+	}
+}

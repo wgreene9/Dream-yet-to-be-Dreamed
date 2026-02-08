@@ -1,0 +1,248 @@
+#1
+NYAB_gonghe_reform = {
+	icon = "Huaming_liandao"
+	allow_normal_conversion = yes
+	allow_convert = no
+	lock_level_when_selected = yes
+	republican_name = no
+	potential = {
+		has_reform = NYAB_gonghe_reform
+		culture_group = east_asian
+	}
+	trigger = {
+		culture_group = east_asian
+	}
+	modifiers = {
+		candidate_random_bonus = 1
+		burghers_influence_modifier = 0.1
+		burghers_loyalty_modifier = 0.1
+		burghers_privilege_slots = 1
+		morale_damage_received = -0.1
+		max_possible_parliament_seats = 10
+	}
+	government_abilities = {
+		NYAB_HMU_absulute_mechanic
+	}
+	has_term_election = yes
+	duration = 5
+	conditional = {
+		allow = {
+
+		}
+		has_parliament = yes
+	}
+	custom_attributes = {
+		enables_plutocratic_idea_group = yes
+		enables_aristocratic_idea_group = no
+		has_unify_china_cb = yes
+		republican_tradition_from_advisors = yes
+
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+NYAB_huaming_liandao_reform = {
+	icon = "Huaming_liandao"
+	allow_normal_conversion = yes
+	potential = {
+		has_reform = NYAB_huaming_liandao_reform
+	}
+	modifiers = {
+		parliament_effect_duration = 5
+		all_estate_possible_privileges = 1
+		governing_capacity = 500
+		republican_tradition = 1
+		candidate_random_bonus = 2
+		max_possible_parliament_seats = 36
+	}
+	conditional = {
+		allow = { }
+		has_meritocracy = yes
+		has_parliament = yes
+	}
+
+	has_term_election = yes
+	republican_name = no
+	duration = 5
+	government_abilities = {
+		NYAB_HMU_absulute_mechanic
+	}
+	custom_attributes = {
+		enables_plutocratic_idea_group = no
+		enables_aristocratic_idea_group = no
+		republican_tradition_from_advisors = yes
+		reelection_depowers_estates = yes
+		reelection_increases_absolutism = yes
+		seizing_land_no_rebels = yes
+		elections_influence_estates = yes
+	}
+	assimilation_cultures = {
+		mongol_cg = {
+			leader_land_manuever = 1
+		}
+		east_asian = {
+			administrative_efficiency = 0.05
+		}
+		japanese_g = {
+			infantry_power = 0.1
+		}
+		tibetan_group = {
+			cavalry_power = 0.1
+		}
+		thai_group = {
+			trade_efficiency = 0.1
+		}
+		burman = {
+			merchants = 1
+		}
+		korean_g = {
+			yearly_harmony = 0.25
+			meritocracy = 0.25
+		}
+		evenks = {
+			cavalry_cost = -0.1
+		}
+		altaic = {
+			cav_to_inf_ratio = 0.25
+		}
+		malay = {
+			colonists = 1
+		}
+	}
+}
+NYAB_dao_reform = {
+	icon = "Huaming_liandao"
+	allow_normal_conversion = yes
+	allow_convert = no
+	lock_level_when_selected = yes
+	republican_name = no
+	potential = {
+		OR = {
+			has_reform = NYAB_dao_reform
+			is_subject_of_type = NYAB_dao_subject
+		}
+	}
+	modifiers = {
+		candidate_random_bonus = 1
+		global_unrest = -1
+		governing_capacity = 200
+	}
+	has_term_election = yes
+	duration = 5
+	custom_attributes = {
+		enables_plutocratic_idea_group = yes
+		enables_aristocratic_idea_group = no
+		republican_tradition_from_advisors = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+
+NYDD_shogunate = {
+	icon = "shogunate"
+	allow_normal_conversion = yes
+	potential = {
+		has_reform = NYDD_shogunate
+	}
+
+	fixed_rank = 2
+	maintain_dynasty = yes
+	allow_vassal_war = yes
+	allow_vassal_alliance = yes
+	lock_level_when_selected = yes
+	can_change_primary_culture = no
+	conditional = {
+		allow = { has_dlc = "Mandate of Heaven" }
+		government_abilities = {
+			shogunate_mechanic
+		}
+	}
+
+	modifiers = {
+		diplomats = 1
+		envoy_travel_time = -0.25
+		max_absolutism = 5
+		amount_of_samurai = 10
+		has_samurai = yes
+	}
+
+	custom_attributes = {
+		locked_government_type = yes
+	}
+}
+NYDD_suwo_reform = {
+	icon = "shogunate"
+	allow_normal_conversion = yes
+	potential = {
+		has_reform = NYDD_suwo_reform
+	}
+
+	maintain_dynasty = yes
+	lock_level_when_selected = yes
+
+	modifiers = {
+		allowed_samurai_fraction = 0.1
+		global_manpower_modifier = 0.1
+		global_tax_modifier = 0.1
+		max_absolutism = 5
+		amount_of_samurai = 10
+		has_samurai = yes
+	}
+	custom_attributes = {
+		locked_government_type = yes
+	}
+}
+#5
+
+NYAB_HMU_dream_empire = {
+	icon = "Huaming_liandao"
+	allow_normal_conversion = yes
+	potential = {
+		culture_group = east_asian
+		has_reform = NYAB_HMU_dream_empire
+	}
+	modifiers = {
+		harmonization_speed = 0.25
+		yearly_harmony = 0.5
+	}
+
+	custom_attributes = {
+		full_loyalty_on_harmonization = yes
+		on_church_built_clergy_loyalty = yes
+	}
+	assimilation_cultures = {
+		mongol_cg = {
+			leader_land_manuever = 1
+		}
+		east_asian = {
+			administrative_efficiency = 0.05
+		}
+		japanese_g = {
+			infantry_power = 0.1
+		}
+		tibetan_group = {
+			cavalry_power = 0.1
+		}
+		thai_group = {
+			trade_efficiency = 0.1
+		}
+		burman = {
+			merchants = 1
+		}
+		korean_g = {
+			yearly_harmony = 0.25
+			meritocracy = 0.25
+		}
+		evenks = {
+			cavalry_cost = -0.1
+		}
+		altaic = {
+			cav_to_inf_ratio = 0.25
+		}
+		malay = {
+			colonists = 1
+		}
+	}
+}

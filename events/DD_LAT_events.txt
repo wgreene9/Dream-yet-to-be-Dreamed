@@ -1,0 +1,320 @@
+namespace = DD_LAT
+
+#开局事件
+country_event = {
+	id = DD_LAT.1
+	title = DD_LAT_1_t
+	desc = DD_LAT_1_d
+	picture = BATTLE_eventPicture
+
+	major = yes
+	fire_only_once = yes
+	is_triggered_only = yes
+	trigger = {
+		exists = CST
+		NOT = {
+			owns = 151
+		}
+	}
+
+	option = {
+		name = DD_LAT_1a
+		ai_chance = {
+			factor = 100
+		}
+		custom_tooltip = DD_LAT_1a_tt
+		declare_war_with_cb = {
+			casus_belli = cb_core
+			who = CST
+			war_goal_province = 151
+		}
+		set_country_flag = DD_LAT_1a_flag
+	}
+	option = {
+		name = DD_LAT_1b
+		trigger = {
+			ai = no
+		}
+		ai_chance = {
+			factor = 1
+		}
+		add_prestige = -25
+	}
+}
+#跑路
+country_event = {
+	id = DD_LAT.2
+	title = DD_LAT_2_t
+	desc = {
+		trigger = {
+			any_country = {
+				has_country_flag = DD_refuse_CST_request_flag
+			}
+		}
+		desc = DD_LAT_2_d2
+	}
+	desc = DD_LAT_2_d
+	picture = SIEGE_PRAGUE_CASTLE_eventPicture
+
+	major = yes
+	major_trigger = {
+		NOT = {
+			any_country = {
+				has_country_flag = DD_refuse_CST_request_flag
+			}
+		}
+		capital_scope = {
+			OR = {
+				region = balkan_region
+				region = anatolia_region
+			}
+		}
+	}
+
+	mean_time_to_happen = {
+		days = 100
+	}
+	fire_only_once = yes
+	trigger = {
+		tag = CST
+		is_subject = no
+		war_with = LAT
+		LAT = {
+			had_country_flag = {
+				flag = DD_LAT_1a_flag
+				days = 365
+			}
+		}
+		151 = {
+			sieged_by = LAT
+		}
+		NOT = {
+			has_country_flag = DD_LAT_2_flag
+		}
+	}
+	after = {
+		set_country_flag = DD_LAT_2_flag
+	}
+	option = {
+		name = DD_LAT_2a
+		ai_chance = {
+			factor = 25
+		}
+		trigger = {
+			exists = TUR
+			NOT = {
+				war_with = TUR
+			}
+			NOT = {
+				TUR = {
+					has_country_flag = DD_refuse_CST_request_flag
+				}
+			}
+		}
+		TUR = {
+			country_event = {
+				id = DD_LAT.3
+				days = 1
+				random = 1
+			}
+		}
+	}
+	option = {
+		name = DD_LAT_2b
+		ai_chance = {
+			factor = 15
+		}
+		trigger = {
+			exists = BUL
+			NOT = {
+				war_with = BUL
+			}
+			NOT = {
+				BUL = {
+					has_country_flag = DD_refuse_CST_request_flag
+				}
+			}
+		}
+		BUL = {
+			country_event = {
+				id = DD_LAT.3
+				days = 1
+				random = 1
+			}
+		}
+	}
+	option = {
+		name = DD_LAT_2c
+		ai_chance = {
+			factor = 25
+		}
+		trigger = {
+			exists = FEO
+			NOT = {
+				war_with = FEO
+			}
+			NOT = {
+				FEO = {
+					has_country_flag = DD_refuse_CST_request_flag
+				}
+			}
+		}
+		FEO = {
+			country_event = {
+				id = DD_LAT.3
+				days = 1
+				random = 1
+			}
+		}
+	}
+	option = {
+		name = DD_LAT_2d
+		ai_chance = {
+			factor = 25
+		}
+		trigger = {
+			exists = SAN
+			NOT = {
+				war_with = SAN
+			}
+			NOT = {
+				SAN = {
+					has_country_flag = DD_refuse_CST_request_flag
+				}
+			}
+		}
+		SAN = {
+			country_event = {
+				id = DD_LAT.3
+				days = 1
+				random = 1
+			}
+		}
+	}
+	option = {
+		name = DD_LAT_2e
+		ai_chance = {
+			factor = 10
+		}
+		add_prestige = 1
+	}
+}
+
+country_event = {
+	id = DD_LAT.3
+	title = DD_LAT_3_t
+	desc = DD_LAT_3_d
+	picture = BATTLE_eventPicture
+
+	major = yes
+	major_trigger = {
+		capital_scope = {
+			OR = {
+				region = balkan_region
+				region = anatolia_region
+			}
+		}
+	}
+	is_triggered_only = yes
+	trigger = {
+		exists = CST
+		NOT = {
+			owns = 151
+		}
+	}
+
+	option = {
+		name = DD_LAT_3a
+		ai_chance = {
+			factor = 4
+			modifier = {
+				factor = 2
+				OR = {
+					is_rival = LAT
+					LAT = {
+						is_rival = ROOT
+					}
+				}
+			}
+		}
+		custom_tooltip = DD_LAT_3a_tt
+		create_subject = {
+			subject = FROM
+			subject_type = vassal
+		}
+
+	}
+	option = {
+		name = DD_LAT_3b
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+		set_country_flag = DD_refuse_CST_request_flag
+		FROM = {
+			country_event = {
+				id = DD_LAT.2
+			}
+		}
+	}
+}
+
+country_event = {
+	id = DD_LAT.4
+	title = DD_LAT_4_t
+	desc = DD_LAT_4_d
+	picture = BATTLE_eventPicture
+
+	major = yes
+	is_triggered_only = yes
+	trigger = {
+		exists = CST
+		NOT = {
+			owns = 151
+		}
+	}
+
+	option = {
+		name = DD_LAT_4a
+		ai_chance = {
+			factor = 100
+		}
+		trigger = {
+
+		}
+	}
+	option = {
+		name = DD_LAT_4b
+
+	}
+}
+
+country_event = {
+	id = DD_LAT.5
+	title = DD_LAT_5_t
+	desc = DD_LAT_5_d
+	picture = BATTLE_eventPicture
+
+	major = yes
+	fire_only_once = yes
+	is_triggered_only = yes
+	trigger = {
+		exists = CST
+		NOT = {
+			owns = 151
+		}
+	}
+
+	option = {
+		name = DD_LAT_5a
+		ai_chance = {
+			factor = 100
+		}
+		trigger = {
+
+		}
+	}
+	option = {
+		name = DD_LAT_5b
+
+	}
+}

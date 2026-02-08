@@ -1,0 +1,5652 @@
+namespace = DD_ASU
+
+#_1 开局事件
+country_event = {
+	id = DD_ASU.1
+	title = DD_ASU_1_t
+	desc = DD_ASU_1_d
+	picture = RELIGION_eventPicture
+
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	option = {
+		name = DD_ASU_1a
+		custom_tooltip = DD_ASU_1a_tt
+		add_ruler_modifier = {
+			name = DD_ASU_timed_union_modifier
+		}
+		add_accepted_culture = leonese
+		add_accepted_culture = castillian
+		add_accepted_culture = galician
+		add_accepted_culture = lusitania
+		hidden_effect = {
+			country_event = {
+				id = DD_ASU.2
+				days = 30
+				random = 30
+			}
+			set_ruler_flag = DD_ASU_calros1_flag
+		}
+
+	}
+	after = {
+		country_event = {
+			id = DD_ASU.3
+			days = 1825
+			random = 1825
+		}
+	}
+}
+#_2 无能者卡洛斯
+country_event = {
+	id = DD_ASU.2
+	title = DD_ASU_2_t
+	desc = DD_ASU_2_d
+	picture = THREE_HEIRS_eventPicture
+
+	fire_only_once = yes
+	is_triggered_only = yes
+	major = yes
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = {
+					NOT = {
+						mission_completed = NYDD_ASU_situation
+					}
+				}
+				complete_mission = NYDD_ASU_situation
+			}
+			if = {
+				limit = {
+					ai = yes
+					NOT = {
+						any_country = {
+							capital_scope = {
+								region = iberia_region
+							}
+							ai = no
+						}
+					}
+				}
+				random = {
+					chance = 10
+					country_event = {
+						id = DD_ASU.9
+						days = 180
+						random = 180
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = DD_ASU_2a
+		custom_tooltip = DD_ASU_2a_tt
+		ai_chance = {
+			factor = 2
+		}
+		set_country_flag = DD_ASU_normal_path_flag
+		clr_country_flag = DD_ASU_LON_path_flag
+		clr_country_flag = DD_ASU_CAS_path_flag
+		change_heir_adm = 1
+		change_heir_dip = 1
+		change_heir_mil = 1
+		set_heir_flag = DD_ASU_kaluosi_flag
+	}
+	option = {
+		name = DD_ASU_2b
+		custom_tooltip = DD_ASU_2b_tt
+		ai_chance = {
+			factor = 1
+		}
+		remove_heir = {
+			allow_new_heir = no
+		}
+		DD_ASU_LON_path_heir = yes
+		set_country_flag = DD_ASU_LON_path_flag
+		clr_country_flag = DD_ASU_normal_path_flag
+		clr_country_flag = DD_ASU_CAS_path_flag
+		set_heir_flag = DD_ASU_afangsuo_flag
+	}
+	option = {
+		name = DD_ASU_2c
+		custom_tooltip = DD_ASU_2c_tt
+		ai_chance = {
+			factor = 1
+		}
+		remove_heir = {
+			allow_new_heir = no
+		}
+		DD_ASU_CAS_path_heir = yes
+		set_country_flag = DD_ASU_CAS_path_flag
+		clr_country_flag = DD_ASU_normal_path_flag
+		clr_country_flag = DD_ASU_LON_path_flag
+		set_heir_flag = DD_ASU_enlike_flag
+	}
+	after = {
+		country_event = {
+			id = DD_ASU.32
+			days = 30
+			random = 30
+		}
+		country_event = {
+			id = DD_ASU.33
+			days = 30
+			random = 30
+		}
+		country_event = {
+			id = DD_ASU.34
+			days = 30
+			random = 30
+		}
+	}
+}
+#_3 阴影迫近
+country_event = {
+	id = DD_ASU.3
+	title = DD_ASU_3_t
+	desc = DD_ASU_3_d
+	picture = GREAT_BUILDING_eventPicture
+
+	fire_only_once = yes
+	is_triggered_only = yes
+	trigger = {
+		has_country_modifier = DD_ASU_timed_union_modifier
+	}
+
+	option = {
+		name = DD_ASU_3a
+		ai_chance = {
+			factor = 7
+		}
+		if = {
+			limit = {
+				mission_completed = NYDD_ASU_new_law
+			}
+			country_event = {
+				id = DD_ASU.4
+				days = 1
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					ai = yes
+				}
+				random_list = {
+					30 = {
+						custom_tooltip = DD_ASU_3a_tt
+						hidden_effect = {
+							kill_ruler = yes
+						}
+					}
+					60 = {
+						custom_tooltip = DD_ASU_3a_tt2
+						hidden_effect = {
+							country_event = {
+								id = DD_ASU.4
+								days = 1
+							}
+						}
+					}
+				}
+			}
+			else = {
+				random_list = {
+					30 = {
+						custom_tooltip = DD_ASU_3a_tt
+						hidden_effect = {
+							kill_ruler = yes
+						}
+					}
+					60 = {
+						custom_tooltip = DD_ASU_3a_tt2
+						hidden_effect = {
+							country_event = {
+								id = DD_ASU.4
+								days = 1
+							}
+						}
+					}
+					10 = {
+						custom_tooltip = DD_ASU_3a_tt3
+					}
+				}
+			}
+
+		}
+
+	}
+
+	# option = {
+	# 	name = DD_ASU_3b
+	# 	custom_tooltip = DD_ASU_3b_tt
+	# 	ai_chance = {
+	# 		factor = 3
+	# 	}
+	# 	hidden_effect = {
+
+	# 	}
+	# }
+}
+#_4 临终
+country_event = {
+	id = DD_ASU.4
+	title = DD_ASU_4_t
+	desc = DD_ASU_4_d
+	picture = DEATH_OF_HEIR_eventPicture
+
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	option = {
+		name = DD_ASU_4a
+		if = {
+			limit = {
+				NOT = {
+					mission_completed = NYDD_ASU_new_law
+				}
+			}
+			custom_tooltip = DD_ASU_4a_tt
+		}
+		ai_chance = {
+			factor = 7
+		}
+		if = {
+			limit = {
+				has_country_flag = DD_ASU_normal_path_flag
+			}
+			random_list = {
+				3 = {
+					custom_tooltip = DD_ASU_4a_tt1
+					hidden_effect = {
+						change_heir_adm = 1
+						change_heir_dip = 1
+						change_heir_mil = 1
+					}
+				}
+				1 = {
+					custom_tooltip = DD_ASU_4a_tt2
+					hidden_effect = {
+						random = {
+							chance = 50
+							change_heir_adm = 1
+						}
+						random = {
+							chance = 50
+							change_heir_dip = 1
+						}
+						random = {
+							chance = 50
+							change_heir_mil = 1
+						}
+					}
+				}
+			}
+		}
+		kill_ruler = yes
+
+	}
+
+	option = {
+		name = DD_ASU_4b
+		trigger = {
+			NOT = {
+				mission_completed = NYDD_ASU_new_law
+			}
+		}
+		custom_tooltip = DD_ASU_4b_tt
+		ai_chance = {
+			factor = 3
+		}
+		add_ruler_modifier = {
+			name = DD_ASU_4b_modifier
+			duration = 730
+		}
+		country_event = {
+			id = DD_ASU.5
+			days = 730
+		}
+		if = {
+			limit = {
+				has_country_flag = DD_ASU_normal_path_flag
+			}
+			random_list = {
+				3 = {
+					custom_tooltip = DD_ASU_4a_tt1
+					change_heir_adm = 1
+					change_heir_dip = 1
+					change_heir_mil = 1
+				}
+				1 = {
+					custom_tooltip = DD_ASU_4a_tt2
+					random = {
+						chance = 50
+						change_heir_adm = 1
+					}
+					random = {
+						chance = 50
+						change_heir_dip = 1
+					}
+					random = {
+						chance = 50
+						change_heir_mil = 1
+					}
+				}
+			}
+		}
+	}
+}
+#_5 纸包不住火
+country_event = {
+	id = DD_ASU.5
+	title = DD_ASU_5_t
+	desc = DD_ASU_5_d
+	picture = DEATH_OF_HEIR_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+
+	}
+
+	option = {
+		name = DD_ASU_5a
+		if = {
+			limit = {
+				has_country_modifier = DD_ASU_timed_union_modifier
+			}
+			kill_ruler = yes
+		}
+		add_stability = -1
+		add_legitimacy = -10
+		add_prestige = -25
+	}
+}
+#_6 介入阿斯图里亚斯内战
+country_event = {
+	id = DD_ASU.6
+	title = DD_ASU_6_t
+	desc = DD_ASU_6_d
+	picture = DEATH_OF_HEIR_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_ASU_6a
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 0
+				tag = BDH
+			}
+			modifier = {
+				factor = 2
+				tag = SEW
+			}
+		}
+		trigger = {
+			exists = LON
+		}
+		LON = {
+			tooltip = {
+				add_manpower = 5
+				add_treasury = 100
+			}
+			country_event = {
+				id = DD_ASU.7
+				days = 1
+			}
+		}
+		custom_tooltip = " "
+		if = {
+			limit = {
+				has_country_flag = DD_ADU_3a_flag
+			}
+			custom_tooltip = DD_ADU_3a_tt2
+			tooltip = {
+				LON = {
+					add_country_modifier = {
+						name = DD_ASU_7a_modifier
+						duration = 1825
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_ASU_6b
+		trigger = {
+			exists = ASU
+			NOT = {
+				has_country_flag = DD_ADU_3a_flag
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 0
+				tag = BDH
+			}
+			modifier = {
+				factor = 2
+				tag = SEW
+			}
+		}
+		ASU = {
+			tooltip = {
+				add_manpower = 5
+				add_treasury = 100
+			}
+			country_event = {
+				id = DD_ASU.7
+				days = 1
+			}
+		}
+	}
+	option = {
+		name = DD_ASU_6c
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 2
+				tag = GRA
+			}
+			modifier = {
+				factor = 10
+				tag = BDH
+			}
+		}
+		every_province = {
+			limit = {
+				is_core = ASU
+			}
+			add_claim = ROOT
+		}
+	}
+}
+#_7 增援来了？
+country_event = {
+	id = DD_ASU.7
+	title = DD_ASU_7_t
+	desc = DD_ASU_7_d
+	picture = GIFTS_TO_EMPEROR_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_ASU_7a
+		ai_chance = {
+			factor = 8
+			modifier = {
+				factor = 2
+				tag = LON
+			}
+			modifier = {
+				factor = 1000
+				FROM = {
+					ai = no
+					has_country_flag = DD_ADU_3a_flag
+				}
+			}
+			modifier = {
+				factor = 0.5
+				FROM = {
+					ai = yes
+					has_country_flag = DD_ADU_3a_flag
+				}
+			}
+		}
+		add_truce_with = FROM
+		add_opinion = {
+			who = FROM
+			modifier = sent_gift
+		}
+		add_manpower = 5
+		add_treasury = 100
+		FROM = {
+			add_opinion = {
+				who = ROOT
+				modifier = sent_gift
+			}
+			add_manpower = -5
+			add_treasury = -100
+		}
+		if = {
+			limit = {
+				FROM = {
+					tag = SEW
+				}
+
+			}
+			set_country_flag = DD_ASU_accept_SEW_help_flag
+		}
+		if = {
+			limit = {
+				FROM = {
+					has_country_flag = DD_ADU_3a_flag
+				}
+			}
+			custom_tooltip = DD_ADU_3a_tt3
+			set_country_flag = DD_ADU_3a_flag_accept
+			capital_scope = {
+				infantry = ROOT
+				infantry = ROOT
+				infantry = ROOT
+				infantry = ROOT
+				infantry = ROOT
+				infantry = ROOT
+			}
+			add_country_modifier = {
+				name = DD_ASU_7a_modifier
+				duration = 1825
+			}
+		}
+	}
+	option = {
+		name = DD_ASU_7b
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 3
+				tag =  ASU
+			}
+		}
+		add_opinion = {
+			who = FROM
+			modifier = opinion_insulted
+		}
+		FROM = {
+			add_opinion = {
+				who = ROOT
+				modifier = opinion_insulted
+			}
+		}
+	}
+}
+#_8 阿斯图里亚斯分裂
+country_event = {
+	id = DD_ASU.8
+	title = DD_ASU_8_t
+	desc = DD_ASU_8_d
+	picture = NOBLE_ESTATE_eventPicture
+
+	fire_only_once = yes
+	is_triggered_only = yes
+	trigger = {
+		is_subject = no
+	}
+
+	after = {
+		remove_accepted_culture = leonese
+		remove_accepted_culture = castillian
+		remove_accepted_culture = galician
+		remove_accepted_culture = lusitania
+		every_country = {
+			limit = {
+				OR = {
+					tag = BDH
+					tag = SEW
+					tag = GRA
+				}
+			}
+			country_event = {
+				id = DD_ASU.6
+				days = 1
+				random = 5
+			}
+		}
+		every_country = {
+			limit = {
+				OR = {
+					tag = LON
+					tag = CAS
+					tag = ASU
+				}
+			}
+			complete_mission = NYDD_ASU_noble_support
+			complete_mission = NYDD_ASU_gaelicia
+			complete_mission = NYDD_ASU_situation
+			complete_mission = NYDD_ASU_clery_support
+			complete_mission = NYDD_ASU_new_law
+			complete_mission = NYDD_ASU_brother_in_wall
+			complete_mission = NYDD_ASU_treat_enemy
+			swap_non_generic_missions = yes
+			if = {
+				limit = {
+					ai = yes
+				}
+				capital_scope = {
+					build_to_forcelimit = {
+						infantry = 1
+					}
+				}
+				remove_country_modifier = bankruptcy
+			}
+		}
+		every_country = {
+			limit = {
+				capital_scope = {
+					region = iberia_region
+				}
+				NOT = {
+					tag = ARA
+				}
+				NOT = {
+					has_country_flag = DD_ADU_3b_flag
+				}
+			}
+			add_truce_with = LON
+			add_truce_with = CAS
+			add_truce_with = ASU
+			add_truce_with = GAL
+		}
+
+	}
+	immediate = {
+		hidden_effect = {
+			set_global_flag = DD_ASU_civil_war_flag
+			GAL = {
+				grant_independence = yes
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_country_flag = DD_ASU_LON_path_flag
+					}
+				}
+				release = LON
+				LON = {
+					change_primary_culture = leonese
+					set_country_flag = DD_ASU_LON_path_flag
+					NYDD_country_start_effect = yes
+					DD_ASU_LON_path_ruler = yes
+					change_government = monarchy
+					add_government_reform = NYDD_LON_kingdom_reform
+				}
+				declare_war_with_cb = {
+					casus_belli = cb_civil_war_triggered_DD
+					who = LON
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_country_flag = DD_ASU_CAS_path_flag
+					}
+				}
+				release = CAS
+				CAS = {
+					change_primary_culture = castillian
+					set_country_flag = DD_ASU_CAS_path_flag
+					NYDD_country_start_effect = yes
+					DD_ASU_CAS_path_ruler = yes
+					change_government = monarchy
+					add_government_reform = NYDD_CAS_kingdom_reform
+					declare_war_with_cb = {
+						casus_belli = cb_civil_war_triggered_DD
+						who = LON
+					}
+				}
+				declare_war_with_cb = {
+					casus_belli = cb_civil_war_triggered_DD
+					who = CAS
+				}
+			}
+
+			if = {
+				limit = {
+					NOT = {
+						exists = GAL
+					}
+					any_owned_province = {
+						is_core = GAL
+					}
+				}
+				release = GAL
+				GAL = {
+					NYDD_country_start_effect = yes
+					DD_ASU_GAL_path_ruler = yes
+				}
+			}
+			every_province = {
+				limit = {
+					OR = {
+						owned_by = LON
+						owned_by = GAL
+						owned_by = ASU
+						owned_by = CAS
+					}
+				}
+				add_core = ASU
+				add_core = CAS
+				add_core = LON
+			}
+		}
+	}
+
+	option = {
+		name = DD_ASU_8a
+		add_legitimacy = 10
+		if = {
+			limit = {
+				has_country_flag = DD_ASU_CAS_path_flag
+			}
+			change_tag = CAS
+			change_primary_culture = castillian
+			change_government = monarchy
+			add_government_reform = NYDD_CAS_kingdom_reform
+			swap_free_idea_group = yes
+			swap_non_generic_missions = yes
+		}
+		else_if = {
+			limit = {
+				has_country_flag = DD_ASU_LON_path_flag
+			}
+			change_tag = LON
+			change_primary_culture = leonese
+			change_government = monarchy
+			add_government_reform = NYDD_LON_kingdom_reform
+			swap_free_idea_group = yes
+			swap_non_generic_missions = yes
+		}
+	}
+
+	option = {
+		name = DD_ASU_8b
+		trigger = {
+			ai = no
+			exists = LON
+		}
+		switch_tag = LON
+	}
+	option = {
+		name = DD_ASU_8c
+		trigger = {
+			ai = no
+			exists = CAS
+		}
+		switch_tag = CAS
+	}
+	option = {
+		name = DD_ASU_8d
+		trigger = {
+			ai = no
+			exists = GAL
+		}
+		switch_tag = GAL
+		hidden_effect = {
+			GAL = {
+				set_country_flag = DD_GAL_path_flag
+				swap_non_generic_missions = yes
+			}
+		}
+	}
+}
+#_9 新继承法
+country_event = {
+	id = DD_ASU.9
+	title = DD_ASU_9_t
+	desc = DD_ASU_9_d
+	picture = REFORM_eventPicture
+
+	fire_only_once = yes
+	is_triggered_only = yes
+	trigger = {
+		NOT = {
+			has_global_flag = DD_ASU_civil_war_flag
+		}
+	}
+	immediate = {
+		hidden_effect = {
+			complete_mission = NYDD_ASU_noble_support
+			complete_mission = NYDD_ASU_gaelicia
+			complete_mission = NYDD_ASU_situation
+			complete_mission = NYDD_ASU_clery_support
+			complete_mission = NYDD_ASU_new_law
+			complete_mission = NYDD_ASU_brother_in_wall
+			complete_mission = NYDD_ASU_treat_enemy
+		}
+	}
+
+	option = {
+		name = DD_ASU_9a
+		custom_tooltip = DD_ASU_9a_tt
+		add_prestige_or_monarch_power = {
+			amount = 25
+		}
+		add_country_modifier = {
+			name = DD_ASU_9a_modifier
+			duration = -1
+		}
+		if = {
+			limit = {
+				has_country_flag = DD_ASU_CAS_path_flag
+			}
+			change_tag = CAS
+			change_primary_culture = castillian
+			swap_free_idea_group = yes
+			change_government = monarchy
+			add_government_reform = NYDD_CAS_kingdom_reform
+		}
+		else_if = {
+			limit = {
+				has_country_flag = DD_ASU_LON_path_flag
+			}
+			change_tag = LON
+			change_primary_culture = leonese
+			swap_free_idea_group = yes
+			change_government = monarchy
+			add_government_reform = NYDD_LON_kingdom_reform
+		}
+		else = {
+			DD_change_ruler_3_stat = {
+				amount = 1
+			}
+		}
+		set_country_flag = DD_ASU_end_civil_war_flag
+		swap_non_generic_missions = yes
+		hidden_effect = {
+			complete_mission = NYDD_ASU_what_is_done_is_done
+		}
+	}
+
+}
+#_10 加利西亚亲王
+country_event = {
+	id = DD_ASU.10
+	title = DD_ASU_10_t
+	desc = DD_ASU_10_d
+	picture = CARIBBEAN_PIRATE_FORT_eventPicture
+
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	# option = {
+	# 	name = DD_ASU_10a
+	# 	ai_chance = {
+	# 		factor = 5
+	# 	}
+	# 	custom_tooltip = DD_ASU_10a_tt
+	# 	add_heir_claim = 10
+	# 	set_country_flag = DD_ASU_10a_flag
+	# 	lusatia_area = {
+	# 		remove_core = GAL
+	# 	}
+	# }
+	option = {
+		name = DD_ASU_10a
+		add_heir_claim = 10
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+	}
+	option = {
+		name = DD_ASU_10b
+		ai_chance = {
+			factor = 5
+		}
+		custom_tooltip = DD_ASU_10b_tt
+
+		# release = GAL
+		# create_subject = {
+		# 	subject_type = vassal
+		# 	subject = GAL
+		# }
+		# GAL = {
+		# 	DD_ASU_GAL_path_ruler = yes
+		# 	add_historical_friend = ROOT
+		# }
+		# add_historical_friend = GAL
+		set_country_flag = DD_ASU_GAL_neutral_flag
+	}
+	option = {
+		name = DD_ASU_10c
+		custom_tooltip = DD_ASU_10c_tt
+		highlight = yes
+		trigger = {
+			ai = no
+		}
+		release = GAL
+		GAL = {
+			DD_ASU_GAL_path_ruler = yes
+			add_historical_friend = ROOT
+			set_country_flag = DD_GAL_path_flag
+			swap_non_generic_missions = yes
+			NYDD_country_start_effect = yes
+			hidden_effect = {
+				capital_scope = {
+					light_ship = GAL
+					light_ship = GAL
+					light_ship = GAL
+				}
+				NYDD_ASU_mountain_shadow_effect = yes
+			}
+		}
+		add_historical_friend = GAL
+		custom_tooltip = " "
+		switch_tag = GAL
+	}
+}
+#_11 兄弟阋墙
+country_event = {
+	id = DD_ASU.11
+	title = DD_ASU_11_t
+	desc = DD_ASU_11_d
+	picture = SONS_OF_ARAGON_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_ASU_11a
+		trigger = {
+			NOT = {
+				has_country_flag = DD_ASU_LON_path_flag
+			}
+		}
+		add_adm_power = -50
+		random_owned_province = {
+			limit = {
+				is_core = LON
+			}
+			remove_core = LON
+		}
+		random_owned_province = {
+			limit = {
+				is_core = LON
+			}
+			remove_core = LON
+		}
+	}
+	option = {
+		name = DD_ASU_11b
+		trigger = {
+			NOT = {
+				has_country_flag = DD_ASU_CAS_path_flag
+			}
+		}
+		add_adm_power = -50
+		random_owned_province = {
+			limit = {
+				is_core = CAS
+			}
+			remove_core = CAS
+		}
+		random_owned_province = {
+			limit = {
+				is_core = CAS
+			}
+			remove_core = CAS
+		}
+
+	}
+	option = {
+		name = DD_ASU_11c
+		add_heir_claim = 25
+	}
+	option = {
+		name = DD_ASU_11d
+		trigger = {
+			NOT = {
+				OR = {
+					has_country_flag = DD_ASU_CAS_path_flag
+					has_country_flag = DD_ASU_LON_path_flag
+				}
+			}
+		}
+		change_heir_adm = 1
+		change_heir_dip = 1
+		change_heir_mil = 1
+	}
+}
+#_12 尘埃落定
+country_event = {
+	id = DD_ASU.12
+	title = DD_ASU_12_t
+	desc = DD_ASU_12_d
+	picture = CONQUEST_eventPicture
+
+	fire_only_once = yes
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = DD_ASU_12a
+		custom_tooltip = DD_ASU_12a_tt
+		add_prestige_or_monarch_power = {
+			amount = 25
+		}
+		add_country_modifier = {
+			name = DD_ASU_12a_modifier
+			duration = 3650
+		}
+		set_country_flag = DD_ASU_end_civil_war_flag
+		set_global_flag = DD_ASU_end_civil_war_flag
+		swap_non_generic_missions = yes
+	}
+	after = {
+		if = {
+			limit = {
+				tag = LON
+				has_country_flag = DD_ADU_3a_flag_accept
+			}
+			remove_country_modifier = DD_ASU_7a_modifier
+			random_country = {
+				limit = {
+					has_country_flag = DD_ADU_3a_flag_accept
+				}
+				country_event = {
+					id = DD_ADU.13
+					days = 1
+				}
+			}
+		}
+	}
+
+}
+#_13 重启再征服
+country_event = {
+	id = DD_ASU.13
+	title = DD_ASU_13_t
+	desc = DD_ASU_13_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_13a
+		add_country_modifier = {
+			name = DD_ASU_13a_modifier
+			duration = -1
+			desc = DD_ASU_13a_tt
+		}
+		iberia_region = {
+			add_permanent_claim = ROOT
+		}
+
+	}
+	after = {
+		if = {
+			limit = {
+				has_country_flag = DD_ASU_CAS_path_flag
+			}
+			country_event = {
+				id = DD_ASU.96
+				days = 30
+				random = 60
+			}
+		}
+	}
+
+}
+#_14 摩尔思科法案
+country_event = {
+	id = DD_ASU.14
+	title = DD_ASU_14_t
+	desc = {
+		trigger = {
+			OR = {
+				tag = CAS
+				was_tag = CAS
+			}
+		}
+		desc = DD_ASU_14_d_CAS
+	}
+	desc = {
+		trigger = {
+			OR = {
+				tag = LON
+				was_tag = LON
+			}
+		}
+		desc = DD_ASU_14_d_LON
+	}
+	desc = DD_ASU_14_d
+	picture = CULTURE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_ASU_14a
+		trigger = {
+			has_country_flag = DD_ASU_LON_path_flag
+		}
+		hidden_effect = {
+			country_event = {
+				id = DD_ASU.31
+				days = 3650
+				random = 9125
+			}
+		}
+		custom_tooltip = DD_ASU_14a_tt
+		set_country_flag = DD_ASU_14a_flag
+		tooltip = {
+			add_province_modifier = {
+				name = DD_ASU_14a_modifier
+				duration = 18250
+			}
+		}
+
+		hidden_effect = {
+			every_province = {
+				limit = {
+					OR = {
+						culture = adalusi
+						culture = andalucian
+						culture_group = adulusian_cg
+					}
+				}
+				change_culture = andalucian
+				if = {
+					limit = {
+						NOT = {
+							religion = ROOT
+						}
+					}
+					add_province_modifier = {
+						name = DD_ASU_14a_modifier
+						duration = 18250
+					}
+				}
+
+			}
+			every_country = {
+				limit = {
+					OR = {
+						culture = adalusi
+						culture = andalucian
+						culture_group = adulusian_cg
+					}
+				}
+				change_primary_culture = andalucian
+				set_ruler_culture = andalucian
+				set_heir_culture = andalucian
+			}
+		}
+	}
+	option = {
+		name = DD_ASU_14b
+		trigger = {
+			has_country_flag = DD_ASU_CAS_path_flag
+		}
+		hidden_effect = {
+			country_event = {
+				id = DD_ASU.30
+				days = 3650
+				random = 9125
+			}
+		}
+		custom_tooltip = DD_ASU_14b_tt
+		set_country_flag = DD_ASU_14b_flag
+		tooltip = {
+			add_province_modifier = {
+				name = DD_ASU_14b_modifier
+				duration = 18250
+			}
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					OR = {
+						culture = adalusi
+						culture = andalucian
+						culture_group = adulusian_cg
+					}
+					religion = ROOT
+				}
+				change_culture = ROOT
+			}
+			every_owned_province = {
+				limit = {
+					OR = {
+						culture = adalusi
+						culture = andalucian
+						culture_group = adulusian_cg
+					}
+					NOT = {
+						religion = ROOT
+					}
+				}
+				add_province_modifier = {
+					name = DD_ASU_14b_modifier
+					duration = 18250
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_ASU_14c
+		trigger = {
+			has_country_flag = DD_ASU_normal_path_flag
+		}
+		hidden_effect = {
+			country_event = {
+				id = DD_ASU.30
+				days = 3650
+				random = 9125
+			}
+		}
+		custom_tooltip = DD_ASU_14c_tt
+		set_country_flag = DD_ASU_14c_flag
+		tooltip = {
+			add_province_modifier = {
+				name = DD_ASU_14c_modifier
+				duration = 18250
+			}
+		}
+		custom_tooltip = DD_ASU_14c_tt2
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					OR = {
+						culture = adalusi
+						culture = andalucian
+						culture_group = adulusian_cg
+					}
+					religion = ROOT
+				}
+				change_culture = morrisco_iberian
+			}
+			every_owned_province = {
+				limit = {
+					OR = {
+						culture = adalusi
+						culture = andalucian
+						culture_group = adulusian_cg
+					}
+					NOT = {
+						religion = ROOT
+					}
+				}
+				add_province_modifier = {
+					name = DD_ASU_14c_modifier
+					duration = 18250
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_ASU_14d
+		trigger = {
+			has_country_flag = DD_ASU_normal_path_flag
+		}
+		hidden_effect = {
+			country_event = {
+				id = DD_ASU.31
+				days = 3650
+				random = 9125
+			}
+		}
+		custom_tooltip = DD_ASU_14d_tt
+		set_country_flag = DD_ASU_14d_flag
+		tooltip = {
+			add_province_modifier = {
+				name = DD_ASU_14d_modifier
+				duration = 18250
+			}
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					OR = {
+						culture = adalusi
+						culture = andalucian
+						culture_group = adulusian_cg
+					}
+					NOT = {
+						religion = ROOT
+					}
+				}
+				add_province_modifier = {
+					name = DD_ASU_14d_modifier
+					duration = 18250
+				}
+			}
+		}
+	}
+}
+
+#_15 完成再征服
+country_event = {
+	id = DD_ASU.15
+	title = DD_ASU_15_t
+	desc = DD_ASU_15_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = DD_ASU_normal_path_flag
+	}
+	major = yes
+	option = {
+		name = DD_ASU_15a
+		add_ruler_modifier = {
+			name = DD_ASU_timed_union_modifier
+		}
+		add_country_modifier = {
+			name = DD_ASU_15a_modifier
+			duration = 9125
+		}
+
+		set_government_rank = 3
+		change_government = monarchy
+		add_government_reform = NYDD_ASU_kingdom_reform_2
+		custom_tooltip = " "
+		DD_on_change_tag = {
+			tag = SPA
+		}
+		swap_free_idea_group = yes
+		set_country_flag = DD_ASU_mission3_flag
+		swap_non_generic_missions = yes
+	}
+	after = {
+		change_country_color = {
+			country = ASU
+		}
+		country_event = {
+			id = DD_ASU.89
+			days = 1
+		}
+		remove_country_modifier = DD_ASU_13a_modifier
+		if = {
+			limit = {
+				has_ruler_flag = DD_ASU_kaluosi_flag
+			}
+			country_event = {
+				id = DD_ASU.93
+				days = 3
+			}
+		}
+	}
+
+}
+#_16 消融行动
+country_event = {
+	id = DD_ASU.16
+	title = DD_ASU_16_t
+	desc = DD_ASU_16_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	trigger = {
+		has_country_flag = DD_ASU_LON_path_flag
+	}
+	option = {
+		name = DD_ASU_16a
+		add_ruler_modifier = {
+			name = DD_ASU_timed_union_modifier
+		}
+		add_country_modifier = {
+			name = DD_ASU_16a_modifier
+			duration = 9125
+		}
+		set_government_rank = 3
+		change_government = monarchy
+		add_government_reform = NYDD_LON_kingdom_reform_2
+		custom_tooltip = " "
+		DD_on_change_tag = {
+			tag = SPA
+		}
+		swap_free_idea_group = yes
+		set_country_flag = DD_ASU_mission3_flag
+		swap_non_generic_missions = yes
+	}
+	after = {
+		change_country_color = {
+			country = LON
+		}
+		country_event = {
+			id = DD_ASU.89
+			days = 1
+		}
+		remove_country_modifier = DD_ASU_13a_modifier
+		if = {
+			limit = {
+				has_ruler_flag = DD_ASU_afangsuo_flag
+			}
+			country_event = {
+				id = DD_ASU.94
+				days = 3
+			}
+		}
+	}
+}
+#_17 复仇之火
+country_event = {
+	id = DD_ASU.17
+	title = DD_ASU_17_t
+	desc = DD_ASU_17_d
+	picture = RELIGIOUS_WARS_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	trigger = {
+		has_country_flag = DD_ASU_CAS_path_flag
+	}
+	option = {
+		name = DD_ASU_17a
+		add_ruler_modifier = {
+			name = DD_ASU_timed_union_modifier
+		}
+		add_country_modifier = {
+			name = DD_ASU_17a_modifier
+			duration = 9125
+		}
+		set_government_rank = 3
+		change_government = monarchy
+		add_government_reform = NYDD_CAS_kingdom_reform_2
+		custom_tooltip = " "
+		DD_on_change_tag = {
+			tag = SPA
+		}
+		swap_free_idea_group = yes
+		set_country_flag = DD_ASU_mission3_flag
+		swap_non_generic_missions = yes
+	}
+	after = {
+		change_country_color = {
+			country = CAS
+		}
+		country_event = {
+			id = DD_ASU.89
+			days = 1
+		}
+		remove_country_modifier = DD_ASU_13a_modifier
+		if = {
+			limit = {
+				has_ruler_flag = DD_ASU_enlike_flag
+			}
+			country_event = {
+				id = DD_ASU.95
+				days = 3
+			}
+		}
+	}
+}
+#_18 咨询会adm
+country_event = {
+	id = DD_ASU.18
+	title = hispanic_monarchy_events.1.t
+	desc = hispanic_monarchy_events.1.desc
+	picture = HISPANIC_MONARCHY_eventPICTURE
+
+	is_triggered_only = yes
+	#_教宗我爹
+	option = {
+		name = DD_ASU_18a
+		trigger = {
+			has_country_flag = DD_ASU_CAS_path_flag
+		}
+		add_country_modifier = {
+			name = DD_ASU_18a_modifier
+			duration = 3650
+		}
+	}
+	#_建设更多教堂bro
+	option = {
+		name = DD_ASU_18b
+		trigger = {
+			has_country_flag = DD_ASU_CAS_path_flag
+		}
+		custom_tooltip = DD_ASU_18b_tt
+		tooltip = {
+			add_province_modifier = {
+				name = DD_ASU_18b_modifier2
+				duration = 3650
+			}
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					has_tax_building_trigger = yes
+				}
+				add_province_modifier = {
+					name = DD_ASU_18b_modifier2
+					duration = 3650
+				}
+			}
+		}
+		add_country_modifier = {
+			name = DD_ASU_18b_modifier
+			duration = 3650
+		}
+	}
+	#_异教交流time
+	option = {
+		name = DD_ASU_18c
+		trigger = {
+			has_country_flag = DD_ASU_LON_path_flag
+		}
+		add_country_modifier = {
+			name = DD_ASU_18c_modifier
+			duration = 3650
+		}
+	}
+	#_异教委员会
+	option = {
+		name = DD_ASU_18d
+		trigger = {
+			has_country_flag = DD_ASU_LON_path_flag
+		}
+		add_country_modifier = {
+			name = DD_ASU_18d_modifier
+			duration = 3650
+		}
+	}
+	option = {
+		name = hispanic_monarchy_events.1.a
+		trigger = {
+			has_country_flag = DD_ASU_normal_path_flag
+		}
+		add_country_modifier = {
+			name = council_of_the_chamber_mod
+			duration = 3650
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = hispanic_monarchy_events.1.b
+		trigger = {
+			NOT = {
+				has_country_flag = DD_ASU_CAS_path_flag
+			}
+		}
+		add_country_modifier = {
+			name = council_of_finance_mod
+			duration = 3650
+		}
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 0
+				NOT = { num_of_loans = 3 }
+				NOT = { inflation = 1 }
+			}
+		}
+	}
+
+	option = {
+		name = hispanic_monarchy_events.1.c_dd
+		trigger = {
+			NOT = {
+				has_country_flag = DD_ASU_LON_path_flag
+			}
+		}
+		add_country_modifier = {
+			name = council_of_the_inquisition_mod
+			duration = 3650
+		}
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 0
+				religious_unity = 0.8
+			}
+		}
+	}
+
+}
+#_19 咨询会dip
+country_event = {
+	id = DD_ASU.19
+	title = hispanic_monarchy_events.2.t
+	desc = hispanic_monarchy_events.2.desc
+	picture = HISPANIC_MONARCHY_eventPICTURE
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_19a
+		trigger = {
+			has_country_flag = DD_ASU_LON_path_flag
+		}
+		add_country_modifier = {
+			name = DD_ASU_19a_modifier
+			duration = 3650
+		}
+	}
+	option = {
+		name = DD_ASU_19b
+		trigger = {
+			has_country_flag = DD_ASU_CAS_path_flag
+		}
+		add_country_modifier = {
+			name = DD_ASU_19b_modifier
+			duration = 3650
+		}
+	}
+	option = {
+		name = hispanic_monarchy_events.2.a
+		trigger = {
+		}
+		add_country_modifier = {
+			name = council_of_europe_mod
+			duration = 3650
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = hispanic_monarchy_events.2.b
+		trigger = {
+		}
+		add_country_modifier = {
+			name = council_of_mediterranean_mod
+			duration = 3650
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 0
+				is_at_war = no
+			}
+			modifier = {
+				factor = 0
+				NOT = { galley_fraction = 0.3 }
+			}
+			modifier = {
+				factor = 0
+				NOT = { num_of_ports = 1 }
+			}
+		}
+	}
+
+	option = {
+		name = hispanic_monarchy_events.2.c
+		trigger = {
+			NOT = {
+				has_country_flag = DD_ASU_LON_path_flag
+			}
+			NOT = {
+				has_country_flag = DD_ASU_CAS_path_flag
+			}
+		}
+		add_country_modifier = {
+			name = council_of_the_indies_mod
+			duration = 3650
+		}
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 0
+				is_year = 1600
+			}
+			modifier = {
+				factor = 0
+				NOT = { num_of_colonists = 1 }
+			}
+			modifier = {
+				factor = 0
+				NOT = { num_of_ports = 1 }
+			}
+		}
+	}
+}
+#_20 咨询会mil
+country_event = {
+	id = DD_ASU.20
+	title = hispanic_monarchy_events.3.t
+	desc = hispanic_monarchy_events.3.desc
+	picture = HISPANIC_MONARCHY_eventPICTURE
+
+	is_triggered_only = yes
+	#_还是欠烧了
+	option = {
+		name = DD_ASU_20a
+		trigger = {
+			has_country_flag = DD_ASU_CAS_path_flag
+		}
+		add_country_modifier = {
+			name = DD_ASU_20a_modifier
+			duration = 3650
+		}
+
+	}
+	#_宣扬骑士精神
+	option = {
+		name = DD_ASU_20b
+		trigger = {
+			has_country_flag = DD_ASU_CAS_path_flag
+		}
+		add_country_modifier = {
+			name = DD_ASU_20b_modifier
+			duration = 3650
+		}
+
+	}
+	#_招募异教勇士
+	option = {
+		name = DD_ASU_20c
+		trigger = {
+			has_country_flag = DD_ASU_LON_path_flag
+		}
+		add_country_modifier = {
+			name = DD_ASU_20c_modifier
+			duration = 3650
+		}
+
+	}
+	#_督促克制
+	option = {
+		name = DD_ASU_20d
+		trigger = {
+			has_country_flag = DD_ASU_LON_path_flag
+		}
+		add_country_modifier = {
+			name = DD_ASU_20d_modifier
+			duration = 3650
+		}
+
+	}
+	option = {
+		name = hispanic_monarchy_events.3.a
+		trigger = {
+			NOT = {
+				has_country_flag = DD_ASU_LON_path_flag
+			}
+		}
+		add_country_modifier = {
+			name = council_of_the_crusade_mod
+			duration = 3650
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 0
+				manpower_percentage = 0.8
+			}
+		}
+	}
+	option = {
+		name = hispanic_monarchy_events.3.b
+		trigger = {
+			has_country_flag = DD_ASU_normal_path_flag
+		}
+		add_country_modifier = {
+			name = council_of_military_orders_mod
+			duration = 3650
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { manpower_percentage = 0.8 }
+			}
+		}
+	}
+	option = {
+		name = hispanic_monarchy_events.3.c
+		trigger = {
+			NOT = {
+				has_country_flag = DD_ASU_CAS_path_flag
+			}
+		}
+		add_country_modifier = {
+			name = council_of_the_armada_mod
+			duration = 3650
+		}
+		ai_chance = {
+			factor = 0
+			modifier = {
+				factor = 0
+				NOT = { num_of_ports = 1 }
+			}
+			modifier = {
+				factor = 0
+				navy_tradition = 75
+			}
+		}
+	}
+}
+#_21 穆斯林的婚礼
+country_event = {
+	id = DD_ASU.21
+	title = DD_ASU_21_t
+	desc = DD_ASU_21_d
+	picture = COMET_SIGHTED_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_21a
+		add_manpower = 0.001
+
+	}
+
+}
+#_22 比星光更闪亮的
+country_event = {
+	id = DD_ASU.22
+	title = DD_ASU_22_t
+	desc = DD_ASU_22_d
+	picture = COMET_SIGHTED_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_22a
+		add_prestige = 1
+
+	}
+
+}
+#_23 于冷雨中独行
+country_event = {
+	id = DD_ASU.23
+	title = DD_ASU_23_t
+	desc = DD_ASU_23_d
+	picture = COMET_SIGHTED_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_23a
+		add_manpower = -0.001
+
+	}
+
+}
+#_24 整合骑士团
+country_event = {
+	id = DD_ASU.24
+	title = DD_ASU_24_t
+	desc = DD_ASU_24_d
+	picture = BATTLE_VISTULA_LAGOON_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_24a
+		trigger = {
+			has_country_flag = DD_ASU_normal_path_flag
+		}
+		add_years_of_income = 1
+		custom_tooltip = DD_ASU_24a_tt
+		set_country_flag = disable_estate_knight
+		set_country_flag = DD_enbale_mil_order_flag
+	}
+	option = {
+		name = DD_ASU_24b
+		trigger = {
+			has_country_flag = DD_ASU_normal_path_flag
+		}
+		custom_tooltip = DD_ASU_24b_tt
+		add_country_modifier = {
+			name = DD_ASU_24b_modifier
+			duration = -1
+		}
+	}
+	option = {
+		name = DD_ASU_24c
+		trigger = {
+			has_country_flag = DD_ASU_CAS_path_flag
+		}
+		custom_tooltip = DD_ASU_24c_tt
+		set_country_flag = DD_enbale_mil_order_flag
+	}
+	option = {
+		name = DD_ASU_24d
+		trigger = {
+			has_country_flag = DD_ASU_LON_path_flag
+		}
+		add_years_of_income = 2
+		custom_tooltip = DD_ASU_24d_tt
+		set_country_flag = disable_estate_knight
+		add_country_modifier = {
+			name = DD_ASU_24d_modifier
+			duration = 9125
+		}
+	}
+}
+#_25 巴达霍斯
+country_event = {
+	id = DD_ASU.25
+	title = DD_ASU_25_t
+	desc = {
+		trigger = {
+			has_country_flag = DD_ASU_CAS_path_flag
+		}
+		desc = DD_ASU_25_d_CAS
+	}
+	desc = {
+		trigger = {
+			has_country_flag = DD_ASU_LON_path_flag
+		}
+		desc = DD_ASU_25_d_LON
+	}
+	desc = DD_ASU_25_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_25a
+		trigger = {
+			has_country_flag = DD_ASU_normal_path_flag
+		}
+		change_ruler_stat = {
+			type = mil
+			amount = 1
+		}
+		custom_tooltip = NYDD_ASU_doom_of_badbad_tt
+		tooltip = {
+			add_province_modifier = {
+				name = NYDD_ASU_doom_of_badbad_modifier
+				duration = 9125
+			}
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					is_core = BDH
+				}
+				add_province_modifier = {
+					name = NYDD_ASU_doom_of_badbad_modifier
+					duration = 9125
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_ASU_25b
+		trigger = {
+			has_country_flag = DD_ASU_CAS_path_flag
+		}
+
+		change_ruler_stat = {
+			type = mil
+			amount = 1
+		}
+		custom_tooltip = NYDD_ASU_doom_of_badbad_tt
+		tooltip = {
+			add_devastation = 20
+			add_province_modifier = {
+				name = NYDD_CAS_doom_of_badbad_modifier
+				duration = 9125
+			}
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					is_core = BDH
+				}
+				add_devastation = 20
+				add_province_modifier = {
+					name = NYDD_CAS_doom_of_badbad_modifier
+					duration = 9125
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_ASU_25c
+		trigger = {
+			has_country_flag = DD_ASU_LON_path_flag
+		}
+		change_ruler_stat = {
+			type = mil
+			amount = 1
+		}
+		custom_tooltip = NYDD_ASU_doom_of_badbad_tt
+		tooltip = {
+			add_nationalism = -5
+			add_province_modifier = {
+				name = NYDD_LON_doom_of_badbad_modifier
+				duration = 9125
+			}
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					is_core = BDH
+				}
+				add_nationalism = -5
+				add_province_modifier = {
+					name = NYDD_LON_doom_of_badbad_modifier
+					duration = 9125
+				}
+			}
+		}
+	}
+
+}
+#_26 塞维利亚
+country_event = {
+	id = DD_ASU.26
+	title = DD_ASU_26_t
+	desc = {
+		trigger = {
+			has_country_flag = DD_ASU_CAS_path_flag
+		}
+		desc = DD_ASU_26_d_CAS
+	}
+	desc = {
+		trigger = {
+			has_country_flag = DD_ASU_LON_path_flag
+		}
+		desc = DD_ASU_26_d_LON
+	}
+	desc = DD_ASU_26_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_26a
+		trigger = {
+			has_country_flag = DD_ASU_normal_path_flag
+		}
+		change_ruler_stat = {
+			type = dip
+			amount = 1
+		}
+		custom_tooltip = NYDD_ASU_betral_loyaty_tt
+		tooltip = {
+			add_province_modifier = {
+				name = NYDD_ASU_betral_loyaty_modifier
+				duration = 9125
+			}
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					is_core = SEW
+				}
+				add_province_modifier = {
+					name = NYDD_ASU_betral_loyaty_modifier
+					duration = 9125
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_ASU_26b
+		trigger = {
+			has_country_flag = DD_ASU_CAS_path_flag
+		}
+		change_ruler_stat = {
+			type = dip
+			amount = 1
+		}
+		custom_tooltip = NYDD_ASU_betral_loyaty_tt
+		tooltip = {
+			add_devastation = 20
+			add_province_modifier = {
+				name = NYDD_CAS_betral_loyaty_modifier
+				duration = 9125
+			}
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					is_core = SEW
+				}
+				add_devastation = 20
+				add_province_modifier = {
+					name = NYDD_CAS_betral_loyaty_modifier
+					duration = 9125
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_ASU_26c
+		trigger = {
+			has_country_flag = DD_ASU_LON_path_flag
+		}
+		change_ruler_stat = {
+			type = dip
+			amount = 1
+		}
+		custom_tooltip = NYDD_ASU_betral_loyaty_tt
+		tooltip = {
+			add_nationalism = -15
+			add_province_modifier = {
+				name = NYDD_LON_betral_loyaty_modifier
+				duration = 9125
+			}
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					is_core = SEW
+				}
+				add_nationalism = -15
+				add_province_modifier = {
+					name = NYDD_LON_betral_loyaty_modifier
+					duration = 9125
+				}
+			}
+		}
+	}
+}
+#_27 格拉纳达
+country_event = {
+	id = DD_ASU.27
+	title = DD_ASU_27_t
+	desc = {
+		trigger = {
+			has_country_flag = DD_ASU_CAS_path_flag
+		}
+		desc = DD_ASU_27_d_CAS
+	}
+	desc = {
+		trigger = {
+			has_country_flag = DD_ASU_LON_path_flag
+		}
+		desc = DD_ASU_27_d_LON
+	}
+	desc = DD_ASU_27_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_27a
+		trigger = {
+			has_country_flag = DD_ASU_normal_path_flag
+		}
+		change_ruler_stat = {
+			type = adm
+			amount = 1
+		}
+		custom_tooltip = NYDD_ASU_believer_end_tt
+		tooltip = {
+			add_province_modifier = {
+				name = NYDD_ASU_believer_end_modifier
+				duration = 9125
+			}
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					is_core = GRA
+				}
+				add_province_modifier = {
+					name = NYDD_ASU_believer_end_modifier
+					duration = 9125
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_ASU_27a
+		trigger = {
+			has_country_flag = DD_ASU_CAS_path_flag
+		}
+		change_ruler_stat = {
+			type = adm
+			amount = 1
+		}
+		custom_tooltip = NYDD_ASU_believer_end_tt
+		tooltip = {
+			add_devastation = 20
+			add_province_modifier = {
+				name = NYDD_CAS_believer_end_modifier
+				duration = 9125
+			}
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					is_core = GRA
+				}
+				add_devastation = 20
+				add_province_modifier = {
+					name = NYDD_CAS_believer_end_modifier
+					duration = 9125
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_ASU_27a
+		trigger = {
+			has_country_flag = DD_ASU_LON_path_flag
+		}
+		change_ruler_stat = {
+			type = adm
+			amount = 1
+		}
+		custom_tooltip = NYDD_ASU_believer_end_tt
+		tooltip = {
+			add_nationalism = -10
+			add_province_modifier = {
+				name = NYDD_LON_believer_end_modifier
+				duration = 9125
+			}
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					is_core = GRA
+				}
+				add_nationalism = -10
+				add_province_modifier = {
+					name = NYDD_LON_believer_end_modifier
+					duration = 9125
+				}
+			}
+		}
+	}
+}
+#_28 海盗老巢
+country_event = {
+	id = DD_ASU.28
+	title = DD_ASU_28_t
+	desc = DD_ASU_28_d
+	picture = PIRATES_CAPTURED_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_28a
+
+		add_years_of_income = 1
+		baleares_area = {
+			change_religion = ROOT
+			change_culture = malueka_iberian
+			add_nationalism = -20
+			add_province_modifier = {
+				name = NYDD_ASU_srceem_of_sea_modifier
+				duration = 9125
+			}
+		}
+	}
+
+}
+#_29 阿拉贡治理
+country_event = {
+	id = DD_ASU.29
+	title = DD_ASU_29_t
+	desc = DD_ASU_29_d
+	picture = TRADEGOODS_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_29a
+		add_country_modifier = {
+			name = NYDD_ASU_mountain_shadow_modifier
+			duration = 7300
+		}
+		catalonia_area = {
+			add_nationalism = -10
+			add_local_autonomy = -25
+			add_province_modifier = {
+				name = DD_ASU_29a_modifier
+				duration = 9125
+			}
+		}
+		add_accepted_culture_or_dip_power = {
+			culture = catalan
+			value = 100
+		}
+		213 = {
+			NYDD_add_center_of_trade_level1_effect = yes
+		}
+	}
+	option = {
+		name = DD_ASU_29b
+
+		add_country_modifier = {
+			name = NYDD_ASU_call_of_shore_modifier
+			duration = 7300
+		}
+		valencia_area = {
+			add_nationalism = -10
+			add_local_autonomy = -25
+			add_province_modifier = {
+				name = DD_ASU_29b_modifier
+				duration = 9125
+			}
+		}
+		add_accepted_culture_or_dip_power = {
+			culture = valencian
+			value = 100
+		}
+		custom_tooltip = " "
+		220 = {
+			NYDD_add_center_of_trade_level1_effect = yes
+		}
+
+	}
+}
+
+#_30 圈地运动
+country_event = {
+	id = DD_ASU.30
+	title = DD_ASU_30_t
+	desc = DD_ASU_30_d
+	picture = ANGRY_MOB_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		OR = {
+			has_country_flag = DD_ASU_14b_flag
+			has_country_flag = DD_ASU_14c_flag
+		}
+	}
+	option = {
+		name = DD_ASU_30a
+		add_inflation = 3
+		add_country_modifier = {
+			name = DD_ASU_30a_modifier
+			duration = 3650
+		}
+		1748 = {
+			change_trade_goods = livestock
+		}
+		218 = {
+			change_trade_goods = livestock
+		}
+		229 = {
+			change_trade_goods = livestock
+		}
+		4548 = {
+			change_trade_goods = livestock
+		}
+		4547 = {
+			change_trade_goods = livestock
+		}
+	}
+
+}
+#_31 教会谴责
+country_event = {
+	id = DD_ASU.31
+	title = DD_ASU_31_t
+	desc = DD_ASU_31_d
+	picture = RELIGION_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		OR = {
+			has_country_flag = DD_ASU_14a_flag
+			has_country_flag = DD_ASU_14d_flag
+		}
+	}
+	option = {
+		name = DD_ASU_31a
+		add_papal_influence = -10
+		add_country_modifier = {
+			name = DD_ASU_31a_modifier
+			duration = 3650
+		}
+
+	}
+
+}
+#_32 对峙
+country_event = {
+	id = DD_ASU.32
+	title = DD_ASU_32_t
+	desc = DD_ASU_32_d
+	picture = COURT_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = DD_ASU_CAS_path_flag
+	}
+	option = {
+		name = DD_ASU_32a
+		change_heir_mil = 1
+	}
+
+}
+#_33 教导（阿斯）
+country_event = {
+	id = DD_ASU.33
+	title = DD_ASU_33_t
+	desc = DD_ASU_33_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = DD_ASU_normal_path_flag
+	}
+	option = {
+		name = DD_ASU_33a
+		change_heir_adm = 1
+	}
+
+}
+#_34 承诺（莱昂）
+country_event = {
+	id = DD_ASU.34
+	title = DD_ASU_34_t
+	desc = DD_ASU_34_d
+	picture = CONQUEST_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = DD_ASU_LON_path_flag
+	}
+	option = {
+		name = DD_ASU_34a
+		change_heir_dip = 1
+	}
+
+}
+#_35 平定阿非利加
+country_event = {
+	id = DD_ASU.35
+	title = DD_ASU_35_t
+	desc = DD_ASU_35_d
+	picture = CITY_VIEW_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_35a
+		#custom_tooltip = DD_ASU_35a_tt2
+		341 = {
+			DD_add_catholic_center_effect = yes
+		}
+		if = {
+			limit = {
+				overlord_of = AFR
+			}
+			custom_tooltip = DD_ASU_35a_tt
+			add_historical_friend = AFR
+			AFR = {
+				add_historical_friend = ROOT
+				set_country_flag = DD_AFR_3rd_rebel_end_flag
+			}
+		}
+
+	}
+
+}
+#_36 阿非利加平淡的一天
+country_event = {
+	id = DD_ASU.36
+	title = DD_ASU_36_t
+	desc = DD_ASU_36_d
+	picture = BYZ_COURT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_36a
+
+		maghreb_region = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			add_province_modifier = {
+				name = DD_ASU_35a_modifier
+				duration = 9125
+			}
+		}
+		add_country_modifier = {
+			name = DD_ASU_35a_modifier2
+			duration = 18250
+		}
+	}
+
+}
+#_37 昨夜已逝
+country_event = {
+	id = DD_ASU.37
+	title = DD_ASU_37_t
+	desc = DD_ASU_37_d
+	picture = CULTURE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_37a
+		custom_tooltip = DD_ASU_37a_tt
+		set_country_flag = DD_ASU_maolitaniya_spread_flag
+		hidden_effect = {
+			maghreb_region = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					OR = {
+						culture_group = latin
+						religion = ROOT
+					}
+				}
+				change_culture = maolitaniya_culture
+			}
+		}
+		if = {
+			limit = {
+				overlord_of = AFR
+			}
+			inherit = AFR
+		}
+		if = {
+			limit = {
+				has_country_modifier = DD_ASU_35a_modifier2
+			}
+			remove_country_modifier = DD_ASU_35a_modifier2
+			add_country_modifier = {
+				name = DD_ASU_35a_modifier2
+				duration = -1
+			}
+		}
+	}
+
+}
+#_38 阿非利加增援
+country_event = {
+	id = DD_ASU.38
+	title = DD_ASU_38_t
+	desc = DD_ASU_38_d
+	picture = NOBLE_ESTATE_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		OR = {
+			tag = AFR
+			was_tag = AFR
+		}
+	}
+	option = {
+		name = DD_ASU_38a
+		adm_power_cost = 50
+		dip_power_cost = 50
+		mil_power_cost = 50
+		AFR = {
+			add_country_modifier = {
+				name = DD_ASU_33a_modifier
+				duration = 9125
+			}
+			add_historical_friend = ROOT
+		}
+		add_historical_friend = AFR
+	}
+	option = {
+		name = DD_ASU_38b
+		break_alliance = AFR
+		add_casus_belli = {
+			type = cb_claim_personal_union
+			target = AFR
+			months = 240
+		}
+
+	}
+
+}
+#_39 联通阿非利加
+country_event = {
+	id = DD_ASU.39
+	title = DD_ASU_39_t
+	desc = DD_ASU_39_d
+	picture = CATHOLIC_RULERS_PRAYING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_39a
+
+		if = {
+			limit = {
+				NOT = {
+					overlord_of = AFR
+				}
+			}
+			create_subject = {
+				subject_type = personal_union
+				subject = AFR
+			}
+		}
+		else = {
+			create_subject = {
+				subject_type = integrated_personal_union
+				subject = AFR
+			}
+		}
+		AFR = {
+			add_liberty_desire = -50
+			if = {
+				limit = {
+					has_country_modifier = DD_ASU_33a_modifier
+				}
+				remove_country_modifier = DD_ASU_33a_modifier
+				add_country_modifier = {
+					name = DD_ASU_33a_modifier
+					duration = -1
+				}
+			}
+		}
+	}
+}
+#_40 重建阿非利加
+country_event = {
+	id = DD_ASU.40
+	title = DD_ASU_40_t
+	desc = DD_ASU_40_d
+	picture = NOBLE_ESTATE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_40a
+		hidden_effect = {
+			maghreb_region = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				add_core = AFR
+				cede_province = ROOT
+			}
+			AFR = {
+				add_historical_friend = ROOT
+			}
+			add_historical_friend = AFR
+		}
+		release = AFR
+		create_subject = {
+			subject_type = personal_union
+			subject = AFR
+		}
+		hidden_effect = {
+			AFR = {
+				change_government = monarchy
+				change_religion = ROOT
+				change_primary_culture = maolitaniya_culture
+				add_liberty_desire = -100
+			}
+		}
+		AFR = {
+			define_ruler = {
+				dynasty = ROOT
+			}
+		}
+
+	}
+
+}
+#_41 跨越比利牛斯
+country_event = {
+	id = DD_ASU.41
+	title = DD_ASU_41_t
+	desc = DD_ASU_41_d
+	picture = ITALIAN_wars_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_41a
+		set_country_flag = DD_ASU_41a_flag
+		custom_tooltip = DD_ASU_41a_tt
+		tooltip = {
+			add_province_modifier = {
+				name = DD_ASU_41a_modifier
+				duration = -1
+			}
+		}
+		hidden_effect = {
+			france_region = {
+				limit = {
+					owned_by = ROOT
+				}
+				add_province_modifier = {
+					name = DD_ASU_41a_modifier
+					duration = -1
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_ASU_41b
+		set_country_flag = DD_ASU_41b_flag
+		custom_tooltip = DD_ASU_41a_tt
+		tooltip = {
+			add_province_modifier = {
+				name = DD_ASU_41b_modifier
+				duration = -1
+			}
+		}
+		hidden_effect = {
+			france_region = {
+				limit = {
+					owned_by = ROOT
+				}
+				add_province_modifier = {
+					name = DD_ASU_41b_modifier
+					duration = -1
+				}
+			}
+		}
+
+	}
+}
+#_42 离别时的眼泪
+country_event = {
+	id = DD_ASU.42
+	title = DD_ASU_42_t
+	desc = DD_ASU_42_d
+	picture = SIEGE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_42a
+		add_ruler_modifier = {
+			name = DD_ASU_42a_modifier
+			duration = -1
+		}
+		custom_tooltip = DD_ASU_42a_tt
+		add_accepted_culture_or_dip_power = {
+			culture = cosmopolitan_french
+			value = 100
+		}
+		france_region = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			add_nationalism = -10
+			add_local_autonomy = -20
+		}
+	}
+
+}
+#_43 重组阿非利加十字军
+country_event = {
+	id = DD_ASU.43
+	title = DD_ASU_43_t
+	desc = DD_ASU_43_d
+	picture = RELIGIOUS_WARS_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_43a
+
+		custom_tooltip = DD_ASU_43a_tt
+		AFR = {
+			set_country_flag = DD_allow_march_bonus_flag
+		}
+		create_subject = {
+			subject = AFR
+			subject_type = DD_crusader_subject
+		}
+		hidden_effect = {
+			AFR = {
+				change_government = theocracy
+				add_government_reform = crusading_kingdom_reform
+				DD_tech_follow_me_effect = yes
+			}
+
+		}
+	}
+
+}
+#_44 法兰克的王冠
+country_event = {
+	id = DD_ASU.44
+	title = DD_ASU_44_t
+	desc = DD_ASU_44_d
+	picture = KING_OF_FOREIGN_CUSTOMS_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_44a
+		add_country_modifier = {
+			name = DD_ASU_44a_modifier
+			duration = -1
+		}
+		if = {
+			limit = {
+				has_country_modifier = DD_ASU_42a_modifier
+			}
+			remove_country_modifier = DD_ASU_42a_modifier
+			add_country_modifier = {
+				name = DD_ASU_42a_modifier
+				duration = -1
+			}
+		}
+		else = {
+			add_country_modifier = {
+				name = DD_ASU_44a_modifier2
+				duration = -1
+			}
+		}
+
+	}
+	option = {
+		name = DD_ASU_44b
+		trigger = {
+			NOT = {
+				exists = SP8
+			}
+		}
+		#记得加一个5行政效率
+		custom_tooltip = DD_ASU_44b_tt
+		set_country_flag = DD_ASU_44b
+		france_region = {
+			add_core = SP8
+			remove_core = ROOT
+			remove_claim = ROOT
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					NOT = {
+						any_owned_province = {
+							region = france_region
+						}
+					}
+				}
+				france_region = {
+					limit = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					cede_province = ROOT
+				}
+			}
+		}
+		release = SP8
+		if = {
+			limit = {
+				any_subject_country = {
+					capital_scope = {
+						region = france_region
+					}
+				}
+			}
+			every_subject_country = {
+				limit = {
+					capital_scope = {
+						region = france_region
+					}
+				}
+				SP8 = {
+					inherit = PREV
+				}
+			}
+		}
+		hidden_effect = {
+			france_region = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = {
+						owned_by = FRA
+					}
+				}
+				remove_core = FRA
+			}
+			if = {
+				limit = {
+					NOT = {
+						exists = FRA
+					}
+				}
+				every_province = {
+					limit = {
+						is_core = FRA
+					}
+					remove_core = FRA
+					add_core = SP8
+				}
+			}
+			SP8 = {
+				set_country_flag = DD_ASU_44b
+				change_government = monarchy
+				change_religion = ROOT
+				change_primary_culture = cosmopolitan_french
+				change_unit_type = western
+				change_technology_group = western
+				if = {
+					limit = {
+						owns = 183
+					}
+					set_capital = 183
+				}
+			}
+		}
+		create_subject = {
+			subject_type = integrated_personal_union
+			subject = SP8
+		}
+		add_historical_friend = SP8
+		SP8 = {
+			add_historical_friend = ROOT
+		}
+		custom_tooltip = " "
+		if = {
+			limit = {
+				has_country_modifier = DD_ASU_42a_modifier
+			}
+			remove_country_modifier = DD_ASU_42a_modifier
+			add_country_modifier = {
+				name = DD_ASU_42a_modifier
+				duration = -1
+			}
+		}
+		else = {
+			add_country_modifier = {
+				name = DD_ASU_44a_modifier2
+				duration = -1
+			}
+		}
+	}
+}
+#_45 加利西亚领地
+country_event = {
+	id = DD_ASU.45
+	title = DD_ASU_45_t
+	desc = DD_ASU_45_d
+	picture = SHIP_SAILING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_45a
+		inherit = GAL
+	}
+	option = {
+		name = DD_ASU_45b
+		if = {
+			limit = {
+				GAL = {
+					any_owned_province = {
+						area = lusatia_area
+					}
+				}
+			}
+			lusatia_area = {
+				limit = {
+					owned_by = GAL
+				}
+				remove_core = GAL
+				cede_province = ROOT
+				add_core = ROOT
+			}
+		}
+		lusatia_area = {
+			remove_core = GAL
+		}
+		create_subject = {
+			subject_type = vassal
+			subject = GAL
+		}
+		GAL = {
+			if = {
+				limit = {
+					NOT = {
+						has_idea_group = exploration_ideas
+					}
+				}
+				add_idea_group = exploration_ideas
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_idea_group = expansion_ideas
+					}
+				}
+				add_idea_group = expansion_ideas
+			}
+			create_explorer = {
+				tradition = 100
+			}
+			add_country_modifier = {
+				name = NYDD_ASU_mountain_shadow_modifier2
+				duration = 18250
+			}
+		}
+	}
+}
+#_46 教宗的谴责
+country_event = {
+	id = DD_ASU.46
+	title = DD_ASU_46_t
+	desc = DD_ASU_46_d
+	picture = BAD_POPE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_46a
+		add_papal_influence = 25
+		PAP = {
+			add_opinion = {
+				who = ROOT
+				modifier = DD_ASU_46a_opm
+			}
+		}
+		add_country_modifier = {
+			name = DD_ASU_46a_modifier
+			duration = -1
+		}
+	}
+	option = {
+		name = DD_ASU_46b
+		add_papal_influence = -25
+		PAP = {
+			add_opinion = {
+				who = ROOT
+				modifier = DD_ASU_46b_opm
+			}
+		}
+		add_country_modifier = {
+			name = DD_ASU_46b_modifier
+			duration = -1
+		}
+	}
+}
+#_47 在阿非利加的暴行
+country_event = {
+	id = DD_ASU.47
+	title = DD_ASU_47_t
+	desc = DD_ASU_47_d
+	picture = VILLAGE_BURNING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_47a
+		add_country_modifier = {
+			name = DD_ASU_47a_modifier
+			duration = 9125
+		}
+
+	}
+
+}
+#_48 从星火到炎焱
+country_event = {
+	id = DD_ASU.48
+	title = DD_ASU_48_t
+	desc = DD_ASU_48_d
+	picture = COMET_SIGHTED_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_48a
+
+		add_country_modifier = {
+			name = DD_ASU_48a_modifier
+			duration = -1
+		}
+	}
+	after = {
+		country_event = {
+			id = DD_ASU.72
+			days = 365
+			random = 1825
+		}
+	}
+}
+#_49 启用宗教裁判所
+country_event = {
+	id = DD_ASU.49
+	title = DD_ASU_49_t
+	desc = DD_ASU_49_d
+	picture = RELIGION_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_49a
+		custom_tooltip = NYDD_CAS_moerren_tt
+		set_country_flag = DD_ibe_religious_gui_flag
+		hidden_effect = {
+			set_variable = {
+				ibe_judge_action_var = 0
+			}
+			set_variable = {
+				ibe_judge_action_var_africa = 0
+			}
+			set_variable = {
+				ibe_judge_action_var_lev = 0
+			}
+		}
+
+	}
+}
+
+#_50 我们的后辈（阿斯）
+country_event = {
+	id = DD_ASU.50
+	title = DD_ASU_50_t
+	desc = DD_ASU_50_d
+	picture = NEW_HEIR_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		NOT = {
+			has_country_modifier = DD_ASU_timed_union_modifier
+		}
+		has_country_flag = DD_ASU_normal_path_flag
+		has_heir = no
+	}
+	option = {
+		name = DD_ASU_50a
+		add_legitimacy = -20
+		DD_ASU_50a = yes
+	}
+	option = {
+		name = DD_ASU_50b
+		DD_ASU_50b = yes
+
+		set_heir_flag = DD_ASU_fake_male_heir_flag
+	}
+	option = {
+		name = DD_ASU_50c
+		define_heir = {
+			age = 0
+			dynasty = ROOT
+			change_adm = 1
+			change_dip = 1
+			change_mil = 1
+			claim = 75
+		}
+	}
+}
+#_51 不愈之殇
+country_event = {
+	id = DD_ASU.51
+	title = DD_ASU_51_t
+	desc = DD_ASU_51_d
+	picture = BAD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		has_ruler_flag = DD_ASU_fake_male_heir_flag
+	}
+	option = {
+		name = DD_ASU_51a
+		add_legitimacy = -10
+		add_ruler_modifier = {
+			name = DD_ASU_51a_modifier
+			duration = -1
+		}
+
+	}
+
+}
+#_52 我们的后辈（莱昂）
+country_event = {
+	id = DD_ASU.52
+	title = DD_ASU_52_t
+	desc = DD_ASU_52_d
+	picture = HEIR_AND_FOREIGN_ADVISOR_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		has_country_flag = DD_ASU_LON_path_flag
+		has_heir = yes
+	}
+	immediate = {
+		hidden_effect = {
+			set_heir_religion = sunni
+		}
+	}
+	option = {
+		name = DD_ASU_52a
+		set_heir_religion = catholic
+		set_country_flag = DD_ASU_52a
+	}
+	option = {
+		name = DD_ASU_52b
+		add_prestige = -25
+		remove_heir = {
+			allow_new_heir = yes
+		}
+	}
+	option = {
+		name = DD_ASU_52c
+		add_heir_claim = -50
+
+	}
+
+}
+#_53 不归之途
+country_event = {
+	id = DD_ASU.53
+	title = DD_ASU_53_t
+	desc = DD_ASU_53_d
+	picture = BAD_POPE_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		has_ruler_flag = DD_ASU_52a
+	}
+	option = {
+		name = DD_ASU_53a
+		excommunicate = ROOT
+		add_stability = -1
+		set_ruler_religion = sunni
+	}
+
+}
+#_54 我们的后辈（卡卡）
+country_event = {
+	id = DD_ASU.54
+	title = DD_ASU_54_t
+	desc = DD_ASU_54_d
+	picture = MILITARISTICALLY_TALENTED_RULER_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		has_heir = yes
+		has_country_flag = DD_ASU_CAS_path_flag
+	}
+
+	option = {
+		name = DD_ASU_54a
+		#custom_tooltip = DD_ASU_54a_tt
+		change_heir_mil = 1
+		set_country_flag = DD_ASU_54a
+	}
+	option = {
+		name = DD_ASU_54b
+		#custom_tooltip = DD_ASU_54b_tt
+		set_country_flag = DD_ASU_54b
+		change_heir_adm = 1
+
+	}
+}
+#_55 不治之症
+country_event = {
+	id = DD_ASU.55
+	title = DD_ASU_55_t
+	desc = {
+		trigger = {
+			has_country_flag = DD_ASU_54a
+		}
+		desc = DD_ASU_55_d2
+	}
+	desc = DD_ASU_55_d
+
+	picture = COUNCIL_TRENT_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		OR = {
+			has_country_flag = DD_ASU_54a
+			has_country_flag = DD_ASU_54b
+		}
+	}
+	option = {
+		name = DD_ASU_55a
+		trigger = {
+			has_country_flag = DD_ASU_54a
+		}
+		add_ruler_personality = zealot_personality
+		change_adm = -1
+		change_ruler_stat = {
+			type = mil
+			amount = 1
+		}
+	}
+	option = {
+		name = DD_ASU_55b
+		trigger = {
+			has_country_flag = DD_ASU_54b
+		}
+		add_ruler_personality = naive_personality
+		change_mil = -1
+		change_ruler_stat = {
+			type = adm
+			amount = 1
+		}
+	}
+}
+#_56 荣耀的君王
+country_event = {
+	id = DD_ASU.56
+	title = DD_ASU_56_t
+	desc = DD_ASU_56_d
+	picture = CULTURE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_56a
+		custom_tooltip = NYDD_LON_old_tradition_tt
+		set_country_flag = DD_use_baxiliusi_title_flag
+		add_country_modifier = {
+			name = NYDD_LON_old_tradition_modifier
+			duration = -1
+		}
+	}
+	after = {
+		country_event = {
+			id = DD_ASU.71
+			days = 365
+			random = 1825
+		}
+	}
+}
+#_57 誓言坚守
+country_event = {
+	id = DD_ASU.57
+	title = DD_ASU_57_t
+	desc = DD_ASU_57_d
+	picture = ICONS_IN_CHURCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_57a
+		custom_tooltip = DD_ASU_57a_tt
+		set_country_flag = enabled_great_holy_war_cb
+		add_country_modifier = {
+			name = DD_ASU_57a_modifier
+			duration = -1
+		}
+
+	}
+	after = {
+		country_event = {
+			id = DD_ASU.70
+			days = 365
+			random = 1825
+		}
+	}
+}
+#_58 西西里
+country_event = {
+	id = DD_ASU.58
+	title = DD_ASU_58_t
+	desc = DD_ASU_58_d
+	picture = CARIBBEAN_PIRATE_FORT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_58a
+		complete_mission = NYDD_ASU_sicily2
+
+		if = {
+			limit = {
+				sicily_area = {
+					NOT = {
+						controlled_by = ROOT
+					}
+				}
+			}
+			sicily_area = {
+				limit = {
+					owner = {
+						war_with = ROOT
+					}
+				}
+				change_controller = ROOT
+				add_devastation = 25
+			}
+		}
+		if = {
+			limit = {
+				western_sicily_area = {
+					NOT = {
+						controlled_by = ROOT
+					}
+				}
+			}
+			western_sicily_area = {
+				limit = {
+					owner = {
+						war_with = ROOT
+					}
+				}
+				change_controller = ROOT
+				add_devastation = 25
+			}
+		}
+		set_country_flag = NYDD_ASU_sicily2_flag
+		sicily_area = {
+			limit = {
+				NOT = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				owner = {
+					war_with = ROOT
+				}
+			}
+			add_devastation = 25
+			add_province_modifier = {
+				name = NYDD_ASU_sicily2_modifier2
+				duration = -1
+			}
+		}
+		western_sicily_area = {
+			limit = {
+				NOT = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				owner = {
+					war_with = ROOT
+				}
+			}
+			add_devastation = 25
+			add_province_modifier = {
+				name = NYDD_ASU_sicily2_modifier2
+				duration = -1
+			}
+		}
+	}
+
+}
+#_59 文艺复兴之城
+country_event = {
+	id = DD_ASU.59
+	title = DD_ASU_59_t
+	desc = DD_ASU_59_d
+	picture = ARTWORK_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_59a
+		trigger = {
+			has_country_flag = DD_ASU_LON_path_flag
+		}
+		change_ruler_stat = {
+			amount = 1
+			type = dip
+		}
+		add_ruler_personality = patron_of_arts_personality
+		DD_ASU_59a = yes
+	}
+	option = {
+		name = DD_ASU_59b
+		trigger = {
+			has_country_flag = DD_ASU_CAS_path_flag
+		}
+		change_ruler_stat = {
+			amount = 1
+			type = mil
+		}
+		if = {
+			limit = {
+				ruler_has_personality = conqueror_personality
+			}
+			remove_ruler_personality = conqueror_personality
+			add_ruler_personality = legendary_conqueror_personality
+		}
+		else = {
+			add_ruler_personality = conqueror_personality
+		}
+		DD_ASU_59b = yes
+
+	}
+}
+#_60 铁王冠的君主
+country_event = {
+	id = DD_ASU.60
+	title = DD_ASU_60_t
+	desc = DD_ASU_60_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_60a
+		add_country_modifier = {
+			name = DD_ASU_60a_modifier
+			duration = -1
+		}
+		set_country_flag = DD_ASU_60a
+		if = {
+			limit = {
+				has_country_modifier = NYDD_ASU_italy_ambition_modifier
+			}
+			remove_country_modifier = NYDD_ASU_italy_ambition_modifier
+			add_country_modifier = {
+				name = NYDD_ASU_italy_ambition_modifier2
+				duration = -1
+			}
+		}
+		else = {
+			add_country_modifier = {
+				name = NYDD_ASU_italy_ambition_modifier3
+				duration = -1
+			}
+		}
+		italy_region = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			add_province_modifier = {
+				name = DD_ASU_60a_modifier2
+				duration = -1
+			}
+		}
+		custom_tooltip = DD_ASU_60a_tt
+	}
+	option = {
+		name = DD_ASU_60b
+		trigger = {
+			NOT = {
+				exists = LOM
+			}
+		}
+		set_country_flag = DD_ASU_60b
+		custom_tooltip = DD_ASU_60b_tt
+		#建立伦巴第王冠领地
+		hidden_effect = {
+			add_historical_friend = LOM
+			LOM = {
+				add_historical_friend = ROOT
+			}
+			lombardy_area = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = {
+						owned_by = PAP
+					}
+				}
+				add_core = LOM
+				cede_province = ROOT
+			}
+			piedmont_area = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = {
+						owned_by = PAP
+					}
+				}
+				add_core = LOM
+				cede_province = ROOT
+			}
+			po_valley_area = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = {
+						owned_by = PAP
+					}
+				}
+				add_core = LOM
+				cede_province = ROOT
+			}
+			liguria_area = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = {
+						owned_by = PAP
+					}
+				}
+				add_core = LOM
+				cede_province = ROOT
+			}
+			emilia_romagna_area = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = {
+						owned_by = PAP
+					}
+				}
+				add_core = LOM
+				cede_province = ROOT
+			}
+		}
+		release = LOM
+		create_subject = {
+			subject_type = integrated_personal_union
+			subject = LOM
+		}
+		LOM = {
+			override_country_name = LOM_ROYAL_NAME
+			set_country_flag = DD_ASU_60b
+		}
+		custom_tooltip = " "
+		if = {
+			limit = {
+				has_country_modifier = NYDD_ASU_italy_ambition_modifier
+			}
+			remove_country_modifier = NYDD_ASU_italy_ambition_modifier
+			add_country_modifier = {
+				name = NYDD_ASU_italy_ambition_modifier2
+				duration = -1
+			}
+		}
+		else = {
+			add_country_modifier = {
+				name = NYDD_ASU_italy_ambition_modifier3
+				duration = -1
+			}
+		}
+	}
+	option = {
+		name = DD_ASU_60c
+		trigger = {
+			NOT = {
+				exists = ITA
+			}
+		}
+		set_country_flag = DD_ASU_60c
+		custom_tooltip = DD_ASU_60c_tt
+		#建立意大利王冠领地
+		hidden_effect = {
+			italy_region = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = {
+						owned_by = PAP
+					}
+					NOT = {
+						province_id = 118
+					}
+					NOT = {
+						area = sicily_area
+					}
+					NOT = {
+						area = western_sicily_area
+					}
+					NOT = {
+						area = corsica_sardinia_area
+					}
+				}
+				add_core = ITA
+				cede_province = ROOT
+			}
+			add_historical_friend = ITA
+			ITA = {
+				add_historical_friend = ROOT
+			}
+		}
+		release = ITA
+		create_subject = {
+			subject_type = integrated_personal_union
+			subject = ITA
+		}
+		ITA = {
+			override_country_name = ITA_ROYAL_NAME
+			set_country_flag = DD_ASU_60c
+		}
+		custom_tooltip = " "
+		if = {
+			limit = {
+				has_country_modifier = NYDD_ASU_italy_ambition_modifier
+			}
+			remove_country_modifier = NYDD_ASU_italy_ambition_modifier
+			add_country_modifier = {
+				name = NYDD_ASU_italy_ambition_modifier2
+				duration = -1
+			}
+		}
+		else = {
+			add_country_modifier = {
+				name = NYDD_ASU_italy_ambition_modifier3
+				duration = -1
+			}
+		}
+	}
+}
+#_61 审判（纳瓦拉）
+country_event = {
+	id = DD_ASU.61
+	title = DD_ASU_61_t
+	desc = DD_ASU_61_d
+	picture = SPY_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = DD_ASU_61a
+		NAV = {
+			kill_ruler = yes
+		}
+
+	}
+
+}
+#_62 加利西亚介入内战
+country_event = {
+	id = DD_ASU.62
+	title = DD_ASU_62_t
+	desc = DD_ASU_62_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_62a
+
+
+	}
+
+}
+#_63 冷焰余火
+country_event = {
+	id = DD_ASU.63
+	title = DD_ASU_63_t
+	desc = DD_ASU_63_d
+	picture = PRAYING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_63a
+		DD_extend_golden_age_or_reset = yes
+
+		add_country_modifier = {
+			name = DD_ASU_63a_modifier
+			duration = -1
+		}
+	}
+
+}
+#_64 卡卡结局
+country_event = {
+	id = DD_ASU.64
+	title = DD_ASU_64_t
+	desc = DD_ASU_64_d
+	picture = BIG_BOOK_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			play_sound = FITD1
+		}
+	}
+	option = {
+		name = DD_ASU_64a
+		custom_tooltip = DD_ASU_64a_tt
+		if = {
+			limit = {
+				has_country_modifier = NYDD_CAS_cross_the_deadroad_modifier
+			}
+			remove_country_modifier = NYDD_CAS_cross_the_deadroad_modifier
+		}
+		add_country_modifier = {
+			name = DD_ASU_64a_modifier
+			duration = -1
+		}
+	}
+
+}
+#_65 军功
+country_event = {
+	id = DD_ASU.65
+	title = DD_ASU_65_t
+	desc = DD_ASU_65_d
+	picture = NOBLE_ESTATE_DEMANDS_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_65a
+		add_estate_loyalty = {
+			estate = estate_nobles
+			loyalty = 10
+		}
+		add_estate_loyalty = {
+			estate = estate_knight
+			loyalty = 10
+		}
+		add_country_modifier = {
+			name = DD_ASU_65a_modifier
+			duration = -1
+		}
+
+	}
+	option = {
+		name = DD_ASU_65b
+		add_estate_loyalty = {
+			estate = estate_nobles
+			loyalty = -10
+		}
+		add_estate_loyalty = {
+			estate = estate_knight
+			loyalty = -10
+		}
+		add_country_modifier = {
+			name = DD_ASU_65b_modifier
+			duration = -1
+		}
+
+	}
+}
+#_66 克尔白炮击
+country_event = {
+	id = DD_ASU.66
+	title = DD_ASU_66_t
+	desc = DD_ASU_66_d
+	picture = muslimgfx_HAJJ_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_66a
+		add_country_modifier = {
+			name = DD_ASU_66a_modifier
+			duration = -1
+		}
+		add_adm_power = 100
+		add_dip_power = 100
+		add_mil_power = 100
+		add_treasury = 2500
+		385 = {
+			add_devastation = 1000
+			add_base_manpower = -10
+			add_base_production = -10
+			add_base_tax = -10
+			destroy_great_project = {
+				type = kaaba
+			}
+		}
+
+	}
+	option = {
+		name = DD_ASU_66b
+		add_prestige = -10
+		add_country_modifier = {
+			name = DD_ASU_66b_modifier
+			duration = -1
+		}
+	}
+
+}
+#_67 智慧之城
+country_event = {
+	id = DD_ASU.67
+	title = DD_ASU_67_t
+	desc = DD_ASU_67_d
+	picture = BIG_ARABIAN_CITY_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_67a
+		add_country_modifier = {
+			name = DD_ASU_67a_modifier
+			duration = -1
+		}
+		add_adm_power = 100
+		add_dip_power = 100
+		add_mil_power = 100
+		add_treasury = 2500
+		410 = {
+			add_devastation = 1000
+			add_base_manpower = -10
+			add_base_production = -10
+			add_base_tax = -10
+			destroy_great_project = {
+				type = DD_wisdom_house
+			}
+		}
+
+	}
+	option = {
+		name = DD_ASU_67b
+		custom_tooltip = DD_ASU_67b_tt
+		410 = {
+			add_devastation = 20
+			change_religion = ROOT
+			add_province_modifier = {
+				name = DD_ASU_67b_modifier
+				duration = -1
+			}
+		}
+		set_country_flag = DD_wisdom_house
+
+	}
+
+}
+#_68 十字军同行者
+country_event = {
+	id = DD_ASU.68
+	title = DD_ASU_68_t
+	desc = DD_ASU_68_d
+	picture = FORT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_68a
+		add_country_modifier = {
+			name = DD_ASU_68a_modifier
+			duration = -1
+		}
+	}
+	option = {
+		name = DD_ASU_68b
+		add_country_modifier = {
+			name = DD_ASU_68b_modifier
+			duration = -1
+		}
+	}
+}
+#_69 美梦延期
+country_event = {
+	id = DD_ASU.69
+	title = DD_ASU_69_t
+	desc = DD_ASU_69_d
+	picture = VILLAGE_BURNING_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			play_sound = FITD2
+		}
+	}
+	option = {
+		name = DD_ASU_69a
+		custom_tooltip = DD_ASU_64a_tt
+		if = {
+			limit = {
+				has_country_modifier = NYDD_CAS_cross_the_deadroad_modifier
+			}
+			remove_country_modifier = NYDD_CAS_cross_the_deadroad_modifier
+			add_country_modifier = {
+				name = NYDD_CAS_cross_the_deadroad_modifier
+				duration = -1
+			}
+		}
+
+		add_country_modifier = {
+			name = DD_ASU_69a_modifier
+			duration = -1
+		}
+
+	}
+}
+
+#_70 衣锦还乡
+country_event = {
+	id = DD_ASU.70
+	title = DD_ASU_70_t
+	desc = DD_ASU_70_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_70a
+		add_manpower = -0.001
+
+	}
+
+}
+#_71 初见成效
+country_event = {
+	id = DD_ASU.71
+	title = DD_ASU_71_t
+	desc = DD_ASU_71_d
+	picture = ADVISOR_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_71a
+		add_prestige_or_monarch_power = {
+			amount = 5
+		}
+
+	}
+
+}
+#_72 梦寐以求
+country_event = {
+	id = DD_ASU.72
+	title = DD_ASU_72_t
+	desc = DD_ASU_72_d
+	picture = FARMING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_72a
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+	}
+
+}
+#_73 平等
+country_event = {
+	id = DD_ASU.73
+	title = DD_ASU_73_t
+	desc = DD_ASU_73_d
+	picture = PARLIAMENT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_73a
+
+		add_country_modifier = {
+			name = DD_ASU_73a_modifier
+			duration = -1
+		}
+	}
+	option = {
+		name = DD_ASU_73b
+
+		add_country_modifier = {
+			name = DD_ASU_73b_modifier
+			duration = -1
+		}
+	}
+}
+#_74 圣典两面
+country_event = {
+	id = DD_ASU.74
+	title = DD_ASU_74_t
+	desc = DD_ASU_74_d
+	picture = ECONOMY_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_74a
+		add_country_modifier = {
+			name = DD_ASU_74a_modifier
+			duration = -1
+		}
+
+	}
+	option = {
+		name = DD_ASU_74b
+		add_country_modifier = {
+			name = DD_ASU_74b_modifier
+			duration = -1
+		}
+
+	}
+
+}
+#_75 信仰的名义
+country_event = {
+	id = DD_ASU.75
+	title = DD_ASU_75_t
+	desc = DD_ASU_75_d
+	picture = RELIGIOUS_WARS_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_75a
+		custom_tooltip = DD_ASU_75a_tt
+		add_accepted_culture_or_dip_power = {
+			culture = greek
+			value = 100
+		}
+		add_country_modifier = {
+			name = DD_ASU_75a_modifier
+			duration = -1
+		}
+		hidden_effect = {
+			every_province = {
+				limit = {
+					culture_group = byzantine
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				change_culture = greek
+				change_original_culture = greek
+				owner = {
+					if = {
+						limit = {
+							culture_group = byzantine
+						}
+						change_primary_culture = greek
+					}
+					set_ruler_culture = greek
+					set_heir_culture = greek
+				}
+
+			}
+		}
+	}
+	option = {
+		name = DD_ASU_75b
+		if = {
+			limit = {
+				accepted_culture = greek
+			}
+			remove_accepted_culture = greek
+		}
+		add_country_modifier = {
+			name = DD_ASU_75b_modifier
+			duration = -1
+		}
+	}
+}
+#_76 军功分配
+country_event = {
+	id = DD_ASU.76
+	title = DD_ASU_76_t
+	desc = DD_ASU_76_d
+	picture = MILITARY_CAMP_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_76a
+		add_country_modifier = {
+			name = DD_ASU_76a_modifier
+			duration = -1
+		}
+
+	}
+	option = {
+		name = DD_ASU_76b
+		add_country_modifier = {
+			name = DD_ASU_76b_modifier
+			duration = -1
+		}
+
+	}
+}
+#_77 美丽新帝国
+country_event = {
+	id = DD_ASU.77
+	title = DD_ASU_77_t
+	desc = DD_ASU_77_d
+	picture = REFORM_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			play_sound = Promise1
+		}
+	}
+	option = {
+		name = DD_ASU_77a
+		custom_tooltip = DD_ASU_77a_tt
+		add_country_modifier = {
+			name = DD_ASU_77a_modifier
+			duration = -1
+		}
+	}
+
+}
+#_78 常态人间
+country_event = {
+	id = DD_ASU.78
+	title = DD_ASU_78_t
+	desc = DD_ASU_78_d
+	picture = DEBATE_REPUBLICAN_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			play_sound = Promise2
+		}
+	}
+	option = {
+		name = DD_ASU_78a
+		custom_tooltip = DD_ASU_77a_tt
+		add_country_modifier = {
+			name = DD_ASU_78a_modifier
+			duration = -1
+		}
+
+	}
+
+}
+#_79 安息的第七日
+country_event = {
+	id = DD_ASU.79
+	title = DD_ASU_79_t
+	desc = DD_ASU_79_d
+	picture = COMET_SIGHTED_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_79a
+		custom_tooltip = DD_ASU_79a_tt
+		add_country_modifier = {
+			name = DD_ASU_79a_modifier
+			duration = -1
+		}
+	}
+}
+
+#_80 傲慢
+country_event = {
+	id = DD_ASU.80
+	title = DD_ASU_80_t
+	desc = DD_ASU_80_d
+	picture = BIG_BOOK_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_80a
+		random_owned_area = {
+			limit = {
+				region = france_region
+			}
+			leadered_peasant_rebels = 2
+			add_devastation = 20
+			add_nationalism = 20
+		}
+		france_region = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			add_province_modifier = {
+				name = DD_ASU_80a_modifier
+				duration = 3650
+			}
+		}
+	}
+
+}
+#_81 偏见
+country_event = {
+	id = DD_ASU.81
+	title = DD_ASU_81_t
+	desc = DD_ASU_81_d
+	picture = MILITARISTICALLY_TALENTED_RULER_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_81a
+		random_owned_area = {
+			limit = {
+				region = maghreb_region
+			}
+			leadered_peasant_rebels = 2
+			add_devastation = 20
+			add_nationalism = 20
+		}
+		maghreb_region = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			add_province_modifier = {
+				name = DD_ASU_80a_modifier
+				duration = 3650
+			}
+		}
+	}
+
+}
+#_82 谦卑
+country_event = {
+	id = DD_ASU.82
+	title = DD_ASU_82_t
+	desc = DD_ASU_82_d
+	picture = COUNTRY_COLLAPSE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_82a
+		add_prestige = -5
+	}
+}
+#_83 巴黎之夜
+country_event = {
+	id = DD_ASU.83
+	title = DD_ASU_83_t
+	desc = DD_ASU_83_d
+	picture = REVOLUTION_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			set_country_flag = DD_ASU_83a
+		}
+	}
+	after = {
+		country_event = {
+			id = DD_ASU.85
+			days = 30
+			random = 60
+		}
+		country_event = {
+			id = DD_ASU.86
+			days = 30
+			random = 60
+		}
+	}
+	option = {
+		name = DD_ASU_83a
+		hidden_effect = {
+			every_province = {
+				limit = {
+					is_core = FR2
+				}
+				remove_core = FR2
+			}
+			ile_de_france_area = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				cede_province = ROOT
+				add_core = FR2
+			}
+
+			release = FR2
+			FR2 = {
+				restore_country_color = yes
+				restore_country_name = yes
+				DD_ASU_83a = yes
+				change_government = monarchy
+				add_government_reform = absolutist_france_reform
+				add_ruler_modifier = {
+					name = DD_ASU_83a_modifier
+				}
+				capital_scope = {
+					build_to_forcelimit = {
+						infantry = 1
+						artillery = 0.2
+						cavalry = 0.2
+					}
+				}
+			}
+			normandy_area = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				cede_province = FR2
+				add_core = FR2
+			}
+			brittany_area = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				cede_province = FR2
+				add_core = FR2
+			}
+			poitou_area = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				cede_province = FR2
+				add_core = FR2
+			}
+			orleans_area = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				cede_province = FR2
+				add_core = FR2
+			}
+			champagne_area = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				cede_province = FR2
+				add_core = FR2
+			}
+			loire_area = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				cede_province = FR2
+				add_core = FR2
+			}
+			picardy_area = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				cede_province = FR2
+				add_core = FR2
+			}
+			lorraine_area = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				cede_province = FR2
+				add_core = FR2
+			}
+			if = {
+				limit = {
+					num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+						value = 20
+						region = france_region
+					}
+				}
+				france_region = {
+					limit = {
+						country_or_non_sovereign_subject_holds = ROOT
+						any_neighbor_province = {
+							owned_by = FR2
+						}
+						NOT = {
+							any_neighbor_province = {
+								owned_by = root
+								region = iberia_region
+							}
+						}
+					}
+					random = {
+						chance = 60
+						cede_province = FR2
+						add_core = FR2
+					}
+				}
+			}
+		}
+		france_region = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+				culture_group = french
+			}
+			add_province_modifier = {
+				name = DD_ASU_83a_modifier2
+				duration = 1825
+			}
+		}
+		FR2 = {
+			declare_war_with_cb = {
+				casus_belli = cb_independence_war
+				who = ROOT
+			}
+		}
+	}
+
+}
+#_84 血腥周
+country_event = {
+	id = DD_ASU.84
+	title = DD_ASU_84_t
+	desc = DD_ASU_84_d
+	picture = FAILED_REVOLUTION_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			set_country_flag = DD_cant_not_sent_peace_flag
+		}
+	}
+	after = {
+		clr_country_flag = DD_cant_not_sent_peace_flag
+	}
+	option = {
+		name = DD_ASU_84a
+		if = {
+			limit = {
+				exists = FR2
+			}
+			if = {
+				limit = {
+					overlord_of = SP8
+
+				}
+				SP8 = {
+					inherit = FR2
+				}
+			}
+			else = {
+				inherit = FR2
+			}
+		}
+		custom_tooltip = " "
+		if = {
+			limit = {
+				NOT = {
+					num_of_ruler_traits = {
+						amount = 3
+					}
+				}
+			}
+			add_ruler_personality = cruel_personality
+		}
+		change_ruler_stat = {
+			amount = 1
+			type = mil
+		}
+		183 = {
+			add_base_manpower = -3
+			add_base_production = -3
+			add_base_tax = -3
+		}
+		custom_tooltip = " "
+		custom_tooltip = DD_ASU_84a_tt
+		languedoc_area = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+				culture_group = french
+			}
+			change_culture = tolou_iberian
+			change_original_culture = tolou_iberian
+			cede_province = ROOT
+		}
+		provence_area = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+				culture_group = french
+			}
+			change_culture = tolou_iberian
+			change_original_culture = tolou_iberian
+			cede_province = ROOT
+		}
+		pyrenees_area = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+				culture_group = french
+			}
+			change_culture = tolou_iberian
+			change_original_culture = tolou_iberian
+			cede_province = ROOT
+		}
+
+	}
+
+}
+#_85 同情
+country_event = {
+	id = DD_ASU.85
+	title = DD_ASU_85_t
+	desc = DD_ASU_85_d
+	picture = ANGRY_MOB_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_85a
+		random_owned_area = {
+			limit = {
+				region = iberia_region
+			}
+			anti_tax_rebels = 3
+			add_unrest = 20
+		}
+		random_owned_area = {
+			limit = {
+				region = iberia_region
+			}
+			leadered_peasant_rebels = 3
+			add_unrest = 20
+		}
+		iberia_region = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			add_province_modifier = {
+				name = DD_ASU_80a_modifier
+				duration = 3650
+			}
+		}
+	}
+	# option = {
+	# 	name = DD_ASU_85b
+	# 	add_years_of_income = -0.5
+	# 	add_ruler_modifier = {
+	# 		name = DD_ASU_85a_modifier
+	# 	}
+	# }
+}
+#_86 仇恨
+country_event = {
+	id = DD_ASU.86
+	title = DD_ASU_86_t
+	desc = DD_ASU_86_d
+	picture = muslimgfx_BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_86a
+		random_owned_area = {
+			limit = {
+				region = maghreb_region
+			}
+			anti_tax_rebels = 3
+			add_unrest = 20
+		}
+		random_owned_area = {
+			limit = {
+				region = maghreb_region
+			}
+			leadered_peasant_rebels = 3
+			add_unrest = 20
+		}
+	}
+
+}
+#_87
+country_event = {
+	id = DD_ASU.87
+	title = DD_ASU_87_t
+	desc = DD_ASU_87_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_87a
+
+
+	}
+
+}
+#_88
+country_event = {
+	id = DD_ASU.88
+	title = DD_ASU_88_t
+	desc = DD_ASU_88_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_88a
+
+
+	}
+
+}
+
+#_89 经典改颜色
+country_event = {
+	id = DD_ASU.89
+	title = DD_ASU_89_t
+	desc = DD_ASU_89_d
+	picture = CULTURE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_89a
+
+	}
+	option = {
+		name = DD_ASU_89b
+		restore_country_color = yes
+	}
+	option = {
+		name = DD_ASU_89c
+		change_country_color = {
+			country = ASU
+		}
+
+	}option = {
+		name = DD_ASU_89d
+		change_country_color = {
+			country = LON
+		}
+
+	}
+	option = {
+		name = DD_ASU_89e
+		change_country_color = {
+			country = CAS
+		}
+
+	}
+}
+
+
+
+
+#_90 日不落帝国
+country_event = {
+	id = DD_ASU.90
+	title = DD_ASU_90_t
+	desc = DD_ASU_90_d
+	picture = COURT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_90a
+
+		add_country_modifier = {
+			name = DD_ASU_90a_modifier
+			duration = -1
+		}
+		custom_tooltip = DD_ASU_90a_tt
+	}
+
+}
+#_91 赋权咨议会
+country_event = {
+	id = DD_ASU.91
+	title = DD_ASU_91_t
+	desc = DD_ASU_91_d
+	picture = REFORM_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_91a
+		custom_tooltip = DD_ASU_91a_tt
+		set_country_flag = DD_ASU_91a
+		add_country_modifier = {
+			name = DD_ASU_91a_modifier
+			duration = -1
+		}
+	}
+	option = {
+		name = DD_ASU_91b
+		custom_tooltip = DD_ASU_91b_tt
+		set_country_flag = DD_ASU_91b
+		add_country_modifier = {
+			name = DD_ASU_91b_modifier
+			duration = -1
+		}
+	}
+}
+#_92 黄金世纪
+country_event = {
+	id = DD_ASU.92
+	title = DD_ASU_92_t
+	desc = DD_ASU_92_d
+	picture = GREAT_BUILDING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_92a
+
+		add_splendor = 1000
+		add_prestige_or_monarch_power = {
+			amount = 100
+		}
+	}
+
+}
+#_93 卡洛斯结局
+country_event = {
+	id = DD_ASU.93
+	title = DD_ASU_93_t
+	desc = DD_ASU_93_d
+	picture = COMET_SIGHTED_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_93a
+		DD_change_ruler_3_stat = {
+			amount = 1
+		}
+		add_ruler_modifier = {
+			name = DD_ASU_93a_modifier
+		}
+	}
+
+}
+#_94 阿方索结局
+country_event = {
+	id = DD_ASU.94
+	title = DD_ASU_94_t
+	desc = DD_ASU_94_d
+	picture = COURT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_94a
+		DD_change_ruler_3_stat = {
+			amount = 1
+		}
+		add_ruler_modifier = {
+			name = DD_ASU_94a_modifier
+		}
+	}
+
+}
+#_95 恩里克结局
+country_event = {
+	id = DD_ASU.95
+	title = DD_ASU_95_t
+	desc = DD_ASU_95_d
+	picture = RELIGIOUS_WARS_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_95a
+		DD_change_ruler_3_stat = {
+			amount = 1
+		}
+		add_ruler_modifier = {
+			name = DD_ASU_95a_modifier
+		}
+	}
+
+}
+#_96 爽图托雷多
+country_event = {
+	id = DD_ASU.96
+	title = DD_ASU_96_t
+	desc = DD_ASU_96_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		219 = {
+			religion = sunni
+		}
+	}
+	option = {
+		name = DD_ASU_96a
+
+		219 = {
+			add_devastation = 100
+			add_base_manpower = -1
+			add_base_production = -1
+			add_base_tax = -1
+			change_religion = ROOT
+		}
+		if = {
+			limit = {
+				2751 = {
+					religion = sunni
+				}
+			}
+			2751 = {
+				add_devastation = 50
+				change_religion = ROOT
+			}
+		}
+		every_country = {
+			limit = {
+				religion_group = muslim
+			}
+			add_opinion = {
+				who = ROOT
+				modifier = NYDD_CAS_96a_opm
+			}
+		}
+
+	}
+
+}
+#_97 临死一搏
+country_event = {
+	id = DD_ASU.97
+	title = DD_ASU_97_t
+	desc = DD_ASU_97_d
+	picture = ANGRY_MOB_eventPicture
+
+	fire_only_once = yes
+	mean_time_to_happen = {
+		days = 365
+		modifier = {
+			factor = 0.5
+			has_country_flag = DD_ASU_CAS_path_flag
+		}
+	}
+	trigger = {
+		OR = {
+			has_country_flag = DD_ASU_CAS_path_flag
+			has_country_flag = DD_ASU_14b_flag
+		}
+		lower_andalucia_area = {
+			type = all
+			owned_by = ROOT
+		}
+		upper_andalucia_area = {
+			type = all
+			owned_by = ROOT
+		}
+		lower_andalucia_area = {
+			religion = ROOT
+		}
+		upper_andalucia_area = {
+			religion = ROOT
+		}
+	}
+	option = {
+		name = DD_ASU_97a
+		lower_andalucia_area = {
+			change_religion = sunni
+			anti_tax_rebels = 1
+		}
+		upper_andalucia_area = {
+			change_religion = sunni
+			sunni_rebels = 1
+		}
+	}
+
+}
+#_98 凡应所有
+country_event = {
+	id = DD_ASU.98
+	title = DD_ASU_98_t
+	desc = DD_ASU_98_d
+	picture = ANGRY_MOB_eventPicture
+
+	fire_only_once = yes
+	mean_time_to_happen = {
+		days = 365
+		modifier = {
+			factor = 0.5
+			has_country_flag = DD_ASU_LON_path_flag
+		}
+	}
+	trigger = {
+		OR = {
+			has_country_flag = DD_ASU_LON_path_flag
+			has_country_flag = DD_ASU_14a_flag
+		}
+		lower_andalucia_area = {
+			type = all
+			owned_by = ROOT
+		}
+		upper_andalucia_area = {
+			type = all
+			owned_by = ROOT
+		}
+		lower_andalucia_area = {
+			religion = ROOT
+		}
+	}
+	option = {
+		name = DD_ASU_98a
+		lower_andalucia_area = {
+			change_religion = ROOT
+			anti_tax_rebels = 1
+		}
+		upper_andalucia_area = {
+			change_religion = sunni
+			sunni_rebels = 1
+		}
+	}
+
+}
+#_99
+country_event = {
+	id = DD_ASU.99
+	title = DD_ASU_99_t
+	desc = DD_ASU_99_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ASU_99a
+
+
+	}
+}
+
+#_洗安达露西亚文化
+province_event = {
+	id = DD_ASU.100
+	title = DD_ASU_100_t
+	desc = DD_ASU_100_d
+	picture = CONQUEST_eventPicture
+
+	trigger = {
+		NOT = {
+			has_global_flag = end_spread_adu_flag
+		}
+		owner = {
+			has_country_flag = DD_ASU_14d_flag
+		}
+		OR = {
+			culture_group = adulusian_cg
+			culture = adalusi
+		}
+	}
+	mean_time_to_happen = {
+		years = 30
+		modifier = {
+			factor = 0.5
+			has_owner_accepted_culture = yes
+		}
+		modifier = {
+			factor = 0.5
+			has_owner_religion = yes
+		}
+	}
+	option = {
+		name = DD_ASU_100a
+		change_culture = andalucian
+	}
+	after = {
+		if = {
+			limit = {
+				NOT = {
+					any_province = {
+						OR = {
+							culture_group = adulusian_cg
+							culture = adalusi
+						}
+					}
+				}
+			}
+			set_global_flag = end_spread_adu_flag
+		}
+	}
+}
+
+
+#原版西班牙事件
+########################################
+# Major Flavor Events                  #
+########################################
+
+namespace = flavor_spa
+normal_or_historical_nations = yes
+
+# Christopher Columbus
+country_event = {
+	id = flavor_spa.1
+	title = "flavor_spa.EVTNAME1"
+	desc = flavor_spa.EVTDESC1_DD
+	picture = SHIP_SAILING_eventPicture
+
+	is_triggered_only = yes
+
+	option = {		# Reject his proposal
+		name = "flavor_spa.EVTOPTA1"
+		ai_chance = { factor = 10 }
+		set_country_flag = turned_down_columbus
+		random_known_country = {
+			limit = {
+				NOT = { has_country_flag = turned_down_columbus }
+				religion_group = christian
+				has_idea = quest_for_the_new_world
+			}
+			country_event = { id = flavor_spa.1 }
+		}
+	}
+	option = {		# Hire Columbus
+		name = "flavor_spa.EVTOPTB1"
+		ai_chance = { factor = 90 }
+		set_country_flag = columbus_hire
+		add_years_of_income = -0.25
+		define_explorer = {
+			name = "NAME_CRISTOBAL_COLON"
+			fire = 2
+			shock = 2
+			manuever = 6
+			siege = 0
+		}
+	}
+	after = {
+		set_global_flag = columbus_happened
+	}
+}
+# Discovery of the New World!
+country_event = {
+	id = flavor_spa.2
+	title = "flavor_spa.EVTNAME1005"
+	desc = "flavor_spa.EVTDESC1005"
+	picture = COLONIZATION_eventPicture
+
+	fire_only_once = yes
+
+	trigger = {
+		NOT = { has_global_flag = new_world_discovered }
+		has_country_flag = columbus_hire
+		OR = {
+			north_america = {
+				has_discovered = ROOT
+			}
+			south_america = {
+				has_discovered = ROOT
+			}
+			new_world = {
+				has_discovered = ROOT
+			}
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 1
+	}
+
+	immediate = {
+		set_global_flag = new_world_discovered
+	}
+
+	option = {		# Now so have we!
+		name = "flavor_spa.EVTOPTA1005"
+		add_prestige_or_monarch_power = {
+			amount = 50
+		}
+		add_innovativeness_small_effect = yes
+	}
+}
+# The Quest for the New World
+country_event = {
+	id = flavor_spa.3
+	title = "flavor_spa.EVTNAME3152"
+	desc = "flavor_spa.EVTDESC3152"
+	picture = EXPLORERS_eventPicture
+
+	is_triggered_only = yes
+
+	option = {		# A New Reconquista! We need Conquistadors
+		name = "flavor_spa.EVTOPTA3152"
+		ai_chance = { factor = 45 }
+		define_conquistador = {
+			fire = 2
+			shock = 2
+			manuever = 5
+		}
+		add_mil_power = 50
+	}
+	option = {		# A New Reconquista! We need Explorers
+		name = "flavor_spa.EVTOPTB3152"
+		ai_chance = { factor = 45 }
+		define_explorer = {
+			fire = 2
+			shock = 2
+			manuever = 5
+		}
+		add_mil_power = 50
+	}
+
+}
+# Laws of Burgos
+country_event = {
+	id = flavor_spa.4
+	title = "flavor_spa.EVTNAME1001"
+	desc = "flavor_spa.EVTDESC1001"
+	picture = REFORM_eventPicture
+
+	is_triggered_only = yes
+
+	option = { # Enforce these laws!
+		name = "flavor_spa.EVTOPTA1001"
+		ai_chance = { factor = 75 }
+		if = {
+			limit = {
+				NOT = { has_completed_all_reforms_trigger = yes }
+			}
+			add_reform_progress_small_effect = yes
+		}
+		custom_tooltip = DD_SPA_colony_get_tt
+		tooltip = {
+			random_subject_country = {
+				limit = {
+					is_colonial_nation_of = ROOT
+				}
+				add_country_modifier = {
+					name = laws_of_the_burgos
+					duration = -1
+				}
+			}
+		}
+		set_country_flag = laws_of_the_burgos
+	}
+	option = { # We rule by the right of Conqueror!
+		name = "flavor_spa.EVTOPTB1001"
+		ai_chance = { factor = 25 }
+		add_prestige_or_monarch_power = {
+			amount = 25
+		}
+		custom_tooltip = DD_SPA_colony_get_tt
+		tooltip = {
+			random_subject_country = {
+				limit = {
+					is_colonial_nation_of = ROOT
+				}
+				add_country_modifier = {
+					name = laws_of_the_conqueror
+					duration = -1
+				}
+			}
+		}
+		set_country_flag = laws_of_the_conqueror
+	}
+}
+# Casa de Contratación
+country_event = {
+	id = flavor_spa.5
+	title = "flavor_spa.EVTNAME1003"
+	desc = flavor_spa.EVTDESC1003_DD
+	picture = COLONIZATION_eventPicture
+
+	is_triggered_only = yes
+
+	option = {		# We should establish it
+		name = "flavor_spa.EVTOPTA1003"
+		ai_chance = { factor = 90 }
+		add_country_modifier = {
+			name = casa_de_contratacion_DD
+			duration = -1
+		}
+	}
+}
+# The Trade Center of Sevilla
+country_event = {
+	id = flavor_spa.6
+	title = "flavor_spa.EVTNAME3153"
+	desc = "flavor_spa.EVTDESC3153"
+	picture = MERCHANTS_TALKING_eventPicture
+
+	is_triggered_only = yes
+
+	option = {		# We now have control of our Oversea Trade
+		name = "flavor_spa.EVTOPTA3153"
+		224 = {
+			add_province_modifier = {
+				name = port_to_the_new_world
+				duration = -1
+			}
+		}
+	}
+}
+# Reforming the Colonial Administration (Bourbon Reforms)
+country_event = {
+	id = flavor_spa.11
+	title = "flavor_spa.11.t"
+	desc = "flavor_spa.11.d"
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {		# Reform our colonial administration.
+		name = "flavor_spa.11.a"
+		ai_chance = {
+			factor = 1
+		}
+		add_adm_power = -75
+		add_country_modifier = {
+			name = "spa_new_colonial_reforms"
+			duration = -1
+		}
+		every_subject_country = {
+			limit = {
+				is_colonial_nation_of = ROOT
+			}
+			add_country_modifier = {
+				name = "spa_new_colonial_reforms_subject"
+				duration = 7300
+			}
+			add_opinion = {
+				who = ROOT
+				modifier = "spa_colonial_reforms"
+			}
+		}
+	}
+	option = {		# Let us not rock the boat.
+		name = "flavor_spa.11.b"
+		ai_chance = {
+			factor = 0
+		}
+		every_subject_country = {
+			limit = {
+				is_colonial_nation_of = ROOT
+			}
+			add_liberty_desire = -25
+			add_opinion = {
+				who = ROOT
+				modifier = "colonial_privileges_kept"
+			}
+		}
+	}
+}
+# The Communeros
+country_event = {
+	id = flavor_spa.7
+	title = "flavor_spa.EVTNAME3155"
+	desc = "flavor_spa.EVTDESC3155"
+	picture = ANGRY_MOB_eventPicture
+
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = SPA
+		is_year = 1500
+		NOT = { is_year = 1600 }
+	}
+
+	mean_time_to_happen = {
+		months = 300
+	}
+
+
+	option = {		# Crush the Rebellion
+		name = "flavor_spa.EVTOPTA3155"
+		iberia_region = {
+			limit = {
+				owned_by = ROOT
+			}
+			add_unrest = 10
+		}
+	}
+	option = {		# Give concessions to the Peasantry
+		name = "flavor_spa.EVTOPTB3155"
+		add_ruler_modifier = {
+			name = concessions_to_the_peasantry
+		}
+	}
+}
+# Epidemic Plague
+country_event = {
+	id = flavor_spa.3165
+	title = "flavor_spa.EVTNAME3165"
+	desc = "flavor_spa.EVTDESC3165"
+	picture = PLAGUE_eventPicture
+
+
+	fire_only_once = yes
+	trigger = {
+		tag = SPA
+		num_of_cities = 4
+		iberia_region = {
+			owned_by = ROOT
+		}
+		is_year = 1550
+		NOT = { is_year = 1700 }
+
+	}
+
+	mean_time_to_happen = {
+		months = 120
+	}
+
+
+	option = {		# We will recover
+		name = "flavor_spa.EVTOPTA3165"
+		add_country_modifier = {
+			name = severe_plague
+			duration = 1825
+		}
+	}
+}
+
+########################################
+# Minor Flavor Events                  #
+########################################
+
+# Miguel de Cervantes
+country_event = {
+	id = flavor_spa.1100
+	title = "flavor_spa.EVTNAME1100"
+	desc = "flavor_spa.EVTDESC1100"
+	picture = ADVISOR_eventPicture
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = SPA
+		is_year = 1577
+		NOT = { is_year = 1616 }
+	}
+
+	mean_time_to_happen = {
+		months = 100
+	}
+
+	option = {		# Excellent
+		name = "EXCELLENT"
+		add_dip_power = 50
+
+	}
+}
+# Tomás Luis de Victoria
+country_event = {
+	id = flavor_spa.1101
+	title = "flavor_spa.EVTNAME1101"
+	desc = "flavor_spa.EVTDESC1101"
+	picture = THEATRE_eventPicture
+
+	fire_only_once = yes
+	trigger = {
+		tag = SPA
+		is_year = 1578
+		NOT = { is_year = 1611 }
+	}
+
+	mean_time_to_happen = {
+		months = 100
+	}
+
+	immediate = {
+		set_country_flag = SPA_had_event_1101
+	}
+
+	option = {		# Excellent
+		name = "EXCELLENT"
+		add_prestige = 25
+	}
+}
+# Supression of the Society of Jesus
+country_event = {
+	id = flavor_spa.12
+	title = "flavor_spa.12.t"
+	desc = "flavor_spa.12.d"
+	picture = POPE_PREACHING_eventPicture
+
+	fire_only_once = yes
+
+
+	trigger = {
+		tag = SPA
+		religion = catholic
+		colony = 3
+		is_year = 1550
+		government = monarchy
+		has_country_modifier = the_societas_jesu
+	}
+
+	mean_time_to_happen = {
+		months = 150
+	}
+
+	option = {		#Expel all Jesuits and auction of their property - Sacrifice tech and missionary strength of colonial vassals for a one time money boost post 1750.
+		name = "flavor_spa.12.a"
+		ai_chance = {
+			factor = 1
+		}
+		add_years_of_income = 0.25 #Auctioning of Reductions and other property
+		add_prestige = -10
+		remove_country_modifier = the_societas_jesu
+		every_subject_country = {
+			limit = {
+				is_colonial_nation_of = ROOT
+				religion = catholic
+			}
+			every_owned_province = {
+				limit = { has_province_modifier = jesuit_mission }
+				remove_province_modifier = jesuit_mission
+			}
+			add_years_of_income = 0.25 #Auctioning of Reductions and other property
+			add_country_modifier = {
+				name = "jesuits_expelled" #Long term effects of expulsion
+				duration = -1
+			}
+			add_liberty_desire = -5 #Jesuits support colonial autonomy.
+		}
+	}
+	option = {		# Their contributions to our Society has been too great to measure.
+		name = "flavor_spa.12.b"
+		add_prestige = 25
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+# Merino Wool and the Mesta by Daniel Tolman
+# Merino Wool
+country_event = {
+	id = flavor_spa.16
+	title = flavor_spa.16.t
+	desc = flavor_spa.16.d
+	picture = ECONOMY_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = "flavor_spa.16.a"
+		custom_tooltip = DD_SPA_has_wool_tt
+		tooltip = {
+			add_base_production = 1
+			add_province_modifier = {
+				name = merino_wool
+				duration = -1
+			}
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					region = iberia_region
+					trade_goods = wool
+				}
+				add_province_modifier = {
+					name = merino_wool
+					duration = -1
+				}
+			}
+		}
+		give_estate_land_share_medium = { estate = estate_nobles }
+		give_estate_land_share_medium = { estate = estate_church }
+	}
+	after = {
+		country_event = {
+			id = flavor_spa.17
+			days = 3650
+			random = 9125
+		}
+	}
+}
+# The Mesta
+country_event = {
+	id = flavor_spa.17
+	title = flavor_spa.17.t
+	desc = flavor_spa.17.d
+	picture = ECONOMY_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = "flavor_spa.17.a"
+		add_estate_loyalty = {
+			estate = estate_church
+			loyalty = -10
+		}
+		take_estate_land_share_small = { estate = estate_nobles }
+		add_estate_loyalty = {
+			estate = estate_nobles
+			loyalty = -10
+		}
+		take_estate_land_share_small = { estate = estate_church }
+		custom_tooltip = " "
+		custom_tooltip = DD_has_merino_wool_tt
+		tooltip = {
+			remove_province_modifier = merino_wool
+				change_trade_goods = cloth
+				add_province_modifier = {
+					name = "mesta_privileged_revoked"
+					duration = -1
+				}
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					has_province_modifier = merino_wool
+				}
+				remove_province_modifier = merino_wool
+				change_trade_goods = cloth
+				add_province_modifier = {
+					name = "mesta_privileged_revoked"
+					duration = -1
+				}
+			}
+		}
+	}
+	option = {
+		name = "flavor_spa.17.b"
+		add_estate_loyalty = {
+			estate = estate_church
+			loyalty = 20
+		}
+		add_estate_loyalty = {
+			estate = estate_nobles
+			loyalty = 20
+		}
+		custom_tooltip = " "
+		custom_tooltip = DD_has_merino_wool_tt
+		tooltip = {
+			add_local_autonomy = 10
+			add_province_modifier = {
+				name = merino_wool_DD_modifier
+				duration = -1
+			}
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					has_province_modifier = merino_wool
+				}
+				add_local_autonomy = 10
+				add_province_modifier = {
+					name = merino_wool_DD_modifier
+					duration = -1
+				}
+			}
+		}
+	}
+}
+
+#1.35 Events#
+
+country_event = { #The Spanish Dollar
+	id = flavor_spa.22
+	title = flavor_spa.22.t
+	desc = flavor_spa.22.d_DD
+	picture = MERCHANTS_TALKING_eventPicture
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	option = {
+		name = flavor_spa.22.a
+
+		add_country_modifier = {
+			name = spa_spanish_dollar_modifier
+			duration = 7300
+		}
+
+		change_ruler_stat = {
+			type = adm
+			amount = 1
+		}
+
+	}
+}
+
+country_event = { #San Lorenzo de El Escorial
+	id = flavor_spa.23
+	title = flavor_spa.23.t
+	desc = flavor_spa.23.d
+	picture = GREAT_BUILDING_eventPicture
+	fire_only_once = yes
+	is_triggered_only = yes
+	goto = 217
+	option = {
+		name = flavor_spa.23.a
+		trigger = {
+			217 = {
+				NOT = {
+					is_capital_of = ROOT
+				}
+			}
+		}
+		highlight = yes
+		set_capital = 217
+		add_country_modifier = {
+			name = spa_san_lorenzo_escorial_modifier
+			duration = 9125
+		}
+		217 = {
+			add_great_project_tier = {
+				type = el_escorial
+				tier = 1
+			}
+		}
+		217 = {
+			add_base_production = 2
+			add_base_manpower = 1
+		}
+	}
+	option = {
+		name = flavor_spa.23.b
+
+		add_country_modifier = {
+			name = spa_san_lorenzo_escorial_modifier
+			duration = 9125
+		}
+		217 = {
+			add_great_project_tier = {
+				type = el_escorial
+				tier = 1
+			}
+		}
+		217 = {
+			add_base_production = 2
+			add_base_manpower = 1
+		}
+	}
+}
+
+country_event = { #Ferdinand Magellan
+	id = flavor_spa.199
+	title = flavor_spa.199.t
+	desc = flavor_spa.199.d_DD
+	picture = HARBOUR_eventPicture
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = had_magellan_event_flag
+	}
+
+	option = {
+		name = flavor_spa.199.a
+
+		ai_chance = { factor = 5 }
+		define_explorer = {
+			name = "NAME_Magellan"
+			fire = 4
+			shock = 4
+			manuever = 6
+			siege = 1
+			trait = great_explorer_personality
+		}
+		if = {
+			limit = { has_dlc = "Rule Britannia" }
+			change_innovativeness = 2
+		}
+		else = { add_adm_power = 25 add_dip_power = 25 }
+	}
+
+	option = {
+		name = flavor_spa.199.b
+		ai_chance = { factor = 5 }
+		add_prestige_or_monarch_power = { amount = 15 }
+		if = {
+			limit = { has_estate = estate_church }
+			add_estate_loyalty = {
+				estate = estate_church
+				loyalty = 20
+			}
+		}
+	}
+}
+
+

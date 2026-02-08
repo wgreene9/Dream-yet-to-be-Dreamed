@@ -1,0 +1,722 @@
+namespace = DD_GAL
+
+#1 远航
+country_event = {
+	id = DD_GAL.1
+	title = DD_GAL_1_t
+	desc = DD_GAL_1_d
+	picture = EXPLORERS_eventPicture
+
+	trigger = {
+		OR = {
+			has_country_flag = DD_ASU_has_sangqiao_flag
+			has_ruler_flag = DD_ASU_GAL_path_ruler
+		}
+		367 = {
+			has_discovered = ROOT
+			is_empty = yes
+		}
+	}
+	fire_only_once = yes
+	major = yes
+	major_trigger = {
+		capital_scope = {
+			region = iberia_region
+		}
+	}
+	mean_time_to_happen = {
+		days = 30
+	}
+
+	option = {
+		name = DD_GAL_1a
+		367 = {
+			add_siberian_construction = 1
+		}
+	}
+	after = {
+		if = {
+			limit = {
+				tag = GAL
+			}
+			country_event = {
+				id = DD_GAL.11
+				days = 30
+				random = 30
+			}
+		}
+	}
+
+}
+#2 启航准备
+country_event = {
+	id = DD_GAL.2
+	title = DD_GAL_2_t
+	desc = DD_GAL_2_d
+	picture = EXPLORERS_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_GAL_2a
+		trigger = {
+			ai = no
+		}
+		custom_tooltip = DD_GAL_2a_tt
+		set_country_flag = DD_GAL_sail_flag
+		swap_non_generic_missions = yes
+	}
+	option = {
+		name = DD_GAL_2b
+		custom_tooltip = DD_GAL_2b_tt
+		if = {
+			limit = {
+				ai = no
+			}
+			set_country_flag = DD_GAL_sail_flag
+			#set_country_flag = DD_GAL_back_flag
+			swap_non_generic_missions = yes
+		}
+
+	}
+}
+#3 竭尽所能
+country_event = {
+	id = DD_GAL.3
+	title = DD_GAL_3_t
+	desc = DD_GAL_3_d
+	picture = CITY_DEVELOPMENT_eventPicture
+
+	is_triggered_only = yes
+	after = {
+		1580 = {
+			discover_country = ROOT
+		}
+	}
+
+	option = {
+		name = DD_GAL_3a
+		custom_tooltip = DD_GAL_3a_tt
+		set_country_flag = DD_GAL_3a
+	}
+	option = {
+		name = DD_GAL_3b
+		custom_tooltip = DD_GAL_3b_tt
+		set_country_flag = DD_GAL_3b
+		367 = {
+			add_permanent_province_modifier = {
+				name = DD_GAL_3a_modifier
+				duration = -1
+			}
+		}
+	}
+}
+#4 启航
+country_event = {
+	id = DD_GAL.4
+	title = DD_GAL_4_t
+	desc = DD_GAL_4_d
+	picture = SHIP_SAILING_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_GAL_4a
+		if = {
+			limit = {
+				NOT = {
+					has_idea_group = exploration_ideas
+				}
+			}
+			add_idea_group = exploration_ideas
+			custom_tooltip = " "
+		}
+		discover_province = 1583
+		discover_province = 1575
+		custom_tooltip = " "
+		country_event = {
+			id = DD_GAL.5
+			days = 15
+			random = 15
+		}
+	}
+}
+#5 风暴
+country_event = {
+	id = DD_GAL.5
+	title = DD_GAL_5_t
+	desc = DD_GAL_5_d
+	picture = SHIP_SAILING_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			every_province = {
+				kill_units = {
+					who = ROOT
+				}
+			}
+			discover_province = 1516
+			discover_province = 2656
+			discover_province = 486
+			discover_province = 489
+			2656 = {
+				infantry = ROOT
+			}
+			486 = {
+				infantry = ROOT
+			}
+			489 = {
+				infantry = ROOT
+			}
+			1516 = {
+				light_ship = ROOT
+				light_ship = ROOT
+				light_ship = ROOT
+				transport = ROOT
+			}
+		}
+	}
+	option = {
+		name = DD_GAL_5a
+		create_conquistador = {
+			tradition = 0
+		}
+		create_explorer = {
+			tradition = 0
+		}
+		custom_tooltip = " "
+		add_country_modifier = {
+			name = DD_GAL_5a_modifier
+			duration = -1
+		}
+		set_country_flag = DD_GAL_sail_flag2
+		swap_non_generic_missions = yes
+	}
+}
+#6 新家园
+country_event = {
+	id = DD_GAL.6
+	title = DD_GAL_6_t
+	desc = DD_GAL_6_d
+	picture = COLONIZATION_eventPicture
+
+	is_triggered_only = yes
+	after = {
+		hidden_effect = {
+			every_ally = {
+				break_alliance = ROOT
+			}
+			every_owned_province = {
+				set_province_flag = temp
+			}
+			DD_on_change_tag = {
+				tag = SP5
+			}
+			swap_free_idea_group = yes
+			add_manpower = -100
+			add_treasury = 100
+			every_owned_province = {
+				limit = {
+					has_province_flag = temp
+				}
+				add_core = GAL
+				remove_core = ROOT
+				clr_province_flag = temp
+			}
+			486 = {
+				kill_units = {
+					who = ROOT
+					type = infantry
+				}
+				move_capital_effect = yes
+				cede_province = ROOT
+				add_core = ROOT
+				change_religion = ROOT
+				change_culture = ROOT
+			}
+			release = GAL
+			GAL = {
+				#swap_free_idea_group = yes
+				swap_non_generic_missions = yes
+				NYDD_country_start_effect = yes
+			}
+			if = {
+				limit = {
+					not = {
+						has_country_flag = DD_GAL_3a
+					}
+				}
+				486 = {
+					add_base_manpower = 1
+					add_base_production = 1
+					add_base_tax = 1
+				}
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_GAL_3b
+				}
+				367 = {
+					decolonize = yes
+				}
+				add_country_modifier = {
+					name = DD_GAL_crash_modifier1
+					duration = 9125
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = DD_GAL_crash_modifier2
+					duration = 9125
+				}
+			}
+			NYDD_GAL_our_duty = yes
+			complete_mission = NYDD_GAL_storm
+		}
+	}
+	option = {
+		name = DD_GAL_6a
+		custom_tooltip = DD_GAL_6a_tt
+		tooltip = {
+			if = {
+				limit = {
+					has_country_flag = DD_GAL_3b
+				}
+				custom_tooltip = DD_GAL_6a_tt1
+				add_country_modifier = {
+					name = DD_GAL_crash_modifier1
+					duration = 9125
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = DD_GAL_crash_modifier2
+					duration = 9125
+				}
+			}
+		}
+	}
+}
+#7 无可终日
+country_event = {
+	id = DD_GAL.7
+	title = DD_GAL_7_t
+	desc = DD_GAL_7_d
+	picture = BAD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			hidden_effect = {
+				remove_country_modifier = DD_GAL_crash_modifier1
+				remove_country_modifier = DD_GAL_crash_modifier2
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_GAL_3b
+				}
+				add_country_modifier = {
+					name = DD_GAL_crash_modifier1
+					duration = -1
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = DD_GAL_crash_modifier2
+					duration = -1
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_GAL_7a
+		#custom_tooltip = DD_GAL_7a_tt
+		country_event = {
+			id = DD_GAL.8
+			days = 1
+		}
+		custom_tooltip = " "
+		tooltip = {
+			if = {
+				limit = {
+					has_country_flag = DD_GAL_3b
+				}
+				add_country_modifier = {
+					name = DD_GAL_crash_modifier1
+					duration = -1
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = DD_GAL_crash_modifier2
+					duration = -1
+				}
+			}
+		}
+	}
+
+}
+#8 希望之船
+country_event = {
+	id = DD_GAL.8
+	title = DD_GAL_8_t
+	desc = DD_GAL_8_d
+	picture = SHIP_SAILING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_GAL_8a
+		trigger = {
+			any_country = {
+				capital_scope = {
+					region = iberia_region
+				}
+				is_subject = no
+				culture_group = iberian
+				religion_group = christian
+			}
+		}
+		custom_tooltip = DD_GAL_8a_tt
+		country_event = {
+			id = DD_GAL.10
+			days = 30
+		}
+	}
+	option = {
+		name = DD_GAL_8b
+		custom_tooltip = DD_GAL_8b_tt
+		country_event = {
+			id = DD_GAL.9
+			days = 30
+		}
+	}
+}
+#9 从零开始
+country_event = {
+	id = DD_GAL.9
+	title = DD_GAL_9_t
+	desc = DD_GAL_9_d
+	picture = FARMING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_GAL_9a
+		override_country_name = NEW_GAL
+		remove_country_modifier = DD_GAL_crash_modifier1
+		remove_country_modifier = DD_GAL_crash_modifier2
+		add_country_modifier = {
+			name = DD_GAL_crash_modifier3
+			duration = 9125
+		}
+		set_country_flag = DD_GAL_local_mission_flag
+		swap_non_generic_missions = yes
+		custom_tooltip = " "
+		486 = {
+			add_devastation = 25
+			change_trade_goods = grain
+			add_province_modifier = {
+				name = DD_GAL_9a_modifier
+				duration = -1
+			}
+		}
+	}
+}
+#10 奇迹再现
+country_event = {
+	id = DD_GAL.10
+	title = DD_GAL_10_t
+	desc = DD_GAL_10_d
+	picture = SHIP_SAILING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_GAL_10a
+		hidden_effect = {
+			pick_best_tags = {
+				global_trigger = "
+					capital_scope = {
+						region = iberia_region
+					}
+					is_subject = no
+					culture_group = iberian
+					religion_group = christian
+				"
+				scale = total_development
+				1 = yes
+				event_target_name = iberia_strongest_country
+			}
+			event_target:iberia_strongest_country_1 = {
+				create_subject = {
+					subject_type = DD_conquer_subject
+					subject = ROOT
+				}
+			}
+			swap_free_idea_group = yes
+		}
+		override_country_name = ISPAIN_ISLAND
+		remove_country_modifier = DD_GAL_crash_modifier1
+		remove_country_modifier = DD_GAL_crash_modifier2
+		add_country_modifier = {
+			name = DD_GAL_crash_modifier3
+			duration = 3650
+		}
+		add_country_modifier = {
+			name = DD_GAL_10a_modifier
+			duration = -1
+		}
+		set_country_flag = DD_GAL_colony_mission_flag
+		swap_non_generic_missions = yes
+		custom_tooltip = " "
+	}
+}
+#11 未知领域
+country_event = {
+	id = DD_GAL.11
+	title = DD_GAL_11_t
+	desc = DD_GAL_11_d
+	picture = SHIP_SAILING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_GAL_11a
+		add_sailors = 2000
+		capital_scope = {
+			DD_GAL_11a = yes
+		}
+	}
+}
+#12
+country_event = {
+	id = DD_GAL.12
+	title = DD_GAL_12_t
+	desc = DD_GAL_12_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_GAL_12a
+
+	}
+}
+#13
+country_event = {
+	id = DD_GAL.13
+	title = DD_GAL_13_t
+	desc = DD_GAL_13_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_GAL_13a
+
+	}
+}
+#14
+country_event = {
+	id = DD_GAL.14
+	title = DD_GAL_14_t
+	desc = DD_GAL_14_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_GAL_14a
+
+	}
+}
+#15
+country_event = {
+	id = DD_GAL.15
+	title = DD_GAL_15_t
+	desc = DD_GAL_15_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_GAL_15a
+
+	}
+}
+#16
+country_event = {
+	id = DD_GAL.16
+	title = DD_GAL_16_t
+	desc = DD_GAL_16_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_GAL_16a
+
+	}
+}
+#17
+country_event = {
+	id = DD_GAL.17
+	title = DD_GAL_17_t
+	desc = DD_GAL_17_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_GAL_17a
+
+	}
+}
+#18
+country_event = {
+	id = DD_GAL.18
+	title = DD_GAL_18_t
+	desc = DD_GAL_18_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_GAL_18a
+
+	}
+}
+#19
+country_event = {
+	id = DD_GAL.19
+	title = DD_GAL_19_t
+	desc = DD_GAL_19_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_GAL_19a
+
+	}
+}
+#20
+country_event = {
+	id = DD_GAL.20
+	title = DD_GAL_20_t
+	desc = DD_GAL_20_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_GAL_20a
+
+	}
+}
+#21
+country_event = {
+	id = DD_GAL.21
+	title = DD_GAL_21_t
+	desc = DD_GAL_21_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_GAL_21a
+
+	}
+}
+#22
+country_event = {
+	id = DD_GAL.22
+	title = DD_GAL_22_t
+	desc = DD_GAL_22_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_GAL_22a
+
+	}
+}
+#23
+country_event = {
+	id = DD_GAL.23
+	title = DD_GAL_23_t
+	desc = DD_GAL_23_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_GAL_23a
+
+	}
+}
+#24
+country_event = {
+	id = DD_GAL.24
+	title = DD_GAL_24_t
+	desc = DD_GAL_24_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_GAL_24a
+
+	}
+}
+#25
+country_event = {
+	id = DD_GAL.25
+	title = DD_GAL_25_t
+	desc = DD_GAL_25_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_GAL_25a
+
+	}
+}
+#26
+country_event = {
+	id = DD_GAL.26
+	title = DD_GAL_26_t
+	desc = DD_GAL_26_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_GAL_26a
+
+	}
+}
+#27
+country_event = {
+	id = DD_GAL.27
+	title = DD_GAL_27_t
+	desc = DD_GAL_27_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_GAL_27a
+
+	}
+}
+#28
+country_event = {
+	id = DD_GAL.28
+	title = DD_GAL_28_t
+	desc = DD_GAL_28_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_GAL_28a
+
+	}
+}
+#29
+country_event = {
+	id = DD_GAL.29
+	title = DD_GAL_29_t
+	desc = DD_GAL_29_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_GAL_29a
+
+	}
+}

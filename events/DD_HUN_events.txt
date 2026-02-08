@@ -1,0 +1,310 @@
+namespace = DD_HUN
+
+#1
+country_event = {
+	id = DD_HUN.1
+	title = DD_HUN_1_t
+	desc = DD_HUN_1_d
+	picture = DEATH_OF_HEIR_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	fire_only_once = yes
+	trigger = {
+		NOT = {
+			has_global_flag = DD_BOH_LUX_path_flag_global
+		}
+		HUN = {
+			is_subject = no
+			exists = yes
+		}
+		SLO = {
+			is_subject = no
+			exists = yes
+		}
+	}
+	option = {
+		name = DD_HUN_1a
+		if = {
+			limit = {
+				tag = SLO
+				exists = yes
+				HUN = {
+					OR = {
+						is_subject = no
+						is_subject_of = ROOT
+					}
+				}
+			}
+			SLO = {
+				inherit = HUN
+				change_tag = HUN
+				swap_non_generic_missions = yes
+				swap_free_idea_group = yes
+			}
+		}
+		else_if = {
+			limit = {
+				tag = HUN
+				SLO = {
+					OR = {
+						is_subject = no
+						is_subject_of = ROOT
+					}
+				}
+			}
+			inherit = SLO
+		}
+	}
+
+}
+#2
+country_event = {
+	id = DD_HUN.2
+	title = DD_HUN_2_t
+	desc = DD_HUN_2_d
+	picture = CONSTANTINOPLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_HUN_2a
+
+	}
+}
+#3
+country_event = {
+	id = DD_HUN.3
+	title = DD_HUN_3_t
+	desc = DD_HUN_3_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_HUN_3a
+
+	}
+}
+#4
+country_event = {
+	id = DD_HUN.4
+	title = DD_HUN_4_t
+	desc = DD_HUN_4_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_HUN_4a
+
+	}
+}
+#5
+country_event = {
+	id = DD_HUN.5
+	title = DD_HUN_5_t
+	desc = DD_HUN_5_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_HUN_5a
+
+	}
+}
+#6
+country_event = {
+	id = DD_HUN.6
+	title = DD_HUN_6_t
+	desc = DD_HUN_6_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_HUN_6a
+
+	}
+}
+#7
+country_event = {
+	id = DD_HUN.7
+	title = DD_HUN_7_t
+	desc = DD_HUN_7_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_HUN_7a
+
+	}
+}
+#8
+country_event = {
+	id = DD_HUN.8
+	title = DD_HUN_8_t
+	desc = DD_HUN_8_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_HUN_8a
+
+	}
+}
+#9
+country_event = {
+	id = DD_HUN.9
+	title = DD_HUN_9_t
+	desc = DD_HUN_9_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_HUN_9a
+
+	}
+}
+#10
+country_event = {
+	id = DD_HUN.10
+	title = DD_HUN_10_t
+	desc = DD_HUN_10_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_HUN_10a
+
+	}
+}
+#11
+country_event = {
+	id = DD_HUN.11
+	title = DD_HUN_11_t
+	desc = DD_HUN_11_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_HUN_11a
+
+	}
+}
+#12
+country_event = {
+	id = DD_HUN.12
+	title = DD_HUN_12_t
+	desc = DD_HUN_12_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_HUN_12a
+
+	}
+}
+#13
+country_event = {
+	id = DD_HUN.13
+	title = DD_HUN_13_t
+	desc = DD_HUN_13_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_HUN_13a
+
+	}
+}
+#14
+country_event = {
+	id = DD_HUN.14
+	title = DD_HUN_14_t
+	desc = DD_HUN_14_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_HUN_14a
+
+	}
+}
+#15
+country_event = {
+	id = DD_HUN.15
+	title = DD_HUN_15_t
+	desc = DD_HUN_15_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_HUN_15a
+
+	}
+}
+#16
+country_event = {
+	id = DD_HUN.16
+	title = DD_HUN_16_t
+	desc = DD_HUN_16_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_HUN_16a
+
+	}
+}
+#17
+country_event = {
+	id = DD_HUN.17
+	title = DD_HUN_17_t
+	desc = DD_HUN_17_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_HUN_17a
+
+	}
+}
+#18
+country_event = {
+	id = DD_HUN.18
+	title = DD_HUN_18_t
+	desc = DD_HUN_18_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_HUN_18a
+
+	}
+}
+#19
+country_event = {
+	id = DD_HUN.19
+	title = DD_HUN_19_t
+	desc = DD_HUN_19_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_HUN_19a
+
+	}
+}
+#20
+country_event = {
+	id = DD_HUN.20
+	title = DD_HUN_20_t
+	desc = DD_HUN_20_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_HUN_20a
+
+	}
+}

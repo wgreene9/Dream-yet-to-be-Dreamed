@@ -1,0 +1,2282 @@
+namespace = DD_LOM
+
+#1 伦巴第的崩溃
+country_event = {
+	id = DD_LOM.1
+	title = DD_LOM_1_t
+	desc = DD_LOM_1_d
+	picture = CITY_VIEW_eventPicture
+
+	major = yes
+	fire_only_once = yes
+	is_triggered_only = yes
+	trigger = {
+		tag = LOM
+	}
+
+	option = {
+		name = DD_LOM_1a
+		change_tag = MLO
+		swap_free_idea_group = yes
+		swap_non_generic_missions = yes
+		release_all_possible_countries = yes
+		hidden_effect = {
+			release = TNT
+		}
+		tooltip = {
+			DD_LOM_1a = yes
+		}
+		hidden_effect = {
+			change_government = monarchy
+			DD_LOM_1a = yes
+
+		}
+	}
+}
+#跑路
+country_event = {
+	id = DD_LOM.2
+	title = DD_LOM_2_t
+	desc = DD_LOM_2_d
+	picture = SIEGE_PRAGUE_CASTLE_eventPicture
+
+	major = yes
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_2a
+
+	}
+}
+
+#3
+country_event = {
+	id = DD_LOM.3
+	title = DD_LOM_3_t
+	desc = DD_LOM_3_d
+	picture = ELECTION_REPUBLICAN_eventPicture
+
+	is_triggered_only = yes
+
+	trigger = {
+	}
+
+	option = {
+		name = DD_LOM_3a
+
+	}
+	option = {
+		name = DD_LOM_3b
+
+	}
+}
+
+country_event = {
+	id = DD_LOM.4
+	title = DD_LOM_4_t
+	desc = DD_LOM_4_d
+	picture = BATTLE_eventPicture
+
+	major = yes
+	fire_only_once = yes
+	is_triggered_only = yes
+	trigger = {
+	}
+
+	option = {
+		name = DD_LOM_4a
+
+	}
+	option = {
+		name = DD_LOM_4b
+
+	}
+}
+
+country_event = {
+	id = DD_LOM.5
+	title = DD_LOM_5_t
+	desc = DD_LOM_5_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_5a
+
+	}
+	option = {
+		name = DD_LOM_5b
+
+	}
+}
+
+#6
+country_event = {
+	id = DD_LOM.6
+	title = DD_LOM_6_t
+	desc = DD_LOM_6_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_6a
+
+	}
+	option = {
+		name = DD_LOM_6b
+
+	}
+}
+#7 圣堂派不满
+country_event = {
+	id = DD_LOM.7
+	title = DD_LOM_7_t
+	desc = DD_LOM_7_d
+	picture = CHURCH_ESTATE_UPSET_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_7a
+		if = {
+			limit = {
+				NOT = {
+					check_variable = {
+						which = lom_relation_holyp_var
+						value = 0
+					}
+				}
+			}
+			add_stability = -1
+		}
+		else = {
+			DD_LOM_change_pai_relation_effect = {
+				pai = holy
+				value = -1
+			}
+		}
+	}
+}
+#8 共和派不满
+country_event = {
+	id = DD_LOM.8
+	title = DD_LOM_8_t
+	desc = DD_LOM_8_d
+	picture = BURGHER_ESTATE_UPSET_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_8a
+		if = {
+			limit = {
+				NOT = {
+					check_variable = {
+						which = lom_relation_republicp_var
+						value = 0
+					}
+				}
+			}
+			add_stability = -1
+		}
+		else = {
+			DD_LOM_change_pai_relation_effect = {
+				pai = republic
+				value = -1
+			}
+		}
+
+	}
+}
+#9 帝国派不满
+country_event = {
+	id = DD_LOM.9
+	title = DD_LOM_9_t
+	desc = DD_LOM_9_d
+	picture = NOBLE_ESTATE_DEMANDS_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_9a
+		if = {
+			limit = {
+				NOT = {
+					check_variable = {
+						which = lom_relation_empirep_var
+						value = 0
+					}
+				}
+			}
+			add_stability = -1
+		}
+		else = {
+			DD_LOM_change_pai_relation_effect = {
+				pai = empire
+				value = -1
+			}
+		}
+	}
+
+}
+#10 混沌之冬
+country_event = {
+	id = DD_LOM.10
+	title = DD_LOM_10_t
+	desc = DD_LOM_10_d
+	picture = BIG_BOOK_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			set_ruler_flag = DD_not_election_flag
+			DD_LOM_start_pai_set = yes
+			set_variable = {
+				which = lom_relation_empirep_var
+				value = -1
+			}
+			set_variable = {
+				which = lom_relation_holyp_var
+				value = 0
+			}
+			set_variable = {
+				which = lom_relation_republicp_var
+				value = 1
+			}
+			add_inflation = 4
+
+		}
+	}
+
+	option = {
+		name = DD_LOM_10a
+		add_country_modifier = {
+			name = DD_LOM_10a_modifier
+			duration = -1
+		}
+		custom_tooltip = DD_LOM_11a_tt
+		complete_mission = NYDD_LOM_winter_is_coming
+		custom_tooltip = " "
+		country_event = {
+			id = DD_LOM.11
+			days = 30
+		}
+	}
+	after = {
+		country_event = {
+			id = DD_LOM.17
+			days = 730
+			random = 100
+		}
+		country_event = {
+			id = DD_LOM.24
+			days = 60
+		}
+	}
+}
+#11 圣堂之下
+country_event = {
+	id = DD_LOM.11
+	title = DD_LOM_11_t
+	desc = DD_LOM_11_d
+	picture = PAY_POPE_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			add_disaster_progress = {
+				value = 50
+				disaster = DD_LOM_empire_pai_angry_disater
+			}
+			add_disaster_progress = {
+				value = 25
+				disaster = DD_LOM_holy_pai_angry_disater
+			}
+			add_disaster_progress = {
+				value = 10
+				disaster = DD_LOM_republic_pai_angry_disater
+			}
+		}
+	}
+	option = {
+		name = DD_LOM_11a
+
+		custom_tooltip = DD_LOM_11a_tt
+		add_historical_friend = PAP
+		set_country_flag = NYDD_LOM_mission_unlock_1_2_flag
+		set_country_flag = NYDD_LOM_mission_unlock_3_2_flag
+		set_country_flag = NYDD_LOM_mission_unlock_5_2_flag
+		set_estate_privilege = estate_church_religious_state
+		swap_non_generic_missions = yes
+		custom_tooltip = " "
+		# country_event = {
+		# 	id = DD_LOM.12
+		# 	days = 30
+		# }
+	}
+}
+#12 联盟卫队
+country_event = {
+	id = DD_LOM.12
+	title = DD_LOM_12_t
+	desc = DD_LOM_12_d
+	picture = CITY_VIEW_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_LOM_12a
+		add_country_modifier = {
+			name = DD_LOM_12a_modifier
+			duration = -1
+		}
+		define_advisor = {
+			type = treasurer
+			skill = 1
+			cost_multiplier = 0.5
+			culture = ligurian
+		}
+
+		DD_LOM_12a = yes
+		custom_tooltip = " "
+		add_disaster_progress = {
+			value = -10
+			disaster = DD_LOM_republic_pai_angry_disater
+		}
+		custom_tooltip = " "
+		set_country_flag = NYDD_LOM_mission_unlock_2_3_flag
+		set_country_flag = NYDD_LOM_mission_unlock_3_3_flag
+		swap_non_generic_missions = yes
+	}
+}
+#13 银行家
+country_event = {
+	id = DD_LOM.13
+	title = DD_LOM_13_t
+	desc = DD_LOM_13_d
+	picture = ADVISOR_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_13a
+		add_country_modifier = {
+			name = DD_LOM_13a_modifier
+			duration = 3650
+		}
+		add_disaster_progress = {
+			value = -12
+			disaster = DD_LOM_winter_disater
+		}
+		add_disaster_progress = {
+			value = 10
+			disaster = DD_LOM_empire_pai_angry_disater
+		}
+	}
+	after = {
+		country_event = {
+			id = DD_LOM.25
+			days = 30
+		}
+	}
+}
+#14 少数派报告
+country_event = {
+	id = DD_LOM.14
+	title = DD_LOM_14_t
+	desc = DD_LOM_14_d
+	picture = GENERALS_DISCUSSING_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_14a
+		add_army_tradition = -10
+		custom_tooltip = " "
+		add_disaster_progress = {
+			value = 10
+			disaster = DD_LOM_empire_pai_angry_disater
+		}
+		add_disaster_progress = {
+			value = -12
+			disaster = DD_LOM_winter_disater
+		}
+	}
+}
+#15 圣乔治与玛利亚
+country_event = {
+	id = DD_LOM.15
+	title = DD_LOM_15_t
+	desc = DD_LOM_15_d
+	picture = ECONOMY_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_15a
+		add_disaster_progress = {
+			value = -10
+			disaster = DD_LOM_republic_pai_angry_disater
+		}
+		add_disaster_progress = {
+			value = 5
+			disaster = DD_LOM_holy_pai_angry_disater
+		}
+		custom_tooltip = " "
+		add_loan = {
+			duration = 60
+			fixed_interest = 0
+		}
+		add_loan = {
+			duration = 60
+			fixed_interest = 0
+		}
+		add_loan = {
+			duration = 60
+			fixed_interest = 0
+		}
+		add_loan = {
+			duration = 60
+			fixed_interest = 0
+		}
+		add_loan = {
+			duration = 60
+			fixed_interest = 0
+		}
+	}
+	option = {
+		name = DD_LOM_15b
+		add_disaster_progress = {
+			value = 5
+			disaster = DD_LOM_republic_pai_angry_disater
+		}
+		add_disaster_progress = {
+			value = -10
+			disaster = DD_LOM_holy_pai_angry_disater
+		}
+		custom_tooltip = " "
+		add_loan = {
+			duration = 60
+			fixed_interest = 0
+		}
+		add_loan = {
+			duration = 60
+			fixed_interest = 0
+		}
+		add_loan = {
+			duration = 60
+			fixed_interest = 0
+		}
+		add_loan = {
+			duration = 60
+			fixed_interest = 0
+		}
+		add_loan = {
+			duration = 60
+			fixed_interest = 0
+		}
+	}
+	option = {
+		name = DD_LOM_15c
+		add_disaster_progress = {
+			value = 5
+			disaster = DD_LOM_holy_pai_angry_disater
+		}
+		custom_tooltip = " "
+		add_loan = {
+			duration = 60
+			fixed_interest = 0
+		}
+		add_loan = {
+			duration = 60
+			fixed_interest = 0
+		}
+		add_loan = {
+			duration = 60
+			fixed_interest = 0
+		}
+		add_loan = {
+			duration = 60
+			fixed_interest = 0
+		}
+		add_loan = {
+			duration = 60
+			fixed_interest = 0
+		}
+		add_loan = {
+			duration = 60
+			fixed_interest = 0
+		}
+		add_loan = {
+			duration = 60
+			fixed_interest = 0
+		}
+		add_loan = {
+			duration = 60
+			fixed_interest = 0
+		}
+		add_loan = {
+			duration = 60
+			fixed_interest = 0
+		}
+		add_loan = {
+			duration = 60
+			fixed_interest = 0
+		}
+	}
+}
+#16 弗朗切斯科·斯福尔扎
+country_event = {
+	id = DD_LOM.16
+	title = DD_LOM_16_t
+	desc = DD_LOM_16_d
+	picture = ADVISOR_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_16a
+		DD_LOM_16a = yes
+		custom_tooltip = DD_LOM_16a_tt
+		set_country_flag = DD_LOM_accept_sfez_flag
+		add_disaster_progress = {
+			value = 10
+			disaster = DD_LOM_republic_pai_angry_disater
+		}
+	}
+	option = {
+		name = DD_LOM_16b
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+		custom_tooltip = DD_LOM_16b_tt
+	}
+}
+#17 骚动升级
+country_event = {
+	id = DD_LOM.17
+	title = DD_LOM_17_t
+	desc = DD_LOM_17_d
+	picture = ANGRY_MOB_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_17a
+		add_country_modifier = {
+			name = DD_LOM_17a_modiifer
+			duration = -1
+		}
+		capital_scope = {
+			anti_tax_rebels = 1
+		}
+		custom_tooltip = " "
+		set_country_flag = NYDD_LOM_mission_unlock_3_4_flag
+		swap_non_generic_missions = yes
+		add_disaster_progress = {
+			value = 10
+			disaster = DD_LOM_winter_disater
+		}
+	}
+
+}
+#18 忍无可忍
+country_event = {
+	id = DD_LOM.18
+	title = DD_LOM_18_t
+	desc = DD_LOM_18_d
+	picture = NOBLE_ESTATE_TAKE_OVER_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_18a
+		add_country_modifier = {
+			name = DD_LOM_18a_modifier
+			duration = -1
+		}
+		country_event = {
+			id = DD_LOM.19
+			days = 30
+		}
+	}
+}
+#19 军队对峙
+country_event = {
+	id = DD_LOM.19
+	title = DD_LOM_19_t
+	desc = DD_LOM_19_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_19a
+		remove_country_modifier = DD_LOM_18a_modifier
+		add_country_modifier = {
+			name = DD_LOM_19a_modifier
+			duration = -1
+		}
+		custom_tooltip = DD_LOM_19a_tt
+		hidden_effect = {
+			country_event = {
+				id = DD_LOM.20
+				days = 30
+			}
+		}
+	}
+}
+
+#20 出乎意料
+country_event = {
+	id = DD_LOM.20
+	title = DD_LOM_20_t
+	desc = DD_LOM_20_d
+	picture = KING_SICK_IN_BED_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_20a
+		add_republican_tradition = 5
+		add_disaster_progress = {
+			value = -10
+			disaster = DD_LOM_republic_pai_angry_disater
+		}
+		add_disaster_progress = {
+			value = 5
+			disaster = DD_LOM_empire_pai_angry_disater
+		}
+		add_disaster_progress = {
+			value = 5
+			disaster = DD_LOM_holy_pai_angry_disater
+		}
+	}
+	option = {
+		name = DD_LOM_20b
+		104 = {
+			DD_LOM_change_pai_prov_effect = {
+				pai = empire
+			}
+		}
+		add_disaster_progress = {
+			value = -10
+			disaster = DD_LOM_empire_pai_angry_disater
+		}
+		add_disaster_progress = {
+			value = 5
+			disaster = DD_LOM_republic_pai_angry_disater
+		}
+		add_disaster_progress = {
+			value = 5
+			disaster = DD_LOM_holy_pai_angry_disater
+		}
+		custom_tooltip = " "
+		DD_LOM_change_pai_relation_effect = {
+			pai = empire
+			value = 1
+		}
+	}
+	option = {
+		name = DD_LOM_20c
+		104 = {
+			DD_LOM_change_pai_prov_effect = {
+				pai = holy
+			}
+		}
+		add_disaster_progress = {
+			value = -10
+			disaster = DD_LOM_holy_pai_angry_disater
+		}
+		add_disaster_progress = {
+			value = 5
+			disaster = DD_LOM_republic_pai_angry_disater
+		}
+		add_disaster_progress = {
+			value = 5
+			disaster = DD_LOM_holy_pai_angry_disater
+		}
+	}
+	option = {
+		name = DD_LOM_20d
+		highlight = yes
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DD_LOM_20d_ttt
+				has_country_flag = DD_LOM_accept_sfez_flag
+				NOT = {
+					has_country_flag = DD_LOM_reject_sfez_flag
+				}
+			}
+		}
+		country_event = {
+			id = DD_LOM.21
+		}
+	}
+
+}
+#21 妥协的选择
+country_event = {
+	id = DD_LOM.21
+	title = DD_LOM_21_t
+	desc = DD_LOM_21_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_21a
+		DD_LOM_21a = yes
+		custom_tooltip = DD_LOM_21a_tt
+
+		add_disaster_progress = {
+			value = -5
+			disaster = DD_LOM_republic_pai_angry_disater
+		}
+		add_disaster_progress = {
+			value = -5
+			disaster = DD_LOM_holy_pai_angry_disater
+		}
+		add_disaster_progress = {
+			value = -5
+			disaster = DD_LOM_empire_pai_angry_disater
+		}
+		custom_tooltip = " "
+		DD_LOM_change_pai_relation_effect = {
+			pai = empire
+			value = 1
+		}
+		set_country_flag = DD_LOM_spport_sfez_flag
+
+	}
+	option = {
+		name = DD_LOM_21b
+		country_event = {
+			id = DD_LOM.20
+			days = 1
+		}
+		set_country_flag = DD_LOM_reject_sfez_flag
+	}
+}
+#22 米兰继承危机
+country_event = {
+	id = DD_LOM.22
+	title = DD_LOM_22_t
+	desc = {
+		trigger = {
+			has_country_flag = DD_LOM_spport_sfez_flag
+		}
+		desc = DD_LOM_22_d2
+	}
+	desc = DD_LOM_22_d
+	picture = BAD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	major = yes
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = {
+					has_country_flag = DD_LOM_spport_sfez_flag
+				}
+				104 = {
+					anti_tax_rebels = 4
+				}
+			}
+			else = {
+				set_capital = 109
+				every_owned_province = {
+					remove_core = MLO
+					if = {
+						limit = {
+							DD_LOM_is_empirep_prov = yes
+						}
+						add_core = MLO
+					}
+				}
+				release = MLO
+				MLO = {
+					NYDD_country_start_effect = yes
+					NYDD_country_start_effect = yes
+					change_government = monarchy
+					add_government_reform = feudalism_reform
+					DD_LOM_22a = yes
+					change_religion = catholic
+					change_primary_culture = lombard
+					add_ruler_modifier = {
+						name = DD_LOM_22a_modifier
+						duration = 3650
+					}
+				}
+				declare_war_with_cb = {
+					casus_belli = cb_civil_war_triggered_DD
+					who = MLO
+				}
+			}
+
+		}
+	}
+
+	option = {
+		name = DD_LOM_22a
+
+		if = {
+			limit = {
+				war_with = MLO
+				alliance_with = GEN
+			}
+			GEN = {
+				join_all_defensive_wars_of = ROOT
+			}
+		}
+		else = {
+			add_stability = -1
+			tooltip = {
+				104 = {
+					anti_tax_rebels = 4
+				}
+			}
+		}
+		custom_tooltip = " "
+		set_country_flag = NYDD_LOM_mission_unlock_3_5_flag
+		swap_non_generic_missions = yes
+	}
+}
+#23
+country_event = {
+	id = DD_LOM.23
+	title = DD_LOM_23_t
+	desc = DD_LOM_23_d
+	picture = BAD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_23a
+
+	}
+
+}
+#24 鱼游沸鼎
+country_event = {
+	id = DD_LOM.24
+	title = DD_LOM_24_t
+	desc = DD_LOM_24_d
+	picture = OVEREXTENSION_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_24a
+		add_stability = -1
+		custom_tooltip = " "
+		custom_tooltip = DD_LOM_24a_tt
+
+		complete_mission = NYDD_LOM_empire_secret
+	}
+}
+#25 圣席之右
+country_event = {
+	id = DD_LOM.25
+	title = DD_LOM_25_t
+	desc = DD_LOM_25_d
+	picture = PRAYING_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_25a
+
+		custom_tooltip = DD_LOM_25a_tt
+		set_country_flag = DD_LOM_republic_holy_union_path_flag
+		set_country_flag = NYDD_LOM_mission_unlock_4_3_flag
+		swap_non_generic_missions = yes
+		hidden_effect = {
+			set_variable = {
+				which = lom_devlop_holyp_prov
+				value = 0
+			}
+		}
+
+	}
+	option = {
+		name = DD_LOM_25b
+		custom_tooltip = DD_LOM_25b_tt
+		set_country_flag = DD_LOM_empire_pai_path_flag
+		swap_non_generic_missions = yes
+
+	}
+}
+#26 自行其是
+country_event = {
+	id = DD_LOM.26
+	title = DD_LOM_26_t
+	desc = DD_LOM_26_d
+	picture = MILITARISTICALLY_TALENTED_RULER_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_26a
+		custom_tooltip = DD_LOM_26a_tt
+		add_country_modifier = {
+			name = DD_LOM_26a_modifier
+			duration = -1
+		}
+	}
+
+}
+#27 米兰进军
+country_event = {
+	id = DD_LOM.27
+	title = DD_LOM_27_t
+	desc = DD_LOM_27_d
+	picture = SIEGE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_27a
+
+		every_owned_province = {
+			limit = {
+				area = lombardy_area
+				DD_LOM_is_empirep_prov = no
+			}
+			DD_LOM_change_pai_prov_effect = {
+				pai = empire
+			}
+		}
+		every_owned_province = {
+			limit = {
+				area = tuscany_area
+				DD_LOM_is_holyp_prov = no
+			}
+			DD_LOM_change_pai_prov_effect = {
+				pai = holy
+			}
+		}
+		change_tag = MLO
+		swap_free_idea_group = yes
+		swap_non_generic_missions = yes
+		release_all_subjects = yes
+		hidden_effect = {
+
+			release = SAV
+			release = MOD
+			release = FER
+			release = PAR
+			release = BLG
+			release = MAN
+			release = VRN
+			release = FER
+			release = TNT
+
+			if = {
+				limit = {
+					102 = {
+						DD_LOM_is_republicp_prov = yes
+					}
+					exists = GEN
+				}
+				102 = {
+					cede_province = GEN
+					add_core = GEN
+				}
+			}
+
+			every_owned_province = {
+				limit = {
+					DD_LOM_is_holyp_prov = yes
+				}
+				add_core = LAN
+			}
+			release = LAN
+
+
+			LAN = {
+				change_government = republic
+				add_government_reform = signoria_reform
+				DD_LOM_28a = yes
+				NYDD_country_start_effect = yes
+				set_country_flag = DD_LOM_LAN_path_flag
+				set_country_flag = DD_LOM_common_mission_flag_1
+				swap_non_generic_missions = yes
+			}
+		}
+		tooltip = {
+			DD_LOM_22a = yes
+		}
+		hidden_effect = {
+			change_government = monarchy
+			DD_LOM_22a = yes
+			every_province = {
+				limit = {
+					is_core = ROOT
+					NOT = {
+						owned_by = ROOT
+					}
+				}
+				remove_core = ROOT
+				add_permanent_claim = ROOT
+			}
+
+			every_owned_province = {
+				DD_LOM_remove_pai_modifier = {
+					pai = empire
+				}
+				DD_LOM_remove_pai_modifier = {
+					pai = holy
+				}
+				DD_LOM_remove_pai_modifier = {
+					pai = republic
+				}
+			}
+		}
+	#	custom_tooltip = DD_LOM_27a_tt
+		set_country_flag = DD_LOM_MLO_path_flag
+		set_country_flag = DD_LOM_common_mission_flag_1
+		swap_non_generic_missions = yes
+	}
+
+}
+#28 时不我待
+country_event = {
+	id = DD_LOM.28
+	title = DD_LOM_28_t
+	desc = DD_LOM_28_d
+	picture = COMET_SIGHTED_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_28a
+		every_owned_province = {
+			limit = {
+				area = lombardy_area
+				DD_LOM_is_empirep_prov = no
+			}
+			DD_LOM_change_pai_prov_effect = {
+				pai = empire
+			}
+		}
+		every_owned_province = {
+			limit = {
+				area = tuscany_area
+				DD_LOM_is_holyp_prov = no
+			}
+			DD_LOM_change_pai_prov_effect = {
+				pai = holy
+			}
+		}
+		change_tag = LAN
+		swap_free_idea_group = yes
+		swap_non_generic_missions = yes
+		release_all_subjects = yes
+		hidden_effect = {
+			release = SAV
+			release = MOD
+			release = FER
+			release = PAR
+			release = BLG
+			release = MAN
+			release = VRN
+			release = FER
+			release = TNT
+
+			if = {
+				limit = {
+					102 = {
+						DD_LOM_is_republicp_prov = yes
+					}
+					exists = GEN
+				}
+				102 = {
+					cede_province = GEN
+					add_core = GEN
+				}
+			}
+
+			every_owned_province = {
+				limit = {
+					DD_LOM_is_empirep_prov = yes
+				}
+				add_core = MLO
+			}
+			release = MLO
+
+
+			MLO = {
+				change_government = monarchy
+				DD_LOM_22a = yes
+				NYDD_country_start_effect = yes
+				set_country_flag = DD_LOM_MLO_path_flag
+				set_country_flag = DD_LOM_common_mission_flag_1
+				swap_non_generic_missions = yes
+			}
+		}
+		tooltip = {
+			DD_LOM_28a = yes
+		}
+		hidden_effect = {
+			change_government = republic
+			add_government_reform = signoria_reform
+			DD_LOM_28a = yes
+			every_province = {
+				limit = {
+					is_core = ROOT
+					NOT = {
+						owned_by = ROOT
+					}
+				}
+				remove_core = ROOT
+				add_permanent_claim = ROOT
+			}
+			every_owned_province = {
+				DD_LOM_remove_pai_modifier = {
+					pai = empire
+				}
+				DD_LOM_remove_pai_modifier = {
+					pai = holy
+				}
+				DD_LOM_remove_pai_modifier = {
+					pai = republic
+				}
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_LAN_more_buff_flag
+				}
+				add_papal_influence = 50
+				add_country_modifier = {
+					name = NYDD_LOM_see_pap_modifier
+					duration = 1825
+				}
+			}
+		}
+		#custom_tooltip = DD_LOM_27a_tt
+		set_country_flag = DD_LOM_MLO_path_flag
+		set_country_flag = DD_LOM_common_mission_flag_1
+		swap_non_generic_missions = yes
+	}
+
+}
+#29 风歇雨止
+country_event = {
+	id = DD_LOM.29
+	title = DD_LOM_29_t
+	desc = DD_LOM_29_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_29a
+		if = {
+			limit = {
+				NOT = {
+					104 = {
+						is_capital_of = ROOT
+					}
+				}
+				owns = 104
+			}
+			set_capital = 104
+		}
+		change_government = republic
+		add_government_reform = NYDD_LOM_reformed_gov_reform
+		set_country_flag = DD_LOM_common_mission_flag_1
+		swap_non_generic_missions = yes
+
+	}
+}
+
+#30
+country_event = {
+	id = DD_LOM.30
+	title = DD_LOM_30_t
+	desc = DD_LOM_30_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_30a
+
+	}
+	option = {
+		name = DD_LOM_30b
+
+	}
+}
+#31
+country_event = {
+	id = DD_LOM.31
+	title = DD_LOM_31_t
+	desc = DD_LOM_31_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_31a
+
+	}
+	option = {
+		name = DD_LOM_31b
+
+	}
+}
+#32
+country_event = {
+	id = DD_LOM.32
+	title = DD_LOM_32_t
+	desc = DD_LOM_32_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_32a
+
+	}
+	option = {
+		name = DD_LOM_32b
+
+	}
+}
+#33
+country_event = {
+	id = DD_LOM.33
+	title = DD_LOM_33_t
+	desc = DD_LOM_33_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_33a
+
+	}
+	option = {
+		name = DD_LOM_33b
+
+	}
+}
+#34
+country_event = {
+	id = DD_LOM.34
+	title = DD_LOM_34_t
+	desc = DD_LOM_34_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_34a
+
+	}
+	option = {
+		name = DD_LOM_34b
+
+	}
+}
+#35
+country_event = {
+	id = DD_LOM.35
+	title = DD_LOM_35_t
+	desc = DD_LOM_35_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_35a
+
+	}
+	option = {
+		name = DD_LOM_35b
+
+	}
+}
+#36
+country_event = {
+	id = DD_LOM.36
+	title = DD_LOM_36_t
+	desc = DD_LOM_36_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_36a
+
+	}
+	option = {
+		name = DD_LOM_36b
+
+	}
+}
+#37
+country_event = {
+	id = DD_LOM.37
+	title = DD_LOM_37_t
+	desc = DD_LOM_37_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_37a
+
+	}
+	option = {
+		name = DD_LOM_37b
+
+	}
+}
+#38
+country_event = {
+	id = DD_LOM.38
+	title = DD_LOM_38_t
+	desc = DD_LOM_38_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_38a
+
+	}
+	option = {
+		name = DD_LOM_38b
+
+	}
+}
+#39
+country_event = {
+	id = DD_LOM.39
+	title = DD_LOM_39_t
+	desc = DD_LOM_39_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_39a
+
+	}
+	option = {
+		name = DD_LOM_39b
+
+	}
+}
+
+#40
+country_event = {
+	id = DD_LOM.40
+	title = DD_LOM_40_t
+	desc = DD_LOM_40_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_40a
+
+	}
+	option = {
+		name = DD_LOM_40b
+
+	}
+}
+#41
+country_event = {
+	id = DD_LOM.41
+	title = DD_LOM_41_t
+	desc = DD_LOM_41_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_41a
+
+	}
+	option = {
+		name = DD_LOM_41b
+
+	}
+}
+#42
+country_event = {
+	id = DD_LOM.42
+	title = DD_LOM_42_t
+	desc = DD_LOM_42_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_42a
+
+	}
+	option = {
+		name = DD_LOM_42b
+
+	}
+}
+#43
+country_event = {
+	id = DD_LOM.43
+	title = DD_LOM_43_t
+	desc = DD_LOM_43_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_43a
+
+	}
+	option = {
+		name = DD_LOM_43b
+
+	}
+}
+#44
+country_event = {
+	id = DD_LOM.44
+	title = DD_LOM_44_t
+	desc = DD_LOM_44_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_44a
+
+	}
+	option = {
+		name = DD_LOM_44b
+
+	}
+}
+#45
+country_event = {
+	id = DD_LOM.45
+	title = DD_LOM_45_t
+	desc = DD_LOM_45_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_45a
+
+	}
+	option = {
+		name = DD_LOM_45b
+
+	}
+}
+#46
+country_event = {
+	id = DD_LOM.46
+	title = DD_LOM_46_t
+	desc = DD_LOM_46_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_46a
+
+	}
+	option = {
+		name = DD_LOM_46b
+
+	}
+}
+#47
+country_event = {
+	id = DD_LOM.47
+	title = DD_LOM_47_t
+	desc = DD_LOM_47_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_47a
+
+	}
+	option = {
+		name = DD_LOM_47b
+
+	}
+}
+#48
+country_event = {
+	id = DD_LOM.48
+	title = DD_LOM_48_t
+	desc = DD_LOM_48_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_48a
+
+	}
+	option = {
+		name = DD_LOM_48b
+
+	}
+}
+#49
+country_event = {
+	id = DD_LOM.49
+	title = DD_LOM_49_t
+	desc = DD_LOM_49_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_49a
+
+	}
+	option = {
+		name = DD_LOM_49b
+
+	}
+}
+
+#50
+country_event = {
+	id = DD_LOM.50
+	title = DD_LOM_50_t
+	desc = DD_LOM_50_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_50a
+
+	}
+	option = {
+		name = DD_LOM_50b
+
+	}
+}
+#51
+country_event = {
+	id = DD_LOM.51
+	title = DD_LOM_51_t
+	desc = DD_LOM_51_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_51a
+
+	}
+	option = {
+		name = DD_LOM_51b
+
+	}
+}
+#52
+country_event = {
+	id = DD_LOM.52
+	title = DD_LOM_52_t
+	desc = DD_LOM_52_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_52a
+
+	}
+	option = {
+		name = DD_LOM_52b
+
+	}
+}
+#53
+country_event = {
+	id = DD_LOM.53
+	title = DD_LOM_53_t
+	desc = DD_LOM_53_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_53a
+
+	}
+	option = {
+		name = DD_LOM_53b
+
+	}
+}
+#54
+country_event = {
+	id = DD_LOM.54
+	title = DD_LOM_54_t
+	desc = DD_LOM_54_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_54a
+
+	}
+	option = {
+		name = DD_LOM_54b
+
+	}
+}
+#55
+country_event = {
+	id = DD_LOM.55
+	title = DD_LOM_55_t
+	desc = DD_LOM_55_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_55a
+
+	}
+	option = {
+		name = DD_LOM_55b
+
+	}
+}
+#56
+country_event = {
+	id = DD_LOM.56
+	title = DD_LOM_56_t
+	desc = DD_LOM_56_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_56a
+
+	}
+	option = {
+		name = DD_LOM_56b
+
+	}
+}
+#57
+country_event = {
+	id = DD_LOM.57
+	title = DD_LOM_57_t
+	desc = DD_LOM_57_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_57a
+
+	}
+	option = {
+		name = DD_LOM_57b
+
+	}
+}
+#58
+country_event = {
+	id = DD_LOM.58
+	title = DD_LOM_58_t
+	desc = DD_LOM_58_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_58a
+
+	}
+	option = {
+		name = DD_LOM_58b
+
+	}
+}
+#59
+country_event = {
+	id = DD_LOM.59
+	title = DD_LOM_59_t
+	desc = DD_LOM_59_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_59a
+
+	}
+	option = {
+		name = DD_LOM_59b
+
+	}
+}
+
+#60
+country_event = {
+	id = DD_LOM.60
+	title = DD_LOM_60_t
+	desc = DD_LOM_60_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_60a
+
+	}
+	option = {
+		name = DD_LOM_60b
+
+	}
+}
+#61
+country_event = {
+	id = DD_LOM.61
+	title = DD_LOM_61_t
+	desc = DD_LOM_61_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_61a
+
+	}
+	option = {
+		name = DD_LOM_61b
+
+	}
+}
+#62
+country_event = {
+	id = DD_LOM.62
+	title = DD_LOM_62_t
+	desc = DD_LOM_62_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_62a
+
+	}
+	option = {
+		name = DD_LOM_62b
+
+	}
+}
+#63
+country_event = {
+	id = DD_LOM.63
+	title = DD_LOM_63_t
+	desc = DD_LOM_63_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_63a
+
+	}
+	option = {
+		name = DD_LOM_63b
+
+	}
+}
+#64
+country_event = {
+	id = DD_LOM.64
+	title = DD_LOM_64_t
+	desc = DD_LOM_64_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_64a
+
+	}
+	option = {
+		name = DD_LOM_64b
+
+	}
+}
+#65
+country_event = {
+	id = DD_LOM.65
+	title = DD_LOM_65_t
+	desc = DD_LOM_65_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_65a
+
+	}
+	option = {
+		name = DD_LOM_65b
+
+	}
+}
+#66
+country_event = {
+	id = DD_LOM.66
+	title = DD_LOM_66_t
+	desc = DD_LOM_66_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_66a
+
+	}
+	option = {
+		name = DD_LOM_66b
+
+	}
+}
+#67
+country_event = {
+	id = DD_LOM.67
+	title = DD_LOM_67_t
+	desc = DD_LOM_67_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_67a
+
+	}
+	option = {
+		name = DD_LOM_67b
+
+	}
+}
+#68
+country_event = {
+	id = DD_LOM.68
+	title = DD_LOM_68_t
+	desc = DD_LOM_68_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_68a
+
+	}
+	option = {
+		name = DD_LOM_68b
+
+	}
+}
+#69
+country_event = {
+	id = DD_LOM.69
+	title = DD_LOM_69_t
+	desc = DD_LOM_69_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_69a
+
+	}
+	option = {
+		name = DD_LOM_69b
+
+	}
+}
+
+#70
+country_event = {
+	id = DD_LOM.70
+	title = DD_LOM_70_t
+	desc = DD_LOM_70_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_70a
+
+	}
+	option = {
+		name = DD_LOM_70b
+
+	}
+}
+#71
+country_event = {
+	id = DD_LOM.71
+	title = DD_LOM_71_t
+	desc = DD_LOM_71_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_71a
+
+	}
+	option = {
+		name = DD_LOM_71b
+
+	}
+}
+#72
+country_event = {
+	id = DD_LOM.72
+	title = DD_LOM_72_t
+	desc = DD_LOM_72_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_72a
+
+	}
+	option = {
+		name = DD_LOM_72b
+
+	}
+}
+#73
+country_event = {
+	id = DD_LOM.73
+	title = DD_LOM_73_t
+	desc = DD_LOM_73_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_73a
+
+	}
+	option = {
+		name = DD_LOM_73b
+
+	}
+}
+#74
+country_event = {
+	id = DD_LOM.74
+	title = DD_LOM_74_t
+	desc = DD_LOM_74_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_74a
+
+	}
+	option = {
+		name = DD_LOM_74b
+
+	}
+}
+#75
+country_event = {
+	id = DD_LOM.75
+	title = DD_LOM_75_t
+	desc = DD_LOM_75_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_75a
+
+	}
+	option = {
+		name = DD_LOM_75b
+
+	}
+}
+#76
+country_event = {
+	id = DD_LOM.76
+	title = DD_LOM_76_t
+	desc = DD_LOM_76_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_76a
+
+	}
+	option = {
+		name = DD_LOM_76b
+
+	}
+}
+#77
+country_event = {
+	id = DD_LOM.77
+	title = DD_LOM_77_t
+	desc = DD_LOM_77_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_77a
+
+	}
+	option = {
+		name = DD_LOM_77b
+
+	}
+}
+#78
+country_event = {
+	id = DD_LOM.78
+	title = DD_LOM_78_t
+	desc = DD_LOM_78_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_78a
+
+	}
+	option = {
+		name = DD_LOM_78b
+
+	}
+}
+#79
+country_event = {
+	id = DD_LOM.79
+	title = DD_LOM_79_t
+	desc = DD_LOM_79_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_79a
+
+	}
+	option = {
+		name = DD_LOM_79b
+
+	}
+}
+
+#70
+country_event = {
+	id = DD_LOM.70
+	title = DD_LOM_70_t
+	desc = DD_LOM_70_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_70a
+
+	}
+	option = {
+		name = DD_LOM_70b
+
+	}
+}
+#77
+country_event = {
+	id = DD_LOM.77
+	title = DD_LOM_77_t
+	desc = DD_LOM_77_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_77a
+
+	}
+	option = {
+		name = DD_LOM_77b
+
+	}
+}
+#72
+country_event = {
+	id = DD_LOM.72
+	title = DD_LOM_72_t
+	desc = DD_LOM_72_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_72a
+
+	}
+	option = {
+		name = DD_LOM_72b
+
+	}
+}
+#73
+country_event = {
+	id = DD_LOM.73
+	title = DD_LOM_73_t
+	desc = DD_LOM_73_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_73a
+
+	}
+	option = {
+		name = DD_LOM_73b
+
+	}
+}
+#74
+country_event = {
+	id = DD_LOM.74
+	title = DD_LOM_74_t
+	desc = DD_LOM_74_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_74a
+
+	}
+	option = {
+		name = DD_LOM_74b
+
+	}
+}
+#75
+country_event = {
+	id = DD_LOM.75
+	title = DD_LOM_75_t
+	desc = DD_LOM_75_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_75a
+
+	}
+	option = {
+		name = DD_LOM_75b
+
+	}
+}
+#76
+country_event = {
+	id = DD_LOM.76
+	title = DD_LOM_76_t
+	desc = DD_LOM_76_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_76a
+
+	}
+	option = {
+		name = DD_LOM_76b
+
+	}
+}
+#77
+country_event = {
+	id = DD_LOM.77
+	title = DD_LOM_77_t
+	desc = DD_LOM_77_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_77a
+
+	}
+	option = {
+		name = DD_LOM_77b
+
+	}
+}
+#78
+country_event = {
+	id = DD_LOM.78
+	title = DD_LOM_78_t
+	desc = DD_LOM_78_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_78a
+
+	}
+	option = {
+		name = DD_LOM_78b
+
+	}
+}
+#79
+country_event = {
+	id = DD_LOM.79
+	title = DD_LOM_79_t
+	desc = DD_LOM_79_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LOM_79a
+
+	}
+	option = {
+		name = DD_LOM_79b
+
+	}
+}

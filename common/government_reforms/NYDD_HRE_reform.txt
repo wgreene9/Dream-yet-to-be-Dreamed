@@ -1,0 +1,513 @@
+#1
+#卢萨蒂亚军政府
+NYDD_SOR_mil_reform = {
+	icon = "FRA_1"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_SOR_mil_reform
+	}
+	modifiers = {
+		global_manpower_modifier = 0.1
+		land_maintenance_modifier = -0.1
+	}
+	has_term_election = no
+
+	custom_attributes = {
+		generals_become_rulers = yes
+		force_general_leader = yes
+	}
+	fixed_rank = 1
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#波西米亚-卢森堡王朝
+NYDD_BOH_LUX_dy_reform = {
+	icon = "bohemian_monarchy"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_BOH_LUX_dy_reform
+	}
+	valid_for_nation_designer = no
+	modifiers = {
+		diplomatic_reputation = 1
+		nobles_loyalty_modifier = 0.1
+		nobles_privilege_slots = 1
+		nobles_influence_modifier = 0.05
+	}
+	custom_attributes = {
+		locked_government_type = yes
+	}
+	government_abilities = {
+		DD_BOH_LUX_mechanic
+	}
+	maintain_dynasty = yes
+	ai = {
+		factor = 1
+	}
+}
+#卢森堡合众国
+NYDD_BOH_LUX_dy_reform2 = {
+	icon = "bohemian_monarchy"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_BOH_LUX_dy_reform2
+	}
+	valid_for_nation_designer = no
+	modifiers = {
+		diplomatic_reputation = 1
+		nobles_loyalty_modifier = 0.1
+		nobles_privilege_slots = 1
+		centralize_state_cost = -0.25
+		num_accepted_cultures = 2
+		global_manpower_modifier = 0.1
+	}
+	custom_attributes = {
+		locked_government_type = yes
+	}
+	government_abilities = {
+		DD_BOH_LUX_mechanic
+	}
+	maintain_dynasty = yes
+	ai = {
+		factor = 1
+	}
+}
+#卢森堡合众国，集权版
+NYDD_BOH_LUX_dy_reform2_cen = {
+	icon = "bohemian_monarchy"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_BOH_LUX_dy_reform2_cen
+	}
+	valid_for_nation_designer = no
+	modifiers = {
+		diplomatic_reputation = 1
+		centralize_state_cost = -0.25
+		global_manpower_modifier = 0.2
+		all_estate_influence_modifier = -0.1
+		all_estate_loyalty_equilibrium = -0.05
+	}
+	custom_attributes = {
+		locked_government_type = yes
+		centralize_state_development = yes
+	}
+	government_abilities = {
+		DD_BOH_LUX_mechanic
+	}
+	maintain_dynasty = yes
+	ai = {
+		factor = 1
+	}
+}
+#卢森堡合众国，分权版
+NYDD_BOH_LUX_dy_reform2_decen = {
+	icon = "bohemian_monarchy"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_BOH_LUX_dy_reform2_decen
+	}
+	valid_for_nation_designer = no
+	modifiers = {
+		diplomatic_reputation = 1
+		num_accepted_cultures = 2
+		global_manpower_modifier = 0.1
+		manpower_in_accepted_culture_provinces = 0.1
+		all_estate_loyalty_equilibrium = 0.1
+		all_estate_possible_privileges = 1
+	}
+	custom_attributes = {
+		locked_government_type = yes
+		personal_union_war_contribution = yes
+	}
+	government_abilities = {
+		DD_BOH_LUX_mechanic
+	}
+	maintain_dynasty = yes
+	ai = {
+		factor = 1
+	}
+}
+#波西米亚修会
+NYDD_BOH_bishopric_reform = {
+	icon = "sisterhood"
+	potential = {
+		has_reform = NYDD_BOH_bishopric_reform
+	}
+	allow_normal_conversion = no
+	valid_for_nation_designer = no
+	modifiers = {
+		papal_influence = 0.5
+		church_power_modifier = 0.1
+		monthly_fervor_increase = 0.25
+		church_loyalty_modifier = 0.1
+		manpower_in_true_faith_provinces = 0.1
+	}
+	rulers_can_be_generals = yes
+	heirs_can_be_generals = yes
+	# conditional = {
+	# 	allow = { has_dlc = "Res Publica" }
+	# 	heir = no
+	# 	election_on_death = yes
+	# 	duration = 4
+	# 	has_term_election = yes
+	# 	is_eligible_for_hre_emperor = no
+	# 	states_general_mechanic = {
+	# 		militarists = {
+	# 			manpower_recovery_speed = 0.1
+	# 			war_exhaustion = -0.05
+	# 			army_tradition_from_battle = 0.5
+	# 		}
+	# 		theocrats = {
+	# 			tolerance_own = 1
+	# 			global_missionary_strength = 0.01
+	# 			devotion = 0.25
+	# 		}
+	# 	}
+	# }
+	#鹿神说还是这个好使
+	government_abilities = {
+		DD_BOH_holy_mechanic
+	}
+}
+#波西米亚骑士团
+NYDD_BOH_bishopric_reform_mil = {
+	icon = "holy_horde"
+	potential = {
+		has_reform = NYDD_BOH_bishopric_reform_mil
+	}
+	allow_normal_conversion = no
+	valid_for_nation_designer = no
+	modifiers = {
+		papal_influence = 0.5
+		church_power_modifier = 0.1
+		monthly_fervor_increase = 0.25
+		war_exhaustion = -0.1
+		church_loyalty_modifier = 0.1
+		manpower_in_true_faith_provinces = 0.1
+		manpower_recovery_speed = 0.2
+		army_tradition_from_battle = 1
+	}
+	monastic = yes
+	custom_attributes = {
+		monastic_order = yes
+		can_loot_heretic_churches = yes
+	}
+	raze_province = yes
+	rulers_can_be_generals = yes
+	heirs_can_be_generals = yes
+}
+#波西米亚教务会议
+NYDD_BOH_bishopric_reform_theo = {
+	icon = "clergyman"
+	potential = {
+		has_reform = NYDD_BOH_bishopric_reform_theo
+	}
+	allow_normal_conversion = no
+	valid_for_nation_designer = no
+	modifiers = {
+		papal_influence = 0.5
+		church_power_modifier = 0.1
+		monthly_fervor_increase = 0.25
+		church_loyalty_modifier = 0.1
+		manpower_in_true_faith_provinces = 0.1
+		tolerance_own = 2
+		global_missionary_strength = 0.02
+		devotion = 0.5
+	}
+	rulers_can_be_generals = yes
+	heirs_can_be_generals = yes
+
+}
+#波西米亚选举君主，集权
+NYDD_BOH_elective_reform_cen = {
+	icon = "bohemian_monarchy"
+	potential = {
+		has_reform = NYDD_BOH_elective_reform_cen
+	}
+	allow_normal_conversion = no
+	valid_for_nation_designer = no
+	modifiers = {
+		diplomatic_reputation = 1
+		all_estate_influence_modifier = -0.1
+		all_estate_loyalty_equilibrium = -0.05
+		culture_conversion_time = -0.1
+		culture_conversion_cost = -0.1
+		global_autonomy = -0.1
+	}
+	custom_attributes = {
+		increase_nobles_loyalty_per_culture_conversion = yes
+	}
+	conditional = {
+		allow = { has_dlc = "Domination" }
+		custom_attributes = {
+			has_ruler_election = yes
+			has_improved_ruler_election = yes
+		}
+	}
+	government_abilities = {
+		DD_BOH_nationalism_mechanic
+		DD_BOH_nationalism_mechanic_cen
+	}
+
+}
+#波西米亚选举君主，分权
+NYDD_BOH_elective_reform_decen = {
+	icon = "bohemian_monarchy"
+	potential = {
+		has_reform = NYDD_BOH_elective_reform_decen
+	}
+	allow_normal_conversion = no
+	valid_for_nation_designer = no
+	modifiers = {
+		diplomatic_reputation = 1
+		all_estate_loyalty_equilibrium = 0.1
+		all_estate_possible_privileges = 1
+		num_accepted_cultures = 2
+		promote_culture_cost = -0.33
+		monarch_diplomatic_power = 1
+	}
+	custom_attributes = {
+		accept_culture_2_unrest_nationlism = yes
+	}
+	conditional = {
+		allow = { has_dlc = "Domination" }
+		custom_attributes = {
+			has_ruler_election = yes
+			has_improved_ruler_election = yes
+		}
+	}
+	government_abilities = {
+		DD_BOH_nationalism_mechanic
+		DD_BOH_nationalism_mechanic_decen
+	}
+}
+#2
+#推行德意志贵族法
+NYDD_BOH_form_german_noble_reform = {
+	icon = "austrian_archduchy_reform"
+	allow_normal_conversion = yes
+	potential = {
+		OR = {
+			tag = BOH
+			was_tag = BOH
+		}
+		has_country_flag = DD_BOH_LUX_path_flag
+	}
+	modifiers = {
+		nobles_influence_modifier = -0.1
+		global_tax_modifier = 0.1
+		global_manpower_modifier = 0.1
+	}
+	custom_attributes = {
+		no_crownland_money_loss_to_age = yes
+	}
+	ai = {
+		factor = 1
+	}
+}
+#维持波西米亚公职制
+NYDD_BOH_mantain_tradition_reform = {
+	icon = "elective_monarchy"
+	allow_normal_conversion = yes
+	potential = {
+		OR = {
+			tag = BOH
+			was_tag = BOH
+		}
+		has_country_flag = DD_BOH_local_path_flag
+	}
+	modifiers = {
+		advisor_pool = 1
+		same_culture_advisor_cost = -0.1
+		nobles_loyalty_modifier = 0.1
+		nobles_privilege_slots = 1
+	}
+	custom_attributes = {
+		seizing_land_no_rebels_from_estate_nobles = yes
+	}
+	ai = {
+		factor = 1
+	}
+}
+#3
+#皇家财政委员会 Radu komory královské
+NYDD_BOH_royal_ecomic_reform = {
+	icon = "paper_money_map"
+	allow_normal_conversion = yes
+	potential = {
+		OR = {
+			tag = BOH
+			was_tag = BOH
+		}
+	}
+	modifiers = {
+		autonomy_change_time = -0.25
+		all_estate_influence_modifier = -0.05
+		development_cost = -0.1
+		development_cost_in_primary_culture = -0.1
+	}
+	custom_attributes = {
+
+	}
+	ai = {
+		factor = 1
+	}
+}
+#4
+#宗教平等 #Utraquists #under each kind 宗教和解
+NYDD_BOH_sub_utraque_specie_reform = {
+	icon = "partial_secularisation_reform"
+	allow_normal_conversion = yes
+	potential = {
+		OR = {
+			tag = BOH
+			was_tag = BOH
+		}
+	}
+	modifiers = {
+		religious_unity = 0.25
+		tolerance_heretic = 2
+		no_religion_penalty = yes
+	}
+	ai = {
+		factor = 1
+	}
+}
+#5
+#胡斯骑士团
+NYDD_BOH_hussite_order_reform = {
+	icon = "soldiers_4"
+	allow_normal_conversion = yes
+	potential = {
+		OR = {
+			tag = BOH
+			was_tag = BOH
+		}
+		has_dlc = "Lions of the North"
+	}
+	modifiers = {
+		can_recruit_hussars = yes
+		amount_of_hussars = 10
+		cav_to_inf_ratio = 0.25
+	}
+	ai = {
+		factor = 1
+	}
+}
+
+
+#6
+#波西米亚全国色姆大会
+NYDD_BOH_general_snemu_reform = {
+	icon = "boh_sejmiks_reform"
+	allow_normal_conversion = yes
+	potential = {
+		OR = {
+			tag = BOH
+			was_tag = BOH
+		}
+	}
+	modifiers = {
+		max_possible_parliament_seats = 12
+		parliament_backing_chance = -0.1
+		nobles_loyalty_modifier = 0.1
+		estate_interaction_cooldown_modifier = -0.25
+		global_unrest = -1
+	}
+	conditional = {
+		allow = {
+		}
+		has_parliament = yes
+	}
+	ai = {
+		factor = 1
+	}
+}
+#7
+#捷克皇家办公室 Czech Royal Office
+NYDD_BOH_royal_office_reform = {
+	icon = "judge"
+	allow_normal_conversion = yes
+	potential = {
+		OR = {
+			tag = BOH
+			was_tag = BOH
+		}
+	}
+	modifiers = {
+		possible_adm_policy = 1
+		possible_dip_policy = 1
+		possible_mil_policy = 1
+		governing_capacity_modifier = 0.1
+		centralize_state_cost = -0.25
+	}
+	ai = {
+		factor = 1
+	}
+}
+#8
+#邀请德意志移民
+NYDD_BOH_invite_german_reform = {
+	icon = "landscape"
+	allow_normal_conversion = yes
+	potential = {
+		OR = {
+			tag = BOH
+			was_tag = BOH
+		}
+	}
+	modifiers = {
+		development_cost_modifier = -0.05
+		global_trade_goods_size_modifier = 0.1
+	}
+	custom_attributes = {
+		developing_10_devprov_more = yes
+	}
+	ai = {
+		factor = 1
+	}
+}
+# #改革采矿法
+# NYDD_BOH_reform_mine_law_reform = {
+# 	icon = "bohemian_monarchy"
+# 	allow_normal_conversion = yes
+# 	potential = {
+
+# 	}
+# 	modifiers = {
+
+# 	}
+# 	ai = {
+# 		factor = 1
+# 	}
+# }
+
+#9
+#圣瓦茨拉夫王冠
+NYDD_BOH_Saint_Wenceslas_reform = {
+	icon = "boh_wenceslas_reform"
+	allow_normal_conversion = yes
+	potential = {
+		OR = {
+			tag = BOH
+			was_tag = BOH
+		}
+	}
+	modifiers = {
+		max_absolutism = 10
+		reduced_liberty_desire = 25
+		liberty_desire_from_subject_development = -0.25
+		years_to_integrate_personal_union = -40
+	}
+	ai = {
+		factor = 1
+	}
+}
+
+#神权的懒得做。凑合过吧

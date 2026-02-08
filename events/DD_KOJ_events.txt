@@ -1,0 +1,577 @@
+namespace = DD_KOJ
+
+#1 开局事件
+country_event = {
+	id = DD_KOJ.1
+	title = DD_KOJ_1_t
+	desc = DD_KOJ_1_d
+	picture = BATTLE_eventPicture
+
+	#major = yes
+	fire_only_once = yes
+	is_triggered_only = yes
+	trigger = {
+		tag = KOJ
+	}
+
+	option = {
+		name = DD_KOJ_1a
+		ai_chance = {
+			factor = 1
+
+		}
+		custom_tooltip = DD_KOJ_1a_tt
+		add_ruler_modifier = {
+			name = DD_KOJ_the_great_modifier
+			duration = -1
+		}
+		capital_scope = {
+			add_devastation = 50
+			add_base_manpower = -1
+			add_base_production = -1
+			add_base_tax = -1
+		}
+		every_owned_province = {
+			limit = {
+				NOT = {
+					is_capital = yes
+				}
+			}
+			add_devastation = 25
+		}
+
+	}
+	option = {
+		name = DD_KOJ_1b
+		custom_tooltip = DD_KOJ_1a_tt
+		add_ruler_modifier = {
+			name = DD_KOJ_the_great_modifier
+			duration = -1
+		}
+		capital_scope = {
+			add_devastation = 50
+			add_base_manpower = -1
+			add_base_production = -1
+			add_base_tax = -1
+		}
+		every_owned_province = {
+			limit = {
+				NOT = {
+					is_capital = yes
+				}
+			}
+			add_devastation = 25
+		}
+	}
+	after = {
+		country_event = {
+			id = DD_KOJ.2
+			days = 3
+			random = 4
+		}
+	}
+
+}
+#2 最后的十字军
+country_event = {
+	id = DD_KOJ.2
+	title = DD_KOJ_2_t
+	desc = DD_KOJ_2_d
+	picture = BATTLE_VISTULA_LAGOON_eventPicture
+
+	major = yes
+	fire_only_once = yes
+	is_triggered_only = yes
+	trigger = {
+		exists = HSN
+	}
+
+	option = {
+		name = DD_KOJ_2a
+		custom_tooltip = DD_KOJ_2a_tt
+		# set_country_flag = DD_cant_not_sent_peace_flag
+		# HSN = {
+		# 	set_country_flag = DD_cant_not_sent_peace_flag
+		# }
+		declare_war_with_cb = {
+			casus_belli = cb_crusade_pheasants
+			who = HSN
+		}
+		set_country_flag = DD_KOJ_last_crusder_flag
+		HSN = {
+			set_country_flag = DD_KOJ_last_crusder_flag
+		}
+		hidden_effect = {
+			ATI = {
+				join_all_offensive_wars_of = ROOT
+			}
+			DLB = {
+				join_all_offensive_wars_of = ROOT
+			}
+			ADS = {
+				join_all_offensive_wars_of = ROOT
+			}
+			capital_scope = {
+				infantry = ROOT
+				infantry = ROOT
+				infantry = ROOT
+				infantry = ROOT
+				infantry = ROOT
+				infantry = ROOT
+				infantry = ROOT
+				infantry = ROOT
+				infantry = ROOT
+			}
+		}
+		add_country_modifier = {
+			name = DD_KOJ_2a_modifier
+			duration = -1
+			desc = UNTIL_WAR_ENG
+		}
+	}
+
+}
+#3 耶路撒冷的胜利
+country_event = {
+	id = DD_KOJ.3
+	title = DD_KOJ_3_t
+	desc = DD_KOJ_3_d
+	picture = BATTLE_VISTULA_LAGOON_eventPicture
+
+	major = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = KOJ
+		NOT = {
+			has_country_flag = DD_KOJ_last_crusder_flag_end
+		}
+		has_country_flag = DD_KOJ_last_crusder_flag
+		# NOT = {
+		# 	had_country_flag = {
+		# 		flag = DD_KOJ_last_crusder_flag
+		# 		days = 1825
+		# 	}
+		# }
+		HSN = {
+			capital_scope = {
+				NOT = {
+					controlled_by = HSN
+				}
+			}
+		}
+		war_score_against = {
+			who = HSN
+			value = 50
+		}
+	}
+	mean_time_to_happen = {
+		days = 1
+	}
+
+	option = {
+		name = DD_KOJ_3a
+		custom_tooltip = DD_KOJ_3a_tt
+		remove_country_modifier = DD_KOJ_2a_modifier
+		white_peace = HSN
+		cyrenaica_area = {
+			limit = {
+				country_or_non_sovereign_subject_holds = HSN
+			}
+			cede_province = ROOT
+		}
+		delta_area = {
+			limit = {
+				country_or_non_sovereign_subject_holds = HSN
+			}
+			cede_province = ROOT
+		}
+		bahari_area = {
+			limit = {
+				country_or_non_sovereign_subject_holds = HSN
+			}
+			cede_province = ROOT
+		}
+		country_event = {
+			id = DD_KOJ.6
+		}
+	}
+	after = {
+		clr_country_flag = DD_KOJ_last_crusder_flag
+		HSN = {
+			clr_country_flag = DD_KOJ_last_crusder_flag
+			country_event = {
+				id = DD_KOJ.8
+				days = 1
+			}
+		}
+		set_country_flag = DD_KOJ_last_crusder_flag_end
+	}
+
+}
+#4 平局
+country_event = {
+	id = DD_KOJ.4
+	title = DD_KOJ_4_t
+	desc = DD_KOJ_4_d
+	picture = BATTLE_VISTULA_LAGOON_eventPicture
+
+	major = yes
+	fire_only_once = yes
+	trigger = {
+		tag = KOJ
+		NOT = {
+			has_country_flag = DD_KOJ_last_crusder_flag_end
+		}
+		had_country_flag = {
+			flag = DD_KOJ_last_crusder_flag
+			days = 1825
+		}
+		# NOT = {
+		# 	war_score_against = {
+		# 		who = HSN
+		# 		value = 50
+		# 	}
+		# }
+		# war_score_against = {
+		# 	who = HSN
+		# 	value = -49
+		# }
+	}
+	mean_time_to_happen = {
+		days = 1
+	}
+
+
+	option = {
+		name = DD_KOJ_4a
+		remove_country_modifier = DD_KOJ_2a_modifier
+		white_peace = HSN
+		#西奈给阿尤布
+		gulf_of_arabia_area = {
+			limit = {
+				country_or_non_sovereign_subject_holds = KOJ
+			}
+			cede_province = HSN
+			add_core = HSN
+		}
+	}
+	after = {
+		clr_country_flag = DD_KOJ_last_crusder_flag
+		HSN = {
+			clr_country_flag = DD_KOJ_last_crusder_flag
+		}
+		set_country_flag = DD_KOJ_last_crusder_flag_end
+	}
+}
+#5 耶路撒冷的失败
+country_event = {
+	id = DD_KOJ.5
+	title = DD_KOJ_5_t
+	desc = DD_KOJ_5_d
+	picture = BATTLE_VISTULA_LAGOON_eventPicture
+
+	major = yes
+	fire_only_once = yes
+	trigger = {
+		tag = KOJ
+		NOT = {
+			has_country_flag = DD_KOJ_last_crusder_flag_end
+		}
+		has_country_flag = DD_KOJ_last_crusder_flag
+		# NOT = {
+		# 	had_country_flag = {
+		# 		flag = DD_KOJ_last_crusder_flag
+		# 		days = 1825
+		# 	}
+		# }
+		NOT = {
+			war_score_against = {
+				who = HSN
+				value = -49
+			}
+		}
+		capital_scope = {
+			NOT = {
+				controlled_by = ROOT
+			}
+		}
+	}
+	mean_time_to_happen = {
+		days = 1
+	}
+
+	option = {
+		name = DD_KOJ_5a
+		remove_country_modifier = DD_KOJ_2a_modifier
+		white_peace = HSN
+		gulf_of_arabia_area = {
+			limit = {
+				country_or_non_sovereign_subject_holds = KOJ
+			}
+			cede_province = HSN
+			add_core = HSN
+		}
+		tabuk_area = {
+			limit = {
+				country_or_non_sovereign_subject_holds = KOJ
+			}
+			cede_province = HSN
+			add_core = HSN
+		}
+		trans_jordan_area = {
+			limit = {
+				country_or_non_sovereign_subject_holds = KOJ
+			}
+			cede_province = HSN
+			add_core = HSN
+		}
+		382 = {
+			if = {
+				limit = {
+					country_or_non_sovereign_subject_holds = KOJ
+				}
+				cede_province = HSN
+				add_core = HSN
+			}
+		}
+	}
+	after = {
+		clr_country_flag = DD_KOJ_last_crusder_flag
+		HSN = {
+			clr_country_flag = DD_KOJ_last_crusder_flag
+			set_country_flag = DD_HSN_win_flag
+		}
+		country_event = {
+			id = DD_KOJ.9
+			days = 30
+		}
+		set_country_flag = DD_KOJ_last_crusder_flag_end
+	}
+
+}
+#6 贵族抗议
+country_event = {
+	id = DD_KOJ.6
+	title = DD_KOJ_6_t
+	desc = DD_KOJ_6_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_KOJ_6a
+		ai_chance = {
+			factor = 2
+		}
+		custom_tooltip = DD_KOJ_6a_tt
+		hidden_effect = {
+			every_country = {
+				add_aggressive_expansion = {
+					who = ROOT
+					value = 40
+					apply_calc = no
+				}
+			}
+		}
+	}
+	#还是找教宗sama来评判吧
+	option = {
+		name = DD_KOJ_6b
+		ai_chance = {
+			factor = 8
+		}
+		trigger = {
+			exists = PAP
+		}
+		PAP = {
+			country_event = {
+				id = DD_KOJ.7
+			}
+		}
+	}
+
+}
+
+#7 埃及十字军的胜利
+country_event = {
+	id = DD_KOJ.7
+	title = DD_KOJ_7_t
+	desc = DD_KOJ_7_d
+	picture = POPE_PREACHING_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		OR = {
+			capital_scope = {
+				superregion = near_east_superregion
+			}
+			religion_group = ROOT
+		}
+	}
+
+	#允许耶路撒冷统治埃及
+	option = {
+		name = DD_KOJ_7a
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 3
+				alliance_with = KOJ
+			}
+			modifier = {
+				factor = 2
+				KOJ = {
+					is_papal_controller = yes
+				}
+			}
+		}
+		KOJ = {
+			custom_tooltip = DD_KOJ_7a_tt
+			hidden_effect = {
+				every_country = {
+					add_aggressive_expansion = {
+						who = ROOT
+						value = 20
+						apply_calc = no
+					}
+				}
+			}
+		}
+	}
+	#唉唉，大家别吵了，这地给我吧
+	option = {
+		name = DD_KOJ_7b
+		ai_chance = {
+			factor = 8
+		}
+		egypt_region = {
+			limit = {
+				country_or_non_sovereign_subject_holds = KOJ
+				NOT = {
+					province_id = 2315
+				}
+				NOT = {
+					province_id = 365
+				}
+			}
+			add_core = CAJ
+			cede_province = ROOT
+		}
+		release = CAJ
+		create_subject = {
+			subject_type = DD_PAP_subject
+			subject = CAJ
+		}
+		CAJ = {
+			NYDD_country_start_effect = yes
+		}
+	}
+
+}
+#8 马穆鲁克政变
+country_event = {
+	id = DD_KOJ.8
+	title = DD_KOJ_8_t
+	desc = DD_KOJ_8_d
+	picture = MAMLUK_WARRIORS_eventPicture
+
+	major = yes
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	option = {
+		name = DD_KOJ_8a
+		DD_KOJ_8a = yes
+
+		change_tag = MAM
+		swap_free_idea_group = yes
+		swap_non_generic_missions = yes
+		add_government_reform = mamluk_government
+
+	}
+}
+#9 骑士团政变
+country_event = {
+	id = DD_KOJ.9
+	title = DD_KOJ_9_t
+	desc = DD_KOJ_9_d
+	picture = COURT_eventPicture
+
+	major = yes
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	option = {
+		name = DD_KOJ_9a
+		hidden_effect = {
+			change_government = theocracy
+			add_government_reform = crusading_kingdom_reform
+		}
+		exile_ruler_as = {
+			name = koj_ruler_exile
+		}
+		define_ruler = {
+			change_mil = 3
+		}
+		tooltip = {
+			change_government = theocracy
+			add_government_reform = crusading_kingdom_reform
+		}
+
+	}
+}
+
+#10 自耶路撒冷驱逐十字军
+country_event = {
+	id = DD_KOJ.10
+	title = DD_KOJ_10_t
+	desc = DD_KOJ_10_d
+	picture = BATTLE_VISTULA_LAGOON_eventPicture
+
+	major = yes
+	fire_only_once = yes
+	trigger = {
+		tag = HSN
+		has_country_flag = DD_HSN_win_flag
+		palestine_area = {
+			type = all
+			owned_by = ROOT
+		}
+		NOT = {
+			exists = KOJ
+		}
+	}
+	mean_time_to_happen = {
+		days = 30
+	}
+
+	option = {
+		name = DD_KOJ_10a
+		if = {
+			limit = {
+				ai = yes
+			}
+			custom_tooltip = DD_KOJ_10a
+			custom_tooltip = " "
+		}
+		add_prestige_or_monarch_power = {
+			amount = 20
+		}
+		palestine_area = {
+			remove_core = KOJ
+			add_core = ROOT
+			change_religion = ROOT
+			if = {
+				limit = {
+					NOT = {
+						culture_group = turko_semitic
+					}
+				}
+				change_culture = al_suryah_arabic
+			}
+			add_nationalism = -20
+		}
+	}
+}

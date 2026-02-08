@@ -1,0 +1,74 @@
+VAL_disasters_1 = {
+	potential = {
+		has_country_flag = val_disaster_appear
+	}
+	can_start = {
+		has_country_flag = val_disaster_appear
+	}
+	can_stop = {
+		always = no
+	}
+	can_end = {
+		is_at_war = no
+		stability = 1
+		NOT = {
+			any_subject_country = {
+				capital_scope = {
+					region = iberia_region
+				}
+				liberty_desire = 30
+			}
+		}
+	}
+
+	progress = {
+		modifier = {
+			factor = -2
+			adm = 5
+		}
+		modifier = {
+			factor = -2
+			dip = 5
+		}
+		modifier = {
+			factor = -2
+			mil = 5
+		}
+		modifier = {
+			factor = -3
+			stability = 2
+		}
+		modifier = {
+			factor = 5
+			any_subject_country = {
+				capital_scope = {
+					region = iberia_region
+				}
+				liberty_desire = 50
+			}
+		}
+		modifier = {
+			factor = 5
+			NOT = { stability = 1 }
+		}
+        modifier = {
+            factor = 10
+			always = yes
+        }
+	}
+
+	modifier = {
+        reduced_liberty_desire = -100
+		monthly_DD_VAL_government_stability_power = -0.3
+	}
+
+	on_start = val_events.2
+	on_end = val_events.33
+
+	on_monthly = {
+		events = {
+			val_events.28
+		}
+	}
+}
+

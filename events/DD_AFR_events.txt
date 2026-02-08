@@ -1,0 +1,2826 @@
+namespace = DD_AFR
+
+#1 高塔之下的罪之国
+country_event = {
+	id = DD_AFR.1
+	title = DD_AFR_1_t
+	desc = DD_AFR_1_d
+	picture = COUNTRY_COLLAPSE_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = AFR
+	}
+	option = {
+		name = DD_AFR_1a
+
+		add_country_modifier = {
+			name = DD_AFR_1a_modifier
+			duration = -1
+			desc = until_what_is_done_is_done
+		}
+		add_country_modifier = {
+			name = DD_AFR_1a_modifier2
+			duration = -1
+			desc = until_we_recover
+		}
+		add_country_modifier = {
+			name = DD_AFR_1a_modifier3
+			duration = -1
+			desc = until_we_make_new_life
+		}
+		custom_tooltip = DD_AFR_1a_tt
+	}
+	immediate = {
+		hidden_effect = {
+			set_ruler_flag = DD_AFR_dage_flag
+			add_treasury = 450
+			add_corruption = 4
+			add_manpower = 10
+			every_province = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					OR = {
+						province_id = 338
+						province_id = 1751
+						province_id = 2743
+						province_id = 356
+					}
+				}
+				add_province_modifier = {
+					name = DD_AFR_GEN_trade_port_modifier
+					duration = -1
+				}
+			}
+			add_country_modifier = {
+				name = DD_AFR_GEN_trade_port_modifier2
+				duration = -1
+			}
+			every_subject_country = {
+				add_liberty_desire = -50
+			}
+		}
+	}
+	after = {
+		country_event = {
+			id = DD_AFR.2
+			days = 90
+			random = 30
+		}
+	}
+
+}
+#_2 狂暗之流
+country_event = {
+	id = DD_AFR.2
+	title = DD_AFR_2_t
+	desc = DD_AFR_2_d
+	picture = KING_SICK_IN_BED_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+	major = yes
+
+	option = {
+		name = DD_AFR_2a
+		if = {
+			limit = {
+				has_ruler_flag = DD_AFR_dage_flag
+			}
+			kill_ruler = yes
+			custom_tooltip = " "
+		}
+		complete_mission = NYDD_AFR_long_night
+		custom_tooltip = " "
+		add_country_modifier = {
+			name = DD_AFR_2a_modifier
+			duration = 3650
+		}
+		if = {
+			limit = {
+				ai = no
+			}
+			capital_scope = {
+				spawn_rebels = {
+					size = 2
+					type = pretender_rebels
+				}
+			}
+		}
+		capital_scope = {
+			spawn_rebels = {
+				size = 1
+				type = pretender_rebels
+			}
+		}
+		random_owned_province = {
+			limit = {
+				NOT = {
+					area = tunisia_area
+				}
+			}
+			spawn_rebels = {
+				size = 1
+				type = pretender_rebels
+			}
+		}
+		custom_tooltip = " "
+		# country_event = {
+		# 	id = DD_AFR.33
+		# 	days = 3
+		# 	random = 4
+		# }
+		#改为了灾难
+	}
+	after = {
+		country_event = {
+			id = DD_AFR.11
+			days = 45
+			random = 45
+		}
+		if = {
+			limit = {
+				ALG = {
+					exists = yes
+				}
+			}
+			ALG = {
+				country_event = {
+					id = DD_ALG.1
+					days = 1
+				}
+			}
+		}
+	}
+}
+#_33 第二次穆斯林大起义
+country_event = {
+	id = DD_AFR.33
+	title = DD_AFR_33_t
+	desc = DD_AFR_33_d
+	picture = ANGRY_MOB_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	# major_trigger = {
+	# 	capital_scope = {
+	# 		OR = {
+	# 			region = maghreb_region
+	# 			region = iberia_region
+	# 		}
+	# 	}
+	# }
+
+	immediate = {
+		hidden_effect = {
+			ALG = {
+				grant_independence = yes
+				add_truce_with = ROOT
+			}
+			FEZ = {
+				grant_independence = yes
+				add_truce_with = ROOT
+			}
+			set_global_flag = DD_AFR_happen_2nd_rebel_flag
+			set_country_flag = DD_AFR_happen_2nd_rebel_flag
+			random_owned_province = {
+				limit = {
+					culture = moroccan
+				}
+				add_core = MOR
+				spawn_rebels = {
+					size = 2
+					type = nationalist_rebels
+				}
+			}
+			every_province = {
+				remove_core = MOR
+			}
+			northern_morocco_area = {
+				add_core = MOR
+			}
+			western_morocco_area = {
+				add_core = MOR
+			}
+			every_province = {
+				remove_core = TLC
+			}
+			349 = {
+				add_core = TLC
+			}
+			algiers_area = {
+				add_core = TLC
+			}
+			2463 = {
+				add_core = TLC
+			}
+			barbary_coast_area = {
+				add_core = TLC
+			}
+			FEZ = {
+				grant_independence = yes
+				release = MOR
+			}
+			MOR = {
+				change_government = monarchy
+				add_government_reform = barbary_sultanate_reform
+				add_treasury = 100
+				add_manpower = 5
+				NYDD_country_start_effect = yes
+				DD_MOR_ruler = yes
+				declare_war_with_cb = {
+					casus_belli = cb_independence_war
+					who = FEZ
+				}
+				set_ruler_flag = DD_MOR_1_ruler_flag
+				set_capital = 342
+				capital_scope = {
+					infantry = MOR
+					infantry = MOR
+					infantry = MOR
+					infantry = MOR
+					if = {
+						limit = {
+							has_fort_building_trigger = no
+						}
+						add_building = fort_15th
+					}
+				}
+
+			}
+			random_owned_province = {
+				limit = {
+					culture = algerian
+				}
+				add_core = TLC
+				spawn_rebels = {
+					size = 2
+					type = nationalist_rebels
+				}
+			}
+			ALG = {
+				grant_independence = yes
+				release = TLC
+			}
+			TLC = {
+				change_government = monarchy
+				add_government_reform = barbary_sultanate_reform
+				add_treasury = 100
+				add_manpower = 5
+				NYDD_country_start_effect = yes
+				DD_TLC_ruler = yes
+				declare_war_with_cb = {
+					casus_belli = cb_independence_war
+					who = ALG
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_AFR_33a
+		custom_tooltip = DD_AFR_33a_tt
+		remove_country_modifier = DD_AFR_1a_modifier
+	}
+	after = {
+		country_event = {
+			id = DD_AFR.3
+			days = 2
+		}
+		country_event = {
+			id = DD_AFR.4
+			days = 4
+		}
+		country_event = {
+			id = DD_AFR.5
+			days = 15
+		}
+		ALG = {
+			country_event = {
+				id = DD_MOR.4
+				days = 1
+			}
+		}
+		FEZ = {
+			country_event = {
+				id = DD_MOR.4
+				days = 1
+			}
+		}
+		country_event = {
+			id = DD_AFR.8
+			days = 30
+			random = 30
+		}
+		every_country = {
+			limit = {
+				OR = {
+					has_country_flag = TLT
+					has_country_flag = BDH
+					has_country_flag = SEW
+					has_country_flag = GRA
+				}
+			}
+			country_event = {
+				id = DD_ADU.40
+				days = 3
+			}
+		}
+	}
+}
+#3 支援摩洛哥
+country_event = {
+	id = DD_AFR.3
+	title = DD_AFR_3_t
+	desc = DD_AFR_3_d
+	picture = GENERALS_DISCUSSING_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		capital_scope = {
+			OR = {
+				region = maghreb_region
+				region = iberia_region
+			}
+		}
+	}
+	option = {
+		name = DD_AFR_3a
+		custom_tooltip = DD_AFR_3a_tt
+		add_prestige = -10
+	}
+	option = {
+		name = DD_AFR_3b
+		trigger = {
+			ai = no
+		}
+		custom_tooltip = DD_AFR_3b_tt
+		set_country_flag = DD_AFR_support_FEZ_flag
+		adm_power_cost = 100
+		dip_power_cost = 100
+		mil_power_cost = 100
+		join_all_defensive_wars_of = FEZ
+		create_subject = {
+			subject_type = march
+			subject = FEZ
+		}
+	}
+}
+#4 特莱姆森起义
+country_event = {
+	id = DD_AFR.4
+	title = DD_AFR_4_t
+	desc = DD_AFR_4_d
+	picture = GENERALS_DISCUSSING_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_AFR_4a
+		custom_tooltip = DD_AFR_3a_tt
+		add_prestige = -10
+	}
+	option = {
+		name = DD_AFR_4b
+		trigger = {
+			ai = no
+		}
+		custom_tooltip = DD_AFR_3b_tt
+		set_country_flag = DD_AFR_support_ALG_flag
+		adm_power_cost = 100
+		dip_power_cost = 100
+		mil_power_cost = 100
+		join_all_defensive_wars_of = ALG
+		create_subject = {
+			subject_type = march
+			subject = ALG
+		}
+	}
+}
+#5 忤逆行军
+country_event = {
+	id = DD_AFR.5
+	title = DD_AFR_5_t
+	desc = DD_AFR_5_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		capital_scope = {
+			region = maghreb_region
+		}
+	}
+	immediate = {
+		hidden_effect = {
+			356 = {
+				remove_province_modifier = DD_AFR_GEN_trade_port_modifier
+			}
+			XLN = {
+				add_treasury = 200
+				capital_scope = {
+					build_to_forcelimit = {
+						infantry = 1
+					}
+					create_units_of_type_in_province = {
+						amount = 2
+						unit_type = hussars_cavalry
+						who = XLN
+					}
+				}
+				declare_war_with_cb = {
+					casus_belli = cb_independence_war
+					who = ROOT
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_AFR_5a
+		custom_tooltip = DD_AFR_5a_tt
+	}
+}
+#6 请求圣战
+country_event = {
+	id = DD_AFR.6
+	title = DD_AFR_6_t
+	desc = DD_AFR_6_d
+	picture = POPE_PREACHING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_AFR_6a
+		custom_tooltip = DD_AFR_6a_tt
+		PAP = {
+			country_event = {
+				id = DD_AFR.40
+				days = 3
+				random = 4
+			}
+		}
+		hidden_effect = {
+			set_variable = {
+				which = afr_money
+				value = 0
+			}
+			set_variable = {
+				which = afr_manpower
+				value = 0
+			}
+		}
+	}
+}
+#7 阿非利加十字军
+country_event = {
+	id = DD_AFR.7
+	title = DD_AFR_7_t
+	desc = DD_AFR_7_d
+	picture = PAY_POPE_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			multiply_variable = {
+				which = afr_manpower
+				value = 1000
+			}
+			multiply_variable = {
+				which = afr_money
+				value = 50
+			}
+		}
+	}
+	option = {
+		name = DD_AFR_7a
+		custom_tooltip = DD_AFR_7a_tt
+		add_yearly_manpower = 5
+		add_country_modifier = {
+			name = DD_AFR_7a_modifier
+			duration = 3650
+		}
+	}
+}
+#决议，摆脱热那亚掌控
+#8 热那亚协议
+country_event = {
+	id = DD_AFR.8
+	title = DD_AFR_8_t
+	desc = DD_AFR_8_d
+	picture = BURGHER_ESTATE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_AFR_8a
+		custom_tooltip = DD_AFR_8a_tt
+		add_treasury = 500
+		add_manpower = 10
+		add_country_modifier = {
+			name = DD_AFR_8a_modifier
+			duration = -1
+		}
+		capital_scope = {
+			add_trade_modifier = {
+				who = GEN
+				duration = -1
+				power = 50
+				key = DD_AFR_8a_modifier
+			}
+		}
+		add_loan = {
+			duration = 5
+			fixed_interest = 0.1
+			interest_modifier = -0.9
+		}
+		add_loan = {
+			duration = 5
+			fixed_interest = 0.1
+			interest_modifier = -0.9
+		}
+		add_loan = {
+			duration = 5
+			fixed_interest = 0.1
+			interest_modifier = -0.9
+		}
+		add_loan = {
+			duration = 5
+			fixed_interest = 0.1
+			interest_modifier = -0.9
+		}
+		add_loan = {
+			duration = 5
+			fixed_interest = 0.1
+			interest_modifier = -0.9
+		}
+		add_loan = {
+			duration = 5
+			fixed_interest = 0.1
+			interest_modifier = -0.9
+		}
+		add_loan = {
+			duration = 5
+			fixed_interest = 0.1
+			interest_modifier = -0.9
+		}
+		add_loan = {
+			duration = 5
+			fixed_interest = 0.1
+			interest_modifier = -0.9
+		}
+		add_loan = {
+			duration = 5
+			fixed_interest = 0.1
+			interest_modifier = -0.9
+		}
+		add_loan = {
+			duration = 5
+			fixed_interest = 0.1
+			interest_modifier = -0.9
+		}
+	}
+	option = {
+		name = DD_AFR_8b
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+		add_country_modifier = {
+			name = DD_AFR_8b_modifier
+			duration = 1825
+		}
+	}
+}
+#9 菲斯沦陷
+country_event = {
+	id = DD_AFR.9
+	title = DD_AFR_9_t
+	desc = DD_AFR_9_d
+	picture = SIEGE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_AFR_9a
+		tooltip = {
+			MOR = {
+				inherit = FEZ
+			}
+		}
+	}
+}
+#10 阿尔及尔陷落
+country_event = {
+	id = DD_AFR.10
+	title = DD_AFR_10_t
+	desc = DD_AFR_10_d
+	picture = SIEGE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_AFR_10a
+		tooltip = {
+			TLC = {
+				inherit = ALG
+			}
+		}
+	}
+}
+#11 雨落如狂
+country_event = {
+	id = DD_AFR.11
+	title = DD_AFR_11_t
+	desc = DD_AFR_11_d
+	picture = COUNTRY_COLLAPSE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_AFR_11a
+		DD_AFR_11a = yes
+		if = {
+			limit = {
+				has_heir = yes
+			}
+			kill_heir = {
+				allow_new_heir = no
+			}
+		}
+		custom_tooltip = " "
+		change_government = monarchy
+		add_government_reform = NYDD_AFR_regency_reform
+		custom_tooltip = " "
+		add_ruler_modifier = {
+			name = DD_AFR_11a_modifier
+		}
+		create_general = {
+			tradition = 75
+		}
+	}
+	after = {
+		country_event = {
+			id = DD_AFR.12
+			days = 45
+			random = 45
+		}
+	}
+}
+#12 白鸦
+country_event = {
+	id = DD_AFR.12
+	title = DD_AFR_12_t
+	desc = DD_AFR_12_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_AFR_12a
+		DD_AFR_12a = yes
+		custom_tooltip = DD_AFR_12a_tt
+		hidden_effect = {
+			add_ruler_personality = inspiring_leader_personality
+			add_ruler_personality = DD_last_knight_personality
+		}
+		remove_heir = {
+		}
+		add_ruler_modifier = {
+			name = DD_AFR_12a_modifier
+		}
+		add_manpower = 5
+	}
+	after = {
+		country_event = {
+			id = DD_AFR.53
+			days = 30
+			random = 30
+		}
+		country_event = {
+			id = DD_AFR.35
+			days = 90
+			random = 90
+		}
+		if = {
+			limit = {
+				exists = ALG
+			}
+			ALG = {
+				country_event = {
+					id = DD_ALG.2
+					days = 15
+					random = 15
+				}
+			}
+		}
+	}
+}
+#13 最后的骑士
+country_event = {
+	id = DD_AFR.13
+	title = DD_AFR_13_t
+	desc = DD_AFR_13_d
+	picture = TOURNAMENT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_AFR_13a
+		add_country_modifier = {
+			name = DD_AFR_13a_modifier
+			duration = 9125
+		}
+		add_country_modifier = {
+			name = DD_AFR_13a_modifier2
+			duration = 9125
+		}
+	}
+}
+#14 尘归尘
+country_event = {
+	id = DD_AFR.14
+	title = DD_AFR_14_t
+	desc = DD_AFR_14_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			set_country_flag = DD_cant_not_sent_peace_flag
+		}
+	}
+	after = {
+		clr_country_flag = DD_cant_not_sent_peace_flag
+	}
+
+	option = {
+		name = DD_AFR_14a
+		inherit = XLN
+		add_stability = 1
+		add_country_modifier = {
+			name = DD_AFR_14a_modifier
+			duration = 9125
+		}
+	}
+}
+#15 赤空之上
+country_event = {
+	id = DD_AFR.15
+	title = DD_AFR_15_t
+	desc = DD_AFR_15_d
+	picture = REFORM_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_AFR_15a
+		remove_country_modifier = DD_AFR_2a_modifier
+		add_country_modifier = {
+			name = DD_AFR_15a_modifier
+			duration = 9125
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_reform = NYDD_AFR_new_kindom_reform
+				}
+			}
+			change_government = monarchy
+			add_government_reform = NYDD_AFR_new_kindom_reform
+			add_government_power = {
+				mechanic_type = DD_AFR_holy_war_mechanic
+				power_type = DD_AFR_holy_war_power
+				value = 80
+			}
+		}
+	}
+	after = {
+		country_event = {
+			id = DD_AFR.17
+			days = 30
+			random = 60
+		}
+	}
+}
+#16 再展翼翅
+country_event = {
+	id = DD_AFR.16
+	title = DD_AFR_16_t
+	desc = DD_AFR_16_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_AFR_16a
+		remove_country_modifier = DD_AFR_1a_modifier3
+		add_country_modifier = {
+			name = DD_AFR_16a_modifier
+			duration = 3650
+		}
+		add_country_modifier = {
+			name = DD_AFR_16a_modifier2
+			duration = -1
+		}
+	}
+}
+#17 信仰之间
+country_event = {
+	id = DD_AFR.17
+	title = DD_AFR_17_t
+	desc = DD_AFR_17_d
+	picture = RELIGION_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_AFR_17a
+		custom_tooltip = DD_AFR_17a_tt
+		add_country_modifier = {
+			name = DD_AFR_17a_modifier
+			duration = -1
+		}
+	}
+	option = {
+		name = DD_AFR_17b
+		custom_tooltip = DD_AFR_17b_tt
+		add_country_modifier = {
+			name = DD_AFR_17b_modifier
+			duration = -1
+		}
+		add_accepted_culture_or_dip_power = {
+			culture = moroccan
+			value = 100
+		}
+		add_accepted_culture_or_dip_power = {
+			culture = berber
+			value = 100
+		}
+	}
+}
+#18 王国改革
+country_event = {
+	id = DD_AFR.18
+	title = DD_AFR_18_t
+	desc = DD_AFR_18_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_AFR_18a
+		add_corruption = -2
+		remove_country_modifier = DD_AFR_1a_modifier2
+		add_country_modifier = {
+			name = DD_AFR_18a_modifier
+			duration = 9125
+		}
+	}
+	option = {
+		name = DD_AFR_18b
+		add_corruption = 2
+		remove_country_modifier = DD_AFR_1a_modifier2
+		add_country_modifier = {
+			name = DD_AFR_18b_modifier
+			duration = 9125
+		}
+	}
+}
+#19 最后一舞
+country_event = {
+	id = DD_AFR.19
+	title = DD_AFR_19_t
+	desc = DD_AFR_19_d
+	picture = DEATH_OF_HEIR_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = DD_AFR_19a
+		if = {
+			limit = {
+				NOT = {
+					has_reform = NYDD_AFR_new_kindom_reform
+				}
+			}
+			change_government = monarchy
+			add_government_reform = NYDD_AFR_new_kindom_reform
+			add_government_power = {
+				mechanic_type = DD_AFR_holy_war_mechanic
+				power_type = DD_AFR_holy_war_power
+				value = 90
+			}
+		}
+		#DD_AFR_19a = yes
+	}
+}
+#_20 死灰复燃（第三次穆斯林大起义）
+country_event = {
+	id = DD_AFR.20
+	title = DD_AFR_20_t
+	desc = DD_AFR_20_d
+	picture = RELIGIOUS_CONVERSION_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			set_country_flag = DD_AFR_3rd_rebel_happen_flag
+			add_stability = -3
+			random_owned_area = {
+				limit = {
+					OR = {
+						area = western_morocco_area
+						area = southern_morocco_area
+						area = marrekesh_area
+						area = northern_morocco_area
+						area = sus_area
+					}
+				}
+				change_religion = sunni
+				change_culture = moroccan
+				nationalist_rebels = 3
+				#sunni_rebels = 3
+			}
+			random_owned_area = {
+				limit = {
+					OR = {
+						area = algiers_area
+						area = barbary_coast_area
+						area = tafilalt_area
+						area = hautes_plaines_area
+						area = north_saharan_area
+					}
+				}
+				change_religion = sunni
+				change_culture = moroccan
+				nationalist_rebels = 3
+				#sunni_rebels = 3
+			}
+		}
+	}
+	option = {
+		name = DD_AFR_20a
+		tooltip = {
+			add_stability = -3
+		}
+
+	}
+}
+#_21 复仇者
+country_event = {
+	id = DD_AFR.21
+	title = DD_AFR_21_t
+	desc = DD_AFR_21_d
+	picture = SWORD_OF_OSMAN_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		any_owned_province = {
+			culture = moroccan
+		}
+	}
+	option = {
+		name = DD_AFR_21a
+		random_owned_area = {
+			limit = {
+				culture = moroccan
+			}
+			spawn_rebels = {
+				size = 2
+				type = nationalist_rebels
+				friend = MOR
+				separatists_target = MOR
+			}
+		}
+	}
+}
+#_22 流浪者
+country_event = {
+	id = DD_AFR.22
+	title = DD_AFR_22_t
+	desc = DD_AFR_22_d
+	picture = COMET_SIGHTED_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		any_owned_province = {
+			OR = {
+				area = upper_andalucia_area
+				area = lower_andalucia_area
+			}
+		}
+	}
+	option = {
+		name = DD_AFR_22a
+		random_owned_area = {
+			limit = {
+				OR = {
+					area = upper_andalucia_area
+					area = lower_andalucia_area
+				}
+			}
+			spawn_rebels = {
+				size = 2
+				type = nationalist_rebels
+				friend = ADU
+				separatists_target = ADU
+			}
+		}
+	}
+}
+#_23 抗争者
+country_event = {
+	id = DD_AFR.23
+	title = DD_AFR_23_t
+	desc = DD_AFR_23_d
+	picture = BIG_ARABIAN_CITY_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		any_owned_province = {
+			culture = al_misr_arabic
+		}
+	}
+	option = {
+		name = DD_AFR_23a
+		random_owned_area = {
+			limit = {
+				culture = al_misr_arabic
+			}
+			spawn_rebels = {
+				size = 2
+				type = nationalist_rebels
+				friend = HSN
+				separatists_target = HSN
+			}
+		}
+		if = {
+			limit = {
+				any_owned_province = {
+					culture = al_suryah_arabic
+				}
+			}
+			random_owned_province = {
+				limit = {
+					culture = al_suryah_arabic
+				}
+				spawn_rebels = {
+					size = 2
+					type = nationalist_rebels
+					friend = SYR
+					separatists_target = SYR
+				}
+			}
+		}
+		if = {
+			limit = {
+				any_owned_province = {
+					region = arabia_region
+				}
+			}
+			random_owned_province = {
+				limit = {
+					region = arabia_region
+				}
+				spawn_rebels = {
+					size = 2
+					type = nationalist_rebels
+					friend = ARB
+					separatists_target = ARB
+				}
+			}
+		}
+	}
+}
+#_24 擂鼓暂息
+country_event = {
+	id = DD_AFR.24
+	title = DD_AFR_24_t
+	desc = DD_AFR_24_d
+	picture = RELIGIOUS_WARS_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			set_country_flag = DD_AFR_3rd_rebel_end_flag
+		}
+	}
+	option = {
+		name = DD_AFR_24a
+		#remove_country_modifier = DD_AFR_20a_modifier
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = DD_AFR_unlock_plantation_gui
+				}
+			}
+			custom_tooltip = DD_AFR_24a_tt
+			set_country_flag = DD_AFR_unlock_plantation_gui
+			tooltip = {
+				add_province_modifier = {
+					name = DD_AFR_plantation_modifier
+					duration = -1
+				}
+			}
+		}
+		else = {
+			add_stability_or_adm_power = yes
+		}
+		add_stability_or_adm_power = yes
+	}
+}
+#_25 圣雅各之路
+country_event = {
+	id = DD_AFR.25
+	title = DD_AFR_25_t
+	desc = DD_AFR_25_d
+	picture = BATTLE_VISTULA_LAGOON_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_AFR_25a
+		add_country_modifier = {
+			name = DD_AFR_25a_modifier
+			duration = 9125
+		}
+		if = {
+			limit = {
+				any_country = {
+					capital_scope = {
+						region = iberia_region
+					}
+					religion_group = muslim
+				}
+			}
+			every_country = {
+				limit = {
+					capital_scope = {
+						region = iberia_region
+					}
+					religion_group = muslim
+				}
+				reverse_add_casus_belli = {
+					type = cb_crusade_pheasants
+					target = ROOT
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_country_modifier = NYDD_AFR_prepare_conquest_modifier
+			}
+			custom_tooltip = " "
+			custom_tooltip = NYDD_AFR_prepare_conquest_tt_has
+			custom_tooltip = DD_AFR_25a_tt
+			lower_andalucia_area = {
+				add_nationalism = 10
+			}
+			upper_andalucia_area = {
+				add_nationalism = 10
+			}
+			hidden_effect = {
+				extend_country_modifier = {
+					name = NYDD_AFR_prepare_conquest_modifier
+					duration = 1825
+				}
+			}
+
+		}
+	}
+}
+#_26 摩尔人的命运
+country_event = {
+	id = DD_AFR.26
+	title = DD_AFR_26_t
+	desc = DD_AFR_26_d
+	picture = CONQUEST_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_AFR_26a
+		add_government_power = {
+			mechanic_type = DD_AFR_holy_war_mechanic
+			power_type = DD_AFR_holy_war_power
+			value = 10
+		}
+		add_country_modifier = {
+			name = DD_AFR_26a_modifier2
+			duration = 9125
+		}
+		custom_tooltip = DD_AFR_26a_tt
+		iberia_region = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+				NOT = {
+					religion = ROOT
+				}
+			}
+			add_province_modifier = {
+				name = DD_AFR_26a_modifier
+				duration = -1
+			}
+		}
+	}
+	option = {
+		name = DD_AFR_26b
+		add_government_power = {
+			mechanic_type = DD_AFR_holy_war_mechanic
+			power_type = DD_AFR_holy_war_power
+			value = -10
+		}
+		add_country_modifier = {
+			name = DD_AFR_26b_modifier2
+			duration = 9125
+		}
+		custom_tooltip = DD_AFR_26a_tt
+		iberia_region = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+				NOT = {
+					religion = ROOT
+				}
+			}
+			add_province_modifier = {
+				name = DD_AFR_26b_modifier
+				duration = -1
+			}
+		}
+	}
+}
+#_27 黑矿
+country_event = {
+	id = DD_AFR.27
+	title = DD_AFR_27_t
+	desc = DD_AFR_27_d
+	picture = TRADE_GOODS_PLANTATION_GOODS_IN_WAREHOUSE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_AFR_27a
+		add_years_of_income = 2
+		custom_tooltip = DD_AFR_27a_tt
+		hidden_effect = {
+			for = {
+				amount = 10
+				effect = "
+				random_owned_province = {
+					limit = {
+						OR = {
+							region = sahel_region
+							region = niger_region
+						}
+						OR = {
+							trade_goods = grain
+							trade_goods = cotton
+						}
+					}
+					change_trade_goods = slaves
+				}
+				"
+			}
+			every_owned_province = {
+				limit = {
+					trade_goods = slaves
+				}
+				add_province_modifier = {
+					name = DD_AFR_27a_modifier
+					duration = 9125
+				}
+			}
+		}
+		tooltip = {
+			add_province_modifier = {
+				name = DD_AFR_27a_modifier
+				duration = 9125
+			}
+		}
+		guinea_region = {
+			add_permanent_claim = ROOT
+		}
+	}
+}
+#_28 征服征服者之城
+country_event = {
+	id = DD_AFR.28
+	title = DD_AFR_28_t
+	desc = DD_AFR_28_d
+	picture = BIG_ARABIAN_CITY_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			set_country_flag = DD_cant_not_sent_peace_flag
+		}
+	}
+	after = {
+		clr_country_flag = DD_cant_not_sent_peace_flag
+	}
+	option = {
+		name = DD_AFR_28a
+		361 = {
+			if = {
+				limit = {
+					NOT = {
+						owned_by = ROOT
+					}
+				}
+				cede_province = ROOT
+			}
+			add_province_modifier = {
+				name = DD_AFR_28a_modifier
+				duration = -1
+			}
+		}
+		arabia_region = {
+			add_permanent_claim = ROOT
+		}
+		custom_tooltip = " "
+		if = {
+			limit = {
+				has_country_modifier = NYDD_AFR_prepare_conquest_modifier
+			}
+			custom_tooltip = NYDD_AFR_prepare_conquest_tt_has
+			egypt_region = {
+				limit = {
+					controller = {
+						war_with = ROOT
+					}
+				}
+				change_controller = ROOT
+				add_province_modifier = {
+					name = DD_AFR_28a_modifier2
+					duration = 3650
+				}
+			}
+		}
+
+	}
+}
+#_29 圣墓守护者
+country_event = {
+	id = DD_AFR.29
+	title = DD_AFR_29_t
+	desc = DD_AFR_29_d
+	picture = JERUSALEM_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_AFR_29a
+		379 = {
+			add_province_modifier = {
+				name = DD_AFR_29a_modifier
+				duration = -1
+			}
+		}
+		mashriq_region = {
+			add_permanent_claim = ROOT
+		}
+		palestine_area = {
+			add_core = ROOT
+		}
+	}
+}
+#_30 克尔白之难
+country_event = {
+	id = DD_AFR.30
+	title = DD_AFR_30_t
+	desc = DD_AFR_30_d
+	picture = BIG_ARABIAN_CITY_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_AFR_30a
+		add_treasury = 5000
+		385 = {
+			add_devastation = 50
+			destroy_great_project = {
+				type = kaaba
+			}
+		}
+		custom_tooltip = " "
+		custom_tooltip = DD_AFR_30a_tt
+		hidden_effect = {
+			every_country = {
+				limit = {
+					religion_group = muslim
+				}
+				add_opinion = {
+					who = ROOT
+					modifier = opinion_modifier_destroy_kaaba
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_AFR_30b
+		custom_tooltip = DD_AFR_30b_tt
+		set_country_flag = allow_great_project_kaaba_flag
+
+	}
+	option = {
+		name = DD_AFR_30c
+		#highlight = yes
+		trigger = {
+			OR = {
+				has_country_modifier = NYDD_AFR_prepare_conquest_modifier
+				has_country_flag = DD_ASU_CAS_path_flag
+			}
+		}
+		#custom_tooltip = DD_AFR_30c_tt
+		set_country_flag = DD_build_mecca_church_flag
+		385 = {
+			spawn_rebels = {
+				size = 5
+				type = sunni_rebels
+			}
+			destroy_great_project = {
+				type = kaaba
+			}
+		}
+		385 = {
+			add_devastation = 100
+			add_base_manpower = -2
+			add_base_production = -2
+			add_base_tax = -2
+			add_great_project = {
+				type = DD_mecca_church
+				instant = yes
+			}
+		}
+		custom_tooltip = " "
+		custom_tooltip = DD_AFR_30a_tt
+		hidden_effect = {
+			every_country = {
+				limit = {
+					religion_group = muslim
+				}
+				add_opinion = {
+					who = ROOT
+					modifier = opinion_modifier_destroy_kaaba
+				}
+			}
+		}
+	}
+}
+#_31 十字军之王
+country_event = {
+	id = DD_AFR.31
+	title = DD_AFR_31_t
+	desc = DD_AFR_31_d
+	picture = NOBLE_ESTATE_DEMANDS_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_AFR_31a
+		custom_tooltip = DD_AFR_31a_tt
+		add_country_modifier = {
+			name = DD_AFR_31a_modifier
+			duration = -1
+		}
+		anatolia_region = {
+			add_permanent_claim = ROOT
+		}
+		NYDD_subject_cb_effect = {
+			TAG = RUM
+			MONTH = 300
+		}
+	}
+}
+#_32 白鸦之愿
+country_event = {
+	id = DD_AFR.32
+	title = DD_AFR_32_t
+	desc = DD_AFR_32_d
+	picture = RELIGIOUS_WARS_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_AFR_32a
+		#custom_tooltip = DD_AFR_32a_tt
+		add_country_modifier = {
+			name = DD_AFR_32a_modifier
+			duration = -1
+		}
+	}
+}
+#_34 北非同胞
+country_event = {
+	id = DD_AFR.34
+	title = DD_AFR_34_t
+	desc = DD_AFR_34_d
+	picture = CULTURE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_AFR_34a
+		add_accepted_culture_or_dip_power = {
+			culture = maolitaniya_culture
+			free = yes
+		}
+	}
+	option = {
+		name = DD_AFR_34b
+		remove_accepted_culture = maolitaniya_culture
+
+		if = {
+			limit = {
+				any_owned_province = {
+					culture = maolitaniya_culture
+				}
+			}
+			dip_power_cost = 50
+			every_owned_province = {
+				limit = {
+					culture = maolitaniya_culture
+				}
+				change_culture = ROOT
+			}
+		}
+		else = {
+			dip_power_cost = -100
+		}
+
+	}
+}
+#_35 理想之王
+country_event = {
+	id = DD_AFR.35
+	title = DD_AFR_35_t
+	desc = DD_AFR_35_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		has_country_modifier = DD_AFR_12a_modifier
+	}
+	option = {
+		name = DD_AFR_35a
+		add_legitimacy = 10
+		change_dip = 1
+	}
+}
+#_36 恶之花
+country_event = {
+	id = DD_AFR.36
+	title = DD_AFR_36_t
+	desc = DD_AFR_36_d
+	picture = BAD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		NOT = {
+			exists = ALG
+		}
+		NOT = {
+			exists = FEZ
+		}
+		XLN = {
+			is_subject = no
+			is_at_war = no
+		}
+		NOT = {
+			num_of_owned_provinces_with = {
+				value = 10
+			}
+		}
+	}
+	option = {
+		name = DD_AFR_36a
+		add_ruler_modifier = {
+			name = DD_AFR_36a_modifier
+			duration = -1
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = DD_AFR_unlock_plantation_gui
+				}
+			}
+			custom_tooltip = DD_AFR_24a_tt
+			set_country_flag = DD_AFR_unlock_plantation_gui
+			tooltip = {
+				add_province_modifier = {
+					name = DD_AFR_plantation_modifier
+					duration = -1
+				}
+			}
+		}
+		change_ruler_stat = {
+			amount = 1
+			type = mil
+		}
+	}
+}
+#_37 圣十字架之地
+country_event = {
+	id = DD_AFR.37
+	title = DD_AFR_37_t
+	desc = DD_AFR_37_d
+	picture = COLONIZATION_eventPicture
+
+	is_triggered_only = yes
+	after = {
+		HCR = {
+			change_primary_culture = ROOT
+			change_government = theocracy
+			unlock_government_reform = {
+				government_reform = militarized_crusader_order_reform
+			}
+			add_government_reform = militarized_crusader_order_reform
+			add_government_reform = mission_to_civilize_reform
+		}
+	}
+	option = {
+		name = DD_AFR_37a
+		if = {
+			limit = {
+				any_subject_country = {
+					is_colonial_nation = yes
+					capital_scope = {
+						region = brazil_region
+					}
+				}
+			}
+			random_subject_country = {
+				limit = {
+					is_colonial_nation = yes
+					capital_scope = {
+						region = brazil_region
+					}
+				}
+				change_tag = HCR
+				hidden_effect = {
+					swap_free_idea_group = yes
+					swap_non_generic_missions = yes
+				}
+			}
+		}
+		else = {
+			hidden_effect = {
+				brazil_region = {
+					limit = {
+						owned_by = ROOT
+					}
+					add_core = HCR
+				}
+			}
+			release = HCR
+			create_subject = {
+				subject_type = crown_colony
+				subject = HCR
+			}
+			hidden_effect = {
+				HCR = {
+					change_religion = ROOT
+				}
+			}
+		}
+
+	}
+	option = {
+		name = DD_AFR_37b
+		trigger = {
+			ai = no
+		}
+		if = {
+			limit = {
+				any_subject_country = {
+					is_colonial_nation = yes
+					capital_scope = {
+						region = brazil_region
+					}
+				}
+			}
+			random_subject_country = {
+				limit = {
+					is_colonial_nation = yes
+					capital_scope = {
+						region = brazil_region
+					}
+				}
+				change_tag = HCR
+				hidden_effect = {
+					swap_free_idea_group = yes
+					swap_non_generic_missions = yes
+				}
+			}
+		}
+		else = {
+			hidden_effect = {
+				brazil_region = {
+					limit = {
+						owned_by = ROOT
+					}
+					add_core = HCR
+				}
+			}
+			release = HCR
+			create_subject = {
+				subject_type = crown_colony
+				subject = HCR
+			}
+		}
+		switch_tag = HCR
+	}
+	option = {
+		name = DD_AFR_37c
+		trigger = {
+			ai = no
+		}
+		if = {
+			limit = {
+				any_subject_country = {
+					is_colonial_nation = yes
+					capital_scope = {
+						region = brazil_region
+					}
+				}
+			}
+			random_subject_country = {
+				limit = {
+					is_colonial_nation = yes
+					capital_scope = {
+						region = brazil_region
+					}
+				}
+				change_tag = HCR
+				hidden_effect = {
+					swap_free_idea_group = yes
+					swap_non_generic_missions = yes
+
+				}
+				grant_independence = yes
+			}
+		}
+		else = {
+			hidden_effect = {
+				brazil_region = {
+					limit = {
+						owned_by = ROOT
+					}
+					add_core = HCR
+				}
+			}
+			release = HCR
+			# create_subject = {
+			# 	subject_type = crown_colony
+			# 	subject = HCR
+			# }
+		}
+		hidden_effect = {
+			HCR = {
+				change_country_color = {
+					country = RIG
+				}
+			}
+			hidden_effect = {
+				HCR = {
+					change_religion = ROOT
+				}
+			}
+		}
+		switch_tag = HCR
+	}
+}
+#_38 新的一天，新的工作
+country_event = {
+	id = DD_AFR.38
+	title = DD_AFR_38_t
+	desc = DD_AFR_38_d
+	picture = CITY_VIEW_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+	major = yes
+	immediate = {
+		hidden_effect = {
+			set_country_flag = DD_AFR_2nd_rebel_end_flag
+		}
+	}
+	option = {
+		name = DD_AFR_38a
+		add_stability_or_adm_power = yes
+
+		custom_tooltip = " "
+		maghreb_region = {
+			add_permanent_claim = ROOT
+		}
+		if = {
+			limit = {
+				exists = FEZ
+				FEZ = {
+					is_subject = no
+				}
+			}
+			add_casus_belli = {
+				type = cb_vassalize_mission
+				target = FEZ
+				months = 240
+			}
+		}
+		if = {
+			limit = {
+				exists = ALG
+				ALG = {
+					is_subject = no
+				}
+			}
+			add_casus_belli = {
+				type = cb_vassalize_mission
+				target = ALG
+				months = 240
+			}
+		}
+	}
+}
+#_39 西非的财富
+country_event = {
+	id = DD_AFR.39
+	title = DD_AFR_39_t
+	desc = DD_AFR_39_d
+	picture = TRADE_GOODS_METALS_AND_MINING_EQUIPENT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_AFR_39a
+		add_years_of_income = 1
+		add_country_modifier = {
+			name = DD_AFR_39a_modifier
+			duration = -1
+		}
+		sahel_region = {
+			limit = {
+				owned_by = ROOT
+			}
+			add_nationalism = -10
+		}
+		niger_region = {
+			limit = {
+				owned_by = ROOT
+			}
+			add_nationalism = -10
+		}
+		guinea_region = {
+			limit = {
+				owned_by = ROOT
+			}
+			add_nationalism = -10
+		}
+	}
+}
+#_40 阿非利加请求十字军支援
+country_event = {
+	id = DD_AFR.40
+	title = DD_AFR_40_t
+	desc = DD_AFR_40_d
+	picture = PAY_POPE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_AFR_40a
+		every_country = {
+			limit = {
+				religion = ROOT
+				NOT = {
+					tag = AFR
+				}
+				capital_scope = {
+					continent = europe
+				}
+				total_development = 100
+			}
+			country_event = {
+				id = DD_AFR.41
+			}
+		}
+		AFR = {
+			country_event = {
+				id = DD_AFR.7
+				days = 2
+			}
+		}
+	}
+}
+#_41 援助阿非利加？
+country_event = {
+	id = DD_AFR.41
+	title = DD_AFR_41_t
+	desc = DD_AFR_41_d
+	picture = PAY_POPE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_AFR_41a
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 2
+				treasury = 100
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					is_rival = AFR
+					AFR = {
+						is_rival = ROOT
+					}
+					NOT = {
+						has_opinion = {
+							who = AFR
+							value = -25
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				has_idea_group = religious_ideas
+			}
+			modifier = {
+				factor = 2
+				ruler_has_personality = zealot_personality
+			}
+			modifier = {
+				factor = 2
+				has_opinion = {
+					who = AFR
+					value = 50
+				}
+			}
+		}
+		add_manpower = -2
+		AFR = {
+			add_manpower = 2
+			hidden_effect = {
+				change_variable = {
+					which = afr_manpower
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_AFR_41b
+		trigger = {
+			manpower = 2
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 2
+				manpower = 10
+			}
+			modifier = {
+				factor = 2
+				has_idea_group = religious_ideas
+			}
+			modifier = {
+				factor = 2
+				ruler_has_personality = zealot_personality
+			}
+			modifier = {
+				factor = 2
+				has_opinion = {
+					who = AFR
+					value = 50
+				}
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					is_rival = AFR
+					AFR = {
+						is_rival = ROOT
+					}
+					NOT = {
+						has_opinion = {
+							who = AFR
+							value = -25
+						}
+					}
+				}
+			}
+		}
+
+		add_treasury = -50
+		AFR = {
+			add_treasury = 50
+			hidden_effect = {
+				change_variable = {
+					which = afr_money
+					value = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_AFR_41c
+		ai_chance = {
+			factor = 1
+		}
+		add_prestige = -1
+	}
+}
+#_42 黄金王座
+country_event = {
+	id = DD_AFR.42
+	title = DD_AFR_42_t
+	desc = DD_AFR_42_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_AFR_42a
+		add_prestige_or_monarch_power = {
+			amount = 200
+		}
+		capital_scope = {
+			add_province_modifier = {
+				name = NYDD_AFR_golden_crown_modifier
+				duration = -1
+			}
+		}
+	}
+}
+#_43 焚心以火
+country_event = {
+	id = DD_AFR.43
+	title = DD_AFR_43_t
+	desc = DD_AFR_43_d
+	picture = FALUN_COPPER_MINE_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	fire_only_once = yes
+	trigger = {
+		tag = AFR
+		NOT = {
+			has_country_flag = DD_AFR_2nd_rebel_end_flag
+		}
+		OR = {
+			has_country_flag = allow_DD_AFR_43
+			AND = {
+				tunisia_area = {
+					type = all
+					NOT = {
+						controlled_by = ROOT
+					}
+				}
+				northern_morocco_area = {
+					owned_by = ROOT
+				}
+				northern_morocco_area = {
+					type = all
+					OR = {
+						NOT = {
+							owned_by = ROOT
+						}
+						controlled_by = REB
+					}
+				}
+				barbary_coast_area = {
+					owned_by = ROOT
+				}
+				barbary_coast_area = {
+					type = all
+					OR = {
+						NOT = {
+							owned_by = ROOT
+						}
+						controlled_by = REB
+					}
+				}
+				4562 = {
+					OR = {
+						NOT = {
+							owned_by = ROOT
+						}
+						controlled_by = REB
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_AFR_43a
+		add_prestige = -10
+		northern_morocco_area = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			add_core = MOR
+			if = {
+				limit = {
+					exists = MOR
+				}
+				cede_province = MOR
+			}
+			else = {
+				ROOT = {
+					release = MOR
+				}
+			}
+		}
+		barbary_coast_area = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			add_core = TLC
+			if = {
+				limit = {
+					exists = TLC
+				}
+				cede_province = TLC
+			}
+			else = {
+				ROOT = {
+					release = TLC
+				}
+			}
+		}
+		4562 = {
+			if = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				add_core = TLC
+				if = {
+					limit = {
+						exists = TLC
+					}
+					cede_province = TLC
+				}
+			}
+		}
+	}
+}
+#_44 伊比利亚骑士团
+country_event = {
+	id = DD_AFR.44
+	title = DD_AFR_44_t
+	desc = DD_AFR_44_d
+	picture = TOURNAMENT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_AFR_44a
+		custom_tooltip = DD_AFR_44a_tt
+
+		hidden_effect = {
+			iberia_region = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				add_core = SP9
+				if = {
+					limit = {
+						NOT = {
+							owned_by = ROOT
+						}
+					}
+					cede_province = ROOT
+				}
+			}
+			release = SP9
+			SP9 = {
+				change_government = theocracy
+				add_government_reform = monastic_order_reform
+			}
+			add_historical_friend = SP9
+			SP9 = {
+				add_historical_friend = ROOT
+				change_religion = ROOT
+			}
+
+		}
+		create_subject = {
+			subject_type = DD_crusader_subject
+			subject = SP9
+		}
+		SP9 = {
+			add_liberty_desire = -100
+			add_country_modifier = {
+				name = DD_AFR_44a_modifier2
+				duration = -1
+			}
+			hidden_effect = {
+				change_primary_culture = castillian
+			}
+		}
+	}
+	option = {
+		name = DD_AFR_44b
+		if = {
+			limit = {
+				has_dlc = "Lions of the North"
+			}
+			add_country_modifier = {
+				name = DD_AFR_44b_modifier
+				duration = -1
+			}
+		}
+		else = {
+			add_country_modifier = {
+				name = DD_AFR_44b_modifier2
+				duration = -1
+			}
+		}
+	}
+}
+#_45 阿非利加的传教士
+country_event = {
+	id = DD_AFR.45
+	title = DD_AFR_45_t
+	desc = DD_AFR_45_d
+	picture = RELIGIOUS_CONVERSION_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		has_mission = NYDD_AFR_kongol_mission
+	}
+	option = {
+		name = DD_AFR_45a
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 4
+				alliance_with = FROM
+			}
+		}
+		trigger = {
+			FROM = {
+				religion_group = christian
+			}
+		}
+		if = {
+			limit = {
+				FROM = {
+					religion_group = christian
+				}
+			}
+			change_religion = FROM
+			capital_scope = {
+				change_religion = FROM
+			}
+		}
+		hidden_effect = {
+			FROM = {
+				country_event = {
+					id = DD_AFR.46
+					days = 1
+					random = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_AFR_45b
+		ai_chance = {
+			factor = 1
+		}
+		add_stability = 1
+		kongo_region = {
+			add_permanent_claim = FROM
+		}
+	}
+}
+#_46 原形毕露
+country_event = {
+	id = DD_AFR.46
+	title = DD_AFR_46_t
+	desc = DD_AFR_46_d
+	picture = SPY_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		FROM = {
+			ai = yes
+		}
+	}
+	option = {
+		name = DD_AFR_46a
+		if = {
+			limit = {
+				NOT = {
+					exists = KON
+				}
+			}
+			FROM = {
+				kill_ruler = yes
+				kill_heir = {
+					allow_new_heir = no
+				}
+				change_tag = KON
+				swap_free_idea_group = yes
+				swap_non_generic_missions = yes
+				hidden_effect = {
+					change_government = theocracy
+					add_government_reform = monastic_order_reform
+					DD_AFR_46a = yes
+				}
+			}
+		}
+		create_subject = {
+			subject_type = DD_crusader_subject
+			subject = FROM
+		}
+	}
+}
+#_47 高扬于圣堂之上
+country_event = {
+	id = DD_AFR.47
+	title = DD_AFR_47_t
+	desc = DD_AFR_47_d
+	picture = FORT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_AFR_47a
+		add_country_modifier = {
+			name = DD_AFR_47a_modifier
+			duration = -1
+		}
+	}
+	option = {
+		name = DD_AFR_47b
+		custom_tooltip = DD_AFR_47b_tt
+		if = {
+			limit = {
+				NOT = {
+					exists = LAT
+				}
+			}
+			hidden_effect = {
+				every_province = {
+					remove_core = LAT
+				}
+				thrace_area = {
+					add_core = LAT
+				}
+			}
+			release = LAT
+			hidden_effect = {
+				LAT = {
+					NYDD_country_start_effect = yes
+					change_religion = ROOT
+				}
+			}
+		}
+		else = {
+			LAT = {
+				define_ruler = {
+					dynasty = ROOT
+				}
+				add_liberty_desire = -50
+			}
+		}
+		LAT = {
+			override_country_name = THR
+		}
+		create_subject = {
+			subject_type = DD_crusader_subject
+			subject = LAT
+		}
+	}
+}
+#_48 陆军改革
+country_event = {
+	id = DD_AFR.48
+	title = DD_AFR_48_t
+	desc = DD_AFR_48_d
+	picture = MILITARISTICALLY_TALENTED_RULER_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_AFR_48a
+		custom_tooltip = DD_AFR_48a_tt
+		add_country_modifier = {
+			name = DD_AFR_48a_modifier
+			duration = -1
+		}
+	}
+	option = {
+		name = DD_AFR_48b
+		custom_tooltip = DD_AFR_48b_tt
+		add_country_modifier = {
+			name = DD_AFR_48b_modifier
+			duration = -1
+		}
+	}
+	option = {
+		name = DD_AFR_48c
+		custom_tooltip = DD_AFR_48c_tt
+		add_country_modifier = {
+			name = DD_AFR_48c_modifier
+			duration = -1
+		}
+	}
+}
+#_49 现代化改革
+country_event = {
+	id = DD_AFR.49
+	title = DD_AFR_49_t
+	desc = DD_AFR_49_d
+	picture = REFORM_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_AFR_49a
+		custom_tooltip = DD_AFR_49a_tt
+		set_country_flag = DD_AFR_finnish_modernize_flag
+		change_innovativeness = 5
+		add_government_power = {
+			mechanic_type = DD_AFR_holy_war_mechanic
+			power_type = DD_AFR_holy_war_power
+			value = -25
+		}
+		custom_tooltip = " "
+		capital_scope = {
+			add_building = university
+		}
+		# freeze_government_power = {
+		# 	mechanic_type = DD_AFR_modern_mechanic
+		# 	power_type = DD_AFR_modern_power
+		# }
+	}
+}
+#_50 曙光
+country_event = {
+	id = DD_AFR.50
+	title = DD_AFR_50_t
+	desc = DD_AFR_50_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_AFR_50a
+		custom_tooltip = DD_AFR_50a_tt
+		add_splendor = 1000
+		DD_extend_golden_age_or_reset = yes
+	}
+}
+#_51 过去已逝
+country_event = {
+	id = DD_AFR.51
+	title = DD_AFR_51_t
+	desc = DD_AFR_51_d
+	picture = VILLAGE_BURNING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_AFR_51a
+		custom_tooltip = DD_AFR_51a_tt
+		add_yearly_manpower = -2
+		capital_scope = {
+			add_devastation = 25
+		}
+		custom_tooltip = " "
+		add_country_modifier = {
+			name = DD_AFR_51a_modifier
+			duration = 3650
+		}
+	}
+}
+#_52 诘问伤口
+country_event = {
+	id = DD_AFR.52
+	title = DD_AFR_52_t
+	desc = DD_AFR_52_d
+	picture = PARLIAMENT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_AFR_52a
+		#custom_tooltip = DD_AFR_52a_tt
+		add_country_modifier = {
+			name = DD_AFR_52a_modifier
+			duration = 3650
+		}
+	}
+}
+#_53 暴徒之悯
+country_event = {
+	id = DD_AFR.53
+	title = DD_AFR_53_t
+	desc = DD_AFR_53_d
+	picture = OVEREXTENSION_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_AFR_53a
+		add_prestige = -10
+	}
+	after = {
+		if = {
+			limit = {
+				exists = FEZ
+			}
+			FEZ = {
+				country_event = {
+					id = DD_FEZ.0
+					days = 7
+					random = 7
+				}
+			}
+		}
+	}
+}
+#_54 血泪之路
+country_event = {
+	id = DD_AFR.54
+	title = DD_AFR_54_t
+	desc = DD_AFR_54_d
+	picture = BORDER_TENSION_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = DD_AFR_54a
+		random_owned_area = {
+			limit = {
+				OR = {
+					area = algiers_area
+					area = hautes_plaines_area
+					area = western_morocco_area
+					area = northern_morocco_area
+					area = southern_morocco_area
+					area = hautes_plaines_area
+				}
+			}
+			add_base_tax = -1
+			add_devastation = 25
+		}
+		random_owned_area = {
+			limit = {
+				OR = {
+					area = algiers_area
+					area = hautes_plaines_area
+					area = western_morocco_area
+					area = northern_morocco_area
+					area = southern_morocco_area
+					area = hautes_plaines_area
+				}
+			}
+			add_base_manpower = -1
+			add_devastation = 25
+		}
+	}
+}
+#_55 凯鲁万圣城被毁
+country_event = {
+	id = DD_AFR.55
+	title = DD_AFR_55_t
+	desc = DD_AFR_55_d
+	picture = VILLAGE_BURNING_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		OR = {
+			religion_group = muslim
+			capital_scope = {
+				region = maghreb_region
+			}
+		}
+	}
+	option = {
+		name = DD_AFR_55a
+		add_country_modifier = {
+			name = DD_AFR_55a_modifier
+			duration = 9125
+		}
+	}
+}
+#_56 阿非利加难民（触发）
+country_event = {
+	id = DD_AFR.56
+	hidden = yes
+	fire_only_once = yes
+	mean_time_to_happen = {
+		days = 1
+	}
+	trigger = {
+		owns = 341
+		religion_group = muslim
+		NOT = {
+			exists = AFR
+		}
+	}
+
+	option = {
+		name = DD_AFR_56a
+		every_province = {
+			limit = {
+				is_core = AFR
+			}
+			remove_core = AFR
+		}
+		every_country = {
+			limit = {
+				religion_group = christian
+				capital_scope = {
+					continent = europe
+				}
+				OR = {
+					culture_group = iberian
+					culture_group = latin
+				}
+			}
+			country_event = {
+				id = DD_AFR.57
+			}
+		}
+	}
+}
+#_57 阿非利加难民
+country_event = {
+	id = DD_AFR.57
+	title = DD_AFR_57_t
+	desc = DD_AFR_57_d
+	picture = BIG_BOOK_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_AFR_57a
+		adm_power_cost = 50
+		dip_power_cost = 50
+		mil_power_cost = 50
+		random_owned_province = {
+			add_base_manpower = 1
+		}
+		add_country_modifier = {
+			name = DD_AFR_57a_modifier
+			duration = 10950
+		}
+	}
+	option = {
+		name = DD_AFR_57b
+		add_prestige = -5
+	}
+}
+#_58 阿非利加提议购买杰尔巴
+country_event = {
+	id = DD_AFR.58
+	title = DD_AFR_58_t
+	desc = DD_AFR_58_d
+	picture = DIPLOMACY_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		OR = {
+			tag = AFR
+		}
+	}
+	immediate = {
+		hidden_effect = {
+			set_variable = {
+				which = temp1
+				value = 0
+			}
+			set_variable = {
+				which = temp2
+				value = 0
+			}
+			export_to_variable = {
+				variable_name = temp2
+				value = monthly_income
+			}
+			2954 = {
+				set_variable = {
+					which = temp1
+					value = 0
+				}
+				export_to_variable = {
+					variable_name = temp1
+					value = development
+				}
+				while = {
+					limit = {
+						check_variable = {
+							temp1 = 1
+						}
+					}
+					ROOT = {
+						change_variable = {
+							temp1 = 1
+						}
+					}
+					change_variable = {
+						temp1 = -1
+					}
+				}
+			}
+			multiply_variable = {
+				which = temp2
+				which = temp1
+			}
+			multiply_variable = {
+				which = temp2
+				value = 3
+			}
+		}
+	}
+	option = {
+		name = DD_AFR_58a
+		ai_chance = {
+			factor = 6
+			modifier = {
+				factor = 2
+				alliance_with = AFR
+			}
+			modifier = {
+				factor = 2
+				AFR = {
+					army_size = 30
+				}
+			}
+			modifier = {
+				factor = 1.5
+				AFR = {
+					army_size = ROOT
+				}
+			}
+		}
+		custom_tooltip = DD_AFR_58a_tt
+		hidden_effect = {
+			while = {
+				limit = {
+					check_variable = {
+						temp2 = 1
+					}
+				}
+				ROOT = {
+					add_treasury = 1
+				}
+				AFR = {
+					add_treasury = -1
+				}
+				change_variable = {
+					temp2 = -1
+				}
+			}
+		}
+		2954 = {
+			cede_province = AFR
+			remove_core = ROOT
+		}
+	}
+	option = {
+		name = DD_AFR_58b
+		ai_chance = {
+			factor = 4
+		}
+		AFR = {
+			add_core = 2954
+			add_opinion = {
+				who = ROOT
+				modifier = insulted
+			}
+		}
+	}
+}
+#_59
+country_event = {
+	id = DD_AFR.59
+	title = DD_AFR_59_t
+	desc = DD_AFR_59_d
+	picture = BATTLE_eventPicture
+
+	hidden = yes
+	mean_time_to_happen = {
+		days = 1
+	}
+	fire_only_once = yes
+	trigger = {
+		has_country_modifier = NYDD_AFR_traval_modifier
+		num_of_colonists = 2
+	}
+	immediate = {
+		remove_country_modifier = NYDD_AFR_traval_modifier
+	}
+	option = {
+		name = DD_AFR_59a
+		remove_country_modifier = DD_AFR_GEN_trade_port_modifier2
+		remove_country_modifier = DD_AFR_GEN_get_out_modifier1
+		remove_country_modifier = DD_AFR_8a_modifier
+	}
+}
+
+#_60 恶行易施
+country_event = {
+	id = DD_AFR.60
+	title = DD_AFR_60_t
+	desc = DD_AFR_60_d
+	picture = SIEGE_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = DD_AFR_60a
+		add_yearly_manpower = 2
+		add_country_modifier = {
+			name = DD_AFR_60a_modifier
+			duration = 3650
+		}
+		add_casus_belli = {
+			type = cb_crusade_pheasants
+			target = ADU
+			months = 240
+		}
+	}
+}

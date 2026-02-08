@@ -1,0 +1,1079 @@
+namespace = DD_MJO
+
+#1
+country_event = {
+	id = DD_MJO.1
+	title = DD_MJO_1_t
+	desc = DD_MJO_1_d
+	picture = VIKING_KING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MJO_1a
+		add_manpower = 5
+		add_treasury = 100
+		add_country_modifier = {
+			name = DD_MJO_1a_modifier
+			duration = 7300
+		}
+	}
+	after = {
+		country_event = {
+			id = DD_MJO.16
+			days = 1825
+			random = 3650
+		}
+	}
+}
+#2 再展宏图
+country_event = {
+	id = DD_MJO.2
+	title = DD_MJO_2_t
+	desc = DD_MJO_2_d
+	picture = SHIP_SAILING_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_MJO_2a
+		custom_tooltip = DD_MJO_2a_tt
+		hidden_effect = {
+			set_country_flag = DD_MJO_ideas2
+			swap_free_idea_group = yes
+		}
+		add_country_modifier = {
+			name = DD_MJO_2a_modifier
+			duration = 7300
+		}
+		baleares_area = {
+			change_culture = ROOT
+			change_religion = ROOT
+		}
+		change_government = republic
+		add_government_reform = merchants_reform
+		add_country_modifier = {
+			name = DD_MJO_2a_modifier2
+			duration = 7300
+		}
+	}
+}
+#3 移风易俗
+country_event = {
+	id = DD_MJO.3
+	title = DD_MJO_3_t
+	desc = DD_MJO_3_d
+	picture = CULTURE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_MJO_3a
+		change_tag = EN9
+
+		custom_tooltip = DD_MJO_3a_tt
+		change_primary_culture = DD_new_english_culture
+		set_ruler_culture = DD_new_english_culture
+		hidden_effect = {
+			change_country_color = {
+				color = {
+					25 128 55
+				}
+			}
+			iberia_region = {
+				limit = {
+					culture_group = british
+				}
+				change_culture = DD_new_english_culture
+			}
+			iberia_region = {
+				limit = {
+					has_owner_accepted_culture = yes
+				}
+				change_culture = DD_new_english_culture
+			}
+		}
+		set_ruler_flag = EN9_wnd
+		add_country_modifier = {
+			name = DD_MJO_3a_modifier
+			duration = 9125
+		}
+		change_government = republic
+		add_government_reform = NYDD_EN9_federation_reform
+		country_event = {
+			id = DD_MJO.10
+			days = 30
+			random = 30
+		}
+		country_event = {
+			id = DD_MJO.4
+			days = 60
+			random = 60
+		}
+	}
+}
+#4 兄弟阋墙
+country_event = {
+	id = DD_MJO.4
+	title = DD_MJO_4_t
+	desc = DD_MJO_4_d
+	picture = PARLIAMENT_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_MJO_4a
+		add_country_modifier = {
+			name = DD_MJO_4a_modifier
+			duration = 3650
+		}
+		country_event = {
+			id = DD_MJO.5
+			days = 7
+		}
+	}
+}
+#5 对立派对
+country_event = {
+	id = DD_MJO.5
+	title = DD_MJO_5_t
+	desc = DD_MJO_5_d
+	picture = COURT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MJO_5a
+		#嘻嘻还没做呢
+		#custom_tooltip = DD_MJO_5a_tt
+		add_country_modifier = {
+			name = DD_MJO_5a_modifier
+			duration = 3650
+		}
+	}
+}
+#6 迈步归乡
+country_event = {
+	id = DD_MJO.6
+	title = DD_MJO_6_t
+	desc = DD_MJO_6_d
+	picture = SHIP_SAILING_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			play_sound = TMHCR
+		}
+	}
+	option = {
+		name = DD_MJO_6a
+		custom_tooltip = DD_MJO_6a_tt
+		hidden_effect = {
+			every_province = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					region = british_isles_region
+					OR = {
+						area = home_counties_area
+						area = east_anglia_area
+						area = wessex_area
+						area = east_midlands_area
+						area = west_midlands_area
+						area = yorkshire_area
+						area = scottish_marches_area
+						area = wales_area
+					}
+				}
+				add_core = ENG
+				if = {
+					limit = {
+						NOT = {
+							owned_by = ROOT
+						}
+						NOT = {
+							owned_by = ENG
+						}
+					}
+					cede_province = ROOT
+				}
+			}
+			ENG = {
+				override_country_name = BRITAIN_NAME
+			}
+
+		}
+		release = ENG
+		create_subject = {
+			subject_type = DD_english_subject
+			subject = ENG
+		}
+		add_country_modifier = {
+			name = DD_MJO_6a_modifier
+			duration = -1
+		}
+		hidden_effect = {
+			ENG = {
+				add_historical_friend = ROOT
+				change_government = republic
+				add_government_reform = merchants_reform
+				change_religion = ROOT
+			}
+			add_historical_friend = ENG
+		}
+	}
+}
+#7 联合法案
+country_event = {
+	id = DD_MJO.7
+	title = DD_MJO_7_t
+	desc = DD_MJO_7_d
+	picture = CULTURE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MJO_7a
+		add_country_modifier = {
+			name = DD_MJO_7a_modifier
+			duration = -1
+		}
+		custom_tooltip = DD_MJO_7a_tt
+	}
+}
+#8 英格兰征服
+country_event = {
+	id = DD_MJO.8
+	title = DD_MJO_8_t
+	desc = DD_MJO_8_d
+	picture = ITALIAN_wars_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MJO_8a
+		hidden_effect = {
+			every_province = {
+				remove_core = FRA
+			}
+			every_province = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					OR = {
+						area = normandy_area
+						area = brittany_area
+						area = poitou_area
+						area = loire_area
+						area = orleans_area
+						area = champagne_area
+						area = ile_de_france_area
+						area = picardy_area
+						area = lorraine_area
+					}
+				}
+				add_core = FRA
+				if = {
+					limit = {
+						NOT = {
+							owned_by = ROOT
+						}
+						NOT = {
+							owned_by = FRA
+						}
+					}
+					cede_province = ROOT
+				}
+			}
+		}
+		release = FRA
+		create_subject = {
+			subject_type = DD_english_subject
+			subject = FRA
+		}
+		hidden_effect = {
+			FRA = {
+				add_historical_friend = ROOT
+				change_government = republic
+				add_government_reform = merchants_reform
+				change_religion = ROOT
+			}
+			add_historical_friend = FRA
+		}
+	}
+}
+#9 利维坦
+country_event = {
+	id = DD_MJO.9
+	title = DD_MJO_9_t
+	desc = DD_MJO_9_d
+	picture = SHIP_SAILING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MJO_9a
+		NYDD_reduce_hegemons_xuqie_effect = yes
+		add_country_modifier = {
+			name = DD_MJO_9a_modifier
+			duration = -1
+		}
+	}
+}
+#10 迁都
+country_event = {
+	id = DD_MJO.10
+	title = DD_MJO_10_t
+	desc = DD_MJO_10_d
+	picture = CITY_VIEW_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MJO_10a
+		trigger = {
+			owns_or_non_sovereign_subject_of = 219
+		}
+		if = {
+			limit = {
+				NOT = {
+					owns = 219
+				}
+			}
+			219 = {
+				cede_province = ROOT
+				add_core = ROOT
+			}
+		}
+		219 = {
+			move_capital_effect = yes
+			change_culture = ROOT
+			add_base_manpower = 1
+			add_base_production = 1
+			add_base_tax = 1
+			add_province_modifier = {
+				name = DD_MJO_10a_modifier_219
+				duration = -1
+			}
+		}
+	}
+	option = {
+		name = DD_MJO_10b
+		trigger = {
+			owns_or_non_sovereign_subject_of = 224
+		}
+		if = {
+			limit = {
+				NOT = {
+					owns = 224
+				}
+			}
+			224 = {
+				cede_province = ROOT
+				add_core = ROOT
+			}
+		}
+		224 = {
+			move_capital_effect = yes
+			change_culture = ROOT
+			add_base_manpower = 1
+			add_base_production = 1
+			add_base_tax = 1
+			add_province_modifier = {
+				name = DD_MJO_10a_modifier_224
+				duration = -1
+			}
+		}
+	}
+	option = {
+		name = DD_MJO_10c
+		trigger = {
+			owns_or_non_sovereign_subject_of = 227
+		}
+		if = {
+			limit = {
+				NOT = {
+					owns = 227
+				}
+			}
+			227 = {
+				cede_province = ROOT
+				add_core = ROOT
+			}
+		}
+		227 = {
+			move_capital_effect = yes
+			change_culture = ROOT
+			add_base_manpower = 1
+			add_base_production = 1
+			add_base_tax = 1
+			add_province_modifier = {
+				name = DD_MJO_10a_modifier_227
+				duration = -1
+			}
+		}
+	}
+
+	option = {
+		name = DD_MJO_10d
+		trigger = {
+			owns_or_non_sovereign_subject_of = 220
+		}
+		if = {
+			limit = {
+				NOT = {
+					owns = 224
+				}
+			}
+			220 = {
+				cede_province = ROOT
+				add_core = ROOT
+			}
+		}
+		220 = {
+			move_capital_effect = yes
+			change_culture = ROOT
+			add_base_manpower = 1
+			add_base_production = 1
+			add_base_tax = 1
+			add_province_modifier = {
+				name = DD_MJO_10a_modifier_220
+				duration = -1
+			}
+		}
+	}
+	option = {
+		name = DD_MJO_10e
+		capital_scope = {
+			add_base_manpower = 1
+			add_base_production = 1
+			add_base_tax = 1
+			add_province_modifier = {
+				name = DD_MJO_10a_modifier_333
+				duration = -1
+			}
+		}
+	}
+}
+#11 新英格兰选举
+country_event = {
+	id = DD_MJO.11
+	title = DD_MJO_11_t
+	desc = DD_MJO_11_d
+	picture = ELECTION_REPUBLICAN_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		has_reform = NYDD_EN9_federation_reform
+	}
+	immediate = {
+		hidden_effect = {
+			#总票数
+			set_variable = {
+				atny_vote_all = 0
+			}
+			set_variable = {
+				wnd_vote_all = 0
+			}
+			#先做个简单的版本的吧
+			every_owned_province = {
+				limit = {
+					region = iberia_region
+				}
+				DD_EN9_electon_effect = yes
+			}
+
+		}
+	}
+	option = {
+		name = DD_MJO_11a
+
+		if = {
+			limit = {
+				check_variable = {
+					which = atny_vote_all
+					which = wnd_vote_all
+				}
+			}
+			if = {
+				limit = {
+					has_ruler_flag = EN9_atny
+					NOT = {
+						has_ruler_flag = EN9_elect_1
+					}
+				}
+				custom_tooltip = DD_MJO_11a_tt_atny_win2
+				DD_change_ruler_3_stat = {
+					amount = 1
+				}
+				set_ruler_flag = EN9_elect_1
+			}
+			else = {
+				custom_tooltip = DD_MJO_11a_tt_atny_win
+				define_ruler = {
+					change_mil = 1
+					change_dip = 1
+					max_random_adm = 4
+					max_age = 60
+					min_age = 40
+					culture = castillian
+				}
+				set_ruler_flag = EN9_atny
+				set_country_flag = EN9_atny
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					has_ruler_flag = EN9_wnd
+					NOT = {
+						has_ruler_flag = EN9_elect_1
+					}
+				}
+				custom_tooltip = DD_MJO_11a_tt_wnd_win2
+				DD_change_ruler_3_stat = {
+					amount = 1
+				}
+				set_country_flag = EN9_elect_1
+			}
+			else = {
+				custom_tooltip = DD_MJO_11a_tt_wnd_win
+				define_ruler = {
+					change_adm = 1
+					change_dip = 1
+					max_random_mil = 4
+					max_age = 60
+					min_age = 40
+					culture = DD_new_english_culture
+				}
+				set_ruler_flag = EN9_wnd
+				set_country_flag = EN9_wnd
+			}
+		}
+		custom_tooltip = DD_MJO_11a_tt_all_vote
+	}
+	option = {
+		name = DD_MJO_11b
+		custom_tooltip = DD_MJO_11b_tt
+		add_corruption = 2
+		add_stability = -1
+		add_republican_tradition = -10
+		custom_tooltip = " "
+		if = {
+			limit = {
+				check_variable = {
+					which = atny_vote_all
+					which = wnd_vote_all
+				}
+			}
+			if = {
+				limit = {
+					has_ruler_flag = EN9_wnd
+					NOT = {
+						has_ruler_flag = EN9_elect_1
+					}
+				}
+				custom_tooltip = DD_MJO_11a_tt_wnd_win2
+				DD_change_ruler_3_stat = {
+					amount = 1
+				}
+				set_ruler_flag = EN9_elect_1
+			}
+			else = {
+				custom_tooltip = DD_MJO_11a_tt_wnd_win
+				define_ruler = {
+					change_adm = 1
+					change_dip = 1
+					max_random_mil = 4
+					max_age = 60
+					min_age = 40
+					culture = DD_new_english_culture
+				}
+				set_ruler_flag = EN9_wnd
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					has_ruler_flag = EN9_atny
+					NOT = {
+						has_ruler_flag = EN9_elect_1
+					}
+				}
+				custom_tooltip = DD_MJO_11a_tt_atny_win2
+				DD_change_ruler_3_stat = {
+					amount = 1
+				}
+				set_ruler_flag = EN9_elect_1
+			}
+			else = {
+				custom_tooltip = DD_MJO_11a_tt_atny_win
+				define_ruler = {
+					change_mil = 1
+					change_dip = 1
+					max_random_adm = 4
+					max_age = 60
+					min_age = 40
+					culture = castillian
+				}
+				set_ruler_flag = EN9_atny
+			}
+		}
+		custom_tooltip = DD_MJO_11a_tt_all_vote
+		add_ruler_modifier = {
+			name = DD_MJO_11b_modifier
+		}
+	}
+}
+#111 新英格兰选举死亡
+country_event = {
+	id = DD_MJO.111
+	title = DD_MJO_11_t
+	desc = DD_MJO_111_d
+	picture = ELECTION_REPUBLICAN_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		has_reform = NYDD_EN9_federation_reform
+	}
+	immediate = {
+		hidden_effect = {
+			#总票数
+			set_variable = {
+				atny_vote_all = 0
+			}
+			set_variable = {
+				wnd_vote_all = 0
+			}
+			#先做个简单的版本的吧
+			every_owned_province = {
+				limit = {
+					region = iberia_region
+				}
+				DD_EN9_electon_effect = yes
+			}
+
+		}
+	}
+	option = {
+		name = DD_MJO_11a
+
+		if = {
+			limit = {
+				check_variable = {
+					which = atny_vote_all
+					which = wnd_vote_all
+				}
+			}
+			if = {
+				limit = {
+					has_ruler_flag = EN9_atny
+					NOT = {
+						has_ruler_flag = EN9_elect_1
+					}
+				}
+				custom_tooltip = DD_MJO_11a_tt_atny_win2
+				define_ruler = {
+					change_adm = 1
+					change_dip = 1
+					max_random_mil = 4
+					max_age = 60
+					min_age = 40
+					culture = DD_new_english_culture
+				}
+				set_ruler_flag = EN9_elect_1
+			}
+			else = {
+				custom_tooltip = DD_MJO_11a_tt_atny_win
+				define_ruler = {
+					change_mil = 1
+					change_dip = 1
+					max_random_adm = 4
+					max_age = 60
+					min_age = 40
+					culture = castillian
+				}
+				set_ruler_flag = EN9_atny
+				set_country_flag = EN9_atny
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					has_ruler_flag = EN9_wnd
+					NOT = {
+						has_ruler_flag = EN9_elect_1
+					}
+				}
+				custom_tooltip = DD_MJO_11a_tt_wnd_win2
+				define_ruler = {
+					change_mil = 1
+					change_dip = 1
+					max_random_adm = 4
+					max_age = 60
+					min_age = 40
+					culture = castillian
+				}
+				set_country_flag = EN9_elect_1
+			}
+			else = {
+				custom_tooltip = DD_MJO_11a_tt_wnd_win
+				define_ruler = {
+					change_adm = 1
+					change_dip = 1
+					max_random_mil = 4
+					max_age = 60
+					min_age = 40
+					culture = DD_new_english_culture
+				}
+				set_ruler_flag = EN9_wnd
+				set_country_flag = EN9_wnd
+			}
+		}
+		custom_tooltip = DD_MJO_11a_tt_all_vote
+	}
+	option = {
+		name = DD_MJO_11b
+		custom_tooltip = DD_MJO_11b_tt
+		add_corruption = 2
+		add_stability = -1
+		add_republican_tradition = -10
+		custom_tooltip = " "
+		if = {
+			limit = {
+				check_variable = {
+					which = atny_vote_all
+					which = wnd_vote_all
+				}
+			}
+			if = {
+				limit = {
+					has_ruler_flag = EN9_wnd
+					NOT = {
+						has_ruler_flag = EN9_elect_1
+					}
+				}
+				custom_tooltip = DD_MJO_11a_tt_wnd_win2
+				define_ruler = {
+					change_mil = 1
+					change_dip = 1
+					max_random_adm = 4
+					max_age = 60
+					min_age = 40
+					culture = castillian
+				}
+				set_ruler_flag = EN9_elect_1
+			}
+			else = {
+				custom_tooltip = DD_MJO_11a_tt_wnd_win
+				define_ruler = {
+					change_adm = 1
+					change_dip = 1
+					max_random_mil = 4
+					max_age = 60
+					min_age = 40
+					culture = DD_new_english_culture
+				}
+				set_ruler_flag = EN9_wnd
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					has_ruler_flag = EN9_atny
+					NOT = {
+						has_ruler_flag = EN9_elect_1
+					}
+				}
+				custom_tooltip = DD_MJO_11a_tt_atny_win2
+				define_ruler = {
+					change_adm = 1
+					change_dip = 1
+					max_random_mil = 4
+					max_age = 60
+					min_age = 40
+					culture = DD_new_english_culture
+				}
+				set_ruler_flag = EN9_elect_1
+			}
+			else = {
+				custom_tooltip = DD_MJO_11a_tt_atny_win
+				define_ruler = {
+					change_mil = 1
+					change_dip = 1
+					max_random_adm = 4
+					max_age = 60
+					min_age = 40
+					culture = castillian
+				}
+				set_ruler_flag = EN9_atny
+			}
+		}
+		custom_tooltip = DD_MJO_11a_tt_all_vote
+		add_ruler_modifier = {
+			name = DD_MJO_11b_modifier
+		}
+	}
+}
+#12 解放南方
+country_event = {
+	id = DD_MJO.12
+	title = DD_MJO_12_t
+	desc = DD_MJO_12_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MJO_12a
+		hidden_effect = {
+			every_province = {
+				remove_core = GUY
+			}
+			every_province = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					OR = {
+						area = guyenne_area
+						area = pyrenees_area
+						area = languedoc_area
+						area = bourgogne_area
+						area = massif_central_area
+						area = savoy_dauphine_area
+						area = provence_area
+						area = west_burgundy_area
+					}
+				}
+				add_core = GUY
+				if = {
+					limit = {
+						NOT = {
+							owned_by = ROOT
+						}
+						NOT = {
+							owned_by = GUY
+						}
+					}
+					cede_province = ROOT
+				}
+			}
+			GUY = {
+				override_country_name = AQT
+			}
+		}
+		release = GUY
+		create_subject = {
+			subject_type = DD_english_subject
+			subject = GUY
+		}
+		hidden_effect = {
+			GUY = {
+				add_historical_friend = ROOT
+				change_government = republic
+				add_government_reform = merchants_reform
+				change_religion = ROOT
+			}
+			add_historical_friend = GUY
+		}
+	}
+}
+#13 征服爱尔兰
+country_event = {
+	id = DD_MJO.13
+	title = DD_MJO_13_t
+	desc = DD_MJO_13_d
+	picture = CONQUEST_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MJO_13a
+		hidden_effect = {
+			every_province = {
+				remove_core = IRE
+			}
+			every_province = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					OR = {
+						area = munster_area
+						area = connacht_area
+						area = leinster_area
+						area = ulster_area
+					}
+				}
+				add_core = IRE
+				if = {
+					limit = {
+						NOT = {
+							owned_by = ROOT
+						}
+						NOT = {
+							owned_by = IRE
+						}
+					}
+					cede_province = ROOT
+				}
+			}
+
+		}
+		release = IRE
+		create_subject = {
+			subject_type = DD_english_subject
+			subject = IRE
+		}
+		hidden_effect = {
+			IRE = {
+				add_historical_friend = ROOT
+				change_government = republic
+				add_government_reform = merchants_reform
+				change_religion = ROOT
+			}
+			add_historical_friend = IRE
+		}
+	}
+}
+#14 盎格鲁法区
+country_event = {
+	id = DD_MJO.14
+	title = DD_MJO_14_t
+	desc = DD_MJO_14_d
+	picture = VIKINGS_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MJO_14a
+		hidden_effect = {
+			every_province = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					region = scandinavia_region
+				}
+				add_core = SCA
+				if = {
+					limit = {
+						NOT = {
+							owned_by = ROOT
+						}
+						NOT = {
+							owned_by = SCA
+						}
+					}
+					cede_province = ROOT
+				}
+			}
+			SCA = {
+				override_country_name = angolo_law_NAME
+			}
+
+		}
+		release = SCA
+		create_subject = {
+			subject_type = DD_english_subject
+			subject = SCA
+		}
+		hidden_effect = {
+			SCA = {
+				add_historical_friend = ROOT
+				change_government = republic
+				add_government_reform = merchants_reform
+				change_religion = ROOT
+			}
+			add_historical_friend = SCA
+		}
+	}
+}
+#15 归乡日
+country_event = {
+	id = DD_MJO.15
+	title = DD_MJO_15_t
+	desc = DD_MJO_15_d
+	picture = SHIP_SAILING_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		OR = {
+			tag = MJO
+			was_tag = MJO
+		}
+		236 = {
+			country_or_non_sovereign_subject_holds = ROOT
+		}
+	}
+	option = {
+		name = DD_MJO_15a
+		#伦敦+3发展度
+		236 = {
+			add_prosperity = 50
+			add_base_manpower = 1
+			add_base_production = 1
+			add_base_tax = 1
+		}
+	}
+}
+#16 逃亡
+country_event = {
+	id = DD_MJO.16
+	title = DD_MJO_16_t
+	desc = DD_MJO_16_d
+	picture = COLONIZATION_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MJO_16a
+		#卢戈核心
+		4554 = {
+			add_core = ROOT
+			if = {
+				limit = {
+					owned_by = ROOT
+				}
+				change_culture = ROOT
+				change_religion = ROOT
+			}
+		}
+	}
+}
+#17
+country_event = {
+	id = DD_MJO.17
+	title = DD_MJO_17_t
+	desc = DD_MJO_17_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MJO_17a
+
+	}
+}
+#18
+country_event = {
+	id = DD_MJO.18
+	title = DD_MJO_18_t
+	desc = DD_MJO_18_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MJO_18a
+
+	}
+}
+#19
+country_event = {
+	id = DD_MJO.19
+	title = DD_MJO_19_t
+	desc = DD_MJO_19_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MJO_19a
+
+	}
+}
+#20
+country_event = {
+	id = DD_MJO.20
+	title = DD_MJO_20_t
+	desc = DD_MJO_20_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MJO_20a
+
+	}
+}

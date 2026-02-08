@@ -1,0 +1,481 @@
+#1
+#法兰西复兴协会
+NYDD_FRA_mil_reform = {
+	icon = "fifth_monarchists"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_FRA_mil_reform
+	}
+	heir = no
+	queen = no
+	royal_marriage = no
+	is_eligible_for_hre_emperor = no
+	modifiers = {
+		army_tradition = 1
+		monarch_military_power = 2
+		leader_land_shock = 2
+	}
+	custom_attributes = {
+		new_general_ruler_at_least_2 = yes
+		generals_become_rulers = yes
+		force_general_leader = yes
+		locked_government_type = yes
+	}
+	government_abilities = {
+		DD_FRA_war_mechanic
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#法兰西-英格兰联合王国
+NYDD_FRA_ENG_union_reform = {
+	icon = "british_absolutism"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_FRA_ENG_union_reform
+	}
+	modifiers = {
+		max_possible_parliament_seats = 24
+		parliament_backing_chance = 0.10
+		parliament_effect_duration = 5
+		annexation_relations_impact = -0.25
+		governing_capacity = 100
+		num_accepted_cultures = 2
+
+	}
+	conditional = {
+		allow = { }
+		has_parliament = yes
+		custom_attributes = {
+			english_parliament = yes
+			locked_government_type = yes
+		}
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#法兰西联合王国
+NYDD_FRA_union_reform = {
+	icon = "feudal_france_reform"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_FRA_union_reform
+	}
+	modifiers = {
+		parliament_effect_duration = 5
+		max_possible_parliament_seats = 16
+		all_estate_loyalty_equilibrium = 0.1
+		all_estate_possible_privileges = 1
+		all_estate_influence_modifier = 0.1
+	}
+	fixed_rank = 2
+	custom_attributes = {
+		select_gongxiang_every_ruler = yes
+		locked_government_type = yes
+	}
+	conditional = {
+		allow = { }
+		has_parliament = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#法兰西议会王国
+NYDD_FRA_parliament_kingdom_reform = {
+	icon = "feudal_france_reform"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_FRA_parliament_kingdom_reform
+	}
+	modifiers = {
+		parliament_effect_duration = 5
+		max_possible_parliament_seats = 16
+		max_absolutism = 10
+		global_autonomy = -0.1
+		all_estate_influence_modifier = -0.1
+	}
+	custom_attributes = {
+		select_gongxiang_every_ruler = yes
+		locked_government_type = yes
+	}
+	conditional = {
+		allow = { }
+		has_parliament = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#法兰西贵族共和国
+NYDD_FRA_noble_rep_reform = {
+	icon = "feudal_france_reform"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_FRA_noble_rep_reform
+	}
+	duration = 4
+	modifiers = {
+		parliament_effect_duration = 10
+		max_possible_parliament_seats = 20
+		nobles_influence_modifier = 0.1
+		nobles_loyalty_modifier = 0.1
+		nobles_privilege_slots = 1
+		min_autonomy = 10
+	}
+	custom_attributes = {
+		select_gongxiang_every_ruler = yes
+		cannot_become_dictatorship = yes
+		locked_government_type = yes
+	}
+	conditional = {
+		allow = { }
+		has_parliament = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+
+
+NYDD_FRA_napol_empire_reform = {
+	lock_level_when_selected = yes
+	icon = "emperor_of_the_revolution_reform"
+	allow_normal_conversion = no
+	potential = {
+		has_reform = NYDD_FRA_napol_empire_reform
+	}
+	valid_for_new_country = no
+	is_eligible_for_hre_emperor = no
+	fixed_rank = 3
+	modifiers = {
+		global_manpower_modifier = 0.25
+		global_autonomy = -0.2
+		allowed_rev_guard_fraction = 0.2
+		can_recruit_revolutionary_guards = yes
+		land_morale = 0.1
+		governing_capacity_modifier = 0.2
+	}
+
+	custom_attributes = {
+		locked_government_type = yes
+	}
+
+	conditional = {
+		allow = {
+			has_dlc = "Rights of Man"
+		}
+		factions = {
+			rr_jacobins
+			rr_royalists
+			rr_girondists
+		}
+	}
+}
+#复兴同盟
+NYDD_FRA_mil_subject_reform = {
+	icon = "soldiers_2"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_FRA_mil_subject_reform
+		is_subject = yes
+	}
+	modifiers = {
+		governing_capacity = 100
+		global_manpower_modifier = 0.15
+		liberty_desire = -50
+	}
+	custom_attributes = {
+		new_general_ruler_at_least_2 = yes
+		generals_become_rulers = yes
+		force_general_leader = yes
+		locked_government_type = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#大陆同盟
+NYDD_FRA_ally_subject_reform = {
+	icon = "king"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_FRA_ally_subject_reform
+		is_subject = yes
+	}
+	modifiers = {
+		governing_capacity = 100
+		global_tax_modifier = 0.15
+		liberty_desire = -50
+	}
+	custom_attributes = {
+		new_general_ruler_at_least_2 = yes
+		generals_become_rulers = yes
+		force_general_leader = yes
+		locked_government_type = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#阿维尼翁教廷
+NYDD_FRA_AVI_subject_reform = {
+	icon = "papacy"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_FRA_AVI_subject_reform
+		is_subject = yes
+	}
+	modifiers = {
+		prestige_per_development_from_conversion = 0.33
+		tolerance_own = 1
+		church_influence_modifier = 0.2
+	}
+	allow_convert = no
+	lock_level_when_selected = yes
+	fixed_rank = 2
+
+	custom_attributes = {
+		locked_government_type = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+
+#法兰西君主立宪制
+NYDD_FRA_constitutional_monarchy_reform = {
+	icon = "constitution"
+	allow_normal_conversion = no
+	potential = {
+		OR = {
+			has_reform = NYDD_FRA_constitutional_monarchy_reform
+			have_had_reform = NYDD_FRA_constitutional_monarchy_reform
+		}
+	}
+	modifiers = {
+		global_unrest = -2
+		years_of_nationalism = -5
+		legitimacy = 1
+		improve_relation_modifier = 0.15
+		no_stability_loss_on_monarch_death = yes
+		administrative_efficiency = 0.05
+	}
+
+	conditional = {
+		allow = {
+			OR = {
+				has_dlc = "Domination"
+				has_dlc = "Common Sense"
+			}
+		}
+		has_parliament = yes
+		custom_attributes = {
+			disables_estate_nobles = yes
+			blocked_call_diet = yes
+			halved_parliament_bribes = yes
+		}
+	}
+}
+
+#2
+#法兰西封建官僚制
+NYDD_FRA_feudel_reform = {
+	icon = "elective_monarchy"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_mission = NYDD_FRA_chaos_rule
+		has_country_flag = DD_FRA_nrm_path_flag
+	}
+	modifiers = {
+		global_tax_modifier = 0.15
+		nobles_influence_modifier = 0.1
+		diplomatic_annexation_cost = -0.1
+	}
+	custom_attributes = {
+		MAY_free_diplo_annexation = yes
+		annex_appanages_down_to_40_crownland = yes
+	}
+	ai = {
+		factor = 10
+	}
+}
+#法兰西王家财产局
+NYDD_FRA_crownland_reform = {
+	icon = "paper_with_seal_3"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_mission = NYDD_FRA_chaos_rule
+		has_country_flag = DD_FRA_eng_path_flag
+	}
+	modifiers = {
+		diplomatic_annexation_cost = -0.05
+		development_cost = -0.1
+		global_tax_modifier = 0.15
+	}
+	custom_attributes = {
+		increase_nobles_loyalty_per_culture_conversion = yes
+		annex_appanages_down_to_40_crownland = yes
+	}
+	ai = {
+		factor = 10
+	}
+}
+#法兰西贵族联合会
+NYDD_FRA_noble_reform = {
+	icon = "nobleman"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_mission = NYDD_FRA_chaos_rule
+		has_country_flag = DD_FRA_bro_path_flag
+	}
+	modifiers = {
+		reduced_liberty_desire_on_same_continent = 10
+		vassal_manpower_bonus = 0.1
+		vassal_sailors_bonus = 0.1
+		vassal_naval_forcelimit_bonus = 0.1
+		vassal_sailors_bonus = 0.1
+		vassal_forcelimit_bonus = 0.1
+		vassal_income = 0.1
+	}
+	custom_attributes = {
+		subject_tax_modifier_25 = yes
+		improved_nobles_regency = yes
+	}
+	ai = {
+		factor = 10
+	}
+}
+#法兰西鸢尾骑士团
+NYDD_FRA_knight_reform = {
+	icon = "gendarmes_reform"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_mission = NYDD_FRA_chaos_rule
+		has_country_flag = DD_FRA_mil_path_flag
+	}
+	modifiers = {
+		cavalry_cost = -0.1
+		governing_capacity_modifier = 0.1
+	}
+	custom_attributes = {
+		on_fort_built_nobles_loyalty = yes
+	}
+	ai = {
+		factor = 10
+	}
+}
+
+#3
+#分权
+NYDD_FRA_decentralize_reform = {
+	icon = "king_2"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_mission = NYDD_FRA_chaos_rule
+		has_country_flag = DD_FRA_bro_path_flag
+		NOT = {
+			has_reform = NYDD_FRA_parliament_kingdom_reform
+		}
+	}
+	modifiers = {
+		liberty_desire_from_subject_development = -0.1
+		num_accepted_cultures = 2
+		min_autonomy_in_territories = -0.05
+	}
+	custom_attributes = {
+		free_noble_levies = yes
+	}
+	ai = {
+		factor = 10
+	}
+}
+#集权
+NYDD_FRA_centralize_reform = {
+	icon = "king"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_mission = NYDD_FRA_chaos_rule
+		OR = {
+			NOT = {
+				has_country_flag = DD_FRA_bro_path_flag
+			}
+			has_reform = NYDD_FRA_parliament_kingdom_reform
+		}
+	}
+	modifiers = {
+		global_autonomy = -0.1
+		all_estate_influence_modifier = -0.05
+		loyalty_change_on_revoked = 0.1
+		estate_interaction_cooldown_modifier = -0.25
+	}
+	custom_attributes = {
+		can_seize_crownland_of_single_estates = yes
+		can_sell_crownland_to_single_estates = yes
+	}
+
+	ai = {
+		factor = 10
+	}
+}
+
+#7
+#总参谋处
+NYDD_FRA_zongcan_reform = {
+	icon = "organized_military_staff"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_FRA_zongcan_reform
+	}
+	modifiers = {
+		max_general_fire = 1
+		max_general_maneuver = 1
+		max_general_shock = 1
+		max_general_siege = 1
+		leader_land_shock = 1
+		leader_land_manuever = 1
+		leader_land_fire = 1
+		leader_siege = 1
+	}
+
+	ai = {
+		factor = 10
+	}
+}
+
+#8
+#太阳王
+NYDD_FRA_sunking_reform = {
+	icon = "british_monarchy"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_mission = NYDD_FRA_chaos_rule
+
+	}
+	modifiers = {
+		ignore_coring_distance = yes
+		max_absolutism = 15
+		core_creation = -0.1
+	}
+	ai = {
+		factor = 10
+	}
+}

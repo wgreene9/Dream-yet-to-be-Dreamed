@@ -1,0 +1,134 @@
+LTE_nominal_empire_dis = {  #名义上的帝国
+	potential = {
+		has_country_flag = enable_LTE_nominal_empire_dis_flag
+		religion = catholic #国教是天主教
+	}
+	can_start = {
+		hidden_trigger = {
+			has_country_flag = enable_LTE_nominal_empire_dis_flag
+		}
+		151 = {
+			owned_by = ROOT #拥有君士坦丁堡
+		}
+		any_owned_province = { #任意拥有的省份是希腊文化组，且不是国教
+			NOT = {
+				religion = catholic  #省份不是天主教
+			}
+			culture_group = byzantine
+		}
+	}
+
+	can_stop = {
+		OR = {
+			has_any_disaster = yes
+			religious_unity = 1
+		}
+	}
+
+	progress = {
+		modifier = {
+			has_global_modifier_value = {
+				which = tolerance_heretic
+				value = 2
+			}
+			factor = -1
+		}
+		modifier = {
+			stability = 2
+			factor = -1
+		}
+		modifier = {
+			NOT = {
+				has_global_modifier_value = {
+					which = tolerance_heretic
+					value = 2
+				}
+			}
+			factor = 1
+		}
+
+        modifier = {
+			NOT = {
+				num_of_religion = {
+					religion = catholic
+					value = 0.5
+				}
+			}
+			factor = 1
+		}
+
+    	modifier = {
+			factor = 1
+			NOT = { religious_unity = 1 }
+		}
+
+		modifier = {
+			NOT = {
+				stability = 1
+			}
+			factor = 1
+		}
+
+
+		modifier = {
+			NOT = {
+				estate_loyalty = {
+					estate = estate_church
+					loyalty = 50
+				}
+			}
+			factor = 1
+		}
+		modifier = {
+			NOT = {
+				estate_loyalty = {
+					estate = estate_burghers
+					loyalty = 50
+				}
+			}
+			factor = 1
+		}
+		modifier = {
+			NOT = {
+				estate_loyalty = {
+					estate = estate_nobles
+					loyalty = 50
+				}
+			}
+			factor = 1
+		}
+
+	}
+
+	can_end = {
+		mission_completed = LSK_mission_2_7 #已完成任务 帝国新生
+	}
+
+
+	modifier = {
+		global_unrest = 4
+		all_estate_loyalty_equilibrium = -0.1
+		global_autonomy = 0.075
+		unrest_catholic_provinces = -2
+	}
+
+
+	on_start = DD_LTE_nominal_empire_dis_event.1
+	on_end = DD_LTE_nominal_empire_dis_event.2
+	on_progress_effect = {
+
+	}
+
+	on_monthly = {
+		events = {
+		}
+		random_events = {
+			10 = DD_LTE_nominal_empire_dis_event.3
+			10 = DD_LTE_nominal_empire_dis_event.4
+			80 = 0
+        }
+	}
+
+}
+
+

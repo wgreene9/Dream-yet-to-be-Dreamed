@@ -1,0 +1,623 @@
+LSK_gov_modifier_1 = {  #
+    trade_efficiency = 0.1
+    production_efficiency = 0.1
+}
+LSK_gov_modifier_1_ex = {  #
+    trade_efficiency = 0.2
+    production_efficiency = 0.2
+}
+LSK_gov_modifier_2 = {  #
+    core_creation = -0.1
+	ae_impact = -0.1
+}
+LSK_gov_modifier_2_ex = {  #
+    core_creation = -0.2
+	ae_impact = -0.2
+}
+LSK_gov_modifier_3 = {  #
+    movement_speed = 0.075
+    reinforce_speed = 0.1
+}
+LSK_gov_modifier_3_ex = {  #
+    movement_speed = 0.15
+    reinforce_speed = 0.2
+}
+LSK_gov_max_modifier = {  #
+    monthly_DD_LSK_holy_dedication_power = 0.02
+    all_estate_loyalty_equilibrium = 0.05
+}
+
+LSK_pro_modifier1a = {  #塞萨洛尼基转教前
+    local_missionary_strength = 0.05
+    local_missionary_maintenance_cost = -0.2
+}
+
+LSK_pro_modifier1b = {  #塞萨洛尼基转教后
+	local_tax_modifier = 0.1
+    local_manpower_modifier = 0.1
+    local_development_cost_modifier = -0.05
+}
+
+#——————————————希腊地区转教前省份buff——————————————
+LSK_pro_modifier2a = {  #希腊地区转教前
+    local_missionary_strength = 0.04
+    local_missionary_maintenance_cost = -0.1
+}
+
+
+LSK_pro_modifier2a_type1 = {  #强硬路线 替换为此省份buff
+    local_missionary_strength = 0.06
+    local_missionary_maintenance_cost = -0.1
+    local_unrest = 4
+}
+
+
+LSK_pro_modifier2a_type2 = {  #宽容路线 替换为此省份buff,拥有此修正的省份将逐步转化为国教
+    local_missionary_strength = -0.1
+    local_religious_unity_contribution = -1
+    min_local_autonomy = 15
+}
+
+
+#——————————————希腊地区转教后提供的省份buff——————————————
+LSK_pro_modifier2b = {  #希腊地区转教后
+    local_production_efficiency = 0.1
+    local_development_cost = -0.1
+    supply_limit_modifier = 0.1
+}
+
+LSK_modifier0 = {  #开局debuff
+    global_heretic_missionary_strength = -0.02
+    diplomatic_reputation = -2
+    war_exhaustion = 0.1
+}
+
+LSK_modifier0_half = {  #开局debuff减半
+    global_heretic_missionary_strength = -0.01
+    diplomatic_reputation = -1
+    war_exhaustion = 0.05
+}
+
+LSK_modifier1 = {  #色萨利省份修正（繁荣的色萨利）
+    local_build_time = -0.1
+    local_build_cost = -0.1
+    local_prosperity_growth = 1
+}
+
+LSK_modifier2 = {  #色萨利省份修正（色萨利战马）
+    cav_to_inf_ratio = 0.1
+    cavalry_cost = -0.05
+    regiment_recruit_speed = -0.1
+}
+
+LSK_modifier3 = { #海军基地
+	ship_recruit_speed = -0.1
+	local_ship_repair = 0.1
+	local_ship_cost = -0.1
+}
+
+
+LSK_modifier4 = {  #君士坦丁堡
+    monthly_DD_LSK_holy_dedication_power = 0.03
+    local_development_cost = -0.1
+    local_build_cost = -0.1
+    local_governing_cost = -0.5
+
+}
+
+LSK_modifier5 = {  #阿德里安堡
+    monthly_DD_LSK_holy_dedication_power = 0.02
+    local_defensiveness = 0.25
+    local_fort_maintenance_modifier = -0.5
+    local_defender_dice_roll_bonus = 1
+	fort_level = 1
+}
+
+LSK_modifier6 = {  #雅典
+    monthly_DD_LSK_holy_dedication_power = 0.02
+    idea_cost = -0.05
+    local_institution_spread = 0.25
+    institution_growth = 3
+}
+
+LSK_modifier7 = {  #塞萨洛尼基
+    monthly_DD_LSK_holy_dedication_power = 0.02
+    allowed_num_of_manufactories = 1
+    local_production_efficiency = 0.1
+    trade_value_modifier = 0.1
+	local_prosperity_growth = 1
+}
+
+LSK_modifier8 = {  #博斯普鲁斯通行税 君士坦丁堡
+    trade_value_modifier = 0.1
+    province_trade_power_value = 10
+	province_trade_power_modifier = 0.5
+}
+
+LSK_modifier9 = {  #博斯普鲁斯通行税 科贾埃利 316
+    trade_value_modifier = 0.1
+    province_trade_power_value = 10
+	province_trade_power_modifier = 0.25
+}
+
+LSK_modifier10 = {  #地中海粮道，仅针对雅典、塞萨洛尼基、君士坦丁堡、士麦那
+    supply_limit_modifier = 0.33
+	local_regiment_cost = -0.1
+}
+
+LSK_modifier11 = {  #旧帝国的遗产 君士坦丁堡 省份修正
+    allowed_num_of_manufactories = 1
+	local_prosperity_growth = 1
+	local_development_cost_modifier = -0.05
+}
+LSK_modifier12 = {  #号召雇佣兵
+    mercenary_discipline = 0.05
+    mercenary_cost = -0.15
+}
+LSK_modifier13 = {  #帝国之匙
+    diplomatic_reputation = 1
+    reverse_relation_with_same_religion = 10
+	relation_with_same_religion = 10
+}
+
+#level1 buff 根据强制、容忍 限时
+
+LSK_modifier14_a = {  #强硬
+    global_heretic_missionary_strength = 0.02
+    church_loyalty_modifier = 0.10
+}
+LSK_modifier14_b = {  #容忍
+    tolerance_heretic = 1
+    tolerance_of_heretics_capacity = 1
+}
+
+LSK_modifier14_b_religion_cov = {  #容忍的同时给上此修正，
+# 治下所有希腊文化 非国教省份 缓慢根据事件 转变为天主教
+# 直到所有希腊文化组省份均为 天主教时 触发事件 失去该修正
+	reverse_relation_with_same_religion = -25
+    reverse_relation_with_heretic_religion = 10
+    reverse_relation_with_heathen_religion = 10
+}
+
+#level2 buff 根据强制、容忍 永久
+LSK_modifier15_a = {  #强硬
+    missionaries = 1
+    global_religious_conversion_resistance = 0.5
+    monthly_DD_LSK_holy_dedication_power = 0.03
+    cb_on_religious_enemies = yes
+	culture_conversion_cost = -0.1
+}
+LSK_modifier15_b = {  #容忍
+    tolerance_heretic = 1
+    tolerance_of_heretics_capacity = 1
+    tolerance_heathen = 1
+    tolerance_of_heathens_capacity = 1
+
+}
+
+LSK_modifier16 = {  #开局军事奖励
+    infantry_power = 0.1
+    land_maintenance_modifier = -0.1
+}
+
+LSK_modifier17_a = {    #强硬 意大利王冠 永久修正
+	administrative_efficiency = 0.05
+    monthly_DD_LSK_holy_dedication_power = 0.05
+    tolerance_own = 2
+}
+LSK_modifier17_b = {    #容忍 意大利王冠 永久修正
+    years_of_nationalism = -5
+    culture_conversion_time = -0.33
+    manpower_in_own_culture_provinces = 0.25
+}
+
+LSK_modifier18 = {    # 教宗附庸修正
+    liberty_desire = -25
+    global_unrest = -2
+   	land_maintenance_modifier = -0.15
+}
+LSK_modifier19 = {    # 南意大利 任务奖励
+    ae_impact = -0.1
+    naval_morale = 0.1
+}
+
+LSK_modifier20 = {    # 多瑙河征伐
+    prestige_from_land = 1
+    army_tradition_from_battle = 1
+}
+
+LSK_modifier21 = {    # 捍卫航线
+    transport_attrition = -0.25
+    movement_speed_onto_off_boat_modifier = 0.25
+}
+
+LSK_modifier22 = {    # 黑海行军
+   	shock_damage_received = -0.1
+    artillery_barrage_cost = -0.5
+}
+LSK_modifier23 = {    # 朝圣
+    extra_manpower_at_religious_war = yes
+    core_creation = -0.1
+}
+LSK_modifier24 = {    # 沙漠苦旅
+    land_attrition = -0.15
+    leader_land_manuever = 1
+}
+LSK_modifier25 = {    # 掌控喀尔巴阡
+	cavalry_cost = -0.15
+    cavalry_power = 0.15
+}
+LSK_modifier26 = {    # 草原进军
+   	reinforce_speed = 0.25
+    reinforce_cost_modifier = -0.25
+}
+LSK_modifier27 = {    # 顿河十字军
+   	morale_damage = 0.1
+    loot_amount = 0.25
+}
+
+LSK_modifier28 = {    # 立足埃及
+    naval_morale = 0.1
+    land_maintenance_modifier = -0.1
+}
+
+LSK_modifier29 = {    # 平定伊利里亚
+    improve_relation_modifier = 0.25
+    global_trade_power = 0.25
+}
+
+LSK_modifier_30 = {    #伊庇鲁斯
+    local_governing_cost = -0.1
+    local_sailors_modifier = 0.2
+    local_manpower_modifier = 0.1
+}
+
+LSK_modifier_31 = {    #拉古萨省份修正
+    local_governing_cost = -0.1
+    province_trade_power_modifier = 0.1
+    ship_recruit_speed = -0.2
+}
+
+LSK_modifier_32 = {    #科索沃省份修正
+    local_governing_cost = -0.1
+    trade_goods_size_modifier = 0.1
+    local_gold_depletion_chance_modifier = -0.25
+}
+
+LSK_modifier_33 = {    #都拉其翁省份修正
+    local_governing_cost = -0.1
+    hostile_disembark_speed = 0.5
+    local_garrison_size = 0.15
+}
+LSK_modifier_34 = {    #贝尔格莱德省份修正
+    #local_governing_cost = -0.1
+    statewide_governing_cost = -0.1
+    local_development_cost = -0.1
+}
+LSK_modifier_35 = {    #斯科普里省份修正
+    local_governing_cost = -0.1
+    local_build_cost = -0.1
+	local_defensiveness = 0.1
+}
+
+LSK_modifier_36 = {    #特尔诺沃省份修正
+    local_governing_cost = -0.1
+    trade_value_modifier = 0.1
+    local_production_efficiency = 0.1
+}
+
+LSK_modifier_37 = {    #菲利波波里斯省份修正
+    local_governing_cost = -0.1
+    local_development_cost = -0.1
+    allowed_num_of_manufactories = 1
+}
+
+LSK_modifier_38 = {  #贸易奖励
+    global_own_trade_power = 0.15
+    trade_steering = 0.15
+}
+LSK_modifier_39 = {
+   	ship_durability = 0.1
+}
+LSK_modifier_40 = {
+   	recover_army_morale_speed = 0.1
+    global_regiment_recruit_speed = -0.15
+}
+
+LSK_modifier_41 = {   #帝国海港
+    local_ship_repair = 0.25
+    ship_recruit_speed = -0.25
+    local_sailors_modifier = 0.25
+}
+
+#小亚细亚交通网
+LSK_modifier_42 = {
+    local_friendly_movement_speed = 0.1
+    supply_limit_modifier = 0.25
+}
+#士麦那 318
+LSK_modifier_43 = {
+    local_ship_cost = -0.25
+    local_ship_repair = 0.25
+    leader_naval_manuever = 1
+}
+#尼科米底亚 316
+LSK_modifier_44 = {
+    allowed_num_of_manufactories = 1
+    trade_goods_size_modifier = 0.1
+    local_manpower_modifier = 0.25
+}
+#锡诺普 328
+LSK_modifier_45 = {
+    allowed_num_of_manufactories = 1
+    leader_naval_fire = 1
+    local_ship_repair = 0.25
+}
+#特拉比松330
+LSK_modifier_46 = {
+    local_production_efficiency = 0.1
+    trade_goods_size_modifier = 0.1
+    local_sailors_modifier = 0.25
+}
+#奇里乞亚 327
+LSK_modifier_47 = {
+    local_fort_maintenance_modifier = -0.25
+    global_garrison_growth = 0.1
+    local_build_cost = -0.1
+}
+#科尼亚  323
+LSK_modifier_48 = {
+    local_fort_maintenance_modifier = -0.25
+    local_tax_modifier = 0.1
+    local_manpower_modifier = 0.1
+}
+#加拉提亚 326
+LSK_modifier_49 = {
+    statewide_governing_cost = -0.1
+    local_tax_modifier = 0.1
+    local_manpower_modifier = 0.1
+}
+#兴盛的叙利亚
+LSK_modifier_50 = {
+    local_friendly_movement_speed = 0.1
+    local_development_cost = -0.1
+}
+#安条克 2313
+LSK_modifier_51 = {
+    land_morale = 0.05
+    local_defender_dice_roll_bonus = 1
+}
+#大马士革 382
+LSK_modifier_52 = {
+    local_production_efficiency = 0.1
+    allowed_num_of_manufactories = 1
+}
+#高原壁垒
+LSK_modifier_53 = {
+    local_fort_maintenance_modifier = -0.25
+    local_defensiveness = 0.15
+   	local_hostile_attrition = 1
+}
+
+#蒙费拉托祖地 铁之山 2981
+LSK_modifier_54 = {
+    statewide_governing_cost = -0.1
+    local_development_cost = -0.1
+    trade_goods_size_modifier = 0.1
+}
+LSK_modifier_58 = {   #骑士名门
+    monthly_splendor = 1
+    cavalry_shock = 0.25
+}
+
+#卡帕多细亚 2300
+LSK_modifier_55 = {
+    statewide_governing_cost = -0.1
+    local_production_efficiency = 0.1
+    local_development_cost = -0.1
+}
+
+#伯罗奔尼撒攻势
+LSK_modifier_56 = {
+    ae_impact = -0.1
+}
+
+LSK_modifier_57 = {   #振兴士麦那
+    local_development_cost = -0.1
+    trade_value_modifier = 0.1
+	local_governing_cost = -0.1
+}
+
+LSK_Latin_Patriarchate_Moscow = { #莫斯科
+	tax_income = 12
+	local_development_cost = -0.1
+	statewide_governing_cost = -0.2
+    monthly_DD_LSK_holy_dedication_power = 0.02
+}
+LSK_Latin_Patriarchate_Antioch = { #安条克
+	local_garrison_size = 0.15
+	local_development_cost = -0.1
+	papal_influence = 0.25
+    monthly_DD_LSK_holy_dedication_power = 0.02
+}
+
+LSK_Latin_Patriarchate_Baghdad = { #巴格达
+	tax_income = 12
+	local_development_cost = -0.1
+	supply_limit_modifier = 0.25
+    monthly_DD_LSK_holy_dedication_power = 0.02
+}
+
+LSK_Latin_Patriarchate_Yerevan = { #埃里温
+	tax_income = 12
+	local_development_cost = -0.1
+	papal_influence = 0.25
+    monthly_DD_LSK_holy_dedication_power = 0.02
+}
+
+LSK_Latin_Patriarchate_Alexandria = { #亚历山大
+	tax_income = 12
+	local_development_cost = -0.1
+    monthly_DD_LSK_holy_dedication_power = 0.02
+}
+LSK_Latin_Patriarchate_Jerusalem = { #耶路撒冷
+	tax_income = 12
+	local_development_cost = -0.1
+	local_manpower_modifier = 0.25
+    monthly_DD_LSK_holy_dedication_power = 0.02
+}
+LSK_modifier_84a = {
+    local_manpower_modifier = -0.75
+    local_tax_modifier = -0.75
+    local_governing_cost = -0.5
+}
+LSK_modifier_84b = {
+    local_missionary_strength = 0.06
+    local_missionary_maintenance_cost = -0.25
+    local_monthly_devastation = -0.1
+}
+LSK_modifier_84c = {
+    local_unrest = -4
+    local_missionary_strength = -0.2
+    local_religious_unity_contribution = -1
+}
+LSK_modifier_85a = {  #米迦勒之剑
+    warscore_cost_vs_other_religion = -0.1
+    max_general_fire = 1
+    leader_land_fire = 1
+}
+LSK_modifier_85b = {  #加百列之启
+    global_heathen_missionary_strength = 0.03
+    papal_influence_from_cardinals = 0.25
+    diplomatic_reputation = 2
+}
+LSK_modifier_85c = {  #拉斐尔之佑
+    production_efficiency = 0.1
+    trade_efficiency = 0.1
+    min_autonomy_in_territories = -0.1
+}
+
+LSK_modifier_86a = {  #真命之主
+    imperial_authority = 0.15
+    diplomatic_reputation = 2
+}
+
+LSK_modifier_86b = {  #践踏皇冠
+    diplomatic_annexation_cost = -0.15
+    diplomatic_upkeep = 3
+}
+
+LSK_modifier_87 = {  #吸纳希腊学者
+    technology_cost = -0.05
+    innovativeness_gain = 0.25
+    same_culture_advisor_cost = -0.1
+}
+
+LSK_modifier_88 = {  #远征的颂诗
+    war_exhaustion = -0.1
+    leader_siege = 1
+    max_general_siege = 1
+}
+
+LSK_modifier_89 = {  #神罚之火
+	galley_power = 0.1
+    fire_damage = 0.075
+}
+
+LSK_modifier_89_ex = {  #裁罪之火
+	galley_power = 0.15
+    fire_damage = 0.1
+}
+
+LSK_modifier_90 = {  #高加索的圣十字
+	land_attrition = -0.1
+    garrison_size = 0.25
+}
+
+LSK_modifier_91 = {  #东地中海的航路
+    dip_tech_cost_modifier = -0.1
+    global_trade_power = 0.15
+}
+LSK_modifier_92 = {  #埃及的福音
+    advisor_pool = 1
+	production_efficiency = 0.1
+}
+
+LSK_modifier_93 = {  #引领十字军
+	reduced_liberty_desire = 20
+    diplomatic_upkeep = 3
+}
+
+LSK_modifier_94 = {  #罗斯的归途
+	harsh_treatment_cost = -0.25
+    global_unrest = -2
+}
+
+LSK_modifier_95 = {  #意大利王冠
+	core_creation = -0.1
+}
+
+LSK_modifier_96 = {  #北方十字军
+	global_missionary_strength = 0.02
+    leader_land_manuever = 1
+}
+
+LSK_modifier_97 = {  #向东进发
+    land_morale = 0.1
+    global_manpower_modifier = 0.2
+}
+
+LSK_modifier_98 = {  #天父神迹
+	all_power_cost = -0.05
+}
+
+
+LSK_modifier_99= {  #守护不老泉
+    monarch_lifespan = 0.15
+    heir_chance = 0.5
+}
+
+LSK_modifier_100 = {  #天国之国
+    all_estate_possible_privileges = 1
+    papal_influence = 1
+    max_absolutism = 25
+    tolerance_own = 3
+}
+
+LSK_council_focus_modifer_1 = { #聚焦政务
+    stability_cost_to_declare_war = 2
+    diplomatic_annexation_cost = 0.3
+    development_cost_modifier = -0.1
+    min_autonomy_in_territories = -0.15
+    global_unrest = -2
+    all_estate_loyalty_equilibrium = 0.05
+}
+LSK_council_focus_modifer_2 = { #聚焦外务
+    global_regiment_cost = 0.3
+    core_creation = 0.2
+    accept_vassalization_reasons = 20
+    diplomatic_reputation = 2
+    diplomatic_annexation_cost = -0.2
+    diplomatic_upkeep = 2
+}
+LSK_council_focus_modifer_3 = { #聚焦军务
+    global_unrest = 4
+    all_estate_loyalty_equilibrium = -0.1
+    drill_gain_modifier = 0.33
+    siege_ability = 0.15
+    global_regiment_cost = -0.15
+    military_tactics = 0.1
+}
+
+LTE_NE_Dis_recent_culture_modifier = { #近期分离骚乱
+    local_unrest = -1
+    local_manpower_modifier = -0.25
+    local_defensiveness = -0.1
+}
+
+
+LTE_NE_Dis_recent_religion_modifier = { #近期宗教骚乱
+    local_unrest = -1
+    local_missionary_strength = 0.01
+    local_tax_modifier = -0.25
+}

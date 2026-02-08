@@ -1,0 +1,906 @@
+NYDD_ML1_mission_1 = {
+	slot = 1
+	generic = no
+	potential = {
+		OR = {
+			tag = ML1
+			AND = {
+				tag = ARB
+				was_tag = ML1
+			}
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_ML1_control_sea = {
+		icon = mission_disrupt_portuguese_trade
+		position = 1
+		required_missions = {
+
+		}
+		trigger = {
+			220 = {
+				privateer_power = {
+					share = 5
+					country = ROOT
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = NYDD_ML1_control_sea_ttt
+				check_variable = {
+					which = num_of_raided_coasts
+					value = 5
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 220
+		}
+		effect = {
+			custom_tooltip = NYDD_ML1_control_sea_tt
+			set_country_flag = DD_allow_make_raid_cb_flag
+			catalonia_area = {
+				add_permanent_claim = ROOT
+			}
+			valencia_area = {
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+	NYDD_ML1_iberia1 = {
+		icon = mission_tear_down_spanish_strongholds
+		position = 3
+		required_missions = {
+			NYDD_ML1_dreamland
+		}
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 5
+				region = iberia_region
+			}
+		}
+		provinces_to_highlight = {
+			region = iberia_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			custom_tooltip = NYDD_ML1_iberia1_tt
+			tooltip = {
+				add_province_modifier = {
+					name = NYDD_ML1_iberia1_modifier
+					duration = 9125
+				}
+			}
+			hidden_effect = {
+				random_owned_province = {
+					limit = {
+						region = iberia_region
+						NOT = {
+							area = baleares_area
+						}
+						is_island = no
+					}
+					add_province_modifier = {
+						name = NYDD_ML1_iberia1_modifier
+						duration = 9125
+					}
+				}
+			}
+			iberia_region = {
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+	NYDD_ML1_iberia2 = {
+		icon = mission_reclaim_andalucia
+		position = 4
+		required_missions = {
+			NYDD_ML1_iberia1
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 20
+				region = iberia_region
+			}
+		}
+		provinces_to_highlight = {
+			region = iberia_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_ML1_iberia2_modifier
+				duration = 7300
+			}
+		}
+	}
+	NYDD_ML1_iberia3 = {
+		icon = mission_al_andalus
+		position = 5
+		required_missions = {
+			NYDD_ML1_iberia2
+		}
+		trigger = {
+			iberia_region = {
+				type = all
+				owner = {
+					religion_group = muslim
+				}
+			}
+		}
+		provinces_to_highlight = {
+			region = iberia_region
+			NOT = {
+				owner = {
+					religion_group = muslim
+				}
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_ML1.4
+			}
+			custom_tooltip = " "
+			custom_tooltip = NYDD_ML1_iberia3_tt
+			hidden_effect = {
+				every_province = {
+					limit = {
+						country_or_non_sovereign_subject_holds = ROOT
+						OR = {
+							culture_group = adulusian_cg
+							culture = andalucian
+						}
+					}
+					change_culture = adalusi
+				}
+			}
+		}
+	}
+	NYDD_ML1_syria = {
+		icon = mission_saharan_route
+		position = 7
+		required_missions = {
+			NYDD_ML1_master_wm
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 15
+				OR = {
+					area = syria_area
+					area = aleppo_area
+					area = syrian_desert_area
+					area = trans_jordan_area
+					area = palestine_area
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = syria_area
+				area = aleppo_area
+				area = syrian_desert_area
+				area = palestine_area
+				area = trans_jordan_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_ML1.9
+			}
+		}
+	}
+}
+NYDD_ML1_mission_2 = {
+	slot = 2
+	generic = no
+	potential = {
+		OR = {
+			tag = ML1
+			AND = {
+				tag = ARB
+				was_tag = ML1
+			}
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_ML1_dreamland = {
+		icon = mission_invade_island
+		position = 2
+		required_missions = {
+			NYDD_ML1_control_sea
+			NYDD_ML1_set_sail
+		}
+		trigger = {
+			baleares_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			area = baleares_area
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_ML1.2
+			}
+			custom_tooltip = " "
+			change_primary_culture = arabic_culture
+			baleares_area = {
+				change_religion = ROOT
+				change_culture = arabic_culture
+			}
+			sicily_area = {
+				add_permanent_claim = ROOT
+			}
+			western_sicily_area = {
+				add_permanent_claim = ROOT
+			}
+			northern_morocco_area = {
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+	NYDD_ML1_morroco = {
+		icon = mission_reclaim_morocco
+		position = 3
+		required_missions = {
+			NYDD_ML1_dreamland
+		}
+		trigger = {
+			northern_morocco_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			area = northern_morocco_area
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_ML1_morroco_modifier
+				duration = 9125
+			}
+			maghreb_region = {
+				add_permanent_claim = ROOT
+			}
+			343 = {
+				add_trade_modifier = {
+					who = ROOT
+					duration = 9125
+					power = 25
+					key = NYDD_ML1_morroco_TRADE
+				}
+			}
+			224 = {
+				add_trade_modifier = {
+					who = ROOT
+					duration = 9125
+					power = 25
+					key = NYDD_ML1_morroco_TRADE
+				}
+			}
+		}
+	}
+	NYDD_ML1_magrgeb = {
+		icon = mam_arabia
+		position = 4
+		required_missions = {
+			NYDD_ML1_morroco
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 20
+				region = maghreb_region
+			}
+		}
+		provinces_to_highlight = {
+			region = maghreb_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_ML1.6
+			}
+		}
+	}
+	NYDD_ML1_master_wm = {
+		icon = mission_conquer_tunisia
+		position = 6
+		required_missions = {
+			NYDD_ML1_iberia3
+			NYDD_ML1_magrgeb
+			NYDD_ML1_sicily
+		}
+		trigger = {
+			341 = {
+				country_or_non_sovereign_subject_holds = ROOT
+				has_trade_building_trigger = yes
+				development = 25
+				has_tax_building_trigger = yes
+				has_dock_building_trigger = yes
+				has_shipyard_building_trigger = yes
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 341
+		}
+		effect = {
+			341 = {
+				if = {
+					limit = {
+						NOT = {
+							owned_by = ROOT
+						}
+					}
+					cede_province = ROOT
+					add_core = ROOT
+				}
+				add_province_modifier = {
+					name = NYDD_ML1_master_wm_modifier
+					duration = -1
+				}
+				upgrade_dock_building = yes
+				upgrade_shipyard_building = yes
+				upgrade_trade_building = yes
+			}
+			custom_tooltip = " "
+			arabia_region = {
+				add_permanent_claim = ROOT
+			}
+			egypt_region = {
+				add_permanent_claim = ROOT
+			}
+			mashriq_region = {
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+	NYDD_ML1_egypt = {
+		icon = mission_conquer_alexandria
+		position = 7
+		required_missions = {
+			NYDD_ML1_master_wm
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 20
+				region = egypt_region
+			}
+		}
+		provinces_to_highlight = {
+			region = egypt_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_ML1.7
+			}
+		}
+	}
+	NYDD_ML1_arabia = {
+		icon = mission_into_arabia
+		position = 8
+		required_missions = {
+			NYDD_ML1_syria
+			NYDD_ML1_egypt
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 30
+				region = arabia_region
+			}
+		}
+		provinces_to_highlight = {
+			region = arabia_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_ML1.8
+			}
+		}
+	}
+}
+NYDD_ML1_mission_3 = {
+	slot = 3
+	generic = no
+	potential = {
+		OR = {
+			tag = ML1
+			AND = {
+				tag = ARB
+				was_tag = ML1
+			}
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_ML1_raid_go = {
+		icon = mission_retake_ceuta
+		position = 3
+		required_missions = {
+			NYDD_ML1_dreamland
+		}
+		trigger = {
+			corsica_sardinia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			area = corsica_sardinia_area
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			corsica_sardinia_area = {
+				add_nationalism = -20
+				add_province_modifier = {
+					name = NYDD_ML1_raid_go_modifier
+					duration = 9125
+				}
+			}
+			italy_region = {
+				add_permanent_claim = ROOT
+			}
+
+		}
+	}
+	NYDD_ML1_sicily = {
+		icon = arb_sicily
+		position = 5
+		required_missions = {
+			NYDD_ML1_raid_go
+		}
+		trigger = {
+			sicily_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			western_sicily_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = sicily_area
+				area = western_sicily_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			sicily_area = {
+				change_religion = ROOT
+				add_province_modifier = {
+					name = NYDD_ML1_sicily_modifier
+					duration = -1
+				}
+			}
+			western_sicily_area = {
+				change_religion = ROOT
+				add_province_modifier = {
+					name = NYDD_ML1_sicily_modifier
+					duration = -1
+				}
+			}
+		}
+	}
+	NYDD_ML1_italy = {
+		icon = mission_seize_the_isles
+		position = 6
+		required_missions = {
+			NYDD_ML1_sicily
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 20
+				region = italy_region
+			}
+		}
+		provinces_to_highlight = {
+			region = italy_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			custom_tooltip = NYDD_ML1_italy_tt
+			hidden_effect = {
+				every_country = {
+					add_aggressive_expansion = {
+						who = ROOT
+						value = -50
+						apply_calc = no
+					}
+				}
+			}
+			add_country_modifier = {
+				name = NYDD_ML1_italy_modifier
+				duration = 9125
+			}
+		}
+	}
+	NYDD_ML1_italy2 = {
+		icon = mission_dominate_genoa
+		position = 7
+		required_missions = {
+			NYDD_ML1_italy
+		}
+		trigger = {
+			owns = 118
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 30
+				region = italy_region
+			}
+		}
+		provinces_to_highlight = {
+			region = italy_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_ML1.5
+			}
+		}
+	}
+	NYDD_ML1_end = {
+		icon = mission_the_roman_sultan
+		position = 9
+		required_missions = {
+			NYDD_ML1_arabia
+			NYDD_ML1_italy2
+			NYDD_ML1_holy_words
+		}
+		trigger = {
+			palestine_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			mecca_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			all_subject_country = {
+				NOT = {
+					liberty_desire = 25
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				AND = {
+					OR = {
+						area = palestine_area
+						area = mecca_area
+					}
+					NOT = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+				}
+				owner = {
+					is_subject_of = ROOT
+					liberty_desire = 25
+				}
+			}
+
+		}
+		effect = {
+			country_event = {
+				id = DD_ML1.11
+			}
+		}
+	}
+}
+NYDD_ML1_mission_4 = {
+	slot = 4
+	generic = no
+	potential = {
+		OR = {
+			tag = ML1
+			AND = {
+				tag = ARB
+				was_tag = ML1
+			}
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_ML1_expand_navy = {
+		icon = mission_raid_christian_trade
+		position = 2
+		required_missions = {
+			NYDD_ML1_set_sail
+		}
+		trigger = {
+			navy_size = 50
+			num_of_admirals = 3
+			OR = {
+				num_of_heavy_ship = 10
+				num_of_galley = 20
+			}
+		}
+		effect = {
+			custom_tooltip = NYDD_ML1_expand_navy_tt
+			set_country_flag = enable_pirate_raid_po_flag
+			add_country_modifier = {
+				name = NYDD_ML1_expand_navy_modifier
+				duration = 9125
+			}
+		}
+	}
+	NYDD_ML1_len_admiral = {
+		icon = mission_construct_a_corsair_fleet
+		position = 4
+		required_missions = {
+			NYDD_ML1_raid_go
+			NYDD_ML1_expand_navy
+		}
+		trigger = {
+			has_leader_with = { admiral = yes total_pips = 12 }
+			is_monarch_leader = yes
+			navy_tradition = 50
+			OR = {
+				ADM = 5
+				DIP = 5
+				MIL = 5
+				AND = {
+					ADM = 3
+					DIP = 3
+					MIL = 3
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = got_pirate_renowned_pirate_king_tt
+			set_country_flag = can_gain_legendary_pirates_flag
+			random_list = {
+				1 = { trigger = { NOT = { ADM = 6 } } change_adm = 1 }
+				1 = { trigger = { NOT = { DIP = 6 } } change_dip = 1 }
+				1 = { trigger = { NOT = { MIL = 6 } } change_mil = 1 }
+			}
+		}
+	}
+	NYDD_ML1_restore_zongdu = {
+		icon = mission_late_ottoman_reforms
+		position = 6
+		required_missions = {
+			NYDD_ML1_sicily
+			NYDD_ML1_len_admiral
+			NYDD_ML1_good_training
+		}
+		trigger = {
+			num_of_subjects = 2
+			all_subject_country = {
+				NOT = {
+					liberty_desire = 25
+				}
+			}
+			reform_level = 3
+		}
+		provinces_to_highlight = {
+			owner = {
+				is_subject_of = ROOT
+				liberty_desire = 25
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_ML1.3
+			}
+		}
+	}
+	NYDD_ML1_isl_countil = {
+		icon = mission_ottoman_law
+		position = 7
+		required_missions = {
+			NYDD_ML1_restore_zongdu
+		}
+		trigger = {
+			has_adm_advisor_3 = yes
+			has_dip_advisor_3 = yes
+			has_mil_advisor_3 = yes
+			reform_level = 3
+			republican_tradition = 80
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_ML1_isl_countil_modifier
+				duration = -1
+			}
+		}
+	}
+	NYDD_ML1_holy_words = {
+		icon = mission_the_caliph
+		position = 8
+		required_missions = {
+			NYDD_ML1_isl_countil
+			NYDD_ML1_equal
+		}
+		trigger = {
+			if = {
+				limit = {
+					has_estate = estate_church
+				}
+				estate_loyalty = {
+					estate = estate_church
+					loyalty = 60
+				}
+			}
+			theologian = 3
+			OR = {
+				piety = 0.75
+				NOT = {
+					piety = -0.75
+				}
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_ML1.10
+			}
+		}
+	}
+}
+NYDD_ML1_mission_5 = {
+	slot = 5
+	generic = no
+	potential = {
+		OR = {
+			tag = ML1
+			AND = {
+				tag = ARB
+				was_tag = ML1
+			}
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_ML1_set_sail = {
+		icon = mission_look_west
+		position = 1
+		required_missions = {
+
+		}
+		trigger = {
+			navy_size_percentage = 0.8
+			num_of_admirals = 2
+		}
+		provinces_to_highlight = {
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_ML1_set_sail_modifier
+				duration = 7300
+			}
+			baleares_area = {
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+	NYDD_ML1_navy_strong = {
+		icon = mission_aragonese_navy
+		position = 3
+		required_missions = {
+			NYDD_ML1_expand_navy
+		}
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 10
+				has_shipyard_building_trigger = yes
+			}
+			has_flagship = yes
+			num_of_admirals_with_traits = 1
+			has_leader_with = {
+				admiral = yes
+				total_pips = 18
+			}
+			navy_size = 100
+		}
+		provinces_to_highlight = {
+			owned_by = ROOT
+			NOT = {
+				has_shipyard_building_trigger = yes
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_ML1_navy_strong_modifier
+				duration = -1
+			}
+		}
+	}
+	NYDD_ML1_good_training = {
+		icon = mission_sponsor_piracy
+		position = 5
+		required_missions = {
+			NYDD_ML1_navy_strong
+		}
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 10
+				has_dock_building_trigger = yes
+			}
+			num_of_marines = 15
+			has_mil_advisor_3 = yes
+			OR = {
+				navigator = 3
+				naval_reformer = 3
+			}
+		}
+		provinces_to_highlight = {
+			owned_by = ROOT
+			NOT = {
+				has_dock_building_trigger = yes
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_ML1_good_training_modifier
+				duration = -1
+			}
+		}
+	}
+	NYDD_ML1_equal = {
+		icon = mission_fiqh_laws
+		position = 7
+		required_missions = {
+
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 30
+				religion = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			religion = ROOT
+			country_or_non_sovereign_subject_holds = ROOT
+		}
+		effect = {
+			custom_tooltip = NYDD_ML1_equal_tt
+			hidden_effect = {
+				capital_scope = {
+					change_religion = ROOT
+					add_reform_center = khawarij
+				}
+			}
+			define_advisor = {
+				type = theologian
+				skill = 3
+				cost_multiplier = 0.5
+			}
+		}
+	}
+}

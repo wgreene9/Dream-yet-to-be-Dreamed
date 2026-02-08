@@ -1,0 +1,4464 @@
+NYDD_BOH_mission_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = BOH
+			was_tag = BOH
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_BOH_aftermath = {
+		icon = mission_devastate_christianity
+		position = 1
+		trigger = {
+			stability = 1
+			moravia_area = {
+				type = all
+				owned_by = ROOT
+				NOT = {
+					devastation = 5
+				}
+			}
+			bohemia_area = {
+				type = all
+				owned_by = ROOT
+				NOT = {
+					devastation = 5
+				}
+			}
+			erzgebirge_area = {
+				type = all
+				owned_by = ROOT
+				NOT = {
+					devastation = 5
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = erzgebirge_area
+				area = moravia_area
+				area = bohemia_area
+			}
+			OR = {
+				devastation = 5
+				NOT = {
+					owned_by = ROOT
+				}
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					has_country_modifier = boh_hussite_destruction
+				}
+				remove_country_modifier = boh_hussite_destruction
+			}
+			custom_tooltip = boh_remove_all_devastation
+			add_country_modifier = {
+				name = boh_recovered_from_hussite_wars
+				duration = 9125
+			}
+			silesia_area = {
+				add_permanent_claim = ROOT
+			}
+			lusatia_area = {
+				add_permanent_claim = ROOT
+			}
+			slovakia_area = {
+				add_permanent_claim = ROOT
+			}
+			austria_proper_area = {
+				add_permanent_claim = ROOT
+			}
+			inner_austria_area = {
+				add_permanent_claim = ROOT
+			}
+			upper_franconia_area = {
+				add_permanent_claim = ROOT
+			}
+			franconia_area = {
+				add_permanent_claim = ROOT
+			}
+			lower_bavaria_area = {
+				add_permanent_claim = ROOT
+			}
+			east_bavaria_area = {
+				add_permanent_claim = ROOT
+			}
+			upper_bavaria_area = {
+				add_permanent_claim = ROOT
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						OR = {
+							area = bohemia_area
+							area = moravia_area
+							area = erzgebirge_area
+						}
+					}
+					add_devastation = -100
+				}
+			}
+		}
+	}
+	NYDD_BOH_annex_prince = {
+		icon = balance_of_power
+		position = 3
+		trigger = {
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+				culture_group = germanic
+			}
+		}
+		required_missions = {
+			NYDD_BOH_aftermath
+		}
+		provinces_to_highlight = {
+			culture_group = germanic
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			add_yearly_manpower = 2
+			add_country_modifier = {
+				name = NYDD_BOH_annex_prince_modifier
+				duration = -1
+			}
+			south_german_region = {
+				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
+			if = {
+				limit = {
+					has_country_flag = DD_BOH_LUX_path_flag
+				}
+				custom_tooltip = NYDD_BOH_is_LUX_path_tt
+				custom_tooltip = NYDD_BOH_annex_prince_tt1
+				hidden_effect = {
+					every_country = {
+						limit = {
+							culture_group = germanic
+						}
+						add_aggressive_expansion = {
+							who = ROOT
+							value = -50
+							apply_calc = no
+						}
+					}
+				}
+			}
+		}
+	}
+	NYDD_BOH_austria = {
+		icon = hungarian_union
+		position = 5
+		trigger = {
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+				OR = {
+					area = inner_austria_area
+					area = austria_proper_area
+					area = tirol_area
+				}
+			}
+		}
+		required_missions = {
+			NYDD_BOH_annex_prince
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = inner_austria_area
+				area = austria_proper_area
+				area = tirol_area
+			}
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			custom_tooltip = NYDD_BOH_austria_tt
+			hidden_effect = {
+				DD_BOH_remove_german_ambition_modifier = yes
+				add_country_modifier = {
+					name = NYDD_BOH_annex_prince_modifier2
+					duration = -1
+				}
+			}
+			TT_NYDD_owns_province_get_tt = yes
+			tooltip = {
+				add_nationalism = -10
+				add_local_autonomy = -25
+			}
+			custom_tooltip = " "
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						OR = {
+							area = inner_austria_area
+							area = austria_proper_area
+							area = tirol_area
+						}
+					}
+					add_nationalism = -10
+					add_local_autonomy = -25
+				}
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_BOH_LUX_path_flag
+				}
+				custom_tooltip = NYDD_BOH_is_LUX_path_tt
+				add_accepted_culture_or_dip_power = {
+					culture = styria_germanic
+					value = 100
+				}
+
+			}
+		}
+	}
+	NYDD_BOH_franconia = {
+		icon = conquer_franconia
+		position = 7
+		trigger = {
+			67 = {
+				country_or_subject_holds = ROOT
+			}
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 8
+				OR = {
+					area = upper_franconia_area
+					area = franconia_area
+				}
+			}
+		}
+		required_missions = {
+			NYDD_BOH_austria
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = franconia_area
+				area = upper_franconia_area
+			}
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_BOH_franconia_modifier
+				duration = 7300
+			}
+			custom_tooltip = NYDD_BOH_franconia_tt
+			hidden_effect = {
+				DD_BOH_remove_german_ambition_modifier = yes
+				add_country_modifier = {
+					name = NYDD_BOH_annex_prince_modifier3
+					duration = -1
+				}
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_BOH_LUX_path_flag
+				}
+				custom_tooltip = NYDD_BOH_is_LUX_path_tt
+				67 = {
+					NYDD_add_center_of_trade_level1_effect = yes
+				}
+			}
+		}
+	}
+	NYDD_BOH_bavaria = {
+		icon = duchy_of_bavaria
+		position = 8
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 10
+				OR = {
+					area = lower_bavaria_area
+					area = east_bavaria_area
+					area = upper_bavaria_area
+				}
+			}
+		}
+		required_missions = {
+			NYDD_BOH_franconia
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = lower_bavaria_area
+				area = east_bavaria_area
+				area = upper_bavaria_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_BOH_bavaria_modifier
+				duration = 7300
+			}
+			custom_tooltip = NYDD_BOH_bavaria_tt
+			hidden_effect = {
+				DD_BOH_remove_german_ambition_modifier = yes
+				add_country_modifier = {
+					name = NYDD_BOH_annex_prince_modifier4
+					duration = -1
+				}
+			}
+			DD_BOH_possible_glass_add_1 = yes
+			if = {
+				limit = {
+					has_country_flag = DD_BOH_LUX_path_flag
+				}
+				custom_tooltip = NYDD_BOH_is_LUX_path_tt
+				DD_BOH_LUX_path_extand_german_bouns = yes
+			}
+		}
+	}
+	NYDD_BOH_last_land = {
+		icon = the_imperial_border
+		position = 9
+		trigger = {
+			south_german_region = {
+				type = all
+				country_or_subject_holds = ROOT
+			}
+		}
+		required_missions = {
+			NYDD_BOH_bavaria
+			NYDD_BOH_swabia
+		}
+		provinces_to_highlight = {
+			region = south_german_region
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			#custom_tooltip = NYDD_BOH_last_land_tt2
+			custom_tooltip = NYDD_BOH_last_land_tt
+			hidden_effect = {
+				DD_BOH_remove_german_ambition_modifier = yes
+				add_country_modifier = {
+					name = NYDD_BOH_annex_prince_modifier5
+					duration = -1
+				}
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_BOH_LUX_path_flag
+				}
+				custom_tooltip = NYDD_BOH_is_LUX_path_tt
+				DD_BOH_LUX_path_extand_german_bouns = yes
+			}
+		}
+	}
+}
+NYDD_BOH_mission_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = BOH
+			was_tag = BOH
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_BOH_kracow = {
+		icon = mission_pol_revival_krakow
+		position = 3
+		trigger = {
+			OR = {
+				262 = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				KRA = {
+					NOT = {
+						num_of_cities = 3
+					}
+					has_opinion = {
+						who = ROOT
+						value = 100
+					}
+					guaranteed_by = ROOT
+					ai = yes
+					is_at_war = no
+					is_subject = no
+				}
+			}
+		}
+		required_missions = {
+			NYDD_BOH_silisia
+		}
+		provinces_to_highlight = {
+			province_id = 262
+		}
+		effect = {
+			poland_region = {
+				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
+			if = {
+				limit = {
+					KRA = {
+						NOT = {
+							num_of_cities = 3
+						}
+						has_opinion = {
+							who = ROOT
+							value = 100
+						}
+						guaranteed_by = ROOT
+						ai = yes
+						is_at_war = no
+						is_subject = no
+					}
+				}
+				TT_NYDD_complete_by_dip_tt_yes = yes
+				create_subject = {
+					subject_type = vassal
+					subject = KRA
+				}
+				if = {
+					limit = {
+						has_country_flag = DD_BOH_local_path_flag
+					}
+					custom_tooltip = " "
+					custom_tooltip = NYDD_BOH_is_local_path_tt
+					create_subject = {
+						subject_type = incorporated_vassal
+						subject = KRA
+					}
+				}
+			}
+			else = {
+				TT_NYDD_complete_by_dip_tt_no = yes
+				tooltip = {
+					create_subject = {
+						subject_type = vassal
+						subject = KRA
+					}
+					if = {
+						limit = {
+							has_country_flag = DD_BOH_local_path_flag
+						}
+						custom_tooltip = " "
+						custom_tooltip = NYDD_BOH_is_local_path_tt
+						create_subject = {
+							subject_type = incorporated_vassal
+							subject = KRA
+						}
+					}
+				}
+			}
+			custom_tooltip = " "
+			custom_tooltip = DD_END
+			if = {
+				limit = {
+					262 = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+				}
+				TT_NYDD_complete_by_conquer_tt_yes = yes
+				262 = {
+					add_core = ROOT
+					add_devastation = -25
+					add_or_upgrade_trade_building = yes
+				}
+				if = {
+					limit = {
+						has_country_flag = DD_BOH_local_path_flag
+					}
+					custom_tooltip = " "
+					custom_tooltip = NYDD_BOH_is_local_path_tt
+					262 = {
+						DD_add_great_project = {
+							type = krakow_cloth_hall
+						}
+					}
+				}
+			}
+			else = {
+				TT_NYDD_complete_by_conquer_tt_no = yes
+				tooltip = {
+					262 = {
+						add_core = ROOT
+						add_devastation = -25
+						add_or_upgrade_trade_building = yes
+					}
+					if = {
+						limit = {
+							has_country_flag = DD_BOH_local_path_flag
+						}
+						custom_tooltip = " "
+						custom_tooltip = NYDD_BOH_is_local_path_tt
+						262 = {
+							DD_add_great_project = {
+								type = krakow_cloth_hall
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	NYDD_BOH_poland = {
+		icon = polish_diplomacy
+		position = 4
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 12
+				OR = {
+					area = mazovia_area
+					area = kuyavia_area
+					area = central_poland_area
+					area = wielkopolska_area
+				}
+			}
+		}
+		required_missions = {
+			NYDD_BOH_kracow
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = mazovia_area
+				area = kuyavia_area
+				area = central_poland_area
+				area = wielkopolska_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+
+		}
+		effect = {
+			country_event = {
+				id = DD_BOH.16
+			}
+			custom_tooltip = " "
+			DD_unite_poland_effect = yes
+			baltic_region = {
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+	NYDD_BOH_prussia = {
+		icon = mission_conquer_prussia
+		position = 5
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 6
+				OR = {
+					area = east_prussia_area
+					area = west_prussia_area
+				}
+			}
+		}
+		required_missions = {
+			NYDD_BOH_poland
+			NYDD_BOH_brandenburg
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = east_prussia_area
+				area = west_prussia_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_BOH.20
+			}
+		}
+	}
+	NYDD_BOH_restore_kralovec = {
+		icon = develop_konigsberg
+		required_missions = {
+			NYDD_BOH_prussia
+		}
+		position = 6
+
+		trigger = {
+			41 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			41 = {
+				development = 25
+			}
+			41 = {
+				religion = ROOT
+			}
+			41 = {
+				NOT = {
+					num_free_building_slots = 1
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = boh_baltic_dev_tt
+				NOT = {
+					any_province = {
+						has_port = yes
+						sea_zone = {
+							area = baltic_area
+						}
+						higher_development_than = 41
+					}
+				}
+			}
+		}
+
+		provinces_to_highlight = {
+			OR = {
+				province_id = 41
+				AND = {
+					has_port = yes
+					sea_zone = {
+						area = baltic_area
+					}
+					higher_development_than = 41
+				}
+			}
+		}
+
+		effect = {
+			41 = {
+				add_base_production = 3
+			}
+			41 = {
+				add_province_modifier = {
+					name = "boh_pearl_of_the_baltics"
+					duration = -1
+				}
+			}
+			41 = {
+				add_trade_modifier = {
+					who = ROOT
+					duration = -1
+					power = 50
+					key = BOH_AMBER_ROAD
+				}
+			}
+		}
+	}
+	NYDD_BOH_hansa = {
+		icon = mission_bane_of_the_hansa
+		position = 7
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 10
+				OR = {
+					area = lower_saxony_area
+					area = mecklenburg_area
+					area = weser_area
+				}
+			}
+		}
+		required_missions = {
+			NYDD_BOH_saxony
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = lower_saxony_area
+				area = mecklenburg_area
+				area = weser_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			45 = {
+				add_trade_modifier = {
+					who = ROOT
+					duration = -1
+					power = 50
+					key = NYDD_BOH_hansa_modifier
+				}
+			}
+			add_country_modifier = {
+				name = NYDD_BOH_hansa_modifier
+				duration = 7300
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_BOH_LUX_path_flag
+				}
+				custom_tooltip = NYDD_BOH_is_LUX_path_tt
+				add_mercantilism_or_monarch_power = {
+					amount = 5
+				}
+			}
+		}
+	}
+	NYDD_BOH_swabia = {
+		icon = control_swabia
+		position = 8
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 10
+				OR = {
+					area = upper_rhineland_area
+					area = alsace_area
+					area = lower_swabia_area
+					area = upper_swabia_area
+				}
+			}
+		}
+		required_missions = {
+			NYDD_BOH_franconia
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = upper_rhineland_area
+				area = alsace_area
+				area = lower_swabia_area
+				area = upper_swabia_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_BOH_swabia_modifier
+				duration = 7300
+			}
+			DD_BOH_possible_glass_add_1 = yes
+			if = {
+				limit = {
+					is_emperor = yes
+				}
+				custom_tooltip = NYDD_BOH_is_emperor_yes
+				add_imperial_influence = 10
+			}
+			else = {
+				custom_tooltip = NYDD_BOH_is_emperor_no
+				tooltip = {
+					add_imperial_influence = 10
+				}
+			}
+			custom_tooltip = " "
+			if = {
+				limit = {
+					SWA = {
+						is_emperor = yes
+					}
+					NOT = {
+						has_global_flag = DD_HRE_free_election_flag
+					}
+				}
+				custom_tooltip = NYDD_BOH_swabia_yes
+				dismantle_hre = yes
+			}
+			else = {
+				custom_tooltip = NYDD_BOH_swabia_no
+				tooltip = {
+					dismantle_hre = yes
+				}
+			}
+			custom_tooltip = " "
+			if = {
+				limit = {
+					has_country_flag = DD_BOH_LUX_path_flag
+				}
+				custom_tooltip = NYDD_BOH_is_LUX_path_tt
+				DD_BOH_LUX_path_extand_german_bouns = yes
+			}
+		}
+	}
+}
+NYDD_BOH_mission_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = BOH
+			was_tag = BOH
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_BOH_silisia = {
+		icon = take_silesia
+		position = 2
+		trigger = {
+			lusatia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			silesia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		required_missions = {
+			NYDD_BOH_aftermath
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = lusatia_area
+				area = silesia_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_BOH.10
+			}
+			custom_tooltip = " "
+			south_saxony_area = {
+				add_permanent_claim = ROOT
+			}
+			thuringia_area = {
+				add_permanent_claim = ROOT
+			}
+			neumark_area = {
+				add_permanent_claim = ROOT
+			}
+			mittelmark_area = {
+				add_permanent_claim = ROOT
+			}
+			central_poland_area = {
+				add_permanent_claim = ROOT
+			}
+			malopolska_area = {
+				add_permanent_claim = ROOT
+			}
+			wielkopolska_area = {
+				add_permanent_claim = ROOT
+			}
+			northern_saxony_area = {
+				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
+			if = {
+				limit = {
+					has_country_flag = DD_BOH_local_path_flag
+				}
+				custom_tooltip = NYDD_BOH_is_local_path_tt
+				every_province = {
+					if = {
+						limit = {
+							area = lusatia_area
+						}
+						change_culture = sorbian
+					}
+					if = {
+						limit = {
+							area = silesia_area
+						}
+						change_culture = schlesian
+					}
+				}
+			}
+		}
+	}
+	NYDD_BOH_brandenburg = {
+		icon = electorate_of_brandenburg
+		position = 4
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 6
+				OR = {
+					area = neumark_area
+					area = mittelmark_area
+				}
+			}
+		}
+		required_missions = {
+			NYDD_BOH_silisia
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = neumark_area
+				area = mittelmark_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			north_german_region = {
+				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
+			if = {
+				limit = {
+					DD_germaen_war_or_northfed_exist = yes
+				}
+				custom_tooltip = NYDD_BOH_brandenburg_tt
+				set_global_flag = DD_north_fed_dismatle_flag
+				hidden_effect = {
+					country_event = {
+						id = DD_BRA.94
+					}
+				}
+			}
+			else = {
+				change_ruler_stat = {
+					type = mil
+					amount = 1
+				}
+			}
+			custom_tooltip = " "
+
+			if = {
+				limit = {
+					has_global_flag = DD_german_war_start_flag
+				}
+				custom_tooltip = NYDD_BOH_brandenburg_ttyes
+				add_country_modifier = {
+					name = NYDD_BOH_brandenburg_modifier
+					duration = 7300
+				}
+				tooltip = {
+					TT_NYDD_complete_by_else_tt_no = yes
+					mittelmark_area = {
+						add_local_autonomy = -25
+						add_core = ROOT
+					}
+					neumark_area = {
+						add_local_autonomy = -25
+						add_core = ROOT
+					}
+				}
+			}
+			else = {
+				custom_tooltip = NYDD_BOH_brandenburg_ttno
+				tooltip = {
+					add_country_modifier = {
+						name = NYDD_BOH_brandenburg_modifier
+						duration = 7300
+					}
+				}
+				TT_NYDD_complete_by_else_tt_yes = yes
+				mittelmark_area = {
+					add_local_autonomy = -25
+					add_core = ROOT
+				}
+				neumark_area = {
+					add_local_autonomy = -25
+					add_core = ROOT
+				}
+			}
+			custom_tooltip = " "
+			if = {
+				limit = {
+					is_emperor = yes
+				}
+				custom_tooltip = NYDD_BOH_is_emperor_yes
+				add_imperial_influence = 10
+			}
+			else = {
+				custom_tooltip = NYDD_BOH_is_emperor_no
+				tooltip = {
+					add_imperial_influence = 10
+				}
+			}
+		}
+	}
+	NYDD_BOH_saxony = {
+		icon = electorate_of_saxony
+		position = 6
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 10
+				OR = {
+					area = thuringia_area
+					area = northern_saxony_area
+					area = south_saxony_area
+				}
+			}
+		}
+		required_missions = {
+			NYDD_BOH_brandenburg
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = thuringia_area
+				area = northern_saxony_area
+				area = south_saxony_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			NYDD_add_army_tradition_or_mil_power = {
+				amount = 15
+			}
+			add_country_modifier = {
+				name = NYDD_BOH_saxony_modifier
+				duration = 7300
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_BOH_LUX_path_flag
+				}
+				custom_tooltip = NYDD_BOH_is_LUX_path_tt
+				DD_create_general_40 = yes
+			}
+		}
+	}
+	NYDD_BOH_rhina = {
+		icon = rhineland_conquest
+		position = 7
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 10
+				OR = {
+					area = lower_rhineland_area
+					area = north_rhine_area
+					area = palatinate_area
+				}
+			}
+		}
+		required_missions = {
+			NYDD_BOH_saxony
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = lower_rhineland_area
+				area = north_rhine_area
+				area = palatinate_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_BOH_rhina_modifier
+				duration = 7300
+			}
+			custom_tooltip = NYDD_BOH_rhina_tt
+			DD_BOH_possible_glass_add_1 = yes
+			hidden_effect = {
+				set_variable = {
+					which = tmep_boh
+					value = 10
+				}
+				if = {
+					limit = {
+						has_country_flag = DD_BOH_local_path_flag
+					}
+					change_variable = {
+						which = tmep_boh
+						value = 5
+					}
+				}
+				while = {
+					limit = {
+						north_german_region = {
+							country_or_subject_holds = ROOT
+							OR = {
+								area = lower_rhineland_area
+								area = north_rhine_area
+								area = palatinate_area
+							}
+							base_production = 2
+						}
+						check_variable = {
+							which = tmep_boh
+							value = 1
+						}
+					}
+					random_province = {
+						limit = {
+							country_or_subject_holds = ROOT
+							OR = {
+								area = lower_rhineland_area
+								area = north_rhine_area
+								area = palatinate_area
+							}
+							base_production = 2
+						}
+						add_base_production = -1
+					}
+					if = {
+						limit = {
+							OR = {
+								NOT = {
+									capital_scope = {
+										development = 40
+									}
+								}
+								AND = {
+									has_country_flag = DD_BOH_LUX_path_flag
+									NOT = {
+										capital_scope = {
+											development = 50
+										}
+									}
+								}
+							}
+						}
+						capital_scope = {
+							add_base_production = 1
+						}
+					}
+					else = {
+						random_owned_province = {
+							limit = {
+								area = bohemia_area
+								NOT = {
+									is_capital_of = ROOT
+								}
+							}
+							add_base_production = 1
+						}
+					}
+					change_variable = {
+						which = temp_boh
+						value = -1
+					}
+				}
+			}
+			add_years_of_income = 1
+			if = {
+				limit = {
+					has_country_flag = DD_BOH_LUX_path_flag
+				}
+				custom_tooltip = NYDD_BOH_is_LUX_path_tt
+				custom_tooltip = NYDD_BOH_rhina_tt2
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_BOH_local_path_flag
+				}
+				custom_tooltip = NYDD_BOH_is_local_path_tt
+				custom_tooltip = NYDD_BOH_rhina_tt3
+			}
+		}
+	}
+	NYDD_BOH_control_north = {
+		icon = encroach_on_the_germans
+		position = 8
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 60
+				region = north_german_region
+			}
+		}
+		required_missions = {
+			NYDD_BOH_hansa
+			NYDD_BOH_rhina
+			NYDD_BOH_pommaria
+		}
+		provinces_to_highlight = {
+			region = north_german_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_BOH_control_north_modifier
+				duration = -1
+			}
+			if = {
+				limit = {
+					SWA = {
+						is_emperor = yes
+					}
+				}
+				custom_tooltip = NYDD_BOH_control_north_tt
+			}
+			else = {
+				change_ruler_stat = {
+					amount = 1
+					type = adm
+				}
+				custom_tooltip = " "
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_BOH_LUX_path_flag
+				}
+				custom_tooltip = NYDD_BOH_is_LUX_path_tt
+				DD_BOH_LUX_path_extand_german_bouns = yes
+			}
+		}
+	}
+
+}
+NYDD_BOH_mission_3_1 = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = BOH
+			was_tag = BOH
+		}
+		NOT = {
+			has_country_flag = DD_BOH_holy_path_flag
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_BOH_true_hre = {
+		icon = lead_the_empire
+		position = 10
+		trigger = {
+			mission_completed = NYDD_BOH_our_empire
+			OR = {
+				AND = {
+					government_rank = 3
+					south_german_region = {
+						type = all
+						country_or_subject_holds = ROOT
+					}
+					north_german_region = {
+						type = all
+						country_or_subject_holds = ROOT
+					}
+				}
+				AND = {
+					is_emperor = yes
+					hre_reform_passed = emperor_renovatio
+				}
+			}
+		}
+		required_missions = {
+			NYDD_BOH_last_land
+			NYDD_BOH_control_north
+		}
+		provinces_to_highlight = {
+			NOT = {
+				hre_size = 1
+			}
+			OR = {
+				region = south_german_region
+				region = north_german_region
+			}
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = DD_BOH_LUX_path_flag
+				}
+				country_event = {
+					id = DD_BOH.39
+				}
+				custom_tooltip = " "
+				if = {
+					limit = {
+						hre_size = 1
+					}
+					custom_tooltip = NYDD_BOH_true_hre_tt
+					set_country_flag = DD_easier_form_HRE_flag
+				}
+				else_if = {
+					limit = {
+						NOT = {
+							tag = HLR
+						}
+					}
+					custom_tooltip = NYDD_BOH_true_hre_tt2
+					set_country_flag = DD_allow_form_HRE_flag
+				}
+			}
+			else = {
+				country_event = {
+					id = DD_BOH.38
+				}
+			}
+
+		}
+	}
+}
+NYDD_BOH_mission_3_1_holy = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = BOH
+			was_tag = BOH
+		}
+		has_country_flag = DD_BOH_holy_path_flag
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_BOH_today_poem = {
+		icon = mission_book_of_royal_degrees
+		position = 10
+		trigger = {
+			government_rank = 3
+			south_german_region = {
+				type = all
+				country_or_subject_holds = ROOT
+			}
+			north_german_region = {
+				type = all
+				country_or_subject_holds = ROOT
+			}
+			mission_completed = NYDD_BOH_death_alive
+			mission_completed = NYDD_BOH_religion_or_death2
+		}
+		required_missions = {
+			NYDD_BOH_last_land
+			NYDD_BOH_control_north
+		}
+		provinces_to_highlight = {
+			OR = {
+				region = south_german_region
+				region = north_german_region
+			}
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_BOH.40
+			}
+		}
+	}
+}
+NYDD_BOH_mission_5_1 = {
+	slot = 5
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = BOH
+			was_tag = BOH
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_BOH_peace_and_love = {
+		icon = defenestrate_the_heretics
+		position = 1
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_BOH_peace_and_love_ttt
+				has_country_flag = DD_BOH_branch_1_flag_selected
+			}
+			NOT = {
+				num_of_rebel_armies = 1
+			}
+			NOT = {
+				num_of_rebel_controlled_provinces = 1
+			}
+		}
+
+		provinces_to_highlight = {
+			controlled_by = REB
+			owned_by = ROOT
+		}
+		effect = {
+			add_legitimacy_equivalent = {
+				amount = 20
+				republican_tradition = 10
+			}
+			custom_tooltip = " "
+			add_country_modifier = {
+				name = NYDD_BOH_peace_and_love_modifier
+				duration = 9125
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_country_flag = DD_BOH_holy_path_flag
+					}
+				}
+				country_event = {
+					id = DD_BOH.5
+					days = 30
+				}
+				custom_tooltip = " "
+				slovakia_area = {
+					add_permanent_claim = ROOT
+				}
+				transdanubia_area = {
+					add_permanent_claim = ROOT
+				}
+				alfold_area = {
+					add_permanent_claim = ROOT
+				}
+			}
+		}
+	}
+}
+NYDD_BOH_mission_4_branch = {
+	slot = 4
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = BOH
+			was_tag = BOH
+		}
+		NOT = {
+			has_country_flag = DD_BOH_branch_1_flag_selected
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_BOH_branch_4_2 = {
+		icon = mission_unknown_mission
+		position = 2
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_BOH_branch_4_2_ttt
+				always = no
+			}
+		}
+		required_missions = {
+			NYDD_BOH_peace_and_love
+		}
+		effect = {
+			custom_tooltip = NYDD_BOH_branch_4_2_ttt
+		}
+	}
+	NYDD_BOH_branch_4_3 = {
+		icon = mission_unknown_mission
+		position = 3
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_BOH_branch_4_2_ttt
+				always = no
+			}
+		}
+		required_missions = {
+			NYDD_BOH_branch_4_2
+		}
+		effect = {
+			custom_tooltip = NYDD_BOH_branch_4_2_ttt
+		}
+	}
+	NYDD_BOH_branch_4_4 = {
+		icon = mission_unknown_mission
+		position = 4
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_BOH_branch_4_2_ttt
+				always = no
+			}
+		}
+		required_missions = {
+			NYDD_BOH_branch_4_3
+		}
+		effect = {
+			custom_tooltip = NYDD_BOH_branch_4_2_ttt
+		}
+	}
+	NYDD_BOH_branch_4_5 = {
+		icon = mission_unknown_mission
+		position = 5
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_BOH_branch_4_2_ttt
+				always = no
+			}
+		}
+		required_missions = {
+			NYDD_BOH_branch_4_4
+		}
+		effect = {
+			custom_tooltip = NYDD_BOH_branch_4_2_ttt
+		}
+	}
+}
+NYDD_BOH_mission_5_branch = {
+	slot = 5
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = BOH
+			was_tag = BOH
+		}
+		NOT = {
+			has_country_flag = DD_BOH_branch_1_flag_selected
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_BOH_branch_5_2 = {
+		icon = mission_unknown_mission
+		position = 2
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_BOH_branch_4_2_ttt
+				always = no
+			}
+		}
+		required_missions = {
+			NYDD_BOH_peace_and_love
+		}
+		effect = {
+			custom_tooltip = NYDD_BOH_branch_4_2_ttt
+		}
+	}
+	NYDD_BOH_branch_5_3 = {
+		icon = mission_unknown_mission
+		position = 3
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_BOH_branch_4_2_ttt
+				always = no
+			}
+		}
+		required_missions = {
+			NYDD_BOH_branch_5_2
+		}
+		effect = {
+			custom_tooltip = NYDD_BOH_branch_4_2_ttt
+		}
+	}
+	NYDD_BOH_branch_5_4 = {
+		icon = mission_unknown_mission
+		position = 4
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_BOH_branch_4_2_ttt
+				always = no
+			}
+		}
+		required_missions = {
+			NYDD_BOH_branch_5_3
+		}
+		effect = {
+			custom_tooltip = NYDD_BOH_branch_4_2_ttt
+		}
+	}
+	NYDD_BOH_branch_5_5 = {
+		icon = mission_unknown_mission
+		position = 5
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_BOH_branch_4_2_ttt
+				always = no
+			}
+		}
+		required_missions = {
+			NYDD_BOH_branch_5_4
+		}
+		effect = {
+			custom_tooltip = NYDD_BOH_branch_4_2_ttt
+		}
+	}
+}
+NYDD_BOH_mission_4_branch_LUX = {
+	slot = 4
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = BOH
+			was_tag = BOH
+		}
+		has_country_flag = DD_BOH_LUX_path_flag
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_BOH_hungry_LUX = {
+		icon = hungarian_union
+		position = 2
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_BOH_hungry_LUX_ttt
+				has_country_flag = DD_BOH_SLO_event_end_flag
+			}
+			army_size = HUN
+			if = {
+				limit = {
+					overlord_of = SLO
+					ai = no
+				}
+				SLO = {
+					has_support_loyalists = yes
+				}
+			}
+			else = {
+				legitimacy = HUN
+				prestige = HUN
+			}
+		}
+		required_missions = {
+			NYDD_BOH_peace_and_love
+		}
+		provinces_to_highlight = {
+			owned_by = HUN
+		}
+		effect = {
+			add_legitimacy_or_mil_power = {
+				amount = 10
+			}
+			if = {
+				limit = {
+					exists = HUN
+					valid_for_personal_unions_trigger = yes
+					HUN = {
+						valid_for_personal_unions_trigger = yes
+						has_country_flag = DD_BOH_give_up_SLO_flag
+					}
+				}
+				country_event = {
+					id = DD_BOH.47
+				}
+			}
+			else_if = {
+				limit = {
+					exists = HUN
+					valid_for_personal_unions_trigger = yes
+					HUN = {
+						valid_for_personal_unions_trigger = yes
+					}
+				}
+				add_casus_belli = {
+					type = cb_claim_personal_union
+					months = 300
+					target = HUN
+				}
+				HUN = {
+					add_opinion = {
+						who = ROOT
+						modifier = claimed_throne_on_us
+					}
+				}
+			}
+			custom_tooltip = " "
+			if = {
+				limit = {
+					overlord_of = SLO
+				}
+				custom_tooltip = NYDD_BOH_hungry_LUX_ttyes
+				create_subject = {
+					subject_type = integrated_personal_union
+					subject = SLO
+				}
+			}
+			else = {
+				custom_tooltip = NYDD_BOH_hungry_LUX_ttno
+				tooltip = {
+					create_subject = {
+						subject_type = integrated_personal_union
+						subject = SLO
+					}
+				}
+			}
+		}
+	}
+	NYDD_BOH_integrate_crown = {
+		icon = bohemian_commonwealth
+		position = 3
+		trigger = {
+			OR = {
+				overlord_of = HUN
+				AND = {
+					slovakia_area = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					transdanubia_area = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					alfold_area = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+				}
+			}
+		}
+		required_missions = {
+			NYDD_BOH_hungry_LUX
+		}
+		provinces_to_highlight = {
+			OR = {
+				owned_by = HUN
+				area = slovakia_area
+				area = transdanubia_area
+				area = alfold_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_BOH.8
+			}
+			if = {
+				limit = {
+					overlord_of = HUN
+					NOT = {
+						HUN = {
+							NOT = {
+								liberty_desire = 10
+							}
+							has_opinion = {
+								who = ROOT
+								value = 0
+							}
+						}
+					}
+				}
+				custom_tooltip = NYDD_BOH_integrate_crown_tt
+			}
+			custom_tooltip = " "
+			carpathia_region = {
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+	NYDD_BOH_germanize = {
+		icon = imperial_ascendancy
+		position = 4
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 20
+				culture_group = germanic
+			}
+			estate_loyalty = {
+				estate = all
+				loyalty = 60
+			}
+		}
+		required_missions = {
+			NYDD_BOH_integrate_crown
+		}
+		provinces_to_highlight = {
+			culture_group = germanic
+			NOT = {
+				owned_by = ROOT
+			}
+		}
+		effect = {
+			DD_change_primary_culture = {
+				culture = bohemia_germanic
+			}
+			DD_culture_integrate_effect = {
+				old = "
+				OR = {
+					culture = czech
+					culture = moravia_WS
+				}
+				"
+				new = bohemia_germanic
+			}
+			add_country_modifier = {
+				name = NYDD_BOH_germanize_modifier
+				duration = -1
+			}
+			define_advisor = {
+				type = natural_scientist
+				skill = 2
+				culture = bohemia_germanic
+				cost_multiplier = 0.33
+			}
+			define_advisor = {
+				type = statesman
+				skill = 2
+				culture = bohemia_germanic
+				cost_multiplier = 0.33
+			}
+			define_advisor = {
+				type = recruitmaster
+				skill = 2
+				culture = bohemia_germanic
+				cost_multiplier = 0.33
+			}
+		}
+	}
+	NYDD_BOH_new_german = {
+		icon = bohemian_borderlands
+		position = 5
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 30
+				culture_group = germanic
+				num_of_buildings_in_province = 1
+				num_of_times_improved = 1
+			}
+			owns_all_provinces = {
+				culture = sorbian
+			}
+			owns_all_provinces = {
+				culture = schlesian
+			}
+			owns_all_provinces = {
+				culture = slovak
+			}
+			owns_all_provinces = {
+				culture = hungarian
+			}
+		}
+		required_missions = {
+			NYDD_BOH_germanize
+		}
+		provinces_to_highlight = {
+			culture_group = germanic
+			owned_by = ROOT
+			OR = {
+				NOT = {
+					num_of_buildings_in_province = 1
+				}
+				NOT = {
+					num_of_times_improved = 1
+				}
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					NOT = {
+						tag = HLR
+					}
+				}
+				country_event = {
+					id = DD_BOH.42
+				}
+				custom_tooltip = " "
+			}
+			custom_tooltip = NYDD_BOH_new_german_tt
+			DD_culture_integrate_effect = {
+				old = "
+				culture = sorbian
+				"
+				new = Sorben_germanic
+			}
+			DD_culture_integrate_effect = {
+				old = "
+				culture = schlesian
+				"
+				new = schlesien_germanic
+			}
+			DD_culture_integrate_effect = {
+				old = "
+				culture = hungarian
+				"
+				new = hungarian_germanic
+			}
+			DD_culture_integrate_effect = {
+				old = "
+				culture = slovak
+				"
+				new = Winden_germanic
+			}
+			hidden_effect = {
+				remove_country_modifier = NYDD_BOH_germanize_modifier
+				add_country_modifier = {
+					name = NYDD_BOH_germanize_modifier2
+					duration = -1
+				}
+			}
+		}
+	}
+}
+NYDD_BOH_mission_5_branch_monarchy = {
+	slot = 5
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = BOH
+			was_tag = BOH
+		}
+		OR = {
+			has_country_flag = DD_BOH_local_path_flag
+			has_country_flag = DD_BOH_LUX_path_flag
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_BOH_down_SWA = {
+		icon = reformatio_sigismundi
+		position = 2
+		trigger = {
+			SWA = {
+				is_emperor = no
+			}
+		}
+		required_missions = {
+			NYDD_BOH_peace_and_love
+		}
+		provinces_to_highlight = {
+			owned_by = SWA
+		}
+		effect = {
+			if = {
+				limit = {
+					hre_size = 1
+				}
+				add_country_modifier = {
+					name = NYDD_BOH_down_SWA_modiifer
+					duration = 9125
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = NYDD_BOH_down_SWA_modiifer2
+					duration = 9125
+				}
+			}
+			if = {
+				limit = {
+					is_emperor = yes
+				}
+				custom_tooltip = NYDD_BOH_is_emperor_yes
+				add_imperial_influence = 10
+			}
+			else = {
+				custom_tooltip = NYDD_BOH_is_emperor_no
+				tooltip = {
+					add_imperial_influence = 10
+				}
+			}
+		}
+	}
+	NYDD_BOH_empire = {
+		icon = holy_state
+		position = 3
+		trigger = {
+			if = {
+				limit = {
+					hre_size = 1
+				}
+				is_emperor = yes
+				calc_true_if = {
+					desc = WOC_secure_the_imperial_crown.tooltip
+					all_elector = {
+						preferred_emperor = ROOT
+						has_opinion = { who = ROOT value = 75 }
+					}
+					amount = 4
+				}
+				custom_trigger_tooltip = {
+					tooltip = NYDD_BOH_empire_ttt
+					NOT = {
+						any_country = {
+							is_part_of_hre = yes
+							prestige = ROOT
+						}
+					}
+				}
+			}
+			else = {
+				has_dip_advisor_2 = yes
+				calc_true_if = {
+					amount = 2
+					all_ally = {
+						has_opinion = { who = ROOT value = 125 }
+					}
+				}
+			}
+
+		}
+		required_missions = {
+			NYDD_BOH_down_SWA
+		}
+		provinces_to_highlight = {
+			owner = {
+				is_part_of_hre = yes
+				prestige = ROOT
+				NOT = {
+					tag = ROOT
+				}
+			}
+		}
+		effect = {
+			add_imperial_influence = 10
+			if = {
+				limit = {
+					hre_size = 1
+				}
+				add_country_modifier = {
+					name = NYDD_BOH_empire_modifier
+					duration = 9125
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = NYDD_BOH_empire_modifier2
+					duration = 9125
+				}
+			}
+
+			change_ruler_stat = {
+				amount = 1
+				type = dip
+			}
+			custom_tooltip = " "
+			if = {
+				limit = {
+					has_government_mechanic = DD_BOH_LUX_mechanic
+				}
+				custom_tooltip = NYDD_BOH_empire_tt
+			}
+		}
+	}
+	NYDD_BOH_reform_hre = {
+		icon = reform_bergordnung
+		position = 4
+		trigger = {
+			if = {
+				limit = {
+					hre_size = 1
+				}
+				is_emperor = yes
+				hre_reform_passed = emperor_reichsstabilitaet
+			}
+			else = {
+				has_dip_advisor_3 = yes
+				NOT = {
+					great_power_rank = 4
+				}
+			}
+
+		}
+		required_missions = {
+			NYDD_BOH_empire
+		}
+
+		effect = {
+			change_ruler_stat = {
+				type = adm
+				amount = 1
+			}
+			DD_add_ruler_personality = {
+				personality = reformist_personality
+			}
+		}
+	}
+	NYDD_BOH_our_empire = {
+		icon = centralized_empire
+		position = 5
+		trigger = {
+			if = {
+				limit = {
+					hre_size = 1
+				}
+				is_emperor = yes
+				hre_reform_passed = emperor_perpetual_diet
+				custom_trigger_tooltip = {
+					tooltip = NYDD_BOH_our_empire_ttt
+					all_province = {
+						OR = {
+							is_part_of_hre = no
+							AND = {
+								owner = {
+									is_part_of_hre = yes
+									OR = {
+										is_subject = no
+										overlord = {
+											is_part_of_hre = yes
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+			else = {
+				government_rank = 3
+				NOT = {
+					great_power_rank = 3
+				}
+				num_of_owned_provinces_with = {
+					value = 120
+					is_core = ROOT
+					OR = {
+						region = north_german_region
+						region = south_german_region
+						region = italy_region
+					}
+				}
+			}
+		}
+		required_missions = {
+			NYDD_BOH_reform_hre
+		}
+		provinces_to_highlight = {
+			if = {
+				limit = {
+					hre_size = 1
+				}
+				is_part_of_hre = yes
+				owner = {
+					OR = {
+						is_part_of_hre = no
+						AND = {
+							is_subject = yes
+							overlord = {
+								is_part_of_hre = no
+							}
+						}
+					}
+				}
+			}
+			else = {
+				OR = {
+					region = north_german_region
+					region = south_german_region
+					region = italy_region
+				}
+				OR = {
+					NOT = {
+						owned_by = ROOT
+					}
+					NOT = {
+						is_core = ROOT
+					}
+				}
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					hre_size = 1
+				}
+				hre_inheritable = yes
+				clr_global_flag = DD_HRE_free_election_flag
+				set_country_flag = DD_HRE_lock_election_flag
+				if = {
+					limit = {
+						hre_religion_locked = no
+					}
+					set_hre_religion_treaty = yes
+				}
+				custom_tooltip = " "
+				country_event = {
+					id = DD_BOH.45
+				}
+				custom_tooltip = " "
+			}
+			else = {
+				add_country_modifier = {
+					name = NYDD_BOH_our_empire_modifier
+					duration = -1
+				}
+			}
+			custom_tooltip = NYDD_BOH_our_empire_tt2
+			set_country_flag = HLR_enable_iron_crowned_trait_flag
+		}
+	}
+
+}
+NYDD_BOH_mission_4_branch_local = {
+	slot = 4
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = BOH
+			was_tag = BOH
+		}
+		has_country_flag = DD_BOH_local_path_flag
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_BOH_unite_SLO = {
+		icon = mission_recover_nitrava
+		position = 2
+		trigger = {
+			slovakia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		required_missions = {
+			NYDD_BOH_peace_and_love
+		}
+		provinces_to_highlight = {
+			area = slovakia_area
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			slovakia_area = {
+				add_devastation = -20
+				add_nationalism = -10
+				add_province_modifier = {
+					name = NYDD_BOH_unite_SLO_modifier
+					duration = -1
+				}
+			}
+			add_accepted_culture_or_dip_power = {
+				culture = slovak
+				free = yes
+			}
+		}
+	}
+	NYDD_BOH_expel_maygar = {
+		icon = jageillonian_union
+		position = 3
+		trigger = {
+			transdanubia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			alfold_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		required_missions = {
+			NYDD_BOH_unite_SLO
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = transdanubia_area
+				area = alfold_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_BOH.9
+			}
+			custom_tooltip = " "
+			carpathia_region = {
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+	NYDD_BOH_deny_germanize = {
+		icon = a_strong_government
+		position = 4
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 20
+				culture_group = west_slavic
+				num_of_times_improved = 2
+			}
+			custom_trigger_tooltip = {
+				tooltip = NYDD_BOH_deny_germanize_ttt1
+				NOT = {
+					any_country = {
+						culture_group = germanic
+						total_development = ROOT
+					}
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = NYDD_BOH_deny_germanize_ttt2
+				NOT = {
+					any_country = {
+						culture_group = west_slavic
+						total_development = ROOT
+					}
+				}
+			}
+		}
+		required_missions = {
+			NYDD_BOH_expel_maygar
+		}
+		provinces_to_highlight = {
+			OR = {
+				AND = {
+					culture_group = west_slavic
+					owned_by = ROOT
+					NOT = {
+						num_of_times_improved = 2
+					}
+				}
+				owner = {
+					NOT = {
+						tag = ROOT
+					}
+					OR = {
+						culture_group = germanic
+						culture_group = west_slavic
+					}
+					total_development = ROOT
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = NYDD_BOH_deny_germanize_tt
+			hidden_effect = {
+				every_province = {
+					limit = {
+						culture_group = west_slavic
+					}
+					add_permanent_claim = ROOT
+				}
+			}
+			add_country_modifier = {
+				name = NYDD_BOH_deny_germanize_modifier
+				duration = -1
+			}
+			if = {
+				limit = {
+					mission_completed = NYDD_BOH_pommaria
+				}
+				custom_tooltip = NYDD_BOH_pommaria_tt2
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_BOH_9a
+				}
+				custom_tooltip = NYDD_BOH_deny_germanize_tt2
+
+			}
+		}
+	}
+	NYDD_BOH_west_salv_union = {
+		icon = restore_great_moravia
+		position = 5
+		trigger = {
+			is_great_power = yes
+			owns_all_provinces = {
+				culture_group = west_slavic
+			}
+		}
+		required_missions = {
+			NYDD_BOH_deny_germanize
+		}
+		provinces_to_highlight = {
+			culture_group = west_slavic
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			custom_tooltip = NYDD_BOH_west_salv_union_tt
+			set_country_flag = DD_allow_form_GMA_flag
+			custom_tooltip = NYDD_BOH_west_salv_union_tt2
+			hidden_effect = {
+				remove_country_modifier = NYDD_BOH_deny_germanize_modifier
+				add_country_modifier = {
+					name = NYDD_BOH_deny_germanize_modifier2
+					duration = -1
+				}
+			}
+		}
+	}
+}
+NYDD_BOH_mission_4_branch_holy = {
+	slot = 4
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = BOH
+			was_tag = BOH
+		}
+		has_country_flag = DD_BOH_holy_path_flag
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_BOH_war_never_change = {
+		icon = revenge_for_nicopolis
+		position = 2
+		trigger = {
+			OR = {
+				national_focus = MIL
+				has_mil_advisor_2 = yes
+			}
+			OR = {
+				at_war_with_religious_enemy = yes
+				has_country_modifier = papal_sanction_for_holy_war
+				has_idea_group = religious_ideas
+				ruler_has_personality = zealot_personality
+				cb_on_religious_enemies = yes
+			}
+
+		}
+		required_missions = {
+			NYDD_BOH_peace_and_love
+		}
+		effect = {
+			custom_tooltip = NYDD_BOH_war_never_change_tt
+			set_country_flag = war_against_heresy_flag
+
+			custom_tooltip = NYDD_BOH_war_never_change_tt2
+			set_country_flag = DD_increase_chance_for_zealot_personality_flag
+		}
+	}
+	NYDD_BOH_bussiness = {
+		icon = crush_heretic_strongholds
+		position = 3
+		trigger = {
+			OR = {
+				invested_papal_influence = 50
+				is_papal_controller = yes
+				is_previous_papal_controller = yes
+				calc_true_if = {
+					amount = 3
+					DD_has_papal_modifier = yes
+				}
+			}
+			if = {
+				limit = {
+					exists = PAP
+				}
+				PAP = {
+					OR = {
+						has_opinion = {
+							who = ROOT
+							value = 100
+						}
+						custom_trigger_tooltip = {
+							tooltip = NYDD_BOH_bussiness_ttt
+							has_opinion_modifier = {
+								who = ROOT
+								modifier = improved_relation
+								value = 90
+							}
+						}
+					}
+				}
+			}
+		}
+		required_missions = {
+			NYDD_BOH_war_never_change
+		}
+		provinces_to_highlight = {
+			owned_by = ROOT
+		}
+		effect = {
+			change_ruler_stat = {
+				amount = 1
+				type = adm
+			}
+			custom_tooltip = " "
+			custom_tooltip = NYDD_BOH_bussiness_tt
+			set_country_flag = MUG_disable_sinner_flag
+			ruthenia_region = {
+				add_permanent_claim = ROOT
+			}
+			russia_region = {
+				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
+			if = {
+				limit = {
+					NOT = {
+						full_idea_group = religious_ideas
+					}
+				}
+				custom_tooltip = NYDD_BOH_bussiness_ttyes
+				add_country_modifier = {
+					name = NYDD_BOH_bussiness_modifier
+					duration = 9125
+				}
+				tooltip = {
+					TT_NYDD_complete_by_else_tt_no = yes
+					add_country_modifier = {
+						name = NYDD_BOH_bussiness_modifier2
+						duration = 9125
+					}
+				}
+			}
+			else = {
+				custom_tooltip = NYDD_BOH_bussiness_ttno
+				tooltip = {
+					add_country_modifier = {
+						name = NYDD_BOH_bussiness_modifier
+						duration = 9125
+					}
+				}
+				TT_NYDD_complete_by_else_tt_yes = yes
+				add_country_modifier = {
+					name = NYDD_BOH_bussiness_modifier2
+					duration = 9125
+				}
+			}
+		}
+	}
+	NYDD_BOH_religion_or_death = {
+		icon = mission_develop_kiev
+		position = 4
+		trigger = {
+			280 = {
+				has_tax_building_trigger = yes
+				country_or_subject_holds = ROOT
+				religion = ROOT
+			}
+		}
+		required_missions = {
+			NYDD_BOH_bussiness
+		}
+		provinces_to_highlight = {
+			province_id = 280
+		}
+		effect = {
+			280 = {
+				add_core = ROOT
+				DD_add_religious_center_effect = {
+					religion = catholic
+				}
+				DD_add_religious_center_effect = {
+					religion = protestant
+				}
+				DD_add_religious_center_effect = {
+					religion = reformed
+				}
+				add_nationalism = -30
+			}
+			custom_tooltip = " "
+			crimea_region = {
+				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
+			custom_tooltip = NYDD_BOH_religion_or_death_tt
+			hidden_effect = {
+				every_subject_country = {
+					limit = {
+						capital_scope = {
+							OR = {
+								region = russia_region
+								region = ruthenia_region
+							}
+						}
+					}
+					change_religion = ROOT
+					ROOT = {
+						add_papal_influence = 10
+						NYDD_add_church_power_or_power = {
+							amount = 25
+						}
+					}
+				}
+			}
+		}
+	}
+	NYDD_BOH_religion_or_death2 = {
+		icon = mission_fall_of_third_rome
+		position = 5
+		trigger = {
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 50
+				religion = ROOT
+				OR = {
+					region = russia_region
+					region = ruthenia_region
+				}
+			}
+		}
+		required_missions = {
+			NYDD_BOH_religion_or_death
+		}
+		provinces_to_highlight = {
+			OR = {
+				region = russia_region
+				region = ruthenia_region
+			}
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_BOH_religion_or_death2_modifier
+				duration = -1
+			}
+			if = {
+				limit = { NOT = { has_global_flag = catholics_healed_schism_rus_orthodox } }
+				custom_tooltip = NYDD_BOH_religion_or_death2_tt
+				hidden_effect = {
+					set_global_flag = catholics_healed_schism_rus_orthodox
+					every_country = {
+						limit = {
+							religion = rus_orthodox
+						}
+						country_event = { id = DD_BOH.24 }
+					}
+				}
+			}
+			else = {
+				add_papal_influence = 100
+				add_stability_or_adm_power = yes
+			}
+
+		}
+	}
+
+}
+NYDD_BOH_mission_5_branch_holy = {
+	slot = 5
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = BOH
+			was_tag = BOH
+		}
+		has_country_flag = DD_BOH_holy_path_flag
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_BOH_peace_far_away = {
+		icon = mission_humiliate_lubeck
+		position = 2
+		trigger = {
+			land_maintenance = 1.0
+			if = {
+				limit = {
+					ai = no
+				}
+				OPL = {
+					OR = {
+						has_spy_network_from = {
+							who = ROOT
+							value = 10
+						}
+						is_subject_of = ROOT
+						exists = no
+					}
+				}
+				GLG = {
+					OR = {
+						has_spy_network_from = {
+							who = ROOT
+							value = 10
+						}
+						is_subject_of = ROOT
+						exists = no
+					}
+				}
+				SIL = {
+					OR = {
+						has_spy_network_from = {
+							who = ROOT
+							value = 10
+						}
+						is_subject_of = ROOT
+						exists = no
+					}
+				}
+			}
+			else = {
+				is_at_war = no
+			}
+		}
+		required_missions = {
+			NYDD_BOH_peace_and_love
+		}
+		provinces_to_highlight = {
+			OR = {
+				owned_by = SIL
+				owned_by = OPL
+				owned_by = GLG
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					OPL = {
+						OR = {
+							is_subject_of = ROOT
+							exists = no
+						}
+					}
+					GLG = {
+						OR = {
+							is_subject_of = ROOT
+							exists = no
+						}
+					}
+					SIL = {
+						OR = {
+							is_subject_of = ROOT
+							exists = no
+						}
+					}
+				}
+				NYDD_add_mana_scaled_on_monarch_skill = yes
+			}
+			else = {
+				country_event = {
+					id = DD_BOH.13
+				}
+				custom_tooltip = NYDD_BOH_peace_far_away_tt
+			}
+		}
+	}
+	NYDD_BOH_home_sweet_home = {
+		icon = chivalry_is_not_dead
+		position = 3
+		trigger = {
+			bohemia_area = {
+				type = all
+				country_or_subject_holds = ROOT
+				religion = ROOT
+			}
+			erzgebirge_area = {
+				type = all
+				country_or_subject_holds = ROOT
+				religion = ROOT
+			}
+			moravia_area = {
+				type = all
+				country_or_subject_holds = ROOT
+				religion = ROOT
+			}
+			lusatia_area = {
+				type = all
+				country_or_subject_holds = ROOT
+				religion = ROOT
+			}
+			silesia_area = {
+				type = all
+				country_or_subject_holds = ROOT
+				religion = ROOT
+			}
+		}
+		required_missions = {
+			NYDD_BOH_peace_far_away
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = bohemia_area
+				area = erzgebirge_area
+				area = moravia_area
+				area = lusatia_area
+				area = silesia_area
+			}
+			OR = {
+				NOT = {
+					religion = ROOT
+				}
+				NOT = {
+					country_or_subject_holds = ROOT
+				}
+			}
+		}
+		effect = {
+			add_papal_influence = 20
+			silesia_area = {
+				add_province_modifier = {
+					name = NYDD_BOH_home_sweet_home_modifier
+					duration = 18250
+				}
+			}
+			change_ruler_stat = {
+				amount = 1
+				type = adm
+			}
+		}
+	}
+	NYDD_BOH_victory = {
+		icon = mission_sword_of_the_reformation
+		position = 4
+		trigger = {
+			religion_group = christian
+			cb_on_religious_enemies = yes
+			OR = {
+				any_war_enemy_country = {
+					religion_group = DD_confucianism_group
+				}
+				any_owned_province = {
+					religion_group = DD_confucianism_group
+				}
+			}
+		}
+		required_missions = {
+			NYDD_BOH_home_sweet_home
+		}
+		provinces_to_highlight = {
+			religion_group = DD_confucianism_group
+			has_discovered = ROOT
+		}
+		effect = {
+			if = {
+				limit = {
+					NOT = {
+						full_idea_group = religious_ideas
+					}
+				}
+				custom_tooltip = NYDD_BOH_victory_tt
+			}
+			else = {
+				custom_tooltip = NYDD_BOH_victory_tt2
+			}
+			set_country_flag = DD_BOH_unlock_eastern_holy_war_cb_flag
+			add_country_modifier = {
+				name = NYDD_BOH_victory_modifier
+				duration = 9125
+			}
+			custom_tooltip = NYDD_BOH_victory_tt3
+		}
+	}
+	NYDD_BOH_death_alive = {
+		icon = spread_piety
+		position = 5
+		trigger = {
+			religion_group = christian
+			custom_trigger_tooltip = {
+				tooltip = NYDD_BOH_death_alive_ttt
+				NOT = {
+					any_known_country = {
+						capital_scope = {
+							continent = europe
+						}
+						OR = {
+							religion_group = DD_confucianism_group
+							religion_group = eastern_religion_group
+						}
+					}
+				}
+			}
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 12
+				region = crimea_region
+				religion = ROOT
+			}
+			466 = {
+				country_or_subject_holds = ROOT
+				religion = ROOT
+			}
+		}
+		required_missions = {
+			NYDD_BOH_victory
+		}
+		provinces_to_highlight = {
+			OR = {
+				AND = {
+					ROOT = {
+						NOT = {
+							num_of_provinces_owned_or_owned_by_subjects_with = {
+								value = 10
+								region = crimea_region
+								religion = ROOT
+							}
+						}
+					}
+					region = crimea_region
+				}
+				province_id = 466
+				owner = {
+					capital_scope = {
+						continent = europe
+					}
+					OR = {
+						religion_group = DD_confucianism_group
+						religion_group = eastern_religion_group
+					}
+				}
+			}
+			NOT = {
+				OR = {
+					country_or_subject_holds = ROOT
+					religion = ROOT
+				}
+			}
+		}
+		effect = {
+			set_country_flag = DD_BOH_holy_war_for_eastern_religion_modifier
+			custom_tooltip = NYDD_BOH_death_alive_tt2
+			tooltip = {
+				add_province_modifier = {
+					name = NYDD_BOH_death_alive_modifier3
+					duration = 9125
+				}
+			}
+			custom_tooltip = NYDD_BOH_death_alive_tt
+			if = {
+				limit = {
+					has_country_modifier = NYDD_BOH_victory_modifier
+				}
+				custom_tooltip = NYDD_BOH_death_alive_ttyes
+				add_country_modifier = {
+					name = NYDD_BOH_death_alive_modifier2
+					duration = -1
+				}
+				tooltip = {
+					TT_NYDD_complete_by_else_tt_no = yes
+					add_country_modifier = {
+						name = NYDD_BOH_death_alive_modifier
+						duration = -1
+					}
+				}
+			}
+			else = {
+				custom_tooltip = NYDD_BOH_death_alive_ttno
+				tooltip = {
+					add_country_modifier = {
+						name = NYDD_BOH_death_alive_modifier2
+						duration = -1
+					}
+				}
+				TT_NYDD_complete_by_else_tt_yes = yes
+				add_country_modifier = {
+					name = NYDD_BOH_death_alive_modifier
+					duration = -1
+				}
+			}
+		}
+	}
+
+}
+
+NYDD_BOH_mission_4_1 = {
+	slot = 4
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = BOH
+			was_tag = BOH
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_BOH_pommaria = {
+		icon = mission_the_gryf
+		position = 7
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 6
+				OR = {
+					area = hinter_pommern_area
+					area = vorpommern_area
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = hinter_pommern_area
+				area = vorpommern_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		required_missions = {
+			NYDD_BOH_saxony
+		}
+		effect = {
+			add_sailors = 1000
+			add_country_modifier = {
+				name = NYDD_BOH_pommaria_modifier
+				duration = 7300
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_BOH_LUX_path_flag
+				}
+				custom_tooltip = NYDD_BOH_is_LUX_path_tt
+				add_sailors = 1000
+				1257 = {
+					light_ship = ROOT
+					light_ship = ROOT
+					light_ship = ROOT
+				}
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_BOH_local_path_flag
+				}
+				custom_tooltip = NYDD_BOH_is_local_path_tt
+				vorpommern_area = {
+					limit = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					change_culture = pommeranian_WS
+				}
+				hinter_pommern_area = {
+					limit = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					change_culture = pommeranian_WS
+				}
+				hidden_effect = {
+					every_subject_country = {
+						limit = {
+							culture = pommeranian
+						}
+						DD_change_primary_culture = {
+							culture = pommeranian_WS
+						}
+					}
+				}
+				if = {
+					limit = {
+						NOT = {
+							mission_completed = NYDD_BOH_deny_germanize
+						}
+					}
+					custom_tooltip = NYDD_BOH_pommaria_tt
+				}
+				else = {
+					custom_tooltip = NYDD_BOH_pommaria_tt2
+				}
+			}
+		}
+	}
+}
+
+NYDD_BOH_mission_5_2 = {
+	slot = 5
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = BOH
+			was_tag = BOH
+		}
+		NOT = {
+			has_country_flag = DD_BOH_holy_path_flag
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_BOH_adm = {
+		icon = medici_bank_ledgers
+		position = 6
+		trigger = {
+			has_completed_idea_group_of_category = {
+				adm_ideas = yes
+			}
+			OR = {
+				government_rank = 3
+				total_own_and_non_tributary_subject_development = 500
+			}
+		}
+		required_missions = {
+
+		}
+		effect = {
+			country_event = {
+				id = DD_BOH.12
+			}
+			custom_tooltip = " "
+			add_country_modifier = {
+				name = NYDD_BOH_adm_modifier
+				duration = 9125
+			}
+			set_country_flag = DD_BOH_branch_2_flag_selected
+		}
+	}
+}
+NYDD_BOH_mission_5_3 = {
+	slot = 5
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = BOH
+			was_tag = BOH
+		}
+		has_country_flag = DD_BOH_holy_path_flag
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_BOH_reform_wave = {
+		icon = show_piety
+		position = 6
+		trigger = {
+			NOT = {
+				current_age = age_of_discovery
+			}
+			OR = {
+				NOT = {
+					religion = catholic
+				}
+				has_government_power = {
+					mechanic_type = DD_BOH_holy_mechanic
+					power_type = DD_BOH_holy_power
+					value = 33
+				}
+				NOT = {
+					has_government_power = {
+						mechanic_type = DD_BOH_holy_mechanic
+						power_type = DD_BOH_holy_power
+						value = -33
+					}
+				}
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_BOH.30
+			}
+			custom_tooltip = NYDD_BOH_reform_wave_tt
+		}
+	}
+}
+NYDD_BOH_mission_5_branch_2 = {
+	slot = 5
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = BOH
+			was_tag = BOH
+		}
+		NOT = {
+			has_country_flag = DD_BOH_branch_2_flag_selected
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_BOH_branch_5_7 = {
+		icon = mission_unknown_mission
+		position = 7
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_BOH_branch_4_2_ttt
+				always = no
+			}
+		}
+		required_missions = {
+			NYDD_BOH_adm
+			NYDD_BOH_reform_wave
+		}
+		effect = {
+			custom_tooltip = NYDD_BOH_branch_4_2_ttt
+		}
+	}
+	NYDD_BOH_branch_5_8 = {
+		icon = mission_unknown_mission
+		position = 8
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_BOH_branch_4_2_ttt
+				always = no
+			}
+		}
+		required_missions = {
+			NYDD_BOH_branch_5_7
+		}
+		effect = {
+			custom_tooltip = NYDD_BOH_branch_4_2_ttt
+		}
+	}
+	NYDD_BOH_branch_5_9 = {
+		icon = mission_unknown_mission
+		position = 9
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_BOH_branch_4_2_ttt
+				always = no
+			}
+		}
+		required_missions = {
+			NYDD_BOH_branch_5_8
+		}
+		effect = {
+			custom_tooltip = NYDD_BOH_branch_4_2_ttt
+		}
+	}
+}
+NYDD_BOH_mission_5_branch_2_decentral = {
+	slot = 5
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = BOH
+			was_tag = BOH
+		}
+		has_country_flag = DD_BOH_decentral_path_flag
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_BOH_equal = {
+		icon = balance_the_estates
+		position = 7
+		trigger = {
+			has_adm_advisor_2 = yes
+			num_of_owned_provinces_with = {
+				value = 10
+				has_courthouse_building_trigger = yes
+				NOT = {
+					culture = ROOT
+				}
+			}
+			num_accepted_cultures = 2
+		}
+		required_missions = {
+			NYDD_BOH_adm
+		}
+		provinces_to_highlight = {
+			NOT = {
+				culture = ROOT
+			}
+			owned_by = ROOT
+			has_courthouse_building_trigger = no
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_BOH_equal_modifier
+				duration = 9125
+			}
+			custom_tooltip = NYDD_BOH_equal_tt
+			hidden_effect = {
+				for = {
+					amount = 5
+					effect = "
+					random_owned_province = {
+						limit = {
+							has_courthouse_building_trigger = yes
+							NOT = {
+								culture = ROOT
+							}
+						}
+						upgrade_courthouse_building = yes
+					}
+					"
+				}
+			}
+		}
+	}
+	NYDD_BOH_new_law = {
+		icon = bavarian_cultural_dominance
+		position = 8
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 20
+				has_courthouse_building_trigger = yes
+			}
+			government_reform_progress = 100
+		}
+		required_missions = {
+			NYDD_BOH_equal
+		}
+		provinces_to_highlight = {
+			has_courthouse_building_trigger = no
+			owned_by = ROOT
+		}
+		effect = {
+			set_country_flag = NYDD_BOH_new_law_bonus_flag
+			add_country_modifier = {
+				name = NYDD_BOH_new_law_modifier
+				duration = 9125
+			}
+			custom_tooltip = NYDD_BOH_new_law_tt
+			tooltip = {
+				add_province_modifier = {
+					name = NYDD_BOH_new_law_modifier2
+					duration = -1
+				}
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						has_courthouse_building_trigger = yes
+					}
+					add_province_modifier = {
+						name = NYDD_BOH_new_law_modifier2
+						duration = -1
+					}
+				}
+			}
+			DD_add_ruler_personality = {
+				personality = lawgiver_personality
+			}
+		}
+	}
+	NYDD_BOH_never_apart = {
+		icon = spread_the_von_wettins
+		position = 9
+		trigger = {
+			NOT = {
+				average_unrest = 0
+			}
+			NOT = {
+				average_autonomy_above_min = 5
+			}
+		}
+		required_missions = {
+			NYDD_BOH_new_law
+		}
+		provinces_to_highlight = {
+			OR = {
+				unrest = 0
+				local_autonomy_above_min = 5
+			}
+			owned_by = ROOT
+		}
+		effect = {
+			if = {
+				limit = {
+					has_government_mechanic = DD_BOH_LUX_mechanic
+				}
+				custom_tooltip = NYDD_BOH_never_apart_tt2
+			}
+			custom_tooltip = NYDD_BOH_never_apart_tt
+			add_country_modifier = {
+				name = NYDD_BOH_never_apart_modifier
+				duration = -1
+			}
+			if = {
+				limit = {
+					OR = {
+						mission_completed = NYDD_BOH_new_german
+						has_country_flag = DD_BOH_local_path_flag
+					}
+				}
+				country_event = {
+					id = DD_BOH.43
+				}
+			}
+		}
+	}
+
+}
+NYDD_BOH_mission_5_branch_2_central = {
+	slot = 5
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = BOH
+			was_tag = BOH
+		}
+		has_country_flag = DD_BOH_central_path_flag
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_BOH_iron_fist = {
+		icon = league_of_the_public_weal
+		position = 7
+		trigger = {
+			has_adm_advisor_2 = yes
+			calc_true_if = {
+				amount = 10
+				desc = NYDD_BOH_iron_fist_ttt
+				all_owned_province = {
+					has_province_modifier = autonomy_decreased
+				}
+			}
+
+		}
+		required_missions = {
+			NYDD_BOH_adm
+		}
+		provinces_to_highlight = {
+			owned_by = ROOT
+			local_autonomy_above_min = 1
+			NOT = {
+				OR = {
+					has_province_modifier = autonomy_decreased
+					has_province_modifier = autonomy_increased
+				}
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_BOH_iron_fist_modifier
+				duration = 9125
+			}
+			custom_tooltip = NYDD_BOH_iron_fist_tt
+			hidden_effect = {
+				every_owned_province = {
+					remove_province_modifier = autonomy_decreased
+				}
+				add_rebel_progress = {
+					value = 30
+				}
+			}
+		}
+	}
+	NYDD_BOH_centralize = {
+		icon = appease_the_estates
+		position = 8
+		trigger = {
+			NOT = {
+				average_autonomy_above_min = 5
+			}
+			NOT = {
+				rebel_progress_at_least = {
+					value = 30
+				}
+			}
+			NOT = {
+				num_of_rebel_armies = 1
+			}
+		}
+		required_missions = {
+			NYDD_BOH_iron_fist
+		}
+		provinces_to_highlight = {
+			local_autonomy_above_min = 5
+			owned_by = ROOT
+		}
+		effect = {
+			add_rebel_progress = {
+				value = -10
+			}
+			custom_tooltip = NYDD_BOH_centralize_tt
+			tooltip = {
+				add_province_modifier = {
+					name = NYDD_BOH_centralize_modifier
+					duration = -1
+				}
+			}
+			set_country_flag = NYDD_BOH_centralize_flag
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						has_courthouse_building_trigger = yes
+					}
+					add_province_modifier = {
+						name = NYDD_BOH_centralize_modifier
+						duration = -1
+					}
+				}
+			}
+		}
+	}
+	NYDD_BOH_unite_state = {
+		icon = mission_crown_of_wenceslas
+		position = 9
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 20
+				has_courthouse_building_trigger = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = NYDD_BOH_unite_state_ttt
+				check_variable = {
+					which = centralized_state_times
+					value = 2
+				}
+			}
+		}
+		required_missions = {
+			NYDD_BOH_centralize
+		}
+		provinces_to_highlight = {
+			has_courthouse_building_trigger = no
+			owned_by = ROOT
+		}
+		effect = {
+			if = {
+				limit = {
+					has_government_mechanic = DD_BOH_LUX_mechanic
+				}
+				custom_tooltip = NYDD_BOH_unite_state_tt
+			}
+			add_country_modifier = {
+				name = NYDD_BOH_unite_state_modifier
+				duration = -1
+			}
+			if = {
+				limit = {
+					OR = {
+						mission_completed = NYDD_BOH_new_german
+						has_country_flag = DD_BOH_local_path_flag
+					}
+				}
+				country_event = {
+					id = DD_BOH.43
+				}
+			}
+		}
+	}
+
+}
+NYDD_BOH_mission_5_branch_2_holy_human = {
+	slot = 5
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = BOH
+			was_tag = BOH
+		}
+		has_country_flag = DD_BOH_holy_human_path_flag
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_BOH_humanlist = {
+		icon = mission_spread_the_reformation
+		position = 7
+		trigger = {
+			has_completed_idea_group_of_category = {
+				adm_ideas = yes
+			}
+			religious_unity = 0.9
+		}
+		required_missions = {
+			NYDD_BOH_reform_wave
+		}
+		effect = {
+			if = {
+				limit = {
+					has_estate = estate_burghers
+				}
+				custom_tooltip = NYDD_BOH_humanlist_tt
+				set_country_flag = DD_BOH_free_interfaith_flag
+			}
+			else = {
+				change_ruler_stat = {
+					type = adm
+					amount = 1
+				}
+			}
+			custom_tooltip = NYDD_BOH_humanlist_tt2
+			set_country_flag = DD_easier_tolerant_rp_flag
+		}
+	}
+	NYDD_BOH_prague_order = {
+		icon = catholic_volunteers
+		position = 8
+		trigger = {
+			capital_scope = {
+				has_courthouse_building_trigger = yes
+			}
+			religious_unity = 0.9
+			if = {
+				limit = {
+					has_estate = estate_burghers
+				}
+				has_estate_privilege = estate_burghers_enforced_interfaith_dialogue
+			}
+			else = {
+				has_adm_advisor_3 = yes
+			}
+		}
+		required_missions = {
+			NYDD_BOH_humanlist
+		}
+		effect = {
+			custom_tooltip = NYDD_BOH_prague_order_tt2
+			capital_scope = {
+				upgrade_courthouse_building = yes
+			}
+			custom_tooltip = " "
+			custom_tooltip = NYDD_BOH_prague_order_tt
+			set_country_flag = DD_BOH_buff_interfaith_dialog_flag
+
+		}
+	}
+	NYDD_BOH_back_to_live = {
+		icon = counter_reformation
+		position = 9
+		trigger = {
+			religious_unity = 1
+			OR = {
+				has_adm_advisor_4 = yes
+				adm = 5
+				ruler_has_personality = tolerant_personality
+			}
+			OR = {
+				full_idea_group = humanist_ideas
+				custom_trigger_tooltip = {
+					tooltip = NYDD_BOH_back_to_live_ttt1
+					has_global_modifier_value = {
+						which = tolerance_heathen
+						value = 3
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = NYDD_BOH_back_to_live_ttt2
+					has_global_modifier_value = {
+						which = tolerance_heretic
+						value = 3
+					}
+				}
+			}
+		}
+		required_missions = {
+			NYDD_BOH_prague_order
+		}
+		effect = {
+			custom_tooltip = NYDD_BOH_back_to_live_tt2
+			set_country_flag = NYDD_BOH_back_to_live_flag
+			add_country_modifier = {
+				name = NYDD_BOH_back_to_live_modifier
+				duration = -1
+			}
+			change_ruler_stat = {
+				amount = 1
+				type = adm
+			}
+		}
+	}
+
+}
+NYDD_BOH_mission_5_branch_2_holy_mil = {
+	slot = 5
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = BOH
+			was_tag = BOH
+		}
+		has_country_flag = DD_BOH_holy_mil_path_flag
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_BOH_hussite_order = {
+		icon = support_the_orders
+		position = 7
+		trigger = {
+			has_adm_advisor_2 = yes
+			religious_unity = 0.8
+			has_completed_idea_group_of_category = {
+				adm_ideas = yes
+			}
+		}
+		required_missions = {
+			NYDD_BOH_reform_wave
+		}
+		effect = {
+			custom_tooltip = NYDD_BOH_hussite_order_tt
+			set_country_flag = DD_free_expansionist_zealotry
+			set_country_flag = unlock_DD_BOH_hussite_order_flag
+		}
+	}
+	NYDD_BOH_deus_vult = {
+		icon = shield_of_christendom
+		position = 8
+		trigger = {
+			OR = {
+				cb_on_religious_enemies = yes
+				num_of_owned_provinces_with = {
+					value = 15
+					holy_order = DD_BOH_hussite_order
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = NYDD_BOH_deus_vult_ttt
+				check_variable = {
+					which = num_of_wars_won_against_non_believers
+					value = 10
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = NYDD_BOH_deus_vult_ttt2
+				check_variable = {
+					which = num_change_religion
+					value = 40
+				}
+			}
+		}
+		required_missions = {
+			NYDD_BOH_hussite_order
+		}
+		provinces_to_highlight = {
+			owned_by = ROOT
+			NOT = {
+				holy_order = DD_BOH_hussite_order
+			}
+		}
+		effect = {
+			custom_tooltip = NYDD_BOH_deus_vult_tt
+			set_country_flag = DD_easier_inspiring_leader_rp_flag
+			set_country_flag = DD_easier_strict_rp_flag
+			custom_tooltip = NYDD_BOH_deus_vult_tt2
+		}
+	}
+	NYDD_BOH_god_warrior = {
+		icon = mission_bozi_bojovnici
+		position = 9
+		trigger = {
+			religious_unity = 1
+			OR = {
+				has_adm_advisor_4 = yes
+				adm = 5
+				ruler_has_personality = zealot_personality
+			}
+			OR = {
+				full_idea_group = theocracy_gov_ideas
+				full_idea_group = religious_ideas
+				custom_trigger_tooltip = {
+					tooltip = NYDD_BOH_god_warrior_ttt
+					has_global_modifier_value = {
+						which = tolerance_own
+						value = 10
+					}
+				}
+			}
+		}
+		required_missions = {
+			NYDD_BOH_deus_vult
+		}
+		effect = {
+			custom_tooltip = NYDD_BOH_god_warrior_tt
+			add_country_modifier = {
+				name = NYDD_BOH_god_warrior_modifier
+				duration = -1
+			}
+			change_ruler_stat = {
+				amount = 1
+				type = mil
+			}
+		}
+	}
+}
+
+
+NYDD_BOH_mission2_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = BOH
+			was_tag = BOH
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+
+	boh_vladislav_hall = {
+		icon = mission_lit_jesuit_academy
+		required_missions = { boh_the_golden_city }
+		position = 13
+
+		trigger = {
+			owns = 266
+			266 = {
+				development = 45
+			}
+			266 = {
+				has_courthouse_building_trigger = yes
+			}
+			OR = {
+				crown_land_share = 60
+				monthly_dip = 10
+				DIP = 5
+			}
+		}
+
+		provinces_to_highlight = {
+			province_id = 266
+		}
+
+		effect = {
+			266 = {
+				add_or_upgrade_courthouse_building = yes
+			}
+			custom_tooltip = boh_building_courthouses_bonus
+			hidden_effect = {
+				set_country_flag = fra_courthouse_bonus_flag
+				every_owned_province = {
+					limit = {
+						has_courthouse_building_trigger = yes
+					}
+					add_province_modifier = {
+						name = fra_improved_court_houses_modifier
+						duration = -1
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_BOH_local_path_flag
+				}
+				custom_tooltip = NYDD_BOH_is_local_path_tt
+				266 = {
+					add_province_modifier = {
+						name = boh_vladislav_hall_modifier_DD
+						duration = -1
+					}
+				}
+			}
+		}
+	}
+}
+NYDD_BOH_mission2_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = BOH
+			was_tag = BOH
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	boh_bohemian_crystal = {
+		icon = bohemian_crystal
+		required_missions = { }
+		position = 11
+
+		provinces_to_highlight = {
+			OR = {
+				province_id = 1771
+				province_id = 4238
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { has_production_building_trigger = yes }
+				NOT = { num_of_times_improved = 5 }
+			}
+		}
+
+		trigger = {
+			1771 = {
+				owned_by = ROOT
+				num_of_times_improved = 5
+				has_production_building_trigger = yes
+			}
+			4238 = {
+				owned_by = ROOT
+				num_of_times_improved = 5
+				has_production_building_trigger = yes
+			}
+		}
+
+		effect = {
+			set_country_flag = bohemian_crystal_flag
+			country_event = { id = prices.43 }
+			custom_tooltip = boh_crystal_event_insight_tt
+			if = {
+				limit = {
+					num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+						trade_goods = glass
+						value = 3
+					}
+				}
+				custom_tooltip = boh_3_glass_province_yes
+				tooltip = {
+					1771 = {
+						add_or_upgrade_production_building = yes
+					}
+				}
+			}
+			else = {
+				custom_tooltip = boh_3_glass_province_no
+				tooltip = {
+					1771 = {
+						add_or_upgrade_production_building = yes
+					}
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+							trade_goods = glass
+							value = 3
+						}
+					}
+					1771 = {
+						add_or_upgrade_production_building = yes
+					}
+				}
+			}
+		}
+	}
+	NYDD_BOH_silesia_instruny = {
+		icon = industrialized_rhineland
+		required_missions = { boh_the_golden_city }
+		position = 13
+		provinces_to_highlight = {
+			area = silesia_area
+			OR = {
+				NOT = {
+					owned_by = ROOT
+				}
+				has_manufactory_trigger = no
+			}
+		}
+		trigger = {
+			development_in_provinces = {
+				area = silesia_area
+				has_manufactory_trigger = yes
+				value = 80
+			}
+			263 = { owned_by = ROOT }
+		}
+		effect = {
+			if = {
+				limit = {
+					has_dlc = "Rule Britannia"
+				}
+				263 = {
+					custom_tooltip = GER_early_coal
+					set_province_flag = GER_specific_coal
+				}
+			}
+			else = {
+				263 = {
+					add_province_triggered_modifier = GER_early_coal_mining
+				}
+				custom_tooltip = GER_early_coal_mining_reqs
+			}
+
+			custom_tooltip = " "
+			silesia_area = {
+				limit = {
+					owned_by = ROOT
+				}
+				add_province_modifier = {
+					name = DD_GER_silesia_modifier
+					duration = -1
+				}
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_BOH_local_path_flag
+				}
+				custom_tooltip = NYDD_BOH_is_local_path_tt
+				4238 = {
+					add_or_upgrade_production_building = yes
+					add_province_modifier = {
+						name = NYDD_BOH_silesia_instruny_modifier
+						duration = -1
+					}
+				}
+			}
+		}
+	}
+}
+NYDD_BOH_mission2_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = BOH
+			was_tag = BOH
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	boh_the_golden_city = {
+		icon = mission_the_golden_city
+		required_missions = {
+			boh_municipal_works
+			boh_bohemian_crystal
+		}
+		position = 12
+
+		trigger = {
+			owns = 266
+			266 = {
+				development = 30
+			}
+			266 = {
+				num_of_buildings_in_province = 3
+			}
+		}
+
+		provinces_to_highlight = {
+			province_id = 266
+		}
+
+		effect = {
+			if = {
+				limit = {
+					has_dlc = "Leviathan"
+				}
+				custom_tooltip = boh_expand_infrastructure_prague
+				set_country_flag = boh_expand_infrastructure_prague_flag
+			}
+			else = {
+				266 = {
+					add_base_tax = 1
+					add_base_production = 1
+					add_base_manpower = 1
+				}
+			}
+			266 = {
+				add_province_modifier = {
+					name = "boh_golden_city"
+					duration = -1
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						any_province = {
+							continent = europe
+							higher_development_than = 266
+						}
+					}
+				}
+				custom_tooltip = boh_prague_most_developed_yes
+				tooltip = {
+					if = {
+						limit = {
+							has_dlc = "Mandate of Heaven"
+						}
+						add_splendor = 200
+					}
+					else = {
+						change_government_reform_progress = 100
+					}
+				}
+			}
+			else = {
+				custom_tooltip = boh_prague_most_developed_no
+				tooltip = {
+					if = {
+						limit = {
+							has_dlc = "Mandate of Heaven"
+						}
+						add_splendor = 200
+					}
+					else = {
+						change_government_reform_progress = 100
+					}
+				}
+			}
+			custom_tooltip = " "
+			hidden_effect = {
+				if = {
+					limit = {
+						NOT = {
+							any_province = {
+								continent = europe
+								higher_development_than = 266
+							}
+						}
+					}
+					if = {
+						limit = {
+							has_dlc = "Mandate of Heaven"
+						}
+						add_splendor = 200
+					}
+					else = {
+						change_government_reform_progress = 100
+					}
+				}
+			}
+			DD_BOH_possible_glass_add_1 = yes
+		}
+	}
+	boh_reform_the_bergordnung = {
+		icon = reform_bergordnung
+		required_missions = { boh_the_golden_city }
+		position = 13
+
+		provinces_to_highlight = {
+			OR = {
+				AND = {
+					owned_by = ROOT
+					NOT = { has_manufactory_trigger = yes }
+				}
+				AND = {
+					province_id = 4237
+					OR = {
+						NOT = {
+							has_manufactory_trigger = yes
+						}
+						NOT = {
+							development = 30
+						}
+					}
+				}
+			}
+		}
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				has_manufactory_trigger = yes
+				value = 20
+			}
+			4237 = {
+				has_manufactory_trigger = yes
+				development = 30
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					has_dlc = "Rights of Man"
+				}
+				add_ruler_personality = industrious_personality
+			}
+			else = {
+				add_mercantilism = 5
+			}
+			custom_tooltip = " "
+			unlock_government_reform = {
+				government_reform = bergordnung_reforms_reform
+			}
+			custom_tooltip = " "
+			if = {
+				limit = {
+					has_dlc = "Rule Britannia"
+				}
+				4237 = {
+					custom_tooltip = GER_early_coal
+					set_province_flag = GER_specific_coal
+				}
+			}
+			else = {
+				4237 = {
+					add_province_triggered_modifier = GER_early_coal_mining
+				}
+				custom_tooltip = GER_early_coal_mining_reqs
+			}
+		}
+	}
+	boh_czech_heavy_industry = {
+		icon = mission_rb_build_furnaces
+		required_missions = {
+			NYDD_BOH_silesia_instruny
+			boh_reform_the_bergordnung
+			NYDD_BOH_slovkia_instruny
+		}
+		position = 14
+
+		trigger = {
+			development_in_provinces = {
+				has_manufactory_trigger = yes
+				value = 300
+			}
+			custom_trigger_tooltip = {
+				tooltip = boh_most_income_europe
+				NOT = {
+					any_country = {
+						capital_scope = {
+							continent = europe
+						}
+						monthly_income = ROOT
+					}
+				}
+			}
+		}
+
+		provinces_to_highlight = {
+			OR = {
+				AND = {
+					owned_by = ROOT
+					has_manufactory_trigger = yes
+				}
+				AND = {
+					owner = {
+						capital_scope = {
+							continent = europe
+						}
+						monthly_income = ROOT
+					}
+					is_capital = yes
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = boh_manufactories_development_tt
+			custom_tooltip = boh_province_industrial_bonus_tt
+			tooltip = {
+				add_province_modifier = {
+					name = boh_workshop_of_the_world
+					duration = -1
+				}
+			}
+			hidden_effect = {
+                for = {
+                    amount = 10
+                    effect = "
+                        random_owned_province = {
+							limit = {
+								has_manufactory_trigger = yes
+							}
+							add_base_production = 1
+                        }
+                    "
+                }
+			}
+			if = {
+				limit = {
+					monthly_income = 500
+				}
+				custom_tooltip = boh_500_income_tt_yes
+			}
+			else = {
+				custom_tooltip = boh_500_income_tt_no
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						OR = {
+							area = bohemia_area
+							area = erzgebirge_area
+							area = moravia_area
+						}
+					}
+					add_province_modifier = {
+						name = boh_workshop_of_the_world
+						duration = -1
+					}
+				}
+				if = {
+					limit = {
+						monthly_income = 500
+					}
+					every_owned_province = {
+						limit = {
+							has_province_modifier = boh_workshop_of_the_world
+						}
+						remove_province_modifier = boh_workshop_of_the_world
+					}
+					every_owned_province = {
+						limit = {
+							OR = {
+								area = bohemia_area
+								area = erzgebirge_area
+								area = moravia_area
+							}
+						}
+						add_province_modifier = {
+							name = boh_workshop_of_the_world2
+							duration = -1
+						}
+					}
+				}
+			}
+		}
+	}
+}
+NYDD_BOH_mission2_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = BOH
+			was_tag = BOH
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	boh_municipal_works = {
+		icon = mission_have_manufactories
+		required_missions =  { }
+		position = 11
+
+		trigger = {
+			OR = {
+				monthly_income = 20
+				production_income_percentage = 0.25
+			}
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 10
+				has_production_building_trigger = yes
+			}
+		}
+
+		provinces_to_highlight = {
+			country_or_non_sovereign_subject_holds = ROOT
+			NOT = {
+				has_production_building_trigger = yes
+			}
+		}
+
+		effect = {
+			add_years_of_owned_provinces_production_income = {
+				years = 2
+				trigger = {
+					always = yes
+				}
+				custom_tooltip = boh_from_2_years_of_prod_income
+			}
+			add_country_modifier = {
+				name = boh_early_industrialization
+				duration = 7300
+			}
+			custom_tooltip = boh_developing_bonus_tt
+			custom_tooltip = " "
+			custom_tooltip = boh_municipal_works_tt_DD
+			hidden_effect = {
+				set_country_flag = DD_BOH_set_glass_workshop_gui_flag
+				set_variable = {
+					which = boh_possible_glass_var
+					value = 1
+				}
+				if = {
+					limit = {
+						mission_completed = NYDD_BOH_swabia
+					}
+					change_variable = {
+						which = boh_possible_glass_var
+						value = 1
+					}
+				}
+				if = {
+					limit = {
+						mission_completed = NYDD_BOH_bavaria
+					}
+					change_variable = {
+						which = boh_possible_glass_var
+						value = 1
+					}
+				}
+				if = {
+					limit = {
+						mission_completed = NYDD_BOH_rhina
+					}
+					change_variable = {
+						which = boh_possible_glass_var
+						value = 1
+					}
+				}
+				if = {
+					limit = {
+						mission_completed = boh_the_golden_city
+					}
+					change_variable = {
+						which = boh_possible_glass_var
+						value = 1
+					}
+				}
+			}
+			custom_tooltip = boh_municipal_works_tt_DD2
+		}
+	}
+	NYDD_BOH_slovkia_instruny = {
+		icon = promote_urbanization
+		required_missions = {
+			boh_the_golden_city
+		}
+		position = 13
+		provinces_to_highlight = {
+			area = slovakia_area
+			NOT = {
+				trade_goods = gold
+			}
+			OR = {
+				NOT = {
+					owned_by = ROOT
+				}
+				has_manufactory_trigger = no
+			}
+		}
+		trigger = {
+			development_in_provinces = {
+				area = slovakia_area
+
+				value = 80
+				OR = {
+					has_manufactory_trigger = yes
+					trade_goods = gold
+				}
+			}
+			154 = { owned_by = ROOT }
+		}
+		effect = {
+
+			154 = {
+				DD_add_great_project = {
+					type = golden_kremnica
+				}
+			}
+			custom_tooltip = " "
+			slovakia_area = {
+				limit = {
+					owned_by = ROOT
+				}
+				add_province_modifier = {
+					name = NYDD_BOH_slovkia_instruny_modifier
+					duration = -1
+				}
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_BOH_local_path_flag
+				}
+				custom_tooltip = NYDD_BOH_is_local_path_tt
+				154 = {
+					add_province_modifier = {
+						name = NYDD_BOH_slovkia_instruny_modifier2
+						duration = -1
+					}
+				}
+			}
+		}
+	}
+
+}
+NYDD_BOH_mission2_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+	potential = {
+		OR = {
+			tag = BOH
+			was_tag = BOH
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	boh_univerzita_karlova = {
+		icon = mission_early_modern_university
+		required_missions =  { boh_the_golden_city }
+		position = 13
+
+		trigger = {
+			owns = 266
+			has_adm_advisor_3 = yes
+			has_dip_advisor_3 = yes
+			has_mil_advisor_3 = yes
+			OR = {
+				innovativeness = 50
+				266 = {
+					has_building = university
+				}
+				266 = {
+					has_great_project = {
+						type = DD_karlova_colloge
+						tier = 2
+					}
+				}
+			}
+		}
+
+		provinces_to_highlight = {
+			province_id = 266
+		}
+
+		effect = {
+			country_event = {
+				id = DD_BOH.44
+			}
+			custom_tooltip = " "
+			custom_tooltip = boh_univerzita_karlova_tt_DD
+			if = {
+				limit = {
+					has_dlc = "Rights of Man"
+				}
+				custom_tooltip = boh_prevent_negative_traits
+				set_country_flag = boh_prevent_negative_traits
+			}
+			else = {
+				change_government_reform_progress = 100
+			}
+
+		}
+	}
+}

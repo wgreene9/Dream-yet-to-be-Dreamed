@@ -1,0 +1,27 @@
+-- Format for overwriting define values:
+--
+-- NDefines.NDiplomacy.MAX_CLIENT_STATES = 20
+
+
+
+	NDefines.NCountry.HRE_MAX_RANK = 2
+	NDefines.NDiplomacy.HRE_VOTE_NON_MEMBER = -200
+	NDefines.NDiplomacy.GREAT_PROJECT_WARSCORE_COST_MODIFIER = 0.1
+
+	NDefines.NDiplomacy.CELESTIAL_EMPIRE_REFORM_COST = 60
+	NDefines.NDiplomacy.CELESTIAL_EMPIRE_REFORM_STABILITY_COST = 1
+
+	NDefines.NAI.AGGRESSIVENESS = 1000.0
+	NDefines.NAI.AGGRESSIVENESS_BONUS_EASY_WAR = 1000.0
+
+	NDefines.NDiplomacy.AE_SAME_RELIGION = 0.45
+	NDefines.NDiplomacy.PO_DEMAND_PROVINCES_AE = 0.55
+	NDefines.NDiplomacy.AE_INFIDEL_CONQUEST = 0.15
+
+	NDefines.NAI.DEFENDER_OF_FAITH_BASE_AI_DESIRE = 0.5
+
+	NDefines.NDiplomacy.AE_HRE_INTERNAL = 0.25
+
+	NDefines.NReligion.MAX_CHRISTIAN_RELIGIOUS_CENTERS = 20
+
+	NDefines.NMilitary.CREATE_JANISSARIES_MIL_COST = 10

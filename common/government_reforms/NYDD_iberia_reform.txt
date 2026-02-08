@@ -1,0 +1,1266 @@
+#1
+#阿斯图里亚斯王国
+NYDD_ASU_kingdom_reform = {
+	icon = "DD_ASU_kingdom_reform_icon"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		tag = ASU
+	}
+	modifiers = {
+		min_autonomy = 10
+		tolerance_own = 1
+		manpower_in_true_faith_provinces = 0.1
+	}
+	custom_attributes = {
+		enables_estate_knights = yes
+		#enables_estate_muslim = yes
+	}
+	ai = {
+		factor = 0.5
+	}
+}
+NYDD_CAS_kingdom_reform = {
+	icon = "DD_CAS_kingdom_reform_icon"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		tag = CAS
+	}
+	modifiers = {
+		min_autonomy = 10
+		tolerance_own = 1
+		missionaries = 1
+		raze_power_gain = -0.75
+		relation_with_heathens = -25
+		reverse_relation_with_heathen_religion = -25
+	}
+	custom_attributes = {
+		enables_estate_knights = yes
+		#enables_estate_muslim = yes
+	}
+	raze_province = yes
+	ai = {
+		factor = 0.5
+	}
+}
+NYDD_LON_kingdom_reform = {
+	icon = "DD_LON_kingdom_reform_icon"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		tag = LON
+	}
+	modifiers = {
+		min_autonomy = 10
+		tolerance_heathen = 1
+		years_of_nationalism = -5
+		reverse_relation_with_heathen_religion = 20
+		relation_with_heathens = 20
+	}
+	custom_attributes = {
+		enables_estate_knights = yes
+		enables_estate_muslim = yes
+	}
+	ai = {
+		factor = 0.5
+	}
+}
+NYDD_ASU_kingdom_reform_2 = {
+	icon = "DD_SPA_empire_reform_icon"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_ASU_kingdom_reform_2
+	}
+	modifiers = {
+		tolerance_own = 2
+		manpower_in_true_faith_provinces = 0.25
+		advisor_cost = -0.1
+	}
+	custom_attributes = {
+		enables_estate_knights = yes
+		winning_war_increases_legitimacy = yes
+	}
+	government_abilities = {
+		system_of_councils_mechanic
+	}
+	ai = {
+		factor = 0.5
+	}
+}
+NYDD_CAS_kingdom_reform_2 = {
+	icon = "DD_SPA_empire_reform_icon"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_CAS_kingdom_reform_2
+	}
+	modifiers = {
+		tolerance_own = 2
+		missionaries = 1
+		global_heathen_missionary_strength = 0.02
+		raze_power_gain = -0.75
+		relation_with_heathens = -50
+		reverse_relation_with_heathen_religion = -50
+	}
+	custom_attributes = {
+		enables_estate_knights = yes
+		pp_on_heathen_wars = yes
+		#enables_estate_muslim = yes
+	}
+	raze_province = yes
+	government_abilities = {
+		system_of_councils_mechanic
+	}
+	ai = {
+		factor = 0.5
+	}
+}
+NYDD_LON_kingdom_reform_2 = {
+	icon = "DD_SPA_empire_reform_icon"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_LON_kingdom_reform_2
+	}
+	modifiers = {
+		tolerance_heathen = 1
+		#tolerance_of_heathens_capacity = 2
+		reverse_relation_with_heathen_religion = 20
+		relation_with_heathens = 20
+		years_of_nationalism = -5
+		num_accepted_cultures = 2
+	}
+	custom_attributes = {
+		enables_estate_muslim = yes
+		can_royal_marry_heathens = yes
+	}
+	government_abilities = {
+		system_of_councils_mechanic
+	}
+	ai = {
+		factor = 0.5
+	}
+}
+#巴达霍斯泰法
+NYDD_BDH_aimier_reform = {
+	icon = "noble_muslim"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		OR = {
+			tag = BDH
+			was_tag = BDH
+		}
+	}
+	modifiers = {
+		tolerance_own = -1
+		global_unrest = 2
+		nobles_loyalty_modifier = 0.1
+		nobles_influence_modifier = 0.1
+	}
+	government_abilities = {
+		militarization_mechanic
+	}
+	maintain_dynasty = yes
+	ai = {
+		factor = 0.5
+	}
+}
+#塞维利亚泰法
+NYDD_SEW_taifa_reform = {
+	icon = "feudal_theocracy"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		OR = {
+			tag = SEW
+			was_tag = SEW
+		}
+	}
+	modifiers = {
+		tolerance_own = 1
+		tolerance_heathen = 1
+		relation_with_heathens = 10
+		dhimmi_loyalty_modifier = 0.05
+	}
+	government_abilities = {
+		iqta_mechanic
+	}
+	maintain_dynasty = yes
+	ai = {
+		factor = 0.5
+	}
+}
+#格拉纳达泰法
+NYDD_GRA_taifa_reform = {
+	icon = "muslim"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		OR = {
+			tag = GRA
+			was_tag = GRA
+		}
+	}
+	modifiers = {
+		missionaries = 1
+		global_missionary_strength = 0.01
+		tolerance_own = 1
+		church_loyalty_modifier = 0.05
+	}
+	government_abilities = {
+		feudal_theocracy_mechanic
+	}
+	maintain_dynasty = yes
+	ai = {
+		factor = 0.5
+	}
+}
+#图莱图菈泰法
+NYDD_TLT_taifa_reform = {
+	icon = "feudal_theocracy"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		OR = {
+			tag = TLT
+			was_tag = TLT
+		}
+	}
+	modifiers = {
+		global_tax_modifier = 0.1
+		global_manpower_modifier = 0.1
+		land_forcelimit_modifier = 0.1
+	}
+	government_abilities = {
+		iqta_mechanic
+	}
+	#maintain_dynasty = yes
+	ai = {
+		factor = 0.5
+	}
+}
+#巴达霍斯-安达卢斯
+NYDD_BDH_ADU_reform = {
+	icon = "caliphate"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		AND = {
+			tag = ADU
+			was_tag = BDH
+		}
+	}
+	modifiers = {
+		global_unrest = 4
+		tolerance_own = -1
+		nobles_loyalty_modifier = 0.1
+		nobles_influence_modifier = 0.1
+		monarch_military_power = 1
+		no_religion_penalty = yes
+		tolerance_heathen = -10
+		tolerance_heretic = -10
+	}
+	government_abilities = {
+		DD_BDH_mechanic
+	}
+	custom_attributes = {
+		generals_become_rulers = yes
+		force_general_leader = yes
+	}
+	maintain_dynasty = yes
+	ai = {
+		factor = 0.5
+	}
+}
+#塞维利亚-安达卢斯
+NYDD_SEW_ADU_reform = {
+	icon = "caliphate"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		AND = {
+			tag = ADU
+			was_tag = SEW
+		}
+	}
+	modifiers = {
+		tolerance_heathen = 1
+		relation_with_heathens = 10
+		improve_relation_modifier = 0.2
+		all_estate_loyalty_equilibrium = 0.05
+		monarch_diplomatic_power = 1
+	}
+	government_abilities = {
+		DD_SEW_mechanic
+	}
+	custom_attributes = {
+		reform_progress_from_advisors = yes
+	}
+	maintain_dynasty = yes
+	ai = {
+		factor = 0.5
+	}
+}
+#格拉纳达-安达卢斯
+NYDD_GRA_ADU_reform = {
+	icon = "caliphate"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		AND = {
+			tag = ADU
+			was_tag = GRA
+		}
+	}
+	modifiers = {
+		missionaries = 1
+		global_missionary_strength = 0.02
+		tolerance_own = 2
+		church_loyalty_modifier = 0.1
+		monarch_admin_power = 1
+	}
+	government_abilities = {
+		DD_ADU_caliph_mechanic
+	}
+	custom_attributes = {
+		temples_modifier = yes
+		use_caliph_title = yes
+	}
+	maintain_dynasty = yes
+	ai = {
+		factor = 0.5
+	}
+}
+#图莱图菈-安达卢斯
+NYDD_TLT_ADU_reform = {
+	icon = "caliphate"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		AND = {
+			tag = ADU
+			was_tag = TLT
+		}
+	}
+	modifiers = {
+		missionaries = 1
+		global_missionary_strength = 0.02
+		tolerance_own = 2
+		church_loyalty_modifier = 0.1
+		legitimacy = 1
+	}
+	government_abilities = {
+		DD_ADU_caliph_mechanic
+	}
+	custom_attributes = {
+		holy_bloodline_caliph = yes
+		use_caliph_title = yes
+	}
+	maintain_dynasty = yes
+	ai = {
+		factor = 0.5
+	}
+}
+#安达总督区
+NYDD_ADU_zongdu_reform = {
+	icon = "muslim"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		is_subject_of_type = DD_zongdu_muslim_subject
+	}
+	modifiers = {
+		governing_capacity = 200
+		global_tax_modifier = 0.1
+		liberty_desire = -50
+	}
+	government_abilities = {
+		iqta_mechanic
+	}
+	ai = {
+		factor = 0.5
+	}
+}
+#梅诺卡 阿拉伯海军司令部
+NYDD_ML1_navy_reform = {
+	icon = "admiralty_reform"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_ML1_navy_reform
+	}
+	modifiers = {
+		may_perform_slave_raid_on_same_religion = yes
+		state_governing_cost = 1
+		naval_morale = 0.1
+		max_absolutism = 10
+		naval_forcelimit_modifier = 0.5
+		allowed_marine_fraction = 0.5
+	}
+	custom_attributes = {
+		has_term_election = no
+		admirals_become_rulers = yes
+		force_admiral_leader = yes
+		cheaper_coastal_province_core_DD = yes
+		cannot_become_dictatorship = yes
+		#debuff_non_coastal_province_core_DD = yes
+		locked_government_type = yes
+	}
+	effect = {
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					has_port = yes
+				}
+				add_province_modifier = {
+					name = gov_coastal_government_DD
+					duration = -1
+					hidden = yes
+				}
+			}
+		}
+	}
+	removed_effect = {
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					has_province_modifier = gov_coastal_government_DD
+				}
+				remove_province_modifier = gov_coastal_government_DD
+			}
+		}
+	}
+	ai = {
+		factor = 0.5
+	}
+}
+NYDD_ML1_navy_reform_republic = {
+	icon = "caliphate"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_ML1_navy_reform_republic
+	}
+	modifiers = {
+		warscore_cost_vs_other_religion = -0.1
+		tolerance_own = 3
+		republican_tradition = 0.5
+		governing_capacity = 100
+		missionaries = 1
+		global_missionary_strength = 0.02
+		max_possible_parliament_seats = 20
+	}
+	custom_attributes = {
+		enables_divine_idea_group = yes
+		enables_plutocratic_idea_group = no
+		lottery_election = yes
+		election_on_death = yes
+		bonus_stats_for_elected_ruler = yes
+		cannot_become_dictatorship = yes
+		locked_government_type = yes
+	}
+	has_term_election = no
+	conditional = {
+		allow = { has_dlc = "Cradle of Civilization" }
+		government_abilities = {
+			feudal_theocracy_mechanic
+		}
+	}
+	conditional = {
+		allow = { }
+		has_parliament = yes
+	}
+	ai = {
+		factor = 0.5
+	}
+}
+#新英格兰联邦
+NYDD_EN9_federation_reform = {
+	icon = "admiral_king_reform"
+	allow_normal_conversion = yes
+	modifiers = {
+		max_absolutism = -10
+		merchants = 1
+		can_revoke_parliament_seats = yes
+		max_possible_parliament_seats = 13
+		num_accepted_cultures = 2
+	}
+	potential = {
+		has_reform = NYDD_EN9_federation_reform
+	}
+	has_term_election = yes
+
+	has_cultural_union = no
+	block_cultural_union = yes
+	boost_income = yes
+	duration = 4
+	factions = {
+		mr_aristocrats
+		mr_traders
+		mr_guilds
+	}
+	conditional = {
+		allow = {
+			has_dlc = "Res Publica"
+			has_dlc = "Mare Nostrum"
+		}
+		can_use_trade_post = yes
+		can_form_trade_league = yes
+		trade_city_reform = trading_city
+		has_parliament = yes
+	}
+	custom_attributes = {
+		enables_plutocratic_idea_group = yes
+		enables_aristocratic_idea_group = no
+		is_merchant_republic = yes
+		#elections_increase_factions_influence = yes
+		locked_government_type = yes
+		has_unique_election = yes
+
+		cannot_become_dictatorship = yes
+	}
+	ai = {
+		factor = 0.75 #generic
+	}
+}
+
+#t2
+
+#梅诺卡，宗教平等原则
+NYDD_ML1_equal_reform = {
+	icon = "sufism_decree"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		OR = {
+			tag = ML1
+			was_tag = ML1
+		}
+	}
+	trigger = {
+		religion = khawarij
+	}
+	modifiers = {
+		global_trade_goods_size_modifier = 0.05
+		may_recruit_female_generals = yes
+		female_advisor_chance = 0.5
+		reelection_cost = -0.25
+		max_possible_parliament_seats = 12
+	}
+	custom_attributes = {
+		can_force_election = yes
+	}
+	conditional = {
+		allow = { }
+		has_parliament = yes
+	}
+
+	ai = {
+		factor = 0.5
+	}
+}
+NYDD_EN9_tow_party_reform = {
+	icon = "parliament"
+	allow_normal_conversion = yes
+	modifiers = {
+		max_absolutism = 10
+		all_estate_loyalty_equilibrium = 0.1
+		advisor_pool = 1
+		candidate_random_bonus = 1
+	}
+	potential = {
+		has_reform = NYDD_EN9_tow_party_reform
+	}
+	custom_attributes = {
+		#NYDD_EN9_tow_party_reform = yes
+	}
+	ai = {
+		factor = 0.75 #generic
+	}
+}
+NYDD_ADU_old_taifa_reform = {
+	icon = "chieftain"
+	allow_normal_conversion = yes
+	potential = {
+		has_mission = NYDD_ADU_claim_andalus
+	}
+	modifiers = {
+		nobles_loyalty_modifier = 0.1
+		global_manpower_modifier = 0.1
+		territories_governing_cost = -0.25
+		min_autonomy_in_territories = 0.1
+		reduced_liberty_desire_on_same_continent = 25
+	}
+	custom_attributes = {
+		old_iqta = yes
+	}
+	effect = {
+		set_country_flag = TIM_upgrade_iqta_manpower_flag
+	}
+	removed_effect = {
+		clr_country_flag = TIM_upgrade_iqta_manpower_flag
+	}
+	ai = {
+		factor = 0.75 #generic
+	}
+}
+NYDD_ADU_new_taifa_reform = {
+	icon = "egyptian_government_reform"
+	allow_normal_conversion = yes
+	potential = {
+		has_mission = NYDD_ADU_claim_andalus
+	}
+	modifiers = {
+		nobles_influence_modifier = -0.1
+		global_manpower_modifier = 0.1
+		state_governing_cost = -0.05
+		vassal_income = 0.1
+		vassal_forcelimit_bonus = 0.1
+	}
+	custom_attributes = {
+		new_iqta = yes
+	}
+	effect = {
+		set_country_flag = TIM_upgrade_iqta_ld_flag
+	}
+	removed_effect = {
+		clr_country_flag = TIM_upgrade_iqta_ld_flag
+	}
+	ai = {
+		factor = 0.75 #generic
+	}
+}
+NYDD_ADU_mil_noble_reform = {
+	icon = "persian_sultanate"
+	allow_normal_conversion = yes
+	potential = {
+		has_mission = NYDD_ADU_claim_andalus
+	}
+	trigger = {
+		OR = {
+			tag = BDH
+			was_tag = BDH
+		}
+	}
+	modifiers = {
+		free_land_leader_pool = 2
+		leader_land_shock = 1
+		max_general_shock = 1
+	}
+	custom_attributes = {
+		empower_BDH_mil = yes
+	}
+	ai = {
+		factor = 0.75 #generic
+	}
+}
+NYDD_ML2_norse_old_way_reform = {
+	icon = "rioting_burning_2"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		OR = {
+			tag = ML2
+			was_tag = ML2
+		}
+	}
+	trigger = {
+		mission_completed = NYDD_ML2_new_home
+	}
+	raze_province = yes
+	modifiers = {
+		raze_power_gain = -0.25
+		privateer_efficiency = 0.25
+		land_morale = 0.1
+		naval_morale = 0.1
+		naval_maintenance_modifier = -0.10
+		republican_tradition = 1
+
+	}
+
+	custom_attributes = {
+		#raiding_increases_pp = yes
+		cannot_ally_non_pirates = yes
+		has_tributaries = yes
+	}
+	effect = {
+		custom_tooltip = break_every_non_pirate_alliance_tt
+		custom_tooltip = blocks_other_reforms_for_this_level_for_10_years_tt
+		hidden_effect = {
+			every_ally = {
+				limit = {
+					NOT = { has_government_attribute = is_pirate_republic_reform }
+				}
+				ROOT = { break_alliance = PREV }
+			}
+			clr_country_flag = has_the_pirate_ways_reform
+			set_country_flag = has_the_pirate_ways_reform
+		}
+	}
+	government_abilities = {
+		DD_ML2_infarmy_mechanic
+	}
+	ai = {
+		factor = 0.5
+	}
+}
+#3
+
+#西班牙自治政府
+NYDD_ASU_autonomy_reform = {
+	icon = "assembly_hall"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		OR = {
+			tag = SPA
+			tag = ASU
+			tag = CAS
+			tag = LON
+		}
+	}
+	modifiers = {
+		min_autonomy = -10
+		min_autonomy_in_territories = -0.1
+
+	}
+	custom_attributes = {
+		iberia_region_less_governing_cost = yes
+	}
+	effect = {
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					region = iberia_region
+				}
+				add_province_modifier = {
+					name = NYDD_ASU_autonomy_reform_modifier
+					duration = -1
+				}
+			}
+		}
+	}
+	removed_effect = {
+		hidden_effect = {
+			every_owned_province = {
+				remove_province_modifier = NYDD_ASU_autonomy_reform_modifier
+			}
+		}
+	}
+	ai = {
+		factor = 0.5
+	}
+}
+NYDD_ADU_centrelize_reform = {
+	icon = "muslim"
+	allow_normal_conversion = yes
+	potential = {
+		has_mission = NYDD_ADU_claim_andalus
+	}
+	modifiers = {
+		global_autonomy = -0.1
+		min_autonomy_in_territories = -0.1
+		governing_capacity_modifier = 0.1
+	}
+	custom_attributes = {
+		seizing_land_loyalty = yes
+	}
+	ai = {
+		factor = 0.5
+	}
+}
+NYDD_ADU_decentrelize_reform = {
+	icon = "noble_indian"
+	allow_normal_conversion = yes
+	potential = {
+		has_mission = NYDD_ADU_claim_andalus
+	}
+	modifiers = {
+		vassal_income = 0.1
+		vassal_naval_forcelimit_bonus = 0.1
+		vassal_sailors_bonus = 0.1
+		vassal_manpower_bonus = 0.1
+		vassal_forcelimit_bonus = 0.1
+		liberty_desire_from_subject_development = -0.25
+	}
+	custom_attributes = {
+		ADU_zongdu_gov = yes
+	}
+
+	ai = {
+		factor = 0.5
+	}
+}
+
+#t4
+#宗教裁判所
+NYDD_ASU_religion_happy_reform = {
+	icon = "burning_church"
+	allow_normal_conversion = yes
+	potential = {
+		OR = {
+			has_country_flag = DD_ASU_normal_path_flag
+			has_country_flag = DD_ASU_CAS_path_flag
+		}
+	}
+	modifiers = {
+		tolerance_of_heathens_capacity = -3
+		papal_influence_from_cardinals = 0.1
+		curia_treasury_contribution = 0.5
+		tolerance_own = 2
+		curia_powers_cost = -0.1
+	}
+	effect = {
+		hidden_effect = {
+			add_opinion = {
+				who = PAP
+				modifier = papal_embassy
+			}
+			reverse_add_opinion = {
+				who = PAP
+				modifier = papal_embassy
+			}
+		}
+	}
+	removed_effect = {
+		hidden_effect = {
+			remove_opinion = {
+				who = PAP
+				modifier = papal_embassy
+			}
+			reverse_remove_opinion = {
+				who = PAP
+				modifier = papal_embassy
+			}
+		}
+	}
+	custom_attributes = {
+		improved_opinion_of_pope = yes	#Popesman has +25 opinion of you
+	}
+	ai = {
+		factor = 0.5
+	}
+}
+NYDD_ASU_religion_tolerance_reform = {
+	icon = "burning_church"
+	allow_normal_conversion = yes
+	potential = {
+		OR = {
+			has_country_flag = DD_ASU_normal_path_flag
+			has_country_flag = DD_ASU_LON_path_flag
+		}
+	}
+	modifiers = {
+		reverse_relation_with_heathen_religion = 10
+		reverse_relation_with_same_religion = -10
+		tolerance_of_heathens_capacity = 2
+		tolerance_heathen = 2
+		religious_unity = 0.25
+		estate_muslim_loyalty_modifier = 0.1
+	}
+
+	ai = {
+		factor = 0.5
+	}
+}
+NYDD_ADU_law_reform = {
+	icon = "arabic_scripture"
+	allow_normal_conversion = yes
+	potential = {
+		has_government_attribute = use_caliph_title
+		NOT = {
+			has_reform = NYDD_ADU_law_reform2
+		}
+		NOT = {
+			mission_completed = NYDD_ADU_recover_egy
+		}
+	}
+	modifiers = {
+		advisor_pool = 2
+		same_religion_advisor_cost = -0.1
+		advisor_cost = -0.1
+		monthly_piety_accelerator = 0.005
+	}
+	custom_attributes = {
+		no_scholar_adm_cost = yes
+	}
+	effect = {
+		set_country_flag = no_scholar_adm_cost
+	}
+	removed_effect = {
+		clr_country_flag = no_scholar_adm_cost
+	}
+	ai = {
+		factor = 0.5
+	}
+}
+NYDD_ADU_law_reform2 = {
+	icon = "arabic_scripture"
+	allow_normal_conversion = yes
+	potential = {
+		has_government_attribute = use_caliph_title
+		OR = {
+			mission_completed = NYDD_ADU_recover_egy
+			has_reform = NYDD_ADU_law_reform2
+		}
+	}
+	modifiers = {
+		advisor_pool = 2
+		same_religion_advisor_cost = -0.1
+		advisor_cost = -0.1
+		monthly_piety_accelerator = 0.005
+	}
+	custom_attributes = {
+		no_scholar_adm_cost = yes
+	}
+	effect = {
+		set_country_flag = no_scholar_adm_cost
+	}
+	removed_effect = {
+		clr_country_flag = no_scholar_adm_cost
+	}
+	assimilation_cultures = {
+		turko_semitic = {
+			governing_capacity_modifier = 0.1
+		}
+		maghrebi = {
+			may_perform_slave_raid = yes
+		}
+		iberian = {
+			tolerance_own = 1
+		}
+		adulusian_cg = {
+			tolerance_own = 1
+		}
+		iranian = {
+			missionaries = 1
+		}
+		byzantine = {
+			administrative_efficiency = 0.025
+		}
+		altaic = {
+			cav_to_inf_ratio = 0.5
+		}
+		sudanese = {
+			caravan_power = 0.1
+		}
+		cushitic = {
+			land_attrition = -0.1
+		}
+	}
+	ai = {
+		factor = 0.5
+	}
+}
+NYDD_ADU_BDH_careless_reform = {
+	icon = "burning_church"
+	allow_normal_conversion = yes
+	potential = {
+		has_mission = NYDD_ADU_claim_andalus
+	}
+	trigger = {
+		OR = {
+			tag = BDH
+			was_tag = BDH
+		}
+	}
+	modifiers = {
+		religious_unity = 0.25
+	}
+	custom_attributes = {
+		disables_estate_church = yes
+		disables_estate_dhimmi = yes
+	}
+	ai = {
+		factor = 0.5
+	}
+}
+NYDD_ADU_SEW_peace_reform = {
+	icon = "state_madrasas_reform"
+	allow_normal_conversion = yes
+	potential = {
+		has_mission = NYDD_ADU_claim_andalus
+	}
+	trigger = {
+		OR = {
+			tag = SEW
+			was_tag = SEW
+		}
+	}
+	modifiers = {
+		tolerance_of_heathens_capacity = 2
+		tolerance_heathen = 2
+	}
+	custom_attributes = {
+		free_guarantee_dhimmi_autonomy = yes
+
+	}
+
+	ai = {
+		factor = 0.5
+	}
+}
+
+#5
+#阿斯三条军事
+NYDD_ASU_morran_army_reform = {
+	icon = "noble_muslim"
+	allow_normal_conversion = yes
+	potential = {
+		OR = {
+			has_country_flag = DD_ASU_normal_path_flag
+			has_country_flag = DD_ASU_LON_path_flag
+		}
+	}
+	modifiers = {
+		infantry_cost = -0.1
+		global_manpower_modifier = 0.1
+		manpower_in_accepted_culture_provinces = 0.25
+	}
+	ai = {
+		factor = 0.5
+	}
+}
+NYDD_ASU_bigfanghzheng_reform = {
+	icon = "tercios_reform"
+	allow_normal_conversion = yes
+	potential = {
+		OR = {
+			culture_group = iberian
+			culture = DD_ARA_french
+			culture = DD_SP7_french
+		}
+		NOT = {
+			culture = andalucian
+		}
+		NOT = {
+			religion_group = muslim
+		}
+	}
+	modifiers = {
+		has_tercio = yes
+		allowed_tercio_fraction = 0.1
+		army_tradition = 0.5
+		yearly_army_professionalism = 0.0025
+	}
+	ai = {
+		factor = 0.5
+	}
+}
+NYDD_ASU_knight_army_reform = {
+	icon = "soldiers_4"
+	allow_normal_conversion = yes
+	potential = {
+		has_dlc = "Lions of the North"
+		OR = {
+			has_country_flag = DD_ASU_normal_path_flag
+			has_country_flag = DD_ASU_CAS_path_flag
+		}
+	}
+	trigger = {
+		has_estate = estate_knight
+	}
+	modifiers = {
+		cavalry_shock = 0.25
+		cavalry_fire = 0.25
+		amount_of_hussars = 10
+	}
+	ai = {
+		factor = 0.5
+	}
+}
+NYDD_ASU_knight_army_reform2 = {
+	icon = "soldiers_4"
+	allow_normal_conversion = yes
+	potential = {
+		has_dlc = "Lions of the North"
+		OR = {
+			has_country_flag = DD_ASU_normal_path_flag
+			has_country_flag = DD_ASU_CAS_path_flag
+		}
+	}
+	trigger = {
+		has_estate = estate_knight
+	}
+	modifiers = {
+		cavalry_shock = 0.25
+		cavalry_fire = 0.25
+	}
+	ai = {
+		factor = 0.5
+	}
+}
+#安达
+NYDD_ADU_saqaliba_reform = {
+	icon = "soldiers"
+	allow_normal_conversion = yes
+	potential = {
+		has_mission = NYDD_ADU_claim_andalus
+		has_dlc = "Winds of Change"
+	}
+	trigger = {
+	}
+	modifiers = {
+		infantry_cost = -0.1
+		has_mamluks = yes
+		amount_of_mamluks = 10
+		infantry_power = 0.1
+	}
+	ai = {
+		factor = 1000
+	}
+}
+NYDD_ADU_saqaliba_reform2 = {
+	icon = "soldiers"
+	allow_normal_conversion = yes
+	potential = {
+		has_mission = NYDD_ADU_claim_andalus
+		NOT = {
+			has_dlc = "Winds of Change"
+		}
+	}
+	trigger = {
+	}
+	modifiers = {
+		infantry_cost = -0.1
+		infantry_power = 0.15
+	}
+	ai = {
+		factor = 1000
+	}
+}
+NYDD_ADU_mubarizun_reform = {
+	icon = "soldiers_4"
+	allow_normal_conversion = yes
+	potential = {
+		has_mission = NYDD_ADU_claim_andalus
+	}
+	trigger = {
+	}
+	modifiers = {
+		morale_damage = 0.1
+		morale_damage_received = -0.1
+	}
+	ai = {
+		factor = 1000
+	}
+}
+NYDD_ADU_old_general_reform = {
+	icon = "noble_muslim"
+	allow_normal_conversion = yes
+	potential = {
+		has_mission = NYDD_ADU_claim_andalus
+	}
+	trigger = {
+		OR = {
+			tag = BDH
+			was_tag = BDH
+		}
+	}
+	modifiers = {
+		max_general_fire = 1
+		max_admiral_shock = 1
+	}
+	custom_attributes = {
+		recruiting_generals_increases_nobles_loyalty = yes
+	}
+	ai = {
+		factor = 1000
+	}
+}
+#T6
+#阿斯
+NYDD_ASU_zixunhui_good_reform = {
+	icon = "judge"
+	allow_normal_conversion = yes
+	potential = {
+		OR = {
+			has_country_flag = DD_ASU_normal_path_flag
+			has_country_flag = DD_ASU_CAS_path_flag
+			has_country_flag = DD_ASU_LON_path_flag
+		}
+	}
+	modifiers = {
+		reform_progress_growth = 0.2
+		all_estate_influence_modifier = 0.1
+	}
+	custom_attributes = {
+		NYDD_ASU_zixunhui_good_reform = yes
+	}
+	ai = {
+		factor = 0.5
+	}
+}
+NYDD_ASU_absulute_reform = {
+	icon = "king_2"
+	allow_normal_conversion = yes
+	potential = {
+		OR = {
+			has_country_flag = DD_ASU_normal_path_flag
+			has_country_flag = DD_ASU_CAS_path_flag
+			has_country_flag = DD_ASU_LON_path_flag
+		}
+	}
+	modifiers = {
+		max_absolutism = 10
+		max_absolutism_effect = 0.1
+		yearly_absolutism = 1
+	}
+	ai = {
+		factor = 0.5
+	}
+}
+#安达
+NYDD_ADU_parliament_reform = {
+	icon = "eyalet_government"
+	allow_normal_conversion = yes
+	potential = {
+		has_mission = NYDD_ADU_claim_andalus
+	}
+	modifiers = {
+		state_maintenance_modifier = -0.25
+		yearly_corruption = -0.1
+		max_possible_parliament_seats = 12
+		parliament_effect_duration = 5
+	}
+	custom_attributes = {
+		can_seize_crownland_of_single_estates = yes
+	}
+	conditional = {
+		allow = { }
+		has_parliament = yes
+	}
+	ai = {
+		factor = 0.5
+	}
+}
+#t7
+
+NYDD_ADU_BDH_local_reform = {
+	icon = "noble_indian"
+	allow_normal_conversion = yes
+	potential = {
+		has_mission = NYDD_ADU_claim_andalus
+	}
+	trigger = {
+		OR = {
+			tag = BDH
+			was_tag = BDH
+		}
+	}
+	modifiers = {
+		global_unrest = -4
+		state_maintenance_modifier = -0.5
+		state_governing_cost = -0.05
+	}
+	custom_attributes = {
+		reduce_BDH_mil = yes
+	}
+
+	ai = {
+		factor = 0.5
+	}
+}

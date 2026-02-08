@@ -1,0 +1,473 @@
+country_decisions = {
+	DD_ALG_AFR_give_land = {
+		major = yes
+		potential = {
+			tag = AFR
+			ai = yes
+			overlord_of = ALG
+			ALG = {
+				has_country_flag = DD_ALG_allow_morrocan_land_flag
+			}
+		}
+		allow = {
+			hidden_trigger = {
+				tag = AFR
+				ai = yes
+				overlord_of = ALG
+				ALG = {
+					has_country_flag = DD_ALG_allow_morrocan_land_flag
+				}
+			}
+			any_owned_province = {
+				OR = {
+					area = ouled_nail_area
+					area = hautes_plaines_area
+					area = barbary_coast_area
+					area = algiers_area
+					area = north_saharan_area
+					area = tafilalt_area
+					area = sus_area
+					area = southern_morocco_area
+					area = western_morocco_area
+					area = marrekesh_area
+					area = northern_morocco_area
+				}
+				NOT = {
+					OR = {
+						culture = maolitaniya_culture
+						culture = africa_culture
+					}
+				}
+			}
+		}
+		effect = {
+			every_owned_province = {
+				limit = {
+					OR = {
+						area = ouled_nail_area
+						area = hautes_plaines_area
+						area = barbary_coast_area
+						area = algiers_area
+						area = north_saharan_area
+						area = tafilalt_area
+						area = sus_area
+						area = southern_morocco_area
+						area = western_morocco_area
+						area = marrekesh_area
+						area = northern_morocco_area
+					}
+				}
+				if = {
+					limit = {
+						NOT = {
+							OR = {
+								culture = maolitaniya_culture
+								culture = africa_culture
+							}
+						}
+						owned_by = ROOT
+					}
+					cede_province = FROM
+					if = {
+						limit = {
+							is_core = ROOT
+						}
+						add_core = FROM
+						remove_core = ROOT
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	DD_ALG_taxes = {
+		major = yes
+		potential = {
+			has_country_modifier = DD_ALG_11a_modifier
+			is_subject_of = AFR
+		}
+		allow = {
+			hidden_trigger = {
+				has_country_modifier = DD_ALG_11a_modifier
+				is_subject_of = AFR
+			}
+			custom_trigger_tooltip = {
+				tooltip = DD_ALG_taxes_ttt
+				OR = {
+					NOT = {
+						has_country_flag = DD_ALG_taxes
+					}
+					had_country_flag = {
+						flag = DD_ALG_taxes
+						days = 3650
+					}
+				}
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_ALG.13
+			}
+			clr_country_flag = DD_ALG_taxes
+			set_country_flag = DD_ALG_taxes
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	DD_AFR_GEN_get_out = {
+		major = yes
+		potential = {
+			has_country_modifier = DD_AFR_GEN_trade_port_modifier2
+			NOT = {
+				has_country_modifier = DD_AFR_GEN_get_out_modifier1
+			}
+		}
+		provinces_to_highlight = {
+			has_province_modifier = DD_AFR_GEN_trade_port_modifier
+		}
+		allow = {
+			custom_trigger_tooltip = {
+				tooltip = DD_AFR_GEN_get_out_ttt
+				has_country_flag = DD_AFR_2nd_rebel_end_flag
+			}
+			if = {
+				limit = {
+					has_country_modifier = DD_AFR_8a_modifier
+				}
+				num_of_owned_provinces_with = {
+					value = 10
+					has_trade_building_trigger = yes
+				}
+			}
+			else = {
+				num_of_owned_provinces_with = {
+					value = 5
+					has_trade_building_trigger = yes
+				}
+			}
+			
+			
+		}
+		effect = {
+			custom_tooltip = DD_AFR_GEN_get_out_tt
+			add_country_modifier = {
+				name = DD_AFR_GEN_get_out_modifier1
+				duration = -1
+				desc = DD_AFR_GEN_get_out_tt_until
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	DD_AFR_GEN_get_out2 = {
+		major = yes
+		potential = {
+			has_country_modifier = DD_AFR_GEN_trade_port_modifier2
+			has_country_modifier = DD_AFR_GEN_get_out_modifier1
+		}
+		provinces_to_highlight = {
+			has_province_modifier = DD_AFR_GEN_trade_port_modifier
+		}
+		allow = {
+			has_dip_advisor_2 = yes
+			OR = {
+				monthly_income = GEN
+				GEN = {
+					trust = {
+						who = ROOT
+						value = 70
+					}
+				}
+				NOT = {
+					exists = GEN
+				}
+				GEN = {
+					is_subject_of = ROOT
+				}
+				GEN = {
+					NYDD_be_insulted_trigger = yes
+				}
+				war_with = GEN
+				has_won_war_against = {
+					who = GEN
+					max_years_since = 5
+				}
+			}
+			if = {
+				limit = {
+					has_country_modifier = DD_AFR_8a_modifier
+				}
+				341 = {
+					trade_share = {
+						country = ROOT
+						share = 50
+					}
+				}
+				224 = {
+					trade_share = {
+						country = ROOT
+						share = 50
+					}
+				}
+			}
+			else = {
+				341 = {
+					is_strongest_trade_power = ROOT
+				}
+				224 = {
+					is_strongest_trade_power = ROOT
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = DD_AFR_GEN_get_out2_tt
+			custom_tooltip = DD_AFR_GEN_get_out2_tt4
+			if = {
+				limit = {
+					OR = {
+						monthly_income = GEN
+						GEN = {
+							trust = {
+								who = ROOT
+								value = 70
+							}
+						}
+						NOT = {
+							exists = GEN
+						}
+						GEN = {
+							is_subject_of = ROOT
+						}
+					}
+				}
+				custom_tooltip = DD_AFR_GEN_get_out2_ttyes1
+				if = {
+					limit = {
+						has_country_modifier = DD_AFR_8a_modifier
+					}
+					add_country_modifier = {
+						name = DD_AFR_GEN_get_out2_adjust_modifier2
+						duration = 3650
+					}
+				}
+				else = {
+					add_country_modifier = {
+						name = DD_AFR_GEN_get_out2_adjust_modifier1
+						duration = 3650
+					}
+				}
+			}
+			else = {
+				custom_tooltip = DD_AFR_GEN_get_out2_ttno1
+				tooltip = {
+					if = {
+						limit = {
+							has_country_modifier = DD_AFR_8a_modifier
+						}
+						add_country_modifier = {
+							name = DD_AFR_GEN_get_out2_adjust_modifier2
+							duration = 3650
+						}
+					}
+					else = {
+						add_country_modifier = {
+							name = DD_AFR_GEN_get_out2_adjust_modifier1
+							duration = 3650
+						}
+					}
+				}
+			}
+			custom_tooltip = DD_AFR_GEN_get_out2_tt2
+			custom_tooltip = " "
+			if = {
+				limit = {
+					OR = {
+						GEN = {
+							NYDD_be_insulted_trigger = yes
+						}
+						war_with = GEN
+						has_won_war_against = {
+							who = GEN
+							max_years_since = 5
+						}
+					}
+				}
+				custom_tooltip = DD_AFR_GEN_get_out2_ttyes2
+				if = {
+					limit = {
+						has_country_modifier = DD_AFR_8a_modifier
+					}
+					add_country_modifier = {
+						name = DD_AFR_GEN_get_out2_adjust_modifier2
+						duration = 3650
+					}
+				}
+				else = {
+					add_country_modifier = {
+						name = DD_AFR_GEN_get_out2_adjust_modifier1
+						duration = 3650
+					}
+				}
+				every_province = {
+					limit = {
+						country_or_non_sovereign_subject_holds = ROOT
+						has_province_modifier = DD_AFR_GEN_trade_port_modifier
+					}
+					add_claim = GEN
+				}
+			}
+			else = {
+				custom_tooltip = DD_AFR_GEN_get_out2_ttno2
+				tooltip = {
+					if = {
+						limit = {
+							has_country_modifier = DD_AFR_8a_modifier
+						}
+						add_country_modifier = {
+							name = DD_AFR_GEN_get_out2_war_modifier2
+							duration = 3650
+						}
+					}
+					else = {
+						add_country_modifier = {
+							name = DD_AFR_GEN_get_out2_war_modifier1
+							duration = 3650
+						}
+					}
+					every_province = {
+						limit = {
+							country_or_non_sovereign_subject_holds = ROOT
+							has_province_modifier = DD_AFR_GEN_trade_port_modifier
+						}
+						add_claim = GEN
+					}
+				}
+				
+			}
+			custom_tooltip = " "
+			custom_tooltip = DD_AFR_GEN_get_out2_tt3
+			hidden_effect = {
+				every_province = {
+					limit = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					remove_province_modifier = DD_AFR_GEN_trade_port_modifier
+				}
+				remove_country_modifier = DD_AFR_GEN_trade_port_modifier2
+				remove_country_modifier = DD_AFR_GEN_get_out_modifier1
+				remove_country_modifier = DD_AFR_8a_modifier
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	DD_AFR_GEN_buy_jierba = {
+		major = yes
+		potential = {
+			tag = AFR
+			NOT = {
+				has_country_modifier = DD_AFR_GEN_trade_port_modifier2
+			}
+			GEN = {
+				owns = 2954
+			}
+			NOT = {
+				has_country_flag = DD_AFR_GEN_buy_jierba
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 2964
+		}
+		allow = {
+			tag = AFR
+			NOT = {
+				has_country_modifier = DD_AFR_GEN_trade_port_modifier2
+			}
+			GEN = {
+				owns = 2954
+			}
+			treasury = 200
+		}
+		effect = {
+			custom_tooltip = DD_AFR_GEN_buy_jierba_tt
+			GEN = {
+				country_event = {
+					id = DD_AFR.58
+				}
+			}
+			set_country_flag = DD_AFR_GEN_buy_jierba
+			
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	DD_AFR_kailuwa_goodbye = {
+		major = yes
+		potential = {
+			tag = AFR
+			NOT = {
+				has_country_flag = DD_AFR_kailuwa_goodbye_flag
+			}
+			owns = 4566
+			4566 = {
+				NOT = {
+					religion = ROOT
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 4566
+		}
+		allow = {
+			tag = AFR
+			owns = 4566
+			if = {
+				limit = {
+					ai = no
+				}
+				custom_trigger_tooltip = {
+					tooltip = DD_AFR_kailuwa_goodbye_ttt
+					4566 = {
+						num_of_units_in_province = {
+							amount = 12
+							who = ROOT
+						}
+					}
+				}
+			}
+			4566 = {
+				has_tax_building_trigger = yes
+			}
+		}
+		effect = {
+			set_country_flag = DD_AFR_kailuwa_goodbye_flag
+			4566 = {
+				change_religion = ROOT
+				change_culture = ROOT
+				add_base_tax = -1
+				add_base_production = -1
+				destroy_great_project = {
+					type = holy_city_kairouan
+				}
+				upgrade_tax_building = yes
+			}
+			custom_tooltip = " "
+			custom_tooltip = DD_AFR_kailuwa_goodbye_tt
+			country_event = {
+				id = DD_AFR.55
+				days = 1
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+
+}

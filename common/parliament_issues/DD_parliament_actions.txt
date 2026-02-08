@@ -1,0 +1,81 @@
+DD_GER_bank_acts = {
+	category = 4
+
+	allow = {
+		has_country_flag = unlock_DD_GER_bank_acts
+		NOT = {
+			has_country_flag = DD_GER_bank_acts_pass
+		}
+	}
+
+	effect = {
+
+		set_country_flag = DD_GER_bank_acts_pass
+		add_country_modifier = {
+			name = DD_BRA_70a_modifier
+			duration = -1
+		}
+	}
+
+	modifier = {
+		merchants = 1
+	}
+	effect_duration = 10
+
+	chance = {
+		factor = 0
+	}
+
+	ai_will_do = {
+		factor = 1
+	}
+}
+
+
+DD_GER_road_acts = {
+	category = 4
+
+	allow = {
+		has_country_flag = unlock_DD_GER_road_acts
+		NOT = {
+			has_country_flag = DD_GER_road_acts_pass
+		}
+	}
+
+	effect = {
+
+		set_country_flag = DD_GER_road_acts_pass
+		north_german_region = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			add_province_modifier = {
+				name = DD_BRA_74a_modifier
+				duration = -1
+			}
+		}
+		south_german_region = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			add_province_modifier = {
+				name = DD_BRA_74a_modifier
+				duration = -1
+			}
+		}
+		TT_NYDD_modifier_affect_future_province_tt = yes
+	}
+
+	modifier = {
+		development_cost = -0.25
+	}
+	effect_duration = 10
+
+	chance = {
+		factor = 0
+	}
+
+	ai_will_do = {
+		factor = 1
+	}
+}

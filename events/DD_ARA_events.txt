@@ -1,0 +1,4228 @@
+namespace = DD_ARA
+
+country_event = { #史诗的序幕
+    id = DD_ARA.0
+    title = DD_ARA.0.t
+    desc = DD_ARA.0.d
+    picture = CATHOLIC_RULERS_PRAYING_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA.0.a
+		custom_tooltip = DD_ARA.0.a.t
+		set_country_flag = DD_ARA.0.a_flag
+		custom_tooltip = SPACE
+		add_ruler_modifier = {
+			name = DD_ARA.0_1_buff
+			duration = -1
+		}
+		set_country_flag = DD_ARA.0_1_flag
+		add_ruler_modifier = {
+			name = DD_ARA.0_2_buff
+			duration = -1
+		}
+		set_country_flag = DD_ARA.0_2_flag
+		add_ruler_modifier = {
+			name = DD_ARA.0_3_buff
+			duration = -1
+		}
+		set_country_flag = DD_ARA.0_3_flag
+		add_ruler_modifier = {
+			name = DD_ARA.0_4_buff
+			duration = -1
+		}
+		set_country_flag = DD_ARA.0_4_flag
+		add_ruler_modifier = {
+			name = DD_ARA.0_5_buff
+			duration = -1
+		}
+		set_country_flag = DD_ARA.0_5_flag
+		add_ruler_modifier = {
+			name = DD_ARA.0_6_buff
+			duration = -1
+		}
+		set_country_flag = DD_ARA.0_6_flag
+		add_ruler_modifier = {
+			name = DD_ARA.0_7_buff
+			duration = -1
+		}
+		set_country_flag = DD_ARA.0_7_flag
+    }
+	option = {
+        name = DD_ARA.0.b
+		custom_tooltip = DD_ARA.0.b.t
+		add_prestige_or_monarch_power = { amount = 1 }
+    }
+}
+
+country_event = { #云端的往事
+    id = DD_ARA.1
+    title = DD_ARA.1.t
+    desc = DD_ARA.1.d
+    picture = REVOLT_HUNGARIAN_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA.1.a
+		add_splendor = 100
+		set_country_flag = DD_ARA.1_flag
+		set_heir_flag = migeer
+		country_event = {
+			id = DD_ARA.0
+			days = 1
+		}
+		custom_tooltip = DD_ARA.1.a.t
+		hidden_effect = {
+			country_event = {
+				id = DD_ARA.5
+				days = 365
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = DD_ARA.10
+				days = 730
+			}
+		}
+    }
+}
+
+country_event = { #命运的路口
+    id = DD_ARA.2
+    title = DD_ARA.2.t
+    desc = DD_ARA.2.d
+    picture = DEFENESTRATION_PRAGUE_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA.2.a
+		add_government_power = {
+			mechanic_type = DD_ARA_fight_ability
+			power_type = DD_ARA_fight_power
+			value = 20
+		}
+    }
+	option = {
+		name = DD_ARA.2.b
+		add_government_power = {
+			mechanic_type = DD_ARA_fight_ability
+			power_type = DD_ARA_fight_power
+			value = -20
+		}
+	}
+	option = {
+		name = DD_ARA.2.c
+		add_government_power = {
+			mechanic_type = DD_ARA_fight_ability
+			power_type = DD_ARA_fight_power
+			value = 0
+		}
+	}
+}
+
+country_event = { #庸人的冠冕
+    id = DD_ARA.3
+    title = DD_ARA.3.t
+    desc = DD_ARA.3.d
+    picture = SCOTTISH_MERCENARIES_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA.3.a
+		trigger = {
+			ai = no
+		}
+		custom_tooltip = DD_ARA.3.a.t
+		set_country_flag = DD_ARA.3.a_flag
+    }
+	option = {
+        name = DD_ARA.3.b
+		add_yearly_manpower = 1
+		add_country_modifier = {
+			name = DD_ARA.3.b_buff
+			duration = 3650
+		}
+    }
+	option = {
+        name = DD_ARA.3.c
+		trigger = {
+            NOT = {
+				is_year = 1446
+			}
+			ai = no
+        }
+		highlight = yes
+		declare_war_with_cb = {
+			who = ASU
+			casus_belli = cb_ARA_conqust_ASU
+		}
+		add_country_modifier = {
+			name = DD_ARA.3.c_buff
+			duration = 1825
+		}
+		set_country_flag = allow_cb_ARA_conqust_ASU
+		custom_tooltip = DD_ARA.3.c.t
+		custom_tooltip = DD_ARA.3.c.t3
+		# hidden_effect = {
+		# 	add_country_modifier = {
+		# 		name = DD_ARA.3.c2_buff
+		# 		duration = -1
+		# 	}
+		# }
+    }
+}
+
+country_event = { #难舍的溪流
+    id = DD_ARA.4
+    title = DD_ARA.4.t
+    desc = DD_ARA.4.d
+    picture = NOBLE_ESTATE_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA.4.a
+		if = {
+			limit = {
+				NAV = {
+					ai = yes
+				}
+			}
+			custom_tooltip = DD_ARA.4.a.t
+			NAV = {
+				set_country_flag = DD_ARA.4.a.flag
+			}
+		}
+		remove_rival = NAV
+		NAV = {
+			remove_rival = ARA
+		}
+		add_historical_friend = NAV
+		NAV = {
+			add_historical_friend = ARA
+		}
+    }
+}
+
+country_event = { #愧怍的回忆
+    id = DD_ARA.5
+    title = DD_ARA.5.t
+    desc = DD_ARA.5.d
+    picture = DEATH_OF_HEIR_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA.5.a
+		add_ruler_personality = DD_ARA_qianxinzhe_personality
+		hidden_effect = {
+			country_event = {
+				id = DD_ARA.6
+				days = 1825
+			}
+		}
+    }
+}
+
+country_event = { #难补的裂隙
+    id = DD_ARA.6
+    title = DD_ARA.6.t
+    desc = DD_ARA.6.d
+    picture = BANKRUPTCY_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA.6.a
+		change_heir_dip = 1
+		hidden_effect = {
+			country_event = {
+				id = DD_ARA.9
+				days = 1825
+			}
+		}
+    }
+}
+
+country_event = { #荣光的传承
+    id = DD_ARA.7
+    title = DD_ARA.7.t
+    desc = DD_ARA.7.d
+    picture = HORDE_ON_HORSEBACK_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA.7.a
+		add_splendor = 400
+			add_legitimacy = 100
+			iberia_region = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+		add_casus_belli = {
+			target = GRA
+			type = cb_crusade_pheasants
+			months = 240
+		}
+		add_casus_belli = {
+			target = SEW
+			type = cb_crusade_pheasants
+			months = 240
+		}
+		add_casus_belli = {
+			target = BDH
+			type = cb_crusade_pheasants
+			months = 240
+		}
+    }
+}
+
+country_event = { #最后的赢家
+    id = DD_ARA.8
+    title = DD_ARA.8.t
+    desc = DD_ARA.8.d
+    picture = REFORM_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA.8.a
+		add_splendor = 400
+		add_prestige_or_monarch_power = { amount = 100 }
+		custom_tooltip = DD_ARA.8.a.t
+    }
+}
+
+country_event = { #未愈的旧疤
+    id = DD_ARA.9
+    title = DD_ARA.9.t
+    desc = DD_ARA.9.d
+    picture = SPY_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA.9.a
+		custom_tooltip = DD_ARA.9.a.t
+		create_marriage = BUR
+		hidden_effect = {
+			country_event = {
+				id = DD_ARA.12
+				days = 1825
+			}
+		}
+    }
+	option = {
+        name = DD_ARA.9.b
+		custom_tooltip = DD_ARA.9.b.t
+		hidden_effect = {
+			country_event = {
+				id = DD_ARA.11
+				days = 1825
+			}
+		}
+    }
+}
+
+country_event = { #流亡的月光
+    id = DD_ARA.10
+    title = DD_ARA.10.t
+    desc = DD_ARA.10.d
+    picture = PRAYING_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA.10.a
+		change_heir_dip = 1
+    }
+}
+
+country_event = { #真爱的王冠
+    id = DD_ARA.11
+    title = DD_ARA.11.t
+    desc = DD_ARA.11.d
+    picture = BAD_WITH_MONARCH_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA.11.a
+		change_heir_mil = 1
+		remove_heir_personality = DD_ARA_pannizhe_personality
+		add_heir_personality = DD_ARA_tiaojiezhe_personality
+    }
+	option = {
+        name = DD_ARA.11.b
+		change_heir_mil = 1
+		remove_heir_personality = DD_ARA_pannizhe_personality
+		add_heir_personality = DD_ARA_tiaojiezhe_personality
+    }
+}
+
+country_event = { #褪去的颜色
+    id = DD_ARA.12
+    title = DD_ARA.12.t
+    desc = DD_ARA.12.d
+    picture = BAD_WITH_MONARCH_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA.12.a
+		hidden_effect = {
+			country_event = {
+				id = DD_ARA.25
+				days = 7
+			}
+		}
+    }
+	option = {
+        name = DD_ARA.12.b
+		custom_tooltip = DD_ARA.12.b.t
+		hidden_effect = {
+			country_event = {
+				id = DD_ARA.26
+				days = 7
+			}
+		}
+    }
+}
+
+country_event = { #替罪的羔羊
+    id = DD_ARA.13
+    title = DD_ARA.13.t
+    desc = DD_ARA.13.d
+    picture = BORDER_TENSION_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+	major = yes
+    option = {
+        name = DD_ARA.13.a
+		FROM = {
+			create_subject = {
+				subject_type = vassal
+				subject = VAL
+			}
+		}
+		ai_chance = {
+            factor = 6
+			modifier = {
+				factor = 2
+				NOT = {
+					num_of_allies = 3
+				}
+			}
+			modifier = {
+				factor = 2
+				alliance_with = FROM
+			}
+			modifier = {
+				factor = 2
+				dynasty = FROM
+			}
+        }
+    }
+	option = {
+        name = DD_ARA.13.b
+		break_alliance = FROM
+		FROM = {
+			NYDD_subject_cb_effect = {
+				TAG = ROOT
+				MONTH = 240
+			}
+		}
+		ai_chance = {
+            factor = 4
+        }
+    }
+}
+
+country_event = { #踟蹰的彼岸
+    id = DD_ARA.14
+    title = DD_ARA.14.t
+    desc = DD_ARA.14.d
+    picture = SHIP_SAILING_eventPicture
+
+    is_triggered_only = yes
+	major = yes
+    option = {
+        name = DD_ARA.14.a
+		FROM = {
+			create_subject = {
+				subject_type = vassal
+				subject = ROOT
+			}
+		}
+		ai_chance = {
+            factor = 4
+			modifier = {
+				factor = 3
+				alliance_with = FROM
+			}
+        }
+    }
+	option = {
+        name = DD_ARA.14.b
+		capital_scope = {
+			add_core = FROM
+		}
+		ai_chance = {
+            factor = 6
+        }
+    }
+}
+
+country_event = { #踟蹰的彼岸
+    id = DD_ARA.15
+    title = DD_ARA.15.t
+    desc = DD_ARA.15.d
+    picture = SHIP_SAILING_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+	major = yes
+    option = {
+        name = DD_ARA.15.a
+		ARA = {
+			create_subject = {
+				subject_type = vassal
+				subject = ML2
+			}
+		}
+		ai_chance = {
+            factor = 80
+        }
+    }
+	option = {
+        name = DD_ARA.15.b
+		4560 = {
+			add_core = ARA
+		}
+		ai_chance = {
+            factor = 20
+        }
+    }
+}
+
+country_event = { #踟蹰的彼岸
+    id = DD_ARA.16
+    title = DD_ARA.16.t
+    desc = DD_ARA.16.d
+    picture = SHIP_SAILING_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+	major = yes
+    option = {
+        name = DD_ARA.16.a
+		ARA = {
+			create_subject = {
+				subject_type = vassal
+				subject = MJO
+			}
+		}
+		ai_chance = {
+            factor = 100
+        }
+    }
+	option = {
+        name = DD_ARA.14.b
+		1750 = {
+			add_core = ARA
+		}
+    }
+}
+
+country_event = { #虞诈的王公
+    id = DD_ARA.17
+    title = DD_ARA.17.t
+    desc = DD_ARA.17.d
+    picture = NOBLE_ESTATE_DEMANDS_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+	major = yes
+    option = {
+        name = DD_ARA.17.a
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 2
+				alliance_with = FROM
+			}
+		}
+		ARA = {
+			remove_rival = PRO
+		}
+		PRO = {
+			remove_rival = ARA
+		}
+		ARA = {
+			add_historical_friend = PRO
+		}
+		PRO = {
+			add_historical_friend = ARA
+		}
+    }
+	option = {
+        name = DD_ARA.17.b
+
+		ai_chance = {
+            factor = 1
+        }
+    }
+}
+
+country_event = { #虞诈的王公
+    id = DD_ARA.18
+    title = DD_ARA.18.t
+    desc = DD_ARA.18.d
+    picture = NOBLE_ESTATE_DEMANDS_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+	major = yes
+    option = {
+        name = DD_ARA.18.a
+		ARA = {
+			remove_rival = GUY
+		}
+		GUY = {
+			remove_rival = ARA
+		}
+		ARA = {
+			add_historical_friend = GUY
+		}
+		GUY = {
+			add_historical_friend = ARA
+		}
+		ai_chance = {
+            factor = 20
+			modifier = {
+				factor = 2
+				alliance_with = FROM
+			}
+        }
+    }
+	option = {
+        name = DD_ARA.18.b
+		ai_chance = {
+            factor = 80
+        }
+    }
+}
+
+country_event = { #虞诈的王公
+    id = DD_ARA.19
+    title = DD_ARA.19.t
+    desc = DD_ARA.19.d
+    picture = NOBLE_ESTATE_DEMANDS_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+	major = yes
+    option = {
+        name = DD_ARA.19.a
+		ARA = {
+			remove_rival = BUR
+		}
+		BUR = {
+			remove_rival = ARA
+		}
+		ARA = {
+			add_historical_friend = BUR
+		}
+		BUR = {
+			add_historical_friend = ARA
+		}
+		ai_chance = {
+            factor = 40
+			modifier = {
+				factor = 2
+				alliance_with = FROM
+			}
+        }
+    }
+	option = {
+        name = DD_ARA.19.b
+		ai_chance = {
+            factor = 20
+        }
+    }
+}
+
+country_event = { #埃米尔投降
+    id = DD_ARA.20
+    title = DD_ARA.20.t
+    desc = DD_ARA.20.d
+    picture = REVOLUTION_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA.20.a
+		ARA = {
+			white_peace = BDH
+			create_subject = {
+				subject_type = vassal
+				subject = BDH
+			}
+		}
+		add_government_power = {
+			mechanic_type = DD_ARA_fight_ability
+			power_type = DD_ARA_fight_power
+			value = 5
+		}
+    }
+	option = {
+        name = DD_ARA.20.b
+		ARA = {
+			add_prestige_or_monarch_power = { amount = 25 }
+		}
+		add_government_power = {
+			mechanic_type = DD_ARA_fight_ability
+			power_type = DD_ARA_fight_power
+			value = -5
+		}
+    }
+}
+
+country_event = { #泰法投降
+    id = DD_ARA.21
+    title = DD_ARA.21.t
+    desc = DD_ARA.21.d
+    picture = REVOLUTION_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA.21.a
+		ARA = {
+			white_peace = SEW
+			create_subject = {
+				subject_type = vassal
+				subject = SEW
+			}
+		}
+		add_government_power = {
+			mechanic_type = DD_ARA_fight_ability
+			power_type = DD_ARA_fight_power
+			value = 5
+		}
+    }
+	option = {
+        name = DD_ARA.21.b
+		ARA = {
+			add_prestige_or_monarch_power = { amount = 25 }
+		}
+		add_government_power = {
+			mechanic_type = DD_ARA_fight_ability
+			power_type = DD_ARA_fight_power
+			value = -5
+		}
+    }
+}
+
+country_event = { #哈里发投降
+    id = DD_ARA.22
+    title = DD_ARA.22.t
+    desc = DD_ARA.22.d
+    picture = REVOLUTION_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA.22.a
+		ARA = {
+			white_peace = GRA
+			create_subject = {
+				subject_type = vassal
+				subject = GRA
+			}
+		}
+		add_government_power = {
+			mechanic_type = DD_ARA_fight_ability
+			power_type = DD_ARA_fight_power
+			value = 5
+		}
+    }
+	option = {
+        name = DD_ARA.22.b
+		ARA = {
+			add_prestige_or_monarch_power = { amount = 25 }
+		}
+		add_government_power = {
+			mechanic_type = DD_ARA_fight_ability
+			power_type = DD_ARA_fight_power
+			value = -5
+		}
+    }
+}
+
+country_event = { #点燃明日的火焰
+    id = DD_ARA.23
+    title = DD_ARA.23.t
+    desc = DD_ARA.23.d
+    picture = UNIVERSITY_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+	major = yes
+    option = {
+        name = DD_ARA.23.a
+		set_country_flag = DD_ARA_bandao_flag
+		DD_on_change_tag = {
+			tag = SP7
+		}
+		hidden_effect = {
+			change_country_color = {
+				color = {
+					236 177 172
+				}
+			}
+		}
+		swap_free_idea_group = yes
+		custom_tooltip = DD_ARA.23.a.t
+		swap_non_generic_missions = yes
+		custom_tooltip = " "
+		add_government_reform = DD_ARA_beautiful_reform
+    }
+}
+
+country_event = { #通往明日的旅途
+    id = DD_ARA.24
+    title = DD_ARA.24.t
+    desc = DD_ARA.24.d
+    picture = UNIVERSITY_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA.24.a
+		set_country_flag = DD_ARA_lading_flag
+		hidden_effect = {
+			every_country = {
+				limit = {
+					historical_friend_with = ROOT
+				}
+				set_country_flag = historical_friend_with
+			}
+		}
+		DD_on_change_tag = {
+			tag = SP7
+		}
+		hidden_effect = {
+			every_country = {
+				limit = {
+					has_country_flag = historical_friend_with
+				}
+				clr_country_flag = historical_friend_with
+				add_historical_friend = ROOT
+				ROOT = {
+					add_historical_friend = PREV
+				}
+			}
+		}
+		hidden_effect = {
+			change_country_color = {
+				color = {
+					236 177 172
+				}
+			}
+		}
+		swap_free_idea_group = yes
+		custom_tooltip = DD_ARA.24.a.t
+		swap_non_generic_missions = yes
+		custom_tooltip = " "
+		add_government_reform = DD_ARA_beautiful_reform
+    }
+}
+
+country_event = { #消逝的孤星
+    id = DD_ARA.25
+    title = DD_ARA.25.t
+    desc = DD_ARA.25.d
+    picture = COMET_SIGHTED_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA.25.a
+		change_heir_dip = 1
+		remove_heir_personality = DD_ARA_pannizhe_personality
+		add_heir_personality = DD_ARA_tuoxiezhe_personality
+    }
+}
+
+country_event = { #消逝的星星
+    id = DD_ARA.26
+    title = DD_ARA.26.t
+    desc = DD_ARA.26.d
+    picture = COMET_SIGHTED_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA.26.a
+		kill_heir = { allow_new_heir = no }
+		hidden_effect = {
+			if = {
+				limit = {
+					has_ruler_modifier = DD_ARA.0_1_buff
+				}
+				country_event = {
+					id = DD_ARA.32
+					days = 365
+				}
+			}
+		}
+    }
+}
+
+country_event = { #农民的权力
+    id = DD_ARA.27
+    title = DD_ARA.27.t
+    desc = DD_ARA.27.d
+    picture = FEAST_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA.27.a
+		add_country_modifier = {
+			name = DD_ARA.27.a_buff
+			duration = -1
+		}
+		add_government_power = {
+			mechanic_type = DD_ARA_fight_ability
+			power_type = DD_ARA_fight_power
+			value = 10
+		}
+    }
+	option = {
+        name = DD_ARA.27.b
+		add_country_modifier = {
+			name = DD_ARA.27.b_buff
+			duration = -1
+		}
+		add_government_power = {
+			mechanic_type = DD_ARA_fight_ability
+			power_type = DD_ARA_fight_power
+			value = -10
+		}
+    }
+}
+
+country_event = { #昔日的庇护
+    id = DD_ARA.28
+    title = DD_ARA.28.t
+    desc = DD_ARA.28.d
+    picture = AULIC_COUNCIL_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+	option = {
+        name = DD_ARA.28.a
+		add_country_modifier = {
+			name = DD_ARA.28.a_buff
+			duration = -1
+		}
+		add_government_power = {
+			mechanic_type = DD_ARA_fight_ability
+			power_type = DD_ARA_fight_power
+			value = 10
+		}
+    }
+	option = {
+        name = DD_ARA.28.b
+		add_country_modifier = {
+			name = DD_ARA.28.b_buff
+			duration = -1
+		}
+		add_government_power = {
+			mechanic_type = DD_ARA_fight_ability
+			power_type = DD_ARA_fight_power
+			value = -10
+		}
+    }
+}
+
+country_event = { #骑士的归宿
+    id = DD_ARA.29
+    title = DD_ARA.29.t
+    desc = DD_ARA.29.d
+    picture = GENERALS_DISCUSSING_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+	option = {
+        name = DD_ARA.29.a
+		add_country_modifier = {
+			name = DD_ARA.29.a_buff
+			duration = -1
+		}
+		add_government_power = {
+			mechanic_type = DD_ARA_fight_ability
+			power_type = DD_ARA_fight_power
+			value = 10
+		}
+    }
+	option = {
+        name = DD_ARA.29.b
+		add_country_modifier = {
+			name = DD_ARA.29.b_buff
+			duration = -1
+		}
+		add_government_power = {
+			mechanic_type = DD_ARA_fight_ability
+			power_type = DD_ARA_fight_power
+			value = -10
+		}
+    }
+}
+
+country_event = { #谁人的陵寝
+    id = DD_ARA.30
+    title = DD_ARA.30.t
+    desc = DD_ARA.30.d
+    picture = VILLAGE_RAIDED_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA.30.a
+		#remove_country_modifier = DD_ARA.3.c2_buff
+		custom_tooltip = DD_ARA.30.a.tooltip
+		hidden_effect = {
+			iberia_region = {
+				limit = {
+					is_core = ASU
+					controlled_by = ROOT
+				}
+				add_territorial_core = ROOT
+			}
+		}
+		complete_mission = DD_ARA_1_3
+		complete_mission = DD_ARA_2_3
+		complete_mission = DD_ARA_3_3
+
+    }
+}
+
+country_event = { #永恒的承诺
+    id = DD_ARA.31
+    title = DD_ARA.31.t
+    desc = DD_ARA.31.d
+    picture = CATHOLIC_RULERS_PRAYING_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA.31.a
+		inherit = ASU
+    }
+	option = {
+        name = DD_ARA.31.b
+		ASU = {
+			remove_country_modifier = DD_ARA_3_4.t4_buff
+			add_country_modifier = {
+				name = DD_ARA.31_buff
+				duration = -1
+			}
+		}
+    }
+}
+
+country_event = { #明亮的星辰
+    id = DD_ARA.32
+    title = DD_ARA.32.t
+    desc = DD_ARA.32.d
+    picture = NEW_HEIR_eventPicture
+	is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA.32.a
+		Martina = yes
+    }
+}
+
+country_event = { #
+    id = DD_ARA.33
+    title = DD_ARA.33.t
+    desc = DD_ARA.33.d
+    picture = PROTESTANT_CATHOLIC_DEBATE_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA.33.a
+		trigger = {
+			OR = {
+				NOT = {
+					exists = AFR
+				}
+				overlord_of = AFR
+			}
+		}
+		custom_tooltip = DD_ARA.33.a.t
+		hidden_effect = {
+			if = {
+				limit = {
+					NOT = {
+						exists = AFR
+					}
+				}
+				tunisia_area = {
+					add_core = AFR
+				}
+				release = AFR
+				AFR = {
+					NYDD_country_start_effect = yes
+				}
+			}
+			maghreb_region = {
+				limit = {
+					NOT = {
+						area = macaronesia_area
+					}
+					owned_by = ROOT
+				}
+				if = {
+					limit = {
+						is_core = ROOT
+					}
+					remove_core = ROOT
+					add_core = AFR
+				}
+				cede_province = AFR
+			}
+			ROOT = {
+				create_subject = {
+					subject_type = DD_crusader_subject
+					subject = AFR
+				}
+			}
+		}
+		AFR = {
+			add_country_modifier = {
+				name = DD_ARA.33.a_buff
+				duration = -1
+			}
+		}
+    }
+	option = {
+        name = DD_ARA.33.b
+		add_country_modifier = {
+			name = DD_ARA.33.b_buff
+			duration = -1
+		}
+    }
+}
+
+country_event = { #
+    id = DD_ARA.34
+    title = DD_ARA.34.t
+    desc = DD_ARA.34.d
+    picture = PROTESTANT_CATHOLIC_DEBATE_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+
+    option = {
+        name = DD_ARA.34.a
+		trigger = {
+			OR = {
+				overlord_of = KOJ
+				NOT = { exists = KOJ }
+			}
+		}
+		custom_tooltip = DD_ARA.34.a.t
+		hidden_effect = {
+			palestine_area = {
+				remove_core = ROOT
+				add_core = KOJ
+				cede_province = KOJ
+			}
+			ROOT = {
+				create_subject = {
+					subject_type = DD_crusader_subject
+					subject = KOJ
+				}
+			}
+		}
+		KOJ = {
+			add_country_modifier = {
+				name = DD_ARA.34.a_buff
+				duration = -1
+			}
+		}
+    }
+	option = {
+        name = DD_ARA.34.b
+		add_country_modifier = {
+			name = DD_ARA.34.b_buff
+			duration = -1
+		}
+    }
+}
+
+country_event = { #万水的至尊
+    id = DD_ARA.35
+    title = DD_ARA.35.t
+    desc = DD_ARA.35.d
+    picture = EP_ISLAND_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = DD_ARA.35.a
+		override_country_name = qihai
+		add_country_modifier = {
+			name = DD_ARA.35.a_buff
+			duration = -1
+		}
+		remove_country_modifier = DD_ARA.35.b_buff
+		remove_country_modifier = DD_ARA.35.c_buff
+		remove_country_modifier = DD_ARA.35.d_buff
+		remove_country_modifier = DD_ARA.35.e_buff
+		remove_country_modifier = DD_ARA.35.f_buff
+		remove_country_modifier = DD_ARA.35.g_buff
+		remove_country_modifier = DD_ARA.35.h_buff
+		remove_country_modifier = DD_ARA.35.i_buff
+    }
+	option = {
+        name = DD_ARA.35.b
+		trigger = {
+            colony = 5
+        }
+		highlight = yes
+		override_country_name = ribuluo
+		add_country_modifier = {
+			name = DD_ARA.35.b_buff
+			duration = -1
+		}
+		remove_country_modifier = DD_ARA.35.a_buff
+		remove_country_modifier = DD_ARA.35.c_buff
+		remove_country_modifier = DD_ARA.35.d_buff
+		remove_country_modifier = DD_ARA.35.e_buff
+		remove_country_modifier = DD_ARA.35.f_buff
+		remove_country_modifier = DD_ARA.35.g_buff
+		remove_country_modifier = DD_ARA.35.h_buff
+		remove_country_modifier = DD_ARA.35.i_buff
+    }
+	option = {
+        name = DD_ARA.35.c
+		trigger = {
+            num_of_owned_provinces_with = {
+				custom_trigger_tooltip = {
+					tooltip = BYZ_highlighted_by_decision
+					BYZ_roman_empire_decision_trigger = yes
+				}
+				value = 300
+			}
+        }
+		highlight = yes
+		override_country_name = ROM
+		add_country_modifier = {
+			name = DD_ARA.35.c_buff
+			duration = -1
+		}
+		remove_country_modifier = DD_ARA.35.a_buff
+		remove_country_modifier = DD_ARA.35.b_buff
+		remove_country_modifier = DD_ARA.35.d_buff
+		remove_country_modifier = DD_ARA.35.e_buff
+		remove_country_modifier = DD_ARA.35.f_buff
+		remove_country_modifier = DD_ARA.35.g_buff
+		remove_country_modifier = DD_ARA.35.h_buff
+		remove_country_modifier = DD_ARA.35.i_buff
+    }
+	option = {
+        name = DD_ARA.35.dd
+		override_country_name = yisibaniya
+		add_country_modifier = {
+			name = DD_ARA.35.d_buff
+			duration = -1
+		}
+		remove_country_modifier = DD_ARA.35.a_buff
+		remove_country_modifier = DD_ARA.35.b_buff
+		remove_country_modifier = DD_ARA.35.c_buff
+		remove_country_modifier = DD_ARA.35.e_buff
+		remove_country_modifier = DD_ARA.35.f_buff
+		remove_country_modifier = DD_ARA.35.g_buff
+		remove_country_modifier = DD_ARA.35.h_buff
+		remove_country_modifier = DD_ARA.35.i_buff
+    }
+	option = {
+        name = DD_ARA.35.e
+		trigger = {
+           mission_completed = DD_SP7_bandao_1_8
+        }
+		highlight = yes
+		override_country_name = xigete
+		add_country_modifier = {
+			name = DD_ARA.35.e_buff
+			duration = -1
+		}
+		remove_country_modifier = DD_ARA.35.a_buff
+		remove_country_modifier = DD_ARA.35.b_buff
+		remove_country_modifier = DD_ARA.35.c_buff
+		remove_country_modifier = DD_ARA.35.d_buff
+		remove_country_modifier = DD_ARA.35.f_buff
+		remove_country_modifier = DD_ARA.35.g_buff
+		remove_country_modifier = DD_ARA.35.h_buff
+		remove_country_modifier = DD_ARA.35.i_buff
+    }
+	option = {
+        name = DD_ARA.35.f
+		override_country_name = dizhonghai
+		add_country_modifier = {
+			name = DD_ARA.35.f_buff
+			duration = -1
+		}
+		remove_country_modifier = DD_ARA.35.a_buff
+		remove_country_modifier = DD_ARA.35.b_buff
+		remove_country_modifier = DD_ARA.35.c_buff
+		remove_country_modifier = DD_ARA.35.d_buff
+		remove_country_modifier = DD_ARA.35.e_buff
+		remove_country_modifier = DD_ARA.35.g_buff
+		remove_country_modifier = DD_ARA.35.h_buff
+		remove_country_modifier = DD_ARA.35.i_buff
+    }
+	option = {
+        name = DD_ARA.35.g
+		override_country_name = yibiliyalianhewangguo
+		add_country_modifier = {
+			name = DD_ARA.35.g_buff
+			duration = -1
+		}
+		remove_country_modifier = DD_ARA.35.a_buff
+		remove_country_modifier = DD_ARA.35.b_buff
+		remove_country_modifier = DD_ARA.35.c_buff
+		remove_country_modifier = DD_ARA.35.d_buff
+		remove_country_modifier = DD_ARA.35.e_buff
+		remove_country_modifier = DD_ARA.35.f_buff
+		remove_country_modifier = DD_ARA.35.h_buff
+		remove_country_modifier = DD_ARA.35.i_buff
+    }
+	option = {
+        name = DD_ARA.35.h
+		override_country_name = xibanya
+		add_country_modifier = {
+			name = DD_ARA.35.h_buff
+			duration = -1
+		}
+		remove_country_modifier = DD_ARA.35.a_buff
+		remove_country_modifier = DD_ARA.35.b_buff
+		remove_country_modifier = DD_ARA.35.c_buff
+		remove_country_modifier = DD_ARA.35.d_buff
+		remove_country_modifier = DD_ARA.35.e_buff
+		remove_country_modifier = DD_ARA.35.f_buff
+		remove_country_modifier = DD_ARA.35.g_buff
+		remove_country_modifier = DD_ARA.35.i_buff
+    }
+	option = {
+        name = DD_ARA.35.i
+		trigger = {
+            466 = {
+				owned_by = ROOT
+		    }
+        }
+		highlight = yes
+		override_country_name = xibanya_ex
+		add_country_modifier = {
+			name = DD_ARA.35.i_buff
+			duration = -1
+		}
+		remove_country_modifier = DD_ARA.35.a_buff
+		remove_country_modifier = DD_ARA.35.b_buff
+		remove_country_modifier = DD_ARA.35.c_buff
+		remove_country_modifier = DD_ARA.35.d_buff
+		remove_country_modifier = DD_ARA.35.e_buff
+		remove_country_modifier = DD_ARA.35.f_buff
+		remove_country_modifier = DD_ARA.35.g_buff
+		remove_country_modifier = DD_ARA.35.h_buff
+    }
+}
+
+country_event = { #制胜的瞬间
+    id = DD_ARA.36
+    title = DD_ARA.36.t
+    desc = DD_ARA.36.d
+    picture = POPE_PREACHING_eventPicture
+    is_triggered_only = yes
+	fire_only_once = yes
+    option = {
+        name = DD_ARA.36.a
+		trigger = {
+			overlord_of = PAP
+		}
+		italy_region = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			if = {
+				limit = {
+					is_core = ROOT
+				}
+				remove_core = ROOT
+				add_core = PAP
+			}
+			cede_province = PAP
+		}
+		PAP = {
+			add_country_modifier = {
+				name = DD_ARA.36_a_buff
+				duration = -1
+			}
+		}
+    }
+	option = {
+        name = DD_ARA.36.b
+
+		add_country_modifier = {
+			name = DD_ARA.36_b_buff
+			duration = -1
+		}
+    }
+}
+
+country_event = { #垄断的使命
+    id = DD_ARA.37
+    title = DD_ARA.37.t
+    desc = DD_ARA.37.d
+    picture = SHIP_SAILING_eventPicture
+    is_triggered_only = yes
+	fire_only_once = yes
+    option = {
+        name = DD_ARA.37.a
+		every_country = {
+			limit = {
+				religion = catholic
+			}
+			add_country_modifier = {
+				name = DD_ARA.37_a_buff
+				duration = -1
+			}
+		}
+		add_country_modifier = {
+			name = DD_ARA.37_b_buff
+			duration = -1
+		}
+    }
+}
+
+country_event = { #未知的航线
+    id = DD_ARA.38
+    title = DD_ARA.38.t
+    desc = DD_ARA.38.d
+    picture = NAVAL_MILITARY_eventPicture
+
+    trigger = {
+		tag = SP7
+		OR = {
+			has_idea_group = exploration_ideas
+			num_of_colonists = 1
+			is_year = 1497
+		}
+	}
+	mean_time_to_happen = {
+		days = 1
+	}
+	fire_only_once = yes
+
+    option = {
+        name = DD_ARA.38.a
+		add_yearly_sailors = -1
+		add_years_of_income = -1
+		custom_tooltip = DD_ARA.38.a.t
+		hidden_effect = {
+			country_event = {
+				id = DD_ARA.39
+				days = 90
+			}
+		}
+    }
+	option = {
+        name = DD_ARA.38.b
+		add_stability_or_adm_power = yes
+		custom_tooltip = DD_ARA.38.b.t
+    }
+}
+
+country_event = { #第一日：踏上旅途
+    id = DD_ARA.39
+    title = DD_ARA.39.t
+    desc = DD_ARA.39.d
+    picture = HARBOUR_eventPicture
+    is_triggered_only = yes
+	fire_only_once = yes
+    option = {
+        name = DD_ARA.39.a
+		1470 = {
+			discover_country = ROOT
+		}
+		1469 = {
+			discover_country = ROOT
+		}
+		1468 = {
+			discover_country = ROOT
+		}
+		hidden_effect = {
+			country_event = {
+				id = DD_ARA.40
+				days = 90
+			}
+		}
+    }
+}
+
+country_event = { #第二日：西非海岸
+    id = DD_ARA.40
+    title = DD_ARA.40.t
+    desc = DD_ARA.40.d
+    picture = BUCCANEERS_eventPicture
+    is_triggered_only = yes
+	fire_only_once = yes
+    option = {
+        name = DD_ARA.40.a
+		1467 = {
+			discover_country = ROOT
+		}
+		1466 = {
+			discover_country = ROOT
+		}
+		1465 = {
+			discover_country = ROOT
+		}
+		2258 = {
+			add_permanent_claim = ROOT
+		}
+		hidden_effect = {
+			country_event = {
+				id = DD_ARA.41
+				days = 90
+			}
+		}
+    }
+}
+
+country_event = { #第三日：班图王国
+    id = DD_ARA.41
+    title = DD_ARA.41.t
+    desc = DD_ARA.41.d
+    picture = CARIBBEAN_PIRATE_FORT_eventPicture
+    is_triggered_only = yes
+	fire_only_once = yes
+    option = {
+        name = DD_ARA.41.a
+		1464 = {
+			discover_country = ROOT
+		}
+		1463 = {
+			discover_country = ROOT
+		}
+		1462 = {
+			discover_country = ROOT
+		}
+		KON = {
+			if = {
+				limit = {
+					ai = yes
+				}
+				change_religion = catholic
+				add_historical_friend = ROOT
+			}
+			add_country_modifier = {
+				name = DD_ARA.41.a_buff
+				duration = 9125
+			}
+		}
+		add_historical_friend = KON
+		add_country_modifier = {
+			name = DD_ARA.41.a_buff
+			duration = 3650
+		}
+		hidden_effect = {
+			country_event = {
+				id = DD_ARA.42
+				days = 90
+			}
+		}
+    }
+}
+
+country_event = { #第四日：风暴中心
+    id = DD_ARA.42
+    title = DD_ARA.42.t
+    desc = DD_ARA.42.d
+    picture = BARBARY_PIRATES_eventPicture
+    is_triggered_only = yes
+	fire_only_once = yes
+    option = {
+        name = DD_ARA.42.a
+		1461 = {
+			discover_country = ROOT
+		}
+		1460 = {
+			discover_country = ROOT
+		}
+		1459 = {
+			discover_country = ROOT
+		}
+		1177 = {
+			add_permanent_claim = ROOT
+		}
+		hidden_effect = {
+			country_event = {
+				id = DD_ARA.43
+				days = 90
+			}
+		}
+    }
+}
+
+country_event = { #第五日：失去联络
+    id = DD_ARA.43
+    title = DD_ARA.43.t
+    desc = DD_ARA.43.d
+    picture = OVEREXTENSION_eventPicture
+    is_triggered_only = yes
+	fire_only_once = yes
+    option = {
+        name = DD_ARA.43.a
+		hidden_effect = {
+			country_event = {
+				id = DD_ARA.44
+				days = 90
+			}
+		}
+    }
+}
+
+country_event = { #第六日：重建联系
+    id = DD_ARA.44
+    title = DD_ARA.44.t
+    desc = DD_ARA.44.d
+    picture = PORTUGUESE_MERCHANTS_eventPicture
+    is_triggered_only = yes
+	fire_only_once = yes
+    option = {
+        name = DD_ARA.44.a
+		1458 = {
+			discover_country = ROOT
+		}
+		1457 = {
+			discover_country = ROOT
+		}
+		1456 = {
+			discover_country = ROOT
+		}
+		1449 = {
+			discover_country = ROOT
+		}
+		1448 = {
+			discover_country = ROOT
+		}
+		1447 = {
+			discover_country = ROOT
+		}
+		1446 = {
+			discover_country = ROOT
+		}
+		4346 = {
+			discover_country = ROOT
+		}
+		1333 = {
+			discover_country = ROOT
+		}
+		1336 = {
+			discover_country = ROOT
+		}
+		1337 = {
+			discover_country = ROOT
+		}
+		1338 = {
+			discover_country = ROOT
+		}
+		1339 = {
+			discover_country = ROOT
+		}
+		1340 = {
+			discover_country = ROOT
+		}
+		1341 = {
+			discover_country = ROOT
+		}
+		4410 = {
+			add_permanent_claim = ROOT
+		}
+		537 = {
+			add_permanent_claim = ROOT
+		}
+		535 = {
+			add_permanent_claim = ROOT
+		}
+		534 = {
+			add_permanent_claim = ROOT
+		}
+		4413 = {
+			add_permanent_claim = ROOT
+		}
+		add_prestige_or_monarch_power = { amount = 100 }
+		add_navy_tradition = 100
+		add_country_modifier = {
+			name = DD_ARA.44.a_buff
+			duration = 3650
+		}
+		hidden_effect = {
+			country_event = {
+				id = DD_ARA.45
+				days = 90
+			}
+		}
+    }
+}
+
+country_event = { #第七日：继续前进
+    id = DD_ARA.45
+    title = DD_ARA.45.t
+    desc = DD_ARA.45.d
+    picture = HARBOUR_eventPicture
+    is_triggered_only = yes
+	fire_only_once = yes
+    option = {
+        name = DD_ARA.45.a
+		1342 = {
+			discover_country = ROOT
+		}
+		1343 = {
+			discover_country = ROOT
+		}
+		1344 = {
+			discover_country = ROOT
+		}
+		1345 = {
+			discover_country = ROOT
+		}
+		1347 = {
+			discover_country = ROOT
+		}
+		1348 = {
+			discover_country = ROOT
+		}
+		597 = {
+			add_permanent_claim = ROOT
+		}
+		4815 = {
+			add_permanent_claim = ROOT
+		}
+		2686 = {
+			add_permanent_claim = ROOT
+		}
+		hidden_effect = {
+			country_event = {
+				id = DD_ARA.46
+				days = 90
+			}
+		}
+    }
+	option = {
+        name = DD_ARA.45.b
+		1342 = {
+			discover_country = ROOT
+		}
+		1343 = {
+			discover_country = ROOT
+		}
+		1344 = {
+			discover_country = ROOT
+		}
+		1345 = {
+			discover_country = ROOT
+		}
+		1347 = {
+			discover_country = ROOT
+		}
+		1348 = {
+			discover_country = ROOT
+		}
+		597 = {
+			add_permanent_claim = ROOT
+		}
+		4815 = {
+			add_permanent_claim = ROOT
+		}
+		2686 = {
+			add_permanent_claim = ROOT
+		}
+		hidden_effect = {
+			country_event = {
+				id = DD_ARA.49
+				days = 90
+			}
+		}
+    }
+}
+
+country_event = { #溯流
+    id = DD_ARA.46
+    title = DD_ARA.46.t
+    desc = DD_ARA.46.d
+    picture = NAVAL_MILITARY_eventPicture
+    is_triggered_only = yes
+	fire_only_once = yes
+    option = {
+        name = DD_ARA.46.a
+		1372 = {
+			discover_country = ROOT
+		}
+		1373 = {
+			discover_country = ROOT
+		}
+		1389 = {
+			discover_country = ROOT
+		}
+		hidden_effect = {
+			country_event = {
+				id = DD_ARA.47
+				days = 90
+			}
+		}
+    }
+}
+
+country_event = { #日出之地
+    id = DD_ARA.47
+    title = DD_ARA.47.t
+    desc = DD_ARA.47.d
+    picture = NUSANTARA_THRONE_eventPicture
+    is_triggered_only = yes
+	fire_only_once = yes
+    option = {
+        name = DD_ARA.47.a
+		1376 = {
+			discover_country = ROOT
+		}
+		1390 = {
+			discover_country = ROOT
+		}
+		1388 = {
+			discover_country = ROOT
+		}
+		1391 = {
+			discover_country = ROOT
+		}
+		1380 = {
+			discover_country = ROOT
+		}
+		4224 = {
+			discover_country = ROOT
+		}
+		hidden_effect = {
+			country_event = {
+				id = DD_ARA.48
+				days = 90
+			}
+		}
+    }
+}
+
+country_event = { #世界尽头
+    id = DD_ARA.48
+    title = DD_ARA.48.t
+    desc = DD_ARA.48.d
+    picture = BATTLE_VISTULA_LAGOON_eventPicture
+    is_triggered_only = yes
+	fire_only_once = yes
+    option = {
+        name = DD_ARA.48.a
+		1387 = {
+			discover_country = ROOT
+		}
+		1440 = {
+			discover_country = ROOT
+		}
+		4225 = {
+			discover_country = ROOT
+		}
+		4193 = {
+			add_permanent_claim = ROOT
+		}
+		1847 = {
+			add_permanent_claim = ROOT
+		}
+		1031 = {
+			add_permanent_claim = ROOT
+		}
+		1852 = {
+			add_permanent_claim = ROOT
+		}
+		1032 = {
+			add_permanent_claim = ROOT
+		}
+		add_country_modifier = {
+			name = DD_ARA.48.a_buff
+			duration = 3650
+		}
+    }
+}
+
+country_event = { #南方大陆
+    id = DD_ARA.49
+    title = DD_ARA.49.t
+    desc = DD_ARA.49.d
+    picture = EP_MAORI_HAKA_eventPicture
+    is_triggered_only = yes
+	fire_only_once = yes
+    option = {
+        name = DD_ARA.49.a
+		1407 = {
+			discover_country = ROOT
+		}
+		1406 = {
+			discover_country = ROOT
+		}
+		1411 = {
+			discover_country = ROOT
+		}
+		1412 = {
+			discover_country = ROOT
+		}
+		1429 = {
+			discover_country = ROOT
+		}
+		hidden_effect = {
+			country_event = {
+				id = DD_ARA.50
+				days = 90
+			}
+		}
+    }
+}
+
+country_event = { #世界尽头
+    id = DD_ARA.50
+    title = DD_ARA.50.t
+    desc = DD_ARA.50.d
+    picture = BATTLE_VISTULA_LAGOON_eventPicture
+    is_triggered_only = yes
+	fire_only_once = yes
+    option = {
+        name = DD_ARA.50.a
+		1424 = {
+			discover_country = ROOT
+		}
+		1425 = {
+			discover_country = ROOT
+		}
+		1423 = {
+			discover_country = ROOT
+		}
+		1426 = {
+			discover_country = ROOT
+		}
+		1428 = {
+			discover_country = ROOT
+		}
+		add_prestige_or_monarch_power = { amount = 100 }
+		add_navy_tradition = 100
+		add_country_modifier = {
+			name = DD_ARA.48.a_buff
+			duration = -1
+		}
+    }
+}
+
+country_event = { #坍塌的高塔
+    id = DD_ARA.51
+    title = DD_ARA.51.t
+    desc = DD_ARA.51.d
+    picture = ORTHODOX_eventPicture
+    is_triggered_only = yes
+	fire_only_once = yes
+    option = {
+        name = DD_ARA.51.a
+		thrace_area = {
+			add_devastation = -25
+			add_province_modifier = {
+				name = DD_ARA.51.a_buff
+				duration = -1
+			}
+		}
+		macedonia_area = {
+			add_devastation = -25
+			add_province_modifier = {
+				name = DD_ARA.51.a_buff
+				duration = -1
+			}
+		}
+		northern_greece_area = {
+			add_devastation = -25
+			add_province_modifier = {
+				name = DD_ARA.51.a_buff
+				duration = -1
+			}
+		}
+		custom_tooltip = DD_ARA.51.a.t
+		set_country_flag = DD_ARA.51.a.1.flag
+		set_country_flag = DD_ARA.51.a.2.flag
+		set_country_flag = DD_ARA.51.a.3.flag
+    }
+	option = {
+        name = DD_ARA.51.b
+		trigger = {
+			OR = {
+				NOT = {
+					exists = BYZ
+				}
+				overlord_of = BYZ
+			}
+		}
+		custom_tooltip = DD_ARA.51.b.tt
+		hidden_effect = {
+			every_province = {
+				remove_core = BYZ
+			}
+			thrace_area = {
+				remove_core = ROOT
+				add_core = BYZ
+				cede_province = BYZ
+			}
+			macedonia_area = {
+				remove_core = ROOT
+				add_core = BYZ
+				cede_province = BYZ
+			}
+			northern_greece_area = {
+				remove_core = ROOT
+				add_core = BYZ
+				cede_province = BYZ
+			}
+			ROOT = {
+				create_subject = {
+					subject_type = DD_crusader_subject
+					subject = BYZ
+				}
+			}
+			BYZ = {
+				NYDD_country_start_effect = yes
+			}
+		}
+		BYZ = {
+			add_country_modifier = {
+				name = DD_ARA.34.a_buff
+				duration = -1
+			}
+		}
+		custom_tooltip = DD_ARA.51.b.t
+		set_country_flag = DD_ARA.51.b.1.flag
+		set_country_flag = DD_ARA.51.b.2.flag
+		set_country_flag = DD_ARA.51.b.3.flag
+		thrace_area = {
+			add_province_modifier = {
+				name = DD_SP7_bandao_2_8_buff
+				duration = -1
+			}
+		}
+		macedonia_area = {
+			add_province_modifier = {
+				name = DD_SP7_bandao_2_8_buff
+				duration = -1
+			}
+		}
+		northern_greece_area = {
+			add_province_modifier = {
+				name = DD_SP7_bandao_2_8_buff
+				duration = -1
+			}
+		}
+    }
+}
+
+country_event = { #同一片星空
+    id = DD_ARA.52
+    title = DD_ARA.52.t
+    desc = DD_ARA.52.d
+    picture = COMET_SIGHTED_eventPicture
+    is_triggered_only = yes
+	fire_only_once = yes
+    option = {
+        name = DD_ARA.52.a
+		add_country_modifier = {
+			name = DD_ARA.52.a_buff
+			duration = 3650
+		}
+		custom_tooltip = DD_ARA.52.a.t
+		hidden_effect = {
+			country_event = {
+				id = DD_ARA.53
+				days = 3650
+			}
+		}
+    }
+}
+
+country_event = { #同一片星空
+    id = DD_ARA.53
+    title = DD_ARA.53.t
+    desc = DD_ARA.53.d
+    picture = COMET_SIGHTED_eventPicture
+    is_triggered_only = yes
+	fire_only_once = yes
+    option = {
+        name = DD_ARA.53.a
+		add_country_modifier = {
+			name = DD_ARA.53.a_buff
+			duration = 3650
+		}
+		custom_tooltip = DD_ARA.52.a.t
+		hidden_effect = {
+			country_event = {
+				id = DD_ARA.54
+				days = 3650
+			}
+		}
+    }
+}
+
+country_event = { #同一片星空
+    id = DD_ARA.54
+    title = DD_ARA.54.t
+    desc = DD_ARA.54.d
+    picture = COMET_SIGHTED_eventPicture
+    is_triggered_only = yes
+	fire_only_once = yes
+    option = {
+        name = DD_ARA.54.a
+		add_country_modifier = {
+			name = DD_ARA.54.a_buff
+			duration = 3650
+		}
+		custom_tooltip = DD_ARA.52.a.t
+		hidden_effect = {
+			country_event = {
+				id = DD_ARA.55
+				days = 3650
+			}
+		}
+    }
+}
+
+country_event = { #同一片星空
+    id = DD_ARA.55
+    title = DD_ARA.55.t
+    desc = DD_ARA.55.d
+    picture = COMET_SIGHTED_eventPicture
+    is_triggered_only = yes
+	fire_only_once = yes
+    option = {
+        name = DD_ARA.55.a
+		add_country_modifier = {
+			name = DD_ARA.52.a_buff
+			duration = 3650
+		}
+		custom_tooltip = DD_ARA.52.a.t
+		hidden_effect = {
+			country_event = {
+				id = DD_ARA.56
+				days = 3650
+			}
+		}
+    }
+}
+
+country_event = { #同一片星空
+    id = DD_ARA.56
+    title = DD_ARA.56.t
+    desc = DD_ARA.56.d
+    picture = COMET_SIGHTED_eventPicture
+    is_triggered_only = yes
+	fire_only_once = yes
+    option = {
+        name = DD_ARA.56.a
+		add_country_modifier = {
+			name = DD_ARA.56.a_buff
+			duration = 3650
+		}
+		custom_tooltip = DD_ARA.52.a.t
+		hidden_effect = {
+			country_event = {
+				id = DD_ARA.52
+				days = 3650
+			}
+		}
+    }
+}
+
+country_event = { #文明的边疆
+    id = DD_ARA.57
+    title = DD_ARA.57.t
+    desc = DD_ARA.57.d
+    picture = BORDER_TENSION_eventPicture
+    is_triggered_only = yes
+	fire_only_once = yes
+    option = {
+        name = DD_ARA.57.a
+
+		custom_tooltip = DD_SP7_bandao_2_7.t
+		set_country_flag = DD_SP7_bandao_2_7.flag
+		cukurova_area = {
+			add_province_modifier = {
+				name = DD_SP7_bandao_2_7_buff
+				duration = -1
+			}
+		}
+		aydin_area = {
+			add_province_modifier = {
+				name = DD_SP7_bandao_2_7_buff
+				duration = -1
+			}
+		}
+		hudavendigar_area = {
+			add_province_modifier = {
+				name = DD_SP7_bandao_2_7_buff
+				duration = -1
+			}
+		}
+    }
+	option = {
+        name = DD_ARA.57.b
+		trigger = {
+			OR = {
+				NOT = {
+					exists = RUM
+				}
+				overlord_of = RUM
+			}
+		}
+		custom_tooltip = DD_ARA.57.b.t
+		hidden_effect = {
+			cukurova_area = {
+				remove_core = ROOT
+				add_core = RUM
+				cede_province = RUM
+			}
+			aydin_area = {
+				remove_core = ROOT
+				add_core = RUM
+				cede_province = RUM
+			}
+			hudavendigar_area = {
+				remove_core = ROOT
+				add_core = RUM
+				cede_province = RUM
+			}
+			ROOT = {
+				create_subject = {
+					subject_type = DD_crusader_subject
+					subject = RUM
+				}
+			}
+			RUM = {
+				change_religion = ROOT
+				NYDD_country_start_effect = yes
+			}
+		}
+		RUM = {
+			add_country_modifier = {
+				name = DD_ARA.34.a_buff
+				duration = -1
+			}
+		}
+		add_country_modifier = {
+			name = DD_ARA.57.a_buff
+			duration = -1
+		}
+    }
+}
+
+country_event = { #晚祷的胜利
+    id = DD_ARA.58
+    title = DD_ARA.58.t
+    desc = DD_ARA.58.d
+    picture = RELIGIOUS_TURMOIL_eventPicture
+    is_triggered_only = yes
+	fire_only_once = yes
+    option = {
+        name = DD_ARA.58.a
+		add_permanent_power_projection = {
+			type = byz_permanent_power_projection
+			amount = 10
+		}
+		set_country_flag = BYZ_double_conqueror_chance_flag
+        custom_tooltip = BYZ_double_conquer_chance
+    }
+}
+
+country_event = { #战争的预言
+    id = DD_ARA.59
+    title = DD_ARA.59.t
+    desc = DD_ARA.59.d
+    picture = MERCHANTS_TALKING_eventPicture
+    trigger = {
+		tag = SP7
+		has_country_modifier = DD_ARA_beautiful_interaction_6
+	}
+	fire_only_once = yes
+    option = {
+        name = DD_ARA.59.a
+		add_treasury = -500
+		197 = {
+			add_building = ramparts
+			add_province_modifier = {
+				name = DD_ARA.59.a_buff
+				duration = -1
+			}
+		}
+    }
+	option = {
+        name = DD_ARA.59.b
+		add_treasury = -500
+		226 = {
+			add_building = ramparts
+			add_province_modifier = {
+				name = DD_ARA.59.a_buff
+				duration = -1
+			}
+		}
+    }
+	option = {
+        name = DD_ARA.59.c
+		add_army_professionalism = 0.05
+		add_army_tradition = 10
+		custom_tooltip = DD_ARA.59.c.t
+		set_country_flag = DD_ARA.59.c.flag
+    }
+}
+
+country_event = { #西风的尽头
+    id = DD_ARA.60
+    title = DD_ARA.60.t
+    desc = DD_ARA.60.d
+    picture = BIG_BOOK_eventPicture
+    is_triggered_only = yes
+	fire_only_once = yes
+    option = {
+        name = DD_ARA.60.a
+		remove_country_modifier = DD_ARA.0_1_buff
+		remove_country_modifier = DD_ARA.0_2_buff
+		remove_country_modifier = DD_ARA.0_3_buff
+		remove_country_modifier = DD_ARA.0_4_buff
+		remove_country_modifier = DD_ARA.0_5_buff
+		remove_country_modifier = DD_ARA.0_6_buff
+		remove_country_modifier = DD_ARA.0_7_buff
+		custom_tooltip = DD_ARA.60.a.t
+		set_country_flag = DD_ARA.60.a.flag
+		custom_tooltip = MUG_disable_sinner
+		set_country_flag = MUG_disable_sinner_flag
+		if = {
+			limit = {
+				ruler_has_personality = DD_ARA_qianxinzhe_personality
+			}
+			custom_tooltip = DD_ARA.60.a.tt
+			set_country_flag = DD_ARA.60.a.ex.flag
+			add_legitimacy = 100
+			change_adm = 1
+			change_dip = 1
+			change_mil = 1
+		}
+    }
+}
+
+country_event = { #晚祷的胜利
+    id = DD_ARA.61
+    title = DD_ARA.61.t
+    desc = DD_ARA.61.d
+    picture = RELIGIOUS_TURMOIL_eventPicture
+    is_triggered_only = yes
+	fire_only_once = yes
+    option = {
+        name = DD_ARA.61.a
+		add_permanent_power_projection = {
+			type = byz_permanent_power_projection
+			amount = 10
+		}
+		set_country_flag = BYZ_double_conqueror_chance_flag
+        custom_tooltip = BYZ_double_conquer_chance
+    }
+}
+
+country_event = { #制胜的瞬间
+    id = DD_ARA.62
+    title = DD_ARA.62.t
+    desc = DD_ARA.62.d
+    picture = CHURCH_ESTATE_1_eventPicture
+    is_triggered_only = yes
+	fire_only_once = yes
+    option = {
+        name = DD_ARA.62.a
+		if = {
+			limit = {
+				religion = catholic
+			}
+			add_government_reform = DD_ARA_shengzuo_reform
+		}
+		country_event = {
+			id = DD_ARA.63
+		}
+    }
+}
+
+country_event = { #既定的航道
+    id = DD_ARA.63
+    title = DD_ARA.63.t
+    desc = DD_ARA.63.d
+    picture = POPE_PREACHING_eventPicture
+    is_triggered_only = yes
+	trigger = {
+		religion = catholic
+	}
+    option = {
+        name = DD_ARA.63.a
+		add_ruler_modifier = {
+			name = DD_ARA.63.a_buff
+			duration = -1
+		}
+    }
+	option = {
+        name = DD_ARA.63.b
+		add_ruler_modifier = {
+			name = DD_ARA.63.b_buff
+			duration = -1
+		}
+    }
+	option = {
+        name = DD_ARA.63.c
+		add_ruler_modifier = {
+			name = DD_ARA.63.c_buff
+			duration = -1
+		}
+    }
+	option = {
+        name = DD_ARA.63.dd
+		add_ruler_modifier = {
+			name = DD_ARA.63.d_buff
+			duration = -1
+		}
+    }
+	option = {
+        name = DD_ARA.63.e
+		add_ruler_modifier = {
+			name = DD_ARA.63.e_buff
+			duration = -1
+		}
+    }
+	option = {
+        name = DD_ARA.63.f
+		add_ruler_modifier = {
+			name = DD_ARA.63.f_buff
+			duration = -1
+		}
+    }
+}
+
+country_event = { #善战的征伐
+    id = DD_ARA.64
+    title = DD_ARA.64.t
+    desc = DD_ARA.64.d
+    picture = BURGHER_ESTATE_UPSET_eventPicture
+    is_triggered_only = yes
+	fire_only_once = yes
+    option = {
+        name = DD_ARA.64.a
+		add_country_modifier = {
+			name = DD_ARA.64.a_buff
+			duration = 9125
+		}
+		custom_tooltip = DD_FRA_2a_tt
+		set_global_flag = DD_FRA_untie_war_flag
+		set_country_flag = DD_ARA.64.a.flag
+    }
+	option = {
+        name = DD_ARA.64.b
+		add_country_modifier = {
+			name = DD_ARA.64.b_buff
+			duration = 9125
+		}
+		custom_tooltip = DD_ARA.64.b.t
+		set_country_flag = DD_ARA.64.b.flag
+    }
+}
+
+country_event = { #臣服或倒下
+    id = DD_ARA.65
+    title = DD_ARA.65.t
+    desc = DD_ARA.65.d
+    picture = CONQUEST_eventPicture
+    is_triggered_only = yes
+	fire_only_once = yes
+	major = yes
+    option = {
+        name = DD_ARA.65.a
+
+		SP7 = {
+			set_country_flag = DD_ARA.65.a.flag
+		}
+		custom_tooltip = DD_ARA.65.a.t
+		hidden_effect = {
+			every_subject_country = {
+				limit = {
+					is_subject_of_type = appanage
+				}
+				SP7 = {
+					create_subject = {
+						subject_type = appanage
+						subject = PREV
+					}
+				}
+			}
+		}
+		ai_chance = {
+            factor = 10
+        }
+    }
+	option = {
+        name = DD_ARA.65.b
+		declare_war_with_cb = {
+			who = SP7
+			casus_belli = cb_untie_france_DD
+		}
+		ai_chance = {
+            factor = 90
+        }
+    }
+}
+
+country_event = { #旧梦或远方
+    id = DD_ARA.66
+    title = DD_ARA.66.t
+    desc = DD_ARA.66.d
+    picture = VILLAGE_BURNING_eventPicture
+    is_triggered_only = yes
+	fire_only_once = yes
+	major = yes
+    option = {
+        name = DD_ARA.66.a
+		add_prestige_or_monarch_power = { amount = 10 }
+    }
+	option = {
+        name = DD_ARA.66.b
+		highlight = yes
+		trigger = {
+			OR = {
+				ruler_has_personality = DD_ARA_pannizhe_personality
+				ruler_has_personality = DD_ARA_tiaojiezhe_personality
+				ruler_has_personality = DD_ARA_tuoxiezhe_personality
+			}
+		}
+		add_ruler_modifier = {
+			name = DD_ARA.66.b_buff
+			duration = -1
+		}
+    }
+}
+
+country_event = { #往昔的岁月
+    id = DD_ARA.67
+    title = DD_ARA.67.t
+    desc = DD_ARA.67.d
+    picture = REVOLT_HUNGARIAN_eventPicture
+	is_triggered_only = yes
+	#此事件巨卡，等待重新评定
+    trigger = {
+		mission_completed = DD_SP7_lading_ex_2_5
+		# OR = {
+		# 	any_province = {
+		# 		region = iberia_region
+		# 		NOT = {
+		# 			culture = DD_SP7_french
+		# 		}
+		# 	}
+		# 	any_province = {
+		# 		region = north_german_region
+		# 		NOT = {
+		# 			culture = DD_SP7_french
+		# 		}
+		# 	}
+		# 	any_province = {
+		# 		region = south_german_region
+		# 		NOT = {
+		# 			culture = DD_SP7_french
+		# 		}
+		# 	}
+		# }
+		any_owned_province = {
+			NOT = {
+				unrest = 1
+			}
+			NOT = {
+				nationalism = 1
+			}
+			OR = {
+				region = iberia_region
+				culture_group = iberian
+				AND = {
+					ROOT = {
+						mission_completed = DD_SP7_lading_ex_3_6
+					}
+					OR = {
+						region = france_region
+						#culture_group = french
+					}
+				}
+				AND = {
+					ROOT = {
+						mission_completed = DD_SP7_lading_ex_2_10
+					}
+					OR = {
+						region = north_german_region
+						region = south_german_region
+					}
+				}
+			}
+			any_neighbor_province = {
+				culture_group = ROOT
+			}
+			NOT = {
+				culture_group = ROOT
+			}
+		}
+	}
+	# mean_time_to_happen = {
+	# 	months = 24
+	# 	modifier = {
+	# 		factor = 0.5
+	# 		mission_completed = DD_SP7_lading_ex_4_10
+	# 	}
+	# }
+	option = {
+        name = DD_ARA.67.b
+		trigger = {
+			culture_group = french
+		}
+		#add_adm_power = -10
+		add_dip_power = -10
+		#add_mil_power = -10
+		random_owned_province = {
+			limit = {
+				NOT = {
+					unrest = 1
+				}
+				NOT = {
+					nationalism = 1
+				}
+				OR = {
+					region = iberia_region
+					culture_group = iberian
+					AND = {
+						ROOT = {
+							mission_completed = DD_SP7_lading_ex_3_6
+						}
+						OR = {
+							region = france_region
+							culture_group = french
+
+						}
+					}
+					AND = {
+						ROOT = {
+							mission_completed = DD_SP7_lading_ex_2_10
+						}
+						OR = {
+							region = north_german_region
+							region = south_german_region
+						}
+					}
+				}
+				any_neighbor_province = {
+					culture_group = ROOT
+				}
+				NOT = {
+					culture_group = ROOT
+				}
+			}
+			DD_ARA_culture_integrate = yes
+		}
+		if = {
+			limit = {
+				mission_completed = DD_SP7_lading_ex_3_11
+			}
+			random_owned_province = {
+				limit = {
+					NOT = {
+						unrest = 1
+					}
+					NOT = {
+						nationalism = 1
+					}
+					OR = {
+						region = iberia_region
+						culture_group = iberian
+						AND = {
+							ROOT = {
+								mission_completed = DD_SP7_lading_ex_3_6
+							}
+							OR = {
+								region = france_region
+								culture_group = french
+
+							}
+						}
+						AND = {
+							ROOT = {
+								mission_completed = DD_SP7_lading_ex_2_10
+							}
+							OR = {
+								region = north_german_region
+								region = south_german_region
+							}
+						}
+					}
+					any_neighbor_province = {
+						culture_group = ROOT
+					}
+					NOT = {
+						culture_group = ROOT
+					}
+				}
+				DD_ARA_culture_integrate = yes
+			}
+		}
+
+		# if = {
+		# 	limit = {
+		# 		mission_completed = DD_SP7_lading_ex_1_10
+		# 	}
+		# 	random_province = {
+		# 		limit = {
+		# 			country_or_non_sovereign_subject_holds = ROOT
+		# 			OR = {
+		# 				region = iberia_region
+		# 				region = north_german_region
+		# 				region = south_german_region
+		# 			}
+        #     	    NOT = {
+		# 				culture = DD_SP7_french
+		# 			}
+		# 		}
+		# 		change_culture = DD_SP7_french
+		# 	}
+		# }
+    }
+	option = {
+        name = DD_ARA.67.c
+		#add_legitimacy = 10
+    }
+}
+
+country_event = { #强取亦豪夺
+    id = DD_ARA.68
+    title = DD_ARA.68.t
+    desc = DD_ARA.68.d
+    picture = IMPALED_SOLDIERS_eventPicture
+    is_triggered_only = yes
+	major = yes
+    option = {
+        name = DD_ARA.68.a
+		if = {
+			limit = {
+				controls = 1775
+			}
+			1775 = {
+				add_core = SP7
+				remove_core = ROOT
+			}
+		}
+		if = {
+			limit = {
+				controls = 4141
+			}
+			1775 = {
+				add_core = SP7
+				remove_core = ROOT
+			}
+		}
+		if = {
+			limit = {
+				controls = 13
+			}
+			1775 = {
+				add_core = SP7
+				remove_core = ROOT
+			}
+		}
+    }
+}
+
+country_event = { #正信的火焰
+    id = DD_ARA.69
+    title = DD_ARA.69.t
+    desc = DD_ARA.69.d
+    picture = SYNTHETICS_eventPicture
+    is_triggered_only = yes
+	fire_only_once = yes
+	major = yes
+    option = {
+        name = DD_ARA.69.a
+		custom_tooltip = DD_ARA.69.a_tt
+		add_country_modifier = {
+			name = DD_ARA.69.a_modifier
+			duration = -1
+		}
+		hidden_effect = {
+			every_province = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = {
+						religion = ROOT
+					}
+					has_province_modifier = religious_zeal_at_conv
+				}
+				remove_province_modifier = religious_zeal_at_conv
+			}
+		}
+    }
+}
+
+country_event = { #啤酒节！
+    id = DD_ARA.70
+    title = DD_ARA.70.t
+    desc = DD_ARA.70.d
+    picture = THEATRE_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = DD_ARA.70.a
+		random_owned_province = {
+			limit = {
+				OR = {
+					trade_goods = grain
+					trade_goods = livestock
+					trade_goods = wine
+				}
+				NOT = {
+					has_province_modifier = DD_ARA.70.a_buff
+				}
+			}
+			add_province_modifier = {
+				name = DD_ARA.70.a_buff
+				duration = 3650
+			}
+		}
+		add_prestige_or_monarch_power = { amount = 10 }
+		hidden_effect = {
+			country_event = {
+				id = DD_ARA.71
+				days = 1825
+			}
+		}
+    }
+}
+
+country_event = { #啤酒节！
+    id = DD_ARA.71
+    title = DD_ARA.71.t
+    desc = DD_ARA.71.d
+    picture = THEATRE_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = DD_ARA.70.a
+		random_owned_province = {
+			limit = {
+				OR = {
+					trade_goods = grain
+					trade_goods = livestock
+					trade_goods = wine
+				}
+				NOT = {
+					has_province_modifier = DD_ARA.70.a_buff
+				}
+			}
+			add_province_modifier = {
+				name = DD_ARA.70.a_buff
+				duration = 3650
+			}
+		}
+		add_prestige_or_monarch_power = { amount = 10 }
+		hidden_effect = {
+			country_event = {
+				id = DD_ARA.70
+				days = 1825
+			}
+		}
+    }
+}
+
+country_event = { #人间的巨浪
+    id = DD_ARA.72
+    title = DD_ARA.72.t
+    desc = DD_ARA.72.d
+    picture = BATTLE_eventPicture
+    is_triggered_only = yes
+	fire_only_once = yes
+    option = {
+        name = DD_ARA.72.a
+		dismantle_hre = yes
+		add_permanent_power_projection = {
+			type = hun_permanent_power_projection
+			amount = 20
+		}
+		add_country_modifier = {
+			name = hun_bane_of_the_empire
+			duration = -1
+		}
+		set_country_flag = halve_hegemony_requirements
+		custom_tooltip = DD_ARA.72.tt
+    }
+}
+
+country_event = { #群岛的未来
+    id = DD_ARA.73
+    title = DD_ARA.73.t
+    desc = DD_ARA.73.d
+    picture = BUCCANEERS_eventPicture
+    is_triggered_only = yes
+	fire_only_once = yes
+    option = {
+        name = DD_ARA.73.a
+		add_country_modifier = {
+			name = DD_ARA.73.a_buff
+			duration = -1
+		}
+    }
+	# option = {
+    #     name = DD_ARA.73.b
+	# 	set_country_flag = DD_ARA.73.b.flag
+	# 	custom_tooltip = DD_ARA.73.b.t
+    # }
+}
+
+country_event = { #往昔的岁月
+	id = DD_ARA.74
+    title = DD_ARA.74.t
+    desc = DD_ARA.74.d
+    picture = REVOLT_HUNGARIAN_eventPicture
+	is_triggered_only = yes
+    # trigger = {
+	# 	has_country_flag = DD_ARA.73.b.flag
+	# 	OR = {
+	# 		any_province = {
+	# 			region = british_isles_region
+	# 			NOT = {
+	# 				culture = DD_SP7_french
+	# 			}
+	# 		}
+	# 		any_province = {
+	# 			region = scandinavia_region
+	# 			NOT = {
+	# 				culture = DD_SP7_french
+	# 			}
+	# 		}
+	# 	}
+	# }
+	# mean_time_to_happen = {
+	# 	months = 12
+	# }
+	option = {
+        name = DD_ARA.74.a
+		trigger = {
+			primary_culture = DD_SP7_french
+		}
+		if = {
+			limit = {
+				mission_completed = DD_SP7_lading_ex_2_13
+			}
+			random_province = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					region = british_isles_region
+            	    NOT = {
+						culture = DD_SP7_french
+					}
+				}
+				change_culture = DD_SP7_french
+			}
+		}
+		if = {
+			limit = {
+				mission_completed = DD_SP7_lading_ex_1_15
+			}
+			random_province = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					region = scandinavia_region
+            	    NOT = {
+						culture = DD_SP7_french
+					}
+				}
+				change_culture = DD_SP7_french
+			}
+		}
+    }
+	option = {
+        name = DD_ARA.74.b
+		add_legitimacy = 10
+    }
+}
+
+country_event = { #强取且豪夺
+    id = DD_ARA.75
+    title = DD_ARA.75.t
+    desc = DD_ARA.75.d
+    picture = IMPALED_SOLDIERS_eventPicture
+    is_triggered_only = yes
+	fire_only_once = yes
+    option = {
+        name = DD_ARA.75.a
+		every_country = {
+			limit = {
+				OR = {
+					owns = 369
+					owns = 1978
+					owns = 1979
+					owns = 371
+					owns = 370
+				}
+			}
+			add_historical_rival = ROOT
+			break_alliance = ROOT
+			add_aggressive_expansion = {
+				who = ROOT
+				value = 100
+				apply_calc = no
+			}
+		}
+		369 = {
+			add_core = ROOT
+			cede_province = ROOT
+		}
+		1978 = {
+			add_core = ROOT
+			cede_province = ROOT
+		}
+		1979 = {
+			add_core = ROOT
+			cede_province = ROOT
+		}
+		371 = {
+			add_core = ROOT
+			cede_province = ROOT
+		}
+		370 = {
+			add_core = ROOT
+			cede_province = ROOT
+		}
+    }
+}
+
+country_event = { #永恒的帝国
+    id = DD_ARA.76
+    title = DD_ARA.76.t
+    desc = DD_ARA.76.d
+    picture = ELECTION_REPUBLICAN_eventPicture
+    is_triggered_only = yes
+	fire_only_once = yes
+    option = {
+        name = DD_ARA.76.a
+		add_country_modifier = {
+			name = BYZ_united_modifier
+			duration = -1
+		}
+		custom_tooltip = BYZ_rebel_sentiment_will_fire_more_rarely
+		set_country_flag = BYZ_less_rebel_sentiment
+		if = {
+			limit = { NOT = { has_global_flag = catholics_healed_schism } }
+			custom_tooltip = emp_pap_end_the_schism_tt
+			hidden_effect = {
+				set_global_flag = catholics_healed_schism
+				every_country = {
+					limit = {
+						religion = orthodox
+					}
+					country_event = { id = flavor_pap.11 }
+				}
+			}
+		}
+    }
+}
+
+country_event = { #平凡的世界
+    id = DD_ARA.77
+    title = DD_ARA.77.t
+    desc = DD_ARA.77.d
+    picture = BAD_WITH_MONARCH_eventPicture
+    is_triggered_only = yes
+	fire_only_once = yes
+    option = {
+        name = DD_ARA.77.a
+		DD_change_primary_culture = {
+			culture = DD_SP7_french
+		}
+		hidden_effect = {
+			DD_culture_integrate_effect = {
+				old = "
+				OR = {
+					culture = DD_ARA_french
+				}
+				"
+				new = DD_SP7_french
+			}
+		}
+		DD_on_change_tag = {
+			tag = FRC
+		}
+		country_event = {
+			id = ideagroups.1
+		}
+		custom_tooltip = " "
+		custom_tooltip = DD_ARA.77.a.t
+    }
+}
+
+country_event = { #往昔的岁月
+	id = DD_ARA.78
+    title = DD_ARA.78.t
+    desc = DD_ARA.78.d
+    picture = REVOLT_HUNGARIAN_eventPicture
+	is_triggered_only = yes
+    trigger = {
+		mission_completed = DD_SP7_bandao_2_3
+		maghreb_region = {
+			country_or_non_sovereign_subject_holds = ROOT
+			NOT = {
+				unrest = 1
+			}
+			NOT = {
+				nationalism = 1
+			}
+			OR = {
+				region = maghreb_region
+				culture_group = maghrebi
+			}
+			any_neighbor_province = {
+				culture_group = ROOT
+			}
+			NOT = {
+				culture_group = ROOT
+			}
+		}
+	}
+	# mean_time_to_happen = {
+	# 	months = 12
+	# }
+	option = {
+        name = DD_ARA.78.a
+		random_province = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+				NOT = {
+					unrest = 1
+				}
+				NOT = {
+					nationalism = 1
+				}
+				OR = {
+					region = maghreb_region
+					culture_group = maghrebi
+				}
+				any_neighbor_province = {
+					culture_group = ROOT
+				}
+				NOT = {
+					culture_group = ROOT
+				}
+			}
+			change_culture = maolitaniya_culture
+		}
+
+    }
+	option = {
+        name = DD_ARA.78.b
+    }
+}
+
+country_event = { #世界的涛声
+	id = DD_ARA.79
+    title = DD_ARA.79.t
+    desc = DD_ARA.79.d
+    picture = BAD_WITH_MONARCH_eventPicture
+    is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+        name = DD_ARA.79.a
+		custom_tooltip = DD_SP7_bandao_3_11.t
+		set_country_flag = halve_hegemony_requirements
+		add_government_power = {
+			mechanic_type = DD_ARA_beautiful_ability
+			power_type = DD_ARA_beautiful_power
+			value = 50
+		}
+		custom_tooltip = DD_ARA.79.a.t
+    }
+}
+
+
+namespace = DD_ARA_farmer_disaster
+
+country_event = { #赎身农战争
+    id = DD_ARA_farmer_disaster.1
+    title = DD_ARA_farmer_disaster.1.t
+    desc = DD_ARA_farmer_disaster.1.d
+    picture = ANGRY_MOB_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA_farmer_disaster.1.a
+		add_stability = -1
+		197 = {
+			anti_tax_rebels = 2
+		}
+		2987 = {
+			anti_tax_rebels = 2
+		}
+		2988 = {
+			anti_tax_rebels = 2
+		}
+        custom_tooltip = DD_ARA_farmer_disaster.1.a.t
+    }
+}
+
+country_event = { #铸犁为犁
+    id = DD_ARA_farmer_disaster.2
+    title = DD_ARA_farmer_disaster.2.t
+    desc = DD_ARA_farmer_disaster.2.d
+    picture = ANGRY_MOB_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA_farmer_disaster.2.a
+		add_stability_or_adm_power = yes
+		remove_country_modifier = DD_ARA.27.a_buff
+		remove_country_modifier = DD_ARA.27.b_buff
+		every_province = {
+			remove_province_modifier = DD_ARA_farmer_disaster.4_buff
+		}
+        iberia_region = {
+            limit = {
+                owned_by = ROOT
+            }
+            add_province_modifier = {
+                name = DD_ARA_1_7_buff
+                duration = 9125
+            }
+        }
+        set_country_flag = DD_ARA_farmer_disaster_over_flag
+        clr_country_flag = DD_ARA_farmer_disaster.9.a.flag
+    }
+}
+
+country_event = { #农民要求自治
+    id = DD_ARA_farmer_disaster.3
+    title = DD_ARA_farmer_disaster.3.t
+    desc = DD_ARA_farmer_disaster.3.d
+    picture = ANGRY_MOB_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = DD_ARA_farmer_disaster.3.a
+		random_owned_province = {
+			limit = {
+				is_state_core = ROOT
+				region = iberia_region
+                is_capital = no
+			}
+			add_local_autonomy = 20
+		}
+    }
+    option = {
+        name = DD_ARA_farmer_disaster.3.b
+		random_owned_province = {
+			limit = {
+				is_state_core = ROOT
+				region = iberia_region
+			}
+			anti_tax_rebels = 1
+		}
+    }
+    option = {
+        name = DD_ARA_farmer_disaster.3.c
+		trigger = {
+            has_country_flag = DD_ARA_farmer_disaster.11.a.flag
+        }
+        highlight = yes
+        add_prestige = -1
+    }
+}
+
+country_event = { #农民拒服兵役
+    id = DD_ARA_farmer_disaster.4
+    title = DD_ARA_farmer_disaster.4.t
+    desc = DD_ARA_farmer_disaster.4.d
+    picture = ANGRY_MOB_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = DD_ARA_farmer_disaster.4.a
+		random_owned_province = {
+			limit = {
+				is_state_core = ROOT
+				region = iberia_region
+                NOT = {
+                    has_province_modifier = DD_ARA_farmer_disaster.4_buff
+                }
+			}
+			add_province_modifier = {
+				name = DD_ARA_farmer_disaster.4_buff
+				duration = 3650
+			}
+		}
+    }
+    option = {
+        name = DD_ARA_farmer_disaster.4.b
+		add_yearly_manpower = -0.5
+        add_prestige = -10
+    }
+    option = {
+        name = DD_ARA_farmer_disaster.4.c
+		trigger = {
+            has_country_flag = DD_ARA_farmer_disaster.11.a.flag
+        }
+        highlight = yes
+        add_prestige = -1
+    }
+}
+
+country_event = { #农民拒绝纳税
+    id = DD_ARA_farmer_disaster.5
+    title = DD_ARA_farmer_disaster.5.t
+    desc = DD_ARA_farmer_disaster.5.d
+    picture = ANGRY_MOB_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = DD_ARA_farmer_disaster.5.a
+		random_owned_province = {
+			limit = {
+				is_state_core = ROOT
+				region = iberia_region
+			}
+			add_base_tax = -1
+            #add_base_production = 1
+		}
+    }
+    option = {
+        name = DD_ARA_farmer_disaster.5.b
+        add_years_of_income = -0.5
+        add_prestige = -10
+    }
+    option = {
+        name = DD_ARA_farmer_disaster.5.c
+		trigger = {
+            has_country_flag = DD_ARA_farmer_disaster.11.a.flag
+        }
+        highlight = yes
+        add_prestige = -1
+    }
+}
+
+country_event = { #麦穗的救赎
+    id = DD_ARA_farmer_disaster.6
+    title = DD_ARA_farmer_disaster.6.t
+    desc = DD_ARA_farmer_disaster.6.d
+    picture = DEATH_OF_HEIR_eventPicture
+    trigger = {
+        has_disaster = DD_ARA_farmer_disaster
+        ruler_has_personality = DD_ARA_qianxinzhe_personality
+        has_heir_flag = migeer
+        NOT = {
+            has_country_flag = DD_ARA_farmer_disaster.11.a.flag
+        }
+    }
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA_farmer_disaster.6.a
+        change_heir_adm = 1
+        change_heir_mil = 1
+		kill_ruler = yes
+    }
+}
+
+country_event = { #苦涩的让步
+    id = DD_ARA_farmer_disaster.7
+    title = DD_ARA_farmer_disaster.7.t
+    desc = DD_ARA_farmer_disaster.7.d
+    picture = ANGRY_MOB_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA_farmer_disaster.7.a
+        change_estate_land_share = {
+            estate = estate_nobles
+            share = 10
+        }
+        set_estate_privilege = DD_ARA_farmer_disaster_privilege
+        set_country_flag = DD_ARA_farmer_disaster.7.flag
+    }
+    option = {
+        name = DD_ARA_farmer_disaster.7.b
+        trigger = {
+            has_government_power = {
+				mechanic_type = DD_ARA_fight_ability
+				power_type = DD_ARA_fight_power
+				value = 0
+			}
+        }
+        highlight = yes
+        add_prestige_or_monarch_power = { amount = 10 }
+        set_estate_privilege = DD_ARA_farmer_disaster_privilege
+        set_country_flag = DD_ARA_farmer_disaster.7.flag
+    }
+}
+
+country_event = { #艰难的尝试
+    id = DD_ARA_farmer_disaster.8
+    title = DD_ARA_farmer_disaster.8.t
+    desc = DD_ARA_farmer_disaster.8.d
+    picture = ANGRY_MOB_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA_farmer_disaster.8.a
+        trigger = {
+            NOT = {
+				has_government_power = {
+					mechanic_type = DD_ARA_fight_ability
+					power_type = DD_ARA_fight_power
+					value = 0
+				}
+			}
+        }
+        highlight = yes
+        country_event = {
+            id = DD_ARA_farmer_disaster.10
+        }
+    }
+    option = {
+        name = DD_ARA_farmer_disaster.8.b
+        trigger = {
+            has_government_power = {
+				mechanic_type = DD_ARA_fight_ability
+				power_type = DD_ARA_fight_power
+				value = 0
+			}
+        }
+        highlight = yes
+        country_event = {
+            id = DD_ARA_farmer_disaster.11
+        }
+    }
+}
+
+country_event = { #无奈的选择
+    id = DD_ARA_farmer_disaster.9
+    title = DD_ARA_farmer_disaster.9.t
+    desc = DD_ARA_farmer_disaster.9.d
+    picture = ANGRY_MOB_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA_farmer_disaster.9.a
+        trigger = {
+			NOT = {
+				has_government_power = {
+					mechanic_type = DD_ARA_fight_ability
+					power_type = DD_ARA_fight_power
+					value = 0
+				}
+			}
+        }
+        add_prestige_or_monarch_power = { amount = 10 }
+        custom_tooltip = DD_ARA_farmer_disaster.9.a.t
+        set_country_flag = DD_ARA_farmer_disaster.9.a.flag
+    }
+    option = {
+        name = DD_ARA_farmer_disaster.9.b
+        change_estate_land_share = {
+            estate = estate_burghers
+            share = 10
+        }
+        custom_tooltip = DD_ARA_farmer_disaster.9.a.t
+        set_country_flag = DD_ARA_farmer_disaster.9.a.flag
+    }
+}
+
+country_event = { #拼凑的信任 lading
+    id = DD_ARA_farmer_disaster.10
+    title = DD_ARA_farmer_disaster.10.t
+    desc = DD_ARA_farmer_disaster.10.d
+    picture = ANGRY_MOB_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA_farmer_disaster.10.a
+        add_stability = 1
+        add_prestige_or_monarch_power = { amount = 10 }
+    }
+}
+
+country_event = { #拼凑的信任 bandao
+    id = DD_ARA_farmer_disaster.11
+    title = DD_ARA_farmer_disaster.11.t
+    desc = DD_ARA_farmer_disaster.11.d
+    picture = ANGRY_MOB_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA_farmer_disaster.11.a
+        custom_tooltip = DD_ARA_farmer_disaster.11.a.t
+        set_country_flag = DD_ARA_farmer_disaster.11.a.flag
+    }
+}
+
+
+namespace = DD_ARA_knight_disaster
+
+country_event = { #伊达尔戈叛逆
+    id = DD_ARA_knight_disaster.1
+    title = DD_ARA_knight_disaster.1.t
+    desc = DD_ARA_knight_disaster.1.d
+    picture = HORDE_ON_HORSEBACK_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA_knight_disaster.1.a
+		add_stability = -1
+		213 = {
+			noble_rebels = 5
+		}
+    }
+}
+
+country_event = { #尽销锋镝
+    id = DD_ARA_knight_disaster.2
+    title = DD_ARA_knight_disaster.2.t
+    desc = DD_ARA_knight_disaster.2.d
+    picture = GOOD_WITH_MONARCH_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA_knight_disaster.2.a
+		add_stability_or_adm_power = yes
+		remove_country_modifier = DD_ARA.29.a_buff
+		remove_country_modifier = DD_ARA.29.b_buff
+		add_years_of_income = 1
+		every_province = {
+			remove_province_modifier = DD_ARA_knight_disaster.4_buff
+		}
+        iberia_region = {
+			limit = {
+				owned_by = ROOT
+			}
+            add_province_modifier = {
+                name = DD_ARA_3_7_buff
+                duration = 9125
+            }
+        }
+        set_country_flag = DD_ARA_knight_disaster_over_flag
+    }
+}
+
+country_event = { #骑士要求特权
+    id = DD_ARA_knight_disaster.3
+    title = DD_ARA_knight_disaster.3.t
+    desc = DD_ARA_knight_disaster.3.d
+    picture = NOBLE_ESTATE_DEMANDS_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = DD_ARA_knight_disaster.3.a
+		random_owned_province = {
+			limit = {
+				is_state_core = ROOT
+				region = iberia_region
+                is_capital = no
+			}
+			add_local_autonomy = 20
+		}
+        add_army_professionalism = 0.01
+    }
+    option = {
+        name = DD_ARA_knight_disaster.3.b
+		random_owned_province = {
+			limit = {
+				is_state_core = ROOT
+				region = iberia_region
+			}
+			noble_rebels = 1
+		}
+    }
+}
+
+country_event = { #骑士拒服兵役
+    id = DD_ARA_knight_disaster.4
+    title = DD_ARA_knight_disaster.4.t
+    desc = DD_ARA_knight_disaster.4.d
+    picture = TOURNAMENT_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = DD_ARA_knight_disaster.4.a
+		random_owned_province = {
+			limit = {
+				is_state_core = ROOT
+				region = iberia_region
+                NOT = {
+                    has_province_modifier = DD_ARA_knight_disaster.4_buff
+                }
+			}
+			add_province_modifier = {
+				name = DD_ARA_knight_disaster.4_buff
+				duration = 3650
+			}
+		}
+    }
+    option = {
+        name = DD_ARA_knight_disaster.4.b
+		add_yearly_manpower = -0.5
+        add_prestige = -10
+    }
+}
+
+country_event = { #骑士要求津贴
+    id = DD_ARA_knight_disaster.5
+    title = DD_ARA_knight_disaster.5.t
+    desc = DD_ARA_knight_disaster.5.d
+    picture = NOBLE_ESTATE_DEMANDS_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = DD_ARA_knight_disaster.5.a
+		random_owned_province = {
+			limit = {
+				is_state_core = ROOT
+				region = iberia_region
+			}
+			add_base_tax = -1
+		}
+        add_army_professionalism = 0.01
+    }
+    option = {
+        name = DD_ARA_knight_disaster.5.b
+        add_years_of_income = -0.5
+        add_prestige = -10
+    }
+}
+
+country_event = { #铁甲的挽歌
+    id = DD_ARA_knight_disaster.6
+    title = DD_ARA_knight_disaster.6.t
+    desc = DD_ARA_knight_disaster.6.d
+    picture = DEATH_OF_HEIR_eventPicture
+    trigger = {
+        has_disaster = DD_ARA_knight_disaster
+        ruler_has_personality = DD_ARA_qianxinzhe_personality
+        has_heir_flag = migeer
+    }
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA_knight_disaster.6.a
+        change_heir_adm = 1
+        change_heir_mil = 1
+		kill_ruler = yes
+    }
+}
+
+
+namespace = DD_ARA_muslim_disaster
+
+country_event = { #褫夺的一切
+    id = DD_ARA_muslim_disaster.1
+    title = DD_ARA_muslim_disaster.1.t
+    desc = DD_ARA_muslim_disaster.1.d
+    picture = DHIMMI_ESTATE_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA_muslim_disaster.1.a
+		add_stability = -1
+		add_country_modifier = {
+			name = DD_ARA_muslim_disaster_1_buff
+			duration = -1
+		}
+    }
+}
+
+country_event = { #新生的嫩芽
+    id = DD_ARA_muslim_disaster.2
+    title = DD_ARA_muslim_disaster.2.t
+    desc = DD_ARA_muslim_disaster.2.d
+    picture = REFORM_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA_muslim_disaster.2.a
+		add_stability_or_adm_power = yes
+		remove_country_modifier = DD_ARA.28.a_buff
+		remove_country_modifier = DD_ARA.28.b_buff
+		every_province = {
+			remove_province_modifier = DD_ARA_muslim_disaster.4_buff
+		}
+		iberia_region = {
+			limit = {
+				culture_group = adulusian_cg
+			}
+			change_culture = andalucian
+		}
+		remove_country_modifier = DD_ARA_muslim_disaster_1_buff
+		iberia_region = {
+			limit = {
+				owned_by = ROOT
+			}
+			add_province_modifier = {
+				name = DD_ARA_2_7_buff
+				duration = 9125
+			}
+		}
+		set_country_flag = DD_ARA_muslim_disaster_over_flag
+    }
+}
+
+country_event = { #穆斯林要求自治
+    id = DD_ARA_muslim_disaster.3
+    title = DD_ARA_muslim_disaster.3.t
+    desc = DD_ARA_muslim_disaster.3.d
+    picture = DEBATE_REPUBLICAN_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = DD_ARA_muslim_disaster.3.a
+		random_owned_province = {
+			limit = {
+				is_state_core = ROOT
+				region = iberia_region
+				NOT = {
+					religion = catholic
+				}
+				is_capital = no
+			}
+			add_local_autonomy = 20
+		}
+    }
+    option = {
+        name = DD_ARA_muslim_disaster.3.b
+		random_owned_province = {
+			limit = {
+				is_state_core = ROOT
+				region = iberia_region
+				NOT = {
+					religion = catholic
+				}
+			}
+			sunni_rebels = 1
+		}
+    }
+}
+
+country_event = { #穆斯林拒服兵役
+    id = DD_ARA_muslim_disaster.4
+    title = DD_ARA_muslim_disaster.4.t
+    desc = DD_ARA_muslim_disaster.4.d
+    picture = ANGRY_MOB_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = DD_ARA_muslim_disaster.4.a
+		random_owned_province = {
+			limit = {
+				is_state_core = ROOT
+				region = iberia_region
+				NOT = {
+					religion = catholic
+				}
+				NOT = {
+					has_province_modifier = DD_ARA_muslim_disaster.4_buff
+				}
+			}
+			add_province_modifier = {
+				name = DD_ARA_muslim_disaster.4_buff
+				duration = 3650
+			}
+		}
+    }
+    option = {
+        name = DD_ARA_muslim_disaster.4.b
+		add_yearly_manpower = -0.5
+        add_prestige = -10
+    }
+}
+
+country_event = { #穆斯林拒绝纳税
+    id = DD_ARA_muslim_disaster.5
+    title = DD_ARA_muslim_disaster.5.t
+    desc = DD_ARA_muslim_disaster.5.d
+    picture = ANGRY_MOB_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = DD_ARA_muslim_disaster.5.a
+		random_owned_province = {
+			limit = {
+				is_state_core = ROOT
+				region = iberia_region
+				NOT = {
+					religion = catholic
+				}
+			}
+			add_base_tax = -1
+		}
+    }
+    option = {
+        name = DD_ARA_muslim_disaster.5.b
+        add_years_of_income = -0.5
+        add_prestige = -10
+    }
+}
+
+country_event = { #穆斯林暴动
+    id = DD_ARA_muslim_disaster.6
+    title = DD_ARA_muslim_disaster.6.t
+    desc = DD_ARA_muslim_disaster.6.d
+    picture = ANGRY_MOB_eventPicture
+	is_triggered_only = yes
+    trigger = {
+		has_disaster = DD_ARA_muslim_disaster
+		any_subject_country = {
+			capital_scope = {
+				region = iberia_region
+			}
+			NOT = {
+				religion = catholic
+			}
+			liberty_desire = 50
+		}
+	}
+
+    option = {
+        name = DD_ARA_muslim_disaster.6.a
+		every_country = {
+			limit = {
+				capital_scope = {
+					region = iberia_region
+				}
+				vassal_of = ROOT
+				NOT = { religion = catholic }
+				liberty_desire = 50
+			}
+			declare_war_with_cb = {
+				who = ROOT
+				casus_belli = cb_independence_war
+			}
+		}
+    }
+    option = {
+        name = DD_ARA_muslim_disaster.6.b
+        add_legitimacy = -50
+		add_prestige = -50
+		add_years_of_income = -10
+		every_country = {
+			limit = {
+				capital_scope = {
+					region = iberia_region
+				}
+				vassal_of = ROOT
+				NOT = { religion = catholic }
+				liberty_desire = 50
+			}
+			add_legitimacy = 50
+			add_prestige = 50
+			add_years_of_income = 10
+			add_country_modifier = {
+				name = DD_ARA_muslim_disaster.6.b_buff
+				duration = -1
+			}
+		}
+    }
+}
+
+country_event = { #迟来的箴言
+    id = DD_ARA_muslim_disaster.7
+    title = DD_ARA_muslim_disaster.7.t
+    desc = DD_ARA_muslim_disaster.7.d
+    picture = DEATH_OF_HEIR_eventPicture
+    trigger = {
+        has_disaster = DD_ARA_muslim_disaster
+        ruler_has_personality = DD_ARA_qianxinzhe_personality
+		has_heir_flag = migeer
+    }
+    mean_time_to_happen = {
+        months = 12
+    }
+	fire_only_once = yes
+    option = {
+        name = DD_ARA_muslim_disaster.7.a
+		change_heir_adm = 1
+        change_heir_mil = 1
+		kill_ruler = yes
+    }
+}
+
+namespace = DD_ARA_ex
+
+country_event = { #神子
+    id = DD_ARA_ex.1
+    title = DD_ARA_ex.1.t
+    desc = DD_ARA_ex.1.d
+    picture = COMET_SIGHTED_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA_ex.1.a
+        if = {
+            limit = {
+                has_heir = no
+            }
+            define_heir = {
+                dynasty = ROOT
+                age = 0
+                change_adm = 2
+                change_dip = 2
+                change_mil = 2
+                claim = 100
+                no_consort_with_heir = yes
+            }
+        }
+		else = {
+            change_heir_adm = 1
+            change_heir_dip = 1
+            change_heir_mil = 1
+        }
+    }
+}
+
+country_event = { #神将
+    id = DD_ARA_ex.2
+    title = DD_ARA_ex.2.t
+    desc = DD_ARA_ex.2.d
+    picture = COMET_SIGHTED_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA_ex.2.a
+		create_general = {
+            tradition = 100
+        }
+    }
+}
+
+country_event = { #麻辣烫
+    id = DD_ARA_ex.3
+    title = DD_ARA_ex.3.t
+    desc = DD_ARA_ex.3.d
+    picture = COMET_SIGHTED_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+	trigger = {
+		always = no
+	}
+    option = {
+        name = DD_ARA_ex.3.a
+		enable_estate_effect = {
+			estate = estate_maratha
+		}
+    }
+}
+
+country_event = { #科技
+    id = DD_ARA_ex.4
+    title = DD_ARA_ex.4.t
+    desc = DD_ARA_ex.4.d
+    picture = COMET_SIGHTED_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA_ex.4.a
+		random_list = {
+			1 = {add_adm_tech = 1}
+			1 = {add_dip_tech = 1}
+			1 = {add_mil_tech = 1}
+		}
+    }
+}
+
+country_event = { #宗教
+    id = DD_ARA_ex.5
+    title = DD_ARA_ex.5.t
+    desc = DD_ARA_ex.5.d
+    picture = COMET_SIGHTED_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA_ex.5.a
+		set_defender_of_the_faith = {
+			who = ROOT  #指定国家
+			religion = ROOT  #指定宗教
+		}
+    }
+}
+
+country_event = { #
+    id = DD_ARA_ex.6
+    title = DD_ARA_ex.6.t
+    desc = DD_ARA_ex.6.d
+    picture = COMET_SIGHTED_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA_ex.6.a
+		add_mercantilism = 5
+    }
+}
+
+country_event = { #
+    id = DD_ARA_ex.7
+    title = DD_ARA_ex.7.t
+    desc = DD_ARA_ex.7.d
+    picture = COMET_SIGHTED_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA_ex.7.a
+		change_innovativeness = 5
+    }
+}
+
+country_event = { #
+    id = DD_ARA_ex.8
+    title = DD_ARA_ex.8.t
+    desc = DD_ARA_ex.8.d
+    picture = COMET_SIGHTED_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA_ex.8.a
+		add_years_of_income = 1
+    }
+}
+
+country_event = { #
+    id = DD_ARA_ex.9
+    title = DD_ARA_ex.9.t
+    desc = DD_ARA_ex.9.d
+    picture = COMET_SIGHTED_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA_ex.9.a
+		add_adm_power = 100
+		add_dip_power = 100
+		add_mil_power = 100
+    }
+}
+
+country_event = { #
+    id = DD_ARA_ex.10
+    title = DD_ARA_ex.10.t
+    desc = DD_ARA_ex.10.d
+    picture = COMET_SIGHTED_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA_ex.10.a
+		capital_scope = {
+			infantry = ROOT
+		}
+		capital_scope = {
+			infantry = ROOT
+		}
+		capital_scope = {
+			infantry = ROOT
+		}
+		capital_scope = {
+			infantry = ROOT
+		}
+		capital_scope = {
+			infantry = ROOT
+		}
+    }
+}
+
+country_event = { #
+    id = DD_ARA_ex.11
+    title = DD_ARA_ex.11.t
+    desc = DD_ARA_ex.11.d
+    picture = COMET_SIGHTED_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA_ex.11.a
+		add_stability_or_adm_power = yes
+    }
+}
+country_event = { #
+    id = DD_ARA_ex.12
+    title = DD_ARA_ex.12.t
+    desc = DD_ARA_ex.12.d
+    picture = COMET_SIGHTED_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA_ex.12.a
+		add_papal_influence = 10
+    }
+}
+country_event = { #
+    id = DD_ARA_ex.13
+    title = DD_ARA_ex.13.t
+    desc = DD_ARA_ex.13.d
+    picture = COMET_SIGHTED_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA_ex.13.a
+		add_splendor = 100
+    }
+}
+country_event = { #
+    id = DD_ARA_ex.14
+    title = DD_ARA_ex.14.t
+    desc = DD_ARA_ex.14.d
+    picture = COMET_SIGHTED_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA_ex.14.a
+		add_prestige_or_monarch_power = { amount = 10 }
+    }
+}
+country_event = { #
+    id = DD_ARA_ex.15
+    title = DD_ARA_ex.15.t
+    desc = DD_ARA_ex.15.d
+    picture = COMET_SIGHTED_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA_ex.15.a
+		add_power_projection = {
+			type = mission_rewards_power_projection
+			amount = 10 }
+    }
+}
+country_event = { #
+    id = DD_ARA_ex.16
+    title = DD_ARA_ex.16.t
+    desc = DD_ARA_ex.16.d
+    picture = COMET_SIGHTED_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA_ex.16.a
+		add_yearly_manpower = 1
+    }
+}
+country_event = { #
+    id = DD_ARA_ex.17
+    title = DD_ARA_ex.17.t
+    desc = DD_ARA_ex.17.d
+    picture = COMET_SIGHTED_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ARA_ex.17.a
+		add_yearly_sailors = 1
+    }
+}
+country_event = { #
+    id = DD_ARA_ex.18
+    title = DD_ARA_ex.18.t
+    desc = DD_ARA_ex.18.d
+    picture = COMET_SIGHTED_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+	immediate = {
+		hidden_effect = {
+			set_country_flag = DD_ARA_ex_18
+		}
+	}
+    option = {
+        name = DD_ARA_ex.1.a
+        if = {
+            limit = {
+                has_heir = no
+            }
+            define_heir = {
+                dynasty = ROOT
+                age = 0
+                change_adm = 2
+                change_dip = 2
+                change_mil = 2
+            }
+        }
+		else = {
+            change_heir_adm = 6
+            change_heir_dip = 6
+            change_heir_mil = 6
+        }
+    }
+    option = {
+        name = DD_ARA_ex.2.a
+		create_general = {
+            tradition = 100
+        }
+    }
+    # option = {
+    #     name = DD_ARA_ex.3.a
+	# 	enable_estate_effect = {
+	# 		estate = estate_maratha
+	# 	}
+    # }
+    option = {
+        name = DD_ARA_ex.4.a
+		random_list = {
+			1 = {add_adm_tech = 1}
+			1 = {add_dip_tech = 1}
+			1 = {add_mil_tech = 1}
+		}
+    }
+    option = {
+        name = DD_ARA_ex.5.a
+		transfer_papal_controller = ROOT
+		set_defender_of_the_faith = {
+			who = ROOT  #指定国家
+			religion = ROOT  #指定宗教
+		}
+    }
+    option = {
+        name = DD_ARA_ex.6.a
+		add_mercantilism = 5
+    }
+    option = {
+        name = DD_ARA_ex.7.a
+		change_innovativeness = 5
+    }
+    option = {
+        name = DD_ARA_ex.8.a
+		add_years_of_income = 1
+    }
+    option = {
+        name = DD_ARA_ex.9.a
+		add_adm_power = 100
+		add_dip_power = 100
+		add_mil_power = 100
+    }
+    option = {
+        name = DD_ARA_ex.10.a
+		capital_scope = {
+			infantry = ROOT
+		}
+		capital_scope = {
+			infantry = ROOT
+		}
+		capital_scope = {
+			infantry = ROOT
+		}
+		capital_scope = {
+			infantry = ROOT
+		}
+		capital_scope = {
+			infantry = ROOT
+		}
+    }
+    option = {
+        name = DD_ARA_ex.11.a
+		add_stability = 1
+    }
+    option = {
+        name = DD_ARA_ex.12.a
+		add_papal_influence = 10
+    }
+    option = {
+        name = DD_ARA_ex.13.a
+		add_splendor = 100
+    }
+    option = {
+        name = DD_ARA_ex.14.a
+		add_prestige_or_monarch_power = { amount = 10 }
+    }
+    option = {
+        name = DD_ARA_ex.15.a
+		add_power_projection = {
+			type = mission_rewards_power_projection
+			amount = 10 }
+    }
+    option = {
+        name = DD_ARA_ex.16.a
+		add_yearly_manpower = 1
+    }
+    option = {
+        name = DD_ARA_ex.17.a
+		add_yearly_sailors = 1
+    }
+}

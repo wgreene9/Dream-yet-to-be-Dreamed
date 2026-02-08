@@ -1,0 +1,1342 @@
+NYDD_ALG_mission_1 = {
+	slot = 1
+	generic = no
+	potential = {
+		OR = {
+			tag = ALG
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	#维护秩序
+	NYDD_ALG_control = {
+		icon = mission_fire_of_london
+		position = 3
+		required_missions = {
+			NYDD_ALG_paid_for_loyaty
+		}
+		trigger = {
+			is_subject_of = AFR
+			stability = 1
+			NOT = {
+				exists = TLC
+			}
+			is_at_war = no
+			has_adm_advisor = yes
+		}
+		provinces_to_highlight = {
+			owned_by = AFR
+		}
+		effect = {
+			custom_tooltip = NYDD_ALG_control_tt
+			add_country_modifier = {
+				name = NYDD_ALG_control_modifier
+				duration = 3650
+			}
+		}
+	}
+	#天主典范
+	NYDD_ALG_model = {
+		icon = spread_piety
+		position = 5
+		required_missions = {
+			NYDD_ALG_control
+		}
+		trigger = {
+			is_subject_of = AFR
+			NOT = {
+				any_owned_province = {
+					unrest = 1
+				}
+			}
+			NOT = {
+				average_autonomy = 20
+			}
+		}
+		provinces_to_highlight = {
+			owned_by = ROOT
+			OR = {
+				local_autonomy = 20
+				unrest = 1
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_ALG.12
+			}
+			hidden_effect = {
+				country_event = {
+					id = DD_ALG.19
+					days = 365
+					random = 365
+				}
+			}
+		}
+	}
+	#安抚部落
+	NYDD_ALG_care_tribal = {
+		icon = mission_eliminate_pretenders
+		position = 7
+		required_missions = {
+			NYDD_ALG_our_land_our_blood
+		}
+		trigger = {
+			is_subject_of = AFR
+			num_of_owned_provinces_with = {
+				value = 12
+				is_core = ROOT
+				culture = moroccan
+			}
+			accepted_culture = moroccan
+		}
+		provinces_to_highlight = {
+			culture = moroccan
+			NOT = {
+				OR = {
+					owned_by = ROOT
+					is_core = ROOT
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = NYDD_ALG_care_tribal_tt
+			set_country_flag = NYDD_ALG_care_tribal
+			custom_tooltip = " "
+			add_country_modifier = {
+				name = NYDD_ALG_care_tribal_modifier
+				duration = -1
+			}
+			custom_tooltip = NYDD_ALG_care_tribal_tt2
+		}
+	}
+	#夹缝发展
+	NYDD_ALG_dev_possible = {
+		icon = mission_conquer_algiers
+		position = 8
+		required_missions = {
+			NYDD_ALG_care_tribal
+		}
+		trigger = {
+			is_subject_of = AFR
+			num_of_owned_provinces_with = {
+				value = 8
+				development = 8
+				num_of_times_improved_by_owner = 1
+			}
+		}
+		provinces_to_highlight = {
+			owned_by = ROOT
+			NOT = {
+				OR = {
+					development = 8
+					num_of_times_improved_by_owner = 1
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = NYDD_ALG_dev_possible_tt
+			set_country_flag = DD_no_subject_debuff_flag
+			set_country_flag = no_gank_50_debuff
+			set_country_flag = NYDD_ALG_dev_possible
+		}
+	}
+}
+NYDD_ALG_mission_2 = {
+	slot = 2
+	generic = no
+	potential = {
+		OR = {
+			tag = ALG
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	#忠诚的代价
+	NYDD_ALG_paid_for_loyaty = {
+		icon = mission_high_income
+		position = 2
+		required_missions = {
+			NYDD_ALG_night
+		}
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_ALG_paid_for_loyaty_ttt
+				has_country_flag = DD_ALG_become_subject_again_flag
+			}
+			OR = {
+				war_score_against = {
+					who = TLC
+					value = 60
+				}
+				NOT = {
+					exists = TLC
+				}
+			}
+		}
+		provinces_to_highlight = {
+			owned_by = TLC
+		}
+		effect = {
+			country_event = {
+				id = DD_ALG.7
+			}
+		}
+	}
+	#阴影下的盟约
+	NYDD_ALG_ally_in_shadow = {
+		icon = mission_have_two_subjects
+		position = 4
+		required_missions = {
+			NYDD_ALG_paid_for_loyaty
+			NYDD_ALG_forward
+		}
+		trigger = {
+			is_subject_of = AFR
+			is_at_war = no
+			AFR = {
+				has_opinion = {
+					who = ROOT
+					value = 150
+				}
+			}
+			AFR = {
+				NOT = {
+					has_disaster = DD_AFR_2nd_rebel
+				}
+			}
+		}
+		provinces_to_highlight = {
+			owned_by = AFR
+		}
+		effect = {
+			country_event = {
+				id = DD_ALG.9
+			}
+		}
+	}
+	#我们的土地，我们的血
+	NYDD_ALG_our_land_our_blood = {
+		icon = mission_peasantry
+		position = 6
+		required_missions = {
+			NYDD_ALG_model
+			NYDD_ALG_ally_in_shadow
+		}
+		trigger = {
+			is_subject_of = AFR
+			stability = 2
+			army_size_percentage = 0.75
+			num_of_owned_provinces_with = {
+				value = 5
+				num_of_buildings_in_province = 1
+			}
+		}
+		provinces_to_highlight = {
+			owned_by = ROOT
+			NOT = {
+				num_of_buildings_in_province = 1
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_ALG.11
+			}
+		}
+	}
+	#消弭动荡
+	NYDD_ALG_no_chaos = {
+		icon = mission_restore_faith_in_the_throne
+		position = 8
+		required_missions = {
+			NYDD_ALG_our_land_our_blood
+		}
+		trigger = {
+			is_subject_of = AFR
+			num_of_owned_provinces_with = {
+				value = 10
+				religion = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			NOT = {
+				religion = ROOT
+			}
+			owned_by = ROOT
+		}
+		effect = {
+			remove_country_modifier = DD_ALG_11a_modifier
+
+			add_country_modifier = {
+				name = NYDD_ALG_no_chaos_modifier
+				duration = -1
+			}
+			define_advisor = {
+				type = inquisitor
+				cost_multiplier = 0.25
+				skill = 2
+				religion = catholic
+				culture = africa_culture
+			}
+		}
+	}
+	#问心无愧
+	NYDD_ALG_is_not_my_fault = {
+		icon = mission_plc_edict_education
+		position = 9
+		required_missions = {
+			NYDD_ALG_no_chaos
+			NYDD_ALG_dev_possible
+		}
+		trigger = {
+			is_subject_of = AFR
+			num_of_owned_provinces_with = {
+				value = 20
+				religion = ROOT
+				has_tax_building_trigger = yes
+			}
+		}
+		provinces_to_highlight = {
+			owned_by = ROOT
+			NOT = {
+				religion = ROOT
+				has_tax_building_trigger = yes
+			}
+		}
+		effect = {
+			custom_tooltip = NYDD_ALG_is_not_my_fault_tt
+			add_country_modifier = {
+				name = NYDD_ALG_is_not_my_fault_modifier
+				duration = -1
+			}
+			hidden_effect = {
+				complete_mission = NYDD_ALG_encourage
+				complete_mission = NYDD_ALG_land_under_sun
+			}
+		}
+	}
+}
+NYDD_ALG_mission_3 = {
+	slot = 3
+	generic = no
+	potential = {
+		OR = {
+			tag = ALG
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	#长夜余火
+	NYDD_ALG_night = {
+		icon = mission_son_back_to_the_roots
+		position = 1
+		required_missions = {
+
+		}
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_AFR_long_night_ttt
+				AFR = {
+					NOT = {
+						has_ruler_flag = DD_AFR_dage_flag
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+
+		}
+		effect = {
+			tooltip = {
+				country_event = {
+					id = DD_ALG.1
+				}
+			}
+		}
+	}
+	#天赐良机
+	NYDD_ALG_chance = {
+		icon = mission_gain_mana
+		position = 2
+		required_missions = {
+			NYDD_ALG_night
+		}
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_ALG_chance_ttt
+				has_global_flag = DD_AFR_happen_2nd_rebel_flag
+			}
+			OR = {
+				army_size_percentage = 0.9
+				is_at_war = yes
+			}
+			num_of_generals = 1
+			capital_scope = {
+				has_siege = no
+			}
+		}
+		provinces_to_highlight = {
+			is_capital_of = ROOT
+		}
+		effect = {
+			capital_scope = {
+				infantry = ROOT
+				infantry = ROOT
+			}
+			custom_tooltip = " "
+			add_country_modifier = {
+				name = NYDD_ALG_chance_modifier
+				duration = 3650
+			}
+		}
+	}
+	#前进的障碍
+	NYDD_ALG_forward = {
+		icon = mission_reconquer_ceuta
+		position = 3
+		required_missions = {
+			NYDD_ALG_chance
+		}
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_MOR_flee_to_freedom_ttt
+				has_global_flag = DD_AFR_happen_2nd_rebel_flag
+			}
+			OR = {
+				NOT = {
+					exists = TLC
+				}
+				AND = {
+					custom_trigger_tooltip = {
+						tooltip = NYDD_ALG_forward_ttt
+						NOT = {
+							has_country_flag = DD_ALG_has_fight_TLC_flag
+						}
+					}
+					is_subject = no
+					war_with = TLC
+					TLC = {
+						has_spy_network_from = {
+							who = ROOT
+							value = 10
+						}
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+			owned_by = TLC
+		}
+		effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_country_flag = DD_ALG_has_fight_TLC_flag
+					}
+					war_with = TLC
+					TLC = {
+						has_spy_network_from = {
+							who = ROOT
+							value = 10
+						}
+					}
+				}
+				TT_NYDD_complete_by_dip_tt_yes = yes
+				country_event = {
+					id = DD_ALG.4
+				}
+				custom_tooltip = " "
+				TT_NYDD_complete_by_else_tt_no = yes
+				tooltip = {
+					custom_tooltip = NYDD_ALG_forward_tt
+					tooltip = {
+						remove_core = TLC
+						add_local_autonomy = -25
+						add_devastation = -25
+						add_province_modifier = {
+							name = NYDD_ALG_forward_modifier
+							duration = 3650
+						}
+					}
+					hidden_effect = {
+						every_owned_province = {
+							limit = {
+								is_core = TLC
+							}
+							remove_core = TLC
+							add_local_autonomy = -25
+							add_devastation = -25
+							add_province_modifier = {
+								name = NYDD_ALG_forward_modifier
+								duration = 3650
+							}
+						}
+					}
+				}
+			}
+			else = {
+				tooltip = {
+					TT_NYDD_complete_by_dip_tt_no = yes
+					country_event = {
+						id = DD_ALG.4
+					}
+				}
+				custom_tooltip = " "
+				TT_NYDD_complete_by_else_tt_yes = yes
+				custom_tooltip = NYDD_ALG_forward_tt
+				tooltip = {
+					remove_core = TLC
+					add_local_autonomy = -25
+					add_devastation = -25
+					add_province_modifier = {
+						name = NYDD_ALG_forward_modifier
+						duration = 3650
+					}
+				}
+				hidden_effect = {
+					every_owned_province = {
+						limit = {
+							is_core = TLC
+						}
+						remove_core = TLC
+						add_local_autonomy = -25
+						add_devastation = -25
+						add_province_modifier = {
+							name = NYDD_ALG_forward_modifier
+							duration = 3650
+						}
+					}
+				}
+			}
+
+		}
+	}
+	#凡告主名 死中得胜
+	NYDD_ALG_our_end = {
+		icon = mission_kon_repel_the_missionaries
+		position = 5
+		required_missions = {
+			NYDD_ALG_ally_in_shadow
+			NYDD_ALG_forward
+			NYDD_ALG_land_under_sun
+		}
+		trigger = {
+			if = {
+				limit = {
+					has_country_flag = DD_ALG_become_subject_again_flag
+				}
+				is_subject_of = AFR
+				mission_completed = NYDD_ALG_is_not_my_fault
+				num_of_generals = 2
+				OR = {
+					army_size_percentage = 0.9
+					army_size = 30
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_flag = DD_ALG_21a3
+				}
+				army_size_percentage = 0.8
+				num_of_generals = 1
+			}
+			else = {
+				NOT = {
+					exists = AFR
+				}
+			}
+		}
+		provinces_to_highlight = {
+			owned_by = AFR
+		}
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = DD_ALG_become_subject_again_flag
+				}
+				country_event = {
+					id = DD_ALG.14
+				}
+				custom_tooltip = " "
+				custom_tooltip = NYDD_ALG_our_end_tt
+			}
+			else_if = {
+				limit = {
+					has_country_flag = DD_ALG_21a3
+				}
+				country_event = {
+					id = DD_ALG.22
+				}
+			}
+			else = {
+				remove_country_modifier = NYDD_ALG_not_a_slave_modifier
+				add_country_modifier = {
+					name = NYDD_ALG_our_end_modifier
+					duration = -1
+				}
+				DD_change_ruler_3_stat = {
+					amount = 1
+				}
+			}
+		}
+	}
+	#和平时代
+	NYDD_ALG_peace_time = {
+		icon = mission_che_the_cave_country
+		position = 7
+		required_missions = {
+			NYDD_ALG_our_end
+		}
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_ALG_peace_time_ttt
+				NOT = {
+					had_recent_war = 2
+				}
+			}
+			num_of_owned_provinces_with = {
+				value = 10
+				region = maghreb_region
+				num_of_times_improved_by_owner = 1
+			}
+		}
+		provinces_to_highlight = {
+			owned_by = ROOT
+			region = maghreb_region
+			NOT = {
+				num_of_times_improved_by_owner = 1
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = DD_ALG_21a3
+				}
+				custom_tooltip = NYDD_ALG_peace_time_tt2
+				set_country_flag = DD_ALG_allow_peace_and_love_action_flag
+			}
+			custom_tooltip = NYDD_ALG_peace_time_tt
+			hidden_effect = {
+				capital_scope = {
+					add_province_triggered_modifier = DD_ALG_peace_time_ptm
+				}
+			}
+
+		}
+	}
+	#理想本心
+	NYDD_ALG_ideal_idea = {
+		icon = mission_nah_holy_people
+		position = 9
+		required_missions = {
+			NYDD_ALG_peace_time
+			NYDD_ALG_tolerance
+		}
+		trigger = {
+			has_institution = renaissance
+			republican_tradition = 90
+			NOT = {
+				average_unrest = 1
+			}
+			if = {
+				limit = {
+					has_estate = estate_dhimmi
+				}
+				OR = {
+					custom_trigger_tooltip = {
+						tooltip = NYDD_ALG_ideal_idea_ttt
+						has_global_modifier_value = {
+							which = tolerance_heathen
+							value = 3
+						}
+					}
+					full_idea_group = humanist_ideas
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_flag = DD_ALG_21a3
+				}
+				num_of_owned_provinces_with = {
+					value = 10
+					has_tax_building_trigger = yes
+				}
+			}
+			else = {
+				num_of_owned_provinces_with = {
+					value = 30
+					religion = ROOT
+					has_tax_building_trigger = yes
+				}
+			}
+		}
+		provinces_to_highlight = {
+			owned_by = ROOT
+			unrest = 1
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_ALG_ideal_idea_modifier
+				duration = -1
+			}
+			hidden_effect = {
+				country_event = {
+					id = DD_ALG.16
+					days = 30
+					random = 30
+				}
+			}
+		}
+	}
+
+}
+NYDD_ALG_mission_4 = {
+	slot = 4
+	generic = no
+	potential = {
+		OR = {
+			tag = ALG
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	#诀别的勇气
+	NYDD_ALG_encourage = {
+		icon = mission_pirate_havens
+		position = 2
+		required_missions = {
+			NYDD_ALG_night
+		}
+		trigger = {
+
+			custom_trigger_tooltip = {
+				tooltip = NYDD_ALG_encourage_ttt
+				has_country_flag = DD_ALG_refuse_become_subject_flag
+			}
+			is_at_war = no
+			NOT = {
+				exists = TLC
+			}
+			hidden_trigger = {
+				ai = no
+			}
+		}
+		provinces_to_highlight = {
+		}
+		effect = {
+			add_yearly_manpower = 1
+			add_years_of_income = 1
+			add_country_modifier = {
+				name = NYDD_ALG_encourage_modifier
+				duration = 3650
+			}
+			country_event = {
+				id = DD_ALG.8
+			}
+		}
+	}
+	#阳光下的土地
+	NYDD_ALG_land_under_sun = {
+		icon = mission_patronize_art_and_religion
+		position = 4
+		required_missions = {
+			NYDD_ALG_encourage
+			NYDD_ALG_forward
+		}
+		trigger = {
+			barbary_coast_area = {
+				type = all
+				controlled_by = ROOT
+			}
+			algiers_area = {
+				type = all
+				controlled_by = ROOT
+			}
+			hautes_plaines_area = {
+				type = all
+				controlled_by = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = barbary_coast_area
+				area = algiers_area
+				area = hautes_plaines_area
+			}
+			NOT = {
+				controlled_by = ROOT
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_ALG_land_under_sun_modifier
+				duration = 9125
+			}
+			if = {
+				limit = {
+					AFR = {
+						any_owned_province = {
+							OR = {
+								area = barbary_coast_area
+								area = algiers_area
+								area = hautes_plaines_area
+							}
+						}
+					}
+				}
+				AFR = {
+					every_owned_province = {
+						limit = {
+							OR = {
+								area = barbary_coast_area
+								area = algiers_area
+								area = hautes_plaines_area
+							}
+						}
+						cede_province = ROOT
+						add_core = ROOT
+					}
+				}
+			}
+			else = {
+				add_yearly_manpower = 2
+			}
+		}
+	}
+	#凡持剑者，必死在剑下
+	NYDD_ALG_live_or_die = {
+		icon = mission_sword_of_the_reformation
+		position = 6
+		required_missions = {
+			NYDD_ALG_land_under_sun
+			NYDD_ALG_freedom
+		}
+		trigger = {
+			OR = {
+				war_score_against = {
+					who = AFR
+					value = 90
+				}
+				tunisia_area = {
+					type = all
+					owned_by = ROOT
+				}
+			}
+		}
+		provinces_to_highlight = {
+			area = tunisia_area
+			NOT = {
+				owned_by = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_ALG.15
+			}
+			custom_tooltip = " "
+			maghreb_region = {
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+	#和解法案
+	NYDD_ALG_tolerance = {
+		icon = mission_diplomatic_relation
+		position = 8
+		required_missions = {
+			NYDD_ALG_live_or_die
+		}
+		trigger = {
+			accepted_culture = africa_culture
+			accepted_culture = tunisian
+		}
+		provinces_to_highlight = {
+			OR = {
+				AND = {
+					culture = africa_culture
+					NOT = {
+						ROOT = {
+							accepted_culture = africa_culture
+						}
+					}
+				}
+				AND = {
+					culture = tunisian
+					NOT = {
+						ROOT = {
+							accepted_culture = tunisian
+						}
+					}
+				}
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					has_estate = estate_dhimmi
+				}
+				custom_tooltip = NYDD_ALG_tolerance_tt
+			}
+			add_country_modifier = {
+				name = NYDD_ALG_tolerance_modifier
+				duration = -1
+			}
+			custom_tooltip = NYDD_ALG_tolerance_tt2
+			set_country_flag = NYDD_peace_and_love_edict_allow_flag
+		}
+	}
+	#合纵连横
+	NYDD_ALG_friends = {
+		icon = mission_bridge_the_heresy
+		position = 9
+		required_missions = {
+			NYDD_ALG_tolerance
+			NYDD_ALG_iberia
+		}
+		trigger = {
+			has_dip_advisor_2 = yes
+			calc_true_if = {
+				amount = 2
+				desc = NYDD_ALG_friends_ttt
+				all_country = {
+					NOT = {
+						religion_group = ROOT
+					}
+					has_opinion_modifier = {
+						who = ROOT
+						value = 90
+						modifier = improved_relation
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+			owner = {
+				NOT = {
+					religion_group = ROOT
+				}
+				NOT = {
+					has_opinion_modifier = {
+						who = ROOT
+						value = 90
+						modifier = improved_relation
+					}
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = ORM_BUFF_RELIGIOUS_DIPLOMATS
+			set_country_flag = orm_religious_diplomats_buff_flag
+			custom_tooltip = " "
+			add_country_modifier = {
+				name = NYDD_ALG_friends_modifier
+				duration = -1
+			}
+			if = {
+				limit = {
+					NOT = {
+						religion_group = christian
+					}
+				}
+				custom_tooltip = NYDD_ALG_friends_tt
+			}
+		}
+	}
+}
+NYDD_ALG_mission_5 = {
+	slot = 5
+	generic = no
+	potential = {
+		OR = {
+			tag = ALG
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	#并非仆从
+	NYDD_ALG_not_a_slave = {
+		icon = mission_construct_a_corsair_fleet
+		position = 3
+		required_missions = {
+			NYDD_ALG_encourage
+		}
+		trigger = {
+			OR = {
+				war_with = AFR
+				has_spy_network_in = {
+					who = AFR
+					value = 20
+				}
+			}
+		}
+		provinces_to_highlight = {
+			owned_by = AFR
+		}
+		effect = {
+
+			add_country_modifier = {
+				name = NYDD_ALG_not_a_slave_modifier
+				duration = 7300
+			}
+			add_casus_belli = {
+				type = cb_crusade_pheasants
+				target = AFR
+				months = 240
+			}
+			custom_tooltip = " "
+			# if = {
+			# 	limit = {
+			# 		has_country_modifier = NYDD_ALG_encourage_modifier
+			# 	}
+			# 	remove_country_modifier = NYDD_ALG_encourage_modifier
+			# 	add_country_modifier = {
+			# 		name = NYDD_ALG_not_a_slave_modifier2
+			# 		duration = 3650
+			# 	}
+			# 	custom_tooltip = NYDD_ALG_not_a_slave_tt
+			# }
+			hidden_effect = {
+
+				every_province = {
+					limit = {
+						owned_by = AFR
+					}
+					add_permanent_claim = ROOT
+				}
+				set_variable = {
+					which = alg_win_afr_var
+					value = 0
+				}
+				if = {
+					limit = {
+						NOT = {
+							mission_completed = NYDD_ALG_control
+						}
+					}
+					country_event = {
+						id = DD_ALG.19
+						days = 365
+						random = 365
+					}
+					complete_mission = NYDD_ALG_control
+					complete_mission = NYDD_ALG_model
+					complete_mission = NYDD_ALG_care_tribal
+					complete_mission = NYDD_ALG_dev_possible
+					complete_mission = NYDD_ALG_paid_for_loyaty
+					complete_mission = NYDD_ALG_ally_in_shadow
+					complete_mission = NYDD_ALG_our_land_our_blood
+					complete_mission = NYDD_ALG_no_chaos
+					complete_mission = NYDD_ALG_is_not_my_fault
+				}
+			}
+		}
+	}
+	#玉碎瓦全
+	NYDD_ALG_freedom = {
+		icon = mission_unite_home_region
+		position = 5
+		required_missions = {
+			NYDD_ALG_not_a_slave
+		}
+		trigger = {
+			OR = {
+				war_score_against = {
+					who = AFR
+					value = 50
+				}
+				custom_trigger_tooltip = {
+					tooltip = NYDD_ALG_freedom_ttt
+					check_variable = {
+						alg_win_afr_var = 5
+					}
+				}
+				AND = {
+					is_at_war = no
+					NOT = {
+						exists = AFR
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+			owned_by = AFR
+		}
+		effect = {
+			add_war_exhaustion = -4
+			add_country_modifier = {
+				name = NYDD_ALG_freedom_modifier
+				duration = 3650
+			}
+
+		}
+	}
+	#接触海盗
+	NYDD_ALG_attrat_pirate = {
+		icon = mission_disrupt_portuguese_trade
+		position = 7
+		required_missions = {
+			NYDD_ALG_live_or_die
+		}
+		trigger = {
+			OR = {
+				baleares_area = {
+					type = all
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				ML1 = {
+					has_opinion_modifier = {
+						who = ROOT
+						modifier = sent_gift
+					}
+					has_opinion = {
+						who = ROOT
+						value = 100
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+			area = baleares_area
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_ALG_attrat_pirate_modifier
+				duration = 9125
+			}
+			if = {
+				limit = {
+					ML1 = {
+						ai = yes
+						has_opinion_modifier = {
+							who = ROOT
+							modifier = sent_gift
+						}
+						has_opinion = {
+							who = ROOT
+							value = 100
+						}
+					}
+				}
+				TT_NYDD_complete_by_dip_tt_yes = yes
+				create_subject = {
+					subject_type = vassal
+					subject = ML1
+				}
+			}
+			else = {
+				TT_NYDD_complete_by_dip_tt_no = yes
+				tooltip = {
+					create_subject = {
+						subject_type = vassal
+						subject = ML1
+					}
+				}
+			}
+		}
+	}
+	#稳固天平
+	NYDD_ALG_iberia = {
+		icon = mission_mal_riches_of_trade
+		position = 8
+		required_missions = {
+			NYDD_ALG_attrat_pirate
+		}
+		trigger = {
+			OR = {
+				num_of_owned_provinces_with = {
+					value = 10
+					region = iberia_region
+				}
+				calc_true_if = {
+					amount = 3
+					desc = NYDD_ALG_iberia_ttt
+					all_country = {
+						capital_scope = {
+							region = iberia_region
+						}
+						OR = {
+							alliance_with = ROOT
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+			region = iberia_region
+			NOT = {
+				owned_by = ROOT
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					num_of_owned_provinces_with = {
+						value = 10
+						region = iberia_region
+					}
+				}
+				TT_NYDD_complete_by_conquer_tt_yes = yes
+				iberia_region = {
+					add_permanent_claim = ROOT
+				}
+				add_country_modifier = {
+					name = NYDD_ALG_iberia_modifier
+					duration = -1
+				}
+			}
+			else = {
+				TT_NYDD_complete_by_conquer_tt_no = yes
+				tooltip = {
+					iberia_region = {
+						add_permanent_claim = ROOT
+					}
+					add_country_modifier = {
+						name = NYDD_ALG_iberia_modifier
+						duration = -1
+					}
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						num_of_owned_provinces_with = {
+							value = 10
+							region = iberia_region
+						}
+					}
+					calc_true_if = {
+						amount = 3
+						desc = NYDD_ALG_iberia_ttt
+						all_country = {
+							capital_scope = {
+								region = iberia_region
+							}
+							OR = {
+								alliance_with = ROOT
+								is_subject_of = ROOT
+							}
+						}
+					}
+				}
+				TT_NYDD_complete_by_dip_tt_yes = yes
+				add_country_modifier = {
+					name = NYDD_ALG_iberia_modifier2
+					duration = -1
+				}
+			}
+			else = {
+				TT_NYDD_complete_by_dip_tt_no = yes
+				tooltip = {
+					add_country_modifier = {
+						name = NYDD_ALG_iberia_modifier2
+						duration = -1
+					}
+				}
+			}
+		}
+	}
+}
+
+NYDD_ALG_mission_3_1 = {
+	slot = 3
+	generic = no
+	potential = {
+		OR = {
+			tag = ALG
+		}
+		NOT = {
+			has_country_flag = DD_ALG_mission2_flag
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	#并不遥远的地方
+	NYDD_ALG_not_so_far = {
+		icon = show_piety
+		position = 10
+		required_missions = {
+			NYDD_ALG_ideal_idea
+			NYDD_ALG_friends
+		}
+		trigger = {
+			stability = 3
+			is_at_war = no
+			custom_trigger_tooltip = {
+				tooltip = NYDD_ALG_not_so_far_ttt
+				NOT = {
+					any_owned_province = {
+						unrest = 0
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+			unrest = 0
+			owned_by = ROOT
+		}
+		effect = {
+			if  = {
+				limit = {
+					has_country_flag = DD_ALG_ge_flag
+				}
+				country_event = {
+					id = DD_ALG.26
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_flag = DD_ALG_become_subject_again_flag
+				}
+				country_event = {
+					id = DD_ALG.188
+				}
+			}
+			else = {
+				country_event = {
+					id = DD_ALG.18
+				}
+			}
+
+		}
+	}
+}
+NYDD_ALG_mission_3_2_ne = {
+	slot = 3
+	generic = no
+	potential = {
+		OR = {
+			tag = ALG
+		}
+		has_country_flag = DD_ALG_mission2_flag
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	#凡持剑者…
+	NYDD_ALG_swordmaker = {
+		icon = show_piety
+		position = 10
+		required_missions = {
+			NYDD_ALG_ideal_idea
+			NYDD_ALG_friends
+		}
+		trigger = {
+			always = no
+		}
+		effect = {
+			country_event = {
+				id = DD_ALG.18
+			}
+		}
+	}
+}

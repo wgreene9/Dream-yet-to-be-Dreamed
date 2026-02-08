@@ -1,0 +1,186 @@
+#1
+#河中总观察府
+NYDD_TIM_hezhong_reform = {
+	icon = "chinese_palace"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_TIM_hezhong_reform
+	}
+	modifiers = {
+		global_manpower_modifier = 0.1
+		land_maintenance_modifier = -0.1
+		governing_capacity = 300
+		land_forcelimit_modifier = 0.1
+	}
+	
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#元帅府
+NYDD_yuanshuai_reform = {
+	icon = "chinese_palace"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_yuanshuai_reform
+	}
+	modifiers = {
+		global_manpower_modifier = 0.2
+		land_maintenance_modifier = -0.2
+		land_forcelimit_modifier = 0.2
+		army_tradition = 1
+		leader_land_shock = 1
+		leader_land_fire = 1
+	}
+	custom_attributes = {
+		force_general_leader = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#军镇
+NYDD_junzhen_reform = {
+	icon = "chinese_soldier"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		is_subject_of_type = DD_junzhen_subject
+	}
+	modifiers = {
+		global_manpower_modifier = 0.1
+		land_maintenance_modifier = -0.1
+		land_forcelimit_modifier = 0.1
+	}
+	
+	custom_attributes = {
+		generals_become_rulers = yes
+		force_general_leader = yes
+	}
+	fixed_rank = 1
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#总统府
+NYDD_zongtongfu_reform = {
+	icon = "chinese_palace"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_zongtongfu_reform
+	}
+	modifiers = {
+		global_tax_modifier = 0.1
+		governing_capacity = 100
+		global_autonomy = -0.1
+	}
+	custom_attributes = {
+		has_unify_china_cb = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#行制台
+NYDD_xingzhitai_reform = {
+	icon = "chinese_palace"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_xingzhitai_reform
+	}
+	modifiers = {
+		global_tax_modifier = 0.1
+		governing_capacity = 100
+		global_autonomy = -0.1
+	}
+	custom_attributes = {
+		has_unify_china_cb = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#土司
+NYDD_tusi_reform = {
+	icon = "chinese_palace"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_tusi_reform
+	}
+	modifiers = {
+		global_tax_modifier = 0.1
+		global_autonomy = -0.1
+		num_accepted_cultures = 1
+	}
+	custom_attributes = {
+		has_unify_china_cb = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#藩王
+NYDD_fanwang_reform = {
+	icon = "chinese_palace"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_fanwang_reform
+	}
+	modifiers = {
+		global_tax_modifier = 0.1
+		global_autonomy = -0.1
+		global_manpower_modifier = 0.1
+		land_forcelimit_modifier = 0.1
+	}
+	custom_attributes = {
+		has_unify_china_cb = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#边塞藩王
+NYDD_biansai_reform = {
+	icon = "chinese_palace"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_biansai_reform
+	}
+	modifiers = {
+		fort_maintenance_modifier = -0.25
+		defensiveness = 0.1
+		cavalry_cost = -0.1
+		global_manpower_modifier = 0.1
+		land_forcelimit_modifier = 0.1
+	}
+	custom_attributes = {
+		has_unify_china_cb = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#和宁朝廷
+NYDD_MG0_hening_reform = {
+	icon = "celestial_empire"
+	potential = {
+		has_reform = NYDD_MG0_hening_reform
+	}
+	allow_normal_conversion = no
+	modifiers = {
+		vassal_manpower_bonus = 0.1
+		vassal_forcelimit_bonus = 0.1
+		vassal_income = 0.1
+		reduced_liberty_desire = 25
+		can_fabricate_for_vassals = yes
+		diplomatic_upkeep = 4
+	}
+
+}

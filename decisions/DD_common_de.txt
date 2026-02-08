@@ -1,0 +1,148 @@
+country_decisions = {
+
+	#神秘突厥人的崛起
+	DD_SEL_rise = {
+		potential = {
+			culture = turkish
+			NOT = {
+				has_global_flag = DD_SEL_rise
+			}
+		}
+		major = yes
+		allow = {
+			culture = turkish
+			num_of_owned_provinces_with = {
+				value = 30
+				region = anatolia_region
+				is_core = ROOT
+			}
+		}
+		effect = {
+			set_global_flag = DD_SEL_rise
+			country_event = {
+				id = DD_SEL.1
+			}
+			every_province = {
+				limit = {
+					culture = turkish
+					NOT = {
+						is_core = ROOT
+					}
+				}
+				add_core = ROOT
+			}
+		}
+	}
+	#突厥人迁都
+	DD_SEL_151_capital = {
+		potential = {
+			culture = turkish
+			NOT = {
+				has_country_flag = DD_SEL_151_capital
+			}
+		}
+
+		major = yes
+		allow = {
+			culture = turkish
+			owns = 151
+			is_at_war = no
+		}
+		effect = {
+			set_country_flag = DD_SEL_151_capital
+			country_event = {
+				id = DD_SEL.2
+			}
+		}
+	}
+	#收复诺夫哥罗德
+	DD_ES_recalim_nov = {
+		potential = {
+			culture_group = east_slavic
+			NOT = {
+				has_global_flag = DD_ES_recalim_nov
+			}
+		}
+
+		major = yes
+		provinces_to_highlight = {
+			culture = novagrad_sca
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		allow = {
+			culture_group = east_slavic
+			owns_all_provinces = {
+				culture = novagrad_sca
+			}
+			dip_power_cost = 100
+		}
+		effect = {
+			dip_power_cost = 100
+			custom_tooltip = DD_ES_recalim_nov_tt
+			set_global_flag = DD_ES_recalim_nov
+			add_accepted_culture_or_dip_power = {
+				culture = novgorodian
+				value = 100
+			}
+			custom_tooltip = " "
+			hidden_effect = {
+				DD_culture_integrate_effect = {
+					old = "
+					culture = novagrad_sca
+					"
+					new = novgorodian
+				}
+				every_province = {
+					limit = {
+						culture = novgorodian
+					}
+					change_original_culture = novgorodian
+				}
+			}
+			country_event = {
+				id = DD_RUS.3
+				days = 1
+			}
+		}
+	}
+	#AI用殖民
+	DD_AI_self_govern_colony_force = {
+		major = yes
+		potential = {
+			ai = yes
+			is_subject_of_type = self_governing_colony
+		}
+		allow = {
+			is_subject_of_type = self_governing_colony
+			num_of_colonists = 1
+			NOT = {
+				num_of_colonies = 1
+			}
+			OR = {
+				NOT = {
+					has_country_flag = DD_AI_self_govern_colony_force
+				}
+				had_country_flag = {
+					flag = DD_AI_self_govern_colony_force
+					days = 365
+				}
+			}
+		}
+		effect = {
+			random_owned_province = {
+				random_province = {
+					limit = {
+						range = ROOT
+						colonial_region = capital
+					}
+					create_colony = 1
+				}
+			}
+			set_country_flag = DD_AI_self_govern_colony_force
+			clr_country_flag = DD_AI_self_govern_colony_force
+		}
+	}
+
+}

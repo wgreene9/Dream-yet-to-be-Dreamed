@@ -1,0 +1,515 @@
+namespace = DD_NSE
+
+#1 凋亡的军魂
+country_event = {
+	id = DD_NSE.1
+	title = DD_NSE_1_t
+	desc = DD_NSE_1_d
+	picture = BAD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		tag = NSE
+	}
+	after = {
+		set_country_flag = DD_NSE_had_disater
+	}
+
+	option = {
+		name = DD_NSE_1a
+		custom_tooltip = DD_NSE_1a_tt
+		add_country_modifier = {
+			name = DD_NSE_1a_modifier
+			duration = 3650
+		}
+		hidden_effect = {
+			every_province = {
+				limit = {
+					culture = danish
+				}
+				add_core = DAN
+			}
+		}
+		every_ally = {
+			break_alliance = ROOT
+		}
+		# tooltip = {
+		# 	kill_ruler = yes
+		# }
+		# define_ruler = {
+		# 	dynasty = ROOT
+		# }
+		capital_scope = {
+			area = {
+				limit = {
+					owned_by = ROOT
+				}
+				pretender_rebels = 2
+			}
+		}
+		random_owned_province = {
+			limit = {
+				area = jutland_area
+			}
+			nationalist_rebels = 2
+		}
+		random_owned_province = {
+			limit = {
+				area = denmark_area
+			}
+			nationalist_rebels = 2
+		}
+		SWE = {
+			country_event = {
+				id = DD_NSE.3
+				days = 10
+				random = 10
+			}
+		}
+		DLW = {
+			country_event = {
+				id = DD_NSE.2
+				days = 3
+				random = 4
+			}
+		}
+	}
+
+}
+#2 丹麦法区独立
+country_event = {
+	id = DD_NSE.2
+	title = DD_NSE_2_t
+	desc = DD_NSE_2_d
+	picture = CITY_DEVELOPMENT_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		capital_scope = {
+			OR = {
+				region = british_isles_region
+				region = scandinavia_region
+			}
+		}
+	}
+
+	option = {
+		name = DD_NSE_2a
+		grant_independence = yes
+		capital_scope = {
+			build_to_forcelimit = {
+				infantry = 1
+			}
+		}
+		add_opinion = {
+			who = FROM
+			modifier = vassal_abandoned
+		}
+		FROM = {
+			add_opinion = {
+				who = ROOT
+				modifier = vassal_broke_free
+			}
+		}
+		country_event = {
+			id = DD_NSE.4
+			days = 1
+		}
+	}
+}
+#3 奥丁之怒
+country_event = {
+	id = DD_NSE.3
+	title = DD_NSE_3_t
+	desc = DD_NSE_3_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		capital_scope = {
+			OR = {
+				region = scandinavia_region
+			}
+		}
+	}
+	option = {
+		name = DD_NSE_3a
+		hidden_effect = {
+			capital_scope = {
+				infantry = ROOT
+				infantry = ROOT
+				infantry = ROOT
+				infantry = ROOT
+				infantry = ROOT
+				infantry = ROOT
+				infantry = ROOT
+				infantry = ROOT
+				infantry = ROOT
+			}
+		}
+		add_country_modifier = {
+			name = DD_NSE_3a_modifier
+			duration = 1825
+		}
+		declare_war_with_cb = {
+			casus_belli = cb_crusade_pheasants
+			who = NSE
+		}
+	}
+}
+#4 叛乱
+country_event = {
+	id = DD_NSE.4
+	title = DD_NSE_4_t
+	desc = DD_NSE_4_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		capital_scope = {
+			OR = {
+				region = british_isles_region
+				region = scandinavia_region
+			}
+		}
+	}
+
+	option = {
+		name = DD_NSE_4a
+		random_owned_province = {
+			limit = {
+				culture_group = british
+			}
+			spawn_rebels = {
+				size = 1
+				friend = ENG
+				should_take_capital = yes
+				separatists_target = ENG
+			}
+		}
+		random_owned_province = {
+			limit = {
+				culture_group = british
+			}
+			spawn_rebels = {
+				size = 1
+				friend = ENG
+				should_take_capital = yes
+				separatists_target = ENG
+			}
+		}
+		WLS = {
+			declare_war_with_cb = {
+				casus_belli = cb_independence_war
+				who = ROOT
+			}
+			hidden_effect = {
+				capital_scope = {
+					build_to_forcelimit = {
+						infantry = 1
+					}
+				}
+			}
+		}
+		SCO = {
+			declare_war_with_cb = {
+				casus_belli = cb_independence_war
+				who = ROOT
+			}
+			hidden_effect = {
+				capital_scope = {
+					build_to_forcelimit = {
+						infantry = 1
+					}
+				}
+			}
+		}
+	}
+}
+#5 丹麦独立
+country_event = {
+	id = DD_NSE.5
+	title = DD_NSE_5_t
+	desc = DD_NSE_5_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		all_owned_province = {
+			culture = danish
+			OR = {
+				controlled_by = REB
+				controlled_by = SWE
+			}
+		}
+	}
+	immediate = {
+		hidden_effect = {
+			release = DAN
+			DAN = {
+				NYDD_country_start_effect = yes
+			}
+		}
+	}
+	option = {
+		name = DD_NSE_5a
+		change_tag = NOR
+		add_stability = -1
+	}
+	after = {
+		DAN = {
+			country_event = {
+				id = DD_NSE.6
+				days = 30
+				random = 30
+			}
+		}
+		SHL = {
+			country_event = {
+				id = DD_NSE.6
+				days = 30
+				random = 30
+			}
+		}
+	}
+}
+#6 未来的担忧
+country_event = {
+	id = DD_NSE.6
+	title = DD_NSE_6_t
+	desc = DD_NSE_6_d
+	picture = DIPLOMACY_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NSE_6a
+		event_target:north_fed_leader = {
+			country_event = {
+				id = DD_BRA.2
+				days = 1
+			}
+		}
+	}
+	option = {
+		name = DD_NSE_6b
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+	}
+}
+#7
+country_event = {
+	id = DD_NSE.7
+	title = DD_NSE_7_t
+	desc = DD_NSE_7_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NSE_7a
+
+	}
+}
+#8
+country_event = {
+	id = DD_NSE.8
+	title = DD_NSE_8_t
+	desc = DD_NSE_8_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NSE_8a
+
+	}
+}
+#9
+country_event = {
+	id = DD_NSE.9
+	title = DD_NSE_9_t
+	desc = DD_NSE_9_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NSE_9a
+
+	}
+}
+#10 北海航线
+country_event = {
+	id = DD_NSE.10
+	title = DD_NSE_10_t
+	desc = DD_NSE_10_d
+	picture = SHIP_SAILING_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = DD_NSE_10a
+		custom_tooltip = DD_NSE_10a_tt
+		set_country_flag = DD_NSE_10a
+	}
+}
+#11 最后一别
+country_event = {
+	id = DD_NSE.11
+	title = DD_NSE_11_t
+	desc = DD_NSE_11_d
+	picture = SHIP_SAILING_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = DD_NSE_11a
+		custom_tooltip = DD_NSE_11a_tt
+		every_subject_country = {
+			limit = {
+				OR = {
+					tag = VL1
+					tag = VL2
+					tag = VL3
+				}
+			}
+			grant_independence = yes
+			hidden_effect = {
+				every_owned_province = {
+					add_devastation = 25
+					add_province_triggered_modifier = DD_VLD_death_modifier
+				}
+			}
+		}
+		hidden_effect = {
+			VL1 = {
+				restore_country_color = yes
+			}
+			VL2 = {
+				restore_country_color = yes
+			}
+			VL3 = {
+				restore_country_color = yes
+			}
+		}
+	}
+}
+#12
+country_event = {
+	id = DD_NSE.12
+	title = DD_NSE_12_t
+	desc = DD_NSE_12_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NSE_12a
+
+	}
+}
+#13
+country_event = {
+	id = DD_NSE.13
+	title = DD_NSE_13_t
+	desc = DD_NSE_13_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NSE_13a
+
+	}
+}
+#14
+country_event = {
+	id = DD_NSE.14
+	title = DD_NSE_14_t
+	desc = DD_NSE_14_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NSE_14a
+
+	}
+}
+#15
+country_event = {
+	id = DD_NSE.15
+	title = DD_NSE_15_t
+	desc = DD_NSE_15_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NSE_15a
+
+	}
+}
+#16
+country_event = {
+	id = DD_NSE.16
+	title = DD_NSE_16_t
+	desc = DD_NSE_16_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NSE_16a
+
+	}
+}
+#17
+country_event = {
+	id = DD_NSE.17
+	title = DD_NSE_17_t
+	desc = DD_NSE_17_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NSE_17a
+
+	}
+}
+#18
+country_event = {
+	id = DD_NSE.18
+	title = DD_NSE_18_t
+	desc = DD_NSE_18_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NSE_18a
+
+	}
+}
+#19
+country_event = {
+	id = DD_NSE.19
+	title = DD_NSE_19_t
+	desc = DD_NSE_19_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NSE_19a
+
+	}
+}
+#20
+country_event = {
+	id = DD_NSE.20
+	title = DD_NSE_20_t
+	desc = DD_NSE_20_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NSE_20a
+
+	}
+}

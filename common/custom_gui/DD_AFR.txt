@@ -1,0 +1,60 @@
+custom_button = {
+	name = AFR_plantation_set_button
+	tooltip = AFR_plantation_set_button_tt
+	potential = { 
+		FROM = {
+			has_country_flag = DD_AFR_unlock_plantation_gui
+		}
+		owned_by = FROM
+		NOT = {
+			OR = {
+				has_province_modifier = DD_AFR_plantation_modifier
+				has_province_modifier = DD_AFR_plantation_modifier2
+			}
+		}
+	}
+	trigger = {
+		FROM = {
+			adm_power_cost = 50
+		}
+		superregion = africa_superregion
+		OR = {
+			culture_group = maghrebi
+			NOT = {
+				religion_group = FROM
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = AFR_plantation_set_button_ttt
+			NOT = {
+				OR = {
+					has_province_modifier = DD_AFR_plantation_modifier
+					has_province_modifier = DD_AFR_plantation_modifier2
+				}
+			}
+		}
+	}
+	effect = {
+		custom_tooltip = AFR_plantation_set_button_tt2
+		FROM = {
+			adm_power_cost = 50
+		}
+		if = {
+			limit = {
+				trade_goods = slaves
+			}
+			add_province_modifier = {
+				name = DD_AFR_plantation_modifier2
+				duration = -1
+			}
+		}
+		else = {
+			add_province_modifier = {
+				name = DD_AFR_plantation_modifier
+				duration = -1
+			}
+			custom_tooltip = AFR_plantation_set_button_tt3
+		}
+		custom_tooltip = AFR_plantation_set_button_tt4
+	}
+}

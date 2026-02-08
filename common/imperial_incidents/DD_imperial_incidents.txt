@@ -1,0 +1,115 @@
+#法兰西与帝国
+incident_south_france_leave_empire = {
+    event = DD_HRE.2
+	default_option = 0
+
+	can_stop = {
+		always = no
+	}
+
+	0 = {
+		factor = 1
+	}
+
+	1 = {
+		factor = 1
+	}
+
+}
+#教宗与帝国
+incident_pope_ask_for_elector = {
+    event = DD_HRE.5
+	default_option = 0
+
+	can_stop = {
+		NOT = {
+			exists = PAP
+		}
+	}
+
+	0 = {
+		factor = 1
+		modifier = {
+			factor = 4
+			alliance_with = PAP
+		}
+		modifier = {
+			factor = 0
+			tag = PAP
+		}
+	}
+
+	1 = {
+		factor = 1
+		modifier = {
+			factor = 4
+			OR = {
+				is_rival = PAP
+				is_elector = yes
+			}
+		}
+		modifier = {
+			factor = 100
+			tag = PAP
+		}
+	}
+
+}
+#海因里希法案
+incident_religious_edict = {
+    event = DD_HRE.7
+	default_option = 0
+
+	can_stop = {
+		always = no
+	}
+
+	0 = {
+		factor = 1
+		modifier = {
+			factor = 4
+			OR = {
+				is_rival = PAP
+				is_elector = yes
+			}
+		}
+	}
+
+	1 = {
+		factor = 1
+		modifier = {
+			factor = 2
+			alliance_with = PAP
+		}
+
+	}
+
+}
+#第一修正案
+incident_religious_edict_modify = {
+    event = DD_HRE.9
+	default_option = 0
+
+	can_stop = {
+		always = no
+	}
+
+	0 = {
+		factor = 1
+		modifier = {
+			factor = 100
+			OR = {
+				is_elector = yes
+			}
+		}
+	}
+
+	1 = {
+		factor = 1
+		modifier = {
+			factor = 2
+			alliance_with = emperor
+		}
+	}
+
+}

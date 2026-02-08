@@ -1,0 +1,509 @@
+namespace = DD_TIM
+
+#1 呼罗珊之乱
+country_event = {
+	id = DD_TIM.1
+	title = DD_TIM_1_t
+	desc = DD_TIM_1_d
+	picture = DEATH_OF_HEIR_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = DD_TIM_1a
+		custom_tooltip = " "
+		if = {
+			limit = {
+				exists = TI1
+			}
+			TI1 = {
+				country_event = {
+					id = DD_TIM.2
+					days = 1
+				}
+			}
+		}
+		if = {
+			limit = {
+				exists = TIM
+			}
+			TIM = {
+				country_event = {
+					id = DD_TIM.3
+					days = 1
+				}
+			}
+		}
+	}
+}
+#2 趁虚而入
+country_event = {
+	id = DD_TIM.2
+	title = DD_TIM_2_t
+	desc = DD_TIM_2_d
+	picture = SIEGE_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = DD_TIM_2a
+		trigger = {
+			any_province = {
+				OR = {
+					province_id = 2214
+					province_id = 2236
+				}
+				owned_by = KHO
+			}
+		}
+		every_province = {
+			limit = {
+				OR = {
+					province_id = 2214
+					province_id = 2236
+				}
+				owned_by = KHO
+			}
+			cede_province = ROOT
+			add_territorial_core = ROOT
+		}
+	}
+	option = {
+		name = DD_TIM_2b
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+
+	}
+}
+#3 第二次波斯战争
+country_event = {
+	id = DD_TIM.3
+	title = DD_TIM_3_t
+	desc = DD_TIM_3_d
+	picture = HORDE_ON_HORSEBACK_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+	major = yes
+
+	immediate = {
+		hidden_effect = {
+			persia_superregion = {
+				add_permanent_claim = ROOT
+			}
+			#因为懒，阵营现在都直接预设处理。以后做到再做成拉拢博弈什么的。
+			every_country = {
+				limit = {
+					OR = {
+						tag = YZD
+						tag = KRM
+					}
+					is_subject = no
+				}
+				set_country_flag = join_CHG
+			}
+			every_country = {
+				limit = {
+					OR = {
+						tag = TI3
+
+					}
+					is_subject = no
+				}
+				set_country_flag = join_TIM
+			}
+			if = {
+				limit = {
+					2214 = {
+						owned_by = TI1
+					}
+				}
+				TAB = {
+					set_country_flag = join_TIM
+				}
+				random_list = {
+					3 = {
+						KHO = {
+							set_country_flag = join_CHG
+						}
+					}
+					1 = {
+						KHO = {
+							set_country_flag = join_TIM
+						}
+					}
+				}
+			}
+			else = {
+				TAB = {
+					set_country_flag = join_CHG
+				}
+				random_list = {
+					3 = {
+						KHO = {
+							set_country_flag = join_TIM
+						}
+					}
+					1 = {
+						KHO = {
+							set_country_flag = join_CHG
+						}
+					}
+				}
+			}
+
+			random_list = {
+				2 = {
+					SIS = {
+						set_country_flag = join_CHG
+					}
+				}
+				1 = {
+					SIS = {
+						set_country_flag = join_TIM
+					}
+				}
+			}
+			if = {
+				limit = {
+					AFG = {
+						NOT = {
+							has_ruler_flag = AFG_start_ruler_flag
+						}
+					}
+				}
+				AFG = {
+					set_country_flag = join_TIM
+				}
+			}
+			set_global_flag = 2nd_persia_war_flag
+		}
+	}
+	option = {
+		name = DD_TIM_3a
+		add_country_modifier = {
+			name = DD_TIM_3a_modifier
+			duration = 1825
+		}
+		declare_war_with_cb = {
+			casus_belli = cb_great_conqust_DD
+			who = CHG
+		}
+	}
+	after = {
+		every_country = {
+			limit = {
+				is_subject = no
+			}
+			if = {
+				limit = {
+					has_country_flag = join_CHG
+				}
+				join_all_defensive_wars_of = CHG
+				join_all_offensive_wars_of = CHG
+			}
+			if = {
+				limit = {
+					has_country_flag = join_TIM
+				}
+				join_all_defensive_wars_of = TIM
+				join_all_offensive_wars_of = TIM
+			}
+		}
+	}
+
+}
+
+#以下是黑羊和白羊爆出来，因为没地方放，先放在这里吧。
+#4
+country_event = {
+	id = DD_TIM.4
+	title = DD_TIM_4_t
+	desc = DD_TIM_4_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		any_owned_province = {
+			OR = {
+				area = tabriz_area
+				area = armenia_area
+			}
+		}
+		NOT = {
+			exists = QAR
+		}
+	}
+
+	option = {
+		name = DD_TIM_4a
+		tabriz_area = {
+			limit = {
+				owned_by = ROOT
+			}
+			add_core = QAR
+		}
+		armenia_area = {
+			limit = {
+				owned_by = ROOT
+			}
+			add_core = QAR
+		}
+		release = QAR
+		QAR = {
+			declare_war_with_cb = {
+				casus_belli = cb_independence_war
+				who = ROOT
+			}
+			hidden_effect = {
+				NYDD_country_start_effect = yes
+				NYDD_country_start_effect = yes
+			}
+		}
+	}
+}
+#5
+country_event = {
+	id = DD_TIM.5
+	title = DD_TIM_5_t
+	desc = DD_TIM_5_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		any_owned_province = {
+			OR = {
+				area = al_jazira_area
+				area = shahrizor_area
+			}
+		}
+		NOT = {
+			exists = AKK
+		}
+	}
+
+	option = {
+		name = DD_TIM_5a
+		al_jazira_area = {
+			limit = {
+				owned_by = ROOT
+			}
+			add_core = AKK
+		}
+		shahrizor_area = {
+			limit = {
+				owned_by = ROOT
+			}
+			add_core = AKK
+		}
+		release = AKK
+		AKK = {
+			declare_war_with_cb = {
+				casus_belli = cb_independence_war
+				who = ROOT
+			}
+			hidden_effect = {
+				NYDD_country_start_effect = yes
+				NYDD_country_start_effect = yes
+			}
+		}
+	}
+}
+#6
+country_event = {
+	id = DD_TIM.6
+	title = DD_TIM_6_t
+	desc = DD_TIM_6_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_TIM_6a
+
+	}
+}
+#7
+country_event = {
+	id = DD_TIM.7
+	title = DD_TIM_7_t
+	desc = DD_TIM_7_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_TIM_7a
+
+	}
+}
+#8
+country_event = {
+	id = DD_TIM.8
+	title = DD_TIM_8_t
+	desc = DD_TIM_8_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_TIM_8a
+
+	}
+}
+#9
+country_event = {
+	id = DD_TIM.9
+	title = DD_TIM_9_t
+	desc = DD_TIM_9_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_TIM_9a
+
+	}
+}
+#10
+country_event = {
+	id = DD_TIM.10
+	title = DD_TIM_10_t
+	desc = DD_TIM_10_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_TIM_10a
+
+	}
+}
+#11
+country_event = {
+	id = DD_TIM.11
+	title = DD_TIM_11_t
+	desc = DD_TIM_11_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_TIM_11a
+
+	}
+}
+#12
+country_event = {
+	id = DD_TIM.12
+	title = DD_TIM_12_t
+	desc = DD_TIM_12_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_TIM_12a
+
+	}
+}
+#13
+country_event = {
+	id = DD_TIM.13
+	title = DD_TIM_13_t
+	desc = DD_TIM_13_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_TIM_13a
+
+	}
+}
+#14
+country_event = {
+	id = DD_TIM.14
+	title = DD_TIM_14_t
+	desc = DD_TIM_14_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_TIM_14a
+
+	}
+}
+#15
+country_event = {
+	id = DD_TIM.15
+	title = DD_TIM_15_t
+	desc = DD_TIM_15_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_TIM_15a
+
+	}
+}
+#16
+country_event = {
+	id = DD_TIM.16
+	title = DD_TIM_16_t
+	desc = DD_TIM_16_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_TIM_16a
+
+	}
+}
+#17
+country_event = {
+	id = DD_TIM.17
+	title = DD_TIM_17_t
+	desc = DD_TIM_17_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_TIM_17a
+
+	}
+}
+#18
+country_event = {
+	id = DD_TIM.18
+	title = DD_TIM_18_t
+	desc = DD_TIM_18_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_TIM_18a
+
+	}
+}
+#19
+country_event = {
+	id = DD_TIM.19
+	title = DD_TIM_19_t
+	desc = DD_TIM_19_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_TIM_19a
+
+	}
+}
+#20
+country_event = {
+	id = DD_TIM.20
+	title = DD_TIM_20_t
+	desc = DD_TIM_20_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_TIM_20a
+
+	}
+}

@@ -1,0 +1,223 @@
+on_startup = {
+	#SAN = { country_event = { id = DD_SAN.0 } }
+	SSL = { country_event = { id = DD_LSK.0 } }
+	SSL = { country_event = { id = DD_LSK.41 days = 60 } }
+}
+
+on_monarch_death = {
+	if = {
+		limit = {
+			has_ruler_flag = SSL_Dmitry_flag #开局继承人flag判断 德米特里顺利即位
+		}
+		country_event = { id = DD_LSK.46 }
+	}
+}
+
+on_monthly_pulse = {
+}
+
+on_main_war_won = { # 赢得主要战争获得神圣奉献
+	if = { # ##########mod
+		limit = {
+			root = { has_government_mechanic = LSK_holy_dedication_power_mechanic }
+
+		}
+		root = {
+			add_government_power = {
+				mechanic_type = LSK_holy_dedication_power_mechanic
+				power_type = DD_LSK_holy_dedication_power
+				value = 10
+			}
+		}
+	}
+
+}
+
+on_battle_won_unit = {  #战胜的单位
+
+	if = {  ##########mod added 君主为将领的军队赢得战争获得神圣奉献
+        limit = {
+            unit_owner = {
+				has_government_mechanic = LSK_holy_dedication_power_mechanic
+            }
+            is_ruler_commanding_unit = yes
+        }
+		unit_owner = {
+			add_government_power = {
+				mechanic_type = LSK_holy_dedication_power_mechanic
+				power_type = DD_LSK_holy_dedication_power
+				value = 3
+			}
+		}
+    }
+
+}
+
+on_province_religion_converted = {
+	#塞萨洛尼基奖励
+	if = {
+		limit = {
+			has_province_modifier = LSK_pro_modifier1a
+		}
+		remove_province_modifier = LSK_pro_modifier1a
+		add_province_modifier = {
+			name = LSK_pro_modifier1b
+			duration = -1
+		}
+	}
+
+	#希腊文化组转宗教的奖励
+	if = {
+		limit = {
+			OR = {
+				has_province_modifier = LSK_pro_modifier2a
+				has_province_modifier = LSK_pro_modifier2a_type1
+				has_province_modifier = LSK_pro_modifier2a_type2
+			}
+		}
+		remove_province_modifier = LSK_pro_modifier2a
+		remove_province_modifier = LSK_pro_modifier2a_type1
+		remove_province_modifier = LSK_pro_modifier2a_type2
+		add_province_modifier = {
+			name = LSK_pro_modifier2b
+			duration = -1
+		}
+	}
+}
+
+# province
+# FROM = old owner
+on_province_owner_change = {
+	####
+	if = {
+		limit = {
+			NOT = {
+				OR = {
+					has_province_modifier = LSK_pro_modifier2a
+					has_province_modifier = LSK_pro_modifier2b
+					has_province_modifier = LSK_pro_modifier2a_type1
+					has_province_modifier = LSK_pro_modifier2a_type2
+				}
+			}
+			owner = {
+				has_country_flag = Greek_province_add_buff_effect_flag
+				culture_group = byzantine
+				religion = catholic
+			}
+			NOT = { FROM = { has_country_flag = Greek_province_add_buff_effect_flag } }
+		}
+		#国教省份
+		if = {
+			limit = {
+				religion = catholic
+				culture_group = byzantine
+			}
+			add_province_modifier = {
+				name = LSK_pro_modifier2b
+				duration = -1
+			}
+		}
+
+		#非国教省份 case 1/2/3
+
+		if = {
+			limit = {
+				NOT = { religion = catholic }
+				culture_group = byzantine
+				owner = { has_country_flag = Greek_province_add_buff_effect_flag_update1 } #强制
+			}
+			add_province_modifier = {
+				name = LSK_pro_modifier2a_type1
+				duration = -1
+			}
+		}
+		if = {
+			limit = {
+				NOT = { religion = catholic }
+				culture_group = byzantine
+				owner = { has_country_modifier = LSK_modifier14_b_religion_cov } #容忍
+			}
+			add_province_modifier = {
+				name = LSK_pro_modifier2a_type2
+				duration = -1
+			}
+		}
+
+		if = {
+			limit = {
+				NOT = { religion = catholic }
+				culture_group = byzantine
+				owner = {
+					NOT = {
+						has_country_flag = Greek_province_add_buff_effect_flag_update1
+						has_country_modifier = LSK_modifier14_b_religion_cov
+					}
+				} #初始
+			}
+			add_province_modifier = {
+				name = LSK_pro_modifier2a
+				duration = -1
+			}
+		}
+
+	}
+}
+
+
+on_province_culture_converted = {
+	#天主教省份被转变为希腊文化组时提供奖励
+	if = {
+		limit = {
+			owner = {
+				has_country_flag = Greek_province_add_buff_effect_flag
+				culture_group = byzantine
+			}
+			religion = catholic
+			culture_group = byzantine
+			NOT = {
+				has_province_modifier = LSK_pro_modifier2b
+			}
+		}
+		add_province_modifier = {
+			name = LSK_pro_modifier2b
+			duration = -1
+		}
+	}
+}
+
+
+
+on_province_culture_changed = {
+	#天主教省份被转变为希腊文化组时提供奖励
+	if = {
+		limit = {
+			owner = {
+				has_country_flag = Greek_province_add_buff_effect_flag
+				culture_group = byzantine
+			}
+			religion = catholic
+			culture_group = byzantine
+			NOT = {
+				has_province_modifier = LSK_pro_modifier2b
+			}
+		}
+		add_province_modifier = {
+			name = LSK_pro_modifier2b
+			duration = -1
+		}
+	}
+}
+
+on_battle_won_country = {
+	count_won_battles_and_reward_at_end = {
+		counting_flag = enable_LSK_modifier_89_ex_flag
+		max_value = 30
+		effect = "
+			country_event = {
+				id = DD_LSK.6
+			}
+		"
+	}
+
+
+}

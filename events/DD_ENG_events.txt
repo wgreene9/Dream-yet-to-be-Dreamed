@@ -1,0 +1,145 @@
+namespace = DD_ENG
+
+#1
+country_event = {
+	id = DD_ENG.1
+	title = DD_ENG_1_t
+	desc = DD_ENG_1_d
+	picture = BURGHER_ESTATE_eventPicture
+
+	fire_only_once = yes
+	is_triggered_only = yes
+	trigger = {
+	}
+
+	option = {
+		name = DD_ENG_1a
+		custom_tooltip = DD_ENG_1a_tt
+		every_subject_country = {
+			add_liberty_desire = -50
+		}
+
+	}
+
+}
+#2 英格兰统一英格兰
+country_event = {
+	id = DD_ENG.2
+	title = DD_ENG_2_t
+	desc = DD_ENG_2_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	major = yes
+	fire_only_once = yes
+	is_triggered_only = yes
+
+
+	option = {
+		name = DD_ENG_2a
+		add_prestige_or_monarch_power = {
+			amount = 25
+		}
+	}
+}
+#3 丹麦法区统一英格兰（和解）
+country_event = {
+	id = DD_ENG.3
+	title = DD_ENG_3_t
+	desc = DD_ENG_3_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	major = yes
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		name = DD_ENG_3a
+
+		add_prestige_or_monarch_power = {
+			amount = 25
+		}
+	}
+}
+#4 丹麦法区统一英格兰（拒绝）
+country_event = {
+	id = DD_ENG.4
+	title = DD_ENG_4_t
+	desc = DD_ENG_4_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	major = yes
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	option = {
+		name = DD_ENG_4a
+		override_country_name = DANEZLAND_NAME
+		add_prestige_or_monarch_power = {
+			amount = 25
+		}
+	}
+}
+#5
+country_event = {
+	id = DD_ENG.5
+	title = DD_ENG_5_t
+	desc = DD_ENG_5_d
+	picture = CARIBBEAN_PIRATE_FORT_eventPicture
+
+	major = yes
+	fire_only_once = yes
+	mean_time_to_happen = {
+		days = 30
+	}
+	trigger = {
+		owns = 236
+		NOT = {
+			has_global_flag = goodbye_norse_british_Flag
+		}
+		british_isles_region = {
+			type = all
+			NOT = {
+				owner = {
+					culture_group = scandinavian
+				}
+			}
+		}
+	}
+
+	option = {
+		name = DD_ENG_5a
+		set_global_flag = goodbye_norse_british_Flag
+		custom_tooltip = DD_ENG_5a_tt
+		hidden_effect = {
+			british_isles_region = {
+				if = {
+					limit = {
+						culture = yovik_sca
+					}
+					if = {
+						limit = {
+							has_global_flag = unite_english_culture
+						}
+						change_culture = english
+					}
+					else = {
+						change_culture = northumbria_british
+					}
+				}
+				if = {
+					limit = {
+						culture = island_sca
+					}
+					if = {
+						limit = {
+							area = lowlands_area
+						}
+						change_culture = scottish
+					}
+					else = {
+						change_culture = highland_scottish
+					}
+				}
+			}
+		}
+	}
+}

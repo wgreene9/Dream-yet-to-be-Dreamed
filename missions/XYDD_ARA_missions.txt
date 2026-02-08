@@ -1,0 +1,7673 @@
+DD_ARA_1_branch = {
+	slot = 1
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = { tag = ARA }
+
+	DD_ARA_1_3 = {
+		icon = challenge_spanish_power
+		position = 3
+		required_missions = { DD_ARA_3_2 }
+		provinces_to_highlight = {
+			OR = {
+				province_id = 206
+				province_id = 4554
+				province_id = 4555
+				province_id = 4558
+			}
+		}
+
+		trigger = {
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = DD_ARA_1_3_war.tooltip
+					206 = {
+						controlled_by_ROOT_or_ally_or_subject = yes
+					}
+					4554 = {
+						controlled_by_ROOT_or_ally_or_subject = yes
+					}
+					4555 = {
+						controlled_by_ROOT_or_ally_or_subject = yes
+					}
+					4558 = {
+						controlled_by_ROOT_or_ally_or_subject = yes
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = DD_ARA_1_3_fuyong.tooltip
+					206 = {
+						ARA_ASU_holds = yes
+					}
+					4554 = {
+						ARA_ASU_holds = yes
+					}
+					4555 = {
+						ARA_ASU_holds = yes
+					}
+					4558 = {
+						ARA_ASU_holds = yes
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					AND = {
+						custom_trigger_tooltip = {
+							tooltip = DD_ARA_5_4.tooltip
+							NOT = {
+								has_government_power = {
+									mechanic_type = DD_ARA_fight_ability
+									power_type = DD_ARA_fight_power
+									value = 0
+								}
+							}
+						}
+					}
+				}
+				custom_tooltip = DD_ARA_1_3_war_yes
+				add_war_exhaustion = -1
+				add_country_modifier = {
+					name = DD_ARA_1_3_war_buff
+					duration = 1875
+				}
+				add_government_power = {
+					mechanic_type = DD_ARA_fight_ability
+					power_type = DD_ARA_fight_power
+					value = -10
+				}
+				custom_tooltip = " "
+				custom_tooltip = DD_ARA_1_3_fuyong_no
+				tooltip = {
+					custom_tooltip = DD_ARA_1_3_fuyong.t
+					add_government_power = {
+						mechanic_type = DD_ARA_fight_ability
+						power_type = DD_ARA_fight_power
+						value = 10
+					}
+				}
+			}
+			else = {
+				custom_tooltip = DD_ARA_1_3_war_no
+				tooltip = {
+					add_war_exhaustion = -1
+					custom_tooltip = DD_ARA_1_3_war.t
+					add_country_modifier = {
+						name = DD_ARA_1_3_war_buff
+						duration = 1875
+					}
+					add_government_power = {
+						mechanic_type = DD_ARA_fight_ability
+						power_type = DD_ARA_fight_power
+						value = -10
+					}
+				}
+				custom_tooltip = " "
+				custom_tooltip = DD_ARA_1_3_fuyong_yes
+				custom_tooltip = DD_ARA_1_3_fuyong.t
+				hidden_effect = {
+					206 = {
+						add_province_modifier = {
+							name = DD_ARA_1_3_buff
+							duration = -1
+						}
+					}
+					4554 = {
+						add_province_modifier = {
+							name = DD_ARA_1_3_buff
+							duration = -1
+						}
+					}
+					4555 = {
+						add_province_modifier = {
+							name = DD_ARA_1_3_buff
+							duration = -1
+						}
+					}
+					4558 = {
+						add_province_modifier = {
+							name = DD_ARA_1_3_buff
+							duration = -1
+						}
+					}
+				}
+				add_government_power = {
+					mechanic_type = DD_ARA_fight_ability
+					power_type = DD_ARA_fight_power
+					value = 10
+				}
+			}
+		}
+	}
+
+	DD_ARA_1_5 = {
+		icon = mission_hundred_years_war
+		position = 5
+		required_missions = { DD_ARA_3_4 }
+		provinces_to_highlight = {
+			OR = {
+				province_id = 1747
+				province_id = 218
+				province_id = 4150
+				province_id = 4787
+				province_id = 227
+				province_id = 229
+				province_id = 230
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			OR = {
+				war_score_against = {
+					who = BDH
+					value = 90
+				}
+				AND = {
+					is_at_war = no
+					custom_trigger_tooltip = {
+						tooltip = DD_ARA_1_5_fuyong.tooltip
+						1747 = {
+							country_or_non_sovereign_subject_holds = ROOT
+						}
+						218 = {
+							country_or_non_sovereign_subject_holds = ROOT
+						}
+						4150 = {
+							country_or_non_sovereign_subject_holds = ROOT
+						}
+						4787 = {
+							country_or_non_sovereign_subject_holds = ROOT
+						}
+						227 = {
+							country_or_non_sovereign_subject_holds = ROOT
+						}
+						229 = {
+							country_or_non_sovereign_subject_holds = ROOT
+						}
+						230 = {
+							country_or_non_sovereign_subject_holds = ROOT
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					war_score_against = {
+						who = BDH
+						value = 90
+					}
+				}
+				custom_tooltip = DD_ARA_1_5_war_yes
+				country_event_with_insight = {
+					id = DD_ARA.20
+					insight_tooltip = DD_ARA.20_shijianqianzhanwenben
+				}
+				custom_tooltip = " "
+				custom_tooltip = DD_ARA_1_5_fuyong_no
+				tooltip = {
+					add_yearly_manpower = 1
+					add_country_modifier = {
+						name = DD_ARA_1_5_buff
+						duration = 3650
+					}
+					add_government_power = {
+						mechanic_type = DD_ARA_fight_ability
+						power_type = DD_ARA_fight_power
+						value = -10
+					}
+				}
+			}
+			else = {
+				custom_tooltip = DD_ARA_1_5_war_no
+				tooltip = {
+					country_event_with_insight = {
+						id = DD_ARA.20
+						insight_tooltip = DD_ARA.20_shijianqianzhanwenben
+					}
+				}
+				custom_tooltip = " "
+				custom_tooltip = DD_ARA_1_5_fuyong_yes
+				add_yearly_manpower = 1
+					add_country_modifier = {
+						name = DD_ARA_1_5_buff
+						duration = 3650
+				}
+				add_government_power = {
+					mechanic_type = DD_ARA_fight_ability
+					power_type = DD_ARA_fight_power
+					value = -10
+				}
+			}
+		}
+	}
+
+	DD_ARA_1_7 = {
+		icon = prosperity_for_all
+		position = 7
+		provinces_to_highlight = {
+			OR = {
+				AND = {
+					region = iberia_region
+					owned_by = ROOT
+					devastation = 1
+				}
+				AND = {
+					area = catalonia_area
+					NOT = {
+						num_of_times_improved_by_owner = 5
+					}
+				}
+			}
+		}
+
+		trigger = {
+			OR = {
+				has_country_flag = DD_ARA_farmer_disaster_over_flag
+				AND = {
+					NOT = {
+						has_disaster = DD_ARA_farmer_disaster
+					}
+					custom_trigger_tooltip = {
+						tooltip = DD_ARA_1_7_ttt
+						iberia_region = {
+							type = all
+							OR = {
+								NOT = {
+									devastation = 1
+								}
+								NOT = {
+									owned_by = ROOT
+								}
+							}
+						}
+					}
+					# custom_trigger_tooltip = {
+					# 	tooltip = DD_ARA_1_7.tooltip
+					# 	197 = {
+					# 		num_of_times_improved_by_owner = 5
+					# 	}
+					# 	212 = {
+					# 		num_of_times_improved_by_owner = 5
+					# 	}
+					# 	2987 = {
+					# 		num_of_times_improved_by_owner = 5
+					# 	}
+					# 	213 = {
+					# 		num_of_times_improved_by_owner = 5
+					# 	}
+					# 	2988 = {
+					# 		num_of_times_improved_by_owner = 5
+					# 	}
+					# }
+					catalonia_area = {
+						type = all
+						owned_by = ROOT
+						num_of_times_improved_by_owner = 5
+					}
+					NOT = {
+						inflation = 2
+					}
+				}
+			}
+		}
+
+		effect = {
+			remove_country_modifier = DD_ARA.27.a_buff
+			remove_country_modifier = DD_ARA.27.b_buff
+			if = {
+				limit = {
+					NOT = {
+						has_country_flag = DD_ARA_farmer_disaster_over_flag
+					}
+					NOT = {
+						has_disaster = DD_ARA_farmer_disaster
+					}
+				}
+				custom_tooltip = DD_ARA_1_7_nozainan_yes
+				iberia_region = {
+					limit = {
+						owned_by = ROOT
+					}
+					add_province_modifier = {
+						name = DD_ARA_1_7_buff
+						duration = 18250
+					}
+				}
+				set_country_flag = DD_ARA_farmer_disaster_over_flag
+				custom_tooltip = DD_ARA_1_7.t
+				custom_tooltip = DD_ARA_1_7_zainan_no
+				tooltip = {
+					add_country_modifier = {
+						name = DD_ARA_1_7_buff.ex
+						duration = 18250
+					}
+				}
+			}
+			else = {
+				custom_tooltip = DD_ARA_1_7_nozainan_no
+				tooltip = {
+					iberia_region = {
+						limit = {
+							owned_by = ROOT
+						}
+						add_province_modifier = {
+							name = DD_ARA_1_7_buff
+							duration = 18250
+						}
+					}
+					set_country_flag = DD_ARA_farmer_disaster_over_flag
+					custom_tooltip = DD_ARA_1_7.t
+				}
+				custom_tooltip = DD_ARA_1_7_zainan_yes
+				add_country_modifier = {
+					name = DD_ARA_1_7_buff.ex
+					duration = 18250
+				}
+			}
+		}
+	}
+}
+DD_ARA_2_branch = {
+	slot = 2
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = { tag = ARA }
+
+	DD_ARA_2_3 = {
+		icon = spa_tercios_system
+		position = 3
+		required_missions = { DD_ARA_3_2 }
+		provinces_to_highlight = {
+			OR = {
+				province_id = 208
+				province_id = 4553
+				province_id = 232
+				province_id = 216
+				province_id = 228
+				province_id = 4788
+				province_id = 231
+				province_id = 4556
+				province_id = 1851
+			}
+		}
+
+		trigger = {
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = DD_ARA_2_3_war.tooltip
+					208 = {
+						controlled_by_ROOT_or_ally_or_subject = yes
+					}
+					4553 = {
+						controlled_by_ROOT_or_ally_or_subject = yes
+					}
+					232 = {
+						controlled_by_ROOT_or_ally_or_subject = yes
+					}
+					216 = {
+						controlled_by_ROOT_or_ally_or_subject = yes
+					}
+					228 = {
+						controlled_by_ROOT_or_ally_or_subject = yes
+					}
+					4788 = {
+						controlled_by_ROOT_or_ally_or_subject = yes
+					}
+					231 = {
+						controlled_by_ROOT_or_ally_or_subject = yes
+					}
+					4556 = {
+						controlled_by_ROOT_or_ally_or_subject = yes
+					}
+					1851 = {
+						controlled_by_ROOT_or_ally_or_subject = yes
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = DD_ARA_2_3_fuyong.tooltip
+					208 = {
+						ARA_ASU_holds = yes
+					}
+					4553 = {
+						ARA_ASU_holds = yes
+					}
+					232 = {
+						ARA_ASU_holds = yes
+					}
+					216 = {
+						ARA_ASU_holds = yes
+					}
+					228 = {
+						ARA_ASU_holds = yes
+					}
+					4788 = {
+						ARA_ASU_holds = yes
+					}
+					4556 = {
+						ARA_ASU_holds = yes
+					}
+					1851 = {
+						ARA_ASU_holds = yes
+					}
+					231 = {
+						ARA_ASU_holds = yes
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					custom_trigger_tooltip = {
+						tooltip = DD_ARA_5_4.tooltip
+						NOT = {
+							has_government_power = {
+								mechanic_type = DD_ARA_fight_ability
+								power_type = DD_ARA_fight_power
+								value = 0
+							}
+						}
+					}
+				}
+				custom_tooltip = DD_ARA_2_3_war_yes
+				add_war_exhaustion = -1
+				add_country_modifier = {
+					name = DD_ARA_2_3_war_buff
+					duration = 1875
+				}
+				add_government_power = {
+					mechanic_type = DD_ARA_fight_ability
+					power_type = DD_ARA_fight_power
+					value = -10
+				}
+				custom_tooltip = " "
+				custom_tooltip = DD_ARA_2_3_fuyong_no
+				tooltip = {
+					custom_tooltip = DD_ARA_2_3_fuyong.t
+
+					add_government_power = {
+						mechanic_type = DD_ARA_fight_ability
+						power_type = DD_ARA_fight_power
+						value = 5
+					}
+				}
+			}
+			else = {
+				custom_tooltip = DD_ARA_2_3_war_no
+				tooltip = {
+					add_war_exhaustion = -1
+					add_country_modifier = {
+						name = DD_ARA_2_3_war_buff
+						duration = 1875
+					}
+					add_government_power = {
+						mechanic_type = DD_ARA_fight_ability
+						power_type = DD_ARA_fight_power
+						value = -10
+					}
+				}
+				custom_tooltip = " "
+				custom_tooltip = DD_ARA_2_3_fuyong_yes
+				custom_tooltip = DD_ARA_2_3_fuyong.t
+				hidden_effect = {
+					208 = {
+						add_province_modifier = {
+							name = DD_ARA_2_3_buff
+							duration = -1
+						}
+					}
+					4553 = {
+						add_province_modifier= {
+							name = DD_ARA_2_3_buff
+							duration = -1
+						}
+					}
+					232 = {
+						add_province_modifier = {
+							name = DD_ARA_2_3_buff
+							duration = -1
+						}
+					}
+					216 = {
+						add_province_modifier = {
+							name = DD_ARA_2_3_buff
+							duration = -1
+						}
+					}
+					228 = {
+						add_province_modifier = {
+							name = DD_ARA_2_3_buff
+							duration = -1
+						}
+					}
+					4788 = {
+						add_province_modifier = {
+							name = DD_ARA_2_3_buff
+							duration = -1
+						}
+					}
+					231 = {
+						add_province_modifier = {
+							name = DD_ARA_2_3_buff
+							duration = -1
+						}
+					}
+					4556 = {
+						add_province_modifier = {
+							name = DD_ARA_2_3_buff
+							duration = -1
+						}
+					}
+					1851 = {
+						add_province_modifier = {
+							name = DD_ARA_2_3_buff
+							duration = -1
+						}
+					}
+				}
+				add_government_power = {
+					mechanic_type = DD_ARA_fight_ability
+					power_type = DD_ARA_fight_power
+					value = 10
+				}
+			}
+		}
+	}
+
+	DD_ARA_2_5 = {
+		icon = mission_the_hakkapeliitta
+		position = 5
+		required_missions = { DD_ARA_3_4 }
+		provinces_to_highlight = {
+			OR = {
+				province_id = 2754
+				province_id = 225
+				province_id = 224
+				province_id = 4548
+				province_id = 1749
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			OR = {
+				war_score_against = {
+					who = SEW
+					value = 90
+				}
+				AND = {
+					is_at_war = no
+					custom_trigger_tooltip = {
+						tooltip = DD_ARA_2_5_fuyong.tooltip
+						2754 = {
+							country_or_non_sovereign_subject_holds = ROOT
+						}
+						225 = {
+							country_or_non_sovereign_subject_holds = ROOT
+						}
+						224 = {
+							country_or_non_sovereign_subject_holds = ROOT
+						}
+						4548 = {
+							country_or_non_sovereign_subject_holds = ROOT
+						}
+						1749 = {
+							country_or_non_sovereign_subject_holds = ROOT
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					war_score_against = {
+						who = SEW
+						value = 90
+					}
+				}
+				custom_tooltip = DD_ARA_2_5_war_yes
+				country_event_with_insight = {
+					id = DD_ARA.21
+					insight_tooltip = DD_ARA.21_shijianqianzhanwenben
+				}
+				custom_tooltip = " "
+				custom_tooltip = DD_ARA_2_5_fuyong_no
+				tooltip = {
+					add_yearly_manpower = 1
+					add_country_modifier = {
+						name = DD_ARA_2_5_buff
+						duration = 3650
+					}
+					add_government_power = {
+						mechanic_type = DD_ARA_fight_ability
+						power_type = DD_ARA_fight_power
+						value = -10
+					}
+				}
+			}
+			else = {
+				custom_tooltip = DD_ARA_2_5_war_no
+				tooltip = {
+					country_event_with_insight = {
+						id = DD_ARA.21
+						insight_tooltip = DD_ARA.21_shijianqianzhanwenben
+					}
+				}
+				custom_tooltip = " "
+				custom_tooltip = DD_ARA_2_5_fuyong_yes
+				add_yearly_manpower = 1
+					add_country_modifier = {
+						name = DD_ARA_2_5_buff
+						duration = 3650
+				}
+				add_government_power = {
+					mechanic_type = DD_ARA_fight_ability
+					power_type = DD_ARA_fight_power
+					value = -10
+				}
+			}
+		}
+	}
+
+	DD_ARA_2_7 = {
+		icon = mission_restore_caliphate_of_cordoba
+		position = 7
+		required_missions = { DD_ARA_3_6 }
+		provinces_to_highlight = {  }
+
+		trigger = {
+			OR = {
+				has_country_flag = DD_ARA_muslim_disaster_over_flag
+				AND = {
+					NOT = {
+						has_disaster = DD_ARA_muslim_disaster
+					}
+					religious_unity = 0.7
+
+					custom_trigger_tooltip = {
+						tooltip = DD_ARA_2_7.tooltip
+						all_subject_country = {
+							OR = {
+								religion = ROOT
+								NOT = {
+									capital_scope = {
+										region = iberia_region
+									}
+								}
+								NOT = {
+									liberty_desire = 10
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			remove_country_modifier = DD_ARA.28.a_buff
+			remove_country_modifier = DD_ARA.28.b_buff
+			if = {
+				limit = {
+					NOT = {
+						has_country_flag = DD_ARA_muslim_disaster_over_flag
+					}
+					NOT = {
+						has_disaster = DD_ARA_muslim_disaster
+					}
+				}
+				custom_tooltip = DD_ARA_2_7_nozainan_yes
+				iberia_region = {
+					limit = {
+						owned_by = ROOT
+					}
+					add_province_modifier = {
+						name = DD_ARA_2_7_buff
+						duration = 18250
+					}
+				}
+				set_country_flag = DD_ARA_muslim_disaster_over_flag
+				custom_tooltip = DD_ARA_2_7.t
+				custom_tooltip = DD_ARA_2_7_zainan_no
+				tooltip = {
+					add_country_modifier = {
+						name = DD_ARA_2_7_buff.ex
+						duration = 18250
+					}
+				}
+			}
+			else = {
+				custom_tooltip = DD_ARA_2_7_nozainan_no
+				tooltip = {
+					iberia_region = {
+						limit = {
+							owned_by = ROOT
+						}
+						add_province_modifier = {
+							name = DD_ARA_2_7_buff
+							duration = 18250
+						}
+					}
+					set_country_flag = DD_ARA_muslim_disaster_over_flag
+					custom_tooltip = DD_ARA_2_7.t
+				}
+				custom_tooltip = DD_ARA_2_7_zainan_yes
+				add_country_modifier = {
+					name = DD_ARA_2_7_buff.ex
+					duration = 18250
+				}
+			}
+		}
+	}
+}
+DD_ARA_3_branch = {
+	slot = 3
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = { tag = ARA }
+
+	DD_ARA_3_1 = {
+		icon = reissue_the_mining_code
+		position = 1
+		provinces_to_highlight = {  }
+
+		trigger = {
+			is_year = 1445
+		}
+
+		effect = {
+			country_event_with_insight = {
+                id = DD_ARA.2
+                insight_tooltip = DD_ARA.2_shijianqianzhanwenben
+            }
+		}
+	}
+
+	DD_ARA_3_2 = {
+		icon = mission_war_for_the_crown
+		position = 2
+		required_missions = { DD_ARA_3_1 }
+		provinces_to_highlight = {
+			owned_by = ASU
+		}
+
+		trigger = {
+			OR = {
+				manpower_percentage = 0.6
+				army_size_percentage = 0.9
+			}
+		}
+
+		effect = {
+			custom_tooltip = DD_ARA.3.ex.t
+			custom_tooltip = DD_ARA_3_2.t
+			set_country_flag = DD_ARA.3.c3.flag
+			country_event_with_insight = {
+                id = DD_ARA.3
+                insight_tooltip = DD_ARA.3_shijianqianzhanwenben
+            }
+
+			hidden_effect = {
+				iberia_region = {
+					limit = {
+						NOT = { is_permanent_claim = ROOT }
+						NOT = { is_core = ROOT }
+						is_core = ASU
+					}
+					add_permanent_claim = ROOT
+				}
+				country_event = {
+					id = DD_ARA.27
+					days = 365
+					random = 365
+				}
+				country_event = {
+					id = DD_ARA.28
+					days = 365
+					random = 365
+				}
+				country_event = {
+					id = DD_ARA.29
+					days = 365
+					random = 365
+				}
+			}
+		}
+	}
+
+	DD_ARA_3_3 = {
+		icon = league_of_the_public_weal
+		position = 3
+		required_missions = { DD_ARA_3_2 }
+		provinces_to_highlight = {
+			OR = {
+				province_id = 2751
+				province_id = 2755
+				province_id = 4789
+				province_id = 217
+				province_id = 219
+				province_id = 4551
+			}
+		}
+
+		trigger = {
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = DD_ARA_3_3_war.tooltip
+					2751 = {
+						controlled_by_ROOT_or_ally_or_subject = yes
+					}
+					2755 = {
+						controlled_by_ROOT_or_ally_or_subject = yes
+					}
+					4789 = {
+						controlled_by_ROOT_or_ally_or_subject = yes
+					}
+					217 = {
+						controlled_by_ROOT_or_ally_or_subject = yes
+					}
+					219 = {
+						controlled_by_ROOT_or_ally_or_subject = yes
+					}
+					4551 = {
+						controlled_by_ROOT_or_ally_or_subject = yes
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = DD_ARA_3_3_fuyong.tooltip
+					2751 = {
+						ARA_ASU_holds = yes
+					}
+					2755 = {
+						ARA_ASU_holds = yes
+					}
+					4789 = {
+						ARA_ASU_holds = yes
+					}
+					217 = {
+						ARA_ASU_holds = yes
+					}
+					219 = {
+						ARA_ASU_holds = yes
+					}
+					4551 = {
+						ARA_ASU_holds = yes
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_government_power = {
+							mechanic_type = DD_ARA_fight_ability
+							power_type = DD_ARA_fight_power
+							value = 0
+						}
+					}
+				}
+				custom_tooltip = DD_ARA_3_3_war_yes
+				add_war_exhaustion = -1
+				add_country_modifier = {
+					name = DD_ARA_3_3_war_buff
+					duration = 1875
+				}
+
+				add_government_power = {
+					mechanic_type = DD_ARA_fight_ability
+					power_type = DD_ARA_fight_power
+					value = -10
+				}
+				custom_tooltip = " "
+				custom_tooltip = DD_ARA_3_3_fuyong_no
+				tooltip = {
+					219 = {
+						add_or_upgrade_tax_building = yes
+					}
+					custom_tooltip = DD_ARA_3_3_fuyong.t
+					hidden_effect = {
+						2751 = {
+							add_province_modifier = {
+								name = DD_ARA_3_3_buff
+								duration = -1
+							}
+						}
+						2755 = {
+							add_province_modifier = {
+								name = DD_ARA_3_3_buff
+								duration = -1
+							}
+						}
+						4789 = {
+							add_province_modifier = {
+								name = DD_ARA_3_3_buff
+								duration = -1
+							}
+						}
+						217 = {
+							add_province_modifier = {
+								name = DD_ARA_3_3_buff
+								duration = -1
+							}
+						}
+						219 = {
+							add_province_modifier = {
+								name = DD_ARA_3_3_buff
+								duration = -1
+							}
+						}
+						4551 = {
+							add_province_modifier = {
+								name = DD_ARA_3_3_buff
+								duration = -1
+							}
+						}
+					}
+					add_government_power = {
+						mechanic_type = DD_ARA_fight_ability
+						power_type = DD_ARA_fight_power
+						value = 10
+					}
+				}
+			}
+			else = {
+				custom_tooltip = DD_ARA_3_3_war_no
+				tooltip = {
+					add_war_exhaustion = -1
+					add_country_modifier = {
+						name = DD_ARA_3_3_war_buff
+						duration = 1875
+					}
+
+					add_government_power = {
+						mechanic_type = DD_ARA_fight_ability
+						power_type = DD_ARA_fight_power
+						value = -10
+					}
+				}
+				custom_tooltip = DD_ARA_3_3_fuyong_yes
+				219 = {
+					add_or_upgrade_tax_building = yes
+				}
+				custom_tooltip = DD_ARA_3_3_fuyong.t
+				hidden_effect = {
+					2751 = {
+						add_province_modifier = {
+							name = DD_ARA_3_3_buff
+							duration = -1
+						}
+					}
+					2755 = {
+						add_province_modifier = {
+							name = DD_ARA_3_3_buff
+							duration = -1
+						}
+					}
+					4789 = {
+						add_province_modifier = {
+							name = DD_ARA_3_3_buff
+							duration = -1
+						}
+					}
+					217 = {
+						add_province_modifier = {
+							name = DD_ARA_3_3_buff
+							duration = -1
+						}
+					}
+					219 = {
+						add_province_modifier = {
+							name = DD_ARA_3_3_buff
+							duration = -1
+						}
+					}
+					4551 = {
+						add_province_modifier = {
+							name = DD_ARA_3_3_buff
+							duration = -1
+						}
+					}
+				}
+				add_government_power = {
+					mechanic_type = DD_ARA_fight_ability
+					power_type = DD_ARA_fight_power
+					value = 10
+				}
+			}
+		}
+	}
+
+	DD_ARA_3_4 = {
+		icon = knights_of_the_new_world
+		position = 4
+		required_missions = {
+			DD_ARA_3_3
+			DD_ARA_2_3
+			DD_ARA_1_3
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 1745
+				province_id = 1746
+				province_id = 4552
+				province_id = 207
+				province_id = 215
+				province_id = 2751
+				province_id = 2755
+				province_id = 4789
+				province_id = 217
+				province_id = 219
+				province_id = 4551
+				province_id = 208
+				province_id = 4553
+				province_id = 232
+				province_id = 216
+				province_id = 228
+				province_id = 4788
+				province_id = 206
+				province_id = 4554
+				province_id = 4555
+				province_id = 4558
+				province_id = 231
+				province_id = 4556
+				province_id = 1851
+			}
+			NOT = {
+				ARA_ASU_holds = yes
+			}
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DD_ARA_3_4.tooltip
+				1745 = {
+					ARA_ASU_holds = yes
+				}
+				1746 = {
+					ARA_ASU_holds = yes
+				}
+				4552 = {
+					ARA_ASU_holds = yes
+				}
+				207 = {
+					ARA_ASU_holds = yes
+				}
+				215 = {
+					ARA_ASU_holds = yes
+				}
+				2751 = {
+					ARA_ASU_holds = yes
+				}
+				2755 = {
+					ARA_ASU_holds = yes
+				}
+				4789 = {
+					ARA_ASU_holds = yes
+				}
+				217 = {
+					ARA_ASU_holds = yes
+				}
+				219 = {
+					ARA_ASU_holds = yes
+				}
+				4551 = {
+					ARA_ASU_holds = yes
+				}
+				208 = {
+					ARA_ASU_holds = yes
+				}
+				4553 = {
+					ARA_ASU_holds = yes
+				}
+				232 = {
+					ARA_ASU_holds = yes
+				}
+				216 = {
+					ARA_ASU_holds = yes
+				}
+				228 = {
+					ARA_ASU_holds = yes
+				}
+				4788 = {
+					ARA_ASU_holds = yes
+				}
+				206 = {
+					ARA_ASU_holds = yes
+				}
+				4554 = {
+					ARA_ASU_holds = yes
+				}
+				4555 = {
+					ARA_ASU_holds = yes
+				}
+				4558 = {
+					ARA_ASU_holds = yes
+				}
+				231 = {
+					ARA_ASU_holds = yes
+				}
+				4556 = {
+					ARA_ASU_holds = yes
+				}
+				1851 = {
+					ARA_ASU_holds = yes
+				}
+			}
+		}
+
+		effect = {
+
+			custom_tooltip = DD_ARA_3_4.t3
+			set_country_flag = enable_estate_knight
+			custom_tooltip = DD_ARA_3_4.t
+			hidden_effect = {
+				1745 = {
+					add_province_modifier = {
+						name = DD_ARA_3_4_buff
+						duration = -1
+					}
+				}
+				1746 = {
+					add_province_modifier = {
+						name = DD_ARA_3_4_buff
+						duration = -1
+					}
+				}
+				4552 = {
+					add_province_modifier = {
+						name = DD_ARA_3_4_buff
+						duration = -1
+					}
+				}
+				207 = {
+					add_province_modifier = {
+						name = DD_ARA_3_4_buff
+						duration = -1
+					}
+				}
+				215 = {
+					add_province_modifier = {
+						name = DD_ARA_3_4_buff
+						duration = -1
+					}
+				}
+			}
+			custom_tooltip = DD_ARA_3_4.t1
+			hidden_effect = {
+				if = {
+					limit = {
+						has_government_power = {
+							mechanic_type = DD_ARA_fight_ability
+							power_type = DD_ARA_fight_power
+							value = 0
+						}
+					}
+					add_country_modifier = {
+						name = DD_ARA_3_4_alagong_buff
+						duration = 3650
+					}
+				}
+			}
+			custom_tooltip = DD_ARA_3_4.t2
+			hidden_effect = {
+				if = {
+					limit = {
+						NOT = {
+							has_government_power = {
+								mechanic_type = DD_ARA_fight_ability
+								power_type = DD_ARA_fight_power
+								value = 0
+							}
+						}
+					}
+					add_country_modifier = {
+						name = DD_ARA_3_4_falanxi_buff
+						duration = 3650
+					}
+				}
+			}
+			country_event_with_insight = {
+				id = DD_ARA.7
+				insight_tooltip = DD_ARA.7_shijianqianzhanwenben
+			}
+			custom_tooltip = " "
+			custom_tooltip = DD_ARA_3_4.t4
+			hidden_effect = {
+				if = {
+					limit = {
+						OR = {
+							has_country_flag = DD_ARA.3.a_1_ex_decision_flag
+							has_country_flag = DD_ARA.3.a_2_ex_decision_flag
+						}
+					}
+					ROOT = {
+						add_historical_friend = ASU
+						create_union = ASU
+						country_event = {
+							id = DD_ARA.31
+							days = 7300
+						}
+					}
+					ASU = {
+						add_historical_friend = ROOT
+						add_country_modifier = {
+							name = DD_ARA_3_4.t4_buff
+							duration = -1
+						}
+					}
+				}
+			}
+		}
+	}
+
+	DD_ARA_3_5 = {
+		icon = mission_thirty_years_war
+		position = 5
+		required_missions = { DD_ARA_3_4 }
+		provinces_to_highlight = {
+			OR = {
+				province_id = 4547
+				province_id = 221
+				province_id = 1748
+				province_id = 222
+				province_id = 223
+				province_id = 4546
+				province_id = 226
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			OR = {
+				war_score_against = {
+					who = GRA
+					value = 90
+				}
+				AND = {
+					is_at_war = no
+					custom_trigger_tooltip = {
+						tooltip = DD_ARA_3_5_fuyong.tooltip
+						4547 = {
+							country_or_non_sovereign_subject_holds = ROOT
+						}
+						221 = {
+							country_or_non_sovereign_subject_holds = ROOT
+						}
+						1748 = {
+							country_or_non_sovereign_subject_holds = ROOT
+						}
+						222 = {
+							country_or_non_sovereign_subject_holds = ROOT
+						}
+						223 = {
+							country_or_non_sovereign_subject_holds = ROOT
+						}
+						4546 = {
+							country_or_non_sovereign_subject_holds = ROOT
+						}
+						226 = {
+							country_or_non_sovereign_subject_holds = ROOT
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					war_score_against = {
+						who = GRA
+						value = 90
+					}
+				}
+				custom_tooltip = DD_ARA_3_5_war_yes
+				country_event_with_insight = {
+					id = DD_ARA.22
+					insight_tooltip = DD_ARA.22_shijianqianzhanwenben
+				}
+				custom_tooltip = " "
+				custom_tooltip = DD_ARA_3_5_fuyong_no
+				tooltip = {
+					add_yearly_manpower = 1
+					add_country_modifier = {
+						name = DD_ARA_3_5_buff
+						duration = 3650
+					}
+					add_government_power = {
+						mechanic_type = DD_ARA_fight_ability
+						power_type = DD_ARA_fight_power
+						value = -5
+					}
+				}
+			}
+			else = {
+				custom_tooltip = DD_ARA_3_5_war_no
+				tooltip = {
+					country_event_with_insight = {
+						id = DD_ARA.22
+						insight_tooltip = DD_ARA.22_shijianqianzhanwenben
+					}
+				}
+				custom_tooltip = " "
+				custom_tooltip = DD_ARA_3_5_fuyong_yes
+				add_yearly_manpower = 1
+				add_country_modifier = {
+					name = DD_ARA_3_5_buff
+					duration = 3650
+				}
+				add_government_power = {
+					mechanic_type = DD_ARA_fight_ability
+					power_type = DD_ARA_fight_power
+					value = -5
+				}
+			}
+		}
+	}
+
+	DD_ARA_3_6 = {
+		icon = spread_piety
+		position = 6
+		required_missions = {
+			DD_ARA_1_5
+			DD_ARA_2_5
+			DD_ARA_3_5
+		}
+		provinces_to_highlight = {
+			region = iberia_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			iberia_region = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			set_country_flag = enable_estate_muslim
+			custom_tooltip = DD_ARA_3_6.t1
+			custom_tooltip = DD_ARA_3_6.t2
+			hidden_effect = {
+				if = {
+					limit = {
+						has_government_power = {
+							mechanic_type = DD_ARA_fight_ability
+							power_type = DD_ARA_fight_power
+							value = 0
+						}
+					}
+					add_country_modifier = {
+						name = DD_ARA_3_6_alagong_buff
+						duration = 3650
+					}
+				}
+			}
+			custom_tooltip = DD_ARA_3_6.t3
+			hidden_effect = {
+				if = {
+					limit = {
+						NOT = {
+							has_government_power = {
+								mechanic_type = DD_ARA_fight_ability
+								power_type = DD_ARA_fight_power
+								value = 0
+							}
+						}
+					}
+					add_country_modifier = {
+						name = DD_ARA_3_6_falanxi_buff
+						duration = 3650
+					}
+				}
+			}
+			country_event_with_insight = {
+				id = DD_ARA.8
+				insight_tooltip = DD_ARA.8_shijianqianzhanwenben
+			}
+		}
+	}
+
+	DD_ARA_3_7 = {
+		icon = spa_spanish_road
+		position = 7
+		required_missions = { DD_ARA_3_6 }
+		provinces_to_highlight = {  }
+
+		trigger = {
+			OR = {
+				has_country_flag = DD_ARA_knight_disaster_over_flag
+				AND = {
+					NOT = {
+						has_disaster = DD_ARA_knight_disaster
+					}
+					NOT = {
+						num_of_mercenaries = 1
+					}
+					army_professionalism = 0.1
+					monthly_mil = 9
+					OR = {
+						army_size_percentage = 0.5
+						army_size = 30
+					}
+				}
+			}
+		}
+
+		effect = {
+			remove_country_modifier = DD_ARA.29.a_buff
+			remove_country_modifier = DD_ARA.29.b_buff
+			if = {
+				limit = {
+					NOT = {
+						has_country_flag = DD_ARA_knight_disaster_over_flag
+					}
+					NOT = {
+						has_disaster = DD_ARA_knight_disaster
+					}
+				}
+				custom_tooltip = DD_ARA_3_7_nozainan_yes
+				iberia_region = {
+					limit = {
+						owned_by = ROOT
+					}
+					add_province_modifier = {
+						name = DD_ARA_3_7_buff
+						duration = 18250
+					}
+				}
+				set_country_flag = DD_ARA_knight_disaster_over_flag
+				custom_tooltip = DD_ARA_3_7.t
+				custom_tooltip = DD_ARA_3_7_zainan_no
+				tooltip = {
+					add_country_modifier = {
+						name = DD_ARA_3_7_buff.ex
+						duration = 18250
+					}
+				}
+			}
+			else = {
+				custom_tooltip = DD_ARA_3_7_nozainan_no
+				tooltip = {
+					iberia_region = {
+						limit = {
+							owned_by = ROOT
+						}
+						add_province_modifier = {
+							name = DD_ARA_3_7_buff
+							duration = 18250
+						}
+					}
+					set_country_flag = DD_ARA_knight_disaster_over_flag
+					custom_tooltip = DD_ARA_3_7.t
+				}
+				custom_tooltip = DD_ARA_3_7_zainan_yes
+				add_country_modifier = {
+					name = DD_ARA_3_7_buff.ex
+					duration = 18250
+				}
+			}
+		}
+	}
+
+	DD_ARA_3_8 = {
+		icon = hispaniae
+		position = 8
+		required_missions = {
+			DD_ARA_1_7
+			DD_ARA_2_7
+			DD_ARA_3_7
+		}
+		provinces_to_highlight = {
+
+		}
+
+		trigger = {
+			total_own_and_non_tributary_subject_development = 600
+			stability = 2
+			has_any_disaster = no
+			# OR = {
+			# 	custom_trigger_tooltip = {
+			# 		tooltip = DD_ARA_3_8_alagong.tooltip
+			# 		has_government_power = {
+			# 			mechanic_type = DD_ARA_fight_ability
+			# 			power_type = DD_ARA_fight_power
+			# 			value = 75
+			# 		}
+			# 	}
+			# 	custom_trigger_tooltip = {
+			# 		tooltip = DD_ARA_3_8_falanxi.tooltip
+			# 		NOT = {
+			# 			has_government_power = {
+			# 				mechanic_type = DD_ARA_fight_ability
+			# 				power_type = DD_ARA_fight_power
+			# 				value = -74
+			# 			}
+			# 		}
+			# 	}
+			# }
+		}
+
+		effect = {
+			if = {
+				limit = {
+					has_government_power = {
+						mechanic_type = DD_ARA_fight_ability
+						power_type = DD_ARA_fight_power
+						value = 0
+					}
+				}
+				custom_tooltip = DD_ARA_3_8_alagong_yes
+				country_event_with_insight = {
+					id = DD_ARA.23
+					insight_tooltip = DD_ARA.23_shijianqianzhanwenben
+				}
+				custom_tooltip = DD_ARA_3_8_falanxi_no
+				tooltip = {
+					country_event_with_insight = {
+						id = DD_ARA.24
+						insight_tooltip = DD_ARA.24_shijianqianzhanwenben
+					}
+				}
+			}
+			else = {
+				custom_tooltip = DD_ARA_3_8_alagong_no
+				tooltip = {
+					country_event_with_insight = {
+						id = DD_ARA.23
+						insight_tooltip = DD_ARA.23_shijianqianzhanwenben
+					}
+				}
+				custom_tooltip = DD_ARA_3_8_falanxi_yes
+				country_event_with_insight = {
+					id = DD_ARA.24
+					insight_tooltip = DD_ARA.24_shijianqianzhanwenben
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						has_country_flag = DD_ARA.0.a_flag
+					}
+					country_event = {
+						id = DD_ARA.60
+						days = 1
+					}
+				}
+			}
+		}
+	}
+}
+DD_ARA_4_branch = {
+	slot = 4
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = { tag = ARA }
+
+	DD_ARA_4_2 = {
+		icon = reform_bergordnung
+		position = 2
+		required_missions = { DD_ARA_3_1 }
+		provinces_to_highlight = {
+			owned_by = ROOT
+		}
+
+		trigger = {
+			legitimacy = VAL
+			OR = {
+				AND = {
+					army_size = VAL
+					NOT = {
+						has_government_power = {
+							mechanic_type = DD_ARA_fight_ability
+							power_type = DD_ARA_fight_power
+							value = 0
+						}
+					}
+				}
+				AND = {
+					has_government_power = {
+						mechanic_type = DD_ARA_fight_ability
+						power_type = DD_ARA_fight_power
+						value = 0
+					}
+					OR = {
+						VAL = {
+							vassal_of = ROOT
+						}
+						VAL = {
+							dynasty = ROOT
+						}
+					}
+					OR = {
+						NOT = {
+							VAL = {
+								liberty_desire = 25
+							}
+						}
+						VAL = {
+							has_opinion = {
+								who = ROOT
+								value = 150
+							}
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					custom_trigger_tooltip = {
+						tooltip = DD_ARA_4_4.tooltip
+						has_government_power = {
+							mechanic_type = DD_ARA_fight_ability
+							power_type = DD_ARA_fight_power
+							value = 0
+						}
+					}
+					VAL = {
+						ai = yes
+					}
+				}
+				custom_tooltip = DD_ARA_4_2_fuyong_yes
+				ROOT = {
+					create_subject = {
+						subject_type = vassal
+						subject = VAL
+					}
+					remove_rival = VAL
+					add_historical_friend = VAL
+				}
+				VAL = {
+					remove_rival = ROOT
+					add_historical_friend = ROOT
+				}
+				220 = {
+					add_core = ROOT
+				}
+				4549 = {
+					add_core = ROOT
+				}
+				1750 = {
+					add_core = ROOT
+				}
+				4550 = {
+					remove_core = VAL
+				}
+				#这个修正对附庸没有用
+				# VAL = {
+				# 	add_country_modifier = {
+				# 		name = DD_ARA_4_2_buff
+				# 		duration = -1
+				# 	}
+				# }
+				add_government_power = {
+					mechanic_type = DD_ARA_fight_ability
+					power_type = DD_ARA_fight_power
+					value = 5
+				}
+				custom_tooltip = " "
+				custom_tooltip = DD_ARA_4_2_duli_no
+				tooltip = {
+					220 = {
+						add_permanent_claim = ROOT
+					}
+					4549 = {
+						add_permanent_claim = ROOT
+					}
+					1750 = {
+						add_permanent_claim = ROOT
+					}
+					add_government_power = {
+						mechanic_type = DD_ARA_fight_ability
+						power_type = DD_ARA_fight_power
+						value = -5
+					}
+					add_country_modifier = {
+						name = DD_ARA_4_2_b_buff
+						duration = 3650
+					}
+					VAL = {
+						country_event_with_insight = {
+							id = DD_ARA.13
+							insight_tooltip = DD_ARA.13_shijianqianzhanwenben
+						}
+					}
+				}
+			}
+			else = {
+				custom_tooltip = DD_ARA_4_2_fuyong_no
+				tooltip = {
+					ROOT = {
+						create_subject = {
+							subject_type = vassal
+							subject = VAL
+						}
+						remove_rival = VAL
+						add_historical_friend = VAL
+					}
+					VAL = {
+						remove_rival = ROOT
+						add_historical_friend = ROOT
+					}
+					4550 = {
+						remove_core = VAL
+					}
+					220 = {
+						add_core = ROOT
+					}
+					4549 = {
+						add_core = ROOT
+					}
+					1750 = {
+						add_core = ROOT
+					}
+					VAL = {
+						add_country_modifier = {
+							name = DD_ARA_4_2_buff
+							duration = -1
+						}
+					}
+					add_government_power = {
+						mechanic_type = DD_ARA_fight_ability
+						power_type = DD_ARA_fight_power
+						value = 5
+					}
+				}
+				custom_tooltip = " "
+				custom_tooltip = DD_ARA_4_2_duli_yes
+				220 = {
+					add_permanent_claim = ROOT
+				}
+				4549 = {
+					add_permanent_claim = ROOT
+				}
+				1750 = {
+					add_permanent_claim = ROOT
+				}
+				add_government_power = {
+					mechanic_type = DD_ARA_fight_ability
+					power_type = DD_ARA_fight_power
+					value = -5
+				}
+				add_country_modifier = {
+					name = DD_ARA_4_2_b_buff
+					duration = 3650
+				}
+				VAL = {
+					country_event_with_insight = {
+						id = DD_ARA.13
+						insight_tooltip = DD_ARA.13_shijianqianzhanwenben
+					}
+				}
+			}
+		}
+	}
+
+	DD_ARA_4_4 = {
+		icon = mission_pirate_flag
+		position = 4
+		provinces_to_highlight = {
+			OR = {
+				owned_by = ML2
+				owned_by = ML1
+				owned_by = MJO
+			}
+			owner = {
+				navy_size = ROOT
+				NOT = {
+					tag = ROOT
+				}
+			}
+		}
+
+		trigger = {
+			navy_size = ML2
+			navy_size = ML1
+			navy_size = MJO
+			num_of_admirals = 1
+			OR = {
+				navy_size_percentage = 1
+				navy_size = 30
+			}
+			custom_trigger_tooltip = {
+				tooltip = DD_ARA_4_4.tooltip
+				has_government_power = {
+					mechanic_type = DD_ARA_fight_ability
+					power_type = DD_ARA_fight_power
+					value = 50
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = DD_ARA_4_4_buff
+				duration = 3650
+			}
+			every_country = {
+				limit = {
+					OR = {
+						tag = ML1
+						tag = ML2
+						tag = MJO
+					}
+					NOT = {
+						num_of_cities = 4
+					}
+					exists = yes
+				}
+				country_event_with_insight = {
+					id = DD_ARA.14
+					insight_tooltip = DD_ARA.14_shijianqianzhanwenben
+				}
+			}
+		}
+	}
+
+	DD_ARA_4_6 = {
+		icon = mission_dharma_mission_arabian_trade
+		position = 6
+		required_missions = { DD_ARA_4_4 }
+		provinces_to_highlight = {
+			OR = {
+				area = baleares_area
+				owned_by = MJO
+				owned_by = ML1
+				owned_by = ML2
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			baleares_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			OR = {
+				NOT = {
+					exists = MJO
+				}
+				MJO = {
+					vassal_of = ROOT
+					NOT = {
+						liberty_desire = 10
+					}
+				}
+			}
+			OR = {
+				NOT = {
+					exists = ML1
+				}
+				ML1 = {
+					vassal_of = ROOT
+					NOT = {
+						liberty_desire = 10
+					}
+				}
+			}
+			OR = {
+				NOT = {
+					exists = ML2
+				}
+				ML2 = {
+					vassal_of = ROOT
+					NOT = {
+						liberty_desire = 10
+					}
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = DD_ARA_4_6.t1
+			tooltip = {
+				add_province_modifier = {
+					name = DD_ARA_4_6_buff
+					duration = -1
+				}
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						has_port = yes
+						region = iberia_region
+					}
+					add_province_modifier = {
+						name = DD_ARA_4_6_buff
+						duration = -1
+					}
+				}
+			}
+			custom_tooltip = DD_ARA_4_6.t2
+			hidden_effect = {
+				if = {
+					limit = {
+						has_country_modifier = DD_ARA_4_4_buff
+					}
+					remove_country_modifier = DD_ARA_4_4_buff
+					add_country_modifier = {
+						name = DD_ARA_4_4_ex_buff
+						duration = -1
+					}
+				}
+			}
+			if = {
+				limit = {
+					exists = MJO
+					overlord_of = MJO
+				}
+				custom_tooltip = DD_ARA_4_6.t3_yes
+				if = {
+					limit = {
+						overlord_of = ML1
+					}
+					MJO = {
+						inherit = ML1
+					}
+				}
+				if = {
+					limit = {
+						overlord_of = ML2
+					}
+					MJO = {
+						inherit = ML2
+					}
+				}
+				MJO = {
+					change_tag = ML3
+					add_country_modifier = {
+						name = DD_ARA_4_6_MJO_buff
+						duration = -1
+					}
+				}
+			}
+			else = {
+				custom_tooltip = DD_ARA_4_6.t3
+				tooltip = {
+					MJO = {
+						change_tag = ML3
+						add_country_modifier = {
+							name = DD_ARA_4_6_MJO_buff
+							duration = -1
+						}
+					}
+				}
+			}
+		}
+	}
+}
+DD_ARA_5_branch = {
+	slot = 5
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = { tag = ARA }
+
+	DD_ARA_5_2 = {
+		icon = mission_rb_control_electors
+		position = 2
+		required_missions = { DD_ARA_3_1 }
+		provinces_to_highlight = {
+			owned_by = NAV
+		}
+
+		trigger = {
+			if = {
+				limit = {
+					exists = NAV
+				}
+				NOT = {
+					truce_with = NAV
+				}
+				prestige = NAV
+				OR = {
+					NAV = {
+						has_opinion = {
+							who = ROOT
+							value = 180
+						}
+					}
+					estate_loyalty = {
+						estate = estate_nobles
+						loyalty = 60
+					}
+				}
+			}
+			else = {
+				estate_loyalty = {
+					estate = estate_nobles
+					loyalty = 60
+				}
+			}
+
+		}
+
+		effect = {
+			if = {
+				limit = {
+					has_government_power = {
+						mechanic_type = DD_ARA_fight_ability
+						power_type = DD_ARA_fight_power
+						value = 0
+					}
+				}
+				custom_tooltip = DD_ARA_5_2_alagong_yes
+				add_government_power = {
+					mechanic_type = DD_ARA_fight_ability
+					power_type = DD_ARA_fight_power
+					value = 5
+				}
+				country_event_with_insight = {
+					id = DD_ARA.4
+					insight_tooltip = DD_ARA.4_shijianqianzhanwenben
+				}
+				custom_tooltip = " "
+				custom_tooltip = DD_ARA_5_2_falanxi_no
+				tooltip = {
+					custom_tooltip = DD_ARA_5_2_falanxi.t
+					hidden_effect = {
+						every_country = {
+							limit = {
+								capital_scope = {
+									region = france_region
+								}
+								alliance_with = ROOT
+							}
+							break_alliance = NAV
+						}
+					}
+					210 = {
+						add_permanent_claim = ROOT
+					}
+					209 = {
+						add_permanent_claim = ROOT
+					}
+					2989 = {
+						add_permanent_claim = ROOT
+					}
+					NAV = {
+						add_country_modifier = {
+							name = DD_ARA_5_2_buff
+							duration = 3650
+						}
+					}
+					add_country_modifier = {
+						name = DD_ARA_5_2_b_buff
+						duration = 3650
+					}
+					add_government_power = {
+						mechanic_type = DD_ARA_fight_ability
+						power_type = DD_ARA_fight_power
+						value = -5
+					}
+				}
+			}
+			else = {
+				custom_tooltip = DD_ARA_5_2_alagong_no
+				tooltip = {
+					add_government_power = {
+						mechanic_type = DD_ARA_fight_ability
+						power_type = DD_ARA_fight_power
+						value = 5
+					}
+					country_event_with_insight = {
+						id = DD_ARA.4
+						insight_tooltip = DD_ARA.4_shijianqianzhanwenben
+					}
+				}
+				custom_tooltip = " "
+				custom_tooltip = DD_ARA_5_2_falanxi_yes
+				custom_tooltip = DD_ARA_5_2_falanxi.t
+				hidden_effect = {
+					every_country = {
+						limit = {
+							capital_scope = {
+								region = france_region
+							}
+							alliance_with = ROOT
+						}
+						break_alliance = NAV
+					}
+				}
+				210 = {
+					add_permanent_claim = ROOT
+				}
+				209 = {
+					add_permanent_claim = ROOT
+				}
+				2989 = {
+					add_permanent_claim = ROOT
+				}
+				NAV = {
+					add_country_modifier = {
+						name = DD_ARA_5_2_buff
+						duration = 3650
+					}
+				}
+				add_country_modifier = {
+					name = DD_ARA_5_2_b_buff
+					duration = 3650
+				}
+				add_government_power = {
+					mechanic_type = DD_ARA_fight_ability
+					power_type = DD_ARA_fight_power
+					value = -5
+				}
+			}
+		}
+	}
+
+	DD_ARA_5_4 = {
+		icon = mission_the_french_menace
+		position = 4
+		provinces_to_highlight = {
+			owner = {
+				OR = {
+					tag = PRO
+					tag = GUY
+					tag = BUR
+				}
+				diplomatic_reputation = root
+			}
+		}
+
+		trigger = {
+			diplomatic_reputation = PRO
+			diplomatic_reputation = GUY
+			diplomatic_reputation = BUR
+			num_of_generals = 1
+			army_size_percentage = 1
+			custom_trigger_tooltip = {
+				tooltip = DD_ARA_5_4.tooltip
+				NOT = {
+					has_government_power = {
+						mechanic_type = DD_ARA_fight_ability
+						power_type = DD_ARA_fight_power
+						value = -50
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = DD_ARA_5_4_buff
+				duration = 3650
+			}
+			PRO = {
+				country_event_with_insight = {
+					id = DD_ARA.17
+					insight_tooltip = DD_ARA.17_shijianqianzhanwenben
+				}
+			}
+			GUY = {
+				country_event_with_insight = {
+					id = DD_ARA.18
+					insight_tooltip = DD_ARA.18_shijianqianzhanwenben
+				}
+			}
+			BUR = {
+				country_event_with_insight = {
+					id = DD_ARA.19
+					insight_tooltip = DD_ARA.19_shijianqianzhanwenben
+				}
+			}
+		}
+	}
+
+	DD_ARA_5_6 = {
+		icon = mission_among_the_great_powers
+		position = 6
+		required_missions = { DD_ARA_5_4 }
+		provinces_to_highlight = {  }
+
+		trigger = {
+			calc_true_if = {
+				amount = 2
+				desc = DD_ARA_5_6_tooltip
+				all_country = {
+					NOT = {
+						capital_scope = {
+							region = iberia_region
+						}
+					}
+					has_opinion = {
+						who = ROOT
+						value = 180
+					}
+					trust = {
+						who = ROOT
+						value = 60
+					}
+					alliance_with = ROOT
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = DD_ARA_5_6.t1
+			hidden_effect = {
+				every_country = {
+					limit = {
+						NOT = {
+							capital_scope = {
+								region = iberia_region
+							}
+						}
+						has_opinion = {
+							who = ROOT
+							value = 180
+						}
+						trust = {
+							who = ROOT
+							value = 60
+						}
+						alliance_with = ROOT
+					}
+					add_country_modifier = {
+						name = DD_ARA_5_4_buff
+						duration = 3650
+					}
+				}
+			}
+			custom_tooltip = DD_ARA_5_6.t
+			hidden_effect = {
+				if = {
+					limit = {
+						has_country_modifier = DD_ARA_5_4_buff
+					}
+					extend_country_modifier = {
+						name = DD_ARA_5_4_buff
+						duration = 7300
+					}
+				}
+			}
+			custom_tooltip = DD_ARA_5_6.t2
+			hidden_effect = {
+				if = {
+					limit = {
+						FRA = {
+							has_opinion = {
+								who = ROOT
+								value = 180
+							}
+							trust = {
+								who = ROOT
+								value = 60
+							}
+							alliance_with = ROOT
+						}
+					}
+					FRA = {
+						add_historical_friend = ROOT
+					}
+					add_historical_friend = FRA
+					FRA = {
+						add_country_modifier = {
+							name = DD_ARA_5_6_buff
+							duration = -1
+						}
+					}
+					add_country_modifier = {
+						name = DD_ARA_5_6_buff
+						duration = -1
+					}
+					set_country_flag = DD_ARA_5_6_flag
+				}
+			}
+			custom_tooltip = DD_ARA_5_6.t3
+			hidden_effect = {
+				if = {
+					limit = {
+						any_country = {
+							is_emperor = yes
+							has_opinion = {
+								who = ROOT
+								value = 180
+							}
+							trust = {
+								who = ROOT
+								value = 60
+							}
+							alliance_with = ROOT
+						}
+					}
+					 ROOT = {
+						set_in_empire = yes
+					}
+				}
+			}
+		}
+	}
+}
+
+SP7_bandao_1_branch = {
+	slot = 1
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+		tag = SP7
+		has_country_flag = DD_ARA_bandao_flag
+	}
+
+	DD_SP7_bandao_1_2 = {
+		icon = mission_protect_granada
+		position = 2
+		required_missions = { DD_SP7_bandao_2_1 }
+		provinces_to_highlight = {
+			OR = {
+				area = southern_morocco_area
+				area = western_morocco_area
+				area = northern_morocco_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			southern_morocco_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			western_morocco_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			northern_morocco_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			custom_tooltip = chongzhishizijun.t
+			hidden_effect = {
+				if = {
+					limit = {
+						has_country_modifier = DD_SP7_bandao_shizijun_buff
+					}
+					extend_country_modifier = {
+						name = DD_SP7_bandao_shizijun_buff
+						duration = 3650
+					}
+				}
+			}
+			southern_morocco_area = {
+				add_province_modifier = {
+					name = DD_SP7_bandao_1_2_buff
+					duration = -1
+				}
+			}
+			western_morocco_area = {
+				add_province_modifier = {
+					name = DD_SP7_bandao_1_2_buff
+					duration = -1
+				}
+			}
+			northern_morocco_area = {
+				add_province_modifier = {
+					name = DD_SP7_bandao_1_2_buff
+					duration = -1
+				}
+			}
+		}
+	}
+
+	DD_SP7_bandao_1_4 = {
+		icon = mission_accomodate_the_rajputs
+		position = 4
+		required_missions = { DD_SP7_bandao_2_3 }
+		provinces_to_highlight = {
+			OR = {
+				area = cyrenaica_area
+				area = delta_area
+				area = bahari_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			cyrenaica_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			delta_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			bahari_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			custom_tooltip = chongzhishizijun.t
+			hidden_effect = {
+				if = {
+					limit = {
+						has_country_modifier = DD_SP7_bandao_shizijun_buff
+					}
+					extend_country_modifier = {
+						name = DD_SP7_bandao_shizijun_buff
+						duration = 3650
+					}
+				}
+			}
+			custom_tooltip = DD_SP7_bandao_1_4.t
+			# hidden_effect = {
+			# 	add_country_modifier = {
+			# 		name = DD_SP7_bandao_1_4_hufu_buff
+			# 		duration = -1
+			# 	}
+			# }
+			cyrenaica_area = {
+				add_province_modifier = {
+					name = DD_SP7_bandao_1_4_buff
+					duration = -1
+				}
+			}
+			delta_area = {
+				add_province_modifier = {
+					name = DD_SP7_bandao_1_4_buff
+					duration = -1
+				}
+			}
+			bahari_area = {
+				add_province_modifier = {
+					name = DD_SP7_bandao_1_4_buff
+					duration = -1
+				}
+			}
+		}
+	}
+
+	DD_SP7_bandao_1_8 = {
+		icon = defeat_the_english
+		position = 8
+		required_missions = { DD_SP7_bandao_2_7 }
+		provinces_to_highlight = {
+			OR = {
+				area = languedoc_area
+				area = provence_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			languedoc_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			provence_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			custom_tooltip = chongzhidizhonghai.t
+			hidden_effect = {
+				if = {
+					limit = {
+						has_country_modifier = DD_SP7_bandao_dizhonghai_buff
+					}
+					extend_country_modifier = {
+						name = DD_SP7_bandao_shizijun_buff
+						duration = 3650
+					}
+				}
+			}
+			languedoc_area = {
+				add_province_modifier = {
+					name = DD_SP7_bandao_1_8_buff
+					duration = -1
+				}
+				if = {
+					limit = {
+						ROOT = {
+							culture_group = iberian
+						}
+					}
+					change_culture = tolou_iberian
+				}
+				else = {
+					change_culture = ROOT
+				}
+			}
+			provence_area = {
+				add_province_modifier = {
+					name = DD_SP7_bandao_1_8_buff
+					duration = -1
+				}
+				if = {
+					limit = {
+						ROOT = {
+							culture_group = iberian
+						}
+					}
+					change_culture = tolou_iberian
+				}
+				else = {
+					change_culture = ROOT
+				}
+			}
+		}
+	}
+
+	DD_SP7_bandao_1_10 = {
+		icon = mission_balkan_conquest
+		position = 10
+		required_missions = { DD_SP7_bandao_2_9 }
+		provinces_to_highlight = {
+			OR = {
+				area = croatia_area
+				area = east_adriatic_coast_area
+				area = bosnia_area
+				area = rascia_area
+				area = albania_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			croatia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			east_adriatic_coast_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			bosnia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			rascia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			albania_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+
+		}
+
+		effect = {
+			custom_tooltip = chongzhidizhonghai.t
+			hidden_effect = {
+				if = {
+					limit = {
+						has_country_modifier = DD_SP7_bandao_dizhonghai_buff
+					}
+					extend_country_modifier = {
+						name = DD_SP7_bandao_shizijun_buff
+						duration = 3650
+					}
+				}
+			}
+			croatia_area = {
+				add_province_modifier = {
+					name = DD_SP7_bandao_1_10_buff
+					duration = -1
+				}
+			}
+			east_adriatic_coast_area = {
+				add_province_modifier = {
+					name = DD_SP7_bandao_1_10_buff
+					duration = -1
+				}
+			}
+			bosnia_area = {
+				add_province_modifier = {
+					name = DD_SP7_bandao_1_10_buff
+					duration = -1
+				}
+			}
+			rascia_area = {
+				add_province_modifier = {
+					name = DD_SP7_bandao_2_9_buff
+					duration = -1
+				}
+			}
+			albania_area = {
+				add_province_modifier = {
+					name = DD_SP7_bandao_2_9_buff
+					duration = -1
+				}
+			}
+		}
+	}
+
+	DD_SP7_bandao_1_13 = {
+		icon = mission_industrialize_bengal
+		position = 13
+		required_missions = { DD_SP7_bandao_2_12 }
+		provinces_to_highlight = {
+			province_id = 223
+		}
+
+		trigger = {
+			223 = {
+				num_of_times_improved = 5
+				num_of_buildings_in_province = 2
+			}
+		}
+
+		effect = {
+			223 = {
+				add_province_modifier = {
+					name = DD_SP7_bandao_1_13_buff
+					duration = -1
+				}
+			}
+			country_event_with_insight = {
+				id = DD_ARA.52
+				insight_tooltip = DD_ARA.52_shijianqianzhanwenben
+			}
+		}
+	}
+
+	DD_SP7_bandao_1_15 = {
+		icon = reform_the_monte
+		position = 15
+		required_missions = { DD_SP7_bandao_1_13 }
+		provinces_to_highlight = {
+			province_id = 223
+		}
+
+		trigger = {
+			223 = {
+				has_tax_building_trigger = yes
+				has_production_building_trigger = yes
+				has_manpower_building_trigger = yes
+				num_of_buildings_in_province = 6
+				OR = {
+					development = 50
+					has_great_project = {
+						type = alhambra
+						tier = 2
+					}
+				}
+			}
+		}
+
+		effect = {
+			223 = {
+				add_or_upgrade_tax_building = yes
+				add_or_upgrade_production_building = yes
+				add_or_upgrade_manpower_building = yes
+				DD_add_great_project = {
+					type = alhambra
+				}
+				add_province_modifier = {
+					name = DD_SP7_bandao_1_15_buff
+					duration = -1
+				}
+			}
+		}
+	}
+}
+SP7_bandao_2_branch = {
+	slot = 2
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+		tag = SP7
+		has_country_flag = DD_ARA_bandao_flag
+	}
+
+	DD_SP7_bandao_2_1 = {
+		icon = mission_crush_delhi
+		position = 1
+		provinces_to_highlight = {
+			owner = {
+				capital_scope = {
+					region = maghreb_region
+				}
+				army_size = ROOT
+			}
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DD_SP7_bandao_2_1_ttt
+				all_country = {
+					OR = {
+						NOT = {
+							capital_scope = {
+								region = maghreb_region
+							}
+						}
+						AND = {
+							capital_scope = {
+								region = maghreb_region
+							}
+							 NOT = {
+								army_size = ROOT
+							}
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = DD_SP7_bandao_shizijun_buff
+				duration = 7300
+			}
+			maghreb_region = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			set_country_flag = DD_SP7_bandao_2_1_flag
+			custom_tooltip = DD_SP7_bandao_2_1.t
+		}
+	}
+
+	DD_SP7_bandao_2_2 = {
+		icon = mission_control_surat
+		position = 2
+		required_missions = { DD_SP7_bandao_2_1 }
+		provinces_to_highlight = {
+			OR = {
+				area = algiers_area
+				area = barbary_coast_area
+				area = kabylia_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			algiers_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			barbary_coast_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			kabylia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			custom_tooltip = chongzhishizijun.t
+			hidden_effect = {
+				if = {
+					limit = {
+						has_country_modifier = DD_SP7_bandao_shizijun_buff
+					}
+					remove_country_modifier = DD_SP7_bandao_shizijun_buff
+					add_country_modifier = {
+						name = DD_SP7_bandao_shizijun_buff
+						duration = 7300
+					}
+				}
+			}
+			algiers_area = {
+				add_province_modifier = {
+					name = DD_SP7_bandao_2_2_buff
+					duration = -1
+				}
+			}
+			barbary_coast_area = {
+				add_province_modifier = {
+					name = DD_SP7_bandao_2_2_buff
+					duration = -1
+				}
+			}
+			kabylia_area = {
+				add_province_modifier = {
+					name = DD_SP7_bandao_2_2_buff
+					duration = -1
+				}
+			}
+		}
+	}
+
+	DD_SP7_bandao_2_3 = {
+		icon = africa_proconsulare
+		position = 3
+		required_missions = {
+			DD_SP7_bandao_2_2
+			DD_SP7_bandao_3_2
+			DD_SP7_bandao_1_2
+		}
+		provinces_to_highlight = {
+			region = maghreb_region
+			NOT = {
+				DD_is_empty_or_country_or_non_sovereign_subject_holds = yes
+			}
+		}
+
+		trigger = {
+			maghreb_region = {
+				type = all
+				DD_is_empty_or_country_or_non_sovereign_subject_holds = yes
+			}
+			OR = {
+				NOT = {
+					exists = AFR
+				}
+				overlord_of = AFR
+			}
+		}
+
+		effect = {
+			chongzhishizijun = yes
+			egypt_region = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
+			custom_tooltip = DD_SP7_bandao_2_3_tt
+			country_event_with_insight = {
+				id = DD_ARA.33
+				insight_tooltip = DD_ARA.33_shijianqianzhanwenben
+			}
+
+		}
+	}
+
+	DD_SP7_bandao_2_4 = {
+		icon = kok_mam_holy_cities
+		position = 4
+		required_missions = { DD_SP7_bandao_2_3 }
+		provinces_to_highlight = {
+			OR = {
+				area = palestine_area
+				area = syria_area
+				area = aleppo_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			palestine_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			syria_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			aleppo_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			chongzhishizijun = yes
+			custom_tooltip = DD_SP7_bandao_2_4.t
+
+			palestine_area = {
+				change_religion = ROOT
+				add_province_modifier = {
+					name = DD_SP7_bandao_2_4_buff
+					duration = -1
+				}
+			}
+			syria_area = {
+				add_province_modifier = {
+					name = DD_SP7_bandao_2_4_buff
+					duration = -1
+				}
+			}
+			aleppo_area = {
+				add_province_modifier = {
+					name = DD_SP7_bandao_2_4_buff
+					duration = -1
+				}
+			}
+			379 = {
+				DD_add_great_project = {
+					type = holy_city_jerusalem
+				}
+			}
+			custom_tooltip = " "
+			mashriq_region = {
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+
+	DD_SP7_bandao_2_5 = {
+		icon = kingdom_of_heaven
+		position = 5
+		required_missions = {
+			DD_SP7_bandao_2_4
+			DD_SP7_bandao_1_4
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = cyrenaica_area
+				area = delta_area
+				area = bahari_area
+				area = palestine_area
+				area = syria_area
+				area = aleppo_area
+			}
+			OR = {
+				NOT = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				unrest = 2
+			}
+		}
+
+		trigger = {
+			cyrenaica_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+				NOT = { unrest = 2 }
+			}
+			delta_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+				NOT = { unrest = 2 }
+			}
+			bahari_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+				NOT = { unrest = 2 }
+			}
+			palestine_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+				NOT = { unrest = 2 }
+			}
+			syria_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+				NOT = { unrest = 2 }
+			}
+			aleppo_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+				NOT = { unrest = 2 }
+			}
+		}
+
+		effect = {
+			custom_tooltip = DD_SP7_bandao_2_5.t
+			hidden_effect = {
+				if = {
+					limit = {
+						has_country_modifier = DD_SP7_bandao_shizijun_buff
+					}
+					remove_country_modifier = DD_SP7_bandao_shizijun_buff
+					add_country_modifier = {
+						name = DD_SP7_bandao_shizijun_buff
+						duration = -1
+					}
+				}
+			}
+			add_government_reform = DD_ARA_shizijun_reform
+			set_country_flag = improved_expansionist_zealotry
+			country_event_with_insight = {
+				id = DD_ARA.34
+				insight_tooltip = DD_ARA.34_shijianqianzhanwenben
+			}
+		}
+	}
+
+	DD_SP7_bandao_2_7 = {
+		icon = mission_unify_anatolia
+		position = 7
+		required_missions = { DD_SP7_bandao_3_6 }
+		provinces_to_highlight = {
+			OR = {
+				area = cukurova_area
+				area = aydin_area
+				area = hudavendigar_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			cukurova_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			aydin_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			hudavendigar_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			chongzhidizhonghai = yes
+			country_event_with_insight = {
+				id = DD_ARA.57
+				insight_tooltip = DD_ARA.57_shijianqianzhanwenben
+			}
+		}
+	}
+
+	DD_SP7_bandao_2_8 = {
+		icon = capture_adriatic_ports
+		position = 8
+		required_missions = { DD_SP7_bandao_2_7 }
+		provinces_to_highlight = {
+			OR = {
+				area = thrace_area
+				area = macedonia_area
+				area = northern_greece_area
+				owned_by = BYZ
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			thrace_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			macedonia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			northern_greece_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			OR = {
+				NOT = {
+					exists = BYZ
+				}
+				overlord_of = BYZ
+			}
+		}
+
+		effect = {
+			chongzhidizhonghai = yes
+			country_event_with_insight = {
+				id = DD_ARA.51
+				insight_tooltip = DD_ARA.51_shijianqianzhanwenben
+			}
+		}
+	}
+
+	DD_SP7_bandao_2_9 = {
+		icon = mission_pf_cross
+		position = 9
+		required_missions = { DD_SP7_bandao_2_8 }
+		provinces_to_highlight = {
+			OR = {
+				area = thrace_area
+				area = macedonia_area
+				area = northern_greece_area
+				owned_by = BYZ
+			}
+			NOT = {
+				is_state_core = ROOT
+			}
+		}
+
+		trigger = {
+			OR = {
+				AND = {
+					custom_trigger_tooltip = {
+						tooltip = DD_SP7_bandao_2_9_ttt1
+						has_country_flag = DD_SP7_bandao_2_9_flag1
+					}
+					thrace_area = {
+						type = all
+						owned_by = ROOT
+						is_state_core = ROOT
+					}
+					macedonia_area = {
+						type = all
+						owned_by = ROOT
+						is_state_core = ROOT
+					}
+					northern_greece_area = {
+						type = all
+						owned_by = ROOT
+						is_state_core = ROOT
+					}
+				}
+				AND = {
+					custom_trigger_tooltip = {
+						tooltip = DD_SP7_bandao_2_9_ttt2
+						has_country_flag = DD_SP7_bandao_2_9_flag2
+					}
+					BYZ = {
+						has_opinion = {
+							who = ROOT
+							value = 200
+						}
+						NOT = {
+							liberty_desire = 10
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			chongzhidizhonghai = yes
+			if = {
+				limit = {
+					AND = {
+						custom_trigger_tooltip = {
+							tooltip = DD_SP7_bandao_2_9_ttt1
+							has_country_flag = DD_SP7_bandao_2_9_flag1
+						}
+						thrace_area = {
+							type = all
+							owned_by = ROOT
+							is_state_core = ROOT
+						}
+						macedonia_area = {
+							type = all
+							owned_by = ROOT
+							is_state_core = ROOT
+						}
+						northern_greece_area = {
+							type = all
+							owned_by = ROOT
+							is_state_core = ROOT
+						}
+					}
+				}
+				custom_tooltip = DD_SP7_bandao_2_9_ziji_yes
+				custom_tooltip = DD_SP7_bandao_2_9_ziji_yes.t
+				set_country_flag = enable_unite_balkans_cb_flag
+				add_government_reform = DD_ARA_luoma_1_reform
+				custom_tooltip = " "
+				custom_tooltip = DD_SP7_bandao_2_9_fuyong_no
+				tooltip = {
+					custom_tooltip = SPACE
+					balkan_region = {
+						add_core = BYZ
+					}
+					custom_tooltip = SPACE
+					add_government_reform = DD_ARA_luoma_2_reform
+				}
+			}
+			else = {
+				custom_tooltip = DD_SP7_bandao_2_9_ziji_no
+				tooltip = {
+					custom_tooltip = DD_SP7_bandao_2_9_ziji_yes.t
+					set_country_flag = enable_unite_balkans_cb_flag
+					add_government_reform = DD_ARA_luoma_1_reform
+				}
+				custom_tooltip = " "
+				if = {
+					limit = {
+						custom_trigger_tooltip = {
+							tooltip = DD_SP7_bandao_2_9_ttt2
+							has_country_flag = DD_SP7_bandao_2_9_flag2
+						}
+						BYZ = {
+							has_opinion = {
+								who = ROOT
+								value = 200
+							}
+							NOT = {
+								liberty_desire = 10
+							}
+						}
+					}
+					custom_tooltip = DD_SP7_bandao_2_9_fuyong_yes
+				}
+				else = {
+					custom_tooltip = DD_SP7_bandao_2_9_fuyong_no
+				}
+				custom_tooltip = SPACE
+				balkan_region = {
+					add_core = BYZ
+				}
+				custom_tooltip = SPACE
+				add_government_reform = DD_ARA_luoma_2_reform
+			}
+		}
+	}
+
+	DD_SP7_bandao_2_10 = {
+		icon = byz_aegean_islands
+		position = 10
+		required_missions = { DD_SP7_bandao_2_9 }
+		provinces_to_highlight = {
+			OR = {
+				area = morea_area
+				area = aegean_archipelago_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			morea_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			aegean_archipelago_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			chongzhidizhonghai = yes
+			morea_area = {
+				add_province_modifier = {
+					name = DD_SP7_bandao_2_10_buff
+					duration = -1
+				}
+			}
+			aegean_archipelago_area = {
+				add_province_modifier = {
+					name = DD_SP7_bandao_2_10_buff
+					duration = -1
+				}
+			}
+		}
+	}
+
+	DD_SP7_bandao_2_12 = {
+		icon = claim_tirol
+		position = 12
+		provinces_to_highlight = {
+			region = iberia_region
+			OR = {
+				devastation = 1
+				local_autonomy = 10
+				is_prosperous = no
+				NOT = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+			}
+		}
+
+		trigger = {
+			iberia_region = {
+				type = all
+				is_prosperous = yes
+				NOT = {
+					local_autonomy = 10
+				}
+				NOT = {
+					devastation = 1
+				}
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			add_government_power = {
+				mechanic_type = DD_ARA_beautiful_ability
+				power_type = DD_ARA_beautiful_power
+				value = 100
+			}
+			custom_tooltip = " "
+			add_country_modifier = {
+				name = DD_SP7_bandao_2_12_buff
+				duration = -1
+			}
+			custom_tooltip = DD_SP7_bandao_2_12_tt
+			hidden_effect = {
+				iberia_region = {
+					limit = {
+						OR = {
+							culture_group = adulusian_cg
+							culture = adalusi
+						}
+					}
+					if = {
+						limit = {
+							religion_group = ROOT
+						}
+						change_culture = morrisco_iberian
+					}
+					else = {
+						change_culture = andalucian
+					}
+				}
+			}
+		}
+	}
+
+	DD_SP7_bandao_2_13 = {
+		icon = fixed_garrison_system
+		position = 13
+		required_missions = { DD_SP7_bandao_2_12 }
+		provinces_to_highlight = {
+			province_id = 220
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DD_SP7_bandao_2_13_ttt
+				has_country_modifier = DD_ARA_beautiful_interaction_4
+			}
+			owns_core_province = 220
+			if = {
+				limit = {
+					has_dlc = "Dharma"
+				}
+				220 = {
+					province_has_center_of_trade_of_level = 3
+					development = 40
+					has_trade_building_trigger = yes
+					has_manufactory_trigger = yes
+				}
+			}
+			else = {
+				220 = {
+					development = 40
+					has_trade_building_trigger = yes
+					has_manufactory_trigger = yes
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = DD_SP7_bandao_2_13.tt
+			custom_tooltip = DD_SP7_bandao_2_13.t
+			set_country_flag = DD_SP7_bandao_2_13_flag
+			valencia_area = {
+				limit = {
+					owned_by = ROOT
+				}
+				change_trade_goods = silk
+			}
+			custom_tooltip = DD_SP7_bandao_2_13_tt
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						trade_goods = silk
+					}
+					root = {
+						add_mercantilism = 1
+					}
+				}
+			}
+		}
+	}
+
+	DD_SP7_bandao_2_14 = {
+		icon = reclaim_the_ducal_lands
+		position = 14
+		required_missions = { DD_SP7_bandao_2_13 }
+		provinces_to_highlight = {
+			OR = {
+				is_institution_origin = renaissance
+				is_institution_origin = new_world_i
+				is_institution_origin = printing_press
+				is_institution_origin = global_trade
+				is_institution_origin = industrialization
+				is_institution_origin = enlightenment
+			}
+			NOT = {
+				owned_by = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_owned_and_controlled_institutions = 2
+			innovativeness = 25
+		}
+
+		effect = {
+			custom_tooltip = DD_SP7_bandao_2_14.t
+			set_country_flag = DD_SP7_bandao_2_14_flag
+			capital_scope = {
+				add_or_upgrade_university_building = yes
+			}
+			custom_tooltip = " "
+			custom_tooltip = fewer_plagues_tt
+			set_country_flag = has_competent_doctors
+		}
+	}
+
+	DD_SP7_bandao_2_15 = {
+		icon = spa_new_capital
+		position = 15
+		required_missions = { DD_SP7_bandao_2_14 }
+		provinces_to_highlight = {  }
+
+		trigger = {
+			total_own_and_non_tributary_subject_development = 2000
+			is_great_power = yes
+			is_hegemon = yes
+			years_of_income = 10
+			OR = {
+				in_golden_age = yes
+				has_had_golden_age = yes
+			}
+		}
+
+		effect = {
+			custom_tooltip = DD_SP7_bandao_2_15.t
+			set_country_flag = DD_SP7_bandao_2_15_flag
+			DD_extend_golden_age_or_reset = yes
+		}
+	}
+}
+SP7_bandao_3_branch = {
+	slot = 3
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+		tag = SP7
+		has_country_flag = DD_ARA_bandao_flag
+	}
+
+	DD_SP7_bandao_3_2 = {
+		icon = dom_ara_remensa_war
+		position = 2
+		required_missions = { DD_SP7_bandao_2_1 }
+		provinces_to_highlight = {
+			OR = {
+				area = tunisia_area
+				area = djerba_area
+				area = tripolitania_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			tunisia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			djerba_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			tripolitania_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			chongzhishizijun = yes
+			tunisia_area = {
+				add_province_modifier = {
+					name = DD_SP7_bandao_3_2_buff
+					duration = -1
+				}
+			}
+			djerba_area = {
+				add_province_modifier = {
+					name = DD_SP7_bandao_3_2_buff
+					duration = -1
+				}
+			}
+			tripolitania_area = {
+				add_province_modifier = {
+					name = DD_SP7_bandao_3_2_buff
+					duration = -1
+				}
+			}
+		}
+	}
+
+	DD_SP7_bandao_3_4 = {
+		icon = Burn_Wooden_Wall
+		position = 4
+		required_missions = { DD_SP7_bandao_4_3 }
+		provinces_to_highlight = {
+			OR = {
+				area = liguria_area
+				area = corsica_sardinia_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 6
+				OR = {
+					area = liguria_area
+					area = corsica_sardinia_area
+				}
+			}
+		}
+
+		effect = {
+			add_treasury = 500
+			add_country_modifier = {
+				name = DD_SP7_bandao_3_4_buff
+				duration = -1
+			}
+			if = {
+                limit = { has_estate = estate_burghers }
+                set_country_flag = fra_enable_italian_bookkeeping_privilege_flag
+                if = {
+                    limit = {
+                        has_dlc = "Emperor"
+                    }
+                    custom_tooltip = fra_enable_italian_bookkeeping_privilege_tt
+                }
+                add_estate_loyalty = {
+                    estate = estate_burghers
+                    loyalty = 15
+                }
+            }
+			if = {
+				limit = {
+					overlord_of = PAP
+				}
+				custom_tooltip = DD_SP7_bandao_3_4.t
+				PAP = {
+					liguria_area = {
+						remove_core = ROOT
+						add_core = PAP
+						cede_province = PAP
+					}
+					corsica_sardinia_area = {
+						remove_core = ROOT
+						add_core = PAP
+						cede_province = PAP
+					}
+					add_treasury = 500
+					add_country_modifier = {
+						name = DD_SP7_bandao_3_4_buff
+						duration = -1
+					}
+				}
+			}
+		}
+	}
+
+	DD_SP7_bandao_3_6 = {
+		icon = mission_monarch_in_throne_room
+		position = 6
+		required_missions = {
+			DD_SP7_bandao_2_5
+			DD_SP7_bandao_4_5
+		}
+		provinces_to_highlight = {  }
+
+		trigger = {
+			legitimacy_equivalent = 100
+			OR = {
+				navy_size_percentage = 1
+				navy_size = 100
+			}
+		}
+
+		effect = {
+			#override_country_name = dizhonghaidiguo
+			custom_tooltip = DD_SP7_bandao_3_6.tt
+			set_country_flag = DD_SP7_bandao_3_11.flag
+			custom_tooltip = DD_SP7_bandao_3_6.t
+			set_country_flag = DD_SP7_bandao_3_6.flag
+			add_country_modifier = {
+				name = DD_SP7_bandao_dizhonghai_buff
+				duration = 7300
+			}
+			if = {
+				limit = {
+					overlord_of = PAP
+				}
+				country_event = { id = DD_ARA.37 }
+				custom_tooltip = " "
+			}
+			DD_ROM_easier = yes
+			hidden_effect = {
+				change_country_color = {
+					color = {
+						0 69 107
+					}
+				}
+				palestine_area = {
+					limit = {
+						NOT = { is_permanent_claim = ROOT }
+						NOT = { is_core = ROOT }
+					}
+					add_permanent_claim = ROOT
+				}
+				syria_area = {
+					limit = {
+						NOT = { is_permanent_claim = ROOT }
+						NOT = { is_core = ROOT }
+					}
+					add_permanent_claim = ROOT
+				}
+				aleppo_area = {
+					limit = {
+						NOT = { is_permanent_claim = ROOT }
+						NOT = { is_core = ROOT }
+					}
+					add_permanent_claim = ROOT
+				}
+				cukurova_area = {
+					limit = {
+						NOT = { is_permanent_claim = ROOT }
+						NOT = { is_core = ROOT }
+					}
+					add_permanent_claim = ROOT
+				}
+				aydin_area = {
+					limit = {
+						NOT = { is_permanent_claim = ROOT }
+						NOT = { is_core = ROOT }
+					}
+					add_permanent_claim = ROOT
+				}
+				hudavendigar_area = {
+					limit = {
+						NOT = { is_permanent_claim = ROOT }
+						NOT = { is_core = ROOT }
+					}
+					add_permanent_claim = ROOT
+				}
+				thrace_area = {
+					limit = {
+						NOT = { is_permanent_claim = ROOT }
+						NOT = { is_core = ROOT }
+					}
+					add_permanent_claim = ROOT
+				}
+				macedonia_area = {
+					limit = {
+						NOT = { is_permanent_claim = ROOT }
+						NOT = { is_core = ROOT }
+					}
+					add_permanent_claim = ROOT
+				}
+				northern_greece_area = {
+					limit = {
+						NOT = { is_permanent_claim = ROOT }
+						NOT = { is_core = ROOT }
+					}
+					add_permanent_claim = ROOT
+				}
+				morea_area = {
+					limit = {
+						NOT = { is_permanent_claim = ROOT }
+						NOT = { is_core = ROOT }
+					}
+					add_permanent_claim = ROOT
+				}
+				aegean_archipelago_area = {
+					limit = {
+						NOT = { is_permanent_claim = ROOT }
+						NOT = { is_core = ROOT }
+					}
+					add_permanent_claim = ROOT
+				}
+				croatia_area = {
+					limit = {
+						NOT = { is_permanent_claim = ROOT }
+						NOT = { is_core = ROOT }
+					}
+					add_permanent_claim = ROOT
+				}
+				east_adriatic_coast_area = {
+					limit = {
+						NOT = { is_permanent_claim = ROOT }
+						NOT = { is_core = ROOT }
+					}
+					add_permanent_claim = ROOT
+				}
+				rascia_area = {
+					limit = {
+						NOT = { is_permanent_claim = ROOT }
+						NOT = { is_core = ROOT }
+					}
+					add_permanent_claim = ROOT
+				}
+				albania_area = {
+					limit = {
+						NOT = { is_permanent_claim = ROOT }
+						NOT = { is_core = ROOT }
+					}
+					add_permanent_claim = ROOT
+				}
+				# every_country = {
+				# 	limit = {
+				# 		NOT = {
+				# 			is_subject_of = ROOT
+				# 			tag = SP7
+				# 		}
+				# 	}
+				# 	add_country_modifier = {
+				# 		name = DD_SP7_bandao_3_6_buff
+				# 		duration = -1
+				# 	}
+				# }
+			}
+		}
+	}
+
+	DD_SP7_bandao_3_8 = {
+		icon = mission_secure_the_malabar_coast
+		position = 8
+		required_missions = { DD_SP7_bandao_4_7 }
+		provinces_to_highlight = {
+			area = florida_area
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			florida_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			add_years_of_income = 0.5
+			add_country_modifier = {
+				name = DD_SP7_bandao_3_8_buff
+				duration = -1
+			}
+			mississippi_region = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+
+	DD_SP7_bandao_3_10 = {
+		icon = mission_norwegian_america
+		position = 10
+		required_missions = { DD_SP7_bandao_3_8 }
+		provinces_to_highlight = {
+			area = lower_louisiana_area
+			country_or_non_sovereign_subject_holds = ROOT
+		}
+
+		trigger = {
+			lower_louisiana_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			add_years_of_income = 0.5
+			add_country_modifier = {
+				name = DD_SP7_bandao_3_10_buff
+				duration = -1
+			}
+		}
+	}
+
+	DD_SP7_bandao_3_11 = {
+		icon = mission_look_west
+		position = 11
+		required_missions = {
+			DD_SP7_bandao_2_10
+			DD_SP7_bandao_1_10
+			DD_SP7_bandao_3_10
+			DD_SP7_bandao_4_10
+			DD_SP7_bandao_5_10
+		}
+		provinces_to_highlight = {  }
+
+		trigger = {
+			legitimacy = 100
+			has_government_power = {
+				mechanic_type = DD_ARA_beautiful_ability
+				power_type = DD_ARA_beautiful_power
+				value = 50
+			}
+		}
+
+		effect = {
+			country_event = {
+				id = DD_ARA.79
+			}
+		}
+	}
+
+	DD_SP7_bandao_3_13 = {
+		icon = spa_dominate_sevilla
+		position = 13
+		required_missions = { DD_SP7_bandao_2_12 }
+		provinces_to_highlight = {  }
+
+		trigger = {
+			NOT = { num_of_loans = 1 }
+			treasury = 1000
+			num_of_owned_provinces_with = {
+				has_tax_building_trigger = yes
+				value = 15
+			}
+		}
+
+		effect = {
+			custom_tooltip = DD_SP7_bandao_3_13.t
+			set_country_flag = DD_SP7_bandao_3_13_flag
+			capital_scope = { add_base_tax = 5 }
+			add_years_of_income = 1
+			distribute_development = {
+				amount = 10
+				type = tax
+			}
+			custom_tooltip = HAB_UNLOCK_PROSPERITY_EDICT
+			set_country_flag = hab_prosperity_edict
+		}
+	}
+
+	DD_SP7_bandao_3_15 = {
+		icon = mal_trade_with_europeans
+		position = 15
+		required_missions = { DD_SP7_bandao_3_13 }
+		provinces_to_highlight = {  }
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 10
+				has_manufactory_trigger = yes
+			}
+			OR = {
+				production_leader = {
+					trade_goods = wine
+					value = yes
+				}
+				production_leader = {
+					trade_goods = glass
+					value = yes
+				}
+				production_leader = {
+					trade_goods = paper
+					value = yes
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = DD_SP7_bandao_3_15.t
+			set_country_flag = DD_SP7_bandao_3_15.flag
+			DD_add_ruler_personality = {
+				personality = industrious_personality
+			}
+			add_years_of_income = 1
+		}
+	}
+}
+SP7_bandao_4_branch = {
+	slot = 4
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+		tag = SP7
+		has_country_flag = DD_ARA_bandao_flag
+	}
+
+	DD_SP7_bandao_4_1 = {
+		icon = invade_egypt
+		position = 1
+		provinces_to_highlight = {
+			region = italy_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = DD_SP7_bandao_4_1_ttt1
+					any_country = {
+						capital_scope = {
+							region = italy_region
+						}
+						alliance_with = ROOT
+						has_opinion = {
+							who = ROOT
+							value = 150
+						}
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = DD_SP7_bandao_4_1_ttt2
+					any_country = {
+						capital_scope = {
+							region = italy_region
+						}
+						NYDD_be_insulted_trigger = yes
+						NOT = {
+							army_size = SP7
+						}
+					}
+				}
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					value = 10
+					region = italy_region
+				}
+			}
+		}
+
+		effect = {
+			italy_region = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
+			add_country_modifier = {
+				name = DD_SP7_bandao_4_1_buff
+				duration = 7300
+			}
+			if = {
+				limit = {
+					SIC = {
+						valid_for_personal_unions_trigger = yes
+						is_subject = no
+					}
+				}
+				add_casus_belli = {
+					target = SIC
+					type = cb_restore_personal_union
+					months = 240
+				}
+				custom_tooltip = " "
+			}
+		}
+	}
+
+	DD_SP7_bandao_4_2 = {
+		icon = king_of_naples
+		position = 2
+		required_missions = { DD_SP7_bandao_4_1 }
+		provinces_to_highlight = {
+			OR = {
+				area = western_sicily_area
+				area = sicily_area
+				area = calabria_area
+				area = naples_area
+				area = apulia_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			OR = {
+				AND = {
+					western_sicily_area = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					sicily_area = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					calabria_area = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					naples_area = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					apulia_area = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+				}
+				AND = {
+					overlord_of = SIC
+					SIC = {
+						NOT = {
+							liberty_desire = 50
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = DD_SP7_bandao_4_2_buff
+				duration = -1
+			}
+			if = {
+				limit = {
+					overlord_of = SIC
+				}
+				SIC = {
+					add_country_modifier = {
+						name = DD_SP7_bandao_4_2_buff
+						duration = -1
+					}
+				}
+			}
+
+			country_event_with_insight = {
+				id = DD_ARA.58
+				insight_tooltip = DD_ARA.58_shijianqianzhanwenben
+			}
+		}
+	}
+
+	DD_SP7_bandao_4_3 = {
+		icon = complete_the_risorgimento
+		position = 3
+		required_missions = {
+			DD_SP7_bandao_4_2
+			DD_SP7_bandao_5_2
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = tuscany_area
+				area = emilia_romagna_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 8
+				OR = {
+					area = tuscany_area
+					area = emilia_romagna_area
+				}
+			}
+		}
+
+		effect = {
+			change_innovativeness = 5
+			add_country_modifier = {
+				name = DD_SP7_bandao_4_3_buff
+				duration = -1
+			}
+			if = {
+				limit = {
+					overlord_of = PAP
+				}
+				custom_tooltip = DD_SP7_bandao_3_4.t
+				PAP = {
+					tuscany_area = {
+						remove_core = ROOT
+						add_core = PAP
+						cede_province = PAP
+					}
+					emilia_romagna_area = {
+						remove_core = ROOT
+						add_core = PAP
+						cede_province = PAP
+					}
+					change_innovativeness = 5
+					add_country_modifier = {
+						name = DD_SP7_bandao_4_3_buff
+						duration = -1
+					}
+				}
+			}
+		}
+	}
+
+	DD_SP7_bandao_4_4 = {
+		icon = kingdom_of_lombardy
+		position = 4
+		required_missions = { DD_SP7_bandao_4_3 }
+		provinces_to_highlight = {
+			OR = {
+				area = lombardy_area
+				area = po_valley_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 8
+				OR = {
+					area = lombardy_area
+					area = po_valley_area
+				}
+			}
+		}
+
+		effect = {
+			# custom_tooltip = DD_SP7_bandao_4_4.tt
+			# hidden_effect = {
+			# 	add_country_modifier = {
+			# 		name = DD_SP7_bandao_4_4_milan_buff
+			# 		duration = -1
+			# 	}
+			# }
+			add_prestige_or_monarch_power = { amount = 10 }
+			add_country_modifier = {
+				name = DD_SP7_bandao_4_4_buff
+				duration = -1
+			}
+			change_ruler_stat = {
+                type = adm
+                amount = 1
+            }
+			if = {
+				limit = {
+					overlord_of = PAP
+				}
+				custom_tooltip = DD_SP7_bandao_3_4.t
+				PAP = {
+					lombardy_area = {
+						remove_core = ROOT
+						add_core = PAP
+						cede_province = PAP
+					}
+					po_valley_area = {
+						remove_core = ROOT
+						add_core = PAP
+						cede_province = PAP
+					}
+					add_prestige_or_monarch_power = { amount = 10 }
+					add_country_modifier = {
+						name = DD_SP7_bandao_4_4_buff
+						duration = -1
+					}
+				}
+			}
+		}
+	}
+
+	DD_SP7_bandao_4_5 = {
+		icon = establish_client_states
+		position = 5
+		required_missions = {
+			DD_SP7_bandao_3_4
+			DD_SP7_bandao_4_4
+			DD_SP7_bandao_5_4
+		}
+		provinces_to_highlight = {
+			region = italy_region
+			OR = {
+				NOT = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				unrest = 2
+			}
+		}
+
+		trigger = {
+			italy_region = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+				NOT = {
+					unrest = 2
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					religion = catholic
+				}
+				add_government_reform = DD_ARA_jiaozong_reform
+			}
+			else = {
+				add_country_modifier = {
+					name = DD_SP7_bandao_4_5_modifier
+					duration = -1
+				}
+			}
+			country_event_with_insight = {
+				id = DD_ARA.36
+				insight_tooltip = DD_ARA.36_shijianqianzhanwenben
+			}
+		}
+	}
+
+	DD_SP7_bandao_4_7 = {
+		icon = mission_plus_ultra
+		position = 7
+		required_missions = {
+			#DD_SP7_bandao_3_6
+		}
+		provinces_to_highlight = {
+			area = macaronesia_area
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			macaronesia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			add_years_of_income = 0.5
+			add_country_modifier = {
+				name = DD_SP7_bandao_4_7_buff
+				duration = 18250
+			}
+			southeast_america_region = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			carribeans_region = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			colombia_region = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+
+	DD_SP7_bandao_4_8 = {
+		icon = mission_chapultepec_aqueduct
+		position = 8
+		required_missions = { DD_SP7_bandao_4_7 }
+		provinces_to_highlight = {
+			area = hispaniola_area
+			country_or_non_sovereign_subject_holds = ROOT
+		}
+
+		trigger = {
+			hispaniola_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			# custom_tooltip = DD_SP7_bandao_4_8.tt
+			# hidden_effect = {
+			# 	add_country_modifier = {
+			# 		name = DD_SP7_bandao_4_8_tuoertujia_buff
+			# 		duration = -1
+			# 	}
+			# }
+			add_years_of_income = 0.5
+			add_country_modifier = {
+				name = DD_SP7_bandao_4_8_buff
+				duration = 9125
+			}
+			central_america_region = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+
+	DD_SP7_bandao_4_9 = {
+		icon = mission_lake_texcoco
+		position = 9
+		required_missions = { DD_SP7_bandao_4_8 }
+		provinces_to_highlight = {
+			area = yucatan_area
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			yucatan_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			# custom_tooltip = DD_SP7_bandao_4_9.tt
+			# hidden_effect = {
+			# 	add_country_modifier = {
+			# 		name = DD_SP7_bandao_4_9_qiqinyicha_buff
+			# 		duration = -1
+			# 	}
+			# }
+			add_years_of_income = 0.5
+			add_country_modifier = {
+				name = DD_SP7_bandao_4_9_buff
+				duration = 9125
+			}
+			mexico_region = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+
+	DD_SP7_bandao_4_10 = {
+		icon = mission_kingdom_of_new_spain
+		position = 10
+		required_missions = { DD_SP7_bandao_4_9 }
+		provinces_to_highlight = {
+			area = mexico_area
+			country_or_non_sovereign_subject_holds = ROOT
+		}
+
+		trigger = {
+			mexico_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			# custom_tooltip = DD_SP7_bandao_4_10.tt
+			# hidden_effect = {
+			# 	add_country_modifier = {
+			# 		name = DD_SP7_bandao_4_10_tenochtitlan_buff
+			# 		duration = -1
+			# 	}
+			# }
+			add_years_of_income = 0.5
+			add_country_modifier = {
+				name = DD_SP7_bandao_4_10_buff
+				duration = -1
+			}
+		}
+	}
+
+	DD_SP7_bandao_4_12 = {
+		icon = new_pilings
+		position = 12
+		provinces_to_highlight = {  }
+
+		trigger = {
+			OR = {
+				navy_size_percentage = 1
+				navy_size = 80
+			}
+			custom_trigger_tooltip = {
+				tooltip = DD_SP7_bandao_4_12_ttt
+				has_country_modifier = DD_ARA_beautiful_interaction_5
+			}
+		}
+
+		effect = {
+			set_country_flag = DD_SP7_bandao_4_12_flag
+			custom_tooltip = DD_SP7_bandao_4_12.t
+			add_country_modifier = {
+				name = DD_SP7_bandao_4_12_buff
+				duration = 18250
+			}
+		}
+	}
+
+	DD_SP7_bandao_4_13 = {
+		icon = mission_sailor_boat
+		position = 13
+		required_missions = { DD_SP7_bandao_4_12 }
+		provinces_to_highlight = {  }
+
+		trigger = {
+			navy_size = 100
+			OR = {
+				galley_fraction = 0.25
+				heavy_ship_fraction = 0.25
+				transport_fraction = 0.25
+				light_ship_fraction = 0.25
+			}
+		}
+
+		effect = {
+			complex_dynamic_effect = {
+				first_custom_tooltip = DD_ARA_4_13_jiangfan
+				first_limit = "
+					galley_fraction = 0.25
+				"
+				first_effect = "
+					add_country_modifier = {
+						name = DD_ARA_4_13_jiangfan_buff
+						duration = -1
+					}
+				"
+				second_custom_tooltip = DD_ARA_4_13_zhongxing
+				second_limit = "
+					heavy_ship_fraction = 0.25
+				"
+				second_effect = "
+					add_country_modifier = {
+						name = DD_ARA_4_13_zhongxing_buff
+						duration = -1
+					}
+				"
+				third_custom_tooltip = DD_ARA_4_13_yunshu
+				third_limit = "
+					transport_fraction = 0.25
+				"
+				third_effect = "
+					add_country_modifier = {
+						name = DD_ARA_4_13_yunshu_buff
+						duration = -1
+					}
+				"
+				fourth_custom_tooltip = DD_ARA_4_13_qingxing
+				fourth_limit = "
+					light_ship_fraction = 0.25
+				"
+				fourth_effect = "
+					add_country_modifier = {
+						name = DD_ARA_4_13_qingxing_buff
+						duration = -1
+					}
+				"
+			}
+		}
+	}
+
+	DD_SP7_bandao_4_14 = {
+		icon = mission_danzig_or_war
+		position = 14
+		required_missions = { DD_SP7_bandao_4_13 }
+		provinces_to_highlight = {  }
+
+		trigger = {
+			navy_tradition = 40
+			sailors_percentage = 0.50
+			max_sailors = 5000
+		}
+
+		effect = {
+			add_yearly_sailors = 5
+			add_country_modifier = {
+				name = DD_SP7_bandao_4_14_buff
+				duration = -1
+			}
+			add_country_modifier = {
+				name = DD_SP7_bandao_4_14_ex_buff
+				duration = -1
+			}
+		}
+	}
+
+	DD_SP7_bandao_4_15 = {
+		icon = mission_galleass
+		position = 15
+		required_missions = { DD_SP7_bandao_4_14 }
+		provinces_to_highlight = {  }
+
+		trigger = {
+			navy_tradition = 60
+			has_flagship = yes
+		}
+
+		effect = {
+			custom_tooltip = DD_SP7_bandao_4_15.t
+			set_country_flag = DD_SP7_bandao_4_15.flag
+			add_country_modifier = {
+				name = DD_SP7_bandao_4_15_buff
+				duration = -1
+			}
+		}
+	}
+}
+SP7_bandao_5_branch = {
+	slot = 5
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+		tag = SP7
+		has_country_flag = DD_ARA_bandao_flag
+	}
+
+	DD_SP7_bandao_5_2 = {
+		icon = sway_the_pope
+		position = 2
+		required_missions = { DD_SP7_bandao_4_1 }
+		provinces_to_highlight = {
+			province_id = 118
+		}
+
+		trigger = {
+			OR = {
+				owns_core_province = 118
+				AND = {
+					alliance_with = PAP
+					has_guaranteed = PAP
+					PAP = {
+						has_opinion = {
+							who = ROOT
+							value = 200
+						}
+					}
+					religion = catholic
+					papal_influence = 100
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					NOT = {
+						owns_core_province = 118
+					}
+					alliance_with = PAP
+					has_guaranteed = PAP
+					PAP = {
+						has_opinion = {
+							who = ROOT
+							value = 200
+						}
+					}
+					religion = catholic
+					papal_influence = 100
+				}
+				TT_NYDD_complete_by_dip_tt_yes = yes
+				custom_tooltip = DD_SP7_bandao_4_5.t
+				set_country_flag = general_flag_Rome_flag
+				transfer_papal_controller = ROOT
+				add_historical_friend = PAP
+				create_subject = {
+					subject_type = vassal
+					subject = PAP
+				}
+				PAP = {
+					add_historical_friend = ROOT
+				}
+				# add_country_modifier = {
+				# 	name = DD_SP7_bandao_5_2_buff
+				# 	duration = -1
+				# }
+			}
+			else = {
+				TT_NYDD_complete_by_dip_tt_no = yes
+				tooltip = {
+					custom_tooltip = DD_SP7_bandao_4_5.t
+					set_country_flag = general_flag_Rome_flag
+					transfer_papal_controller = ROOT
+					add_historical_friend = PAP
+					create_subject = {
+						subject_type = vassal
+						subject = PAP
+					}
+					PAP = {
+						add_historical_friend = ROOT
+					}
+					# add_country_modifier = {
+					# 	name = DD_SP7_bandao_5_2_buff
+					# 	duration = -1
+					# }
+				}
+			}
+			if = {
+				limit = {
+					owns_core_province = 118
+				}
+				TT_NYDD_complete_by_conquer_tt_yes = yes
+				custom_tooltip = DD_SP7_bandao_5_2_tt
+				custom_tooltip = NYDD_ASU_protech_roma_tt
+				set_country_flag = general_flag_Rome_flag
+				set_country_flag = DD_roma_conquer_flag
+			}
+			else = {
+				TT_NYDD_complete_by_conquer_tt_no = yes
+				custom_tooltip = DD_SP7_bandao_5_2_tt
+				custom_tooltip = NYDD_ASU_protech_roma_tt
+			}
+		}
+	}
+
+	DD_SP7_bandao_5_4 = {
+		icon = overshadow_venice
+		position = 4
+		required_missions = { DD_SP7_bandao_4_3 }
+		provinces_to_highlight = {
+			OR = {
+				area = venetia_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			venetia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			# custom_tooltip = DD_SP7_bandao_5_4.tt
+			# hidden_effect = {
+			# 	add_country_modifier = {
+			# 		name = DD_SP7_bandao_5_4_weinisi_buff
+			# 		duration = -1
+			# 	}
+			# }
+			change_government_reform_progress = 100
+			add_country_modifier = {
+				name = DD_SP7_bandao_5_4_buff
+				duration = -1
+			}
+			# custom_tooltip = ven_access_milanese_and_florentine_events_tt
+            # set_country_flag = ven_access_italian_events_flag
+			if = {
+				limit = {
+					overlord_of = PAP
+				}
+				custom_tooltip = DD_SP7_bandao_3_4.t
+				PAP = {
+					venetia_area = {
+						remove_core = ROOT
+						add_core = PAP
+						cede_province = PAP
+					}
+					carinthia_area = {
+						remove_core = ROOT
+						add_core = PAP
+						cede_province = PAP
+					}
+					change_government_reform_progress = 100
+					add_country_modifier = {
+						name = DD_SP7_bandao_5_4_buff
+						duration = -1
+					}
+				}
+			}
+		}
+	}
+
+	DD_SP7_bandao_5_8 = {
+		icon = mission_chichen_itza
+		position = 8
+		required_missions = { DD_SP7_bandao_4_7 }
+		provinces_to_highlight = {
+			area = colombian_amazonas_area
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			colombian_amazonas_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			add_years_of_income = 0.5
+			add_country_modifier = {
+				name = DD_SP7_bandao_5_8_buff
+				duration = 9125
+			}
+			brazil_region = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+
+	DD_SP7_bandao_5_10 = {
+		icon = mission_norwegian_south_america
+		position = 10
+		required_missions = { DD_SP7_bandao_5_8 }
+		provinces_to_highlight = {
+			area = amazon_area
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			amazon_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			add_years_of_income = 0.5
+			add_country_modifier = {
+				name = DD_SP7_bandao_5_10_buff
+				duration = 9125
+			}
+		}
+	}
+
+	DD_SP7_bandao_5_13 = {
+		icon = army_reforms
+		position = 13
+		required_missions = {  }
+		provinces_to_highlight = {  }
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DD_SP7_bandao_5_13_ttt
+				has_country_modifier = DD_ARA_beautiful_interaction_1
+			}
+			army_professionalism = 0.25
+			army_tradition = 75
+			infantry_fraction = 0.5
+		}
+
+		effect = {
+			custom_tooltip = DD_SP7_bandao_5_13.tt
+			add_army_professionalism = 0.05
+			custom_tooltip = DD_SP7_bandao_5_13.t
+			set_country_flag = DD_SP7_bandao_5_13.flag
+		}
+	}
+
+	DD_SP7_bandao_5_15 = {
+		icon = spa_tercios_system
+		position = 15
+		required_missions = { DD_SP7_bandao_5_13 }
+		provinces_to_highlight = {  }
+
+		trigger = {
+			army_professionalism = 0.5
+			army_tradition = 50
+			has_reform = NYDD_ASU_bigfanghzheng_reform
+		}
+
+		effect = {
+			custom_tooltip = DD_SP7_bandao_5_15.t
+			set_country_flag = DD_SP7_bandao_5_15.flag
+			add_country_modifier = {
+				name = DD_SP7_bandao_5_15_buff
+				duration = -1
+			}
+		}
+	}
+}
+
+SP7_lading_ex_1_branch = {
+	slot = 1
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+		tag = SP7
+		has_country_flag = DD_ARA_lading_flag
+	}
+
+	DD_SP7_lading_ex_1_2 = {
+		icon = fra_crown_seat_capital
+		position = 2
+		required_missions = { DD_SP7_lading_ex_2_1 }
+		provinces_to_highlight = {
+			OR = {
+				area = pyrenees_area
+				area = guyenne_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			OR = {
+				AND = {
+					pyrenees_area = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					guyenne_area = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+				}
+				AND = {
+					GUY = {
+						alliance_with = SP7
+						marriage_with = ROOT
+						historical_friend_with = SP7
+						has_opinion = {
+							who = ROOT
+							value = 180
+						}
+						trust = { who = SP7 value = 80 }
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					pyrenees_area = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					guyenne_area = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+				}
+				custom_tooltip = DD_SP7_lading_1_2_zhengfu_yes
+				pyrenees_area = {
+					add_province_modifier = {
+						name = DD_SP7_lading_1_2_zhengfu_buff
+						duration = -1
+					}
+				}
+				guyenne_area = {
+					add_province_modifier = {
+						name = DD_SP7_lading_1_2_zhengfu_buff
+						duration = -1
+					}
+				}
+				custom_tooltip = extend_DD_ARA.64.a_buff.t
+				hidden_effect = {
+					extend_country_modifier = {
+						name = DD_ARA.64.a_buff
+						duration = 1825
+					}
+				}
+				custom_tooltip = DD_SP7_lading_1_2_waijiao_no
+				tooltip = {
+					create_subject = {
+						subject_type = appanage
+						subject = GUY
+					}
+					add_country_modifier = {
+						name = DD_SP7_lading_1_2_buff
+						duration = -1
+					}
+				}
+			}
+			else = {
+				custom_tooltip = DD_SP7_lading_1_2_zhengfu_no
+				tooltip = {
+					pyrenees_area = {
+						add_province_modifier = {
+							name = DD_SP7_lading_1_2_zhengfu_buff
+							duration = -1
+						}
+					}
+					guyenne_area = {
+						add_province_modifier = {
+							name = DD_SP7_lading_1_2_zhengfu_buff
+							duration = -1
+						}
+					}
+					custom_tooltip = extend_DD_ARA.64.a_buff.t
+					hidden_effect = {
+						extend_country_modifier = {
+							name = DD_ARA.64.a_buff
+							duration = 1825
+						}
+					}
+				}
+				custom_tooltip = DD_SP7_lading_1_2_waijiao_yes
+				create_subject = {
+					subject_type = appanage
+					subject = GUY
+				}
+				add_country_modifier = {
+					name = DD_SP7_lading_1_2_buff
+					duration = -1
+				}
+			}
+		}
+	}
+
+	DD_SP7_lading_ex_1_4 = {
+		icon = the_auld_alliance
+		position = 4
+		required_missions = { DD_SP7_lading_ex_2_3 }
+		provinces_to_highlight = {
+			area = brittany_area
+			OR = {
+				NOT = { country_or_non_sovereign_subject_holds = ROOT }
+				devastation = 1
+				AND = {
+					province_id = 169
+					NOT = {
+						num_of_times_improved = 4
+					}
+				}
+			}
+		}
+
+		trigger = {
+			OR = {
+				brittany_area = {
+					type = all
+					owned_by = ROOT
+					NOT = { devastation = 1 }
+				}
+				BRI = {
+					NOT = {
+						liberty_desire = 25
+					}
+					is_subject_of = ROOT
+				}
+			}
+			169 = { num_of_times_improved = 4 }
+		}
+
+		effect = {
+			country_event = { id = flavor_fra.104 }
+
+			if = {
+				limit = {
+					BRI = {
+						NOT = {
+							liberty_desire = 25
+						}
+						is_subject_of = ROOT
+					}
+				}
+				add_country_modifier = {
+					name = DD_SP7_lading_1_4_buff
+					duration = -1
+				}
+			}
+			else = {
+				brittany_area = {
+					change_culture = ROOT
+				}
+			}
+		}
+	}
+
+	DD_SP7_lading_ex_1_8 = {
+		icon = unite_the_league
+		position = 8
+		required_missions = { DD_SP7_lading_ex_2_7 }
+		provinces_to_highlight = {
+			OR = {
+				area = weser_area
+				area = lower_saxony_area
+				area = mecklenburg_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 8
+				OR = {
+					area = weser_area
+					area = lower_saxony_area
+					area = mecklenburg_area
+				}
+			}
+		}
+
+		effect = {
+			# every_country = {
+			# 	limit = {
+			# 		OR = {
+			# 			controls = 1775
+			# 			controls = 4141
+			# 			controls = 13
+			# 		}
+			# 	}
+			# 	country_event = {
+			# 		id = DD_ARA.68
+			# 	}
+			# }
+			#custom_tooltip = SPACE
+			add_mercantilism_or_monarch_power = { amount = 2 }
+			custom_tooltip = " "
+			45 = {
+				add_trade_modifier = {
+					who = ROOT
+					duration = 5475
+					power = 60
+					key = NED_HANSA_ALLIANCES
+				}
+			}
+			custom_tooltip = " "
+			add_years_of_income = 1
+			add_country_modifier = {
+				name = "pru_construction_modifier"
+				duration = 7300
+			}
+			# if = {
+			# 	limit = {
+			# 		has_dlc = "Domination"
+			# 		has_dlc = "Leviathan"
+			# 		1775 = {
+			# 			NOT = {
+			# 				has_great_project = {
+			# 					type = kiel_canal
+			# 					tier = 1
+			# 				}
+			# 			}
+			# 		}
+			# 		NOT = { adm_tech = 22 }
+			# 	}
+			# 	custom_tooltip = brapru_enable_construction_kiel_canal_tt
+			# 	hidden_effect = {
+			# 		1775 = {
+			# 			add_great_project = {
+			# 				type = kiel_canal
+			# 			}
+			# 		}
+			# 	}
+			# }
+			# else = {
+			# 	add_years_of_income = 1
+			# 	add_country_modifier = {
+			# 		name = "pru_construction_modifier"
+			# 		duration = 7300
+			# 	}
+			# 	1775 = {
+			# 		if = {
+			# 			limit = { has_construction = great_project }
+			# 			add_construction_progress = 0.25
+			# 		}
+			# 	}
+			# }
+		}
+	}
+
+	DD_SP7_lading_ex_1_10 = {
+		icon = construct_the_kiel_canal
+		position = 10
+		required_missions = { DD_SP7_lading_ex_2_9 }
+		provinces_to_highlight = {
+			OR = {
+				area = vorpommern_area
+				area = hinter_pommern_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			vorpommern_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			hinter_pommern_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = DD_SP7_lading_ex_1_10_modifier
+				duration = -1
+			}
+		}
+	}
+
+	DD_SP7_lading_ex_1_13 = {
+		icon = mission_crown_of_sweden
+		position = 13
+		required_missions = {
+			DD_SP7_lading_ex_2_12
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = gotaland_area
+				area = vastra_gotaland_area
+				area = svealand_area
+				area = ostra_svealand_area
+				area = norrland_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 10
+				OR = {
+					area = gotaland_area
+					area = vastra_gotaland_area
+					area = svealand_area
+					area = ostra_svealand_area
+					area = norrland_area
+				}
+			}
+		}
+
+		effect = {
+			unlock_estate_privilege = {
+				estate_privilege = estate_burghers_forest_expansion
+			}
+			custom_tooltip = DD_SP7_lading_ex_1_13.t
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						region = scandinavia_region
+						OR = {
+							trade_goods = grain
+							trade_goods = fish
+							trade_goods = livestock
+						}
+					}
+					add_province_modifier = {
+						name = swe_support_of_the_peasantry_prov
+						duration = -1
+					}
+				}
+			}
+			country_event = {
+				id = flavor_swe.112
+			}
+		}
+	}
+
+	DD_SP7_lading_ex_1_15 = {
+		icon = mission_crown_of_norway
+		position = 15
+		required_missions = { DD_SP7_lading_ex_1_13 }
+		provinces_to_highlight = {
+			OR = {
+				area = eastern_norway
+				area = western_norway
+				area = northern_norway
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			eastern_norway = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			western_norway = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			northern_norway = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			unlock_estate_privilege = {
+				estate_privilege = estate_burghers_mountain_expansion
+			}
+			custom_tooltip = " "
+			add_country_modifier = {
+				name = DD_SP7_lading_ex_1_15_buff
+				duration = -1
+			}
+			country_event = {
+				id = flavor_nor.48
+			}
+		}
+	}
+}
+SP7_lading_ex_2_branch = {
+	slot = 2
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+		tag = SP7
+		has_country_flag = DD_ARA_lading_flag
+
+	}
+
+	DD_SP7_lading_ex_2_1 = {
+		icon = fra_appease_the_princes
+		position = 1
+		provinces_to_highlight = {
+			region = france_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = DD_SP7_lading_ex_2_1_ttt1
+					any_country = {
+						capital_scope = {
+							region = france_region
+						}
+						alliance_with = SP7
+						has_opinion = {
+							who = ROOT
+							value = 150
+						}
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = DD_SP7_lading_ex_2_1_ttt2
+					any_country = {
+						capital_scope = {
+							region = france_region
+						}
+						NYDD_be_insulted_trigger = yes
+						NOT = {
+							army_size = SP7
+						}
+					}
+				}
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					value = 5
+					region = france_region
+				}
+			}
+		}
+
+		effect = {
+			france_region = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
+			country_event_with_option_insight = {
+				id = DD_ARA.64
+				option_1 = "
+					add_country_modifier = {
+						name = DD_ARA.64.a_buff
+						duration = 18250
+					}
+					custom_tooltip = DD_FRA_2a_tt
+					set_global_flag = DD_FRA_untie_war_flag
+				"
+				option_2 = "
+					add_country_modifier = {
+						name = DD_ARA.64.b_buff
+						duration = 18250
+					}
+					custom_tooltip = DD_ARA.64.b.t
+					set_global_flag = DD_ARA.64.b.flag
+				"
+			}
+		}
+	}
+
+	DD_SP7_lading_ex_2_2 = {
+		icon = the_gallic_wars
+		position = 2
+		required_missions = { DD_SP7_lading_ex_2_1 }
+		provinces_to_highlight = {
+			OR = {
+				area = languedoc_area
+				area = provence_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			OR = {
+				AND = {
+					languedoc_area = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					provence_area = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+				}
+				AND = {
+					PRO = {
+						alliance_with = SP7
+						marriage_with = ROOT
+						historical_friend_with = SP7
+						has_opinion = {
+							who = ROOT
+							value = 180
+						}
+						trust = { who = SP7 value = 80 }
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					languedoc_area = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					provence_area = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+				}
+				custom_tooltip = DD_SP7_lading_2_2_zhengfu_yes
+				languedoc_area = {
+					add_province_modifier = {
+						name = DD_SP7_lading_2_2_zhengfu_buff
+						duration = -1
+					}
+				}
+				provence_area = {
+					add_province_modifier = {
+						name = DD_SP7_lading_2_2_zhengfu_buff
+						duration = -1
+					}
+				}
+				custom_tooltip = extend_DD_ARA.64.a_buff.t
+				hidden_effect = {
+					extend_country_modifier = {
+						name = DD_ARA.64.a_buff
+						duration = 1825
+					}
+				}
+				custom_tooltip = DD_SP7_lading_2_2_waijiao_no
+				tooltip = {
+					create_subject = {
+						subject_type = appanage
+						subject = PRO
+					}
+					add_country_modifier = {
+						name = DD_SP7_lading_2_2_buff
+						duration = -1
+					}
+				}
+			}
+			else = {
+				custom_tooltip = DD_SP7_lading_2_2_zhengfu_no
+				tooltip = {
+					languedoc_area = {
+						add_province_modifier = {
+							name = DD_SP7_lading_2_2_zhengfu_buff
+							duration = -1
+						}
+					}
+					provence_area = {
+						add_province_modifier = {
+							name = DD_SP7_lading_2_2_zhengfu_buff
+							duration = -1
+						}
+					}
+					custom_tooltip = extend_DD_ARA.64.a_buff.t
+					hidden_effect = {
+						extend_country_modifier = {
+							name = DD_ARA.64.a_buff
+							duration = 1825
+						}
+					}
+				}
+				custom_tooltip = DD_SP7_lading_2_2_waijiao_yes
+				create_subject = {
+					subject_type = appanage
+					subject = PRO
+				}
+				add_country_modifier = {
+					name = DD_SP7_lading_2_2_buff
+					duration = -1
+				}
+			}
+		}
+	}
+
+	DD_SP7_lading_ex_2_3 = {
+		icon = the_hundred_years_war
+		position = 3
+		required_missions = {
+			DD_SP7_lading_ex_3_2
+			DD_SP7_lading_ex_2_2
+			DD_SP7_lading_ex_1_2
+		}
+		provinces_to_highlight = {
+			OR = {
+				owned_by = FRA
+			}
+		}
+
+		trigger = {
+			OR = {
+				AND = {
+					total_development = FRA
+					diplomatic_reputation = FRA
+					army_size = SPA
+					legitimacy = FRA
+				}
+				NOT = {
+					exists = FRA
+				}
+			}
+		}
+
+		effect = {
+			NYDD_subject_cb_effect = {
+				TAG = BRI
+				MONTH = 120
+			}
+			if = {
+				limit = {
+					exists = FRA
+				}
+				FRA = {
+					country_event_with_insight = {
+						id = DD_ARA.65
+						insight_tooltip = DD_ARA.65_shijianqianzhanwenben
+					}
+				}
+			}
+		}
+	}
+
+	DD_SP7_lading_ex_2_4 = {
+		icon = la_marseillaise
+		position = 4
+		required_missions = { DD_SP7_lading_ex_2_3 }
+		provinces_to_highlight = {
+			OR = {
+				AND = {
+					area = ile_de_france_area
+					NOT = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+				}
+				AND = {
+					owned_by = FRA
+					region = france_region
+				}
+			}
+		}
+
+		trigger = {
+			OR = {
+				war_score_against = {
+					who = FRA
+					value = 75
+				}
+				AND = {
+					ile_de_france_area = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					FRA = {
+						NOT = {
+							any_owned_province = {
+								region = france_region
+							}
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_country_flag = DD_ARA.65.a.flag
+					}
+				}
+				white_peace = FRA
+				custom_tooltip = DD_SP7_lading_2_4.t
+				hidden_effect = {
+					FRA = {
+						every_subject_country = {
+							limit = {
+								is_subject_of_type = appanage
+							}
+							ROOT = {
+								create_subject = {
+									subject_type = appanage
+									subject = PREV
+								}
+							}
+						}
+						release_all_possible_countries = yes
+						every_subject_country = {
+							grant_independence = yes
+
+						}
+					}
+				}
+			}
+			else = {
+				183 = {
+					add_province_modifier = {
+						name = DD_SP7_lading_2_4_buff
+						duration = -1
+					}
+				}
+			}
+		}
+	}
+
+	DD_SP7_lading_ex_2_5 = {
+		icon = king_of_france
+		position = 5
+		required_missions = {
+			DD_SP7_lading_ex_2_4
+			DD_SP7_lading_ex_1_4
+		}
+		provinces_to_highlight = {
+			region = france_region
+			OR = {
+				NOT = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				devastation = 2
+			}
+		}
+
+		trigger = {
+			legitimacy = 100
+			france_region = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+				NOT = { devastation = 2 }
+			}
+		}
+
+		effect = {
+			set_country_flag = DD_ARA.66.b.flag
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						culture = ROOT
+					}
+					change_culture = DD_ARA_french
+				}
+				set_ruler_culture = DD_ARA_french
+				set_heir_culture = DD_ARA_french
+				set_consort_culture = DD_ARA_french
+			}
+			change_primary_culture = DD_ARA_french
+			custom_tooltip = DD_ARA.66.b.t
+			if = {
+				limit = {
+					government = monarchy
+				}
+				add_government_reform = DD_ARA_falanxi_reform
+			}
+
+		}
+	}
+
+	DD_SP7_lading_ex_2_7 = {
+		icon = westphalian_conquest
+		position = 7
+		required_missions = { DD_SP7_lading_ex_3_6 }
+		provinces_to_highlight = {
+			OR = {
+				area = westphalia_area
+				area = north_westphalia_area
+				area = north_rhine_area
+				area = lower_rhineland_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 10
+				OR = {
+					area = westphalia_area
+					area = north_westphalia_area
+					area = north_rhine_area
+					area = lower_rhineland_area
+				}
+			}
+		}
+
+		effect = {
+			westphalia_area = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				add_province_modifier = {
+					name = DD_SP7_lading_ex_2_7_buff
+					duration = -1
+				}
+			}
+			north_westphalia_area = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				add_province_modifier = {
+					name = DD_SP7_lading_ex_2_7_buff
+					duration = -1
+				}
+			}
+			north_rhine_area = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				add_province_modifier = {
+					name = DD_SP7_lading_ex_2_7_buff
+					duration = -1
+				}
+			}
+			lower_rhineland_area = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				add_province_modifier = {
+					name = DD_SP7_lading_ex_2_7_buff
+					duration = -1
+				}
+			}
+			custom_tooltip = DD_SP7_lading_ex_2_7.t
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						AND = {
+							OR = {
+								area = westphalia_area
+								area = north_westphalia_area
+								area = north_rhine_area
+								area = lower_rhineland_area
+							}
+							country_or_non_sovereign_subject_holds = ROOT
+						}
+					}
+					ROOT = {
+						add_army_tradition = 5
+						add_manpower = 0.5
+					}
+				}
+			}
+		}
+	}
+
+	DD_SP7_lading_ex_2_8 = {
+		icon = conquer_lower_saxony
+		position = 8
+		required_missions = { DD_SP7_lading_ex_2_7 }
+		provinces_to_highlight = {
+			OR = {
+				area = hesse_area
+				area = braunschweig_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 5
+				OR = {
+					area = hesse_area
+					area = braunschweig_area
+				}
+			}
+		}
+
+		effect = {
+			# custom_tooltip = pru_accepting_cultures_reduces_3_AE_tt
+			# set_country_flag = reduce_ae_from_prom_cultures_flag
+			change_ruler_stat = {
+				type = mil
+				amount = 1
+			}
+			add_power_projection = {
+				type = pru_lords_franconia_power_projection
+				amount = 25
+			}
+			custom_tooltip = zim_amongst_the_great_powers_tt
+		}
+	}
+
+	DD_SP7_lading_ex_2_9 = {
+		icon = electorate_of_saxony
+		position = 9
+		required_missions = {
+			DD_SP7_lading_ex_1_8
+			DD_SP7_lading_ex_2_8
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = south_saxony_area
+				area = thuringia_area
+				area = northern_saxony_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 7
+				OR = {
+					area = south_saxony_area
+					area = thuringia_area
+					area = northern_saxony_area
+				}
+			}
+			62 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					government = monarchy
+					has_government_attribute = heir
+				}
+				add_country_modifier = {
+					name = sax_many_thrones
+					duration = 7300
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = sax_lots_of_influence
+					duration = 7300
+				}
+			}
+			62 = {
+				province_event = { id = flavor_sax.3 }
+			}
+		}
+	}
+
+	DD_SP7_lading_ex_2_10 = {
+		icon = electorate_of_brandenburg
+		position = 10
+		required_missions = { DD_SP7_lading_ex_2_9 }
+		provinces_to_highlight = {
+			OR = {
+				area = mittelmark_area
+				area = neumark_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			mittelmark_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			neumark_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			custom_tooltip = DD_SP7_lading_ex_1_10.t
+
+			add_country_modifier = {
+				name = DD_SP7_lading_ex_2_10_modifier
+				duration = -1
+			}
+			# unlock_estate_privilege = {
+			# 	estate_privilege = estate_nobles_consolidated_noble_contracts
+			# }
+			# set_country_flag = renovate_berlin_flag
+			# country_event = { id = flavor_brapru.20 }
+			# add_power_projection = {
+			# 	type = mission_rewards_power_projection
+			# 	amount = 25
+			# }
+
+			# if = {
+			# 	limit = {
+			# 		has_dlc = "Domination"
+			# 		has_dlc = "Leviathan"
+			# 		50 = { owned_by = ROOT }
+			# 	}
+			# 	custom_tooltip = pru_unifying_germany_bb_gate_magnificent_tier_tt
+			# }
+			# if = {
+			# 	limit = { has_dlc = "Domination" }
+			# 	50 = {
+			# 		add_province_modifier = {
+			# 			name = pru_palace_of_berlin_modifier
+			# 			duration = -1
+			# 			desc = until_its_sieged_desc
+			# 		}
+			# 	}
+			# }
+		}
+	}
+
+	DD_SP7_lading_ex_2_12 = {
+		icon = mission_crown_of_denmark
+		position = 12
+		required_missions = {
+			DD_SP7_lading_ex_3_11
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = jutland_area
+				area = denmark_area
+				area = skaneland_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			jutland_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			denmark_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			skaneland_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			6 = { center_of_trade = 2 }
+			12 = {
+				custom_tooltip = will_upgrade_center_of_trade_to_level_2_tt
+				hidden_effect = {
+					if = {
+						limit = { NOT = { province_has_center_of_trade_of_level = 2 } }
+						add_center_of_trade_level = 1
+					}
+				}
+			}
+			4142 = {
+				custom_tooltip = will_upgrade_center_of_trade_to_level_2_tt
+				hidden_effect = {
+					if = {
+						limit = { NOT = { province_has_center_of_trade_of_level = 2 } }
+						add_center_of_trade_level = 1
+					}
+				}
+			}
+			add_country_modifier = {
+				name = DD_SP7_lading_ex_2_12_buff
+				duration = 18250
+			}
+		}
+	}
+
+	DD_SP7_lading_ex_2_13 = {
+		icon = mission_danish_england
+		position = 13
+		required_missions = { DD_SP7_lading_ex_2_12 }
+		provinces_to_highlight = {
+			OR = {
+				area = wessex_area
+				area = home_counties_area
+				area = east_anglia_area
+				area = west_midlands_area
+				area = east_midlands_area
+				area = wales_area
+				area = scottish_marches_area
+				area = yorkshire_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 20
+				OR = {
+					area = wessex_area
+					area = home_counties_area
+					area = east_anglia_area
+					area = west_midlands_area
+					area = east_midlands_area
+					area = wales_area
+					area = scottish_marches_area
+					area = yorkshire_area
+				}
+			}
+			236 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = fra_channel_dominance_modifier
+				duration = -1
+			}
+			custom_tooltip = fra_merc_per_province_tt
+			if = {
+				limit = {
+					1269 = { highest_value_trade_node = yes }
+				}
+				hidden_effect = {
+					every_owned_province = {
+						limit = {
+							same_trade_node_as = 1269
+							province_has_center_of_trade_of_level = 1
+						}
+						owner = { add_mercantilism = 1 }
+					}
+				}
+			}
+			country_event_with_option_insight = {
+				id = DD_ARA.73
+				option_1 = "
+					add_country_modifier = {
+					name = DD_ARA.73.a_buff
+					duration = -1
+					}
+				"
+			}
+		}
+	}
+
+	DD_SP7_lading_ex_2_14 = {
+		icon = mission_conquer_skaneland
+		position = 14
+		required_missions = { DD_SP7_lading_ex_2_13 }
+		provinces_to_highlight = {
+			OR = {
+				area = lowlands_area
+				area = highlands_area
+				area = kingdom_of_the_isles_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 8
+				OR = {
+					area = lowlands_area
+					area = highlands_area
+					area = kingdom_of_the_isles_area
+				}
+			}
+			248 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			248 = {
+				if = {
+					limit = { has_dlc = "Leviathan" }
+					add_great_project_tier = {
+						type = edinburgh_castle
+						tier = 1
+					}
+				}
+				add_base_manpower = 3
+				add_local_autonomy = -25
+			}
+			# country_event_with_insight = {
+			# 	id = DD_ARA.75
+			# 	insight_tooltip = DD_ARA.75_shijianqianzhanwenben
+			# }
+		}
+	}
+
+	DD_SP7_lading_ex_2_15 = {
+		icon = mission_rb_rule_britannia_irish_version
+		position = 15
+		required_missions = { DD_SP7_lading_ex_2_14 }
+		provinces_to_highlight = {
+			OR = {
+				area = ulster_area
+				area = connacht_area
+				area = munster_area
+				area = leinster_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			ulster_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			connacht_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			munster_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			leinster_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			munster_area = {
+				add_province_modifier = {
+					name = "eng_irish_revolts"
+					duration = -1
+				}
+			}
+			connacht_area = {
+				add_province_modifier = {
+					name = "eng_irish_revolts"
+					duration = -1
+				}
+			}
+			ulster_area = {
+				add_province_modifier = {
+					name = "eng_irish_revolts"
+					duration = -1
+				}
+			}
+			leinster_area = {
+				add_province_modifier = {
+					name = "eng_irish_revolts"
+					duration = -1
+				}
+			}
+			unlock_estate_privilege = {
+				estate_privilege = estate_nobles_english_copyhold_tenure
+			}
+		}
+	}
+}
+SP7_lading_ex_3_branch = {
+	slot = 3
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+		tag = SP7
+		has_country_flag = DD_ARA_lading_flag
+	}
+
+	DD_SP7_lading_ex_3_2 = {
+		icon = fra_burg_succession
+		position = 2
+		required_missions = { DD_SP7_lading_ex_2_1 }
+		provinces_to_highlight = {
+			OR = {
+				area = west_burgundy_area
+				area = bourgogne_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			OR = {
+				AND = {
+					west_burgundy_area = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					bourgogne_area = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+				}
+				AND = {
+					BUR = {
+						alliance_with = SP7
+						marriage_with = ROOT
+						historical_friend_with = SP7
+						has_opinion = {
+							who = ROOT
+							value = 180
+						}
+						trust = { who = SP7 value = 80 }
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					west_burgundy_area = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					bourgogne_area = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+				}
+				custom_tooltip = DD_SP7_lading_3_2_zhengfu_yes
+				west_burgundy_area = {
+					add_province_modifier = {
+						name = DD_SP7_lading_3_2_zhengfu_buff
+						duration = -1
+					}
+				}
+				bourgogne_area = {
+					add_province_modifier = {
+						name = DD_SP7_lading_3_2_zhengfu_buff
+						duration = -1
+					}
+				}
+				custom_tooltip = extend_DD_ARA.64.a_buff.t
+				hidden_effect = {
+					extend_country_modifier = {
+						name = DD_ARA.64.a_buff
+						duration = 1825
+					}
+				}
+				custom_tooltip = DD_SP7_lading_3_2_waijiao_no
+				tooltip = {
+					create_subject = {
+						subject_type = appanage
+						subject = BUR
+					}
+					add_country_modifier = {
+						name = DD_SP7_lading_3_2_buff
+						duration = -1
+					}
+				}
+			}
+			else = {
+				custom_tooltip = DD_SP7_lading_3_2_zhengfu_no
+				tooltip = {
+					west_burgundy_area = {
+						add_province_modifier = {
+							name = DD_SP7_lading_3_2_zhengfu_buff
+							duration = -1
+						}
+					}
+					bourgogne_area = {
+						add_province_modifier = {
+							name = DD_SP7_lading_3_2_zhengfu_buff
+							duration = -1
+						}
+					}
+					custom_tooltip = extend_DD_ARA.64.a_buff.t
+					hidden_effect = {
+						extend_country_modifier = {
+							name = DD_ARA.64.a_buff
+							duration = 1825
+						}
+					}
+				}
+				custom_tooltip = DD_SP7_lading_3_2_waijiao_yes
+				create_subject = {
+					subject_type = appanage
+					subject = BUR
+				}
+				add_country_modifier = {
+					name = DD_SP7_lading_3_2_buff
+					duration = -1
+				}
+			}
+		}
+	}
+
+	DD_SP7_lading_ex_3_4 = {
+		icon = king_of_naples
+		position = 4
+		required_missions = { DD_SP7_lading_ex_4_3 }
+		provinces_to_highlight = {
+			OR = {
+				area = western_sicily_area
+				area = sicily_area
+				area = calabria_area
+				area = naples_area
+				area = apulia_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			western_sicily_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			sicily_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			calabria_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			naples_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			apulia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = DD_SP7_bandao_4_2_buff
+				duration = -1
+			}
+			country_event_with_insight = {
+				id = DD_ARA.61
+				insight_tooltip = DD_ARA.61_shijianqianzhanwenben
+			}
+		}
+	}
+
+	DD_SP7_lading_ex_3_6 = {
+		icon = encroach_on_the_germans
+		position = 6
+		required_missions = {
+			DD_SP7_lading_ex_2_5
+			DD_SP7_lading_ex_4_5
+		}
+		provinces_to_highlight = {
+			owner = {
+				is_emperor = yes
+			}
+		}
+
+		trigger = {
+			#primary_culture = DD_SP7_french
+			OR = {
+				is_emperor = yes
+				NOT = { hre_size = 1 }
+				AND = {
+					emperor = {
+						NYDD_be_insulted_trigger = yes
+					}
+					military_strength = {
+						who = emperor
+						value = 1
+					}
+					power_projection = 50
+				}
+			}
+		}
+
+		effect = {
+			override_country_name = DD_SP7_lading_falanke
+			add_country_modifier = {
+				name = DD_SP7_lading_3_6_falanke_buff
+				duration = 18250
+			}
+			set_country_flag = DD_SP7_lading_3_6_falanke_flag
+			hidden_effect = {
+				france_region = {
+					limit = {
+						culture_group = french
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					change_culture = DD_SP7_french
+				}
+			}
+			custom_tooltip = DD_SP7_lading_3_6_falanke.t
+			north_german_region = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			south_german_region = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			hidden_effect = {
+				country_event = {
+					id = DD_ARA.66
+					days = 365
+				}
+			}
+		}
+	}
+
+	DD_SP7_lading_ex_3_8 = {
+		icon = bavarian_netherlands
+		position = 8
+		required_missions = { DD_SP7_lading_ex_3_6 }
+		provinces_to_highlight = {
+			region = low_countries_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			OR = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					value = 12
+					region = low_countries_region
+				}
+				any_country = {
+					capital_scope = {
+						region = low_countries_region
+					}
+					has_opinion = {
+						who = ROOT
+						value = 150
+					}
+					guaranteed_by = ROOT
+					alliance_with = ROOT
+					trust = { who = ROOT value = 60 }
+				}
+
+			}
+		}
+
+		effect = {
+			custom_tooltip = DD_SP7_lading_ex_3_8.t
+			hidden_effect = {
+				every_country = {
+					limit = {
+						capital_scope = {
+							region = low_countries_region
+						}
+						has_opinion = {
+							who = ROOT
+							value = 150
+						}
+						guaranteed_by = ROOT
+						alliance_with = ROOT
+						trust = { who = ROOT value = 60 }
+					}
+					ROOT = {
+						create_subject = {
+							subject_type = appanage
+							subject = PREV
+						}
+					}
+				}
+			}
+			custom_tooltip = fra_dutch_cloth_manufactories_tt
+			tooltip = {
+				add_base_production = 1
+				add_province_modifier = {
+					name = fra_french_cloth_centers_modifier
+					duration = -1
+				}
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						region = low_countries_region
+						has_port = yes
+						trade_goods = cloth
+					}
+					add_base_production = 1
+					add_province_modifier = {
+						name = fra_french_cloth_centers_modifier
+						duration = -1
+					}
+				}
+			}
+			add_mercantilism = 3
+		}
+	}
+
+	DD_SP7_lading_ex_3_10 = {
+		icon = bohemian_commonwealth
+		position = 10
+		required_missions = {
+			DD_SP7_lading_ex_2_9
+			DD_SP7_lading_ex_4_9
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = bohemia_area
+				area = erzgebirge_area
+				area = moravia_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			bohemia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			erzgebirge_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			moravia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			custom_tooltip = boh_remove_all_devastation
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						OR = {
+							area = bohemia_area
+							area = moravia_area
+							area = erzgebirge_area
+						}
+					}
+					add_devastation = -100
+				}
+			}
+			custom_tooltip = boh_prevent_negative_traits
+			set_country_flag = boh_prevent_negative_traits
+			country_event_with_insight = {
+				id = DD_ARA.69
+				insight_tooltip = DD_ARA.69_shijianqianzhanwenben
+			}
+
+		}
+	}
+
+	DD_SP7_lading_ex_3_11 = {
+		icon = mission_european_politics
+		position = 11
+		required_missions = {
+			DD_SP7_lading_ex_1_10
+			DD_SP7_lading_ex_2_10
+			DD_SP7_lading_ex_3_10
+			DD_SP7_lading_ex_4_10
+			DD_SP7_lading_ex_5_10
+		}
+		provinces_to_highlight = {
+			OR = {
+				region = iberia_region
+				region = france_region
+				region = italy_region
+				region = low_countries_region
+				region = south_german_region
+				region = north_german_region
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			iberia_region = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			france_region = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			italy_region = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			low_countries_region = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			south_german_region = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			north_german_region = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			remove_country_modifier = DD_ARA.66.b_buff
+			add_country_modifier = {
+				name = DD_SP7_lading_3_11_falanke_buff
+				duration = -1
+			}
+			add_government_reform = DD_ARA_falanke_reform
+			custom_tooltip = DD_SP7_lading_ex_3_11.t
+		}
+	}
+
+	DD_SP7_lading_ex_3_13 = {
+		icon = secure_the_sava
+		position = 13
+		required_missions = {
+			DD_SP7_lading_ex_4_12
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = croatia_area
+				area = bosnia_area
+				area = east_adriatic_coast_area
+				area = serbia_area
+				area = rascia_area
+				area = albania_area
+				area = slavonia_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 16
+				OR = {
+					area = croatia_area
+					area = bosnia_area
+					area = east_adriatic_coast_area
+					area = serbia_area
+					area = rascia_area
+					area = albania_area
+					area = slavonia_area
+				}
+			}
+		}
+
+		effect = {
+			set_country_flag = hun_upgrade_strong_duchies
+			custom_tooltip = DD_SP7_lading_ex_3_13.t
+			set_country_flag = hun_refund_mana_on_tech
+			custom_tooltip = hun_refund_mana_on_tech_tt
+		}
+	}
+
+	DD_SP7_lading_ex_3_15 = {
+		icon = mission_pf_cross
+		position = 15
+		required_missions = { DD_SP7_lading_ex_3_13 }
+		provinces_to_highlight = {
+			OR = {
+				area = bulgaria_area
+				area = silistria_area
+				area = thrace_area
+				area = macedonia_area
+				area = northern_greece_area
+				area = morea_area
+				area = aegean_archipelago_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 16
+				OR = {
+					area = bulgaria_area
+					area = silistria_area
+					area = thrace_area
+					area = macedonia_area
+					area = northern_greece_area
+					area = morea_area
+					area = aegean_archipelago_area
+				}
+			}
+			151 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			country_event = {
+				id = DD_ARA.76
+			}
+		}
+	}
+
+	DD_SP7_lading_ex_3_16 = {
+		icon = carolingian_empire
+		position = 15
+		required_missions = {
+			DD_SP7_lading_ex_1_15
+			DD_SP7_lading_ex_2_15
+			DD_SP7_lading_ex_3_15
+			DD_SP7_lading_ex_4_15
+			DD_SP7_lading_ex_5_15
+		}
+		provinces_to_highlight = {
+
+		}
+
+		trigger = {
+			OR = {
+				power_projection = 100
+				is_hegemon = yes
+			}
+		}
+
+		effect = {
+			country_event_with_insight = {
+				id = DD_ARA.77
+				insight_tooltip = DD_ARA.77_shijianqianzhanwenben
+			}
+		}
+	}
+}
+SP7_lading_ex_4_branch = {
+	slot = 4
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+		tag = SP7
+		has_country_flag = DD_ARA_lading_flag
+	}
+
+	DD_SP7_lading_ex_4_1 = {
+		icon = invade_egypt
+		position = 1
+		provinces_to_highlight = {
+			owner = {
+				capital_scope = {
+					region = italy_region
+				}
+				army_size = ROOT
+			}
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DD_SP7_lading_ex_4_1_ttt
+				all_country = {
+					OR = {
+						NOT = {
+							capital_scope = {
+								region = italy_region
+							}
+						}
+						AND = {
+							capital_scope = {
+								region = italy_region
+							}
+							 NOT = {
+								army_size = ROOT
+							}
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = DD_SP7_bandao_4_1_buff
+				duration = 7300
+			}
+			italy_region = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+
+	DD_SP7_lading_ex_4_2 = {
+		icon = Burn_Wooden_Wall
+		position = 2
+		required_missions = { DD_SP7_lading_ex_4_1 }
+		provinces_to_highlight = {
+			OR = {
+				area = liguria_area
+				area = corsica_sardinia_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 6
+				OR = {
+					area = liguria_area
+					area = corsica_sardinia_area
+				}
+			}
+
+		}
+
+		effect = {
+			add_treasury = 500
+			add_country_modifier = {
+				name = DD_SP7_bandao_3_4_buff
+				duration = -1
+			}
+			if = {
+                limit = { has_estate = estate_burghers }
+                set_country_flag = fra_enable_italian_bookkeeping_privilege_flag
+                if = {
+                    limit = {
+                        has_dlc = "Emperor"
+                    }
+                    custom_tooltip = fra_enable_italian_bookkeeping_privilege_tt
+                }
+                add_estate_loyalty = {
+                    estate = estate_burghers
+                    loyalty = 15
+                }
+            }
+		}
+	}
+
+	DD_SP7_lading_ex_4_3 = {
+		icon = complete_the_risorgimento
+		position = 3
+		required_missions = {
+			DD_SP7_lading_ex_4_2
+			DD_SP7_lading_ex_5_2
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = tuscany_area
+				area = emilia_romagna_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 8
+				OR = {
+					area = tuscany_area
+					area = emilia_romagna_area
+				}
+			}
+		}
+
+		effect = {
+			change_innovativeness = 5
+			add_country_modifier = {
+				name = DD_SP7_bandao_4_3_buff
+				duration = -1
+			}
+		}
+	}
+
+	DD_SP7_lading_ex_4_4 = {
+		icon = sway_the_pope
+		position = 4
+		required_missions = { DD_SP7_lading_ex_4_3 }
+		provinces_to_highlight = {
+			OR = {
+				area = lazio_area
+				area = central_italy_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 6
+				OR = {
+					area = lazio_area
+					area = central_italy_area
+				}
+			}
+		}
+
+		effect = {
+			set_religion_papacy_active = {
+				religion = catholic
+				active = no
+			}
+			custom_tooltip = DD_SP7_bandao_4_5.t
+			set_country_flag = general_flag_Rome_flag
+			add_ruler_modifier = {
+				name = DD_SP7_lading_4_4_buff
+				duration = -1
+			}
+		}
+	}
+
+	DD_SP7_lading_ex_4_5 = {
+		icon = establish_client_states
+		position = 5
+		required_missions = {
+			DD_SP7_lading_ex_3_4
+			DD_SP7_lading_ex_4_4
+			DD_SP7_lading_ex_5_4
+		}
+		provinces_to_highlight = {
+			region = italy_region
+			OR = {
+				NOT = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				unrest = 2
+			}
+		}
+
+		trigger = {
+			italy_region = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+				NOT = {
+					unrest = 2
+				}
+			}
+		}
+
+		effect = {
+			country_event_with_option_insight = {
+				id = DD_ARA.62
+				option_1 = "
+					add_government_reform = DD_ARA_shengzuo_reform
+				"
+			}
+		}
+	}
+
+	DD_SP7_lading_ex_4_7 = {
+		icon = rhineland_conquest
+		position = 7
+		required_missions = { DD_SP7_lading_ex_3_6 }
+		provinces_to_highlight = {
+			OR = {
+				area = palatinate_area
+				area = alsace_area
+				area = lower_swabia_area
+				area = upper_rhineland_area
+				area = upper_swabia_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 10
+				OR = {
+					area = palatinate_area
+					area = alsace_area
+					area = lower_swabia_area
+					area = upper_rhineland_area
+					area = upper_swabia_area
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						has_won_war_against = { max_years_since = 25 who = emperor }
+						has_won_war_against = { max_years_since = 25 who = SWA }
+					}
+				}
+				add_country_modifier = {
+					name = DD_SP7_lading_ex_4_7_buff
+					duration = -1
+				}
+				custom_tooltip = DD_SP7_lading_ex_4_7_yes.t
+				every_country = {
+					limit = {
+						OR = {
+							capital_scope = {
+								region = north_german_region
+							}
+							capital_scope = {
+								region = south_german_region
+							}
+						}
+					}
+					add_country_modifier = {
+						name = DD_SP7_lading_ex_4_7_ex_2_buff
+						duration = 3650
+					}
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = DD_SP7_lading_ex_4_7_buff
+					duration = 18250
+				}
+				custom_tooltip = DD_SP7_lading_ex_4_7_no.t
+				every_country = {
+					limit = {
+						OR = {
+							capital_scope = {
+								region = north_german_region
+							}
+							capital_scope = {
+								region = south_german_region
+							}
+						}
+					}
+					add_country_modifier = {
+						name = DD_SP7_lading_ex_4_7_ex_1_buff
+						duration = 3650
+					}
+				}
+			}
+		}
+	}
+
+	DD_SP7_lading_ex_4_8 = {
+		icon = bavarian_cultural_dominance
+		position = 8
+		required_missions = { DD_SP7_lading_ex_4_7 }
+		provinces_to_highlight = {
+			OR = {
+				area = lower_bavaria_area
+				area = upper_bavaria_area
+				area = east_bavaria_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 7
+				OR = {
+					area = lower_bavaria_area
+					area = upper_bavaria_area
+					area = east_bavaria_area
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = bav_splendorous_bavaria
+				duration = 7300
+			}
+			country_event_with_insight = {
+				id = DD_ARA.70
+				insight_tooltip = DD_ARA.70_shijianqianzhanwenben
+			}
+		}
+	}
+
+	DD_SP7_lading_ex_4_9 = {
+		icon = reorganize_the_confederacy
+		position = 9
+		required_missions = {
+			DD_SP7_lading_ex_4_8
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = romandie_area
+				area = switzerland_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 8
+				OR = {
+					area = romandie_area
+					area = switzerland_area
+				}
+			}
+		}
+
+		effect = {
+			set_country_flag = pap_swiss_guard_mission_flag
+			custom_tooltip = DD_SP7_lading_ex_4_9.t
+			add_country_modifier = {
+				name = mlo_the_swiss_mercs
+				duration = 18250
+			}
+		}
+	}
+
+	DD_SP7_lading_ex_4_10 = {
+		icon = humiliate_austria
+		position = 10
+		required_missions = { DD_SP7_lading_ex_4_9 }
+		provinces_to_highlight = {
+			OR = {
+				area = tirol_area
+				area = inner_austria_area
+				area = carinthia_area
+				area = austria_proper_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 12
+				OR = {
+					area = tirol_area
+					area = inner_austria_area
+					area = carinthia_area
+					area = austria_proper_area
+				}
+			}
+		}
+
+		effect = {
+			#custom_tooltip = DD_SP7_lading_ex_4_10.t
+			#custom_tooltip = SPACE
+			73 = {
+				add_province_modifier = {
+					name = hab_tirol_mine
+					duration = -1
+				}
+			}
+			complex_dynamic_effect = {
+				first_custom_tooltip = HAB_IF_AGE_OF_DISCOVERY
+				first_limit = "
+					current_age = age_of_discovery
+				"
+				first_effect = "
+					add_country_modifier_for_age = {
+						name = hab_onwards_for_glory
+						age = age_of_discovery
+						else = \"
+							add_army_tradition_or_mil_power = { amount = 30 }
+							custom_tooltip = SEPERATOR_TOOLTIP
+						\"
+					}
+
+					add_mil_power = 100
+				"
+				second_custom_tooltip = HAB_IF_NOT_AGE_OF_DISCOVERY
+				second_limit = "
+					NOT = { current_age = age_of_discovery }
+				"
+				second_effect = "
+					add_country_modifier = {
+						name = hab_clinging_onto_past_tales
+						duration = 7300
+					}
+
+					add_army_tradition_or_mil_power = { amount = 15 }
+				"
+			}
+
+		}
+	}
+
+	DD_SP7_lading_ex_4_12 = {
+		icon = mission_partition_poland
+		position = 12
+		required_missions = {
+			DD_SP7_lading_ex_3_11
+		}
+		provinces_to_highlight = {
+			region = poland_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 20
+				region = poland_region
+			}
+		}
+
+		effect = {
+			custom_tooltip = DD_SP7_lading_ex_4_12.t
+			tooltip = {
+				add_province_modifier = {
+					name = pol_breadbasket_europe_modifier
+					duration = 7300
+				}
+			}
+			change_price = {
+				trade_goods = grain
+				key = polish_grain
+				value = 0.2
+				duration = -1
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						trade_goods = grain
+					}
+					add_province_modifier = {
+						name = pol_breadbasket_europe_modifier
+						duration = -1
+					}
+				}
+			}
+			country_event = { id = flavor_pol.28 }
+		}
+	}
+
+	DD_SP7_lading_ex_4_13 = {
+		icon = mission_danzig_or_war
+		position = 13
+		required_missions = { DD_SP7_lading_ex_4_12 }
+		provinces_to_highlight = {
+			region = baltic_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 20
+				region = baltic_region
+			}
+		}
+
+		effect = {
+			add_ruler_modifier = {
+				name = pru_golden_age_of_thought_modifier
+				duration = -1
+			}
+			custom_tooltip = pru_spread_dev_tt
+			hidden_effect = {
+				west_prussia_area = {
+					random_list = {
+						1 = { add_base_tax = 1 }
+						1 = { add_base_production = 1 }
+						1 = { add_base_manpower = 1 }
+					}
+				}
+				east_prussia_area = {
+					random_list = {
+						1 = { add_base_tax = 1 }
+						1 = { add_base_production = 1 }
+						1 = { add_base_manpower = 1 }
+					}
+				}
+			}
+			1926 = {
+				add_trade_modifier = {
+					who = ROOT
+					duration = -1
+					power = 50
+					key = STRONG_MERCHANTS
+				}
+			}
+			38 = {
+				add_or_upgrade_tax_building = yes
+				# add_province_modifier = {
+				# 	name = seat_of_the_rigan_archbishopric
+				# 	duration = -1
+				# }
+				# add_province_modifier = {
+				# 	name = cathedral_of_riga
+				# 	duration = -1
+				# }
+				# add_province_modifier = {
+				# 	name = market_of_riga
+				# 	duration = -1
+				# }
+				# add_province_modifier = {
+				# 	name = fortification_of_riga
+				# 	duration = -1
+				# }
+			}
+		}
+	}
+
+	DD_SP7_lading_ex_4_14 = {
+		icon = mission_dethrone_the_rurikovichs
+		position = 14
+		required_missions = { DD_SP7_lading_ex_4_13 }
+		provinces_to_highlight = {
+			region = russia_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 30
+				region = russia_region
+			}
+		}
+
+		effect = {
+			add_permanent_power_projection = {
+				type = 25_permanent_power_projection
+				amount = 25
+			}
+			russia_region = {
+				add_province_modifier = {
+					name = DD_SP7_lading_ex_4_14_buff
+					duration = -1
+				}
+			}
+		}
+	}
+
+	DD_SP7_lading_ex_4_15 = {
+		icon = mission_beyond_the_urals
+		position = 15
+		required_missions = { DD_SP7_lading_ex_4_14 }
+		provinces_to_highlight = {
+			region = ural_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 10
+				region = ural_region
+			}
+		}
+
+		effect = {
+			change_ruler_stat = {
+				type = mil
+				amount = 1
+			}
+			custom_tooltip = SEPERATOR_TOOLTIP
+			add_prestige_or_monarch_power = { amount = 25 }
+			add_country_modifier = {
+				name = DD_SP7_lading_ex_4_15
+				duration = -1
+			}
+		}
+	}
+}
+SP7_lading_ex_5_branch = {
+	slot = 5
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+		tag = SP7
+		has_country_flag = DD_ARA_lading_flag
+	}
+
+	DD_SP7_lading_ex_5_2 = {
+		icon = kingdom_of_lombardy
+		position = 2
+		required_missions = { DD_SP7_lading_ex_4_1 }
+		provinces_to_highlight = {
+			OR = {
+				area = lombardy_area
+				area = po_valley_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 8
+				OR = {
+					area = lombardy_area
+					area = po_valley_area
+				}
+			}
+		}
+
+		effect = {
+			# custom_tooltip = DD_SP7_bandao_4_4.tt
+			# hidden_effect = {
+			# 	add_country_modifier = {
+			# 		name = DD_SP7_bandao_4_4_milan_buff
+			# 		duration = -1
+			# 	}
+			# }
+			add_prestige_or_monarch_power = { amount = 10 }
+			add_country_modifier = {
+				name = DD_SP7_bandao_4_4_buff
+				duration = -1
+			}
+			change_ruler_stat = {
+                type = adm
+                amount = 1
+            }
+		}
+	}
+
+	DD_SP7_lading_ex_5_4 = {
+		icon = overshadow_venice
+		position = 4
+		required_missions = { DD_SP7_lading_ex_4_3 }
+		provinces_to_highlight = {
+			OR = {
+				area = venetia_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			venetia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			# custom_tooltip = DD_SP7_bandao_5_4.tt
+			# hidden_effect = {
+			# 	add_country_modifier = {
+			# 		name = DD_SP7_bandao_5_4_weinisi_buff
+			# 		duration = -1
+			# 	}
+			# }
+			change_government_reform_progress = 100
+			add_country_modifier = {
+				name = DD_SP7_bandao_5_4_buff
+				duration = -1
+			}
+			# custom_tooltip = ven_access_milanese_and_florentine_events_tt
+            # set_country_flag = ven_access_italian_events_flag
+			# if = {
+			# 	limit = {
+			# 		overlord_of = PAP
+			# 	}
+			# 	custom_tooltip = DD_SP7_bandao_3_4.t
+			# 	PAP = {
+			# 		venetia_area = {
+			# 			remove_core = ROOT
+			# 			add_core = PAP
+			# 			cede_province = PAP
+			# 		}
+			# 		carinthia_area = {
+			# 			remove_core = ROOT
+			# 			add_core = PAP
+			# 			cede_province = PAP
+			# 		}
+			# 		change_government_reform_progress = 100
+			# 		add_country_modifier = {
+			# 			name = DD_SP7_bandao_5_4_buff
+			# 			duration = -1
+			# 		}
+			# 	}
+			# }
+		}
+	}
+
+	DD_SP7_lading_ex_5_8 = {
+		icon = mission_dismantle_hre
+		position = 8
+		required_missions = { DD_SP7_lading_ex_4_7 }
+		provinces_to_highlight = {
+			owner = {
+				is_elector = yes
+			}
+		}
+
+		trigger = {
+			OR = {
+				NOT = { hre_size = 1 }
+				AND = {
+					current_age = age_of_discovery
+					calc_true_if = {
+						desc = DD_SP7_lading_ex_5_8_ttt
+						all_country = {
+							is_elector = yes
+							OR = {
+								alliance_with = ROOT
+								is_subject_of = ROOT
+								capital_scope = {
+									controlled_by = ROOT
+								}
+							}
+						}
+						amount = 4
+					}
+				}
+				AND = {
+					NOT = { current_age = age_of_discovery }
+					calc_true_if = {
+						all_country = {
+							is_elector = yes
+							OR = {
+								alliance_with = ROOT
+								is_subject_of = ROOT
+								capital_scope = {
+									controlled_by = ROOT
+								}
+							}
+						}
+						amount = 7
+					}
+				}
+			}
+		}
+
+		effect = {
+			#custom_tooltip = DD_SP7_lading_ex_5_8.t
+			country_event_with_option_insight = {
+				id = DD_ARA.72
+				option_1 = "
+					dismantle_hre = yes
+					add_permanent_power_projection = {
+						type = hun_permanent_power_projection
+						amount = 20
+					}
+					add_country_modifier = {
+						name = hun_bane_of_the_empire
+						duration = -1
+					}
+					set_country_flag = halve_hegemony_requirements
+					custom_tooltip = DD_ARA.72.tt
+				"
+			}
+		}
+	}
+
+	DD_SP7_lading_ex_5_10 = {
+		icon = mission_destroy_the_hungarians
+		position = 10
+		required_missions = { DD_SP7_lading_ex_4_9 }
+		provinces_to_highlight = {
+			OR = {
+				area = transdanubia_area
+				area = alfold_area
+				area = slovakia_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 10
+				OR = {
+					area = transdanubia_area
+					area = alfold_area
+					area = slovakia_area
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = HAB_UNLOCK_BLACK_ARMY
+			set_country_flag = hab_black_army_unlocked
+			set_country_flag = hun_no_prof_black_army
+			custom_tooltip = hun_black_legion_tt
+			custom_tooltip = SPACE
+			custom_tooltip = boh_unlock_order_of_the_dragon
+			set_country_flag = boh_unlocked_order_of_the_dragon
+		}
+	}
+
+	DD_SP7_lading_ex_5_13 = {
+		icon = mission_rule_ruthenia
+		position = 13
+		required_missions = { DD_SP7_lading_ex_4_12 }
+		provinces_to_highlight = {
+			region = ruthenia_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 20
+				region = ruthenia_region
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = DD_SP7_lading_ex_5_13_buff
+				duration = -1
+			}
+			custom_tooltip = DD_SP7_lading_ex_5_13.t
+			every_province = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					has_terrain = steppe
+				}
+				ROOT = {
+					add_mil_power = 25
+				}
+			}
+		}
+	}
+
+	DD_SP7_lading_ex_5_15 = {
+		icon = mission_ulug_ulus
+		position = 15
+		required_missions = { DD_SP7_lading_ex_5_13 }
+		provinces_to_highlight = {
+			region = crimea_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 20
+				region = crimea_region
+			}
+		}
+
+		effect = {
+			466 = {
+				add_province_modifier = {
+					name = DD_SP7_lading_ex_5_15_buff
+					duration = -1
+				}
+			}
+			custom_tooltip = HORDES_CHILDREN_MAY_NO_LONGER_GAIN_HUNTING_ACCIDENTS
+			set_country_flag = no_more_hunting_for_heir
+			custom_tooltip = SPACE
+			custom_tooltip = HORDES_CONQUERORS_GUARANTEED
+			set_country_flag = hordes_guaranteed_conquerors
+			custom_tooltip = SPACE
+			custom_tooltip = HORDES_IF_RULER_WINS_100_BATTLES_WHILST_CONQUEROR_GAIN_LEGENDARY_CONQUEROR
+			set_country_flag = hordes_legendary_conqueror_battles_flag
+			hidden_effect = {
+				set_variable = {
+					which = NumOfRulerBattles
+					value = 0
+				}
+			}
+		}
+	}
+}

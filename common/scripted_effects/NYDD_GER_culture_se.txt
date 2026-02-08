@@ -1,0 +1,362 @@
+
+DD_GER_cultural_unity_integrated = {
+	DD_GER_execute_effect_for_every_culture = {
+		effect = DD_GER_cultural_unity_integrated_specific
+	}
+
+	hidden_effect = {
+		DD_GER_clear_integration_flag = yes
+		regenerate_government_mechanics = yes
+
+		set_government_power = {
+			mechanic_type = cultural_unity_mechanic
+			power_type = cultural_unity
+			value = 0
+		}
+	}
+}
+DD_GER_after_integrate = {
+	hidden_effect = {
+		[[pommeranian]
+		DD_culture_integrate_effect = {
+			old = "
+			culture = mecklenburgisch_germanic
+			"
+			new = pommeranian
+		}
+		]
+		[[austrian]
+		DD_culture_integrate_effect = {
+			old = "
+			OR = {
+				culture = styria_germanic
+				culture = tirol_germanic
+			}
+			"
+			new = austrian
+		}
+		]
+		[[bavarian]
+		DD_culture_integrate_effect = {
+			old = "
+			culture = salzburg_germanic
+			"
+			new = bavarian
+		}
+		]
+		[[swiss]
+		country_event = {
+			id = DD_BRA.42
+			days = 1
+		}
+		]
+		[[swabian]
+		DD_culture_integrate_effect = {
+			old = "
+			culture = elsasserditsch_germanic
+			"
+			new = swabian
+		}
+		]
+		[[hessian]
+		DD_culture_integrate_effect = {
+			old = "
+			culture = hessisc_germanic
+			"
+			new = hessian
+		}
+		]
+		[[polish]
+		DD_culture_integrate_effect = {
+			old = "
+			OR = {
+				culture = polish
+				culture = vistulan_WS
+				culture = poznan_WS
+				culture = mazowsze_WS
+			}
+			"
+			new = east_germanic
+		}
+		DD_culture_integrate_effect = {
+			old = "
+			culture = schlesian
+			"
+			new = schlesien_germanic
+		}
+		]
+		[[hungarian]
+		DD_culture_integrate_effect = {
+			old = "
+			culture = hungarian
+			"
+			new = Donau_germanic
+		}
+		DD_culture_integrate_effect = {
+			old = "
+			culture = slovak
+			"
+			new = Winden_germanic
+		}
+		]
+		[[romania_germanic]
+		DD_culture_integrate_effect = {
+			old = "
+			OR = {
+				culture = transylvanian
+				culture = wallachia
+				culture = moldavian
+				culture = romanian
+				culture = szekelys
+			}
+			"
+			new = romania_germanic
+		}
+		]
+		[[west_saxons]
+		DD_culture_integrate_effect = {
+			old = "
+			OR = {
+				culture_group = british
+				culture = anglois
+			}
+			"
+			new = west_saxons
+		}
+		]
+		[[frankish_germanic]
+		DD_culture_integrate_effect = {
+			old = "
+			culture_group = french
+			NOT = {
+				culture = anglois
+			}
+			NOT = {
+				culture = wallonian
+			}
+			"
+			new = frankish_germanic
+		}
+		]
+		[[netherland_germanic]
+		DD_culture_integrate_effect = {
+			old = "
+			OR = {
+				culture = dutch
+				culture = frisian
+				culture = flemish
+				culture = friso_saxon_germanic
+				culture = dutch_french
+			}
+			"
+			new = netherland_germanic
+		}
+		DD_culture_integrate_effect = {
+			old = "
+			culture = wallonian
+			"
+			new = wallonien_germanic
+		}
+		]
+		[[Nordseedeutsch_germanic]
+		remove_country_modifier = DD_GER_danish_modifier
+		remove_country_modifier = DD_GER_norwegian_modifier
+		remove_country_modifier = DD_GER_swedish_modifier
+		DD_culture_integrate_effect = {
+			old = "
+			OR = {
+				culture = danish
+				culture = swedish
+				culture = norwegian
+				culture = Danemark_germanic
+				culture = Norwegen_germanic
+				culture = Schweden_germanic
+				culture = goltland_sca
+			}
+			"
+			new = Nordseedeutsch_germanic
+		}
+		DD_culture_integrate_effect = {
+			old = "
+			culture = icelandic
+			"
+			new = Eisland_germanic
+		}
+		]
+		[[danish]
+		DD_culture_integrate_effect = {
+			old = "
+			culture = danish
+			"
+			new = Danemark_germanic
+		}
+		]
+		[[norwegian]
+		DD_culture_integrate_effect = {
+			old = "
+			culture = norwegian
+			"
+			new = Norwegen_germanic
+		}
+		]
+		[[swedish]
+		DD_culture_integrate_effect = {
+			old = "
+			culture = swedish
+			"
+			new = Schweden_germanic
+		}
+		]
+
+
+	}
+}
+DD_GER_cultural_unity_integrated_specific = {
+	if = {
+		limit = {
+			has_country_flag = GER_integrating_$culture$
+		}
+		set_country_flag = GER_integrated_$culture$
+		#custom_tooltip = GER_integrating_$culture$_tt
+		#懒得写
+		add_country_modifier = {
+			name = DD_GER_$culture$_modifier
+			duration = -1
+		}
+		DD_GER_after_integrate = {
+			$culture$ = yes
+		}
+		if = {
+			limit = {
+				calc_true_if = {
+					amount = 2
+					has_country_modifier = DD_GER_danish_modifier
+					has_country_modifier = DD_GER_norwegian_modifier
+					has_country_modifier = DD_GER_swedish_modifier
+				}
+				NOT = {
+					has_country_flag = DD_GER_allow_integrate_Nordseedeutsch_germanic
+				}
+			}
+			custom_tooltip = DD_GER_allow_integrate_Nordseedeutsch_germanic_tt
+		}
+		if = {
+			limit = {
+				has_country_modifier = DD_GER_danish_modifier
+				has_country_modifier = DD_GER_norwegian_modifier
+				has_country_modifier = DD_GER_swedish_modifier
+				NOT = {
+					has_country_flag = DD_GER_allow_integrate_Nordseedeutsch_germanic
+				}
+			}
+			set_country_flag = DD_GER_allow_integrate_Nordseedeutsch_germanic
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_reform = NYDD_BRA_kaiser_union_reform
+				}
+				has_country_flag = DD_GER_need_adm_reform_flag
+			}
+			custom_tooltip = DD_GER_adm_reform_tt
+			tooltip = {
+				add_province_modifier = {
+					name = DD_BRA_automany_modifier_integrate
+					duration = -1
+				}
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						culture_group = germanic
+						OR = {
+							region = north_german_region
+							region = south_german_region
+						}
+						culture = $culture$
+					}
+					add_province_modifier = {
+						name = DD_BRA_automany_modifier_integrate
+						duration = -1
+					}
+				}
+			}
+		}
+
+	}
+}
+# DD_GER_clear_integration_flag = {
+# 	DD_GER_execute_effect_for_every_culture = {
+# 		effect = DD_GER_clear_integration_flag2
+# 	}
+# }
+DD_GER_execute_effect_for_every_culture = {
+	$effect$ = { culture = pommeranian }
+	$effect$ = { culture = austrian }
+	$effect$ = { culture = bavarian }
+	$effect$ = { culture = swiss }
+	$effect$ = { culture = swabian }
+	$effect$ = { culture = franconian }
+	$effect$ = { culture = saxon }
+	$effect$ = { culture = hessian }
+	$effect$ = { culture = hannoverian }
+	$effect$ = { culture = lower_saxon }
+	$effect$ = { culture = prussian }
+	$effect$ = { culture = polish }
+	$effect$ = { culture = hungarian }
+	$effect$ = { culture = romania_germanic }
+	$effect$ = { culture = west_saxons }
+	$effect$ = { culture = frankish_germanic }
+	$effect$ = { culture = netherland_germanic }
+	$effect$ = { culture = Nordseedeutsch_germanic }
+	$effect$ = { culture = danish }
+	$effect$ = { culture = norwegian }
+	$effect$ = { culture = swedish }
+}
+DD_GER_start_integrating = {
+	hidden_effect = {
+		DD_GER_clear_integration_flag = yes
+	}
+
+	custom_tooltip = GER_begin_integrating
+	custom_tooltip = DD_GER_start_integrating_tt
+	set_country_flag = GER_integrating_$culture$
+	tooltip = {
+		add_country_modifier = {
+			name = DD_GER_$culture$_modifier
+			duration = -1
+		}
+	}
+
+	hidden_effect = {
+		regenerate_government_mechanics = yes
+		unfreeze_government_power = {
+			mechanic_type = cultural_unity_mechanic
+			power_type = cultural_unity
+		}
+	}
+}
+DD_GER_clear_integration_flag = {
+	clr_country_flag = GER_integrating_pommeranian
+	clr_country_flag = GER_integrating_austrian
+	clr_country_flag = GER_integrating_bavarian
+	clr_country_flag = GER_integrating_swiss
+	clr_country_flag = GER_integrating_swabian
+	clr_country_flag = GER_integrating_franconian
+	clr_country_flag = GER_integrating_saxon
+	clr_country_flag = GER_integrating_hessian
+	clr_country_flag = GER_integrating_hannoverian
+	clr_country_flag = GER_integrating_lower_saxon
+	clr_country_flag = GER_integrating_prussian
+	clr_country_flag = GER_integrating_netherland_germanic
+
+	clr_country_flag = GER_integrating_polish
+	clr_country_flag = GER_integrating_hungarian
+	clr_country_flag = GER_integrating_romania_germanic
+	clr_country_flag = GER_integrating_west_saxons
+	clr_country_flag = GER_integrating_frankish_germanic
+	clr_country_flag = GER_integrating_Nordseedeutsch_germanic
+	clr_country_flag = GER_integrating_danish
+	clr_country_flag = GER_integrating_norwegian
+	clr_country_flag = GER_integrating_swedish
+}

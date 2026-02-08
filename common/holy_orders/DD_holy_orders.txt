@@ -1,0 +1,143 @@
+DD_BOH_hussite_order = {
+    icon = GFX_holy_order_DD_BOH_hussite_order
+    trigger = {
+        has_country_flag = unlock_DD_BOH_hussite_order_flag
+    }
+	color = { 244 55 9 }
+    cost = 50
+    cost_type = mil_power
+    per_province_effect = {
+		add_base_manpower = 1
+    }
+    per_province_abandon_effect = {
+		add_base_manpower = -1
+    }
+    modifier = {
+		local_manpower_modifier = 0.1
+		local_defensiveness = 0.1
+    }
+    ai_priority = {
+        factor = 0
+    }
+    localization = holy_order
+}
+DD_BOH_church_control = {
+    icon = GFX_holy_order_franciscans
+    trigger = {
+        has_government_mechanic = DD_BOH_holy_mechanic
+    }
+	color = { 110 190 240 }
+    cost = 25
+    cost_type = dip_power
+    per_province_effect = {
+    }
+    per_province_abandon_effect = {
+    }
+    modifier = {
+		local_tax_modifier = 0.1
+		monthly_DD_BOH_holy_power = -0.05
+    }
+    ai_priority = {
+        factor = 0
+    }
+    localization = local_adm
+}
+DD_BOH_mil_control = {
+    icon = GFX_holy_order_jesuits
+    trigger = {
+        has_government_mechanic = DD_BOH_holy_mechanic
+    }
+	color = { 255 240 200 }
+    cost = 25
+    cost_type = mil_power
+    per_province_effect = {
+    }
+    per_province_abandon_effect = {
+    }
+    modifier = {
+		local_manpower_modifier = 0.1
+		monthly_DD_BOH_holy_power = 0.05
+    }
+    ai_priority = {
+        factor = 0
+    }
+    localization = local_adm
+}
+
+
+GER_empire_state = {
+    icon = GFX_holy_order_DD_BRA_empire_state
+    trigger = {
+        has_government_attribute = unlock_empire_state_holy_order
+    }
+    color = { 75  130  135 }
+    cost = 100
+    cost_type = adm_power
+    per_province_effect = {
+    }
+    per_province_abandon_effect = {
+    }
+    modifier = {
+		min_local_autonomy = -10
+        local_governing_cost = -0.1
+		local_tax_modifier = 0.1
+		local_production_efficiency = 0.1
+		local_manpower_modifier = 0.1
+    }
+    ai_priority = {
+        factor = 2
+    }
+    localization = local_adm
+}
+
+EN9_atny_local = {
+    icon = GFX_holy_order_benedictines
+    trigger = {
+        primary_culture = DD_new_english_culture
+        has_reform = NYDD_EN9_federation_reform
+
+    }
+    color = { 255 199 0 }
+    cost = 50
+    cost_type = adm_power
+    per_province_effect = {
+        #add_base_tax = 1
+        custom_tooltip = EN9_atny_local_tt
+    }
+    per_province_abandon_effect = {
+        #add_base_tax = -1
+    }
+    modifier = {
+        local_unrest = -2
+		local_manpower_modifier = 0.2
+    }
+    ai_priority = {
+        factor = 2
+    }
+    localization = local_party
+}
+EN9_wnd_local = {
+    icon = GFX_holy_order_carthusians
+    trigger = {
+        primary_culture = DD_new_english_culture
+        has_reform = NYDD_EN9_federation_reform
+    }
+    color = { 255 7 0 }
+    cost = 50
+    cost_type = adm_power
+    per_province_effect = {
+        #add_base_tax = 1
+        custom_tooltip = EN9_wnd_local_tt
+    }
+    per_province_abandon_effect = {
+        #add_base_tax = -1
+    }
+    modifier = {
+        local_unrest = -2
+        local_production_efficiency = 0.2
+    }
+    ai_priority = {
+        factor = 2
+    }
+    localization = local_party
+}

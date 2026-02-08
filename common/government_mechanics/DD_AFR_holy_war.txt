@@ -1,0 +1,322 @@
+DD_AFR_holy_war_mechanic = {
+	alert_icon_gfx = GFX_alerticons_government_mechanics
+	alert_icon_index = 13
+	available = {
+		#has_dlc = "Domination"
+		NOT = {
+			has_country_flag = ban_DD_AFR_holy_war_mechanic
+		}
+	}
+
+	powers = {
+		DD_AFR_holy_war_power = {
+			gui = DD_AFR_holy_war_gui
+			min = 0
+			max = 100
+			#monarch_power = MIL
+			base_monthly_growth = -0.2
+			scaled_modifier = {
+				modifier = {
+					land_morale = 0.1
+					global_missionary_strength = 0.03
+					tolerance_own = 2
+
+				}
+				start_value = 50
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					mission_completed = NYDD_AFR_make_future
+				}
+				modifier = {
+					monthly_DD_AFR_modern_power = -0.2
+				}
+				start_value = 50
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					NOT = {
+						mission_completed = NYDD_AFR_make_future
+					}
+				}
+				modifier = {
+					monthly_DD_AFR_modern_power = -0.4
+				}
+				start_value = 50
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					NOT = { current_age = age_of_discovery }
+					current_age = age_of_reformation
+				}
+				modifier = {
+					land_morale = -0.05
+					global_missionary_strength = -0.015
+					tolerance_own = -1
+				}
+				start_value = 50
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					NOT = { current_age = age_of_discovery }
+					NOT = { current_age = age_of_reformation }
+				}
+				modifier = {
+					land_morale = -0.05
+					global_missionary_strength = -0.015
+					tolerance_own = -1
+				}
+				start_value = 50
+				end_value = 100
+			}
+
+			reverse_scaled_modifier = {
+				modifier = {
+					land_morale = -0.1
+					global_missionary_strength = -0.03
+					tolerance_own = -3
+
+				}
+				start_value = 0
+				end_value = 50
+			}
+			range_modifier = {
+				trigger = {
+					at_war_with_religious_enemy = yes
+				}
+				modifier = {
+					monthly_DD_AFR_holy_war_power = 0.1
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = {
+					current_age = age_of_reformation
+				}
+				modifier = {
+					monthly_DD_AFR_holy_war_power = -0.1
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = {
+					current_age = age_of_absolutism
+				}
+				modifier = {
+					monthly_DD_AFR_holy_war_power = -0.2
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = {
+					current_age = age_of_revolutions
+				}
+				modifier = {
+					monthly_DD_AFR_holy_war_power = -0.3
+				}
+				start_value = 0
+				end_value = 100
+			}
+		}
+
+	}
+
+}
+DD_AFR_modern_mechanic = {
+	alert_icon_gfx = GFX_alerticons_government_mechanics
+	alert_icon_index = 13
+	available = {
+		#has_dlc = "Domination"
+	}
+
+	powers = {
+		DD_AFR_modern_power = {
+			on_max_reached = {
+				if = {
+					limit = {
+						NOT = {
+							has_country_flag = DD_AFR_finnish_modernize_flag
+						}
+					}
+					country_event = {
+						id = DD_AFR.49
+					}
+				}
+			}
+			min = 0
+			max = 100
+			gui = russian_modernization_gov_mech
+			reset_on_new_ruler = no
+			base_monthly_growth = -0.25
+			development_scaled_monthly_growth = 0
+			monarch_power = adm
+			range_modifier = {
+				trigger = {
+					mission_completed = NYDD_AFR_mordern_country
+					NOT = {
+						has_government_power = {
+							mechanic_type = DD_AFR_modern_mechanic
+							power_type = DD_AFR_modern_power
+							value = 50
+						}
+					}
+				}
+				modifier = {
+					monthly_DD_AFR_modern_power = 1
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_AFR_finnish_modernize_flag
+					num_of_estate_privileges = {
+						estate = estate_burghers
+						value = 3
+					}
+				}
+				modifier = {
+					monthly_DD_AFR_modern_power = -0.25
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_AFR_finnish_modernize_flag
+					num_of_estate_privileges = {
+						estate = estate_church
+						value = 3
+					}
+				}
+				modifier = {
+					monthly_DD_AFR_modern_power = -0.25
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_AFR_finnish_modernize_flag
+					num_of_estate_privileges = {
+						estate = estate_nobles
+						value = 3
+					}
+				}
+				modifier = {
+					monthly_DD_AFR_modern_power = -0.25
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_AFR_finnish_modernize_flag
+					num_of_estate_privileges = {
+						estate = estate_knight
+						value = 3
+					}
+				}
+				modifier = {
+					monthly_DD_AFR_modern_power = -0.25
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_AFR_finnish_modernize_flag
+					num_of_estate_privileges = {
+						estate = estate_muslim
+						value = 3
+					}
+				}
+				modifier = {
+					monthly_DD_AFR_modern_power = -0.25
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_AFR_finnish_modernize_flag
+				}
+				modifier = {
+					technology_cost = -0.1
+					idea_cost = -0.1
+					administrative_efficiency = 0.05
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				modifier = {
+					embracement_cost = -0.5
+					monthly_DD_AFR_holy_war_power = -0.5
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = {
+					has_adm_advisor = yes
+				}
+				modifier = {
+					monthly_DD_AFR_modern_power = 0.1
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = {
+					has_adm_advisor_2 = yes
+				}
+				modifier = {
+					monthly_DD_AFR_modern_power = 0.1
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = {
+					has_adm_advisor_3 = yes
+				}
+				modifier = {
+					monthly_DD_AFR_modern_power = 0.1
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = {
+					has_adm_advisor_4 = yes
+				}
+				modifier = {
+					monthly_DD_AFR_modern_power = 0.1
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = {
+					has_adm_advisor_5 = yes
+				}
+				modifier = {
+					monthly_DD_AFR_modern_power = 0.1
+				}
+				start_value = 0
+				end_value = 100
+			}
+			is_good = yes
+		}
+
+	}
+
+}

@@ -1,0 +1,46 @@
+#1 阿斯图里亚斯——奇异恩典
+song = {
+	name = DD_amazing_grace
+	chance = {
+		modifier = {
+			factor = 1
+			OR = {
+				tag = ASU
+				tag = SPA
+				tag = CAS
+				tag = LON
+			}
+		}
+		modifier = {
+			factor = 0
+			NOT = {
+				OR = {
+					tag = ASU
+					tag = SPA
+					tag = CAS
+					tag = LON
+				}
+			}
+		}
+	}
+}
+#2 阿非利加——我们的国将陨落
+song = {
+	name = DD_our_kindom_will_fall
+	chance = {
+		modifier = {
+			factor = 1
+			OR = {
+				tag = AFR
+			}
+		}
+		modifier = {
+			factor = 0
+			NOT = {
+				OR = {
+					tag = AFR
+				}
+			}
+		}
+	}
+}

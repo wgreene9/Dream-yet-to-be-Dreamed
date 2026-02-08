@@ -1,0 +1,161 @@
+country_decisions = {
+	DD_arab_rename_family = {
+		major = yes
+		potential = {
+			culture_group = turko_semitic
+			NOT = {
+				has_ruler_flag = DD_arab_rename_family
+			}
+			OR = {
+				government = monarchy
+				government = tribal
+			}
+			is_subject = no
+			has_regency = no
+			religion_group = muslim
+			NOT = {
+				OR = {
+					culture = turkish
+				}
+			}
+			NOT = {
+				OR = {
+					tag = ML1
+				}
+			}
+		}
+		allow = {
+			always = yes
+		}
+		effect = {
+			set_ruler_flag = DD_arab_rename_family
+			if = {
+				limit = {
+					SAUD = yes
+				}
+				override_country_name = SAUD
+			}
+			if = {
+				limit = {
+					RASULID = yes
+				}
+				override_country_name = RASULID
+			}
+			if = {
+				limit = {
+					TAHIRIDE = yes
+				}
+				override_country_name = TAHIRIDE
+			}
+			if = {
+				limit = {
+					JABRID = yes
+				}
+				override_country_name = JABRID
+			}
+			if = {
+				limit = {
+					QASIMI = yes
+				}
+				override_country_name = QASIMI
+			}
+			if = {
+				limit = {
+					NABHANI = yes
+				}
+				override_country_name = NABHANI
+			}
+			if = {
+				limit = {
+					YARUBA = yes
+				}
+				override_country_name = YARUBA
+			}
+			if = {
+				limit = {
+					SAID = yes
+				}
+				override_country_name = SAID
+			}
+			if = {
+				limit = {
+					USFURID = yes
+				}
+				override_country_name = USFURID
+			}
+			if = {
+				limit = {
+					JARWANID = yes
+				}
+				override_country_name = JARWANID
+			}
+			if = {
+				limit = {
+					HASHIM = yes
+				}
+				override_country_name = HASHIM
+			}
+
+
+			if = {
+				limit = {
+					HUSAYNID = yes
+				}
+				override_country_name = HUSAYNID
+			}
+			if = {
+				limit = {
+					MAKRAMID = yes
+				}
+				override_country_name = MAKRAMID
+			}
+			if = {
+				limit = {
+					SULEYMANID = yes
+				}
+				override_country_name = SULEYMANID
+			}
+			if = {
+				limit = {
+					HASANID = yes
+				}
+				override_country_name = HASANID
+			}
+
+			if = {
+				limit = {
+					SABAH = yes
+				}
+				override_country_name = SABAH
+			}
+			
+			if = {
+				limit = {
+					ZAYID = yes
+				}
+				override_country_name = ZAYID
+			}
+			if = {
+				limit = {
+					Khayratid = yes
+				}
+				override_country_name = Khayratid
+			}
+			if = {
+				limit = {
+					SABAH = yes
+				}
+				override_country_name = SABAH
+			}
+			if = {
+				limit = {
+					SABAH = yes
+				}
+				override_country_name = SABAH
+			}
+		}
+		ai_will_do = {
+			factor = 100
+		}
+	}
+}

@@ -1,0 +1,129 @@
+DD_MOR_holy_war_mechanic = {
+	alert_icon_gfx = GFX_alerticons_government_mechanics
+	alert_icon_index = 13
+	available = {
+		#has_dlc = "Domination"
+	}
+
+	powers = {
+		DD_MOR_holy_war_power = {
+			gui = DD_MOR_holy_war_gui
+			min = 0
+			max = 100
+			monarch_power = MIL
+			base_monthly_growth = -0.25
+			scaled_modifier = {
+				modifier = {
+					land_morale = 0.1
+					recover_army_morale_speed = 0.2
+					global_manpower_modifier = 0.2
+					monthly_DD_MOR_holy_war_power = -0.25
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = {
+					at_war_with_religious_enemy = yes
+				}
+				modifier = { 
+					monthly_DD_MOR_holy_war_power = 0.1
+				}
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_MOR_35a_flag
+				}
+				modifier = { 
+					province_warscore_cost = -0.1
+				}
+			}
+			
+		}
+		
+	}
+	interactions = {
+		boost_DD_MOR_holy_war = {
+			gui = DD_MOR_holy_war_gui
+			cost_type = DD_MOR_holy_war_power
+			center = no
+			trigger = {
+				mil_power_cost = 50
+				not = {
+					has_government_power = {
+						mechanic_type = DD_MOR_holy_war_mechanic
+						power_type = DD_MOR_holy_war_power
+						value = 100
+					}
+				}
+			}
+			effect = { 
+				mil_power_cost = 50
+				if = {
+					limit = {
+						mission_completed = NYDD_MOR_church
+					}
+					add_government_power = {
+						mechanic_type = DD_MOR_holy_war_mechanic
+						power_type = DD_MOR_holy_war_power
+						value = 10
+					}
+				}
+				else = {
+					add_government_power = {
+						mechanic_type = DD_MOR_holy_war_mechanic
+						power_type = DD_MOR_holy_war_power
+						value = 5
+					}
+				}
+			}
+			cooldown_years = 0
+			ai_chance = {
+				factor = 10
+				modifier = {
+					factor = 0
+					has_government_power = {
+						mechanic_type = DD_MOR_holy_war_mechanic
+						power_type = DD_MOR_holy_war_power
+						value = 90
+					}
+				}
+				modifier = {
+					factor = 0
+					neighbors_tech_discount = 0.05
+				}
+				modifier = {
+					factor = 0
+					not = { mil_power_cost = 500 }
+				}
+				modifier = {
+					factor = 10
+					is_at_war = yes
+				}
+			}
+		}
+	}
+}
+# DD_MOR_califa_mechanic = {
+# 	alert_icon_gfx = GFX_alerticons_government_mechanics
+# 	alert_icon_index = 13
+# 	available = {
+# 		#has_dlc = "Domination"
+# 	}
+# 	interactions = {
+# 		#组建正信军
+# 		DD_MOR_califa_interaction1 = {
+# 			icon = GFX_system_of_councils_adm_button
+# 			trigger = { 
+                
+#             }
+# 			effect = {
+				
+# 			}
+# 			ai_chance = {
+# 				factor = 1
+# 			}
+# 		}
+# 	}
+	
+# }

@@ -1,0 +1,841 @@
+NYAB_HMU_missions_1 = {
+	slot = 1
+	generic = no
+	potential = {
+		OR = {
+			tag = CN4
+			AND = {
+				tag = HMU
+				was_tag = CN4
+			}
+		}
+
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYAB_HMU_many_house_on_land = {
+		icon = mng_pure_land
+		position = 4
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 30
+				development = 10
+			}
+			custom_trigger_tooltip = {
+				tooltip = NYAB_HMU_many_house_on_land_ttt
+				china_superregion = {
+					type = all
+					OR = {
+						NOT = {
+							owned_by = ROOT
+						}
+						NOT = {
+							unrest = 0.1
+						}
+						is_city = no
+					}
+				}
+			}
+		}
+		required_missions = {
+			NYAB_HMU_rebuild_country
+		}
+		provinces_to_highlight = {
+			owned_by = ROOT
+			is_city = yes
+			superregion = china_superregion
+			OR = {
+				if = {
+					limit = {
+						NOT = {
+							ROOT = {
+								num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+									value = 30
+									development = 10
+								}
+							}
+						}
+					}
+					NOT = {
+						development = 10
+					}
+				}
+				else = {
+					always = no
+				}
+				unrest = 0.1
+			}
+		}
+		effect = {
+			country_event = {
+				id = NYAB_HMU.5
+			}
+			#custom_tooltip = NYAB_HMU_many_house_on_land_tt
+		}
+	}
+	NYAB_HMU_so_much_we_do = {
+		icon = mng_inward_perfection
+		position = 5
+		trigger = {
+			calc_true_if = {
+				amount = 50
+				china_superregion = {
+					type = all
+					OR = {
+						is_core = ROOT
+						owner = {
+							is_subject_of_type = NYAB_dao_subject
+						}
+					}
+				}
+			}
+		}
+		required_missions = {
+			NYAB_HMU_many_house_on_land
+			NYAB_HMU_a_land_lie_away
+		}
+		provinces_to_highlight = {
+			superregion = china_superregion
+			NOT = {
+				is_core = ROOT
+			}
+			NOT = {
+				owner = {
+					is_subject_of_type = NYAB_dao_subject
+				}
+			}
+		}
+		effect = {
+			country_event = {
+				id = NYAB_HMU.6
+			}
+			
+			#custom_tooltip = NYAB_HMU_so_much_we_do_tt
+		}
+	}
+}
+NYAB_HMU_missions_2 = {
+	slot = 2
+	generic = no
+	potential = {
+		OR = {
+			tag = CN4
+			AND = {
+				tag = HMU
+				was_tag = CN4
+			}
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	NYDD_HMU_annex_min = {
+		icon = mission_unite_home_region
+		position = 2
+		trigger = {
+			NOT = {
+				exists = MIN
+			}
+			2156 = {
+				owned_by = ROOT
+			}
+			fujian_area = {
+				type = all
+				owned_by = ROOT
+			}
+		}
+		required_missions = {
+			NYDD_HMU_brand_new_world
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 2156
+				area = fujian_area
+				owned_by = MIN
+			}
+			NOT = {
+				owned_by = ROOT
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_HMU_annex_min_modifier
+				duration = 9125
+			}
+			TT_NYDD_owns_province_get_tt = yes
+			tooltip = {
+				remove_core = MIN
+				add_core = ROOT
+				add_local_autonomy = -100
+				add_nationalism = -30
+				add_devastation = -25
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						OR = {
+							province_id = 2156
+							area = fujian_area
+						}
+					}
+					remove_core = MIN
+					add_core = ROOT
+					add_local_autonomy = -100
+					add_nationalism = -30
+					add_devastation = -25
+				}
+			}
+		}
+	}
+
+	NYAB_HMU_a_future_on_you = {
+		icon =  mng_heavens_will
+		position = 6
+		trigger = {
+			stability = 1
+			has_adm_advisor_3 = yes
+			has_dip_advisor_3 = yes
+			has_mil_advisor_3 = yes
+			OR = {
+				if = {
+					limit = {
+						has_government_mechanic = NYAB_HMU_absulute_mechanic
+					}
+					has_government_power = {
+						mechanic_type = NYAB_HMU_absulute_mechanic
+						power_type = NYAB_HMU_absulute_mechanic_power
+						value = 50
+					}
+				}
+				else = {
+					hidden_trigger = {
+						always = no
+					}
+				}
+				if = {
+					limit = {
+						is_emperor_of_china = yes
+					}
+					meritocracy = 90
+				}
+				else = {
+					hidden_trigger = {
+						always = no
+					}
+				}
+				republican_tradition = 90
+			}
+		}
+		required_missions = {
+			NYAB_HMU_so_much_we_do
+		}
+		provinces_to_highlight = {
+		}
+		effect = {
+			country_event = {
+				id = NYAB_HMU.7
+			}
+			#custom_tooltip = NYAB_HMU_unlock_mandate_cb_tt
+		}
+	}
+}
+NYAB_HMU_missions_3 = {
+	slot = 3
+	generic = no
+	potential = {
+		OR = {
+			tag = CN4
+			AND = {
+				tag = HMU
+				was_tag = CN4
+			}
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_HMU_brand_new_world = {
+		icon = mng_form_depots
+		position = 1
+		trigger = {
+			is_subject = no
+			custom_trigger_tooltip = {
+				tooltip = NYDD_HMU_brand_new_world_ttt
+				has_global_flag = DD_WUU_control_mandate_flag
+			}
+		}
+		effect = {
+			add_manpower = 10
+			add_treasury = 200
+			add_country_modifier = {
+				name = NYDD_HMU_brand_new_world_modifier
+				duration = 9125
+			}
+			2156 = {
+				add_permanent_claim = ROOT
+			}
+			zhejiang_area = {
+				add_permanent_claim = ROOT
+			}
+			fujian_area = {
+				add_permanent_claim = ROOT
+			}
+			jiangxi_area = {
+				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
+			if = {
+				limit = {
+					exists = SNN
+					SNN = { ai = yes }
+				}
+				country_event = {
+					id = NYAB_HMU.15
+				}
+			}
+		}
+	}
+	NYAB_HMU_rebuild_country = {
+		icon = mng_tame_china_sorrow
+		position = 3
+		required_missions = {
+			NYDD_HMU_annex_min
+			NYDD_HMU_fight_for_heaven
+		}
+		trigger = {
+			stability = 1
+			fujian_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_country_flag = DD_WUU_3c
+					}
+				}
+				zhejiang_area = {
+					type = all
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+			}
+			jiangxi_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			NOT = {
+				num_of_rebel_armies = 1
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = fujian_area
+				if = {
+					limit = {
+						ROOT = {
+							NOT = {
+								has_country_flag = DD_WUU_3c
+							}
+						}
+					}
+					area = zhejiang_area
+				}
+				area = jiangxi_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = NYAB_HMU.14
+			}
+			custom_tooltip = " "
+			add_country_modifier = {
+				name = NYAB_HMU_rebuild_country_modifier
+				duration = 3650
+			}
+			china_superregion = {
+				add_permanent_claim = ROOT
+			}
+			# if = {
+			# 	limit = {
+			# 		has_ruler_flag = NYAB_HMU_xiaosu_flag
+			# 	}
+			# 	country_event = {
+			# 		id = NYAB_HMU.1
+			# 	}
+			# 	#custom_tooltip = NYAB_HMU_rebuild_country_tt
+			# }
+			hidden_effect = {
+				set_variable = {
+					which = hmu_power_var
+					value = 0
+				}
+			}
+		}
+	}
+	NYAB_HMU_a_land_lie_away = {
+		icon = mng_thirteen_provinces
+		position = 4
+		trigger = {
+			NOT = {
+				any_country = {
+					capital_scope = {
+						superregion = china_superregion
+					}
+					army_size = ROOT
+				}
+			}
+			NOT = {
+				any_country = {
+					capital_scope = {
+						superregion = china_superregion
+					}
+					total_own_and_non_tributary_subject_development = ROOT
+				}
+			}
+		}
+		required_missions = {
+			NYAB_HMU_rebuild_country
+		}
+		provinces_to_highlight = {
+			owner = {
+				capital_scope = {
+					superregion = china_superregion
+				}
+				NOT = {
+					tag = ROOT
+				}
+				OR = {
+					total_own_and_non_tributary_subject_development = ROOT
+					army_size = ROOT
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = NYAB_HMU_a_land_lie_away_tt
+			set_country_flag = DD_unite_china_full_core_flag
+			country_event = {
+				id = NYAB_HMU.8
+			}
+		}
+	}
+	NYAB_HMU_fly_fish_to_dragon_door = {
+		icon = mission_rb_cod_wars
+		position = 7
+		trigger = {
+			is_emperor_of_china = yes
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 100
+				superregion = china_superregion
+			}
+		}
+		required_missions = {
+			NYAB_HMU_a_future_on_you
+			NYAB_HMU_a_land_lie_away
+			NYAB_HMU_we_wish_for_you
+		}
+		provinces_to_highlight = {
+			owner = {
+				is_emperor_of_china = yes
+			}
+		}
+		effect = {
+			china_superregion = {
+				add_core = ROOT
+			}
+			add_country_modifier = {
+				name = NYAB_HMU_fly_fish_to_dragon_door_modifier
+				duration = -1
+			}
+			if = {
+				limit = {
+					government = monarchy
+				}
+				country_event = {
+					id = NYAB_HMU.11
+				}
+			}
+			else = {
+				country_event = {
+					id = NYAB_HMU.12
+				}
+			}
+			custom_tooltip = " "
+			korea_region = {
+				add_permanent_claim = ROOT
+			}
+			mongolia_region = {
+				add_permanent_claim = ROOT
+			}
+			manchuria_region = {
+				add_permanent_claim = ROOT
+			}
+			tibet_region = {
+				add_permanent_claim = ROOT
+			}
+			central_asia_region = {
+				add_permanent_claim = ROOT
+			}
+			burma_region = {
+				add_permanent_claim = ROOT
+			}
+			indo_china_region = {
+				add_permanent_claim = ROOT
+			}
+			japan_region = {
+				add_permanent_claim = ROOT
+			}
+			# if = {
+			# 	limit = {
+			# 		has_ruler_flag = NYAB_HMU_xiaosu_flag
+			# 		is_emperor_of_china = yes
+			# 		has_reform = celestial_empire
+			# 	}
+			# 	custom_tooltip = NYAB_HMU_fly_fish_to_dragon_door_ttyes
+			# 	country_event = {
+			# 		id = NYAB_HMU.11
+			# 	}
+			# }
+			# else = {
+			# 	custom_tooltip = NYAB_HMU_fly_fish_to_dragon_door_ttno
+			# 	tooltip = {
+			# 		country_event = {
+			# 			id = NYAB_HMU.11
+			# 		}
+			# 	}
+			# }
+			# custom_tooltip = " "
+			# if = {
+			# 	limit = {
+			# 		has_ruler_flag = NYAB_HMU_xiaosu_flag
+			# 		is_emperor_of_china = yes
+			# 		has_reform = great_china_HMU
+			# 	}
+			# 	custom_tooltip = NYAB_HMU_fly_fish_to_dragon_door_ttyes2
+			# 	country_event = {
+			# 		id = NYAB_HMU.12
+			# 	}
+			# }
+			# else = {
+			# 	custom_tooltip = NYAB_HMU_fly_fish_to_dragon_door_ttno2
+			# 	tooltip = {
+			# 		country_event = {
+			# 			id = NYAB_HMU.12
+			# 		}
+			# 	}
+			# }
+		}
+	}
+}
+NYAB_HMU_missions_4 = {
+	slot = 4
+	generic = no
+	potential = {
+		OR = {
+			tag = CN4
+			AND = {
+				tag = HMU
+				was_tag = CN4
+			}
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+	NYDD_HMU_fight_for_heaven = {
+		icon = mng_outer_city_beijing
+		position = 2
+		trigger = {
+			zhejiang_area = {
+				type = all
+				owned_by = ROOT
+			}
+		}
+		required_missions = {
+			NYDD_HMU_brand_new_world
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = zhejiang_area
+			}
+			NOT = {
+				owned_by = ROOT
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_HMU_fight_for_heaven_modifier2
+				duration = 7300
+			}
+			zhejiang_area = {
+				add_core = ROOT
+				add_local_autonomy = -100
+				add_devastation = -25
+				add_nationalism = -30
+			}
+			south_jiangsu_area = {
+				add_core = ROOT
+			}
+			custom_tooltip = " "
+			if = {
+				limit = {
+					exists = WUU
+					WUU = {
+						ai = yes
+					}
+				}
+				remove_country_modifier = new_mandate_holder
+				WUU = {
+					add_country_modifier = {
+						name = NYDD_HMU_fight_for_heaven_modifier
+						duration = 3650
+					}
+				}
+			}
+		}
+	}
+	NYAB_HMU_we_wish_for_you = {
+		icon = mission_seize_the_dragon_throne
+		position = 6
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 10
+				OR = {
+					superregion = east_indies_superregion
+					superregion = far_east_superregion
+				}
+			}
+		}
+		required_missions = {
+			NYAB_HMU_trade_from_everywhere
+		}
+		provinces_to_highlight = {
+			has_discovered = ROOT
+			OR = {
+				superregion = east_indies_superregion
+				superregion = far_east_superregion
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = NYAB_HMU.4
+			}
+			#custom_tooltip = NYAB_HMU_unlock_mandate_cb_tt
+		}
+	}
+}
+NYAB_HMU_missions_5 = {
+	slot = 5
+	generic = no
+	potential = {
+		OR = {
+			tag = CN4
+			AND = {
+				tag = HMU
+				was_tag = CN4
+			}
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYAB_HMU_along_the_sea = {
+		icon = mng_jing_hang_grand_canal
+		position = 4
+		trigger = {
+			guangdong_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			south_jiangsu_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 5
+				province_has_center_of_trade_of_level = 2
+				has_trade_building_trigger = yes
+				superregion = china_superregion
+			}
+		}
+		required_missions = {
+			NYAB_HMU_rebuild_country
+		}
+		provinces_to_highlight = {
+			OR = {
+				AND = {
+					OR = {
+						area = guangdong_area
+						area = south_jiangsu_area
+					}
+					NOT = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+				}
+				AND = {
+					superregion = china_superregion
+					country_or_non_sovereign_subject_holds = ROOT
+					province_has_center_of_trade_of_level = 1
+					OR = {
+						NOT = {
+							province_has_center_of_trade_of_level = 2
+						}
+						has_trade_building_trigger = no
+					}
+				}
+			}
+
+		}
+		effect = {
+			country_event = {
+				id = NYAB_HMU.3
+			}
+			#custom_tooltip = NYAB_HMU_along_the_sea_tt
+			if = {
+				limit = {
+					738 = {
+						is_empty = yes
+					}
+				}
+				custom_tooltip = " "
+				country_event = {
+					id = NYAB_HMU.9
+					days = 30
+					random = 120
+				}
+			}
+		}
+	}
+	NYAB_HMU_trade_from_everywhere = {
+		icon = mng_expand_bogue
+		position = 5
+		trigger = {
+			#num_of_colonies = 1
+			taiwan_area = {
+				type = all
+				OR = {
+					country_or_non_sovereign_subject_holds = ROOT
+					is_empty = yes
+				}
+			}
+			OR = {
+				has_dip_advisor_3 = yes
+				num_of_colonies = 1
+				has_idea_group = expansion_ideas
+				has_idea_group = exploration_ideas
+				has_idea = HMU_fifth
+			}
+		}
+		required_missions = {
+			NYAB_HMU_a_land_lie_away
+			NYAB_HMU_along_the_sea
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = taiwan_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			is_empty = no
+		}
+		effect = {
+			taiwan_area = {
+				add_core = ROOT
+				if = {
+					limit = {
+						is_empty = yes
+					}
+					add_siberian_construction = 1
+				}
+				if = {
+					limit = {
+						OR = {
+							is_empty = yes
+							owned_by = ROOT
+						}
+					}
+					add_base_tax = 1
+				}
+			}
+
+
+			red_river_delta_area = {
+				add_permanent_claim = ROOT
+			}
+			vietnam_area = {
+				add_permanent_claim = ROOT
+			}
+			luzon_area = {
+				add_permanent_claim = ROOT
+			}
+			southern_luzon_area = {
+				add_permanent_claim = ROOT
+			}
+			palawan_area = {
+				add_permanent_claim = ROOT
+			}
+			visayas_area = {
+				add_permanent_claim = ROOT
+			}
+			mindanao_area = {
+				add_permanent_claim = ROOT
+			}
+			west_mindanao_area = {
+				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
+			if = {
+				limit = {
+					exists = RYU
+					RYU = {
+						ai = yes
+						owns = 1015
+						NOT = {
+							num_of_cities = 5
+						}
+					}
+				}
+				country_event = {
+					id = NYAB_HMU.10
+				}
+			}
+
+			#custom_tooltip = NYAB_HMU_trade_from_everywhere_tt
+			if = {
+				limit = {
+					738 = {
+						is_city = yes
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+				}
+				custom_tooltip = NYAB_HMU_trade_from_everywhere_ttyes
+				738 = {
+					center_of_trade = 1
+					change_trade_goods = chinaware
+					add_province_modifier = {
+						name = NYAB_HMU_trade_from_everywhere_modifier
+						duration = -1
+					}
+				}
+			}
+			else = {
+				custom_tooltip = NYAB_HMU_trade_from_everywhere_ttno
+				tooltip = {
+					738 = {
+						center_of_trade = 1
+						change_trade_goods = chinaware
+						add_province_modifier = {
+							name = NYAB_HMU_trade_from_everywhere_modifier
+							duration = -1
+						}
+					}
+				}
+			}
+		}
+	}
+}

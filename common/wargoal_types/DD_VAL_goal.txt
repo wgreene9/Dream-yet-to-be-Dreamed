@@ -1,0 +1,39 @@
+war_goal_VAL_unify_iberia = {
+	type = superiority
+
+	attacker = {
+		badboy_factor = 0.5
+		prestige_factor = 1
+		peace_cost_factor = 0.5
+
+		allowed_countries = {
+			capital_scope = {
+				region = iberia_region
+			}
+		}
+
+		allowed_provinces = {
+			region = iberia_region
+		}
+
+		allowed_provinces_are_eligible = yes
+
+		peace_options = {
+			po_demand_provinces
+		}
+
+		prov_desc = VAL_ALL_IBERIA_PROVS
+	}
+
+	defender = {
+		badboy_factor = 0.75
+		prestige_factor = 1
+		peace_cost_factor = 0.75
+
+		peace_options = {
+			po_demand_provinces
+		}
+	}
+
+	war_name = CONQUEST_WAR_NAME
+}

@@ -1,0 +1,132 @@
+#萨洛尼卡/色萨利理念 （十字军国家）
+LSK_ideas = {
+	start = {
+		discipline = 0.05
+		tolerance_heretic = 2
+	}
+	
+	bonus = {
+        global_heretic_missionary_strength = 0.02
+	}
+	
+	trigger = {
+		tag = LSK
+		NOT = {
+			has_country_flag = LSK_reform_LATIN_flag
+		}
+	}
+	free = yes
+	
+	LSK_ideas_1 = { #萨洛尼卡主教区
+		papal_influence_from_cardinals = 0.5
+        curia_powers_cost = -0.1
+	}
+	LSK_ideas_2 = { #色萨利骑兵
+		cavalry_power = 0.1
+		cavalry_cost = -0.1
+	}
+	LSK_ideas_3 = { #阿索斯圣山
+		idea_cost = -0.1
+		tolerance_heretic = 1
+	}
+	LSK_ideas_4 = { #胜利之城
+		land_morale = 0.1
+		prestige = 1
+	}
+	LSK_ideas_5 = { #神圣使命
+        manpower_in_true_faith_provinces = 0.2
+	}
+	LSK_ideas_6 = { #马其顿枢纽
+		global_trade_power = 0.15
+	} 
+	LSK_ideas_7 = { #东方十字军
+        warscore_cost_vs_other_religion = -0.1
+       	core_creation = -0.05
+	}  
+}
+
+SSL_ideas = {
+	start = {
+		discipline = 0.05
+		tolerance_heretic = 2
+	}
+	
+	bonus = {
+        manpower_in_true_faith_provinces = 0.15
+	}
+	
+	trigger = {
+		tag = SSL
+	}
+	free = yes
+	
+	SSL_ideas_1 = { #骑兵之乡
+		cavalry_cost = -0.1
+	}
+	SSL_ideas_2 = { #骑士与雇佣兵
+		mercenary_cost = -0.1
+	}
+	SSL_ideas_3 = { #地方贵族的妥协
+		nobles_influence_modifier = -0.1
+		prestige = 0.5
+	}
+	SSL_ideas_4 = { #奥林匹斯山的余晖
+		stability_cost_modifier = -0.1
+	}
+	SSL_ideas_5 = { #边境防御
+        defensiveness = 0.15
+	}
+	SSL_ideas_6 = { #拉丁传统
+		diplomatic_reputation = 1
+		papal_influence_from_cardinals = 0.5
+	} 
+	SSL_ideas_7 = { #逐鹿希腊
+        warscore_cost_vs_other_religion = -0.1
+	}  
+}
+
+
+LAS_LAT_ideas = {
+	start = {
+		tolerance_heretic = 3
+		discipline = 0.05
+	}
+	
+	bonus = {
+       global_heathen_missionary_strength = 0.03
+	}
+	
+	trigger = {
+		tag = LSK
+		has_country_flag = LSK_reform_LATIN_flag
+	}
+	free = yes
+	
+	LAS_LAT_ideas_1 = { #
+		papal_influence_from_cardinals = 0.5
+        curia_powers_cost = -0.2
+	}
+	LAS_LAT_ideas_2 = { #
+		cavalry_power = 0.2
+		cavalry_cost = -0.15
+	}
+	LAS_LAT_ideas_3 = { 
+		idea_cost = -0.1
+		missionaries = 1
+	}
+	LAS_LAT_ideas_4 = { #
+		land_morale = 0.15
+		prestige = 1
+	}
+	LAS_LAT_ideas_5 = { #
+        manpower_in_true_faith_provinces = 0.25
+	}
+	LAS_LAT_ideas_6 = { #
+		global_trade_power = 0.15
+		merchants = 1
+	} 
+	LAS_LAT_ideas_7 = { #
+        warscore_cost_vs_other_religion = -0.1
+       	core_creation = -0.15
+	}  
+}

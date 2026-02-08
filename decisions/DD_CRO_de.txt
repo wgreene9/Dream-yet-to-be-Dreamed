@@ -1,0 +1,60 @@
+country_decisions = {
+	DD_CRO_gain_independence = {
+		potential = {
+			tag = CRO
+			OR = {
+				is_subject_of = VEN
+				is_subject_of = HUN
+			}
+			NOT = {
+				has_country_flag = DD_CRO_gain_independence
+			}
+		}
+
+		allow = {
+			tag = CRO
+			OR = {
+				is_subject_of = VEN
+				is_subject_of = HUN
+			}
+			is_at_war = no
+			is_subject_of_type = tributary_state
+			is_year = 1450
+		}
+
+		effect = {
+			remove_country_modifier = DD_CRO_start_modifier
+			set_country_flag = DD_CRO_gain_independence
+			country_event = {
+				id = DD_CRO.1
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	DD_CRO_boom = {
+		potential = {
+			tag = CRO
+			NOT = {
+				has_country_flag = DD_CRO_boom
+			}
+		}
+
+		allow = {
+			tag = CRO
+			is_at_war = no
+			is_year = 1460
+		}
+
+		effect = {
+			set_country_flag = DD_CRO_boom
+			country_event = {
+				id = DD_CRO.2
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}

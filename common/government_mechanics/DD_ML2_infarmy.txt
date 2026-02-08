@@ -1,0 +1,291 @@
+DD_ML2_infarmy_mechanic = { #恶名
+	powers = {
+		DD_ML2_infarmy_power = {
+			show_before_interactions = yes
+			gui = DD_ML2_infarmy_mech
+			max = 100
+			reset_on_new_ruler = no
+			#monarch_power = MIL
+
+			scaled_modifier = {
+				modifier = {
+					diplomatic_reputation = -5
+					privateer_efficiency = 1
+					trade_efficiency = -0.25
+				}
+			}
+			scaled_modifier = {
+				trigger = {
+					NOT = {
+						has_country_modifier = DD_ML2_morle_up
+					}
+				}
+				modifier = {
+					available_province_loot = 1
+				}
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_modifier = DD_ML2_notorious
+				}
+				modifier = {
+					trade_efficiency = -0.2
+					diplomatic_reputation = -5
+				}
+			}
+			range_modifier = {
+				trigger = {
+					NOT = {
+						navy_tradition = 50
+					}
+				}
+				modifier = {
+					monthly_DD_ML2_infarmy_power = -0.1
+				}
+			}
+			range_modifier = {
+				trigger = {
+					NOT = {
+						navy_tradition = 25
+					}
+				}
+				modifier = {
+					monthly_DD_ML2_infarmy_power = -0.1
+				}
+			}
+			range_modifier = {
+				trigger = {
+					NOT = {
+						prestige = 25
+					}
+				}
+				modifier = {
+					monthly_DD_ML2_infarmy_power = -0.1
+				}
+			}
+		}
+	}
+	interactions = {
+		DD_ML2_assemble_fleet = { #集结舰队
+			icon = GFX_DD_ML2_infarmy_mechanic_button_1
+			cost_type = DD_ML2_infarmy_power
+			cost = 25
+			cooldown_years = 10
+			cooldown_token = DD_ML2_infarmy_mechanic
+			trigger = {
+				capital_scope = {
+					has_port = yes
+					controlled_by = root
+				}
+				NOT = {
+					has_country_modifier = DD_ML2_assemble_fleet_modifier
+				}
+            }
+			effect = {
+				DD_create_admiral_20 = yes
+				add_country_modifier = {
+					name = DD_ML2_assemble_fleet_modifier
+					duration = 3650
+				}
+				custom_tooltip = DD_ML2_assemble_fleet_tt
+			}
+			ai_chance = {
+				factor = 0	#
+			}
+		}
+		DD_ML2_ocean_exploration = { #远航探索
+			icon = GFX_DD_ML2_infarmy_mechanic_button_6
+			cost_type = DD_ML2_infarmy_power
+			cost = 25
+			trigger = {
+				is_at_war = no
+				num_of_colonists = 1
+				NOT = {
+					has_country_modifier = DD_ML2_exploration
+				}
+				capital_scope = {
+					has_port = yes
+					controlled_by = root
+				}
+            }
+			effect = {
+				create_explorer = {
+					tradition = 50
+				}
+				add_country_modifier = {
+					name = DD_ML2_exploration
+					duration = 3650
+				}
+				custom_tooltip = DD_ML2_ocean_exploration_tt
+			}
+			ai_chance = {
+				factor = 0	#
+			}
+		}
+		DD_ML2_look_for_treasure = { #寻找宝藏
+			icon = GFX_DD_ML2_infarmy_mechanic_button_4
+			cost_type = DD_ML2_infarmy_power
+			cost = 20
+			cooldown_years = 3
+			cooldown_token = DD_ML2_infarmy_mechanic
+			trigger = {
+				navy_size = 30
+				is_at_war = no
+				NOT = {
+					has_country_modifier = DD_ML2_look_for_treasure_modifier
+				}
+            }
+			effect = {
+				add_country_modifier = {
+					name = DD_ML2_look_for_treasure_modifier
+					duration = 3650
+				}
+				custom_tooltip = DD_ML2_look_for_treasure_tt
+			}
+			ai_chance = {
+				factor = 0	#
+			}
+		}
+		DD_ML2_share_the_spoils = { #分享战利品
+			icon = GFX_DD_ML2_infarmy_mechanic_button_3
+			cost_type = DD_ML2_infarmy_power
+			cost = 10
+			cooldown_years = 3
+			trigger = {
+				NOT = {
+					has_country_modifier = DD_ML2_morle_up
+				}
+				if = {
+					limit = {
+						monthly_income = 21
+					}
+					years_of_income = 1
+				}
+				else = {
+					treasury = 250
+				}
+            }
+			effect = {
+				if = {
+					limit = {
+						monthly_income = 21
+					}
+					add_years_of_income = -1
+				}
+				else = {
+					add_treasury = -250
+				}
+				add_country_modifier = {
+					name = DD_ML2_morle_up
+					duration = 3650
+				}
+				custom_tooltip = DD_ML2_share_the_spoils_tt
+			}
+			ai_chance = {
+				factor = 0	#
+			}
+		}
+		DD_ML2_extended_raiding = { #猎杀时刻
+			icon = GFX_DD_ML2_infarmy_mechanic_button_5
+			# cost_type = DD_ML2_infarmy_power
+			# cost = 0
+			cooldown_years = 5
+			trigger = {
+				is_at_war = no
+				dip_power_cost = 50
+            }
+			effect = {
+				dip_power_cost = 50
+				add_government_power = {
+					mechanic_type = DD_ML2_infarmy_mechanic
+					power_type = DD_ML2_infarmy_power
+					value = 20
+				}
+				add_years_of_income = 1
+				custom_tooltip = DD_ML2_extended_raiding_tt3
+				hidden_effect = {
+					every_known_country = {
+						limit = {
+							NOT = {
+								is_subject_of = ROOT
+							}
+							NOT = {
+								alliance_with = ROOT
+							}
+						}
+						add_aggressive_expansion = {
+							who = ROOT
+							value = 5
+							apply_calc = no
+						}
+					}
+				}
+				custom_tooltip = " "
+				if = {
+					limit = {
+						NOT = {
+							has_country_modifier = DD_ML2_notorious
+						}
+					}
+					add_country_modifier = {
+						name = DD_ML2_notorious
+						duration = 3650
+					}
+				}
+				else = {
+					custom_tooltip = DD_ML2_extended_raiding_tt2
+					hidden_effect = {
+						extend_country_modifier = {
+							name = DD_ML2_notorious
+							duration = 3650
+						}
+					}
+				}
+				custom_tooltip = DD_ML2_extended_raiding_tt
+			}
+			ai_chance = {
+				factor = 0	#
+			}
+		}
+		DD_ML2_invite_the_legendary_pirate = { #声名鹊起
+			icon = GFX_DD_ML2_infarmy_mechanic_button_2
+			cost_type = DD_ML2_infarmy_power
+			cost = 80
+			cooldown_years = 20
+			trigger = {
+				capital_scope = {
+					has_port = yes
+					controlled_by = root
+				}
+            }
+			effect = {
+				if = {
+					limit = {
+						NOT = {
+							ruler_has_personality = legendary_pirate_personality
+						}
+						NOT = {
+							num_of_ruler_traits = {
+								amount = 3
+							}
+						}
+					}
+					add_ruler_personality = legendary_pirate_personality
+				}
+				else = {
+					DD_change_ruler_3_stat = {
+						amount = 1
+					}
+				}
+				capital_scope = {
+					create_flagship = {
+						type = heavy_ship
+					}
+				}
+			}
+			ai_chance = {
+				factor = 0	#
+			}
+		}
+	}
+}

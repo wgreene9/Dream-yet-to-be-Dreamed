@@ -1,0 +1,92 @@
+#帝国公教7个
+blessing_emp_warrior = {
+	is_blessing = yes
+
+	modifier = {
+		land_morale = 0.05
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 2
+			is_at_war = yes
+		}
+	}
+}
+blessing_emp_honor = {
+	is_blessing = yes
+
+	modifier = {
+		core_creation = -0.05
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+blessing_emp_rightful = {
+	is_blessing = yes
+
+	modifier = {
+		reasons_to_elect = 25
+		improve_relation_modifier = 0.1
+	}
+	ai_will_do = {
+		factor = 0
+	}
+}
+blessing_emp_faith = {
+	is_blessing = yes
+
+	modifier = {
+		tolerance_own = 2
+	}
+	ai_will_do = {
+		factor = 5
+	}
+}
+blessing_emp_harmory = {
+	is_blessing = yes
+
+	modifier = {
+		tolerance_heretic = 3
+	}
+	ai_will_do = {
+		factor = 1
+		modifier = {
+			factor = 10
+			NOT = { religious_unity = 0.5 }
+		}
+	}
+}
+blessing_emp_inter_trade = {
+	is_blessing = yes
+
+	modifier = {
+		trade_efficiency = 0.1
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+blessing_emp_reform = {
+	is_blessing = yes
+
+	modifier = {
+		reform_progress_growth = 0.1
+		imperial_authority = 0.2
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+blessing_emp_defender = {
+	is_blessing = yes
+
+	modifier = {
+		ae_impact = -0.05
+		unjustified_demands = -0.25
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}

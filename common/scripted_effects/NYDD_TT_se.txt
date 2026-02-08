@@ -1,0 +1,109 @@
+
+#本地化自动补全，因为custom_tooltip不会自动补全，索性写个脚本得了。
+
+#上述修正对未来获得的省份也生效。
+TT_NYDD_modifier_affect_future_province_tt = {
+	custom_tooltip = NYDD_modifier_affect_future_province_tt
+}
+#否则
+TT_NYDD_complete_by_else_tt = {
+	custom_tooltip = NYDD_complete_by_else_tt
+}
+TT_NYDD_complete_by_else_tt_yes = {
+	custom_tooltip = NYDD_complete_by_else_tt_yes
+}
+TT_NYDD_complete_by_else_tt_no = {
+	custom_tooltip = NYDD_complete_by_else_tt_no
+}
+#对应治下省份获得
+TT_NYDD_owns_province_get_tt = {
+	custom_tooltip = NYDD_owns_province_get_tt
+}
+#战争yes
+TT_NYDD_complete_by_war_tt_yes = {
+	custom_tooltip = NYDD_complete_by_war_tt_yes
+}
+#战争no
+TT_NYDD_complete_by_war_tt_no = {
+	custom_tooltip = NYDD_complete_by_war_tt_no
+}
+#外交yes
+TT_NYDD_complete_by_dip_tt_yes = {
+	custom_tooltip = NYDD_complete_by_dip_tt_yes
+}
+#外交no
+TT_NYDD_complete_by_dip_tt_no = {
+	custom_tooltip = NYDD_complete_by_dip_tt_no
+}
+#附庸yes
+TT_NYDD_complete_by_subject_tt_yes = {
+	custom_tooltip = NYDD_complete_by_subject_tt_yes
+}
+#附庸no
+TT_NYDD_complete_by_subject_tt_no = {
+	custom_tooltip = NYDD_complete_by_subject_tt_no
+}
+#征服省份yes
+TT_NYDD_complete_by_conquer_tt_yes = {
+	custom_tooltip = NYDD_complete_by_conquer_tt_yes
+}
+#征服省份no
+TT_NYDD_complete_by_conquer_tt_no = {
+	custom_tooltip = NYDD_complete_by_conquer_tt_no
+}
+#传教yes
+TT_NYDD_complete_by_cover_religion_tt_yes = {
+	custom_tooltip = NYDD_complete_by_cover_religion_tt_yes
+}
+#传教no
+TT_NYDD_complete_by_cover_religion_tt_no = {
+	custom_tooltip = NYDD_complete_by_cover_relgion_tt_no
+}
+#转化文化yes
+TT_NYDD_complete_by_transfer_culture_tt_yes = {
+	custom_tooltip = NYDD_complete_by_transfer_culture_tt_yes
+}
+#转化文化no
+TT_NYDD_complete_by_transfer_culture_tt_no = {
+	custom_tooltip = NYDD_complete_by_transfer_culture_tt_no
+}
+#接纳文化yes
+TT_NYDD_complete_by_accept_culture_tt_yes = {
+	custom_tooltip = NYDD_complete_by_accept_culture_tt_yes
+}
+#接纳文化no
+TT_NYDD_complete_by_accept_culture_tt_no = {
+	custom_tooltip = NYDD_complete_by_accept_culture_tt_no
+}
+#通过间谍网完成yes
+TT_NYDD_complete_by_spy_tt_yes = {
+	custom_tooltip = NYDD_complete_by_spy_tt_yes
+}
+#通过间谍网完成no
+TT_NYDD_complete_by_spy_tt_no = {
+	custom_tooltip = NYDD_complete_by_spy_tt_no
+}
+#在神罗yes
+TT_NYDD_complete_by_hre_tt_yes = {
+	custom_tooltip = NYDD_complete_by_hre_tt_yes
+}
+#在神罗no
+TT_NYDD_complete_by_hre_tt_no = {
+	custom_tooltip = NYDD_complete_by_hre_tt_no
+}
+TT_NYDD_mission_complete_by_tt_effect = {
+	if = {
+		limit = {
+			$1$
+		}
+		TT_NYDD_complete_by_$way$_tt_yes = yes
+		$2$
+	}
+	else = {
+		TT_NYDD_complete_by_$way$_tt_no = yes
+		tooltip = {
+			$2$
+		}
+	}
+}
+

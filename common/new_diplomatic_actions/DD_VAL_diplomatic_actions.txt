@@ -1,0 +1,433 @@
+DD_VAL_infiltration_empire = {
+    category = covert           # 该行动会显示在哪个外交行动列表里。
+
+    #alert_index = <int>             # 用于该行动的警告。索引号参考 static_actions。可选的。
+    #alert_tooltip = <key>           # 要显示在警告工具提示的本地化关键字。可选的。
+
+    require_acceptance = yes   # 是否该行动需要被目标国家接受，以便执行接受效果
+
+    # 决定何时该行动是可见的
+    is_visible = {
+		mission_completed = VAL_expansion_missions_9
+		FROM = {
+			ai = yes
+			NOT = {
+				tag = PAP
+			}
+			capital_scope = {
+				OR = {
+					region = italy_region
+					region = france_region
+				}
+			}
+			is_part_of_hre = yes
+		}
+    }
+
+    # 决定何时该行动能被采用
+    is_allowed = {
+        FROM = {
+			is_emperor = no
+			is_elector = no
+			is_subject = no
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_spy_network_in = {
+						who = FROM
+						value = 50
+					}
+				}
+				NOT = { full_idea_group = spy_ideas }
+			}
+			custom_trigger_tooltip = {
+				tooltip = REQUIRES_50_SPY_NETWORK_TT
+				has_spy_network_in = {
+					who = FROM
+					value = 50
+				}
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_spy_network_in = {
+						who = FROM
+						value = 40
+					}
+				}
+				full_idea_group = spy_ideas
+			}
+			custom_trigger_tooltip = {
+				tooltip = REQUIRES_40_SPY_NETWORK_TT
+				has_spy_network_in = {
+					who = FROM
+					value = 40
+				}
+			}
+		}
+    }
+
+    # 接受时执行哪个效果
+    on_accept = {
+        FROM = {
+			set_in_empire = no
+			hidden_effect = {
+				country_event = {
+					id = val_events.23
+				}
+			}
+		}
+    }
+
+    # 控制AI对该行动的接受倾向，如果需要目标国家同意。非必须。
+    ai_acceptance = {
+        # 增加一条AI倾向修正
+        #add_entry = {
+        #    name = DD_VAL_infiltration_empire1    # 要给这个因子显示的本地化关键字
+        #
+        #    # 限定这条记录的条件，可选项
+        #    limit = {
+        #        preferred_emperor = FROM
+        #    }
+        #
+        #    # ai_value 每一条entry里'''必须'''被类似如下方式定义一次
+        #    export_to_variable = {
+        #        variable_name = ai_value
+        #        value = 1      # 要导出哪个可导出的值（可导出变量；具体可通过学习“变量”来掌握）
+        #        who = FROM                      # 该数值导出自谁
+        #        with = THIS                     # 该 ai_value 是给谁的
+        #    }
+		#	multiply_variable = {
+		#		which = ai_value
+		#		value = -10
+		#	}
+        #
+        #    # 然后你能用效果指令改变 ai_value，诸如 multiply_variable等
+        #}
+        #所有的add_entry提及的ai_value最后会被加起来，决定ai是否接受
+
+		add_entry = {
+			name = AI_TRUST_TOWARDS_ROOT
+			export_to_variable = {
+				variable_name = ai_value
+				value = trust
+				who = FROM
+				with = ROOT
+			}
+			subtract_variable = {
+				which = ai_value
+				value = 50
+			}
+			multiply_variable = {
+				which = ai_value
+				value = 0.5
+			}
+		}
+
+		add_entry = {
+			name = DD_VAL_AI_TRUST_TOWARDS_EMPEROR
+			export_to_variable = {
+				variable_name = ai_value
+				value = trust
+				who = FROM
+				with = emperor
+			}
+			subtract_variable = {
+				which = ai_value
+				value = 40
+			}
+			multiply_variable = {
+				which = ai_value
+				value = -0.5
+			}
+		}
+
+        add_entry = {
+            name = DD_VAL_DIPLO_OPPINION_TOWARDS_EMPEROR
+			export_to_variable = {
+				variable_name = ai_value
+				value = opinion
+				who = FROM
+				with = emperor
+			}
+			multiply_variable = {
+				which = ai_value
+				value = -0.2
+			}
+        }
+
+		add_entry = {
+			name = DD_VAL_MAY_BE_EMPEROR
+			limit = { preferred_emperor = FROM }
+			export_to_variable = { variable_name = ai_value value = 1 }
+			multiply_variable = { which = ai_value value = -40 }
+		}
+
+		add_entry = {
+			name = DD_VAL_DIFFERENT_RELIGION
+			limit = { NOT = {has_matching_religion = emperor } }
+			export_to_variable = { variable_name = ai_value value = 1 }
+			multiply_variable = { which = ai_value value = 20 }
+		}
+
+		add_entry = {
+			name = DD_VAL_STRONGER_THAN_EMPEROR
+			limit = {
+				FROM = {
+					total_development = emperor
+				}
+			}
+			export_to_variable = { variable_name = ai_value value = 1 }
+			multiply_variable = { which = ai_value value = 20 }
+		}
+
+        add_entry = {
+            name = DD_VAL_IMPERIAL_INFLUENCE
+			export_to_variable = {
+				variable_name = ai_value
+				value = trigger_value:imperial_influence
+			}
+			subtract_variable = {
+				which = ai_value
+				value = 20
+			}
+			multiply_variable = {
+				which = ai_value
+				value = -0.5
+			}
+        }
+    }
+
+    # 控制AI对该行动的使用
+    ai_will_do = {
+        always = NO
+    }
+}
+
+DD_VAL_gain_influence = {
+    category = influence           # 该行动会显示在哪个外交行动列表里。
+
+    #alert_index = <int>             # 用于该行动的警告。索引号参考 static_actions。可选的。
+    #alert_tooltip = <key>           # 要显示在警告工具提示的本地化关键字。可选的。
+
+    require_acceptance = no   # 是否该行动需要被目标国家接受，以便执行接受效果
+
+    # 决定何时该行动是可见的
+    is_visible = {
+		FROM = {
+			ai = yes
+		}
+		OR = {
+			AND = {
+				has_country_flag = DD_VAL_able_to_invest_greece
+				FROM = {
+					culture_group = byzantine
+				}
+			}
+			AND = {
+				has_country_flag = DD_VAL_able_to_invest_arabic
+				FROM = {
+					culture_group = DD_haiwai_cg
+				}
+			}
+			#这个根本没做
+			# AND = {
+			# 	has_country_flag = DD_VAL_able_to_invest_france
+			# 	FROM = {
+			# 		capital_scope = {
+			# 			region = france_region
+			# 		}
+			# 	}
+			# }
+		}
+    }
+    # 决定何时该行动能被采用
+    is_allowed = {
+        FROM = {
+			alliance_with = ROOT
+			is_part_of_hre = no
+			NOT = { total_development = 150 }
+		}
+		treasury = 1000
+    }
+
+    # 接受时执行哪个效果
+    on_accept = {
+		export_to_variable = {
+		    which = moneyToGive
+		    value = monthly_income
+		    who = FROM
+		}
+		multiply_variable = {
+		    which = moneyToGive
+		    value = 60
+		}
+
+
+		transfer_treasury = {
+			giver = ROOT
+			taker = FROM
+			variable = moneyToGive
+		}
+
+		add_favors = {
+			who = FROM
+			amount = 10
+		}
+
+		from = {
+			set_country_flag = DD_VAL_INVESTED_BY_VALENCIA
+		}
+    }
+
+
+    # 控制AI对该行动的使用
+    ai_will_do = {
+        always = no
+    }
+}
+
+#这个外交行动根本没有用
+# DD_VAL_get_rid_of_influence = {
+#     category = influence           # 该行动会显示在哪个外交行动列表里。
+
+#     #alert_index = <int>             # 用于该行动的警告。索引号参考 static_actions。可选的。
+#     #alert_tooltip = <key>           # 要显示在警告工具提示的本地化关键字。可选的。
+
+#     require_acceptance = no   # 是否该行动需要被目标国家接受，以便执行接受效果
+
+#     # 决定何时该行动是可见的
+#     is_visible = {
+# 		has_country_flag = DD_VAL_INVESTED_BY_VALENCIA
+# 		#from = {
+# 		#	OR = {
+# 		#		has_country_flag = DD_VAL_able_to_invest_greece
+# 		#		has_country_flag = DD_VAL_able_to_invest_arabic
+# 		#	}
+# 		#}
+#     }
+
+#     # 决定何时该行动能被采用
+#     is_allowed = {
+#         FROM = {
+# 			owes_favors = {
+# 				who = ROOT
+# 				value = 10
+# 			}
+# 		}
+#     }
+
+#     # 接受时执行哪个效果
+#     on_accept = {
+# 		add_favors = {
+# 			who = FROM
+# 			amount = -10
+# 		}
+
+# 		from = {
+# 			add_favors = {
+# 				who = ROOT
+# 				amount = -10
+# 			}
+# 		}
+#     }
+
+
+#     # 控制AI对该行动的使用
+#     ai_will_do = {
+# 		if = {
+# 			limit = {
+# 				OR = {
+# 					owes_favors = {
+# 						who = from
+# 						value = 50
+# 					}
+# 					from = {
+# 						owes_favors = {
+# 							who = ROOT
+# 							value = 20
+# 						}
+# 					}
+# 				}
+# 			}
+# 			always = yes
+# 		}
+# 		else = {
+# 			always = no
+# 		}
+#     }
+# }
+
+DD_VAL_vasalise_influenced_country = {
+    category = influence           # 该行动会显示在哪个外交行动列表里。
+
+    #alert_index = <int>             # 用于该行动的警告。索引号参考 static_actions。可选的。
+    #alert_tooltip = <key>           # 要显示在警告工具提示的本地化关键字。可选的。
+
+    require_acceptance = no   # 是否该行动需要被目标国家接受，以便执行接受效果
+
+    # 决定何时该行动是可见的
+    is_visible = {
+		FROM = {
+			ai = yes
+
+		}
+		OR = {
+			AND = {
+				has_country_flag = DD_VAL_able_to_control_greece
+				FROM = {
+					culture_group = byzantine
+					is_subject = no
+				}
+			}
+			AND = {
+				has_country_flag = DD_VAL_able_to_control_arabic
+				FROM = {
+					culture_group = DD_haiwai_cg
+					is_subject = no
+				}
+			}
+		}
+    }
+
+    # 决定何时该行动能被采用
+    is_allowed = {
+        FROM = {
+			custom_trigger_tooltip = {
+				tooltip = DD_VAL_vasalise_influenced_country_ttt
+				has_country_flag = DD_VAL_INVESTED_BY_VALENCIA
+			}
+			NOT = {
+				total_own_and_non_tributary_subject_development = 200
+			}
+			owes_favors = {
+				who = ROOT
+				value = 100
+			}
+			trust = {
+				who = ROOT
+				value = 100
+			}
+		}
+    }
+
+    # 接受时执行哪个效果
+    on_accept = {
+		add_favors = {
+			who = FROM
+			amount = -100
+		}
+		create_subject = {
+			subject_type = trade_protectorate
+			subject = FROM
+		}
+    }
+
+
+    # 控制AI对该行动的使用
+    ai_will_do = {
+		always = yes
+    }
+}

@@ -1,0 +1,318 @@
+custom_button = {
+	name = DD_form_colony_gui
+	tooltip = DD_form_colony_gui_tt
+	potential = {
+		country_or_non_sovereign_subject_holds = FROM
+		FROM = {
+			ai = no
+			has_country_flag = DD_colony_2a
+		}
+		custom_trigger_tooltip = {
+			tooltip = DD_form_colony_gui_ttt
+			OR = {
+				colonial_region = colonial_alaska
+				colonial_region = colonial_australia
+				colonial_region = colonial_brazil
+				colonial_region = colonial_california
+				colonial_region = colonial_canada
+				colonial_region = colonial_colombia
+				colonial_region = colonial_eastern_america
+				colonial_region = colonial_la_plata
+				colonial_region = colonial_louisiana
+				colonial_region = colonial_mexico
+				colonial_region = colonial_peru
+				colonial_region = colonial_the_carribean
+			}
+		}
+	}
+	trigger = {
+		hidden_trigger = {
+			from = {
+				ai = no
+			}
+		}
+		FROM = {
+			adm_power_cost = 100
+			is_at_war = no
+		}
+	}
+	effect = {
+		FROM = {
+			adm_power_cost = 100
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						colonial_region = colonial_alaska
+						FROM = {
+							has_country_flag = colonial_alaska_no
+						}
+					}
+					AND = {
+						colonial_region = colonial_australia
+						FROM = {
+							has_country_flag = colonial_australia_no
+						}
+					}
+					AND = {
+						colonial_region = colonial_brazil
+						FROM = {
+							has_country_flag = colonial_brazil_no
+						}
+					}
+					AND = {
+						colonial_region = colonial_california
+						FROM = {
+							has_country_flag = colonial_california_no
+						}
+					}
+					AND = {
+						colonial_region = colonial_canada
+						FROM = {
+							has_country_flag = colonial_canada_no
+						}
+					}
+					AND = {
+						colonial_region = colonial_colombia
+						FROM = {
+							has_country_flag = colonial_colombia_no
+						}
+					}
+					AND = {
+						colonial_region = colonial_eastern_america
+						FROM = {
+							has_country_flag = colonial_eastern_america_no
+						}
+					}
+					AND = {
+						colonial_region = colonial_la_plata
+						FROM = {
+							has_country_flag = colonial_la_plata_no
+						}
+					}
+					AND = {
+						colonial_region = colonial_louisiana
+						FROM = {
+							has_country_flag = colonial_louisiana_no
+						}
+					}
+					AND = {
+						colonial_region = colonial_mexico
+						FROM = {
+							has_country_flag = colonial_mexico_no
+						}
+					}
+					AND = {
+						colonial_region = colonial_peru
+						FROM = {
+							has_country_flag = colonial_peru_no
+						}
+					}
+					AND = {
+						colonial_region = colonial_the_carribean
+						FROM = {
+							has_country_flag = colonial_the_carribean_no
+						}
+					}
+				}
+			}
+			custom_tooltip = DD_form_colony_effect_tt1
+			if = {
+				limit = {
+					colonial_region = colonial_brazil
+				}
+				FROM = {
+					clr_country_flag = colonial_brazil_no
+				}
+			}
+			if = {
+				limit = {
+					colonial_region = colonial_alaska
+				}
+				FROM = {
+					clr_country_flag = colonial_alaska_no
+				}
+			}
+			if = {
+				limit = {
+					colonial_region = colonial_australia
+				}
+				FROM = {
+					clr_country_flag = colonial_australia_no
+				}
+			}
+			if = {
+				limit = {
+					colonial_region = colonial_california
+				}
+				FROM = {
+					clr_country_flag = colonial_california_no
+				}
+			}
+			if = {
+				limit = {
+					colonial_region = colonial_canada
+				}
+				FROM = {
+					clr_country_flag = colonial_canada_no
+				}
+			}
+			if = {
+				limit = {
+					colonial_region = colonial_colombia
+				}
+				FROM = {
+					clr_country_flag = colonial_colombia_no
+				}
+			}
+			if = {
+				limit = {
+					colonial_region = colonial_eastern_america
+				}
+				FROM = {
+					clr_country_flag = colonial_eastern_america_no
+				}
+			}
+			if = {
+				limit = {
+					colonial_region = colonial_la_plata
+				}
+				FROM = {
+					clr_country_flag = colonial_la_plata_no
+				}
+			}
+			if = {
+				limit = {
+					colonial_region = colonial_louisiana
+				}
+				FROM = {
+					clr_country_flag = colonial_louisiana_no
+				}
+			}
+			if = {
+				limit = {
+					colonial_region = colonial_mexico
+				}
+				FROM = {
+					clr_country_flag = colonial_mexico_no
+				}
+			}
+			if = {
+				limit = {
+					colonial_region = colonial_peru
+				}
+				FROM = {
+					clr_country_flag = colonial_peru_no
+				}
+			}
+			if = {
+				limit = {
+					colonial_region = colonial_the_carribean
+				}
+				FROM = {
+					clr_country_flag = colonial_the_carribean_no
+				}
+			}
+		}
+		else = {
+			custom_tooltip = DD_form_colony_effect_tt2
+			if = {
+				limit = {
+					colonial_region = colonial_brazil
+				}
+				FROM = {
+					set_country_flag = colonial_brazil_no
+				}
+			}
+			if = {
+				limit = {
+					colonial_region = colonial_alaska
+				}
+				FROM = {
+					set_country_flag = colonial_alaska_no
+				}
+			}
+			if = {
+				limit = {
+					colonial_region = colonial_australia
+				}
+				FROM = {
+					set_country_flag = colonial_australia_no
+				}
+			}
+			if = {
+				limit = {
+					colonial_region = colonial_california
+				}
+				FROM = {
+					set_country_flag = colonial_california_no
+				}
+			}
+			if = {
+				limit = {
+					colonial_region = colonial_canada
+				}
+				FROM = {
+					set_country_flag = colonial_canada_no
+				}
+			}
+			if = {
+				limit = {
+					colonial_region = colonial_colombia
+				}
+				FROM = {
+					set_country_flag = colonial_colombia_no
+				}
+			}
+			if = {
+				limit = {
+					colonial_region = colonial_eastern_america
+				}
+				FROM = {
+					set_country_flag = colonial_eastern_america_no
+				}
+			}
+			if = {
+				limit = {
+					colonial_region = colonial_la_plata
+				}
+				FROM = {
+					set_country_flag = colonial_la_plata_no
+				}
+			}
+			if = {
+				limit = {
+					colonial_region = colonial_louisiana
+				}
+				FROM = {
+					set_country_flag = colonial_louisiana_no
+				}
+			}
+			if = {
+				limit = {
+					colonial_region = colonial_mexico
+				}
+				FROM = {
+					set_country_flag = colonial_mexico_no
+				}
+			}
+			if = {
+				limit = {
+					colonial_region = colonial_peru
+				}
+				FROM = {
+					set_country_flag = colonial_peru_no
+				}
+			}
+			if = {
+				limit = {
+					colonial_region = colonial_the_carribean
+				}
+				FROM = {
+					set_country_flag = colonial_the_carribean_no
+				}
+			}
+		}
+	}
+}

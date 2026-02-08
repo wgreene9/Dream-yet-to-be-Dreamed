@@ -1,0 +1,81 @@
+po_cb_DD_ARA_falanke = { #法兰克征服
+	ai_weight = {
+		export_to_variable = { 
+			value = 100
+			variable_name = ai_value
+		}
+	}
+	category = 6 
+	power_projection = no 
+	power_cost_base = 0 
+	prestige_base = 1
+	ae_base = 1
+	warscore_cost = {
+		all_provinces = 1
+		no_provinces = 10.0 
+		owner_keeps = 0.0 
+		conquered = 0.0 
+		returned_core = 0.0 
+		released_nation = 0.0 
+		cancelled_subject = 0.0 
+		concede_colonial_region = 0.0 
+	}
+	warscore_cap = 100 
+	requires_demand_independence = yes 
+	is_make_subject = no
+	requires_is_allowed = yes 
+	
+	is_visible = {
+		has_country_flag = DD_SP7_lading_3_6_falanke_flag
+	}
+	is_allowed = { 
+		has_country_flag = DD_SP7_lading_3_6_falanke_flag
+	}
+	effect = { 
+		create_subject = {
+			subject_type = appanage
+			subject = FROM
+		}
+		# FROM = {
+		# 	every_country = {
+		# 		limit = { is_subject_of = FROM }
+		# 		ROOT = {
+		# 			create_subject = {
+		# 				subject_type = appanage
+		# 				subject = PREV
+		# 			}
+		# 		}
+		# 	}
+		# 	every_owned_province = {
+		# 		set_province_flag = po_Holy_Roman_Invasion_province_flag
+		# 	}
+		# 	release_all_possible_countries = yes
+		# 	every_province = {
+		# 		limit = {
+		# 			has_province_flag = po_Holy_Roman_Invasion_province_flag
+		# 		}
+		# 		if = {
+		# 			limit = { owner = { NOT = { has_country_flag = po_Holy_Roman_Invasion_country_flag } } }
+		# 			owner = {
+		# 				set_country_flag = po_Holy_Roman_Invasion_country_flag
+		# 			}
+		# 		}
+		# 		clr_province_flag = po_Holy_Roman_Invasion_province_flag
+		# 	}
+		# 	every_country = {
+		# 		limit = {
+		# 			has_country_flag = po_Holy_Roman_Invasion_country_flag
+		# 		}
+				
+		# 		DD_change_government_to_ROOT = yes
+		# 		ROOT = {
+		# 			create_subject = {
+		# 				subject_type = appanage
+		# 				subject = PREV
+		# 			}
+		# 		}
+		# 		clr_country_flag = po_Holy_Roman_Invasion_country_flag
+		# 	}
+		# }
+	}
+}

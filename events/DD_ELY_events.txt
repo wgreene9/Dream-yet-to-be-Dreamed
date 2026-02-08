@@ -1,0 +1,326 @@
+namespace = DD_ELY
+
+#1 时局维艰
+country_event = {
+	id = DD_ELY.1
+	title = DD_ELY_1_t
+	desc = DD_ELY_1_d
+	picture = COLONIZATION_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		capital_scope = {
+			OR = {
+				region = sahel_region
+				region = guinea_region
+				region = niger_region
+			}
+		}
+	}
+
+	option = {
+		name = DD_ELY_1a
+		every_country = {
+			limit = {
+				OR = {
+					tag = ELY
+					tag = NMC
+					tag = AAC
+				}
+			}
+			add_country_modifier = {
+				name = DD_ELY_1a_modifier2
+				duration = 18250
+			}
+			#因为还没做内容，先这样。以后记得改成永久。
+		}
+		add_country_modifier = {
+			name = DD_ELY_1a_modifier
+			duration = -1
+			desc = unitl_DD_ELY_1a
+		}
+		custom_tooltip = DD_ELY_1a_tt
+	}
+	after = {
+		country_event = {
+			id = DD_ELY.2
+			days = 365
+		}
+	}
+}
+#2 意外
+country_event = {
+	id = DD_ELY.2
+	title = DD_ELY_2_t
+	desc = DD_ELY_2_d
+	picture = COMET_SIGHTED_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_ELY_2a
+		custom_tooltip = DD_ELY_2a_tt_tt
+		remove_country_modifier = DD_ELY_1a_modifier
+	}
+	after = {
+		every_country = {
+			limit = {
+				capital_scope = {
+					OR = {
+						region = sahel_region
+						region = guinea_region
+						region = niger_region
+					}
+				}
+				NOT = {
+					OR = {
+						tag = ELY
+						tag = NMC
+						tag = AAC
+					}
+				}
+			}
+			country_event = {
+				id = DD_ELY.3
+				days = 1
+			}
+		}
+	}
+}
+#3 机会
+country_event = {
+	id = DD_ELY.3
+	title = DD_ELY_3_t
+	desc = DD_ELY_3_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_ELY_3a
+		custom_tooltip = DD_ELY_3a_tt
+	}
+}
+#4
+country_event = {
+	id = DD_ELY.4
+	title = DD_ELY_4_t
+	desc = DD_ELY_4_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_ELY_4a
+
+	}
+}
+#5
+country_event = {
+	id = DD_ELY.5
+	title = DD_ELY_5_t
+	desc = DD_ELY_5_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ELY_5a
+
+	}
+}
+#6
+country_event = {
+	id = DD_ELY.6
+	title = DD_ELY_6_t
+	desc = DD_ELY_6_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ELY_6a
+
+	}
+}
+#7
+country_event = {
+	id = DD_ELY.7
+	title = DD_ELY_7_t
+	desc = DD_ELY_7_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ELY_7a
+
+	}
+}
+#8
+country_event = {
+	id = DD_ELY.8
+	title = DD_ELY_8_t
+	desc = DD_ELY_8_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ELY_8a
+
+	}
+}
+#9
+country_event = {
+	id = DD_ELY.9
+	title = DD_ELY_9_t
+	desc = DD_ELY_9_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ELY_9a
+
+	}
+}
+#10
+country_event = {
+	id = DD_ELY.10
+	title = DD_ELY_10_t
+	desc = DD_ELY_10_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ELY_10a
+
+	}
+}
+#11
+country_event = {
+	id = DD_ELY.11
+	title = DD_ELY_11_t
+	desc = DD_ELY_11_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ELY_11a
+
+	}
+}
+#12
+country_event = {
+	id = DD_ELY.12
+	title = DD_ELY_12_t
+	desc = DD_ELY_12_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ELY_12a
+
+	}
+}
+#13
+country_event = {
+	id = DD_ELY.13
+	title = DD_ELY_13_t
+	desc = DD_ELY_13_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ELY_13a
+
+	}
+}
+#14
+country_event = {
+	id = DD_ELY.14
+	title = DD_ELY_14_t
+	desc = DD_ELY_14_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ELY_14a
+
+	}
+}
+#15
+country_event = {
+	id = DD_ELY.15
+	title = DD_ELY_15_t
+	desc = DD_ELY_15_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ELY_15a
+
+	}
+}
+#16
+country_event = {
+	id = DD_ELY.16
+	title = DD_ELY_16_t
+	desc = DD_ELY_16_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ELY_16a
+
+	}
+}
+#17
+country_event = {
+	id = DD_ELY.17
+	title = DD_ELY_17_t
+	desc = DD_ELY_17_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ELY_17a
+
+	}
+}
+#18
+country_event = {
+	id = DD_ELY.18
+	title = DD_ELY_18_t
+	desc = DD_ELY_18_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ELY_18a
+
+	}
+}
+#19
+country_event = {
+	id = DD_ELY.19
+	title = DD_ELY_19_t
+	desc = DD_ELY_19_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ELY_19a
+
+	}
+}
+#20
+country_event = {
+	id = DD_ELY.20
+	title = DD_ELY_20_t
+	desc = DD_ELY_20_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ELY_20a
+
+	}
+}

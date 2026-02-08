@@ -1,0 +1,293 @@
+DD_VAL_expand_adm_cabinet = {
+	if = {
+		limit = { has_country_modifier = VAL_modifier_adm_cabinet_cost_1 }
+
+		remove_country_modifier = VAL_modifier_adm_cabinet_cost_1
+		add_country_modifier = {
+			name = VAL_modifier_adm_cabinet_cost_2
+			duration = -1
+		}
+	}
+	else_if = {
+		limit = { has_country_modifier = VAL_modifier_adm_cabinet_cost_2 }
+
+		remove_country_modifier = VAL_modifier_adm_cabinet_cost_2
+		add_country_modifier = {
+			name = VAL_modifier_adm_cabinet_cost_3
+			duration = -1
+		}
+	}
+	else_if = {
+		limit = { has_country_modifier = VAL_modifier_adm_cabinet_cost_3 }
+
+		remove_country_modifier = VAL_modifier_adm_cabinet_cost_3
+		add_country_modifier = {
+			name = VAL_modifier_adm_cabinet_cost_4
+			duration = -1
+		}
+	}
+	else = {
+		add_country_modifier = {
+			name = VAL_modifier_adm_cabinet_cost_1
+			duration = -1
+		}
+	}
+}
+
+DD_VAL_expand_dip_cabinet = {
+	if = {
+		limit = { has_country_modifier = VAL_modifier_dip_cabinet_cost_1 }
+
+		remove_country_modifier = VAL_modifier_dip_cabinet_cost_1
+		add_country_modifier = {
+			name = VAL_modifier_dip_cabinet_cost_2
+			duration = -1
+		}
+	}
+	else_if = {
+		limit = { has_country_modifier = VAL_modifier_dip_cabinet_cost_2 }
+
+		remove_country_modifier = VAL_modifier_dip_cabinet_cost_2
+		add_country_modifier = {
+			name = VAL_modifier_dip_cabinet_cost_3
+			duration = -1
+		}
+	}
+	else_if = {
+		limit = { has_country_modifier = VAL_modifier_dip_cabinet_cost_3 }
+
+		remove_country_modifier = VAL_modifier_dip_cabinet_cost_3
+		add_country_modifier = {
+			name = VAL_modifier_dip_cabinet_cost_4
+			duration = -1
+		}
+	}
+	else = {
+		add_country_modifier = {
+			name = VAL_modifier_dip_cabinet_cost_1
+			duration = -1
+		}
+	}
+}
+
+DD_VAL_expand_mil_cabinet = {
+	if = {
+		limit = { has_country_modifier = VAL_modifier_mil_cabinet_cost_1 }
+
+		remove_country_modifier = VAL_modifier_mil_cabinet_cost_1
+		add_country_modifier = {
+			name = VAL_modifier_mil_cabinet_cost_2
+			duration = -1
+		}
+	}
+	else_if = {
+		limit = { has_country_modifier = VAL_modifier_mil_cabinet_cost_2 }
+
+		remove_country_modifier = VAL_modifier_mil_cabinet_cost_2
+		add_country_modifier = {
+			name = VAL_modifier_mil_cabinet_cost_3
+			duration = -1
+		}
+	}
+	else_if = {
+		limit = { has_country_modifier = VAL_modifier_mil_cabinet_cost_3 }
+
+		remove_country_modifier = VAL_modifier_mil_cabinet_cost_3
+		add_country_modifier = {
+			name = VAL_modifier_mil_cabinet_cost_4
+			duration = -1
+		}
+	}
+	else = {
+		add_country_modifier = {
+			name = VAL_modifier_mil_cabinet_cost_1
+			duration = -1
+		}
+	}
+}
+
+DD_VAL_expand_cabinet = {
+	if = {
+		limit = { has_country_modifier = VAL_modifier_adviser_cabinet_cost_1 }
+
+		remove_country_modifier = VAL_modifier_adviser_cabinet_cost_1
+		add_country_modifier = {
+			name = VAL_modifier_adviser_cabinet_cost_2
+			duration = -1
+		}
+	}
+	else_if = {
+		limit = { has_country_modifier = VAL_modifier_adviser_cabinet_cost_2 }
+
+		remove_country_modifier = VAL_modifier_adviser_cabinet_cost_2
+		add_country_modifier = {
+			name = VAL_modifier_adviser_cabinet_cost_3
+			duration = -1
+		}
+	}
+	else_if = {
+		limit = { has_country_modifier = VAL_modifier_adviser_cabinet_cost_3 }
+
+		remove_country_modifier = VAL_modifier_adviser_cabinet_cost_3
+		add_country_modifier = {
+			name = VAL_modifier_adviser_cabinet_cost_4
+			duration = -1
+		}
+	}
+	else_if = {
+		limit = { has_country_modifier = VAL_modifier_adviser_cabinet_cost_4 }
+
+		remove_country_modifier = VAL_modifier_adviser_cabinet_cost_4
+		add_country_modifier = {
+			name = VAL_modifier_adviser_cabinet_cost_5
+			duration = -1
+		}
+	}
+	else = {
+		add_country_modifier = {
+			name = VAL_modifier_adviser_cabinet_cost_1
+			duration = -1
+		}
+	}
+}
+
+DD_VAL_reduce_adm_cabinet = {
+	if = {
+		limit = { has_country_modifier = VAL_modifier_adm_cabinet_cost_1 }
+
+		remove_country_modifier = VAL_modifier_adm_cabinet_cost_1
+	}
+	else_if = {
+		limit = { has_country_modifier = VAL_modifier_adm_cabinet_cost_2 }
+
+		remove_country_modifier = VAL_modifier_adm_cabinet_cost_2
+		add_country_modifier = {
+			name = VAL_modifier_adm_cabinet_cost_1
+			duration = -1
+		}
+	}
+	else_if = {
+		limit = { has_country_modifier = VAL_modifier_adm_cabinet_cost_3 }
+
+		remove_country_modifier = VAL_modifier_adm_cabinet_cost_3
+		add_country_modifier = {
+			name = VAL_modifier_adm_cabinet_cost_2
+			duration = -1
+		}
+	}
+	else = {
+		remove_country_modifier = VAL_modifier_adm_cabinet_cost_4
+		add_country_modifier = {
+			name = VAL_modifier_adm_cabinet_cost_3
+			duration = -1
+		}
+	}
+}
+
+DD_VAL_reduce_dip_cabinet = {
+	if = {
+		limit = { has_country_modifier = VAL_modifier_dip_cabinet_cost_1 }
+
+		remove_country_modifier = VAL_modifier_dip_cabinet_cost_1
+	}
+	else_if = {
+		limit = { has_country_modifier = VAL_modifier_dip_cabinet_cost_2 }
+
+		remove_country_modifier = VAL_modifier_dip_cabinet_cost_2
+		add_country_modifier = {
+			name = VAL_modifier_dip_cabinet_cost_1
+			duration = -1
+		}
+	}
+	else_if = {
+		limit = { has_country_modifier = VAL_modifier_dip_cabinet_cost_3 }
+
+		remove_country_modifier = VAL_modifier_dip_cabinet_cost_3
+		add_country_modifier = {
+			name = VAL_modifier_dip_cabinet_cost_2
+			duration = -1
+		}
+	}
+	else = {
+		remove_country_modifier = VAL_modifier_dip_cabinet_cost_4
+		add_country_modifier = {
+			name = VAL_modifier_dip_cabinet_cost_3
+			duration = -1
+		}
+	}
+}
+
+DD_VAL_reduce_mil_cabinet = {
+	if = {
+		limit = { has_country_modifier = VAL_modifier_mil_cabinet_cost_1 }
+
+		remove_country_modifier = VAL_modifier_mil_cabinet_cost_1
+	}
+	else_if = {
+		limit = { has_country_modifier = VAL_modifier_mil_cabinet_cost_2 }
+
+		remove_country_modifier = VAL_modifier_mil_cabinet_cost_2
+		add_country_modifier = {
+			name = VAL_modifier_mil_cabinet_cost_1
+			duration = -1
+		}
+	}
+	else_if = {
+		limit = { has_country_modifier = VAL_modifier_mil_cabinet_cost_3 }
+
+		remove_country_modifier = VAL_modifier_mil_cabinet_cost_3
+		add_country_modifier = {
+			name = VAL_modifier_mil_cabinet_cost_2
+			duration = -1
+		}
+	}
+	else = {
+		remove_country_modifier = VAL_modifier_mil_cabinet_cost_4
+		add_country_modifier = {
+			name = VAL_modifier_mil_cabinet_cost_3
+			duration = -1
+		}
+	}
+}
+
+DD_VAL_reduce_cabinet = {
+	if = {
+		limit = { has_country_modifier = VAL_modifier_adviser_cabinet_cost_1 }
+
+		remove_country_modifier = VAL_modifier_adviser_cabinet_cost_1
+	}
+	else_if = {
+		limit = { has_country_modifier = VAL_modifier_adviser_cabinet_cost_2 }
+
+		remove_country_modifier = VAL_modifier_adviser_cabinet_cost_2
+		add_country_modifier = {
+			name = VAL_modifier_adviser_cabinet_cost_1
+			duration = -1
+		}
+	}
+	else_if = {
+		limit = { has_country_modifier = VAL_modifier_adviser_cabinet_cost_3 }
+
+		remove_country_modifier = VAL_modifier_adviser_cabinet_cost_3
+		add_country_modifier = {
+			name = VAL_modifier_adviser_cabinet_cost_2
+			duration = -1
+		}
+	}
+	else_if = {
+		limit = { has_country_modifier = VAL_modifier_adviser_cabinet_cost_4 }
+
+		remove_country_modifier = VAL_modifier_adviser_cabinet_cost_4
+		add_country_modifier = {
+			name = VAL_modifier_adviser_cabinet_cost_3
+			duration = -1
+		}
+	}
+	else = {
+		remove_country_modifier = VAL_modifier_adviser_cabinet_cost_5
+		add_country_modifier = {
+			name = VAL_modifier_adviser_cabinet_cost_4
+			duration = -1
+		}
+	}
+}

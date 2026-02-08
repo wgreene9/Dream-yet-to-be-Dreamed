@@ -1,0 +1,523 @@
+country_decisions = {
+	DD_GER_build_fort = {
+		potential = {
+			tag = GR1
+			NOT = {
+				has_country_flag = DD_GER_build_fort
+			}
+		}
+		color = { 75  130  135 }
+		major = yes
+		allow = {
+			tag = GR1
+			55 = {
+				owned_by = ROOT
+				has_shipyard_building_trigger = yes
+				has_dock_building_trigger = yes
+				num_of_times_improved = 10
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_BRA.79
+			}
+			set_country_flag = DD_GER_build_fort
+		}
+	}
+	DD_german_nervous_action = {
+		potential = {
+			has_global_flag = DD_HRE_enable_german_nervous_flag
+			OR = {
+				tag = event_target:north_fed_leader
+				is_emperor = yes
+			}
+			hre_size = 1
+			DD_germaen_war_or_northfed_exist = yes
+		}
+		color = { 75  130  135 }
+		major = yes
+		allow = {
+			hidden_trigger = {
+				has_global_flag = DD_HRE_enable_german_nervous_flag
+			}
+			OR = {
+				is_emperor = yes
+				custom_trigger_tooltip = {
+					tooltip = NYDD_BRA_north_fed_ttt1
+					tag = event_target:north_fed_leader
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = DD_german_nervous_action_ttt
+				OR = {
+					NOT = {
+						has_country_flag = DD_german_nervous_action
+					}
+					had_country_flag = {
+						flag = DD_german_nervous_action
+						days = 1825
+					}
+				}
+			}
+			dip_power_cost = 50
+		}
+		effect = {
+			country_event = {
+				id = DD_BRA.90
+			}
+			clr_country_flag = DD_german_nervous_action
+			set_country_flag = DD_german_nervous_action
+		}
+	}
+	DD_BRA_restart_eastmarch = {
+		potential = {
+			has_country_flag = DD_BRA_22c
+			NOT = {
+				has_country_flag = DD_BRA_start_german_east_flag
+			}
+		}
+		color = { 75  130  135 }
+		major = yes
+		allow = {
+			hidden_trigger = {
+				has_country_flag = DD_BRA_22c
+			}
+			dip_power_cost = 100
+		}
+		effect = {
+			custom_tooltip = DD_BRA_restart_eastmarch_tt
+			set_country_flag = DD_BRA_start_german_east_flag
+			dip_power_cost = 100
+		}
+	}
+	DD_2nd_german_war = {
+		potential = {
+			tag = event_target:north_fed_leader
+			has_global_flag = DD_german_war_wait_flag
+			hre_size = 1
+			NOT = {
+				has_global_flag = DD_german_war_start_flag
+			}
+			NOT = {
+				has_global_flag = DD_german_war_end_flag
+			}
+		}
+		color = { 75  130  135 }
+		major = yes
+		allow = {
+			hidden_trigger = {
+				tag = event_target:north_fed_leader
+				has_global_flag = DD_german_war_wait_flag
+			}
+			is_at_war = no
+			hre_leagues_enabled = no
+		}
+		effect = {
+			set_global_flag = DD_german_war_start_flag
+			declare_war_with_cb = {
+				casus_belli = cb_DD_brother_war
+				who = emperor
+			}
+			custom_tooltip = " "
+			every_country = {
+				limit = {
+					OR = {
+						is_subject_of_type = DD_german_fed_subject
+						is_part_of_hre = yes
+					}
+					NOT = {
+						tag = event_target:north_fed_leader
+					}
+					is_emperor = no
+				}
+				country_event = {
+					id = DD_BRA.19
+					days = 1
+				}
+			}
+			random_country = {
+				limit = {
+					has_country_flag = DD_FRA_BRA_union_flag
+					has_mission = NYDD_FRA_chaos_rule
+				}
+				country_event = {
+					id = DD_BRA.92
+					days = 1
+				}
+			}
+		}
+	}
+	DD_GER_establish_central_africa = {
+		potential = {
+			mission_completed = NYDD_BRA_africa
+			NOT = {
+				has_country_flag = DD_GER_establish_central_africa
+			}
+		}
+		color = { 75  130  135 }
+		major = yes
+		allow = {
+			mission_completed = NYDD_BRA_africa
+			NOT = {
+				exists = GR9
+			}
+			num_of_owned_provinces_with = {
+				value = 20
+				is_city = yes
+				OR = {
+					region = niger_region
+					region = guinea_region
+					region = sahel_region
+					region = kongo_region
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				region = niger_region
+				region = guinea_region
+				region = sahel_region
+				region = kongo_region
+			}
+			OR = {
+				NOT = {
+					owned_by = ROOT
+				}
+				is_city = no
+			}
+		}
+		effect = {
+			hidden_effect = {
+				set_country_flag = DD_GER_establish_central_africa
+				every_province = {
+					limit = {
+						country_or_subject_holds = ROOT
+						OR = {
+							region = niger_region
+							region = guinea_region
+							region = sahel_region
+							region = kongo_region
+						}
+						is_city = yes
+					}
+					add_core = GR9
+					if = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+						}
+						cede_province = ROOT
+					}
+					remove_core = ROOT
+				}
+				release = GR9
+				GR9 = {
+					DD_set_a_trade_company = yes
+				}
+				every_province = {
+					limit = {
+						NOT = {
+							country_or_subject_holds = ROOT
+						}
+						OR = {
+							region = niger_region
+							region = guinea_region
+							region = sahel_region
+							region = kongo_region
+						}
+						is_city = yes
+					}
+					add_permanent_claim = GR9
+				}
+			}
+			create_subject = {
+				subject_type = commercial_enterprise
+				subject = GR9
+			}
+			hidden_effect = {
+				GR9 = {
+					swap_free_idea_group = yes
+				}
+			}
+		}
+	}
+	DD_GER_establish_south_africa = {
+		potential = {
+			mission_completed = NYDD_BRA_africa
+			NOT = {
+				has_country_flag = DD_GER_establish_south_africa
+			}
+		}
+		color = { 75  130  135 }
+		major = yes
+		allow = {
+			mission_completed = NYDD_BRA_africa
+			NOT = {
+				exists = GR7
+			}
+			num_of_owned_provinces_with = {
+				value = 10
+				region = south_africa_region
+				is_city = yes
+			}
+		}
+		provinces_to_highlight = {
+			region = south_africa_region
+			OR = {
+				NOT = {
+					owned_by = ROOT
+				}
+				is_city = no
+			}
+		}
+		effect = {
+			hidden_effect = {
+				set_country_flag = DD_GER_establish_south_africa
+				every_province = {
+					limit = {
+						country_or_subject_holds = ROOT
+						region = south_africa_region
+						is_city = yes
+					}
+					add_core = GR7
+					if = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+						}
+						cede_province = ROOT
+					}
+					remove_core = ROOT
+				}
+				release = GR7
+				GR7 = {
+					DD_set_a_trade_company = yes
+				}
+				every_province = {
+					limit = {
+						NOT = {
+							country_or_subject_holds = ROOT
+						}
+						region = south_africa_region
+						is_city = yes
+					}
+					add_permanent_claim = GR7
+				}
+			}
+			create_subject = {
+				subject_type = commercial_enterprise
+				subject = GR7
+			}
+			hidden_effect = {
+				GR7 = {
+					swap_free_idea_group = yes
+				}
+			}
+		}
+	}
+	DD_GER_establish_east_africa = {
+		potential = {
+			mission_completed = NYDD_BRA_africa
+			NOT = {
+				has_country_flag = DD_GER_establish_east_africa
+			}
+		}
+		color = { 75  130  135 }
+		major = yes
+		allow = {
+			mission_completed = NYDD_BRA_africa
+			NOT = {
+				exists = GR8
+			}
+			num_of_owned_provinces_with = {
+				value = 20
+				is_city = yes
+				OR = {
+					region = horn_of_africa_region
+					region = east_africa_region
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				region = horn_of_africa_region
+				region = east_africa_region
+			}
+			OR = {
+				NOT = {
+					owned_by = ROOT
+				}
+				is_city = no
+			}
+		}
+		effect = {
+			hidden_effect = {
+				set_country_flag = DD_GER_establish_east_africa
+				every_province = {
+					limit = {
+						country_or_subject_holds = ROOT
+						OR = {
+							region = horn_of_africa_region
+							region = east_africa_region
+						}
+						is_city = yes
+					}
+					add_core = GR8
+					if = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+						}
+						cede_province = ROOT
+					}
+					remove_core = ROOT
+				}
+				release = GR8
+				GR8 = {
+					DD_set_a_trade_company = yes
+				}
+				every_province = {
+					limit = {
+						NOT = {
+							country_or_subject_holds = ROOT
+						}
+						OR = {
+							region = horn_of_africa_region
+							region = east_africa_region
+						}
+						is_city = yes
+					}
+					add_permanent_claim = GR8
+				}
+			}
+			create_subject = {
+				subject_type = commercial_enterprise
+				subject = GR8
+			}
+			hidden_effect = {
+				GR8 = {
+					swap_free_idea_group = yes
+				}
+			}
+		}
+	}
+	DD_north_fed_reform = {
+		potential = {
+			tag = event_target:north_fed_leader
+			NOT = {
+				has_global_flag = DD_north_fed_dismatle_flag
+			}
+		}
+		color = { 75  130  135 }
+		major = yes
+		allow = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_BRA_north_fed_ttt1
+				tag = event_target:north_fed_leader
+				NOT = {
+					has_global_flag = DD_north_fed_dismatle_flag
+				}
+			}
+			is_at_war = no
+			all_subject_country = {
+				NOT = {
+					liberty_desire = 50
+				}
+			}
+			if = {
+				limit = {
+					has_global_flag = DD_north_fed_reform_1_4
+					has_global_flag = DD_north_fed_reform_2_4
+					has_global_flag = DD_north_fed_reform_3_4
+				}
+				custom_trigger_tooltip = {
+					tooltip = DD_north_fed_reform_ttt4
+					always = no
+				}
+			}
+			if = {
+				limit = {
+					has_global_flag = DD_north_fed_reform_1_2
+					has_global_flag = DD_north_fed_reform_2_2
+					has_global_flag = DD_north_fed_reform_3_2
+					NOT = {
+						mission_completed = NYDD_BRA_heal_pain
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = DD_north_fed_reform_ttt3
+					always = no
+				}
+			}
+			else_if = {
+				limit = {
+					has_global_flag = DD_north_fed_reform_1_2
+					has_global_flag = DD_north_fed_reform_2_2
+					has_global_flag = DD_north_fed_reform_3_2
+				}
+				custom_trigger_tooltip = {
+					tooltip = DD_north_fed_reform_ttt2
+					1 = {
+						check_variable = {
+							north_fed_unity = 100
+						}
+					}
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = DD_north_fed_reform_ttt
+					1 = {
+						check_variable = {
+							north_fed_unity = 50
+						}
+					}
+				}
+			}
+
+
+		}
+		effect = {
+			custom_tooltip = DD_north_fed_reform_tt
+			if = {
+				limit = {
+					has_global_flag = DD_north_fed_reform_1_4
+					has_global_flag = DD_north_fed_reform_2_4
+					has_global_flag = DD_north_fed_reform_3_4
+				}
+				custom_tooltip = DD_north_fed_reform_tt2
+			}
+			else = {
+				country_event = {
+					id = DD_BRA.15
+				}
+			}
+		}
+	}
+	# GER_pick_culture_to_integrate = {
+	# 	potential = {
+	# 		has_government_mechanic = cultural_unity_mechanic
+	# 		NOT = { GET_integrated_all_cultures = yes }
+	# 	}
+	# 	color = { 75  130  135 }
+	# 	allow = {
+	# 		hidden_trigger = {
+	# 			has_government_mechanic = cultural_unity_mechanic
+	# 		}
+	# 		custom_trigger_tooltip = {
+	# 			tooltip = GET_can_integrate_a_culture
+	# 			DD_GER_can_integrate_culture = yes
+	# 		}
+	# 		custom_trigger_tooltip = {
+	# 			tooltip = GER_not_integrating_a_culture
+	# 			NOT = { DD_GER_integrating_a_culture = yes }
+	# 		}
+	# 	}
+	# 	effect = {
+	# 		country_event = { id = flavor_ger.9 }
+	# 	}
+	# }
+}

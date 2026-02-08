@@ -1,0 +1,55 @@
+#此文件会设置阶层特权界面的影响力和忠诚度图标，将相应.dss图片，放置到gfx/interface/ideas_EU4文件夹中即可，无需interface
+estate_muslim = {
+	modifier_definition = {
+		type = loyalty
+		key = estate_muslim_loyalty_modifier
+		trigger = {
+			has_estate = estate_muslim
+		}
+	}
+	modifier_definition = {
+		type = influence
+		key = estate_muslim_influence_modifier
+		trigger = {
+			has_estate = estate_muslim
+		}
+	}
+	modifier_definition = {
+		type = privileges
+		key = estate_muslim_privilege_slots
+		trigger = {
+			has_estate = estate_muslim
+		}
+	}
+}
+estate_knight = {
+	modifier_definition = {
+		type = loyalty
+		key = estate_knight_loyalty_modifier
+		trigger = {
+			has_estate = estate_knight
+		}
+	}
+	modifier_definition = {
+		type = influence
+		key = estate_knight_influence_modifier
+		trigger = {
+			has_estate = estate_knight
+		}
+	}
+	modifier_definition = {
+		type = influence
+		key = estate_knight_influence_modifier
+		trigger = {
+			has_estate = estate_knight
+		}
+	}
+	modifier_definition = {
+		type = privileges
+		key = estate_knight_privilege_slots
+		trigger = {
+			has_estate = estate_knight
+		}
+	}
+}
+

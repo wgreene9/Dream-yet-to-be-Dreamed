@@ -1,0 +1,347 @@
+NYDD_GAL_mission_1_1 = {
+	slot = 1
+	generic = no
+	potential = {
+		OR = {
+			tag = GAL
+			tag = SP5
+		}
+		NOT = { map_setup = map_setup_random }
+		has_country_flag = DD_GAL_path_flag
+	}
+	has_country_shield = yes
+
+	NYDD_GAL_just_start = {
+		icon = mission_invade_island
+		position = 1
+		trigger = {
+			367 = {
+				is_city = yes
+				owned_by = ROOT
+			}
+		}
+		required_missions = {
+
+		}
+		provinces_to_highlight = {
+			province_id = 367
+		}
+		effect = {
+			country_event = {
+				id = DD_GAL.2
+			}
+		}
+	}
+}
+NYDD_GAL_mission_1_2 = {
+	slot = 1
+	generic = no
+	potential = {
+		OR = {
+			tag = GAL
+			tag = SP5
+		}
+		has_country_flag = DD_GAL_sail_flag
+		NOT = { map_setup = map_setup_random }
+		has_country_flag = DD_GAL_path_flag
+	}
+	has_country_shield = yes
+
+	NYDD_GAL_perpare = {
+		icon = mission_rb_scottish_north_sea_trade
+		position = 2
+		trigger = {
+			367 = {
+				development = 10
+				num_of_units_in_province = {
+					amount = 10
+				}
+			}
+		}
+		required_missions = {
+			NYDD_GAL_just_start
+		}
+		provinces_to_highlight = {
+			province_id = 367
+		}
+		effect = {
+			country_event = {
+				id = DD_GAL.3
+			}
+			custom_tooltip = " "
+			add_country_modifier = {
+				name = NYDD_GAL_perpare_modifier
+				duration = 365
+			}
+			custom_tooltip = NYDD_GAL_perpare_tt
+		}
+	}
+	NYDD_GAL_set_sail = {
+		icon = mission_look_west
+		position = 2
+		trigger = {
+			NOT = {
+				has_country_modifier = NYDD_GAL_perpare_modifier
+			}
+			367 = {
+				development = 15
+				num_of_units_in_province = {
+					amount = 10
+				}
+			}
+		}
+		required_missions = {
+			NYDD_GAL_perpare
+		}
+		provinces_to_highlight = {
+			province_id = 367
+		}
+		effect = {
+			country_event = {
+				id = DD_GAL.4
+			}
+		}
+	}
+}
+NYDD_GAL_mission_1_3 = {
+	slot = 1
+	generic = no
+	potential = {
+		OR = {
+			tag = GAL
+			tag = SP5
+		}
+		has_country_flag = DD_GAL_sail_flag2
+		NOT = { map_setup = map_setup_random }
+		has_country_flag = DD_GAL_path_flag
+	}
+	has_country_shield = yes
+
+	NYDD_GAL_storm = {
+		icon = mission_ne_great_lakes_conquest
+		position = 4
+		trigger = {
+			486 = {
+				infantry_in_province = 2
+				infantry_in_province = ROOT
+			}
+		}
+		required_missions = {
+			NYDD_GAL_set_sail
+		}
+		provinces_to_highlight = {
+			province_id = 486
+		}
+		effect = {
+			country_event = {
+				id = DD_GAL.6
+			}
+
+		}
+	}
+	NYDD_GAL_last_hope = {
+		icon = mission_caribbean_cn
+		position = 5
+		trigger = {
+			486 = {
+				num_of_units_in_province = {
+					amount = 5
+				}
+			}
+		}
+		required_missions = {
+			NYDD_GAL_storm
+		}
+		provinces_to_highlight = {
+			province_id = 486
+		}
+		effect = {
+			country_event = {
+				id = DD_GAL.7
+			}
+		}
+	}
+}
+NYDD_GAL_mission_5_1_local = {
+	slot = 5
+	generic = no
+	potential = {
+		OR = {
+			tag = GAL
+			tag = SP5
+		}
+		has_country_flag = DD_GAL_sail_flag2
+		has_country_flag = DD_GAL_local_mission_flag
+		NOT = { map_setup = map_setup_random }
+		has_country_flag = DD_GAL_path_flag
+	}
+	has_country_shield = yes
+
+	NYDD_GAL_new_beginning = {
+		icon = mission_colonial
+		position = 1
+		trigger = {
+			486 = {
+				num_of_times_improved = 10
+				NOT = {
+					devastation = 1
+				}
+			}
+		}
+		required_missions = {
+		}
+		provinces_to_highlight = {
+			province_id = 486
+		}
+		effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_idea_group = expansion_ideas
+					}
+				}
+				add_idea_group = expansion_ideas
+				custom_tooltip = " "
+			}
+			add_country_modifier = {
+				name = NYDD_GAL_new_beginning_modifier
+				duration = -1
+			}
+			486 = {
+				remove_province_modifier = DD_GAL_9a_modifier
+			}
+		}
+	}
+	NYDD_GAL_creat_colony = {
+		icon = mission_mayan_conquest
+		position = 2
+		trigger = {
+			NOT = {
+				has_country_modifier = DD_GAL_crash_modifier3
+			}
+			num_of_owned_provinces_with = {
+				value = 10
+				is_city = yes
+			}
+			caribbean_sea_region = {
+				type = all
+				has_discovered = ROOT
+			}
+			carribeans_region = {
+				type = all
+				has_discovered = ROOT
+			}
+		}
+		required_missions = {
+			NYDD_GAL_new_beginning
+		}
+		provinces_to_highlight = {
+			OR = {
+				region = caribbean_sea_region
+				region = carribeans_region
+			}
+			NOT = {
+				has_discovered = ROOT
+			}
+		}
+		effect = {
+			486 = {
+				DD_GAL_11a = yes
+				NYDD_add_center_of_trade_level1_effect = yes
+			}
+			add_country_modifier = {
+				name = NYDD_GAL_creat_colony_modifier
+				duration = -1
+			}
+		}
+	}
+}
+NYDD_GAL_mission_5_1_colony = {
+	slot = 5
+	generic = no
+	potential = {
+		OR = {
+			tag = GAL
+			tag = SP5
+		}
+		has_country_flag = DD_GAL_sail_flag2
+		has_country_flag = DD_GAL_colony_mission_flag
+		NOT = { map_setup = map_setup_random }
+		has_country_flag = DD_GAL_path_flag
+	}
+	has_country_shield = yes
+
+	NYDD_GAL_new_colony = {
+		icon = mission_found_havana
+		position = 1
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 10
+				is_city = yes
+			}
+		}
+		required_missions = {
+
+		}
+		provinces_to_highlight = {
+			is_city = no
+			owned_by = ROOT
+		}
+		effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_idea_group = expansion_ideas
+					}
+				}
+				add_idea_group = expansion_ideas
+				custom_tooltip = " "
+			}
+			overlord = {
+				create_subject = {
+					subject_type = crown_colony
+					subject = ROOT
+				}
+			}
+			swap_free_idea_group = yes
+			custom_tooltip = " "
+			change_government = republic
+			add_government_reform = crown_colony_government
+		}
+	}
+	NYDD_GAL_our_duty = {
+		icon = mission_claim_hispaniola
+		position = 2
+		trigger = {
+			overlord = {
+				has_opinion = {
+					who = ROOT
+					value = 190
+				}
+				trust = {
+					who = ROOT
+					value = 60
+				}
+			}
+		}
+		required_missions = {
+			NYDD_GAL_new_colony
+		}
+		provinces_to_highlight = {
+			owner = {
+				overlord_of = ROOT
+			}
+		}
+		effect = {
+			add_tariff_value = -1
+			custom_tooltip = " "
+			add_country_modifier = {
+				name = NYDD_GAL_our_duty_modifier
+				duration = -1
+			}
+			capital_scope = {
+				DD_GAL_11a = yes
+			}
+		}
+	}
+}

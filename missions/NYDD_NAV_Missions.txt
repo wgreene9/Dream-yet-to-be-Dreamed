@@ -1,0 +1,56 @@
+NYDD_NAV_mission_5 = {
+	slot = 5
+	generic = no
+	potential = {
+		OR = {
+			tag = NAV
+			was_tag = NAV
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_NAV_spy_time = {
+		icon = unite_the_realm
+		position = 1
+		trigger = {
+			if = {
+				limit = {
+					ai = no
+					exists = ASU
+				}
+				has_spy_network_in = {
+					who = ASU
+					value = 20
+				}
+			}
+			else = {
+				is_year = 1448
+			}
+		}
+		required_missions = {
+			
+		}
+		provinces_to_highlight = {
+			owned_by = ASU
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					ASU = {
+						exists = yes
+						has_country_modifier = DD_ASU_timed_union_modifier
+					}
+				}
+				ASU = {
+					country_event = {
+						id = DD_ASU.3
+					}
+				}
+			}
+		}
+	}
+}

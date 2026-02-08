@@ -1,0 +1,577 @@
+DD_BOH_holy_mechanic = {
+	alert_icon_gfx = GFX_alerticons_government_mechanics
+	alert_icon_index = 13
+	available = {
+	}
+
+	powers = {
+		DD_BOH_holy_power = {
+			gui = DD_BOH_holy_bar_gov_mech
+			min = -100
+			max = 100
+			base_monthly_growth = 0
+			is_good = no
+			scaled_modifier = {
+				modifier = {
+					manpower_recovery_speed = 0.2
+					war_exhaustion = -0.1
+					army_tradition_from_battle = 1
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				modifier = {
+					tolerance_own = -2
+					global_missionary_strength = -0.02
+					devotion = -0.5
+				}
+				trigger = {
+					has_government_power = {
+						mechanic_type = DD_BOH_holy_mechanic
+						power_type = DD_BOH_holy_power
+						value = 50
+					}
+				}
+				start_value = 0
+				end_value = 100
+			}
+			reverse_scaled_modifier = {
+				modifier = {
+					tolerance_own = 2
+					global_missionary_strength = 0.02
+					devotion = 0.5
+				}
+				trigger = {
+					NOT = {
+						has_government_power = {
+							mechanic_type = DD_BOH_holy_mechanic
+							power_type = DD_BOH_holy_power
+							value = 0
+						}
+					}
+				}
+				start_value = -100
+				end_value = 0
+			}
+			reverse_scaled_modifier = {
+				modifier = {
+					manpower_recovery_speed = -0.2
+					war_exhaustion = 0.1
+					army_tradition_from_battle = -1
+				}
+				trigger = {
+					NOT = {
+						has_government_power = {
+							mechanic_type = DD_BOH_holy_mechanic
+							power_type = DD_BOH_holy_power
+							value = -50
+						}
+					}
+				}
+				start_value = -100
+				end_value = 0
+			}
+		}
+
+	}
+
+}
+
+DD_BOH_LUX_mechanic = {
+	alert_icon_gfx = GFX_alerticons_government_mechanics
+	alert_icon_index = 21
+	available = {
+	}
+
+	powers = {
+		DD_BOH_LUX_power = {
+			gui = DD_BOH_LUX_glory_gui
+			min = 0
+			max = 100
+			base_monthly_growth = -0.1
+			is_good = yes
+			show_before_interactions = yes
+			scaled_modifier = {
+				modifier = {
+					improve_relation_modifier = 0.25
+				}
+			}
+			range_modifier = {
+				trigger = {
+					NOT = {
+						prestige = 0
+					}
+				}
+				modifier = {
+					monthly_DD_BOH_LUX_power = -0.1
+				}
+			}
+			range_modifier = {
+				trigger = {
+					NOT = {
+						legitimacy = 50
+					}
+				}
+				modifier = {
+					monthly_DD_BOH_LUX_power = -0.1
+				}
+			}
+		}
+	}
+	interactions = {
+		DD_BOH_show_glory = {
+			gui = DD_BOH_glory_interaction
+			icon = GFX_DD_BOH_glory
+			trigger = {
+				has_government_power = {
+					mechanic_type = DD_BOH_LUX_mechanic
+					power_type = DD_BOH_LUX_power
+					value = 20
+				}
+				NOT = {
+					has_country_modifier = DD_BOH_show_glory_modifier
+				}
+			}
+			effect = {
+				custom_tooltip = desc_DD_BOH_show_glory_modifier
+				add_government_power = {
+					mechanic_type = DD_BOH_LUX_mechanic
+					power_type = DD_BOH_LUX_power
+					value = -20
+				}
+				custom_tooltip = " "
+				add_legitimacy_or_mil_power = {
+					amount = 10
+				}
+				add_country_modifier = {
+					name = DD_BOH_show_glory_modifier
+					duration = 7300
+				}
+				if = {
+					limit = {
+						is_emperor = yes
+						mission_completed = NYDD_BOH_empire
+					}
+					add_imperial_influence = 10
+				}
+			}
+			cooldown_years = 0
+			ai_chance = {
+				factor = 0
+			}
+		}
+		DD_BOH_dip_action = {
+			gui = DD_BOH_glory_interaction
+			icon = GFX_DD_BOH_dip_action
+			trigger = {
+				has_government_power = {
+					mechanic_type = DD_BOH_LUX_mechanic
+					power_type = DD_BOH_LUX_power
+					value = 20
+				}
+
+				NOT = {
+					has_country_modifier = DD_BOH_dip_action_modifier
+				}
+			}
+			effect = {
+				custom_tooltip = desc_DD_BOH_dip_action_modifier
+				add_government_power = {
+					mechanic_type = DD_BOH_LUX_mechanic
+					power_type = DD_BOH_LUX_power
+					value = -20
+				}
+				custom_tooltip = " "
+				add_country_modifier = {
+					name = DD_BOH_dip_action_modifier
+					duration = 7300
+				}
+
+			}
+			cooldown_years = 0
+			ai_chance = {
+				factor = 0
+			}
+		}
+		DD_BOH_annex_subject = {
+			gui = DD_BOH_glory_interaction
+			icon = GFX_DD_BOH_annex_subject
+			trigger = {
+				has_government_power = {
+					mechanic_type = DD_BOH_LUX_mechanic
+					power_type = DD_BOH_LUX_power
+					value = 20
+				}
+				NOT = {
+					has_country_modifier = DD_BOH_annex_subject_modifier
+				}
+			}
+			effect = {
+				custom_tooltip = desc_DD_BOH_annex_subject_modifier
+				add_government_power = {
+					mechanic_type = DD_BOH_LUX_mechanic
+					power_type = DD_BOH_LUX_power
+					value = -20
+				}
+				custom_tooltip = " "
+				add_country_modifier = {
+					name = DD_BOH_annex_subject_modifier
+					duration = 7300
+				}
+				if = {
+					limit = {
+						mission_completed = NYDD_BOH_never_apart
+					}
+					random_owned_area = {
+						limit = {
+							is_state = yes
+							is_prosperous = no
+						}
+						add_prosperity = 50
+					}
+				}
+				if = {
+					limit = {
+						mission_completed = NYDD_BOH_unite_state
+					}
+					custom_tooltip = DD_BOH_annex_subject_tt
+					hidden_effect = {
+						every_owned_province = {
+							add_local_autonomy = -10
+						}
+					}
+				}
+			}
+			cooldown_years = 0
+			ai_chance = {
+				factor = 0
+			}
+		}
+	}
+}
+
+DD_BOH_nationalism_mechanic = {
+	alert_icon_gfx = GFX_alerticons_government_mechanics
+	alert_icon_index = 13
+	available = {
+	}
+
+	powers = {
+		DD_BOH_nationalism_power = {
+			#gui = DD_BOH_holy_bar_gov_mech
+			min = 0
+			max = 100
+			base_monthly_growth = 0
+			is_good = yes
+			scaled_modifier = {
+				trigger = {
+					NOT = {
+						has_country_modifier = DD_BOH_royal_army_modifier
+					}
+				}
+				modifier = {
+					manpower_in_accepted_culture_provinces = 0.33
+				}
+			}
+			scaled_modifier = {
+				trigger = {
+
+				}
+				modifier = {
+					manpower_in_own_culture_provinces = -0.25
+				}
+			}
+			reverse_scaled_modifier = {
+				trigger = {
+					NOT = {
+						has_country_modifier = DD_BOH_multi_army_modifier
+					}
+				}
+				modifier = {
+					manpower_in_own_culture_provinces = 0.5
+				}
+				start_value = 0
+				end_value = 100
+			}
+			reverse_scaled_modifier = {
+				trigger = {
+				}
+				modifier = {
+					manpower_in_accepted_culture_provinces = -0.125
+				}
+				start_value = 0
+				end_value = 100
+			}
+			reverse_scaled_modifier = {
+				trigger = {
+					has_country_modifier = DD_BOH_royal_army_modifier
+				}
+				modifier = {
+					discipline = 0.05
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_modifier = DD_BOH_multi_army_modifier
+				}
+				modifier = {
+					discipline = 0.05
+				}
+			}
+			range_modifier = {
+				trigger = {
+					any_owned_province = {
+						NOT = {
+							culture = ROOT
+						}
+						unrest = 1
+					}
+				}
+				modifier = {
+					monthly_DD_BOH_nationalism_power = -0.1
+				}
+			}
+
+		}
+	}
+}
+DD_BOH_nationalism_mechanic_decen = {
+	alert_icon_gfx = GFX_alerticons_government_mechanics
+	alert_icon_index = 21
+	available = {
+	}
+
+	interactions = {
+		DD_BOH_new_law = {
+			icon = GFX_DD_BOH_decen_reform_law
+			trigger = {
+				has_government_power = {
+					mechanic_type = DD_BOH_nationalism_mechanic
+					power_type = DD_BOH_nationalism_power
+					value = 10
+				}
+				NOT = {
+					has_country_modifier = DD_BOH_new_law_modifier
+				}
+			}
+			effect = {
+				custom_tooltip = desc_DD_BOH_new_law_modifier
+				add_government_power = {
+					mechanic_type = DD_BOH_nationalism_mechanic
+					power_type = DD_BOH_nationalism_power
+					value = -10
+				}
+				custom_tooltip = " "
+				add_country_modifier = {
+					name = DD_BOH_new_law_modifier
+					duration = 3650
+				}
+				custom_tooltip = DD_BOH_new_law_tt
+				hidden_effect = {
+					every_owned_province = {
+						add_local_autonomy = -10
+					}
+				}
+			}
+			cooldown_years = 0
+			ai_chance = {
+				factor = 0
+			}
+		}
+		DD_BOH_nation_union = {
+			icon = GFX_DD_BOH_decen_nation_union
+			trigger = {
+				has_government_power = {
+					mechanic_type = DD_BOH_nationalism_mechanic
+					power_type = DD_BOH_nationalism_power
+					value = 10
+				}
+
+				NOT = {
+					has_country_modifier = DD_BOH_nation_union_modifier
+				}
+			}
+			effect = {
+				custom_tooltip = desc_DD_BOH_nation_union_modifier
+				add_government_power = {
+					mechanic_type = DD_BOH_nationalism_mechanic
+					power_type = DD_BOH_nationalism_power
+					value = -10
+				}
+				custom_tooltip = " "
+				add_country_modifier = {
+					name = DD_BOH_nation_union_modifier
+					duration = 3650
+				}
+				add_subjects_development_ducats = {
+					multiplier = 0.5
+				}
+				add_subjects_development_manpower = {
+					multiplier = 0.02
+				}
+			}
+			cooldown_years = 0
+			ai_chance = {
+				factor = 0
+			}
+		}
+		DD_BOH_multi_army = {
+			icon = GFX_DD_BOH_decen_multi_army
+			trigger = {
+				has_government_power = {
+					mechanic_type = DD_BOH_nationalism_mechanic
+					power_type = DD_BOH_nationalism_power
+					value = 10
+				}
+				NOT = {
+					has_country_modifier = DD_BOH_multi_army_modifier
+				}
+			}
+			effect = {
+				custom_tooltip = desc_DD_BOH_multi_army_modifier
+				add_government_power = {
+					mechanic_type = DD_BOH_nationalism_mechanic
+					power_type = DD_BOH_nationalism_power
+					value = -10
+				}
+				custom_tooltip = " "
+				add_country_modifier = {
+					name = DD_BOH_multi_army_modifier
+					duration = 3650
+				}
+				custom_tooltip = DD_BOH_multi_army_tt
+			}
+			cooldown_years = 0
+			ai_chance = {
+				factor = 0
+			}
+		}
+	}
+}
+DD_BOH_nationalism_mechanic_cen = {
+	alert_icon_gfx = GFX_alerticons_government_mechanics
+	alert_icon_index = 21
+	available = {
+	}
+
+	interactions = {
+		DD_BOH_iron_punch = {
+			icon = GFX_DD_BOH_cen_iron_fist
+			trigger = {
+				has_government_power = {
+					mechanic_type = DD_BOH_nationalism_mechanic
+					power_type = DD_BOH_nationalism_power
+					value = 10
+				}
+				NOT = {
+					has_country_modifier = DD_BOH_iron_punch_modifier
+				}
+			}
+			effect = {
+				custom_tooltip = desc_DD_BOH_iron_punch_modifier
+				add_government_power = {
+					mechanic_type = DD_BOH_nationalism_mechanic
+					power_type = DD_BOH_nationalism_power
+					value = -10
+				}
+				custom_tooltip = " "
+				add_rebel_progress = {
+					value = -10
+				}
+				add_country_modifier = {
+					name = DD_BOH_iron_punch_modifier
+					duration = 3650
+				}
+			}
+			cooldown_years = 0
+			ai_chance = {
+				factor = 0
+			}
+		}
+		DD_BOH_central_special = {
+			icon = GFX_DD_BOH_cen_special
+			trigger = {
+				has_government_power = {
+					mechanic_type = DD_BOH_nationalism_mechanic
+					power_type = DD_BOH_nationalism_power
+					value = 10
+				}
+				NOT = {
+					has_country_modifier = DD_BOH_central_special_modifier
+				}
+			}
+			effect = {
+				custom_tooltip = desc_DD_BOH_central_special_modifier
+				add_government_power = {
+					mechanic_type = DD_BOH_nationalism_mechanic
+					power_type = DD_BOH_nationalism_power
+					value = -10
+				}
+				custom_tooltip = " "
+				add_country_modifier = {
+					name = DD_BOH_central_special_modifier
+					duration = 3650
+				}
+				custom_tooltip = DD_BOH_central_special_tt
+				tooltip = {
+					add_province_modifier = {
+						name = DD_BOH_central_special_modifier2
+						duration = 3650
+					}
+				}
+				hidden_effect = {
+					every_owned_province = {
+						add_province_modifier = {
+							name = DD_BOH_central_special_modifier2
+							duration = 3650
+						}
+					}
+					capital_scope = {
+						area = {
+							remove_province_modifier = DD_BOH_central_special_modifier2
+						}
+					}
+				}
+			}
+			cooldown_years = 0
+			ai_chance = {
+				factor = 0
+			}
+		}
+		DD_BOH_royal_army = {
+			icon = GFX_DD_BOH_cen_royal_army
+			trigger = {
+				has_government_power = {
+					mechanic_type = DD_BOH_nationalism_mechanic
+					power_type = DD_BOH_nationalism_power
+					value = 10
+				}
+				NOT = {
+					has_country_modifier = DD_BOH_royal_army_modifier
+				}
+			}
+			effect = {
+				custom_tooltip = desc_DD_BOH_royal_army_modifier
+				add_government_power = {
+					mechanic_type = DD_BOH_nationalism_mechanic
+					power_type = DD_BOH_nationalism_power
+					value = -10
+				}
+				custom_tooltip = " "
+				add_country_modifier = {
+					name = DD_BOH_royal_army_modifier
+					duration = 3650
+
+				}
+				custom_tooltip = DD_BOH_royal_army_tt
+			}
+			cooldown_years = 0
+			ai_chance = {
+				factor = 0
+			}
+		}
+	}
+}

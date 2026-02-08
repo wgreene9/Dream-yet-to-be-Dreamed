@@ -1,0 +1,733 @@
+namespace = DD_FEZ
+
+country_event = { #濒死之息
+	id = DD_FEZ.0
+	title = DD_FEZ.0.t
+	desc = DD_FEZ.0.d
+	picture = BAD_WITH_MONARCH_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = DD_FEZ.0.a
+		trigger = {
+			ai = no
+			#防止ai选
+		}
+		add_manpower = 0.001
+		set_country_flag = DD_FEZ.a.flag
+		add_government_reform = DD_FEZ_3_3_reform
+		YIGENAXIU = yes
+		#DD_FEZ_4_1 = yes
+		hidden_effect = {
+			set_ruler_flag = DD_FEZ_start_ruler
+			set_country_flag = DD_FEZ_start_flag
+			clear_scripted_personalities = yes
+			add_ruler_personality = secretive_personality
+			add_ruler_personality = careful_personality
+			add_ruler_personality = immortal_personality
+			add_heir_personality = DD_FEZ_YIGENAXIU_personality
+			add_government_power = {
+				mechanic_type = DD_FEZ_shezheng_ability
+				power_type = DD_FEZ_shezheng_power
+				value = 50
+			}
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+	option = {
+		name = DD_FEZ.0.b
+		trigger = {
+			ai = yes
+		}
+		ai_chance = {
+			factor = 9
+		}
+		custom_tooltip = DD_FEZ.0.b.t
+	}
+}
+
+country_event = { #全伊比利亚皇帝
+	id = DD_FEZ.1
+	title = DD_FEZ.1.t
+	desc = DD_FEZ.1.d
+	picture = CONQUEST_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = DD_FEZ.1.a
+		set_government_rank = 3
+		custom_tooltip = DD_FEZ.1.a.t
+		hidden_effect = {
+			add_country_modifier = {
+				name = DD_FEZ.1.a_buff
+				duration = -1
+			}
+		}
+	}
+}
+
+country_event = { #往昔的岁月
+	id = DD_FEZ.2
+    title = DD_FEZ.2.t
+    desc = DD_FEZ.2.d
+    picture = REVOLT_HUNGARIAN_eventPicture
+    trigger = {
+		mission_completed = DD_FEZ_2_12
+		maghreb_region = {
+			country_or_non_sovereign_subject_holds = ROOT
+			NOT = {
+				nationalism = 1
+			}
+			NOT = {
+				unrest = 1
+			}
+			religion_group = ROOT
+			NOT = {
+				culture_group = ROOT
+			}
+			NOT = {
+				OR = {
+					has_province_modifier = DD_AFR_plantation_modifier
+					has_province_modifier = DD_AFR_plantation_modifier2
+				}
+			}
+		}
+	}
+	is_triggered_only = yes
+	option = {
+        name = DD_FEZ.2.a
+		random_province = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+				region = maghreb_region
+				religion_group = ROOT
+				NOT = {
+					nationalism = 1
+				}
+				NOT = {
+					unrest = 1
+				}
+				NOT = {
+					culture_group = ROOT
+				}
+				NOT = {
+					OR = {
+						has_province_modifier = DD_AFR_plantation_modifier
+						has_province_modifier = DD_AFR_plantation_modifier2
+					}
+				}
+			}
+			change_culture = maolitaniya_culture
+		}
+    }
+}
+
+country_event = { #马格里布大婚
+	id = DD_FEZ.3
+	title = DD_FEZ.3.t
+	desc = DD_FEZ.3.d
+	picture = GOOD_WITH_MONARCH_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = DD_FEZ.3.a
+		custom_tooltip = DD_FEZ.3.a.t
+		hidden_effect = {
+			country_event = {
+				id = DD_FEZ.17
+				days = 1825
+			}
+			country_event = {
+				id = DD_FEZ.14
+				days = 730
+			}
+			clr_country_flag = DD_FEZ_start_flag
+			if = {
+				limit = {
+					has_ruler_flag = DD_FEZ_start_ruler
+				}
+				exile_ruler_as = {
+					name = DD_FEZ_start_ruler
+				}
+			}
+		}
+		TELEISHA = yes
+		add_government_power = {
+			mechanic_type = DD_FEZ_shezheng_ability
+			power_type = DD_FEZ_shezheng_power
+			value = -10
+		}
+	}
+	option = {
+		name = DD_FEZ.3.b
+		hidden_effect = {
+			country_event = {
+				id = DD_FEZ.17
+				days = 1825
+			}
+			country_event = {
+				id = DD_FEZ.14
+				days = 730
+			}
+		}
+		TELEISHA = yes
+		add_government_power = {
+			mechanic_type = DD_FEZ_shezheng_ability
+			power_type = DD_FEZ_shezheng_power
+			value = 10
+		}
+	}
+}
+
+country_event = { #复仇之火
+	id = DD_FEZ.4
+	title = DD_FEZ.4.t
+	desc = DD_FEZ.4.d
+	picture = REVOLUTION_eventPicture
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			set_country_flag = DD_cant_not_sent_peace_flag
+		}
+	}
+	after = {
+		clr_country_flag = DD_cant_not_sent_peace_flag
+	}
+
+	option = {
+		name = DD_FEZ.4.a
+		AFR = {
+			kill_ruler = yes
+		}
+		white_peace = AFR
+		inherit = AFR
+		if = {
+			limit = {
+				heir_has_personality = DD_FEZ_YIGENAXIU_personality
+			}
+			change_heir_stat = {
+				type = adm
+				amount = 1
+			}
+			change_heir_stat = {
+				type = dip
+				amount = 1
+			}
+			change_heir_stat = {
+				type = mil
+				amount = 1
+			}
+		}
+		else = {
+			change_ruler_stat = {
+				type = adm
+				amount = 1
+			}
+			change_ruler_stat = {
+				type = dip
+				amount = 1
+			}
+			change_ruler_stat = {
+				type = mil
+				amount = 1
+			}
+		}
+	}
+}
+
+country_event = { #一桩生意
+	id = DD_FEZ.5
+	title = DD_FEZ.5.t
+	desc = DD_FEZ.5.d
+	picture = DIPLOMACY_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		GEN = {
+			owns = 2954
+			ai = yes
+		}
+	}
+	option = {
+		name = DD_FEZ.5.a
+		add_treasury = -50
+		GEN = {
+			add_treasury = 50
+		}
+		2954 = {
+			cede_province = ROOT
+			add_core = ROOT
+			remove_core = GEN
+		}
+	}
+	option = {
+		name = DD_FEZ.5.b
+		add_prestige = -10
+	}
+}
+
+country_event = { #长路漫漫
+	id = DD_FEZ.6
+	title = DD_FEZ.6.t
+	desc = DD_FEZ.6.d
+	picture = CONQUEROR_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = DD_FEZ.6.a
+		add_country_modifier = {
+			name = DD_FEZ.6_buff
+			duration = -1
+		}
+		add_power_projection = {
+			type = pru_lords_franconia_power_projection
+			amount = 25
+		}
+		custom_tooltip = zim_amongst_the_great_powers_tt
+	}
+}
+
+country_event = { #那无数个春天
+	id = DD_FEZ.7
+	title = DD_FEZ.7.t
+	desc = DD_FEZ.7.d
+	picture = CITY_VIEW_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = DD_FEZ.7.a
+		set_country_flag = DD_FEZ_3_15_huanzheng_flag
+        custom_tooltip = DD_FEZ_3_15_huanzheng.t
+        hidden_effect = {
+            add_government_power = {
+                mechanic_type = DD_FEZ_shezheng_ability
+                power_type = DD_FEZ_shezheng_power
+                value = -100
+            }
+			freeze_government_power = {
+				mechanic_type = DD_FEZ_shezheng_ability
+                power_type = DD_FEZ_shezheng_power
+			}
+        }
+		add_country_modifier = {
+			name = DD_FEZ_3_15_huanzheng_buff
+			duration = -1
+		}
+	}
+}
+
+country_event = { #那无数个春天
+	id = DD_FEZ.8
+	title = DD_FEZ.8.t
+	desc = DD_FEZ.8.d
+	picture = ST_PETERS_CHURCH_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = DD_FEZ.8.a
+		set_country_flag = DD_FEZ_3_15_shijun_flag
+		custom_tooltip = DD_FEZ_3_15_shijun.t
+		hidden_effect = {
+			add_government_power = {
+				mechanic_type = DD_FEZ_shezheng_ability
+				power_type = DD_FEZ_shezheng_power
+				value = 100
+			}
+			freeze_government_power = {
+				mechanic_type = DD_FEZ_shezheng_ability
+                power_type = DD_FEZ_shezheng_power
+			}
+		}
+		add_country_modifier = {
+			name = DD_FEZ_3_15_shijun_buff
+			duration = -1
+		}
+	}
+}
+
+country_event = { #以权谋私？
+	id = DD_FEZ.9
+	title = DD_FEZ.9.t
+	desc = DD_FEZ.9.d
+	picture = CORRUPTION_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = DD_FEZ.9.a
+		add_corruption = 2
+		add_country_modifier = {
+			name = DD_FEZ.9.a_buff
+			duration = 9125
+		}
+	}
+	option = {
+		name = DD_FEZ.9.b
+		add_country_modifier = {
+			name = DD_FEZ.9.b_buff
+			duration = 9125
+		}
+	}
+}
+
+country_event = { #谈判桌上
+	id = DD_FEZ.10
+	title = DD_FEZ.10.t
+	desc = DD_FEZ.10.d
+	picture = OVEREXTENSION_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = DD_FEZ.10.a
+		add_years_of_income = 0.5
+		add_prestige_or_monarch_power = { amount = 10 }
+		add_government_power = {
+			mechanic_type = DD_FEZ_shezheng_ability
+			power_type = DD_FEZ_shezheng_power
+			value = 10
+		}
+	}
+	option = {
+		name = DD_FEZ.10.b
+		if = {
+			limit = {
+				heir_has_personality = DD_FEZ_YIGENAXIU_personality
+			}
+			change_heir_stat = {
+				type = dip
+				amount = 1
+			}
+		}
+		else = {
+			change_ruler_stat = {
+				type = dip
+				amount = 1
+			}
+		}
+		add_government_power = {
+			mechanic_type = DD_FEZ_shezheng_ability
+			power_type = DD_FEZ_shezheng_power
+			value = -10
+		}
+	}
+}
+
+country_event = { #何物为真
+	id = DD_FEZ.11
+	title = DD_FEZ.11.t
+	desc = DD_FEZ.11.d
+	picture = KING_SICK_IN_BED_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = DD_FEZ.11.a
+		add_government_power = {
+			mechanic_type = DD_FEZ_shezheng_ability
+			power_type = DD_FEZ_shezheng_power
+			value = 100
+		}
+		kill_ruler = yes
+		JCR = yes
+		set_country_flag = DD_FEZ_4_14_shijun_flag
+	}
+}
+
+country_event = { #何物为真
+	id = DD_FEZ.12
+	title = DD_FEZ.12.t
+	desc = DD_FEZ.12.d
+	picture = KING_SICK_IN_BED_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = DD_FEZ.12.a
+		add_government_power = {
+			mechanic_type = DD_FEZ_shezheng_ability
+			power_type = DD_FEZ_shezheng_power
+			value = -100
+		}
+		add_stability = -1
+		set_country_flag = DD_FEZ_4_14_huanzheng_flag
+	}
+}
+
+country_event = { #圣战激励
+	id = DD_FEZ.13
+	title = DD_FEZ.13.t
+	desc = DD_FEZ.13.d
+	picture = RELIGION_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = DD_FEZ.13.a
+		add_government_power = {
+			mechanic_type = DD_FEZ_shezheng_ability
+			power_type = DD_FEZ_shezheng_power
+			value = 10
+		}
+		add_adm_power = -100
+		custom_tooltip = DD_FEZ.13.a.t
+		set_country_flag = improved_expansionist_zealotry
+	}
+	option = {
+		name = DD_FEZ.13.b
+		add_government_power = {
+			mechanic_type = DD_FEZ_shezheng_ability
+			power_type = DD_FEZ_shezheng_power
+			value = -10
+		}
+		if = {
+			limit = {
+				heir_has_personality = DD_FEZ_YIGENAXIU_personality
+			}
+			change_ruler_stat = {
+				type = mil
+				amount = 1
+			}
+		}
+		else = {
+			change_ruler_stat = {
+				type = mil
+				amount = 1
+			}
+		}
+
+		add_ruler_personality = DD_ARA_shizijunzhiwang_personality
+	}
+}
+
+country_event = { #与子同袍？
+	id = DD_FEZ.14
+	title = DD_FEZ.14.t
+	desc = DD_FEZ.14.d
+	picture = BATTLE_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = DD_FEZ.14.a
+		if = {
+			limit = {
+				heir_has_personality = DD_FEZ_YIGENAXIU_personality
+			}
+			change_ruler_stat = {
+				type = adm
+				amount = 1
+			}
+		}
+		else = {
+			change_ruler_stat = {
+				type = adm
+				amount = 1
+			}
+		}
+		add_country_modifier = {
+			name = DD_FEZ.14.a_buff
+			duration = 9125
+		}
+	}
+	option = {
+		name = DD_FEZ.14.b
+		add_country_modifier = {
+			name = DD_FEZ.14.b_buff
+			duration = 9125
+		}
+	}
+}
+
+country_event = { #消息败露
+	id = DD_FEZ.15
+	title = DD_FEZ.15.t
+	desc = DD_FEZ.15.d
+	picture = BAD_WITH_MONARCH_eventPicture
+	trigger = {
+		tag = FEZ
+		has_country_flag = DD_FEZ.a.flag
+		AFR = {
+			exists = yes
+			is_subject = no
+		}
+		NOT = {
+			has_country_modifier = DD_FEZ_zheyan_decision_buff
+			mission_completed = DD_FEZ_3_3
+		}
+	}
+	mean_time_to_happen = {
+		months = 24
+	}
+	fire_only_once = yes
+	option = {
+		name = DD_FEZ.15.a
+		add_stability = -1
+		declare_war_with_cb = {
+			who = AFR
+			casus_belli = cb_claim_personal_union
+		}
+	}
+}
+
+country_event = { #总督来信
+	id = DD_FEZ.16
+	title = DD_FEZ.16.t
+	desc = DD_FEZ.16.d
+	picture = DIPLOMACY_eventPicture
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		tag = FEZ
+	}
+	option = {
+		name = DD_FEZ.16.a
+		AFR = {
+			add_prestige_or_monarch_power = { amount = -10 }
+			add_years_of_income = -1
+			add_yearly_manpower = -1
+		}
+		FEZ = {
+			add_prestige_or_monarch_power = { amount = 10 }
+			add_years_of_income = 1
+			add_yearly_manpower = 1
+		}
+		ai_chance = {
+            factor = 90
+        }
+	}
+	option = {
+		name = DD_FEZ.16.b
+		add_historical_rival = FEZ
+		FEZ = {
+			add_historical_rival = AFR
+		}
+		ai_chance = {
+            factor = 10
+        }
+	}
+}
+
+country_event = { #左膀右臂
+	id = DD_FEZ.17
+	title = DD_FEZ.17.t
+	desc = DD_FEZ.17.d
+	picture = OVEREXTENSION_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = DD_FEZ.17.a
+		add_government_power = {
+			mechanic_type = DD_FEZ_shezheng_ability
+			power_type = DD_FEZ_shezheng_power
+			value = 10
+		}
+		add_prestige_or_monarch_power = { amount = 25 }
+	}
+	option = {
+		name = DD_FEZ.17.b
+		add_government_power = {
+			mechanic_type = DD_FEZ_shezheng_ability
+			power_type = DD_FEZ_shezheng_power
+			value = -10
+		}
+		if = {
+			limit = {
+				heir_has_personality = DD_FEZ_YIGENAXIU_personality
+			}
+			change_heir_stat = {
+				type = adm
+				amount = 1
+			}
+			change_heir_stat = {
+				type = dip
+				amount = 1
+			}
+			change_heir_stat = {
+				type = mil
+				amount = 1
+			}
+		}
+		else = {
+			change_ruler_stat = {
+				type = adm
+				amount = 1
+			}
+			change_ruler_stat = {
+				type = dip
+				amount = 1
+			}
+			change_ruler_stat = {
+				type = mil
+				amount = 1
+			}
+		}
+
+	}
+}
+
+country_event = { #宗教问题
+	id = DD_FEZ.18
+	title = DD_FEZ.18.t
+	desc = DD_FEZ.18.d
+	picture = OVEREXTENSION_eventPicture
+	trigger = {
+		tag = FEZ
+		is_subject = no
+	}
+	mean_time_to_happen = {
+		months = 24
+	}
+	fire_only_once = yes
+	option = {
+		name = DD_FEZ.18.a
+		add_country_modifier = {
+			name = DD_FEZ.18.a_buff
+			duration = 9125
+		}
+	}
+	option = {
+		name = DD_FEZ.18.b
+		add_country_modifier = {
+			name = DD_FEZ.18.b_buff
+			duration = 9125
+		}
+	}
+}
+
+country_event = { #久远回音
+	id = DD_FEZ.19
+	title = DD_FEZ.19.t
+	desc = DD_FEZ.19.d
+	picture = OVEREXTENSION_eventPicture
+	trigger = {
+		tag = FEZ
+		is_institution_enabled = renaissance
+		has_unembraced_institution = renaissance
+	}
+	mean_time_to_happen = {
+		months = 12
+	}
+	fire_only_once = yes
+	option = {
+		name = DD_FEZ.19.a
+		add_years_of_income = -1
+		add_adm_power = -50
+		add_dip_power = -50
+		capital_scope = {
+			add_institution_embracement = {
+				which = renaissance
+				value = 100
+			}
+		}
+	}
+	option = {
+		name = DD_FEZ.19.b
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+	}
+}
+
+country_event = { #终点将至
+	id = DD_FEZ.20
+	title = DD_FEZ.20.t
+	desc = DD_FEZ.20.d
+	picture = OVEREXTENSION_eventPicture
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = DD_FEZ.20.a
+		set_country_flag = DD_FEZ.20.a.flag
+		if = {
+			limit = {
+				ruler_has_personality = immortal_personality
+			}
+			kill_ruler = yes
+		}
+		add_stability = -1
+	}
+}

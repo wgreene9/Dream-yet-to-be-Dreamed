@@ -1,0 +1,46 @@
+DD_VAL_reform_issue = {
+	# 1, 2, or 3; meaning mil, dip, or adm, respectively.
+	category = 1
+
+	# The conditions that allow the issue to be available.
+	allow = {
+		has_parliament = yes
+		has_country_flag = DD_VAL_debating_reform
+	}
+
+	# Optional. Commands executed upon enacting the issue
+	effect = {
+		if = {
+			limit = {
+				has_country_flag = VAL_adm_reform
+				has_country_flag = VAL_mil_reform
+				has_country_flag = VAL_court_reform
+				has_country_flag = VAL_citizen_reform
+			}
+			clr_country_flag = VAL_adm_reform
+			clr_country_flag = VAL_mil_reform
+			clr_country_flag = VAL_court_reform
+			clr_country_flag = VAL_citizen_reform
+			set_country_flag = VAL_grand_reform
+			country_event = {
+				id = val_events.21
+			}
+		}
+		else = {
+			country_event = {
+				id = val_events.20
+			}
+		}
+		clr_country_flag = DD_VAL_debating_reform
+	}
+
+	# Chance for issue to appear.
+	chance = {
+		factor = 100
+	}
+
+	# Chance AI will enact it
+	ai_will_do = {
+		factor = 100
+	}
+}

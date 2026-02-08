@@ -1,0 +1,49 @@
+#1
+#征服者之国
+NYDD_counquer_reform = {
+	icon = "crown_colony_government"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_counquer_reform
+	}
+	modifiers = {
+		can_bypass_forts = yes
+		can_not_build_buildings = yes
+		can_not_build_colonies = yes
+		can_not_send_merchants = yes
+		capped_by_forcelimit = yes
+		enable_forced_march = yes
+		force_march_free = yes
+		auto_explore_adjacent_to_colony = yes
+		may_explore = yes
+		land_morale = 0.15
+	}
+	has_term_election = no
+	custom_attributes = {
+		generals_become_rulers = yes
+		force_general_leader = yes
+	}
+	fixed_rank = 1
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+NYDD_aerting_reform = {
+	icon = "crown_colony_government"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_aerting_reform
+	}
+	modifiers = {
+		development_cost = -0.1
+		production_efficiency = 0.1
+		colonists = -1
+	}
+	has_term_election = yes
+	duration = 4
+	ai = {
+		factor = 0.5 #generic
+	}
+}

@@ -1,0 +1,176 @@
+
+
+# custom_button = {
+# 	name = transfer_prov_to_overlord_button
+# 	potential = {
+# 		ROOT = {
+# 			owner = {
+# 				is_subject = yes
+# 				has_country_flag = NYAB_allow_transfer_prov_to_overlord_button
+# 			}
+# 		}
+		
+# 	}
+# 	trigger = {
+		
+# 	}
+# 	effect = {
+# 		cede_province = event_target:overlord_country
+# 		owner = {
+# 			if = {
+# 				limit = {
+# 					is_territorial_core = ROOT
+# 				}
+# 				ROOT = {
+# 					add_territorial_core = event_target:overlord_country
+# 				}
+# 			}
+# 			else_if = {
+# 				limit = { 
+# 					is_core = ROOT
+# 				}
+# 				ROOT = {
+# 					add_core = event_target:overlord_country
+# 				}
+# 			}
+# 		}
+# 	}
+# 	tooltip = transfer_prov_to_overlord_button_tooltip
+# }
+
+#来自ee，用人情换盟友控制的省份。
+custom_button = {
+	name = transfer_occupation_from_ally_button
+	potential = {
+		#ROOT = { controlled_by = HAB }
+		ROOT = {
+			owner = {
+				war_with = FROM
+			}
+		}
+		FROM = {
+			any_ally = {
+				OR = {
+					is_in_war = {
+						attackers = FROM
+					}
+					is_in_war = {
+						defenders = FROM
+					}
+				}
+				ROOT = { controlled_by = PREV }
+			}
+		}
+	}
+	trigger = {
+		controller = {
+			if = {
+				limit = {
+					ai = no
+				}
+				custom_trigger_tooltip = {
+					tooltip = transfer_occupation_from_ally_button_ttt4
+					always = no
+				}
+			}
+			if = {
+				limit = {
+					is_core = ROOT
+				}
+				custom_trigger_tooltip = {
+					tooltip = transfer_occupation_from_ally_button_ttt1
+					owes_favors = { 
+						 who = FROM 
+						 value = 10
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					is_claim = ROOT
+				}
+				custom_trigger_tooltip = {
+					tooltip = transfer_occupation_from_ally_button_ttt2
+					owes_favors = { 
+						 who = FROM 
+						 value = 5
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					always = yes
+				}
+				custom_trigger_tooltip = {
+					tooltip = transfer_occupation_from_ally_button_ttt3
+					owes_favors = { 
+						 who = FROM 
+						 value = 2
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		# controller = {
+		# 	if = {
+		# 		limit = {
+		# 			is_core = ROOT
+		# 		}
+		# 		custom_tooltip = transfer_occupation_from_ally_button_ttt1
+		# 	}
+		# 	else_if = {
+		# 		limit = {
+		# 			is_claim = ROOT
+		# 		}
+		# 		custom_tooltip = transfer_occupation_from_ally_button_ttt2
+		# 	}
+		# 	else_if = {
+		# 		limit = {
+		# 			always = yes
+		# 		}
+		# 		custom_tooltip = transfer_occupation_from_ally_button_ttt3
+		# 	}
+		# }
+		#在触发器里亦有提示
+		hidden_effect = {
+			controller = {
+				if = {
+					limit = {
+						is_core = ROOT
+					}
+					FROM = {
+						add_favors = { 
+							 who = PREV 
+							 amount = -10
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						is_claim = ROOT
+					}
+					FROM = {
+						add_favors = { 
+							 who = PREV 
+							 amount = -5
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						always = yes
+					}
+					FROM = {
+						add_favors = { 
+							 who = PREV 
+							 amount = -2
+						}
+					}
+				}
+			}
+		}
+		change_controller = FROM
+	}
+	tooltip = transfer_occupation_from_ally_button_tooltip
+}

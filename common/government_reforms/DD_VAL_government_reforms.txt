@@ -1,0 +1,118 @@
+DD_VAL_valencia_monarch = {
+	icon = "man_and_children"
+	allow_normal_conversion = no
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = DD_VAL_valencia_monarch
+		NOT = { has_country_flag = unlock_DD_VAL_valencia_monarch_reformed }
+	}
+	valid_for_nation_designer = yes
+	nation_designer_cost = 60
+
+	modifiers = {
+		merchants = 1
+		governing_capacity_modifier = -0.25
+		num_accepted_cultures = -2
+		max_possible_parliament_seats = 12
+	}
+	custom_attributes = {
+		enables_plutocratic_idea_group = yes
+		enables_aristocratic_idea_group = no
+	}
+	government_abilities = {
+		DD_VAL_government_stability_ability
+		DD_VAL_government_centralism_ability
+	}
+	conditional = {
+		allow = { }
+		can_use_trade_post = yes
+		has_parliament = yes
+	}
+	boost_income = yes
+	can_form_trade_league = yes
+	maintain_dynasty = yes
+}
+
+DD_VAL_valencia_monarch_reformed = {
+	icon = "man_and_children"
+	allow_normal_conversion = no
+	potential = {
+		has_country_flag = unlock_DD_VAL_valencia_monarch_reformed
+	}
+
+	valid_for_nation_designer = yes
+	nation_designer_cost = 100
+
+	modifiers = {
+		merchants = 1
+		max_absolutism = 10
+		global_tax_modifier	= 0.2
+		global_manpower_modifier = 0.2
+		global_autonomy = -0.1
+		all_estate_loyalty_equilibrium	= -0.05
+		all_estate_influence_modifier = -0.1
+		num_accepted_cultures = -2
+		max_possible_parliament_seats = 12
+		monthly_DD_VAL_government_stability_power = 1
+	}
+
+	custom_attributes = {
+		enables_plutocratic_idea_group = yes
+		enables_aristocratic_idea_group = no
+	}
+	government_abilities = {
+		DD_VAL_government_stability_ability
+	}
+	conditional = {
+		allow = { }
+		can_use_trade_post = yes
+		has_parliament = yes
+	}
+	boost_income = yes
+	can_form_trade_league = yes
+	lock_level_when_selected = yes
+	maintain_dynasty = yes
+}
+DD_VAL_consulate_of_the_sea = {
+	icon = "consulate_of_the_sea"
+	allow_normal_conversion = yes
+	potential = {
+		OR = {
+			has_reform = DD_VAL_consulate_of_the_sea
+		}
+	}
+	trigger = {
+		OR = {
+			#mission_completed = gc_ara_consultate_of_the_sea2
+			has_reform = DD_VAL_consulate_of_the_sea
+		}
+	}
+	modifiers = {
+		trade_efficiency = 0.1
+		global_trade_power = 0.1
+		burghers_loyalty_modifier = 0.05
+		transfer_trade_power_reasons = 10
+
+	}
+	custom_attributes = {
+		can_establish_trade_protectorates = yes
+	}
+	ai = {
+		factor = 10
+	}
+}
+DD_VAL_valencia_cabinet = {
+	icon = "dutch_republic"
+	allow_normal_conversion = no
+	potential = {
+		has_country_flag = unlock_DD_VAL_valencia_cabinet
+	}
+
+	government_abilities = {
+		DD_VAL_valencia_cabinet_ability
+	}
+	modifiers = {
+		advisor_pool = 1
+		all_estate_influence_modifier = -0.05
+	}
+}

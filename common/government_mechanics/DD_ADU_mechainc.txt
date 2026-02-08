@@ -1,0 +1,797 @@
+DD_BDH_mechanic = {
+	alert_icon_gfx = GFX_alerticons_government_mechanics
+	alert_icon_index = 10
+	available = {
+		has_dlc = "Rights of Man"
+	}
+
+	powers = {
+		DD_BDH_mil = {
+			gui = prussian_militarization_gov_mech_3_power
+			show_before_interactions = yes
+			max = 100
+			base_monthly_growth = 0
+			scaled_modifier = {
+				modifier = {
+					discipline = 0.10
+					monthly_DD_BDH_mil = -0.5
+				}
+			}
+			scaled_modifier = {
+				modifier = {
+					manpower_recovery_speed = 0.20
+					land_maintenance_modifier = -0.20
+				}
+				trigger = {
+					NOT = {
+						has_country_modifier = DD_BDH_interaction_1_modifier
+					}
+				}
+			}
+			range_modifier = {
+				modifier = { 
+					manpower_recovery_speed = 0.20
+					land_maintenance_modifier = -0.20
+				}
+				trigger = {
+					has_country_modifier = DD_BDH_interaction_1_modifier
+				}
+			}
+			scaled_modifier = {
+				trigger = {
+					has_government_attribute = GER_buff_prussian_militarization
+				}
+				modifier = {
+					infantry_power = 0.1
+				}
+			}
+			scaled_modifier = {
+				modifier = { 
+					discipline = -0.05
+				}
+				trigger = {
+					has_government_attribute = reduce_BDH_mil
+				}
+			}
+			scaled_modifier = {
+				modifier = { 
+					monthly_DD_BDH_mil = 0.5
+				}
+				trigger = {
+					OR = {
+						AND = {
+							has_country_flag = DD_BDH_not_mil_decay_flag
+							NOT = {
+								had_country_flag = {
+									flag = DD_BDH_not_mil_decay_flag
+									days = 3650
+								}
+							}
+						}
+						has_country_modifier = DD_BDH_interaction_2_modifier
+					}
+				}
+			}
+			
+		}
+	}
+	
+	interactions = {
+		DD_BDH_interaction_1 = {
+			gui = prussian_militarization_gov_mech_3_interaction
+			icon = GFX_prussian_militarization_march_divided_fight_united
+			trigger = {
+				has_government_power = {
+					mechanic_type = DD_BDH_mechanic
+					power_type = DD_BDH_mil
+					value = 10
+				}
+				NOT = {
+					has_country_modifier = DD_BDH_interaction_1_modifier
+				}
+			}
+			effect = { 
+				custom_tooltip = DD_BDH_interaction_1_tt
+				add_government_power = {
+					mechanic_type = DD_BDH_mechanic
+					power_type = DD_BDH_mil
+					value = -10
+				}
+				custom_tooltip = " "
+				add_yearly_manpower = 2
+				add_country_modifier = {
+					name = DD_BDH_interaction_1_modifier
+					duration = 3650
+				}
+				custom_tooltip = DD_BDH_interaction_1_tt2
+			}
+			cooldown_years = 5
+			ai_chance = {
+				factor = 10
+				modifier = {
+					factor = 0
+					has_government_power = {
+						mechanic_type = DD_BDH_mechanic
+						power_type = DD_BDH_mil
+						value = 90
+					}
+				}
+				modifier = {
+					factor = 0
+					not = { mil_power = 500 }
+				}
+			}
+		}
+		DD_BDH_interaction_2 = {
+			gui = prussian_militarization_gov_mech_3_interaction
+			icon = GFX_prussian_militarization_rewrite_military_manual
+			trigger = {
+				has_government_power = {
+					mechanic_type = DD_BDH_mechanic
+					power_type = DD_BDH_mil
+					value = 20
+				}
+				NOT = {
+					has_country_modifier = DD_BDH_interaction_2_modifier
+				}
+			}
+			effect = { 
+				custom_tooltip = DD_BDH_interaction_2_tt
+				add_government_power = {
+					mechanic_type = DD_BDH_mechanic
+					power_type = DD_BDH_mil
+					value = -20
+				}
+				custom_tooltip = " "
+				if = {
+					limit = {
+						has_government_attribute = empower_BDH_mil
+					}
+					DD_create_general_40 = yes
+				}
+				else = {
+					DD_create_general_20 = yes
+				}
+				custom_tooltip = " "
+				add_country_modifier = {
+					name = DD_BDH_interaction_2_modifier
+					duration = 3650
+				}
+				custom_tooltip = DD_BDH_interaction_2_tt2
+			}
+		}
+		DD_BDH_interaction_3 = {
+			gui = prussian_militarization_gov_mech_3_interaction
+			icon = GFX_prussian_militarization_upgrade	
+			trigger = {
+				mil_power_cost = 50
+				not = {
+					has_government_power = {
+						mechanic_type = DD_BDH_mechanic
+						power_type = DD_BDH_mil
+						value = 100
+					}
+				}
+			}
+			effect = { 
+				add_government_power = {
+					mechanic_type = DD_BDH_mechanic
+					power_type = DD_BDH_mil
+					value = 10
+				}
+				if = {
+					limit = {
+						has_country_flag = DD_ADU_BDH_push_mil_army_flag
+					}
+					add_army_tradition = 5
+				}
+				mil_power_cost = 50
+			}
+			ai_chance = {
+				factor = 10
+				modifier = {
+					factor = 0
+					has_government_power = {
+						mechanic_type = DD_BDH_mechanic
+						power_type = DD_BDH_mil
+						value = 90
+					}
+				}
+				modifier = {
+					factor = 0
+					not = { mil_power = 600 }
+				}
+				modifier = {
+					factor = 0
+					not = { mil = 4 }
+				}
+			}
+		}
+	}
+}
+DD_SEW_mechanic = {
+	alert_icon_gfx = GFX_alerticons_government_mechanics
+	alert_icon_index = 2
+	available = {
+	}
+	
+	interactions = {
+		DD_SEW_efficient_tax_farming = {
+			icon = GFX_efficient_tax_farming_button
+			trigger = {
+				if = {
+					limit = {
+						has_country_flag = DD_ADU_can_switch_iqta_flag
+						OR = {
+							has_country_modifier = DD_SEW_land_acquisition_modifier
+							has_country_modifier = DD_SEW_lenient_taxation_modifier
+						}
+					}
+					stability = 1
+					custom_trigger_tooltip = {
+						tooltip = DD_SEW_lenient_taxation_ttt
+						OR = {
+							NOT = {
+								has_country_flag = DD_ADU_nearly_change_iqta_flag
+							}
+							had_country_flag = {
+								flag = DD_ADU_nearly_change_iqta_flag
+								days = 3650
+							}
+						}
+					}
+				}
+				else = {
+					NOT = { has_country_modifier = DD_SEW_efficient_tax_farming_modifier }
+					NOT = { has_country_modifier = DD_SEW_land_acquisition_modifier }
+					NOT = { has_country_modifier = DD_SEW_lenient_taxation_modifier }
+				}
+			}
+			effect = {
+				custom_tooltip = DD_SEW_efficient_tax_farming_tt
+				if = {
+					limit = {
+						has_country_flag = DD_ADU_can_switch_iqta_flag
+						OR = {
+							has_country_modifier = DD_SEW_efficient_tax_farming_modifier
+							has_country_modifier = DD_SEW_land_acquisition_modifier
+							has_country_modifier = DD_SEW_lenient_taxation_modifier
+						}
+					}
+					add_stability = -1
+					set_country_flag = DD_ADU_nearly_change_iqta_flag
+					hidden_effect = {
+						remove_country_modifier = DD_SEW_efficient_tax_farming_modifier
+						remove_country_modifier = DD_SEW_land_acquisition_modifier
+						remove_country_modifier = DD_SEW_lenient_taxation_modifier
+					}
+				}
+				add_country_modifier = {
+					name = DD_SEW_efficient_tax_farming_modifier
+					duration = 7300
+				}
+				if = {
+					limit = {
+						has_country_flag = DD_ADU_decentralize_flag
+					}
+					add_years_of_income = 0.5
+					add_subjects_development_ducats = {
+						multiplier = 2
+					}
+				}
+				else = {
+					add_years_of_income = 1
+				}
+			}
+			ai_chance = {
+				factor = 20
+				modifier = {
+					factor = 0
+					NOT = { num_of_loans = 1 }
+				}
+				modifier = {
+					factor = 0.5
+					is_in_deficit = no
+				}
+				modifier = {
+					factor = 1.25
+					has_any_disaster = yes
+				}
+				modifier = {
+					factor = 1.5
+					num_of_loans = 2
+					is_in_deficit = yes
+				}
+				modifier = {
+					factor = 20
+					num_of_loans = 1
+				}
+				modifier = {
+					factor = 100
+					num_of_loans = 3
+				}
+				modifier = {
+					factor = 100
+					num_of_loans = 5
+				}
+				modifier = {
+					factor = 100
+					num_of_loans = 7
+				}
+
+			}
+		}
+		DD_SEW_land_acquisition = {
+			icon = GFX_land_acquisition_button
+			trigger = { 
+				if = {
+					limit = {
+						has_country_flag = DD_ADU_can_switch_iqta_flag
+						OR = {
+							has_country_modifier = DD_SEW_efficient_tax_farming_modifier
+							has_country_modifier = DD_SEW_lenient_taxation_modifier
+						}
+					}
+					stability = 1
+					custom_trigger_tooltip = {
+						tooltip = DD_SEW_lenient_taxation_ttt
+						OR = {
+							NOT = {
+								has_country_flag = DD_ADU_nearly_change_iqta_flag
+							}
+							had_country_flag = {
+								flag = DD_ADU_nearly_change_iqta_flag
+								days = 3650
+							}
+						}
+					}
+				}
+				else = {
+					NOT = { has_country_modifier = DD_SEW_efficient_tax_farming_modifier }
+					NOT = { has_country_modifier = DD_SEW_land_acquisition_modifier }
+					NOT = { has_country_modifier = DD_SEW_lenient_taxation_modifier }
+				}
+			}
+			effect = { 
+				custom_tooltip = DD_SEW_land_acquisition_tt
+				if = {
+					limit = {
+						has_country_flag = DD_ADU_can_switch_iqta_flag
+						OR = {
+							has_country_modifier = DD_SEW_efficient_tax_farming_modifier
+							has_country_modifier = DD_SEW_land_acquisition_modifier
+							has_country_modifier = DD_SEW_lenient_taxation_modifier
+						}
+					}
+					add_stability = -1
+					set_country_flag = DD_ADU_nearly_change_iqta_flag
+					hidden_effect = {
+						remove_country_modifier = DD_SEW_efficient_tax_farming_modifier
+						remove_country_modifier = DD_SEW_land_acquisition_modifier
+						remove_country_modifier = DD_SEW_lenient_taxation_modifier
+					}
+				}
+				add_country_modifier = {
+					name = DD_SEW_land_acquisition_modifier
+					duration = 7300
+				}
+				if = {
+					limit = {
+						has_government_attribute = new_iqta
+					}
+					custom_tooltip = DD_due_to_gov_reform_tt
+					if = {
+						limit = {
+							has_country_flag = DD_ADU_decentralize_flag
+						}
+						add_yearly_manpower = 1
+						add_subjects_development_manpower = {
+							multiplier = 0.1
+						}
+					}
+					else = {
+						add_yearly_manpower = 2
+					}
+				}
+				else = {
+					if = {
+						limit = {
+							has_country_flag = DD_ADU_decentralize_flag
+						}
+						add_yearly_manpower = 0.5
+						add_subjects_development_manpower = {
+							multiplier = 0.05
+						}
+					}
+					else = {
+						add_yearly_manpower = 1
+					}
+				}
+				
+				
+			}
+			ai_chance = {
+				factor = 2
+				modifier = {
+					factor = 0
+					is_at_war = no
+					OR = {
+						NOT = {
+							any_neighbor_country = {
+								NOT = { truce_with = ROOT }
+							}
+						}
+						manpower_percentage = 0.9
+					}
+				}
+				modifier = {
+					factor = 1.5
+					not = { manpower_percentage = 0.3 }
+				}
+				modifier = {
+					factor = 1.5
+					not = { manpower_percentage = 0.2 }
+				}
+				modifier = {
+					factor = 1.5
+					not = { manpower_percentage = 0.1 }
+				}
+				modifier = {
+					factor = 10
+					is_in_important_war = yes
+				}
+				modifier = {
+					factor = 3
+					is_at_war = yes
+					is_in_deficit = no
+				}
+			}
+		}
+		DD_SEW_lenient_taxation = {
+			icon = GFX_lenient_taxation_button
+			trigger = {
+				if = {
+					limit = {
+						has_country_flag = DD_ADU_can_switch_iqta_flag
+						OR = {
+							has_country_modifier = DD_SEW_efficient_tax_farming_modifier
+							has_country_modifier = DD_SEW_land_acquisition_modifier
+						}
+					}
+					stability = 1
+					custom_trigger_tooltip = {
+						tooltip = DD_SEW_lenient_taxation_ttt
+						OR = {
+							NOT = {
+								has_country_flag = DD_ADU_nearly_change_iqta_flag
+							}
+							had_country_flag = {
+								flag = DD_ADU_nearly_change_iqta_flag
+								days = 3650
+							}
+						}
+					}
+				}
+				else = {
+					NOT = { has_country_modifier = DD_SEW_efficient_tax_farming_modifier }
+					NOT = { has_country_modifier = DD_SEW_land_acquisition_modifier }
+					NOT = { has_country_modifier = DD_SEW_lenient_taxation_modifier }
+				}
+			}
+			effect = { 
+				custom_tooltip = DD_SEW_lenient_taxation_tt
+				if = {
+					limit = {
+						has_country_flag = DD_ADU_can_switch_iqta_flag
+						OR = {
+							has_country_modifier = DD_SEW_efficient_tax_farming_modifier
+							has_country_modifier = DD_SEW_land_acquisition_modifier
+							has_country_modifier = DD_SEW_lenient_taxation_modifier
+						}
+					}
+					add_stability = -1
+					set_country_flag = DD_ADU_nearly_change_iqta_flag
+					hidden_effect = {
+						remove_country_modifier = DD_SEW_efficient_tax_farming_modifier
+						remove_country_modifier = DD_SEW_land_acquisition_modifier
+						remove_country_modifier = DD_SEW_lenient_taxation_modifier
+					}
+				}
+				add_country_modifier = {
+					name = DD_SEW_lenient_taxation_modifier
+					duration = 7300
+				}
+				if = {
+					limit = {
+						any_owned_province = {
+							NOT = {
+								religion = ROOT
+							}
+							region = iberia_region
+						}
+					}
+					random_owned_province = {
+						limit = {
+							NOT = {
+								religion = ROOT
+							}
+							region = iberia_region
+						}
+						add_random_development = 1
+					}
+				}
+				else = {
+					random_owned_province = {
+						limit = {
+							NOT = {
+								religion = ROOT
+							}
+						}
+						add_random_development = 1
+					}
+				}
+				custom_tooltip = " "
+				if = {
+					limit = {
+						has_government_attribute = new_iqta
+					}
+					add_stability_or_adm_power = yes
+				}
+			}
+			ai_chance = {
+				factor = 5
+				modifier = {
+					factor = 0
+					NOT = {
+						any_subject_country = {
+							liberty_desire = 40
+						}
+					}
+				}
+				modifier = {
+					factor = 2
+					any_subject_country = {
+						liberty_desire = 45
+					}
+				}
+				modifier = {
+					factor = 5
+					any_subject_country = {
+						liberty_desire = 50
+					}
+				}
+				modifier = {
+					factor = 10
+					any_subject_country = {
+						liberty_desire = 60
+					}
+				}
+			}
+		}
+	}
+}
+DD_ADU_caliph_mechanic = {
+	available = {
+	}
+	powers = {
+		DD_ADU_caliph_power = {
+			show_before_interactions = yes
+			max = 100
+			reset_on_new_ruler = no
+			base_monthly_growth = 0.1
+			scaled_modifier = {
+				modifier = {
+					diplomatic_reputation = 2
+				}
+			}
+			range_modifier = {
+				modifier = { 
+					monthly_DD_ADU_caliph_power = 0.05
+				}
+				trigger = {
+					has_adm_advisor = yes
+				}
+			}
+			range_modifier = {
+				modifier = { 
+					monthly_DD_ADU_caliph_power = 0.05
+				}
+				trigger = {
+					has_adm_advisor_2 = yes
+				}
+			}
+			range_modifier = {
+				modifier = { 
+					monthly_DD_ADU_caliph_power = 0.05
+				}
+				trigger = {
+					has_adm_advisor_3 = yes
+				}
+			}
+			range_modifier = {
+				modifier = { 
+					monthly_DD_ADU_caliph_power = 0.05
+				}
+				trigger = {
+					has_adm_advisor_4 = yes
+				}
+			}
+			range_modifier = {
+				modifier = { 
+					monthly_DD_ADU_caliph_power = 0.05
+				}
+				trigger = {
+					has_adm_advisor_5 = yes
+				}
+			}
+			range_modifier = {
+				modifier = { 
+					monthly_DD_ADU_caliph_power = 0.1
+				}
+				trigger = {
+					has_global_modifier_value = {
+						which = tolerance_own
+						value = 5
+					}
+				}
+			}
+			range_modifier = {
+				modifier = { 
+					monthly_DD_ADU_caliph_power = 0.1
+				}
+				trigger = {
+					has_global_modifier_value = {
+						which = tolerance_own
+						value = 10
+					}
+				}
+			}
+			range_modifier = {
+				modifier = { 
+					monthly_DD_ADU_caliph_power = 0.1
+				}
+				trigger = {
+					has_global_modifier_value = {
+						which = tolerance_own
+						value = 15
+					}
+				}
+			}
+			range_modifier = {
+				modifier = { 
+					monthly_DD_ADU_caliph_power = 0.1
+				}
+				trigger = {
+					has_global_modifier_value = {
+						which = tolerance_own
+						value = 20
+					}
+				}
+			}
+			range_modifier = {
+				modifier = { 
+					monthly_DD_ADU_caliph_power = 0.1
+				}
+				trigger = {
+					has_global_modifier_value = {
+						which = tolerance_own
+						value = 25
+					}
+				}
+			}
+			is_good = yes
+		}
+	}
+	interactions = {
+		DD_ADU_caliph_interaction_fatewa = {
+			icon = GFX_study_western_administration
+			trigger = { 
+				has_government_power = {
+					mechanic_type = DD_ADU_caliph_mechanic
+					power_type = DD_ADU_caliph_power
+					value = 50
+				}
+				NOT = {
+					has_country_modifier = DD_ADU_caliph_interaction_fatewa_modifier
+				}
+            }
+			effect = {
+				custom_tooltip = DD_ADU_caliph_interaction_fatewa_tt
+				add_government_power = {
+					mechanic_type = DD_ADU_caliph_mechanic
+					power_type = DD_ADU_caliph_power
+					value = -50
+				}
+				custom_tooltip = " "
+				add_country_modifier = {
+					name = DD_ADU_caliph_interaction_fatewa_modifier
+					duration = 7300
+				}
+				if = {
+					limit = { 
+						has_country_flag = DD_ADU_ture_fatewa_flag
+					}
+					country_event = {
+						id = DD_ADU.100
+					}
+				}
+			}
+			ai_chance = {
+				
+			}
+		}
+		DD_ADU_caliph_interaction_tax = {
+			icon = GFX_study_western_manufacturing
+			trigger = {
+				has_government_power = {
+					mechanic_type = DD_ADU_caliph_mechanic
+					power_type = DD_ADU_caliph_power
+					value = 50
+				}
+            }
+			effect = {
+				custom_tooltip = DD_ADU_caliph_interaction_tax_tt
+				add_government_power = {
+					mechanic_type = DD_ADU_caliph_mechanic
+					power_type = DD_ADU_caliph_power
+					value = -50
+				}
+				custom_tooltip = " "
+				add_country_modifier = {
+					name = DD_ADU_caliph_interaction_tax_modifier
+					duration = 7300
+				}
+				custom_tooltip = DD_ADU_caliph_interaction_tax_tt2
+				hidden_effect = {
+					every_country = {
+						limit = {
+							religion_group = muslim
+						}
+						if = {
+							limit = {
+								school_opinion = {
+									who = ROOT
+									opinion = -1
+								}
+							}
+							add_opinion = {
+								who = ROOT
+								modifier = DD_ADU_caliph_school_opm1
+							}
+						}
+					}
+				}
+			}
+			ai_chance = {
+				
+			}
+		}
+		DD_ADU_caliph_interaction_mil = {
+			icon = GFX_study_western_military
+			trigger = {
+				has_government_power = {
+					mechanic_type = DD_ADU_caliph_mechanic
+					power_type = DD_ADU_caliph_power
+					value = 50
+				}
+            }
+			effect = {
+				custom_tooltip = DD_ADU_caliph_interaction_mil_tt
+				add_government_power = {
+					mechanic_type = DD_ADU_caliph_mechanic
+					power_type = DD_ADU_caliph_power
+					value = -50
+				}
+				custom_tooltip = " "
+				add_country_modifier = {
+					name = DD_ADU_caliph_interaction_mil_modifier
+					duration = 7300
+				}
+				add_yearly_manpower = 1
+			}
+			ai_chance = {
+				
+			}
+		}
+	}
+}

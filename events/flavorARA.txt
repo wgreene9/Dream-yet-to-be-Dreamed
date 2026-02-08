@@ -1,0 +1,237 @@
+########################################
+# Flavor Events for Aragon
+#
+# written by Sara Wendel-�rtqvist
+########################################
+
+namespace = flavor_ara
+normal_or_historical_nations = yes
+
+# Consulate of the Sea
+country_event = {
+	id = flavor_ara.1
+	title = "flavor_ara.EVTNAME1"
+	desc = "flavor_ara.EVTDESC1"
+	picture = COURT_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = "flavor_ara.EVTOPTA1"
+		if = {
+			limit = { has_dlc = "Domination" }
+			add_government_reform = consulate_of_the_sea
+		}
+		else = {
+			add_country_modifier = {
+				name = ara_consulate_sea
+				duration = 18250
+			}
+		}
+	}
+}
+
+# Book of the Consulate of the Sea
+country_event = {
+	id = flavor_ara.2
+	title = "flavor_ara.EVTNAME2"
+	desc = "flavor_ara.EVTDESC2"
+	picture = ECONOMY_eventPicture
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = ARA
+		has_country_modifier = ara_consulate_sea
+		NOT = { has_country_modifier = ara_book_consulate_sea }
+	}
+
+	mean_time_to_happen = {
+		months = 200
+	}
+
+	option = {
+		name = "flavor_ara.EVTOPTA2"
+		add_years_of_income = -0.5
+		if = {
+			limit = {
+				NOT = { has_completed_all_reforms_trigger = yes }
+			}
+			add_reform_progress_small_effect = yes
+		}
+		remove_country_modifier = ara_consulate_sea
+		add_country_modifier = {
+			name = ara_book_consulate_sea
+			duration = -1
+		}
+	}
+	option = {
+		name = "flavor_ara.EVTOPTB2"
+		add_prestige = -1
+	}
+}
+
+# Antonio Beccadelli (poet)
+country_event = {
+	id = flavor_ara.3
+	title = "flavor_ara.EVTNAME3"
+	desc = "flavor_ara.EVTDESC3"
+	picture = ADVISOR_eventPicture
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = ARA
+		NOT = { is_year = 1471 }
+		OR = {
+			dip = 3
+			adm = 3
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 200
+	}
+
+	option = {
+		name = "flavor_ara.EVTOPTA3"
+		add_adm_power = 10
+		add_prestige = 10
+		define_advisor = {
+			type = artist
+			name = "Antonio Beccadelli"
+			culture = sicilian
+			skill = 2
+			discount = yes
+		}
+		add_innovativeness_small_effect = yes
+	}
+}
+
+# Iovianus Pontanus
+country_event = {
+	id = flavor_ara.4
+	title = "flavor_ara.EVTNAME4"
+	desc = "flavor_ara.EVTDESC4"
+	picture = ECONOMY_eventPicture
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = ARA
+		NOT = { is_year = 1503 }
+		OR = {
+			dip = 3
+			adm = 3
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 200
+	}
+
+	option = {
+		name = "flavor_ara.EVTOPTA4"
+		add_prestige = 10
+		add_innovativeness_small_effect = yes
+	}
+	option = {
+		name = "flavor_ara.EVTOPTB4"
+		add_stability_or_adm_power = yes
+		add_innovativeness_small_effect = yes
+	}
+}
+
+# Monastery of Santa Mar�a de Sigena
+country_event = {
+	id = flavor_ara.5
+	title = "flavor_ara.EVTNAME5"
+	desc = "flavor_ara.EVTDESC5"
+	picture = ST_PETERS_CHURCH_eventPicture
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = ARA
+		NOT = { is_year = 1520 }
+		NOT = { has_country_modifier = ara_monastery_maria }
+		religion = catholic
+	}
+
+	mean_time_to_happen = {
+		months = 200
+	}
+
+	option = {
+		name = "flavor_ara.EVTOPTA5"
+		add_years_of_income = -0.5
+		add_country_modifier = {
+			name = ara_monastery_maria
+			duration = 18250
+		}
+	}
+	option = {
+		name = "flavor_ara.EVTOPTB5"
+		add_years_of_income = -0.5
+		add_country_modifier = {
+			name = ara_monastery_painter
+			duration = 18250
+		}
+	}
+	option = {
+		name = "flavor_ara.EVTOPTC5"
+		add_prestige = -1
+	}
+}
+
+
+
+
+#1.35 Content by Big Boss#
+
+country_event = { #Commercial Expansion in Alexandria
+	id = flavor_ara.13
+	title = flavor_ara.13.t
+	desc = flavor_ara.13.d
+	picture = TRADEGOODS_eventPicture
+	fire_only_once = yes
+
+	trigger = {
+		OR = {
+			tag = ARA
+			was_tag = ARA
+		}
+		OR = {
+			# mission_completed = gc_ara_alexandria2
+			# mission_completed = gc_ara_alexandria
+			bahari_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			delta_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+	}
+
+	mean_time_to_happen = { months = 120 }
+
+	option = {
+		name = flavor_ara.13.a
+
+		bahari_area = {
+			add_province_modifier = {
+				name = ara_nile_production_monopoly_modifier
+				duration = 9125
+			}
+		}
+		delta_area = {
+			add_province_modifier = {
+				name = ara_nile_production_monopoly_modifier
+				duration = 9125
+			}
+		}
+	}
+}

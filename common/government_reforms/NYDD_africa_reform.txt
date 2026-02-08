@@ -1,0 +1,564 @@
+#1
+#十字军国家
+NYDD_kindom_of_crusder_reform = {
+	icon = "holy_state_reform"
+	allow_normal_conversion = yes
+	potential = {
+		OR = {
+			has_reform = NYDD_kindom_of_crusder_reform
+			tag = KOJ
+			tag = ATI
+			tag = ADS
+			tag = DLB
+		}
+	}
+	trigger = {
+		religion_group = christian
+	}
+	modifiers = {
+		tolerance_heathen = 1
+		num_accepted_cultures = 1
+	}
+	custom_attributes = {
+		enables_estate_knights = yes
+		enables_estate_muslim = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+NYDD_AFR_sins_kindom_reform = {
+	icon = "rioting_burning_2"
+	allow_normal_conversion = yes
+	potential = {
+		has_reform = NYDD_AFR_sins_kindom_reform
+	}
+	modifiers = {
+		tolerance_heathen = -1
+		tolerance_own = 1
+		legitimacy = -1
+		all_estate_influence_modifier = 0.1
+	}
+	custom_attributes = {
+		enables_estate_knights = yes
+
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+NYDD_AFR_regency_reform = {
+	icon = "elective_monarchy"
+	allow_normal_conversion = yes
+	potential = {
+		has_reform = NYDD_AFR_regency_reform
+	}
+	modifiers = {
+		all_estate_influence_modifier = 0.1
+		all_estate_possible_privileges = 1
+		all_estate_loyalty_equilibrium = 0.05
+	}
+	# has_term_election = no
+	# generals_become_rulers = yes
+
+	custom_attributes = {
+		enables_estate_knights = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+NYDD_AFR_new_kindom_reform = {
+	icon = "soldiers_4"
+	allow_normal_conversion = yes
+	potential = {
+		has_reform = NYDD_AFR_new_kindom_reform
+	}
+	modifiers = {
+		manpower_in_true_faith_provinces = 0.15
+		global_tax_modifier = 0.15
+		tolerance_own = 2
+	}
+	custom_attributes = {
+		enables_estate_knights = yes
+
+	}
+	government_abilities = {
+		DD_AFR_holy_war_mechanic
+		DD_AFR_modern_mechanic
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+NYDD_AFR_new_kindom_reform2 = {
+	icon = "soldiers_4"
+	allow_normal_conversion = yes
+	potential = {
+		has_reform = NYDD_AFR_new_kindom_reform2
+	}
+	modifiers = {
+		manpower_in_true_faith_provinces = 0.15
+		global_tax_modifier = 0.15
+		tolerance_own = 2
+	}
+	custom_attributes = {
+		enables_estate_knights = yes
+	}
+	government_abilities = {
+		DD_AFR_modern_mechanic
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+NYDD_ALG_zongdu_reform = {
+	icon = "barbary_eyalet_government"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_ALG_zongdu_reform
+	}
+	trigger = {
+		is_subject = yes
+	}
+	modifiers = {
+		governing_capacity = 100
+		religious_unity = 0.25
+		no_stability_loss_on_monarch_death = yes
+	}
+	custom_attributes = {
+		enables_estate_muslim = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+NYDD_ALG_afr_republic_reform = {
+	icon = "spy"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_ALG_afr_republic_reform
+	}
+	modifiers = {
+		governing_capacity = 200
+		no_religion_penalty = yes
+		num_accepted_cultures = 2
+		min_autonomy = 25
+	}
+	custom_attributes = {
+		enables_estate_muslim = yes
+		has_unique_election = yes
+		locked_government_type = yes
+		cannot_become_dictatorship = yes
+	}
+	has_term_election = yes
+	duration = 8
+
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+NYDD_ALG_free_republic_reform = {
+	icon = "barbary_eyalet_government"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_ALG_free_republic_reform
+	}
+	modifiers = {
+		governing_capacity = 200
+		no_religion_penalty = yes
+		relation_with_heathens = 10
+		relation_with_same_religion = -10
+		num_accepted_cultures = 2
+	}
+	custom_attributes = {
+		has_unique_election = yes
+		locked_government_type = yes
+		cannot_become_dictatorship = yes
+	}
+	has_term_election = yes
+	duration = 8
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#北非绿绿的
+NYDD_MOR_mahedi_reform = {
+	icon = "barbary_eyalet_government"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_MOR_mahedi_reform
+	}
+	modifiers = {
+		manpower_in_true_faith_provinces = 0.1
+		church_loyalty_modifier = 0.1
+		dhimmi_loyalty_modifier = -0.1
+		monthly_piety_accelerator = 0.005
+		legitimacy = 1
+	}
+	maintain_dynasty = yes
+	custom_attributes = {
+		enables_divine_idea_group = yes
+		use_mahedi_title = yes
+	}
+	government_abilities = {
+		DD_MOR_holy_war_mechanic
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+NYDD_MOR_califa_reform = {
+	icon = "caliphate"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_MOR_califa_reform
+	}
+	modifiers = {
+		manpower_in_true_faith_provinces = 0.1
+		church_loyalty_modifier = 0.1
+		dhimmi_loyalty_modifier = -0.1
+		monthly_piety_accelerator = 0.01
+		legitimacy = 1
+		missionaries = 1
+	}
+	maintain_dynasty = yes
+	custom_attributes = {
+		enables_divine_idea_group = yes
+		use_caliph_title = yes
+	}
+	government_abilities = {
+		DD_MOR_holy_war_mechanic
+		feudal_theocracy_mechanic
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+NYDD_TLC_union_reform = {
+	icon = "mamluk_government"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	has_term_election = yes
+	duration = 1000
+	#election_on_death = yes
+	heir = no
+	queen = no
+	potential = {
+		has_reform = NYDD_TLC_union_reform
+	}
+	modifiers = {
+		all_estate_loyalty_equilibrium = 0.05
+		promote_culture_cost = -0.5
+		num_accepted_cultures = 2
+	}
+	has_cultural_union = no
+	block_cultural_union = yes
+	maintain_dynasty = yes
+	custom_attributes = {
+		TLC_culture_union = yes
+		has_unique_election = yes
+		election_on_death = yes
+	}
+	government_abilities = {
+		DD_TLC_union_mechanic
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+NYDD_TLC_union_reform2 = {
+	icon = "mamluk_government"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	has_term_election = yes
+	duration = 1000
+	#election_on_death = yes
+	heir = no
+	queen = no
+	potential = {
+		has_reform = NYDD_TLC_union_reform2
+	}
+	modifiers = {
+		all_estate_loyalty_equilibrium = 0.05
+		promote_culture_cost = -0.5
+		num_accepted_cultures = 4
+		candidate_random_bonus = 2
+		no_stability_loss_on_monarch_death = yes
+	}
+	has_cultural_union = no
+	block_cultural_union = yes
+	maintain_dynasty = yes
+	custom_attributes = {
+		TLC_culture_union = yes
+		TLC_bonus_for_culture_ruler = yes
+		has_unique_election = yes
+		bonus_stats_for_elected_ruler = yes
+		election_on_death = yes
+		use_caliph_title = yes
+	}
+	government_abilities = {
+		DD_TLC_union_mechanic
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#2
+#卡塔伊制度
+NYDD_MOR_katayi_reform = {
+	icon = "noble_muslim"
+	allow_normal_conversion = yes
+	potential = {
+		has_mission = NYDD_MOR_reform_land
+	}
+	trigger = {
+		OR = {
+			mission_completed = NYDD_MOR_reform_land
+			has_reform = NYDD_MOR_katayi_reform
+		}
+	}
+	modifiers = {
+		nobles_influence_modifier = -0.1
+		all_estate_loyalty_equilibrium = 0.05
+		nobles_loyalty_modifier = 0.05
+		global_tax_modifier = 0.1
+		global_manpower_modifier = 0.1
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+NYDD_AFR_zongdu_reform = {
+	icon = "politician"
+	allow_normal_conversion = yes
+	potential = {
+		OR = {
+			tag = AFR
+			was_tag = AFR
+		}
+	}
+	modifiers = {
+		global_autonomy = -0.1
+		autonomy_change_time = -0.25
+		nobles_influence_modifier = -0.1
+	}
+	custom_attributes = {
+		seizing_land_no_rebels_from_estate_nobles = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+NYDD_ALG_religous_free_reform = {
+	icon = "map"
+	allow_normal_conversion = yes
+	potential = {
+		tag = ALG
+	}
+	trigger = {
+		is_subject = no
+	}
+	modifiers = {
+		can_not_build_missionaries = yes
+		tolerance_of_heathens_capacity = 2
+		tolerance_of_heretics_capacity = 2
+		no_religion_penalty = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+NYDD_ALG_watch_reform = {
+	icon = "ballot_box"
+	allow_normal_conversion = yes
+	potential = {
+		tag = ALG
+	}
+	trigger = {
+		is_subject = yes
+	}
+	modifiers = {
+		can_not_send_merchants = yes
+		governing_capacity = 100
+		min_autonomy = -10
+		global_trade_goods_size_modifier = 0.2
+	}
+	custom_attributes = {
+		ALG_AFR_zongdu_plus = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#3
+#众埃米尔大会
+NYDD_TLC_amir_reform = {
+	icon = "arabic_scripture"
+	allow_normal_conversion = yes
+	potential = {
+		has_country_flag = TLC
+	}
+	modifiers = {
+		nobles_influence_modifier = 0.1
+		nobles_loyalty_modifier = 0.1
+		nobles_privilege_slots = 1
+		parliament_chance_of_decision = 0.25
+		max_possible_parliament_seats = 12
+	}
+	custom_attributes = {
+		TLC_pass_issue_gain_unity = yes
+		TLC_give_parliament_seats_unity = yes
+	}
+	conditional = {
+		allow = {
+		}
+		has_parliament = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+NYDD_AFR_new_law_reform = {
+	icon = "judge"
+	allow_normal_conversion = yes
+	potential = {
+		OR = {
+			tag = AFR
+			was_tag = AFR
+		}
+		NOT = {
+			has_country_modifier = DD_AFR_17a_modifier
+		}
+	}
+	trigger = {
+		mission_completed = NYDD_AFR_nearby_future
+		has_country_modifier = DD_AFR_17b_modifier
+	}
+	modifiers = {
+		stability_cost_modifier = -0.15
+		no_religion_penalty = yes
+		DD_AFR_modern_power_gain_modifier = 0.1
+		DD_AFR_holy_war_power_gain_modifier = -0.1
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+NYDD_AFR_new_pure_reform = {
+	icon = "church"
+	allow_normal_conversion = yes
+	potential = {
+		OR = {
+			tag = AFR
+			was_tag = AFR
+		}
+		NOT = {
+			has_country_modifier = DD_AFR_17b_modifier
+		}
+	}
+	trigger = {
+		mission_completed = NYDD_AFR_nearby_future
+		has_country_modifier = DD_AFR_17a_modifier
+	}
+	modifiers = {
+		tolerance_own = 2
+		culture_conversion_time = -0.1
+		culture_conversion_cost = -0.1
+		DD_AFR_modern_power_gain_modifier = -0.1
+		DD_AFR_holy_war_power_gain_modifier = 0.1
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+NYDD_ALG_real_election_refrom = {
+	icon = "arabic_scripture"
+	allow_normal_conversion = yes
+	potential = {
+		tag = ALG
+	}
+	trigger = {
+		is_subject = no
+	}
+	modifiers = {
+		candidate_random_bonus = 1
+		election_cycle = -2
+		republican_tradition = 0.5
+		reelection_cost = 1
+	}
+	custom_attributes = {
+		NYDD_ALG_real_election_refrom = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#6
+#阿非利加国民大会
+NYDD_AFR_parliament_reform = {
+	icon = "conciliarism_reform"
+	allow_normal_conversion = yes
+	potential = {
+		OR = {
+			tag = AFR
+			was_tag = AFR
+		}
+	}
+	modifiers = {
+		all_estate_loyalty_equilibrium = 0.1
+		global_unrest = -1
+		parliament_effect_duration = 5
+		max_possible_parliament_seats = 12
+	}
+	conditional = {
+		allow = {
+		}
+		has_parliament = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+NYDD_MOR_holy_reform = {
+	icon = "integrated_ottoman_officials"
+	allow_normal_conversion = yes
+	potential = {
+		OR = {
+			tag = MOR
+			was_tag = MOR
+		}
+	}
+	modifiers = {
+		monthly_piety_accelerator = 0.2
+		free_adm_policy = 1
+		free_dip_policy = 1
+		free_mil_policy = 1
+		advisor_pool = 1
+	}
+	ai = {
+		factor = 10
+	}
+}
+
+#沙漠游牧
+NYDD_desert_horde_reform = {
+	icon = "castle"
+	allow_normal_conversion = yes
+	potential = {
+		has_reform = NYDD_desert_horde_reform
+	}
+	modifiers = {
+
+	}
+	custom_attributes = {
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}

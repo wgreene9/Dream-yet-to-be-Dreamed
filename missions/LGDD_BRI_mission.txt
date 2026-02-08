@@ -1,0 +1,4210 @@
+EDG_mission_BRI_slot_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+		OR = {
+			tag = BRI
+			AND = {
+				tag = FR2
+				was_tag = BRI
+			}
+			AND = {
+				tag = FR3
+				was_tag = BRI
+			}
+		}
+	}
+
+	EDG_mission_BRI_1_2 = {
+		icon = standardize_relazioni
+		position = 2
+		required_missions = { EDG_mission_BRI_2_1 }
+		provinces_to_highlight = {
+			province_id = 172
+		}
+
+		trigger = {
+			has_dip_advisor_2 = yes
+			stability = 1
+			172 = { num_of_times_improved = 4 }
+		}
+
+		effect = {
+			country_event = { id = flavor_fra.104 }
+
+			custom_tooltip = EDG_SPACE_TT
+			if = {
+				limit = {
+					religion = catholic
+					capital_scope = {
+						NOT = {
+							has_cardinal = yes
+						}
+					}
+				}
+				custom_tooltip = DD_cardinal_capital_tt_yes
+			}
+			else = {
+				custom_tooltip = DD_cardinal_capital_tt_no
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						religion = catholic
+						capital_scope = {
+							NOT = {
+								has_cardinal = yes
+							}
+						}
+					}
+					capital_scope = {
+						add_cardinal = yes
+					}
+				}
+			}
+		}
+	}
+	EDG_mission_BRI_1_4 = {
+		icon = concert_of_europe
+		position = 4
+		required_missions = { EDG_mission_BRI_2_3 }
+		provinces_to_highlight = {
+			area = brittany_area
+			OR = {
+				NOT = { num_of_times_improved = 2 }
+				NOT = { country_or_non_sovereign_subject_holds = ROOT }
+			}
+		}
+		trigger = {
+			brittany_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+				num_of_times_improved = 2
+			}
+		}
+
+		effect = {
+			brittany_area = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				change_culture = ROOT
+			}
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_BRI_french_tt_yes
+				first_limit = "culture_group = french "
+				first_effect = "
+					brittany_area = {
+						add_prosperity = 100
+					}
+				"
+			}
+			custom_tooltip = EDG_SPACE_TT
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_BRI_gaelic_tt_yes
+				first_limit = "culture_group = gaelic "
+				first_effect = "
+					brittany_area = {
+						add_base_tax = 1
+						change_culture = briton
+					}
+				"
+			}
+		}
+	}
+	EDG_mission_BRI_1_6 = {
+		icon = mission_alliances
+		position = 6
+		required_missions = { EDG_mission_BRI_3_5 }
+		provinces_to_highlight = {
+			owner = {
+				is_subject_of = ROOT
+				NOT = { primary_culture = ROOT }
+			}
+		}
+		trigger = {
+			OR = {
+				all_subject_country = {
+					primary_culture = ROOT
+				}
+				NOT = {
+					num_of_subjects = 1
+				}
+			}
+		}
+		effect = {
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_BRI_french_tt_yes
+				first_limit = "culture_group = french "
+				first_effect = "
+					add_dip_power = 100
+					add_country_modifier = {
+						name = EDG_mission_BRI_1_6_a_modifier
+						duration = 7300
+					}
+				"
+			}
+			#custom_tooltip = EDG_SPACE_TT
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_BRI_gaelic_tt_yes
+				first_limit = "culture_group = gaelic "
+				first_effect = "
+					add_country_modifier = {
+						name =  EDG_mission_BRI_1_6_b_modifier
+						duration = 7300
+					}
+				"
+			}
+		}
+	}
+	EDG_mission_BRI_1_9 = {
+		icon = mission_rb_angevin_kingdom
+		position = 9
+		required_missions = { EDG_mission_BRI_3_8 }
+		provinces_to_highlight = {
+			OR = {
+				area = east_midlands_area
+				area = west_midlands_area
+				area = yorkshire_area
+				area = scottish_marches_area
+				area = wessex_area
+				area = home_counties_area
+				area = east_anglia_area
+				area = wales_area
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			east_midlands_area = { type = all country_or_non_sovereign_subject_holds = ROOT }
+			west_midlands_area = { type = all country_or_non_sovereign_subject_holds = ROOT }
+			yorkshire_area = { type = all country_or_non_sovereign_subject_holds = ROOT }
+			scottish_marches_area = { type = all country_or_non_sovereign_subject_holds = ROOT }
+			wessex_area = { type = all country_or_non_sovereign_subject_holds = ROOT }
+			home_counties_area = { type = all country_or_non_sovereign_subject_holds = ROOT }
+			east_anglia_area = { type = all country_or_non_sovereign_subject_holds = ROOT }
+			wales_area = { type = all country_or_non_sovereign_subject_holds = ROOT }
+			236 = { num_of_times_improved = 2 }
+		}
+
+		effect = {
+			236 = {
+				heavy_ship = ROOT
+				heavy_ship = ROOT
+				heavy_ship = ROOT
+				add_trade_modifier = {
+					who = ROOT
+					duration = 9125
+					power = 50
+					key = EDG_mission_BRI_1_9_STRONG_MERCHANTS
+				}
+			}
+
+			custom_tooltip = EDG_SPACE_TT
+			country_event = {
+				id = EDG_flavor_BRI_mission.20
+			}
+
+		}
+	}
+	EDG_mission_BRI_1_10 = {
+		icon = mission_rb_conquer_scotland
+		position = 10
+		required_missions = { EDG_mission_BRI_1_9 }
+		provinces_to_highlight = {
+			OR = {
+				area = lowlands_area
+				area = highlands_area
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			lowlands_area = { type = all country_or_non_sovereign_subject_holds = ROOT }
+			highlands_area = { type = all country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		effect = {
+
+
+			custom_tooltip = EDG_Northern_Parliament_enable_flag_tt
+			set_country_flag = EDG_Northern_Parliament_enable_flag
+			tooltip = {
+				add_government_reform = EDG_Northern_Parliament
+			}
+			custom_tooltip = " "
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_BRI_gaelic_tt_yes
+				first_limit = "culture_group = gaelic "
+				first_effect = "
+					custom_tooltip = EDG_mission_BRI_1_10_culture_tt
+					hidden_effect = {
+						every_province = {
+							limit = {
+								culture = scottish
+							}
+							change_culture = alba_gaelic
+						}
+					}
+				"
+			}
+		}
+	}
+
+	EDG_mission_BRI_1_13 = {
+		icon = lead_the_empire
+		position = 13
+		required_missions = { EDG_mission_BRI_3_12 }
+		provinces_to_highlight = {
+			OR = {
+				area = north_brabant_area
+				area = north_rhine_area
+				area = lower_rhineland_area
+				area = palatinate_area
+				area = alsace_area
+				area = upper_rhineland_area
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 15
+				OR = {
+					area = north_brabant_area
+					area = north_rhine_area
+					area = lower_rhineland_area
+					area = palatinate_area
+					area = alsace_area
+					area = upper_rhineland_area
+				}
+			}
+		}
+
+		effect = {
+			country_event = { id = EDG_flavor_BRI_mission.17 }
+			custom_tooltip = " "
+			north_german_region = {
+				limit = { NOT = { is_core = ROOT }  NOT = { country_or_non_sovereign_subject_holds = ROOT } }
+				add_permanent_claim = ROOT
+			}
+
+			custom_tooltip = EDG_SPACE_TT
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_BRI_french_tt_yes
+				first_limit = "culture_group = french "
+				first_effect = "
+					add_army_tradition_or_mil_power = { amount = 15 }
+				"
+			}
+
+			custom_tooltip = EDG_SPACE_TT
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_BRI_gaelic_tt_yes
+				first_limit = "culture_group = gaelic "
+				first_effect = "
+					add_army_professionalism = 0.05
+				"
+			}
+
+		}
+	}
+
+	EDG_mission_BRI_1_14 = {
+		icon = the_imperial_border
+		position = 14
+		required_missions = { EDG_mission_BRI_1_13 }
+		provinces_to_highlight = {
+			OR = {
+				region = north_german_region
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 50
+				region = north_german_region
+			}
+		}
+
+		effect = {
+			custom_tooltip = fra_every_court_house_tt
+			hidden_effect = {
+				set_country_flag = fra_courthouse_bonus_flag
+				every_owned_province = {
+					limit = {
+						has_courthouse_building_trigger = yes
+					}
+					add_province_modifier = {
+						name = fra_improved_court_houses_modifier
+						duration = -1
+					}
+				}
+			}
+
+			custom_tooltip = EDG_SPACE_TT
+			add_country_modifier = {
+				name = fra_victory_germany_modifier
+				duration = 9125
+			}
+		}
+	}
+
+	EDG_mission_BRI_1_16 = {
+		icon = mission_the_varangians
+		position = 16
+		provinces_to_highlight = {
+
+		}
+
+		trigger = {
+			land_morale = 5
+		}
+
+		effect = {
+
+			set_country_flag = EDG_mission_BRI_5_16_decision_global_flag
+			custom_tooltip = EDG_mission_BRI_5_16_decision_global_flag_tt
+		}
+	}
+
+	EDG_mission_BRI_1_17 = {
+		icon = mission_norse_faith
+		position = 17
+		required_missions = {
+			EDG_mission_BRI_1_16
+			EDG_mission_BRI_3_16
+		}
+		provinces_to_highlight = {
+
+		}
+
+		trigger = {
+			army_tradition = 75
+			monthly_mil = 15
+			OR = {
+				full_idea_group = aristocracy_ideas
+				full_idea_group = offensive_ideas
+				full_idea_group = defensive_ideas
+				full_idea_group = quality_ideas
+				full_idea_group = quantity_ideas
+				full_idea_group = mercenary_ideas
+			}
+		}
+
+		effect = {
+			set_country_flag = EDG_BRI_Vincentella_holy_order_enable_flag
+			custom_tooltip = EDG_BRI_Vincentella_holy_order_enable_flag_tt
+
+			custom_tooltip = EDG_SPACE_TT
+			set_country_flag = EDG_on_mil_tech_taken_PROVIDE_10_army_tradition_flag
+			custom_tooltip = EDG_on_mil_tech_taken_PROVIDE_10_army_tradition_flag_tt
+		}
+	}
+
+	EDG_mission_BRI_1_19 = {
+		icon = mission_conquer_50_development
+		position = 19
+		provinces_to_highlight = {
+			region = france_region
+			OR = {
+				NOT = { owned_by = ROOT }
+				and = {
+					NOT = { has_building = fort_15th }
+					NOT = { has_building = fort_16th }
+					NOT = { has_building = fort_17th }
+					NOT = { has_building = fort_18th }
+				}
+			}
+		}
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 10
+				region = france_region
+				has_fort_building_trigger = yes
+			}
+		}
+
+		effect = {
+			unlock_estate_privilege = { estate_privilege = estate_nobles_vegvar_system }
+
+			custom_tooltip = EDG_SPACE_TT
+			set_country_flag = EDG_every_now_and_forever_fort_get_the_modifier_flag
+			custom_tooltip = EDG_every_now_and_forever_fort_get_the_modifier_flag_tt
+			tooltip = {
+				add_province_modifier = {
+					name = EDG_mission_BRI_1_19_province_modifier
+					duration = -1
+				}
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						OR = {
+							has_building = fort_15th
+							has_building = fort_16th
+							has_building = fort_17th
+							has_building = fort_18th
+						}
+					}
+					add_province_modifier = {
+						name = EDG_mission_BRI_1_19_province_modifier
+						duration = -1
+					}
+				}
+			}
+		}
+	}
+
+	EDG_mission_BRI_1_21 = {
+		icon = mission_have_manufactories
+		position = 21
+		provinces_to_highlight = {
+			trade_goods = wine
+			OR = {
+				NOT = { owned_by = ROOT }
+				AND = {
+					owned_by = ROOT
+					OR = {
+						NOT = { development = 15 }
+						has_production_building_trigger = no
+					}
+				}
+			}
+		}
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 10
+				trade_goods = wine
+				development = 15
+				has_production_building_trigger = yes
+			}
+		}
+
+		effect = {
+			custom_tooltip = EDG_mission_BRI_1_21_flag_tt
+			set_country_flag = EDG_mission_BRI_1_21_flag
+			tooltip = {
+				add_province_modifier = {
+					name = EDG_mission_BRI_1_21_province_modifier
+					duration = -1
+				}
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = { trade_goods = wine }
+					add_province_modifier = {
+						name = EDG_mission_BRI_1_21_province_modifier
+						duration = -1
+					}
+				}
+			}
+		}
+	}
+
+	EDG_mission_BRI_1_23 = {
+		icon = mission_galleys_in_port
+		position = 23
+		provinces_to_highlight = {
+			owned_by = ROOT
+			OR = {
+				trade_goods = naval_supplies
+				trade_goods = fish
+				trade_goods = salt
+			}
+			NOT = {
+				has_building = wharf
+			}
+		}
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 10
+				has_building = wharf
+				OR = {
+					trade_goods = naval_supplies
+					trade_goods = fish
+					trade_goods = salt
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = EDG_mission_BRI_1_23_tt
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						has_building = wharf
+						OR = {
+							trade_goods = naval_supplies
+							trade_goods = fish
+							trade_goods = salt
+						}
+					}
+					ROOT = {
+						add_dip_power = 10
+						add_navy_tradition = 1
+					}
+				}
+			}
+
+			custom_tooltip = EDG_SPACE_TT
+			define_advisor = {
+				type = naval_reformer
+				cost_multiplier = 0.25
+				skill = 3
+			}
+
+			custom_tooltip = EDG_SPACE_TT
+			add_country_modifier = {
+				name = EDG_mission_BRI_1_23_modifier
+				duration = -1
+			}
+		}
+	}
+
+	EDG_mission_BRI_1_24 = {
+		icon = mission_rb_cod_wars
+		position = 24
+		required_missions = { EDG_mission_BRI_1_23 }
+		provinces_to_highlight = {
+			area = basque_country
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			basque_country = { type = all country_or_non_sovereign_subject_holds = ROOT }
+			209 = {
+				owned_by = ROOT
+				development = 20
+				OR = {
+					has_building = dock
+					has_building = drydock
+				}
+			}
+		}
+
+		effect = {
+			change_price = {
+				trade_goods = fish
+				key = EDG_mission_BRI_1_24_change_price_tt
+				value = 0.5
+				duration = 3650
+			}
+
+			custom_tooltip = EDG_SPACE_TT
+			209 = {
+				change_trade_goods = fish
+				add_trade_modifier = {
+					who = ROOT
+					duration = 9125
+					power = 50
+					key = EDG_mission_BRI_1_24_STRONG_MERCHANTS
+				}
+
+				custom_tooltip = EDG_SPACE_TT
+				add_province_modifier = {
+					name = EDG_mission_BRI_1_24_province_modifier
+					duration = -1
+				}
+			}
+		}
+	}
+
+	EDG_mission_BRI_1_25 = {
+		icon = mission_establish_mint_towns
+		position = 25
+		required_missions = { EDG_mission_BRI_1_24 }
+		provinces_to_highlight = {
+			province_id = 236
+		}
+
+		trigger = {
+			navy_size = 100
+			236 = {
+				trade_share = {
+					country = ROOT
+					share = 90
+				}
+			}
+		}
+
+		effect = {
+			EDG_mission_BRI_1_25 = yes
+
+			209 = {
+				add_province_modifier = {
+					name = EDG_mission_BRI_1_25_province_modifier
+					duration = -1
+				}
+			}
+
+			custom_tooltip = EDG_SPACE_TT
+			add_country_modifier = {
+				name = EDG_mission_BRI_1_25_modifier
+				duration = -1
+			}
+
+			custom_tooltip = EDG_SPACE_TT
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_mission_BRI_1_25_tt_yes
+				first_limit = "trader = 3 "
+				first_effect = "
+					add_years_of_income = 1
+				"
+			}
+
+		}
+	}
+}
+EDG_mission_BRI_slot_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+		OR = {
+			tag = BRI
+			AND = {
+				tag = FR2
+				was_tag = BRI
+			}
+			AND = {
+				tag = FR3
+				was_tag = BRI
+			}
+		}
+	}
+
+	EDG_mission_BRI_2_1 = {
+		icon = consolidate_the_stadholders
+		position = 1
+		provinces_to_highlight = {
+
+		}
+
+		trigger = {
+			OR = {
+				army_size_percentage = 1
+				army_size = 20
+			}
+		}
+
+		effect = {
+			add_manpower = 10
+			add_country_modifier = {
+				name = EDG_mission_BRI_2_1_modifier
+				duration = 7300
+			}
+		}
+	}
+
+	EDG_mission_BRI_2_2 = {
+		icon = subiaco_press
+		position = 2
+		required_missions = { EDG_mission_BRI_2_1 }
+		provinces_to_highlight = {
+
+		}
+
+		trigger = {
+			employed_advisor = {
+				culture = ROOT
+			}
+		}
+
+		effect = {
+			# country_event = { id = EDG_flavor_BRI_mission.1 }
+			# custom_tooltip = EDG_flavor_BRI_mission_1_tt
+
+			add_country_modifier = {
+				name = EDG_mission_BRI_2_2_modifier
+				duration = 1825
+			}
+		}
+	}
+
+	EDG_mission_BRI_2_3 = {
+		icon = continue_the_renaissance
+		position = 3
+		required_missions = {
+			EDG_mission_BRI_1_2
+			EDG_mission_BRI_2_2
+		}
+		provinces_to_highlight = {
+
+		}
+
+		trigger = {
+			NOT = { has_country_modifier = EDG_mission_BRI_2_2_modifier }
+		}
+
+		effect = {
+			if = {
+				limit = {
+					culture_group = gaelic
+				}
+
+				add_country_modifier = {
+					name = EDG_mission_BRI_2_3_modifier
+					duration = 3650
+				}
+			}
+			else = {
+
+				add_country_modifier = {
+					name = EDG_mission_BRI_2_3_modifier_DD
+					duration = 9125
+				}
+			}
+		}
+	}
+
+	EDG_mission_BRI_2_4 = {
+		icon = establish_the_chancellorship
+		position = 4
+		required_missions = { EDG_mission_BRI_2_3 }
+		provinces_to_highlight = {
+			culture_group = french
+			NOT = {
+				owned_by = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 12
+				culture_group = french
+			}
+		}
+
+		effect = {
+
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_BRI_french_tt_yes
+				first_limit = "culture_group = french "
+				first_effect = "
+				add_country_modifier = {
+					name = DD_mission_BRI_2_4_modifier
+					duration = -1
+				}
+				add_accepted_culture_or_dip_power = {
+					culture = cosmopolitan_french
+					value = 100
+				}
+				custom_tooltip = EDG_mission_BRI_2_4_tt
+				hidden_effect = {
+					every_owned_province = {
+						limit = {
+							culture_group = french
+						}
+						add_nationalism = -10
+					}
+				}
+				"
+			}
+
+			custom_tooltip = EDG_SPACE_TT
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_BRI_gaelic_tt_yes
+				first_limit = "culture_group = gaelic "
+				first_effect = "
+				set_country_flag = EDG_BRI_integrate_French_flag
+				custom_tooltip = EDG_BRI_integrate_French_flag_tt
+				add_government_reform = EDG_BRI_Rennes_Law
+				"
+			}
+		}
+	}
+
+	EDG_mission_BRI_2_6 = {
+		icon = centralize_france
+		position = 6
+		required_missions = { EDG_mission_BRI_3_5 }
+		provinces_to_highlight = {
+			OR = {
+				owned_by = PTU
+				owned_by = PIC
+				owned_by = NEV
+				owned_by = CHP
+			}
+		}
+
+		trigger = {
+			NOT = {
+				exists = PTU
+			}
+			NOT = {
+				exists = PIC
+			}
+			NOT = {
+				exists = NEV
+			}
+			NOT = {
+				exists = CHP
+			}
+		}
+
+		effect = {
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_BRI_french_tt_yes
+				first_limit = "culture_group = french "
+				first_effect = "
+					add_country_modifier = {
+						name = EDG_mission_BRI_2_6_a_modifier
+						duration = 7300
+					}
+				"
+			}
+
+			custom_tooltip = EDG_SPACE_TT
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_BRI_gaelic_tt_yes
+				first_limit = "culture_group = gaelic "
+				first_effect = "
+					add_country_modifier = {
+						name = EDG_mission_BRI_2_6_b_modifier
+						duration = 7300
+					}
+				"
+			}
+		}
+	}
+
+	EDG_mission_BRI_2_7 = {
+		icon = personal_diplomacy
+		position = 7
+		required_missions = {
+			EDG_mission_BRI_1_6
+			EDG_mission_BRI_2_6
+		}
+		provinces_to_highlight = {
+			region = france_region
+			OR = {
+				NOT = {
+					country_or_non_sovereign_subject_holds = root
+				}
+				NOT = {
+					culture = ROOT
+				}
+				has_owner_accepted_culture = no
+				has_owner_culture = no
+			}
+		}
+
+		trigger = {
+			france_region = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+				OR = {
+					has_owner_accepted_culture = yes
+					culture = ROOT
+					has_owner_culture = yes
+				}
+			}
+		}
+
+		effect = {
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_BRI_french_tt_yes
+				first_limit = "culture_group = french "
+				first_effect = "
+					add_country_modifier = {
+						name = EDG_mission_BRI_2_7_a_modifier
+						duration = 7300
+					}
+				"
+			}
+
+			custom_tooltip = EDG_SPACE_TT
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_BRI_gaelic_tt_yes
+				first_limit = "culture_group = gaelic "
+				first_effect = "
+					add_country_modifier = {
+						name = EDG_mission_BRI_2_7_modifier
+						duration = 7300
+					}
+				"
+			}
+		}
+	}
+
+	EDG_mission_BRI_2_9 = {
+		icon = mission_rb_conquer_leinster
+		position = 9
+		required_missions = { EDG_mission_BRI_3_8 }
+		provinces_to_highlight = {
+			OR = {
+				area = munster_area
+				area = connacht_area
+				area = leinster_area
+				area = ulster_area
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			munster_area = { type = all country_or_non_sovereign_subject_holds = ROOT }
+			connacht_area = { type = all country_or_non_sovereign_subject_holds = ROOT }
+			leinster_area = { type = all country_or_non_sovereign_subject_holds = ROOT }
+			ulster_area = { type = all country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		effect = {
+			custom_tooltip = EDG_mission_BRI_2_9_tt
+			tooltip = {
+				add_devastation = -100
+				add_province_modifier = {
+					name = EDG_mission_BRI_2_9_province_modifier
+					duration = 9125
+				}
+			}
+			hidden_effect = {
+				every_province = {
+					limit = {
+						country_or_non_sovereign_subject_holds = ROOT
+						OR = {
+							area = munster_area
+							area = connacht_area
+							area = leinster_area
+							area = ulster_area
+						}
+					}
+					add_devastation = -100
+					add_province_modifier = {
+						name = EDG_mission_BRI_2_9_province_modifier
+						duration = 9125
+					}
+				}
+			}
+		}
+	}
+
+	EDG_mission_BRI_2_11 = {
+		icon = mission_rb_empire
+		position = 11
+		required_missions = {
+			EDG_mission_BRI_2_9
+			EDG_mission_BRI_1_10
+		}
+		provinces_to_highlight = {
+			superregion = europe_superregion
+			culture_group = gaelic
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			owns_all_provinces = {
+				superregion = europe_superregion
+				culture_group = gaelic
+			}
+		}
+
+		effect = {
+			set_country_flag = EDG_BRI_elder_holy_order_enable_flag
+			custom_tooltip = EDG_BRI_elder_holy_order_enable_flag_tt
+
+			if = {
+				limit = {
+					culture_group = gaelic
+				}
+				country_event = { id = EDG_flavor_BRI_mission.21 }
+				custom_tooltip = EDG_SPACE_TT
+				custom_tooltip = EDG_mission_BRI_2_11_tt
+				tooltip = {
+					add_province_modifier = {
+						name = EDG_mission_BRI_2_11_province_modifier
+						duration = -1
+					}
+				}
+				hidden_effect = {
+					every_province = {
+						limit = {
+							country_or_non_sovereign_subject_holds = ROOT
+							culture_group = gaelic
+						}
+						add_province_modifier = {
+							name = EDG_mission_BRI_2_11_province_modifier
+							duration = -1
+						}
+					}
+				}
+				set_country_flag = EDG_mission_BRI_2_11_province_modifier_allow
+			}
+			else = {
+				add_country_modifier = {
+					name = EDG_mission_BRI_2_11_modifier2
+					duration = -1
+				}
+			}
+		}
+	}
+
+	EDG_mission_BRI_2_13 = {
+		icon = reorganize_the_confederacy
+		position = 13
+		required_missions = { EDG_mission_BRI_3_12 }
+		provinces_to_highlight = {
+			OR = {
+				area = romandie_area
+				area = switzerland_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 7
+				OR = {
+					area = romandie_area
+					area = switzerland_area
+				}
+			}
+		}
+
+		effect = {
+			south_german_region = {
+				limit = { NOT = { is_core = ROOT }  NOT = { country_or_non_sovereign_subject_holds = ROOT } }
+				add_permanent_claim = ROOT
+			}
+
+			custom_tooltip = EDG_SPACE_TT
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_BRI_french_tt_yes
+				first_limit = "culture_group = french "
+				first_effect = "
+				add_country_modifier = {
+					name = EDG_mission_BRI_2_13_modifier_a
+					duration = 7300
+				}
+				"
+			}
+
+			custom_tooltip = EDG_SPACE_TT
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_BRI_gaelic_tt_yes
+				first_limit = "culture_group = gaelic "
+				first_effect = "
+				add_country_modifier = {
+					name = EDG_mission_BRI_2_13_modifier_b
+					duration = 7300
+				}
+				"
+			}
+		}
+	}
+
+	EDG_mission_BRI_2_14 = {
+		icon = shift_the_balance
+		position = 14
+		required_missions = { EDG_mission_BRI_2_13 }
+		provinces_to_highlight = {
+			OR = {
+				region = south_german_region
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			134 = { country_or_non_sovereign_subject_holds = ROOT }
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 50
+				region = south_german_region
+			}
+		}
+
+		effect = {
+			country_event = { id = flavor_fra.200 }
+
+			custom_tooltip = EDG_SPACE_TT
+			if = {
+				limit = {
+					has_dlc = "Rights of Man"
+				}
+				custom_tooltip = HAB_INCREASED_CHANCE_OF_CHARISMATIC_NEGOTIATOR
+				set_country_flag = hab_higher_charismatic_negotiator_chance
+			}
+			else = {
+				change_mil = 1
+				change_dip = 1
+				change_adm = 1
+			}
+
+		}
+	}
+
+	EDG_mission_BRI_2_17 = {
+		icon = mission_teutonic_lancer
+		position = 17
+		required_missions = { EDG_mission_BRI_3_16 }
+		provinces_to_highlight = {
+
+		}
+
+		trigger = {
+			army_size = 50
+			army_tradition = 65
+			commandant = 3
+		}
+
+		effect = {
+			set_country_flag = EDG_mission_BRI_2_17_decision_enable_flag
+			custom_tooltip = EDG_mission_BRI_2_17_decision_enable_flag_tt
+
+			custom_tooltip = EDG_SPACE_TT
+			add_country_modifier = {
+				name = EDG_mission_BRI_2_17_modifier
+				duration = -1
+			}
+		}
+	}
+
+	EDG_mission_BRI_2_18 = {
+		icon = mission_conquer_romania
+		position = 18
+		required_missions = {
+			EDG_mission_BRI_1_17
+			EDG_mission_BRI_2_17
+			EDG_mission_BRI_3_17
+		}
+		provinces_to_highlight = {
+
+		}
+
+		trigger = {
+			army_size = 150
+			OR = {
+				army_tradition = 95
+				land_morale = 7
+			}
+			num_of_completed_idea_groups_mil = {
+				amount = 2
+			}
+		}
+
+		effect = {
+			set_country_flag = EDG_flavor_BRI_mission_10_enalbe_flag
+			country_event = { id = EDG_flavor_BRI_mission.10 }
+			custom_tooltip = " "
+			custom_tooltip = EDG_flavor_BRI_mission_10_enalbe_flag_tt
+		}
+	}
+
+	EDG_mission_BRI_2_19 = {
+		icon = mission_teutonic_riders
+		position = 19
+		required_missions = { EDG_mission_BRI_3_18 }
+		provinces_to_highlight = {
+			owner = {
+				NOT = {
+					tag = ROOT
+				}
+				army_size = ROOT
+				capital_scope = {
+					continent = europe
+				}
+			}
+		}
+
+		trigger = {
+			OR = {
+				army_size = 200
+				army_size_percentage = 0.9
+			}
+			custom_trigger_tooltip = {
+				tooltip = EDG_mission_BRI_2_19_tt
+				all_country = {
+					OR = {
+						NOT = { capital_scope = { continent = europe } }
+						NOT = { army_size = ROOT }
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = EDG_mission_BRI_2_19_modifier
+				duration = -1
+			}
+		}
+	}
+
+	EDG_mission_BRI_2_20 = {
+		icon = sway_cologne
+		position = 20
+		required_missions = {
+			EDG_mission_BRI_3_19
+			EDG_mission_BRI_2_19
+			EDG_mission_BRI_1_19
+		}
+		provinces_to_highlight = {
+			has_discovered = ROOT
+			NOT = {
+				region = france_region
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 150
+				NOT = { region = france_region }
+			}
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 30
+				has_fort_building_trigger = yes
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = EDG_mission_BRI_2_20_modifier
+				duration = -1
+			}
+		}
+	}
+
+	EDG_mission_BRI_2_21 = {
+		icon = mission_high_income
+		position = 21
+		provinces_to_highlight = {
+			province_id = 170
+		}
+
+		trigger = {
+			170 = {
+				development = 20
+				has_production_building_trigger = yes
+			}
+		}
+
+		effect = {
+			170 = {
+				upgrade_production_building = yes
+				add_province_modifier = {
+					name = EDG_mission_BRI_2_21_province_modifier
+					duration = -1
+				}
+			}
+		}
+	}
+
+	EDG_mission_BRI_2_22 = {
+		icon = mission_bridge_the_heresy
+		position = 22
+		required_missions = {
+			EDG_mission_BRI_1_21
+			EDG_mission_BRI_2_21
+			EDG_mission_BRI_3_21
+		}
+		provinces_to_highlight = {
+			area = brittany_area
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { development = 15 }
+				NOT = {
+					OR = {
+						has_building = workshop
+						has_building = counting_house
+					}
+				}
+				NOT = {
+					OR = {
+						has_building = mills
+						has_building = farm_estate
+						has_building = tradecompany
+						has_building = plantations
+						has_building = textile
+						has_building = weapons
+						has_building = wharf
+						has_building = furnace
+					}
+				}
+			}
+		}
+
+		trigger = {
+			brittany_area = {
+				type = all
+				owned_by = ROOT
+				culture = ROOT
+				development = 20
+				has_production_building_trigger = yes
+				OR = {
+					has_building = mills
+					has_building = farm_estate
+					has_building = tradecompany
+					has_building = plantations
+					has_building = textile
+					has_building = weapons
+					has_building = wharf
+					has_building = furnace
+				}
+			}
+			num_of_estate_privileges = { estate = estate_burghers value = 6 }
+			estate_loyalty = {
+				estate = estate_burghers
+				loyalty = 60
+			}
+		}
+
+		effect = {
+			set_country_flag = EDG_BRI_procuratorate_holy_order_enable_flag
+			custom_tooltip = EDG_BRI_procuratorate_holy_order_enable_flag_tt
+
+			custom_tooltip = EDG_SPACE_TT
+			brittany_area = {
+				upgrade_production_building = yes
+				add_province_modifier = {
+					name = EDG_mission_BRI_2_22_province_modifier
+					duration = -1
+				}
+			}
+		}
+	}
+
+	EDG_mission_BRI_2_23 = {
+		icon = mission_war_chest
+		position = 23
+		provinces_to_highlight = {
+
+		}
+
+		trigger = {
+			stability = 1
+			treasury = 1000
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = EDG_mission_BRI_2_23_modifier
+				duration = 3650
+			}
+		}
+	}
+
+	EDG_mission_BRI_2_24 = {
+		icon = ned_cloth_trading
+		position = 24
+		required_missions = {
+			EDG_mission_BRI_1_23
+			EDG_mission_BRI_2_23
+			EDG_mission_BRI_3_23
+		}
+		provinces_to_highlight = {
+			trade_goods = cloth
+			has_discovered = ROOT
+			OR = {
+				NOT = { development = 15 }
+				NOT = { owned_by = ROOT }
+			}
+		}
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 10
+				development = 15
+				trade_goods = cloth
+			}
+		}
+
+		effect = {
+			custom_tooltip = EDG_mission_BRI_2_24_tt
+			tooltip = {
+				add_province_modifier = {
+					name = EDG_flavor_BRI_mission_12_a_province_modifier
+					duration = 7300
+				}
+			}
+			every_country = {
+				limit = {
+					OR = {
+						has_opinion = {
+							who = ROOT
+							value = 100
+						}
+						alliance_with = ROOT
+						is_subject_of = ROOT
+					}
+					capital_scope = { region = low_countries_region }
+				}
+				country_event = { id = EDG_flavor_BRI_mission.11 }
+			}
+
+			custom_tooltip = EDG_SPACE_TT
+			add_country_modifier = {
+				name = EDG_mission_BRI_2_24_modifier
+				duration = 7300
+			}
+		}
+	}
+
+	EDG_mission_BRI_2_25 = {
+		icon = found_batavia
+		position = 25
+		required_missions = { EDG_mission_BRI_2_24 }
+		provinces_to_highlight = {
+			region = france_region
+			NOT = {
+				OR = {
+					has_building = mills
+					has_building = farm_estate
+					has_building = tradecompany
+					has_building = plantations
+					has_building = textile
+					has_building = weapons
+					has_building = wharf
+					has_building = furnace
+				}
+			}
+		}
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 50
+				region = france_region
+				OR = {
+					has_building = mills
+					has_building = farm_estate
+					has_building = tradecompany
+					has_building = plantations
+					has_building = textile
+					has_building = weapons
+					has_building = wharf
+					has_building = furnace
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = EDG_mission_BRI_2_25_tt
+			tooltip = {
+				add_province_modifier = {
+					name = EDG_mission_BRI_2_25_province_modifier
+					duration = -1
+				}
+			}
+			hidden_effect = {
+				random_owned_province = { limit = { region = france_region } add_base_production = 2 }
+				random_owned_province = { limit = { region = france_region } add_base_production = 2 }
+				random_owned_province = { limit = { region = france_region } add_base_production = 2 }
+				random_owned_province = { limit = { region = france_region } add_base_production = 2 }
+				random_owned_province = { limit = { region = france_region } add_base_production = 2 }
+				random_owned_province = { limit = { region = france_region } add_base_production = 2 }
+				random_owned_province = { limit = { region = france_region } add_base_production = 2 }
+				random_owned_province = { limit = { region = france_region } add_base_production = 2 }
+				random_owned_province = { limit = { region = france_region } add_base_production = 2 }
+				random_owned_province = { limit = { region = france_region } add_base_production = 2 }
+				every_owned_province = {
+					limit = {
+						region = france_region
+						OR = {
+							has_building = mills
+							has_building = farm_estate
+							has_building = tradecompany
+							has_building = plantations
+							has_building = textile
+							has_building = weapons
+							has_building = wharf
+							has_building = furnace
+						}
+					}
+					add_province_modifier = {
+						name = EDG_mission_BRI_2_25_province_modifier
+						duration = -1
+					}
+				}
+			}
+		}
+	}
+}
+EDG_mission_BRI_slot_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+		OR = {
+			tag = BRI
+			AND = {
+				tag = FR2
+				was_tag = BRI
+			}
+			AND = {
+				tag = FR3
+				was_tag = BRI
+			}
+		}
+	}
+
+	EDG_mission_BRI_3_2 = {
+		icon = mission_religious
+		position = 2
+		required_missions = {
+			EDG_mission_BRI_2_1
+			EDG_mission_BRI_4_1
+		}
+		provinces_to_highlight = {
+			owner = {
+				alliance_with = ROOT
+				NOT = {
+					has_opinion = {
+						who = ROOT
+						value = 125
+					}
+				}
+			}
+		}
+
+		trigger = {
+			OR = {
+				owns = 183
+				183 = {
+					owner = {
+						ROOT = {
+							war_score_against = {
+								who = PREV
+								value = 90
+							}
+						}
+					}
+				}
+				any_ally = {
+					has_opinion = {
+						who = ROOT
+						value = 125
+					}
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = EDG_mission_BRI_3_2_tt
+			every_country = {
+				limit = {
+					alliance_with = ROOT
+				}
+				hidden_effect = {
+					add_trust = {
+						who = ROOT
+						value = 20
+						mutual = yes
+					}
+					add_favors = {
+						who = ROOT
+						amount = 20
+					}
+					ROOT = {
+						add_favors = {
+							who = PREV
+							amount = 20
+						}
+					}
+				}
+			}
+
+			custom_tooltip = EDG_SPACE_TT
+			add_country_modifier = {
+				name = EDG_mission_BRI_3_2_modifier
+				duration = 7300
+			}
+		}
+	}
+
+	EDG_mission_BRI_3_4 = {
+		icon = secure_our_rule
+		position = 4
+		required_missions = { EDG_mission_BRI_3_2 }
+		provinces_to_highlight = {
+			province_id = 183
+		}
+
+		trigger = {
+			OR = {
+				owns = 183
+				183 = {
+					owner = {
+						ROOT = {
+							war_score_against = {
+								who = PREV
+								value = 90
+							}
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			country_event = { id = EDG_flavor_BRI_mission.2 }
+			custom_tooltip = " "
+			france_region = {
+				limit = { NOT = { is_core = ROOT }  NOT = { country_or_non_sovereign_subject_holds = ROOT } }
+				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
+			complete_mission = EDG_mission_BRI_4_2
+			complete_mission = EDG_mission_BRI_4_3
+			complete_mission = EDG_mission_BRI_5_2
+			complete_mission = EDG_mission_BRI_5_3
+			complete_mission = EDG_mission_BRI_4_4
+			custom_tooltip = " "
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_BRI_french_tt_yes
+				first_limit = "culture_group = french "
+				first_effect = "
+				if = {
+					limit = {
+						NOT = {
+							has_global_flag = DD_FRA_untie_war_flag
+						}
+					}
+					custom_tooltip = DD_FRA_2a_tt
+					set_global_flag = DD_FRA_untie_war_flag
+				}
+				else = {
+					change_ruler_stat = {
+						type = adm
+						amount = 1
+					}
+				}
+				"
+			}
+		}
+	}
+
+	EDG_mission_BRI_3_5 = {
+		icon = mission_empire
+		position = 5
+		required_missions = {
+			EDG_mission_BRI_3_4
+			EDG_mission_BRI_4_4
+			EDG_mission_BRI_1_4
+			EDG_mission_BRI_2_4
+		}
+		provinces_to_highlight = {
+			owned_by = ROOT
+			culture_group = french
+			NOT = { culture = ROOT }
+		}
+
+		trigger = {
+			NOT = { exists = FR2 }
+			NOT = { exists = FR3 }
+			has_regency = no
+			stability = 1
+			is_at_war = no
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 40
+				region = france_region
+			}
+		}
+
+		effect = {
+			#country_event = { id = EDG_flavor_BRI_mission.2 }
+
+
+			custom_tooltip = EDG_SPACE_TT
+			set_country_flag = EDG_BRI_change_subject_culture_dip_action_enable_flag
+			custom_tooltip = EDG_BRI_change_subject_culture_dip_action_enable_flag_tt
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_BRI_french_tt_yes
+				first_limit = "culture_group = french "
+				first_effect = "
+					change_tag = FR2
+					override_country_name = BRETAGNE
+					if = {
+						limit = {
+							has_custom_ideas = no
+						}
+						country_event = {
+							id = ideagroups.1
+						}				#Swap Ideas
+					}
+				"
+			}
+			custom_tooltip = EDG_SPACE_TT
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_BRI_gaelic_tt_yes
+				first_limit = "culture_group = gaelic "
+				first_effect = "
+					change_tag = FR3
+					if = {
+						limit = {
+							has_custom_ideas = no
+						}
+						country_event = {
+							id = ideagroups.1
+						}				#Swap Ideas
+					}
+					country_event = { id = EDG_flavor_BRI_mission.47 }
+
+				"
+			}
+
+			hidden_effect = {
+				complete_mission = EDG_mission_BRI_3_5
+			}
+
+		}
+	}
+
+	EDG_mission_BRI_3_6 = {
+		icon = mission_build_up_to_force_limit
+		position = 6
+		required_missions = { EDG_mission_BRI_3_5 }
+		provinces_to_highlight = {
+			OR = {
+				area = lorraine_area
+				area = wallonia_area
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			lorraine_area = { type = all country_or_non_sovereign_subject_holds = ROOT }
+			wallonia_area = { type = all country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		effect = {
+			country_event = { id = EDG_flavor_BRI_mission.3 }
+			custom_tooltip = EDG_SPACE_TT
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_BRI_french_tt_yes
+				first_limit = "culture_group = french "
+				first_effect = "
+					add_country_modifier = {
+						name = EDG_mission_BRI_3_6_modifier_a
+						duration = 7300
+					}
+				"
+			}
+
+			custom_tooltip = EDG_SPACE_TT
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_BRI_gaelic_tt_yes
+				first_limit = "culture_group = gaelic "
+				first_effect = "
+					add_country_modifier = {
+						name = EDG_mission_BRI_3_6_modifier_b
+						duration = 7300
+					}
+				"
+			}
+		}
+	}
+
+	EDG_mission_BRI_3_8 = {
+		icon = mission_plc_golden_liberty
+		position = 8
+		required_missions = {
+			EDG_mission_BRI_3_6
+			EDG_mission_BRI_2_7
+			EDG_mission_BRI_4_7
+		}
+		provinces_to_highlight = {
+			region = france_region
+			local_autonomy_above_min = 5
+		}
+
+		trigger = {
+			france_region = {
+				type = all
+				owned_by = ROOT
+				NOT = {
+					local_autonomy_above_min = 5
+				}
+			}
+		}
+
+		effect = {
+			british_isles_region = {
+				limit = { NOT = { is_core = ROOT }  NOT = { country_or_non_sovereign_subject_holds = ROOT } }
+				add_permanent_claim = ROOT
+			}
+			iberia_region = {
+				limit = { NOT = { is_core = ROOT }  NOT = { country_or_non_sovereign_subject_holds = ROOT } }
+				add_permanent_claim = ROOT
+			}
+
+			custom_tooltip = EDG_SPACE_TT
+			set_country_flag = EDG_MISSION_BRI_France_development_flag
+			custom_tooltip = EDG_MISSION_BRI_France_development_flag_tt
+
+			custom_tooltip = EDG_SPACE_TT
+			add_country_modifier = {
+				name = EDG_mission_BRI_3_8_modifier
+				duration = 7300
+			}
+
+
+			if = {
+				limit = { has_reform = EDG_French_feudal_NEW_system }
+				custom_tooltip = EDG_SPACE_TT
+				add_government_reform = EDG_French_hierarchical_new_monarchy
+			}
+		}
+	}
+
+	EDG_mission_BRI_3_9 = {
+		icon = mission_fekete_sereg
+		position = 9
+		required_missions = { EDG_mission_BRI_3_8 }
+		provinces_to_highlight = {
+			OR = {
+				area = aragon_area
+				area = basque_country
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 7
+				OR = {
+					area = aragon_area
+					area = basque_country
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = EDG_on_general_recruited_provide_1_army_tradition_flag_tt
+			set_country_flag = EDG_on_general_recruited_provide_1_army_tradition_flag
+
+
+
+			custom_tooltip = EDG_SPACE_TT
+			aragon_area = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				add_province_modifier = {
+					name = EDG_mission_BRI_3_9_province_modifier
+					duration = 9125
+				}
+			}
+			basque_country = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				add_province_modifier = {
+					name = EDG_mission_BRI_3_9_province_modifier
+					duration = 9125
+				}
+			}
+			custom_tooltip = EDG_mission_BRI_3_9_tt_2
+			hidden_effect = {
+				every_province = {
+					limit = {
+						country_or_non_sovereign_subject_holds = ROOT
+						OR = {
+							area = aragon_area
+							area = basque_country
+						}
+					}
+					if = {
+						limit = {
+							has_fort_building_trigger = yes
+						}
+						upgrade_fort_building = yes
+					}
+				}
+			}
+		}
+	}
+
+	EDG_mission_BRI_3_10 = {
+		icon = develop_our_capital
+		position = 10
+		required_missions = { EDG_mission_BRI_3_9 }
+		provinces_to_highlight = {
+			area = beieras_area
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			beieras_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			231 = {
+				add_trade_modifier = {
+					who = ROOT
+					duration = 9125
+					power = 50
+					key = EDG_mission_BRI_3_10_STRONG_MERCHANTS
+				}
+				add_province_modifier = {
+					name = EDG_mission_BRI_3_10_province_modifier
+					duration = -1
+				}
+			}
+
+			custom_tooltip = EDG_SPACE_TT
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_mission_BRI_3_10_a_tt_yes
+				first_limit = "
+					231 = {
+						is_strongest_trade_power = ROOT
+					}
+				"
+				first_effect = "
+					add_years_of_income = 1.0
+				"
+			}
+		}
+	}
+
+	EDG_mission_BRI_3_12 = {
+		icon = mission_rb_conquer_the_highlands
+		position = 12
+		required_missions = {
+			EDG_mission_BRI_2_11
+			EDG_mission_BRI_4_11
+		}
+		provinces_to_highlight = {
+			OR = {
+				region = france_region
+				region = british_isles_region
+				region = iberia_region
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			france_region = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			british_isles_region = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			iberia_region = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			OR = {
+				army_size = emperor
+				NOT = { hre_size = 1 }
+			}
+		}
+
+		effect = {
+			tooltip = {
+				country_event = { id = EDG_flavor_BRI_mission.16 }
+			}
+
+			custom_tooltip = EDG_SPACE_TT
+			custom_tooltip = cb_EDG_FRA_Natural_boundaries_conquer_war_enable_flag_tt
+			set_country_flag = cb_EDG_FRA_Natural_boundaries_conquer_war_enable_flag
+
+			custom_tooltip = EDG_SPACE_TT
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_BRI_french_tt_yes
+				first_limit = "culture_group = french "
+				first_effect = "
+					add_country_modifier = {
+						name = EDG_mission_BRI_3_12_modifier_a
+						duration = 9125
+					}
+				"
+			}
+
+			custom_tooltip = EDG_SPACE_TT
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_BRI_gaelic_tt_yes
+				first_limit = "culture_group = gaelic "
+				first_effect = "
+					add_country_modifier = {
+						name = EDG_mission_BRI_3_12_modifier_b
+						duration = 9125
+					}
+				"
+			}
+
+			hidden_effect = {
+				country_event = { id = EDG_flavor_BRI_mission.16 }
+			}
+
+		}
+	}
+
+	EDG_mission_BRI_3_13 = {
+		icon = unite_the_two_sicilies
+		position = 13
+		required_missions = { EDG_mission_BRI_3_12 }
+		provinces_to_highlight = {
+			OR = {
+				area = flanders_area
+				area = wallonia_area
+				area = brabant_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 8
+				OR = {
+					area = flanders_area
+					area = wallonia_area
+					area = brabant_area
+				}
+			}
+		}
+
+		effect = {
+			low_countries_region = {
+				limit = { NOT = { is_core = ROOT }  NOT = { country_or_non_sovereign_subject_holds = ROOT } }
+				add_permanent_claim = ROOT
+			}
+
+			if = {
+				limit = {
+					has_dlc = "Domination"
+				}
+				custom_tooltip = HAB_UNLOCK_COUNCIL_OF_MECHELEN
+				set_country_flag = council_of_mechelen_flag
+			}
+			else = {
+				change_dip = 2
+				add_dip_power = 100
+			}
+
+		}
+	}
+
+	EDG_mission_BRI_3_14 = {
+		icon = mission_advance_to_the_dnieper
+		position = 14
+		required_missions = { EDG_mission_BRI_3_13 }
+		provinces_to_highlight = {
+			OR = {
+				region = low_countries_region
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			low_countries_region = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			custom_tooltip = mam_indebted_privilege_no_merc_loss_tt
+			set_country_flag = no_mercantilism_loss_estate_privilege_flag
+
+			custom_tooltip = EDG_SPACE_TT
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_BRI_french_tt_yes
+				first_limit = "culture_group = french "
+				first_effect = "
+				add_years_of_income = 2
+				add_country_modifier = {
+					name = EDG_mission_BRI_3_14_modifier
+					duration = -1
+				}
+				"
+			}
+
+			custom_tooltip = EDG_SPACE_TT
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_BRI_gaelic_tt_yes
+				first_limit = "culture_group = gaelic "
+				first_effect = "
+				custom_tooltip = EDG_mission_BRI_3_14_tt
+				set_country_flag = DD_BRI_integrate_lowland
+				"
+			}
+		}
+	}
+
+	EDG_mission_BRI_3_15 = {
+		icon = mission_restore_faith_in_the_throne
+		position = 15
+		required_missions = {
+			EDG_mission_BRI_5_14
+			EDG_mission_BRI_4_14
+			EDG_mission_BRI_3_14
+			EDG_mission_BRI_2_14
+			EDG_mission_BRI_1_14
+		}
+		provinces_to_highlight = {
+			OR = {
+				region = north_german_region
+				region = south_german_region
+				region = italy_region
+				region = low_countries_region
+				region = maghreb_region
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			north_german_region = { type = all country_or_non_sovereign_subject_holds = ROOT }
+			south_german_region = { type = all country_or_non_sovereign_subject_holds = ROOT }
+			italy_region = { type = all country_or_non_sovereign_subject_holds = ROOT }
+			low_countries_region = { type = all country_or_non_sovereign_subject_holds = ROOT }
+			maghreb_region = { type = all country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		effect = {
+			country_event = { id = EDG_flavor_BRI_mission.24 }
+
+			custom_tooltip = EDG_SPACE_TT
+			add_ruler_personality = legendary_conqueror_personality
+
+			custom_tooltip = EDG_SPACE_TT
+			custom_tooltip = fra_5_gov_cap_adm_adv_tt
+			set_country_flag = 5_gov_cap_bonus_flag
+		}
+	}
+
+	EDG_mission_BRI_3_16 = {
+		icon = mission_guns_of_urban
+		position = 16
+		provinces_to_highlight = {
+
+		}
+
+		trigger = {
+			army_size = 20
+			OR = {
+				num_of_artillery = 3
+				has_country_modifier = EDG_flavor_BRI_mission_13_a_modifier
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = EDG_mission_BRI_3_16_modifier
+				duration = 9125
+			}
+			custom_tooltip = EDG_SPACE_TT
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_mission_BRI_3_16_tt_yes
+				first_limit = "has_country_modifier = EDG_flavor_BRI_mission_13_a_modifier"
+				first_effect = "
+					if = {
+						limit = { NOT = { mil_tech = 7 } }
+						capital_scope = {
+							large_cast_bronze_mortar = ROOT
+							large_cast_bronze_mortar = ROOT
+							large_cast_bronze_mortar = ROOT
+							large_cast_bronze_mortar = ROOT
+						}
+					}
+					else = {
+						capital_scope = {
+							artillery = ROOT
+							artillery = ROOT
+							artillery = ROOT
+							artillery = ROOT
+						}
+					}
+				"
+			}
+
+		}
+	}
+
+	EDG_mission_BRI_3_17 = {
+		icon = mission_plc_lifetime_of_war
+		position = 17
+		required_missions = { EDG_mission_BRI_3_16 }
+		provinces_to_highlight = {
+
+		}
+
+		trigger = {
+			army_size = 50
+			army_professionalism = 0.1
+			army_organiser = 3
+		}
+
+		effect = {
+
+
+			custom_tooltip = EDG_SPACE_TT
+			add_country_modifier = {
+				name = EDG_mission_BRI_3_17_modifier
+				duration = 7300
+			}
+
+		}
+	}
+
+	EDG_mission_BRI_3_18 = {
+		icon = support_american_independence
+		position = 18
+		required_missions = { EDG_mission_BRI_3_17 }
+		provinces_to_highlight = {
+			province_id = 4384
+		}
+
+		trigger = {
+			army_professionalism = 0.2
+			if = {
+				limit = {
+					has_estate = estate_edg_nouvelle
+				}
+				num_of_estate_privileges = { estate = estate_edg_nouvelle value = 4 }
+				estate_loyalty = {
+					estate = estate_edg_nouvelle
+					loyalty = 60
+				}
+			}
+			else = {
+				num_of_estate_privileges = { estate = estate_nobles value = 4 }
+				estate_loyalty = {
+					estate = estate_nobles
+					loyalty = 60
+				}
+			}
+			4384 = {
+				base_manpower = 10
+				has_manpower_building_trigger = yes
+				has_forcelimit_building_trigger = yes
+			}
+		}
+
+		effect = {
+			set_country_flag = EDG_Transforming_into_EDG_EDG_BRI_march_action_enable_flag
+			custom_tooltip = EDG_Transforming_into_EDG_EDG_BRI_march_action_enable_flag_tt
+
+			custom_tooltip = EDG_SPACE_TT
+			add_country_modifier = {
+				name = EDG_mission_BRI_3_18_modifier
+				duration = -1
+			}
+		}
+	}
+
+	EDG_mission_BRI_3_19 = {
+		icon = mission_rb_conquer_the_highlands
+		position = 19
+		required_missions = { EDG_mission_BRI_3_18 }
+		provinces_to_highlight = {
+			owner = {
+				vassal_of = ROOT
+				NOT = {
+					is_subject_of_type = EDG_BRI_march
+				}
+			}
+		}
+
+		trigger = {
+			calc_true_if = {
+				amount = 5
+				all_subject_country = {
+					is_subject_of_type = EDG_BRI_march
+				}
+			}
+		}
+
+		effect = {
+			set_country_flag = EDG_mission_BRI_3_19_flag
+			custom_tooltip = EDG_mission_BRI_3_19_flag_tt
+			tooltip = {
+				add_country_modifier = {
+					name = EDG_mission_BRI_3_19_modifier
+					duration = -1
+				}
+			}
+		}
+	}
+
+	EDG_mission_BRI_3_21 = {
+		icon = mission_the_sudebnik
+		position = 21
+		provinces_to_highlight = {
+
+		}
+
+		trigger = {
+			num_of_estate_privileges = { estate = estate_burghers value = 4 }
+			estate_loyalty = {
+				estate = estate_burghers
+				loyalty = 50
+			}
+		}
+
+		effect = {
+			capital_scope = {
+				custom_tooltip = EDG_building_give_marketplace_or_upgrate_effect_tt
+				hidden_effect = {
+					if = {
+						limit = {
+							NOT = { has_building = marketplace }
+						}
+						add_building = marketplace
+					}
+					else_if = {
+						limit = {
+							has_building = marketplace
+						}
+						remove_building = marketplace
+						add_building = trade_depot
+					}
+					else_if = {
+						limit = {
+							has_building = trade_depot
+						}
+						remove_building = trade_depot
+						add_building = stock_exchange
+					}
+					else = {
+						add_base_production = 2
+					}
+				}
+			}
+
+			custom_tooltip = EDG_SPACE_TT
+			add_country_modifier = {
+				name = EDG_mission_BRI_3_21_modifier
+				duration = 9125
+			}
+		}
+	}
+
+	EDG_mission_BRI_3_23 = {
+		icon = mission_che_the_council_house
+		position = 23
+		provinces_to_highlight = {
+			OR = {
+				trade_goods = livestock
+				trade_goods = grain
+			}
+			NOT = { num_of_times_improved = 2 }
+			NOT = { development = 15 }
+			owned_by = ROOT
+		}
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 15
+				OR = {
+					trade_goods = livestock
+					trade_goods = grain
+				}
+				OR = {
+					num_of_times_improved = 2
+					development = 15
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = EDG_mission_BRI_3_23_tt
+			tooltip = {
+				add_province_modifier = {
+					name = EDG_mission_BRI_3_23_province_modifier
+					duration = -1
+				}
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						OR = {
+							trade_goods = livestock
+							trade_goods = grain
+						}
+						OR = {
+							num_of_times_improved = 2
+							development = 15
+						}
+					}
+					add_base_production = 1
+					add_province_modifier = {
+						name = EDG_mission_BRI_3_23_province_modifier
+						duration = -1
+					}
+				}
+			}
+		}
+	}
+
+	EDG_mission_BRI_3_25 = {
+		icon = mission_rb_central_belt_coal_mining
+		position = 25
+		required_missions = {
+			EDG_mission_BRI_2_24
+			EDG_mission_BRI_4_24
+		}
+		provinces_to_highlight = {
+
+		}
+
+		trigger = {
+			OR = {
+				if = {
+					limit = { has_dlc = "Rule Britannia" }
+					num_of_owned_provinces_with = {
+						has_building = furnace
+						value = 5
+					}
+				}
+				else = {
+					num_of_owned_provinces_with = {
+						has_building = counting_house
+						value = 30
+					}
+				}
+			}
+			OR = {
+				in_golden_age = yes
+				is_hegemon_of_type = economic_hegemon
+				monthly_income = 1000
+			}
+		}
+
+		effect = {
+			add_years_of_income = 0.5
+
+			custom_tooltip = EDG_SPACE_TT
+			custom_tooltip = fra_canal_midi_tt
+			tooltip = {
+				add_province_modifier = {
+					name = fra_canal_royal_en_languedoc_modifier
+					duration = -1
+				}
+			}
+
+			hidden_effect = {
+				if = {
+					limit = {
+						2753 = {
+							country_or_non_sovereign_subject_holds = ROOT
+							development = 40
+						}
+						196 = {
+							country_or_non_sovereign_subject_holds = ROOT
+							development = 40
+						}
+						175 = {
+							country_or_non_sovereign_subject_holds = ROOT
+							development = 40
+						}
+						174 = {
+							country_or_non_sovereign_subject_holds = ROOT
+							development = 40
+						}
+					}
+					2753 = {
+						add_province_modifier = {
+							name = fra_canal_royal_en_languedoc_modifier
+							duration = -1
+						}
+					}
+					196 = {
+						add_province_modifier = {
+							name = fra_canal_royal_en_languedoc_modifier
+							duration = -1
+						}
+					}
+					175 = {
+						add_province_modifier = {
+							name = fra_canal_royal_en_languedoc_modifier
+							duration = -1
+						}
+					}
+					174 = {
+						add_province_modifier = {
+							name = fra_canal_royal_en_languedoc_modifier
+							duration = -1
+						}
+					}
+				}
+			}
+		}
+	}
+}
+EDG_mission_BRI_slot_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+		OR = {
+			tag = BRI
+			AND = {
+				tag = FR2
+				was_tag = BRI
+			}
+			AND = {
+				tag = FR3
+				was_tag = BRI
+			}
+		}
+	}
+
+	EDG_mission_BRI_4_1 = {
+		icon = Control_Junkers
+		position = 1
+		provinces_to_highlight = {
+			owned_by = FRA
+		}
+
+		trigger = {
+			OR = {
+				is_subject = no
+				overlord = {
+					has_opinion_modifier = {
+						who = ROOT
+						modifier = improved_relation
+					}
+				}
+			}
+		}
+
+		effect = {
+			country_event = {
+				id = EDG_flavor_BRI_mission.1
+			}
+		}
+	}
+
+	EDG_mission_BRI_4_2 = {
+		icon = fra_appease_the_princes
+		position = 2
+		required_missions = { EDG_mission_BRI_4_1 }
+		provinces_to_highlight = {
+			region = france_region
+			NOT = {
+				owned_by = ROOT
+			}
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = EDG_mission_BRI_4_2_ttt
+				has_global_flag = DD_FRA_pari_night_flag
+			}
+			if = {
+				limit = {
+					ai = no
+					has_global_flag = DD_FRA_form_public_union_flag
+				}
+				OR = {
+					france_region = {
+						is_claim = ROOT
+					}
+					event_target:fra_public_union_leader = {
+						OR = {
+							has_opinion = {
+								who = ROOT
+								value = 100
+							}
+							alliance_with = ROOT
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					183 = {
+						owner = {
+							has_country_flag = DD_FRA_bro_path_flag
+						}
+					}
+				}
+				OR = {
+					183 = {
+						owner = {
+							has_opinion = {
+								who = ROOT
+								value = 100
+							}
+						}
+					}
+					france_region = {
+						is_claim = ROOT
+					}
+				}
+			}
+			else = {
+				france_region = {
+					is_claim = ROOT
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					183 = {
+						owner = {
+							has_country_flag = DD_FRA_mil_path_flag
+						}
+					}
+				}
+				add_country_modifier = {
+					name = EDG_mission_BRI_4_2_modifier
+					duration = 3650
+				}
+			}
+
+			DD_create_general_20 = yes
+			custom_tooltip = EDG_SPACE_TT
+			normandy_area = {
+				add_permanent_claim = ROOT
+			}
+			poitou_area = {
+				add_permanent_claim = ROOT
+			}
+			ile_de_france_area = {
+				add_permanent_claim = ROOT
+			}
+			picardy_area = {
+				add_permanent_claim = ROOT
+			}
+			orleans_area = {
+				add_permanent_claim = ROOT
+			}
+			champagne_area = {
+				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
+			if = {
+				limit = {
+					ai = no
+					has_global_flag = DD_FRA_form_public_union_flag
+					NOT = {
+						has_global_flag = DD_DD_FRA_win_win_public_war_flag
+					}
+				}
+				if = {
+					limit = {
+						event_target:fra_public_union_leader = {
+							OR = {
+								has_opinion = {
+									who = ROOT
+									value = 100
+								}
+								alliance_with = ROOT
+							}
+						}
+					}
+					TT_NYDD_complete_by_dip_tt_yes = yes
+					set_country_flag = DD_FRA_part_of_public_union_flag
+					custom_tooltip = EDG_BRI_in_gongyitongmeng_decision_enable_tt
+					set_country_flag = EDG_BRI_in_gongyitongmeng_decision_enable_flag
+					set_country_flag = EDG_BRI_in_gongyitongmeng_flag
+				}
+				else = {
+					TT_NYDD_complete_by_dip_tt_no = yes
+					set_country_flag = DD_FRA_part_of_public_union_flag
+					custom_tooltip = EDG_mission_BRI_4_2_tt2
+				}
+			}
+			if = {
+				limit = {
+					183 = {
+						owner = {
+							has_country_flag = DD_FRA_bro_path_flag
+						}
+					}
+				}
+				if = {
+					limit = {
+						183 = {
+							owner = {
+								has_opinion = {
+									who = ROOT
+									value = 100
+								}
+								has_country_flag = DD_FRA_bro_path_flag
+							}
+						}
+					}
+					TT_NYDD_complete_by_dip_tt_yes = yes
+					183 = {
+						owner = {
+							country_event = {
+								id = EDG_flavor_BRI_mission.5
+							}
+						}
+					}
+				}
+				else = {
+					TT_NYDD_complete_by_dip_tt_no = yes
+					tooltip = {
+						183 = {
+							owner = {
+								country_event = {
+									id = EDG_flavor_BRI_mission.5
+								}
+							}
+						}
+					}
+				}
+				custom_tooltip = if_they_accept
+				tooltip = {
+					183 = {
+						owner = {
+							create_subject = {
+								subject_type = appanage
+								subject = ROOT
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	EDG_mission_BRI_4_3 = {
+		icon = contracts_of_correspondence
+		position = 3
+		required_missions = { EDG_mission_BRI_4_2 }
+		provinces_to_highlight = {
+
+		}
+
+		trigger = {
+			num_of_allies = 2
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = EDG_mission_BRI_4_3_modifier_DD
+				duration = 9125
+			}
+			change_ruler_stat = {
+				type = dip
+				amount = 1
+			}
+		}
+	}
+
+	EDG_mission_BRI_4_4 = {
+		icon = mission_have_two_subjects
+		position = 4
+		required_missions = {
+			EDG_mission_BRI_4_3
+			EDG_mission_BRI_5_3
+		}
+		provinces_to_highlight = {
+
+		}
+
+		trigger = {
+			OR = {
+				owns = 183
+				183 = {
+					owner = {
+						ROOT = {
+							war_score_against = {
+								who = PREV
+								value = 90
+							}
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			country_event = { id = EDG_flavor_BRI_mission.2 }
+			custom_tooltip = " "
+			france_region = {
+				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
+			complete_mission = EDG_mission_BRI_3_2
+			complete_mission = EDG_mission_BRI_3_4
+			custom_tooltip = " "
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_BRI_french_tt_yes
+				first_limit = "culture_group = french "
+				first_effect = "
+				if = {
+					limit = {
+						NOT = {
+							has_global_flag = DD_FRA_untie_war_flag
+						}
+					}
+					custom_tooltip = DD_FRA_2a_tt
+					set_global_flag = DD_FRA_untie_war_flag
+				}
+				else = {
+					change_ruler_stat = {
+						type = adm
+						amount = 1
+					}
+				}
+				"
+			}
+		}
+	}
+
+	EDG_mission_BRI_4_6 = {
+		icon = mission_teutonic_lancer
+		position = 6
+		required_missions = { EDG_mission_BRI_3_5 }
+		provinces_to_highlight = {
+			area = provence_area
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			provence_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			#DD适配点
+			country_event = { id = EDG_flavor_BRI_mission.18 }
+			custom_tooltip = EDG_SPACE_TT
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_BRI_french_tt_yes
+				first_limit = "culture_group = french "
+				first_effect = "
+					add_country_modifier = {
+						name = EDG_mission_BRI_4_6_modifier_a
+						duration = 3650
+					}
+				"
+			}
+
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_BRI_gaelic_tt_yes
+				first_limit = "culture_group = gaelic "
+				first_effect = "
+					add_country_modifier = {
+						name = EDG_mission_BRI_4_6_modifier_b
+						duration = 3650
+					}
+				"
+			}
+		}
+	}
+
+	EDG_mission_BRI_4_7 = {
+		icon = mission_rb_control_state_religion
+		position = 7
+		required_missions = {
+			EDG_mission_BRI_5_6
+			EDG_mission_BRI_4_6
+		}
+		provinces_to_highlight = {
+			region = france_region
+			NOT = { religion = ROOT }
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			france_region = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			#DD适配点
+			#country_event = { id = EDG_flavorFRA_mission.25 }
+
+			custom_tooltip = on_province_religion_converted_provide_3_church_loyalty_flag_tt
+			set_country_flag = on_province_religion_converted_provide_3_church_loyalty_flag
+
+			set_country_flag = EDG_theologian_provide_1_tolerance_own_flag
+			custom_tooltip = EDG_theologian_provide_1_tolerance_own_flag_tt
+		}
+	}
+
+	EDG_mission_BRI_4_9 = {
+		icon = mission_break_sicily
+		position = 9
+		required_missions = { EDG_mission_BRI_3_8 }
+		provinces_to_highlight = {
+			area = castille_area
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			castille_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			castille_area = {
+				add_base_tax = 1
+				add_base_manpower = 1
+			}
+
+			custom_tooltip = EDG_SPACE_TT
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_BRI_gaelic_tt_yes
+				first_limit = "culture_group = gaelic "
+				first_effect = "
+					custom_tooltip = EDG_mission_BRI_4_9_tt2
+					set_country_flag = EDG_mission_BRI_4_9_tt2_flag
+				"
+			}
+		}
+	}
+
+	EDG_mission_BRI_4_10 = {
+		icon = mission_sovereign_principality
+		position = 10
+		required_missions = { EDG_mission_BRI_4_9 }
+		provinces_to_highlight = {
+			area = toledo_area
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			toledo_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			country_event = { id = EDG_flavor_BRI_mission.7 }
+
+
+			custom_tooltip = EDG_SPACE_TT
+			add_country_modifier = {
+				name = EDG_mission_BRI_4_10_modifier
+				duration = 7300
+			}
+		}
+	}
+
+	EDG_mission_BRI_4_11 = {
+		icon = mission_reclaim_andalucia
+		position = 11
+		required_missions = {
+			EDG_mission_BRI_5_10
+			EDG_mission_BRI_4_10
+			EDG_mission_BRI_3_10
+		}
+		provinces_to_highlight = {
+			region = iberia_region
+			OR = {
+				owner = { NOT = { religion = ROOT } }
+				AND = {
+					OR = {
+						area = lower_andalucia_area
+						area = upper_andalucia_area
+						area = extremadura_area
+					}
+					NOT = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+				}
+			}
+		}
+
+		trigger = {
+			iberia_region = {
+				type = all
+				owner = { religion = ROOT }
+			}
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 10
+				OR = {
+					area = lower_andalucia_area
+					area = upper_andalucia_area
+					area = extremadura_area
+				}
+			}
+		}
+
+		effect = {
+			country_event = { id = EDG_flavor_BRI_mission.22 }
+
+			custom_tooltip = EDG_SPACE_TT
+			iberia_region = {
+				limit = { NOT = { religion = ROOT } }
+				change_religion = ROOT
+			}
+
+			custom_tooltip = EDG_SPACE_TT
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_mission_BRI_4_11_a_tt_yes
+				first_limit = "religion = catholic"
+				first_effect = "
+					add_country_modifier = {
+						name = EDG_mission_BRI_4_11_modifier_a
+						duration = 3650
+					}
+				"
+			}
+
+			custom_tooltip = EDG_SPACE_TT
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_mission_BRI_4_11_b_tt_yes
+				first_limit = "NOT = { religion = catholic }"
+				first_effect = "
+					add_country_modifier = {
+						name = EDG_mission_BRI_4_11_modifier_b
+						duration = 3650
+					}
+				"
+			}
+		}
+	}
+
+	EDG_mission_BRI_4_13 = {
+		icon = control_the_vatican
+		position = 13
+		required_missions = { EDG_mission_BRI_3_12 }
+		provinces_to_highlight = {
+			OR = {
+				area = lombardy_area
+				area = piedmont_area
+				area = liguria_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 10
+				OR = {
+					area = lombardy_area
+					area = piedmont_area
+					area = liguria_area
+				}
+			}
+		}
+
+		effect = {
+			country_event = { id = EDG_flavor_BRI_mission.23 }
+
+			custom_tooltip = EDG_SPACE_TT
+			custom_tooltip = EDG_mission_BRI_4_13_tt
+			tooltip = {
+				add_province_modifier = {
+					name = EDG_mission_BRI_4_13_province_modifier
+					duration = -1
+				}
+			}
+			hidden_effect = {
+				every_province = {
+					limit = {
+						country_or_non_sovereign_subject_holds = ROOT
+						OR = {
+							area = lombardy_area
+							area = piedmont_area
+							area = liguria_area
+						}
+					}
+					add_province_modifier = {
+						name = EDG_mission_BRI_4_13_province_modifier
+						duration = -1
+					}
+				}
+
+			}
+		}
+	}
+
+	EDG_mission_BRI_4_14 = {
+		icon = seize_sardinia
+		position = 14
+		required_missions = { EDG_mission_BRI_4_13 }
+		provinces_to_highlight = {
+			OR = {
+				region = italy_region
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 30
+				region = italy_region
+			}
+		}
+
+		effect = {
+			italy_region = {
+				limit = { NOT = { is_core = ROOT }  NOT = { country_or_non_sovereign_subject_holds = ROOT } }
+				add_permanent_claim = ROOT
+			}
+			if = {
+				limit = { has_estate = estate_burghers }
+				set_country_flag = fra_enable_italian_bookkeeping_privilege_flag
+				if = {
+					limit = {
+						has_dlc = "Emperor"
+					}
+					custom_tooltip = fra_enable_italian_bookkeeping_privilege_tt
+				}
+				add_estate_loyalty = {
+					estate = estate_burghers
+					loyalty = 15
+				}
+			}
+			add_mercantilism = 3
+
+			custom_tooltip = EDG_SPACE_TT
+			country_event_with_insight = {
+				id = new_flavour_bur.5
+				insight_tooltip = INSIGHT_JUST_TOOLTIP
+				effect_tooltip = "
+				add_country_modifier = {
+					name = bur_prestigious_duchy_mod
+					duration = -1
+				}"
+			}
+		}
+	}
+
+	EDG_mission_BRI_4_17 = {
+		icon = mission_have_two_subjects
+		position = 17
+		required_missions = { EDG_mission_BRI_3_16 }
+		provinces_to_highlight = {
+			region = france_region
+			owned_by = ROOT
+			has_forcelimit_building_trigger = no
+		}
+
+		trigger = {
+			num_of_infantry = 100
+			army_reformer = 3
+			num_of_owned_provinces_with = {
+				value = 20
+				region = france_region
+				OR = {
+					has_building = regimental_camp
+					has_building = conscription_center
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = EDG_mission_BRI_4_17_modifier
+				duration = -1
+			}
+		}
+	}
+
+	EDG_mission_BRI_4_18 = {
+		icon = mission_assemble_an_army
+		position = 18
+		required_missions = {
+			EDG_mission_BRI_3_17
+			EDG_mission_BRI_4_17
+			EDG_mission_BRI_5_17
+		}
+		provinces_to_highlight = {
+			region = iberia_region
+			owned_by = ROOT
+			has_forcelimit_building_trigger = no
+		}
+
+		trigger = {
+			culture_group = french
+			NOT = { current_age = age_of_discovery }
+			num_of_owned_provinces_with = {
+				value = 20
+				region = iberia_region
+				OR = {
+					has_building = regimental_camp
+					has_building = conscription_center
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = EDG_mission_BRI_4_18_modifier
+				duration = -1
+			}
+			capital_scope = {
+				tercio_infantry = ROOT
+				tercio_infantry = ROOT
+				tercio_infantry = ROOT
+				tercio_infantry = ROOT
+				tercio_infantry = ROOT
+				tercio_infantry = ROOT
+				tercio_infantry = ROOT
+				tercio_infantry = ROOT
+				tercio_infantry = ROOT
+				tercio_infantry = ROOT
+			}
+
+		}
+	}
+
+	EDG_mission_BRI_4_19 = {
+		icon = mission_lead_the_hakkapeliitta
+		position = 19
+		required_missions = { EDG_mission_BRI_3_18 }
+		provinces_to_highlight = {
+
+		}
+
+		trigger = {
+			if = {
+				limit = {
+					has_estate = estate_edg_nouvelle
+				}
+				num_of_estate_privileges = { estate = estate_edg_nouvelle value = 4 }
+				estate_loyalty = {
+					estate = estate_edg_nouvelle
+					loyalty = 50
+				}
+			}
+			else = {
+				army_tradition = 75
+			}
+			num_of_estate_privileges = { estate = estate_nobles value = 4 }
+			estate_loyalty = {
+				estate = estate_nobles
+				loyalty = 50
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = EDG_mission_BRI_4_19_modifier
+				duration = -1
+			}
+		}
+	}
+
+	EDG_mission_BRI_4_20 = {
+		icon = professional_army
+		position = 20
+		required_missions = {
+			EDG_mission_BRI_5_19
+			EDG_mission_BRI_4_19
+			EDG_mission_BRI_3_19
+		}
+		provinces_to_highlight = {
+
+		}
+
+		trigger = {
+			army_professionalism = 0.6
+			army_tradition = 95
+		}
+
+		effect = {
+			set_country_flag = EDG_on_main_war_won_provide_25_mil_power_flag
+			custom_tooltip = EDG_on_main_war_won_provide_25_mil_power_flag_tt
+
+			custom_tooltip = EDG_SPACE_TT
+			change_ruler_stat = {
+				type = mil
+				amount = 2
+			}
+			change_heir_mil = 2
+			add_country_modifier = {
+				name = EDG_mission_BRI_4_20_modifier
+				duration = -1
+			}
+		}
+	}
+
+	EDG_mission_BRI_4_21 = {
+		icon = italian_riches
+		position = 21
+		provinces_to_highlight = {
+			OR = {
+				province_id = 169
+				province_id = 170
+				province_id = 171
+			}
+			NOT = {
+				OR = {
+					OR = {
+						has_building = temple
+						has_building = cathedral
+					}
+				}
+			}
+		}
+
+		trigger = {
+			169 = {
+				owned_by = ROOT
+				has_tax_building_trigger = yes
+			}
+			170 = {
+				owned_by = ROOT
+				has_tax_building_trigger = yes
+			}
+			171 = {
+				owned_by = ROOT
+				has_tax_building_trigger = yes
+			}
+			OR = {
+				theologian = 2
+				inquisitor = 2
+			}
+		}
+
+		effect = {
+			country_event = { id = EDG_flavor_BRI_mission.14 }
+
+			custom_tooltip = EDG_SPACE_TT
+			add_country_modifier = {
+				name = EDG_mission_BRI_4_21_modifier
+				duration = -1
+			}
+			169 = {
+				upgrade_tax_building = yes
+			}
+			170 = {
+				upgrade_tax_building = yes
+			}
+			171 = {
+				upgrade_tax_building = yes
+			}
+		}
+	}
+
+	EDG_mission_BRI_4_22 = {
+		icon = fra_develop_trade
+		position = 22
+		required_missions = {
+			EDG_mission_BRI_4_21
+			EDG_mission_BRI_5_21
+		}
+		provinces_to_highlight = {
+			owned_by = ROOT
+			NOT = { religion = ROOT }
+		}
+
+		trigger = {
+			religious_unity = 1
+			num_of_owned_provinces_with = {
+				value = 50
+				religion = ROOT
+			}
+		}
+
+		effect = {
+			custom_tooltip = EDG_mission_BRI_4_22_tt
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						OR = {
+							has_building = temple
+							has_building = cathedral
+						}
+					}
+					ROOT = {
+						add_adm_power = 10
+						add_prestige_or_monarch_power = {
+							amount = 2
+						}
+					}
+				}
+			}
+
+			custom_tooltip = EDG_SPACE_TT
+			remove_country_modifier = EDG_mission_BRI_4_21_modifier
+			add_country_modifier = {
+				name = EDG_mission_BRI_4_22_modifier
+				duration = -1
+			}
+		}
+	}
+
+	EDG_mission_BRI_4_23 = {
+		icon = connect_further_austria
+		position = 23
+		required_missions = {
+			EDG_mission_BRI_2_22
+			EDG_mission_BRI_4_22
+		}
+		provinces_to_highlight = {
+			trade_goods = wine
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { development = 20 }
+				NOT = {
+					OR = {
+						has_building = workshop
+						has_building = counting_house
+					}
+				}
+				NOT = {
+					OR = {
+						has_building = workshop
+						has_building = counting_house
+					}
+				}
+				NOT = { has_building = farm_estate }
+			}
+		}
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 10
+				trade_goods = wine
+				development = 20
+				has_building = farm_estate
+				has_production_building_trigger = yes
+			}
+		}
+
+		effect = {
+			custom_tooltip = EDG_mission_BRI_4_23_tt
+			tooltip = {
+				add_province_modifier = {
+					name = EDG_mission_BRI_4_23_province_modifier
+					duration = -1
+				}
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						development = 20
+						has_building = farm_estate
+						OR = {
+							has_building = workshop
+							has_building = counting_house
+						}
+					}
+					add_base_production = 2
+					add_province_modifier = {
+						name = EDG_mission_BRI_4_23_province_modifier
+						duration = -1
+					}
+				}
+			}
+		}
+	}
+
+	EDG_mission_BRI_4_24 = {
+		icon = mission_iron_and_copper
+		position = 24
+		required_missions = {
+			EDG_mission_BRI_3_23
+			EDG_mission_BRI_5_23
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 190
+				province_id = 199
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { development = 25 }
+				NOT = { has_building = weapons }
+			}
+		}
+
+		trigger = {
+			190 = {
+				owned_by = ROOT
+				development = 25
+				has_building = weapons
+			}
+			199 = {
+				owned_by = ROOT
+				development = 25
+				has_building = weapons
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { has_dlc = "Rule Britannia" }
+				custom_tooltip = earlier_coal_available_tt
+			}
+			set_country_flag = earlier_coal_available
+
+			custom_tooltip = EDG_SPACE_TT
+			190 = {
+				add_base_production = 2
+				add_province_modifier = {
+					name = EDG_mission_BRI_4_24_province_modifier
+					duration = -1
+				}
+			}
+			199 = {
+				add_base_production = 2
+				add_province_modifier = {
+					name = EDG_mission_BRI_4_24_province_modifier
+					duration = -1
+				}
+			}
+		}
+	}
+
+	EDG_mission_BRI_4_25 = {
+		icon = mission_rb_build_furnaces
+		position = 25
+		required_missions = { EDG_mission_BRI_4_24 }
+		provinces_to_highlight = {
+			trade_goods = iron
+			OR = {
+				NOT = { has_building = weapons  }
+				NOT = { owned_by = ROOT }
+			}
+		}
+
+		trigger = {
+			development_in_provinces = {
+				value = 100
+				trade_goods = iron
+				has_building = weapons
+			}
+			OR = {
+				has_institution = industrialization
+				AND = {
+					trading_bonus = {
+						trade_goods = copper
+						value = yes
+					}
+					trading_bonus = {
+						trade_goods = iron
+						value = yes
+					}
+				}
+			}
+		}
+
+		effect = {
+
+			custom_tooltip = fra_trading_iron_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						trading_bonus = {
+							trade_goods = copper
+							value = yes
+						}
+						trading_bonus = {
+							trade_goods = iron
+							value = yes
+						}
+					}
+					every_owned_province = {
+						limit = {
+							OR = {
+								trade_goods = copper
+								trade_goods = iron
+								trade_goods = gold
+							}
+						}
+						add_province_modifier = {
+							name = fra_metal_barons_modifier
+							duration = -1
+							hidden = yes
+						}
+					}
+				}
+			}
+
+
+			custom_tooltip = EDG_SPACE_TT
+			custom_tooltip = EDG_mission_BRI_4_25_tt
+			tooltip = {
+				add_province_modifier = {
+					name = EDG_mission_BRI_4_25_province_modifier
+					duration = -1
+				}
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						trade_goods = iron
+						has_building = weapons
+					}
+					add_base_production = 2
+					add_province_modifier = {
+						name = EDG_mission_BRI_4_25_province_modifier
+						duration = -1
+					}
+				}
+			}
+		}
+	}
+}
+EDG_mission_BRI_slot_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+		OR = {
+			tag = BRI
+			AND = {
+				tag = FR2
+				was_tag = BRI
+			}
+			AND = {
+				tag = FR3
+				was_tag = BRI
+			}
+		}
+	}
+
+	EDG_mission_BRI_5_2 = {
+		icon = regents_contracts
+		position = 2
+		required_missions = { EDG_mission_BRI_4_1 }
+		provinces_to_highlight = {
+			region = france_region
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 8
+				region = france_region
+			}
+		}
+
+		effect = {
+			change_ruler_stat = {
+				type = mil
+				amount = 1
+			}
+			add_army_tradition_or_mil_power = { amount = 15 }
+
+			custom_tooltip = EDG_SPACE_TT
+			custom_tooltip = EDG_mission_BRI_5_2_tt
+			hidden_effect = {
+				every_province = {
+					limit = {
+						country_or_non_sovereign_subject_holds = ROOT
+						region = france_region
+					}
+					ROOT = {
+						add_prestige_or_monarch_power = {
+							amount = 5
+						}
+					}
+				}
+			}
+		}
+	}
+
+	EDG_mission_BRI_5_3 = {
+		icon = shift_the_balance
+		position = 3
+		required_missions = { EDG_mission_BRI_5_2 }
+		provinces_to_highlight = {
+			region = france_region
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 13
+				region = france_region
+			}
+		}
+
+		effect = {
+			add_war_exhaustion = -2
+			custom_tooltip = EDG_mission_BRI_5_3_tt
+			hidden_effect = {
+				every_country = {
+					limit = { capital_scope = { region = france_region } }
+					remove_opinion = {
+						who = ROOT
+						modifier = aggressive_expansion
+					}
+				}
+			}
+
+			custom_tooltip = EDG_SPACE_TT
+			add_country_modifier = {
+				name = EDG_mission_BRI_5_3_modifier
+				duration = 7300
+			}
+
+		}
+	}
+
+	EDG_mission_BRI_5_6 = {
+		icon = mission_unite_hindustan
+		position = 6
+		required_missions = { EDG_mission_BRI_3_5 }
+		provinces_to_highlight = {
+			province_id = 174
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			174 = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		effect = {
+			174 = {
+				add_center_of_trade_level = 1
+				add_trade_modifier = {
+					who = ROOT
+					duration = 9125
+					power = 50
+					key = EDG_mission_BRI_5_6_STRONG_MERCHANTS
+				}
+			}
+
+			custom_tooltip = EDG_SPACE_TT
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_BRI_french_tt_yes
+				first_limit = "culture_group = french "
+				first_effect = "
+					add_country_modifier = {
+						name = EDG_mission_BRI_5_6_modifier_a
+						duration = 7300
+					}
+				"
+			}
+
+			custom_tooltip = EDG_SPACE_TT
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_BRI_gaelic_tt_yes
+				first_limit = "culture_group = gaelic "
+				first_effect = "
+					add_country_modifier = {
+						name = EDG_mission_BRI_5_6_modifier_b
+						duration = 7300
+					}
+				"
+			}
+		}
+	}
+
+	EDG_mission_BRI_5_9 = {
+		icon = carolingian_empire
+		position = 9
+		required_missions = { EDG_mission_BRI_3_8 }
+		provinces_to_highlight = {
+			area = catalonia_area
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			catalonia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			country_event = { id = EDG_flavor_BRI_mission.8 }
+
+			custom_tooltip = EDG_SPACE_TT
+			custom_tooltip = EDG_on_general_recruited_provide_1_manpower_flag_tt
+			set_country_flag = EDG_on_general_recruited_provide_1_manpower_flag
+
+			custom_tooltip = EDG_SPACE_TT
+
+		}
+	}
+
+	EDG_mission_BRI_5_10 = {
+		icon = pontifical_universities
+		position = 10
+		required_missions = { EDG_mission_BRI_5_9 }
+		provinces_to_highlight = {
+			area = valencia_area
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			valencia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			country_event = { id = EDG_flavor_BRI_mission.19 }
+
+			custom_tooltip = EDG_SPACE_TT
+			custom_tooltip = merc__EDG_BRI_Xide_Knights_enable_flag_tt
+			set_country_flag = merc__EDG_BRI_Xide_Knights_enable_flag
+
+			custom_tooltip = EDG_SPACE_TT
+			add_country_modifier = {
+				name = EDG_mission_BRI_5_10_modifier
+				duration = 7300
+			}
+		}
+	}
+
+	EDG_mission_BRI_5_13 = {
+		icon = mission_corsairs_of_the_north_sea
+		position = 13
+		required_missions = { EDG_mission_BRI_3_12 }
+		provinces_to_highlight = {
+			OR = {
+				area = northern_morocco_area
+				area = algiers_area
+				area = barbary_coast_area
+				area = western_morocco_area
+				area = southern_morocco_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 10
+				OR = {
+					area = northern_morocco_area
+					area = algiers_area
+					area = barbary_coast_area
+					area = western_morocco_area
+					area = southern_morocco_area
+				}
+			}
+		}
+
+		effect = {
+			maghreb_region = {
+				limit = { NOT = { is_core = ROOT }  NOT = { country_or_non_sovereign_subject_holds = ROOT } }
+				add_permanent_claim = ROOT
+			}
+
+			custom_tooltip = EDG_SPACE_TT
+			add_country_modifier = {
+				name = EDG_mission_BRI_5_13_modifier
+				duration = -1
+			}
+		}
+	}
+
+	EDG_mission_BRI_5_14 = {
+		icon = mission_cradle_of_civilization
+		position = 14
+		required_missions = { EDG_mission_BRI_5_13 }
+		provinces_to_highlight = {
+			OR = {
+				region = maghreb_region
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 30
+				region = maghreb_region
+			}
+		}
+
+		effect = {
+			set_country_flag = hun_pp_on_heathen_wars
+			custom_tooltip = hun_winning_wars_against_heathens_tt
+
+			custom_tooltip = EDG_SPACE_TT
+			custom_tooltip = hun_trader_scaling_bonus
+			set_country_flag = hun_trader_scaling_bonus_flag
+		}
+	}
+
+	EDG_mission_BRI_5_16 = {
+		icon = mission_holy_horde
+		position = 16
+		provinces_to_highlight = {
+
+		}
+
+		trigger = {
+
+			num_of_cavalry = 20
+		}
+
+		effect = {
+			add_army_tradition_or_mil_power = { amount = 10 }
+			add_mil_power = 50
+
+			custom_tooltip = EDG_SPACE_TT
+			custom_tooltip = NYDD_FRA_knight_tt
+			hidden_effect = { set_country_flag = fra_unlock_gendarmes }
+
+			custom_tooltip = EDG_SPACE_TT
+			set_country_flag = merc__EDG_French_Imperial_Cavalry_enable_flag
+			custom_tooltip = merc__EDG_French_Imperial_Cavalry_tt
+
+		}
+	}
+
+	EDG_mission_BRI_5_17 = {
+		icon = mission_landsknecht_soldier
+		position = 17
+		required_missions = {
+			EDG_mission_BRI_3_16
+			EDG_mission_BRI_5_16
+		}
+		provinces_to_highlight = {
+
+		}
+
+		trigger = {
+			OR = {
+				crown_land_share = 60
+				monthly_mil = 15
+				if = {
+					limit = { has_dlc = "Cradle of Civilization" }
+					army_professionalism = 0.5
+				}
+				else = { army_tradition = 85 }
+			}
+			num_of_owned_provinces_with = {
+				has_manpower_building_trigger = yes
+				value = 25
+			}
+			army_size = 100
+		}
+
+		effect = {
+			add_army_professionalism = 0.05
+			custom_tooltip = " "
+			add_country_modifier = {
+				name = fra_musketeers_modifier
+				duration = -1
+			}
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_BRI_french_tt_yes
+				first_limit = "culture_group = french "
+				first_effect = "
+					set_country_flag = EDG_estate_edg_nouvelle_enable_flag
+					custom_tooltip = EDG_estate_edg_nouvelle_enable_flag_tt
+				"
+			}
+		}
+	}
+
+	EDG_mission_BRI_5_19 = {
+		icon = mission_italian_condottiere
+		position = 19
+		provinces_to_highlight = {
+
+		}
+
+		trigger = {
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = emp_mlo_swiss_mercs_trigger_tooltip
+					has_country_flag = emp_mlo_won_war_with_swiss_mercs
+				}
+				num_of_mercenaries = 40
+				full_idea_group = mercenary_ideas
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = mlo_the_swiss_mercs
+				duration = 10950
+			}
+		}
+	}
+
+	EDG_mission_BRI_5_21 = {
+		icon = mission_luther_theses
+		position = 21
+		provinces_to_highlight = {
+
+		}
+
+		trigger = {
+			NOT = { current_age = age_of_discovery }
+		}
+
+		effect = {
+
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_mission_BRI_5_21_catholic_tt_yes
+				first_limit = "religion = catholic "
+				first_effect = "
+					add_country_modifier = {
+						name = EDG_mission_BRI_5_21_modifier_a
+						duration = 7300
+					}
+				"
+			}
+
+			custom_tooltip = EDG_SPACE_TT
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_mission_BRI_5_21_protestant_tt_yes
+				first_limit = "religion = protestant "
+				first_effect = "
+					add_country_modifier = {
+						name = EDG_mission_BRI_5_21_modifier_b
+						duration = 7300
+					}
+				"
+			}
+
+			custom_tooltip = EDG_SPACE_TT
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_mission_BRI_5_21_reformed_tt_yes
+				first_limit = "religion = reformed "
+				first_effect = "
+					add_country_modifier = {
+						name = EDG_mission_BRI_5_21_modifier_c
+						duration = 7300
+					}
+				"
+			}
+
+			custom_tooltip = EDG_SPACE_TT
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_mission_BRI_5_21_other_tt_yes
+				first_limit = "
+					NOT = { religion = catholic  }
+					NOT = { religion = protestant  }
+					NOT = { religion = reformed  }
+				"
+				first_effect = "
+					add_country_modifier = {
+						name = EDG_mission_BRI_5_21_modifier_d
+						duration = 7300
+					}
+				"
+			}
+
+		}
+	}
+
+	EDG_mission_BRI_5_23 = {
+		icon = mission_monarch_in_throne_room
+		position = 23
+		provinces_to_highlight = {
+			area = brittany_area
+			NOT = { owned_by = ROOT }
+		}
+
+		trigger = {
+			is_at_war = no
+			government_rank = 2
+			is_subject = no
+			owns_core_province = 183
+			183 = {
+				is_state = yes
+			}
+			brittany_area = {
+				type = all
+				owned_by = ROOT
+				is_state = yes
+			}
+		}
+
+		effect = {
+			country_event = { id = EDG_flavor_BRI_mission.15 }
+
+			custom_tooltip = EDG_SPACE_TT
+			if = {
+				limit = {
+					has_dlc = "Rights of Man"
+				}
+				custom_tooltip = boh_prevent_negative_traits
+				set_country_flag = boh_prevent_negative_traits
+			}
+			else = {
+				change_government_reform_progress = 100
+			}
+		}
+	}
+
+	EDG_mission_BRI_5_24 = {
+		icon = florentine_renaissance
+		position = 24
+		required_missions = { EDG_mission_BRI_5_23 }
+		provinces_to_highlight = {
+
+		}
+
+		trigger = {
+			innovativeness = 20
+			has_adm_advisor_3 = yes
+			has_dip_advisor_3 = yes
+			has_mil_advisor_3 = yes
+			has_institution = renaissance
+		}
+
+		effect = {
+			custom_tooltip = hun_refund_mana_on_tech_tt
+			set_country_flag = hun_refund_mana_on_tech
+
+
+			custom_tooltip = EDG_SPACE_TT
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_BRI_french_tt_yes
+				first_limit = "culture_group = french "
+				first_effect = "
+					add_prestige_or_monarch_power = { amount = 20 }
+				"
+			}
+
+			custom_tooltip = EDG_SPACE_TT
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_BRI_gaelic_tt_yes
+				first_limit = "culture_group = gaelic "
+				first_effect = "
+					add_country_modifier = {
+						name = EDG_mission_BRI_5_24_modifier
+						duration = 9125
+					}
+				"
+			}
+		}
+	}
+
+	EDG_mission_BRI_5_25 = {
+		icon = mission_chakravarti
+		position = 25
+		required_missions = { EDG_mission_BRI_5_24 }
+		provinces_to_highlight = {
+
+		}
+
+		trigger = {
+			183 = {
+				owned_by = ROOT
+				development = 30
+			}
+			innovativeness = 50
+			prestige = 95
+			has_adm_advisor_3 = yes
+			has_dip_advisor_3 = yes
+			has_mil_advisor_3 = yes
+		}
+
+		effect = {
+			country_event = { id = flavor_fra.204 }
+
+			custom_tooltip = EDG_SPACE_TT
+			add_country_modifier = {
+				name = EDG_mission_BRI_5_25_modifier
+				duration = -1
+			}
+		}
+	}
+}

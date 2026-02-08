@@ -1,0 +1,1052 @@
+DD_north_fed_break_ally = {
+	category = events
+
+	require_acceptance = no
+
+	is_visible = {
+		hidden_trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_BRA_north_fed_ttt1
+				tag = event_target:north_fed_leader
+				NOT = {
+					has_global_flag = DD_north_fed_dismatle_flag
+				}
+			}
+		}
+		FROM = {
+			is_subject_of = ROOT
+			is_subject_of_type = DD_german_fed_subject
+		}
+	}
+	is_allowed = {
+		custom_trigger_tooltip = {
+			tooltip = DD_north_fed_love_you_ttt1
+			1 = {
+				check_variable = {
+					north_fed_unity = 10
+				}
+			}
+		}
+		from = {
+			is_at_war = no
+		}
+	}
+	on_accept = {
+		1 = {
+			change_variable = {
+				which = north_fed_unity
+				value = -10
+			}
+		}
+		FROM = {
+			every_ally = {
+				break_alliance = FROM
+				1 = {
+					change_variable = {
+						which = north_fed_unity
+						value = -5
+					}
+				}
+			}
+			set_country_flag = DD_north_fed_break_ally
+		}
+	}
+	ai_will_do = {
+		always = no
+	}
+}
+DD_north_fed_stop_war = {
+	category = events
+
+	require_acceptance = no
+
+	is_visible = {
+		hidden_trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_BRA_north_fed_ttt1
+				tag = event_target:north_fed_leader
+				NOT = {
+					has_global_flag = DD_north_fed_dismatle_flag
+				}
+			}
+		}
+		FROM = {
+			is_subject_of = ROOT
+			is_subject_of_type = DD_german_fed_subject
+		}
+	}
+	is_allowed = {
+		custom_trigger_tooltip = {
+			tooltip = DD_north_fed_break_ally_ttt1
+			1 = {
+				check_variable = {
+					north_fed_unity = 20
+				}
+			}
+		}
+		from = {
+			is_in_war = {
+				attacker_leader = FROM
+			}
+		}
+	}
+	on_accept = {
+		FROM = {
+			every_war_enemy_country = {
+				limit = {
+					is_in_war = {
+						attacker_leader = FROM
+					}
+				}
+				white_peace = FROM
+			}
+		}
+		1 = {
+			change_variable = {
+				north_fed_unity = -20
+			}
+		}
+	}
+	ai_will_do = {
+		always = no
+	}
+}
+DD_north_fed_love_you = {
+	category = events
+
+	require_acceptance = no
+
+	is_visible = {
+		hidden_trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_BRA_north_fed_ttt1
+				tag = event_target:north_fed_leader
+				NOT = {
+					has_global_flag = DD_north_fed_dismatle_flag
+				}
+			}
+		}
+		FROM = {
+			is_subject_of = ROOT
+			is_subject_of_type = DD_german_fed_subject
+		}
+	}
+	is_allowed = {
+		custom_trigger_tooltip = {
+			tooltip = DD_north_fed_love_you_ttt1
+			1 = {
+				check_variable = {
+					north_fed_unity = 10
+				}
+			}
+		}
+	}
+	on_accept = {
+		FROM = {
+			add_liberty_desire = -25
+		}
+		1 = {
+			change_variable = {
+				north_fed_unity = -10
+			}
+		}
+	}
+	ai_will_do = {
+		always = no
+	}
+}
+DD_BRA_set_german_ally = {
+	category = influence
+
+	require_acceptance = no
+
+	is_visible = {
+		hidden_trigger = {
+			has_government_attribute = unlock_german_union_subject
+		}
+		from = {
+			is_subject_of = ROOT
+			OR = {
+				is_subject_of_type = integrated_personal_union
+				is_subject_of_type = personal_union
+			}
+		}
+	}
+	is_allowed = {
+		hidden_trigger = {
+			has_government_attribute = unlock_german_union_subject
+		}
+		is_at_war = no
+		if = {
+			limit = {
+				NOT = {
+					mission_completed = NYDD_BRA_fed_law
+				}
+			}
+			dip_power_cost = 100
+		}
+	}
+	on_accept = {
+		if = {
+			limit = {
+				NOT = {
+					mission_completed = NYDD_BRA_fed_law
+				}
+			}
+			dip_power_cost = 100
+		}
+		create_subject = {
+			subject_type = DD_german_ally_subject
+			subject = FROM
+		}
+		if = {
+			limit = { FROM = { tag = SWI }  }
+			country_event = { id = DD_BRA.57 }
+		}
+		if = {
+			limit = { FROM = { tag = FR2 }  }
+			country_event = { id = DD_BRA.48 }
+		}
+		if = {
+			limit = { FROM = { tag = AQT }  }
+			country_event = { id = DD_BRA.49 }
+		}
+		if = {
+			limit = { FROM = { tag = DAN }  }
+			country_event = { id = DD_BRA.58 }
+		}
+		if = {
+			limit = { FROM = { tag = POL }  }
+			country_event = { id = DD_BRA.59 }
+		}
+		if = {
+			limit = { FROM = { tag = KUR }  }
+			country_event = { id = DD_BRA.52 }
+		}
+		if = {
+			limit = { FROM = { tag = PRU }  }
+			country_event = { id = DD_BRA.52 }
+		}
+		if = {
+			limit = { FROM = { tag = UKR }  }
+			country_event = { id = DD_BRA.51 }
+		}
+		if = {
+			limit = { FROM = { tag = LAT }  }
+			country_event = { id = DD_BRA.63 }
+		}
+		if = {
+			limit = { FROM = { tag = CRO }  }
+			country_event = { id = DD_BRA.62 }
+		}
+		if = {
+			limit = { FROM = { tag = NED }  }
+			country_event = { id = DD_BRA.67 }
+		}
+	}
+	ai_will_do = {
+		always = yes
+	}
+}
+
+DD_FRA_show_good = {
+	category = influence
+
+	require_acceptance = no
+
+	is_visible = {
+		hidden_trigger = {
+			has_country_modifier = DD_FRA_37a_modifier2
+		}
+		from = {
+			NOT = {
+				has_opinion_modifier = {
+					who = ROOT
+					modifier = DD_FRA_show_good_op
+				}
+			}
+		}
+	}
+	is_allowed = {
+		hidden_trigger = {
+			has_country_modifier = DD_FRA_37a_modifier2
+		}
+		FROM = {
+			is_subject = no
+		}
+		dip_power_cost = 50
+	}
+	on_accept = {
+		dip_power_cost = 50
+		every_country = {
+			remove_opinion = {
+				who = ROOT
+				modifier = DD_FRA_show_good_op
+			}
+		}
+		FROM = {
+			add_opinion = {
+				who = ROOT
+				modifier = DD_FRA_show_good_op
+			}
+		}
+	}
+	ai_will_do = {
+		always = no
+	}
+}
+
+DD_FRA_make_vassal_to_appanage = {
+	category = influence
+
+	require_acceptance = no
+
+	is_visible = {
+		hidden_trigger = {
+			has_country_flag = DD_FRA_allow_change_subject_flag
+		}
+		from = {
+			is_subject_of_type = vassal
+		}
+	}
+	is_allowed = {
+		hidden_trigger = {
+			has_country_flag = DD_FRA_allow_change_subject_flag
+		}
+		FROM = {
+			NOT = {
+				liberty_desire = 50
+			}
+		}
+		FROM = {
+			NOT = {
+				num_of_cities = 10
+			}
+		}
+		dip_power_cost = 100
+
+	}
+	on_accept = {
+		dip_power_cost = 100
+		create_subject = {
+			subject_type = appanage
+			subject = FROM
+		}
+	}
+	ai_will_do = {
+		always = no
+	}
+}
+DD_FRA_make_appanage_to_vassal = {
+	category = influence
+
+	require_acceptance = no
+
+	is_visible = {
+		hidden_trigger = {
+			has_country_flag = DD_FRA_allow_change_subject_flag
+		}
+		from = {
+			is_subject_of_type = appanage
+		}
+	}
+	is_allowed = {
+		hidden_trigger = {
+			has_country_flag = DD_FRA_allow_change_subject_flag
+		}
+
+		crown_land_share = 50
+		FROM = {
+			NOT = {
+				liberty_desire = 50
+			}
+		}
+		dip_power_cost = 100
+
+	}
+	on_accept = {
+		dip_power_cost = 100
+		create_subject = {
+			subject_type = vassal
+			subject = FROM
+		}
+	}
+	ai_will_do = {
+		always = no
+	}
+}
+DD_FRA_make_appanage_to_S_appanage = {
+	category = influence
+
+	require_acceptance = no
+
+	is_visible = {
+		hidden_trigger = {
+			has_country_flag = DD_FRA_allow_change_subject_flag
+		}
+		from = {
+			is_subject_of_type = appanage
+		}
+	}
+	is_allowed = {
+		hidden_trigger = {
+			has_country_flag = DD_FRA_allow_change_subject_flag
+		}
+		crown_land_share = 1
+		FROM = {
+			NOT = {
+				liberty_desire = 50
+			}
+		}
+		dip_power_cost = 100
+	}
+	on_accept = {
+		dip_power_cost = 100
+		change_estate_land_share = {
+			estate = estate_nobles
+			share = 1
+		}
+		from = {
+			add_liberty_desire = -25
+		}
+		create_subject = {
+			subject_type = DD_FRA_appanage2
+			subject = FROM
+		}
+	}
+	ai_will_do = {
+		always = no
+	}
+}
+DD_FRA_make_S_appanage_to_appanage = {
+	category = influence
+
+	require_acceptance = no
+
+	is_visible = {
+		hidden_trigger = {
+			has_country_flag = DD_FRA_allow_change_subject_flag
+		}
+		from = {
+			is_subject_of_type = DD_FRA_appanage2
+		}
+	}
+	is_allowed = {
+		hidden_trigger = {
+			has_country_flag = DD_FRA_allow_change_subject_flag
+		}
+		estate_loyalty = {
+			estate = estate_nobles
+			loyalty = 50
+		}
+		FROM = {
+			NOT = {
+				liberty_desire = 50
+			}
+		}
+		stability = 1
+	}
+	on_accept = {
+		add_stability = -1
+		change_estate_land_share = {
+			estate = estate_nobles
+			share = -1
+		}
+		add_estate_loyalty = {
+			estate = estate_nobles
+			loyalty = -50
+		}
+		from = {
+			add_liberty_desire = 50
+		}
+		create_subject = {
+			subject_type = appanage
+			subject = FROM
+		}
+	}
+	ai_will_do = {
+		always = no
+	}
+}
+DD_FRA_invite_public_union = {
+	category = influence
+
+	require_acceptance = yes
+
+	is_visible = {
+		hidden_trigger = {
+			has_country_flag = DD_FRA_public_union_leader_flag
+		}
+		from = {
+			is_subject_of_type = appanage
+			overlord = {
+				overlord_of = ROOT
+			}
+		}
+	}
+	is_allowed = {
+		hidden_trigger = {
+			has_country_flag = DD_FRA_public_union_leader_flag
+		}
+		FROM = {
+			OR = {
+				liberty_desire = 50
+				alliance_with = ROOT
+				has_opinion = {
+					who = ROOT
+					value = 150
+				}
+				NOT = {
+					has_opinion = {
+						who = overlord
+						value = 0
+					}
+				}
+			}
+		}
+
+	}
+	on_accept = {
+		FROM = {
+			set_country_flag = DD_FRA_part_of_public_union_flag
+			create_alliance = ROOT
+			remove_rival = ROOT
+			add_opinion = {
+				who = ROOT
+				modifier = DD_FRA_public_union_member_op
+			}
+		}
+		remove_rival = FROM
+		if = {
+			limit = {
+				is_in_war = {
+					casus_belli = cb_FRA_public_war_DD
+					defender_leader = ROOT
+				}
+			}
+			FROM = {
+				grant_independence = yes
+				join_all_defensive_wars_of = ROOT
+				join_all_offensive_wars_of = ROOT
+			}
+		}
+	}
+	ai_will_do = {
+		always = yes
+	}
+	ai_acceptance = {
+		add_entry = {
+			name = liberty_desire
+			export_to_variable = {
+				variable_name = ai_value
+				who = from
+				value = liberty_desire
+			}
+			change_variable = {
+				which = ai_value
+				value = -50
+			}
+		}
+        add_entry = {
+            name = DIPLO_OPPINION
+			export_to_variable = {
+				variable_name = ai_value
+				value = opinion
+				who = FROM
+				with = ROOT
+			}
+			multiply_variable = {
+				which = ai_value
+				value = 0.25
+			}
+        }
+		add_entry = {
+            name = DIPLO_OPPINION_FRA
+			export_to_variable = {
+				variable_name = ai_value
+				value = opinion
+				who = FROM
+				with = FRA
+			}
+			multiply_variable = {
+				which = ai_value
+				value = 0.25
+			}
+        }
+		add_entry = {
+			name = BASE
+			export_to_variable = {
+				variable_name = ai_value
+				value = 1
+			}
+			multiply_variable = {
+				which = ai_value
+				value = -20
+			}
+		}
+	}
+}
+DD_ALG_say_peace_and_love = {
+	category = influence
+
+	require_acceptance = no
+
+	is_visible = {
+		hidden_trigger = {
+			has_country_flag = DD_ALG_allow_peace_and_love_action_flag
+		}
+		from = {
+			ai = yes
+		}
+	}
+	is_allowed = {
+		custom_trigger_tooltip = {
+			tooltip = DD_ALG_say_peace_and_love_ttt
+			FROM = {
+				capital_scope = {
+					region = maghreb_region
+				}
+			}
+		}
+		FROM = {
+			OR = {
+				has_opinion = {
+					who = ROOT
+					value = 200
+				}
+				has_spy_network_from = {
+					who = ROOT
+					value = 100
+				}
+			}
+		}
+
+	}
+	on_accept = {
+		FROM = {
+			every_owned_province = {
+				ROOT = {
+					adm_power_cost = 25
+					dip_power_cost = 25
+					mil_power_cost = 25
+				}
+				if = {
+					limit = {
+						is_city = no
+					}
+					decolonize = yes
+				}
+				cede_province = ROOT
+				if = {
+					limit = {
+						is_state_core = FROM
+					}
+					add_core = ROOT
+				}
+				if = {
+					limit = {
+						is_territorial_core = FROM
+						NOT = {
+							is_core = ROOT
+						}
+					}
+					add_territorial_core = ROOT
+				}
+			}
+		}
+
+	}
+	ai_will_do = {
+		always = yes
+	}
+}
+DD_ADU_control_BDH = {
+	category = influence
+
+	require_acceptance = no
+
+	is_visible = {
+		hidden_trigger = {
+			has_global_flag = DD_ADU_ally_flag
+			has_country_flag = DD_ADU_allow_control_taifa_flag
+		}
+		from = {
+			tag = BDH
+		}
+		NOT = {
+			has_country_flag = DD_ADU_control_BDH_flag
+		}
+	}
+	is_allowed = {
+		hidden_trigger = {
+			from = {
+				tag = BDH
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = DD_ADU_control_BDH_ttt1
+			army_size = FROM
+		}
+		custom_trigger_tooltip = {
+			tooltip = DD_ADU_control_BDH_ttt2
+			army_tradition = FROM
+		}
+		custom_trigger_tooltip = {
+			tooltip = DD_ADU_control_BDH_ttt3
+			check_variable = {
+				which = num_of_battles_won_var
+				value = 10
+			}
+		}
+	}
+	on_accept = {
+		set_country_flag = DD_ADU_control_BDH_flag
+		add_dip_power = -100
+		create_subject = {
+			subject_type = vassal
+			subject = FROM
+		}
+		FROM = {
+			add_liberty_desire = -25
+		}
+	}
+	ai_will_do = {
+		always = yes
+	}
+}
+DD_ADU_control_SEW = {
+	category = influence
+
+	require_acceptance = no
+
+	is_visible = {
+		hidden_trigger = {
+			has_global_flag = DD_ADU_ally_flag
+			has_country_flag = DD_ADU_allow_control_taifa_flag
+		}
+		from = {
+			tag = SEW
+		}
+		NOT = {
+			has_country_flag = DD_ADU_control_SEW_flag
+		}
+	}
+	is_allowed = {
+		hidden_trigger = {
+			from = {
+				tag = SEW
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = DD_ADU_control_SEW_ttt1
+			monthly_income = FROM
+		}
+		custom_trigger_tooltip = {
+			tooltip = DD_ADU_control_SEW_ttt2
+			total_development = FROM
+		}
+		custom_trigger_tooltip = {
+			tooltip = DD_ADU_control_SEW_ttt3
+			FROM = {
+				has_opinion_modifier = {
+					who = ROOT
+					value = 20
+					modifier = sent_gift
+				}
+			}
+		}
+	}
+	on_accept = {
+		set_country_flag = DD_ADU_control_SEW_flag
+		add_dip_power = -100
+		create_subject = {
+			subject_type = vassal
+			subject = FROM
+		}
+		FROM = {
+			add_liberty_desire = -25
+		}
+	}
+	ai_will_do = {
+		always = yes
+	}
+}
+DD_ADU_control_GRA = {
+	category = influence
+
+	require_acceptance = no
+
+	is_visible = {
+		hidden_trigger = {
+			has_global_flag = DD_ADU_ally_flag
+			has_country_flag = DD_ADU_allow_control_taifa_flag
+		}
+		from = {
+			tag = GRA
+		}
+		NOT = {
+			has_country_flag = DD_ADU_control_GRA_flag
+		}
+	}
+	is_allowed = {
+		hidden_trigger = {
+			from = {
+				tag = GRA
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = DD_ADU_control_GRA_ttt1
+			OR = {
+				piety = 0.75
+				NOT = {
+					piety = -0.74
+				}
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = DD_ADU_control_GRA_ttt2
+			estate_loyalty = {
+				estate = estate_church
+				loyalty = 60
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = DD_ADU_control_GRA_ttt3
+			OR = {
+				is_defender_of_faith = yes
+				num_of_owned_provinces_with = {
+					value = 10
+					has_tax_building_trigger = yes
+				}
+			}
+		}
+	}
+	on_accept = {
+		set_country_flag = DD_ADU_control_GRA_flag
+		add_dip_power = -100
+		create_subject = {
+			subject_type = vassal
+			subject = FROM
+		}
+		FROM = {
+			add_liberty_desire = -25
+		}
+	}
+	ai_will_do = {
+		always = yes
+	}
+}
+DD_make_crusader_subject = {
+	category = influence
+
+	require_acceptance = no
+
+	is_visible = {
+		hidden_trigger = {
+			has_country_flag = DD_CAS_allow_crusader_subject_flag
+		}
+		from = {
+			vassal_of = ROOT
+		}
+	}
+	is_allowed = {
+		hidden_trigger = {
+			has_country_flag = DD_CAS_allow_crusader_subject_flag
+		}
+
+		if = {
+			limit = {
+				FROM = {
+					NOT = {
+						religion = ROOT
+					}
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = DD_make_crusader_subject_ttt1
+				always = no
+			}
+
+		}
+		if = {
+			limit = {
+				FROM = {
+					capital_scope = {
+						continent = europe
+					}
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = DD_make_crusader_subject_ttt2
+				always = no
+			}
+		}
+		# if = {
+		# 	limit = {
+		# 		NOT = {
+		# 			FROM = {
+		# 				any_owned_province = {
+		# 					NOT = {
+		# 						religion_group = ROOT
+		# 					}
+		# 				}
+		# 			}
+		# 		}
+		# 	}
+		# 	custom_trigger_tooltip = {
+		# 		tooltip = DD_make_crusader_subject_ttt3
+		# 		always = no
+		# 	}
+		# }
+		if = {
+			limit = {
+				if = {
+					limit = {
+						mission_completed = NYDD_CAS_sword_in_road
+					}
+					calc_true_if = {
+						amount = 6
+						all_subject_country = {
+							is_subject_of_type = DD_crusader_subject
+						}
+					}
+				}
+				else = {
+					calc_true_if = {
+						amount = 4
+						all_subject_country = {
+							is_subject_of_type = DD_crusader_subject
+						}
+					}
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = DD_make_crusader_subject_ttt4
+				always = no
+			}
+		}
+	}
+	on_accept = {
+		create_subject = {
+			subject_type = DD_crusader_subject
+			subject = FROM
+		}
+		add_dip_power = -100
+	}
+	ai_will_do = {
+		always = no
+	}
+}
+DD_AFR_make_crusader_subject = {
+	category = influence
+
+	require_acceptance = no
+
+	is_visible = {
+		hidden_trigger = {
+			has_country_modifier = DD_AFR_31a_modifier
+		}
+		from = {
+			vassal_of = ROOT
+			OR = {
+				tag = SP9
+				tag = KOJ
+				tag = DLB
+				tag = ATI
+				tag = ADS
+				tag = RUM
+				tag = LAT
+				tag = KON
+			}
+		}
+	}
+	is_allowed = {
+		hidden_trigger = {
+			has_country_modifier = DD_AFR_31a_modifier
+		}
+	}
+	on_accept = {
+		create_subject = {
+			subject_type = DD_crusader_subject
+			subject = FROM
+		}
+		add_dip_power = -100
+	}
+	ai_will_do = {
+		always = yes
+	}
+}
+DD_make_raid_cb = {
+	category = covert
+
+	require_acceptance = no
+
+	is_visible = {
+		hidden_trigger = {
+			has_country_flag = DD_allow_make_raid_cb_flag
+		}
+	}
+	is_allowed = {
+		hidden_trigger = {
+			has_country_flag = DD_allow_make_raid_cb_flag
+		}
+
+		if = {
+			limit = {
+				FROM = {
+					NOT = {
+						any_owned_province = {
+							range = ROOT
+						}
+					}
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = DD_make_raid_cb_ttt1
+				always = no
+			}
+
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_spy_network_in = {
+						who = FROM
+						value = 30
+					}
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = DD_make_raid_cb_ttt2
+				always = no
+			}
+		}
+		if = {
+			limit = {
+				has_casus_belli = {
+					type = cb_DD_pirate_raid
+					target = FROM
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = DD_make_raid_cb_ttt3
+				always = no
+			}
+
+		}
+	}
+	on_accept = {
+		add_casus_belli = {
+			type = cb_DD_pirate_raid
+			target = FROM
+			months = 120
+		}
+		add_spy_network_in = {
+			who = FROM
+			value = -30
+		}
+	}
+	ai_will_do = {
+		always = yes
+	}
+}

@@ -1,0 +1,245 @@
+#1
+#勃兰登堡边区
+NYDD_BRA_march_reform = {
+	icon = "prussian_monarchy"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_BRA_march_reform
+	}
+	modifiers = {
+		fort_maintenance_modifier = -0.2
+		defensiveness = 0.1
+		land_forcelimit_modifier = 0.1
+	}
+	maintain_dynasty = yes
+	custom_attributes = {
+		on_fort_built_nobles_loyalty = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+NYDD_BRA_north_fed_reform = {
+	icon = "prussian_monarchy"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_BRA_north_fed_reform
+	}
+	modifiers = {
+		global_manpower_modifier = 0.15
+		army_tradition = 1
+		land_forcelimit_modifier = 0.1
+	}
+	maintain_dynasty = yes
+	custom_attributes = {
+		on_fort_built_nobles_loyalty = yes
+		free_noble_levies = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#德意志联邦
+NYDD_GER_fed_reform = {
+	icon = "blood_and_iron"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_GER_fed_reform
+	}
+	modifiers = {
+		max_possible_parliament_seats = 30
+		state_maintenance_modifier = -0.25
+		global_manpower_modifier = 0.2
+		nobles_loyalty_modifier = 0.2
+		nobles_influence_modifier = 0.2
+		chance_to_inherit = -100
+	}
+	maintain_dynasty = yes
+	conditional = {
+		allow = { }
+		has_parliament = yes
+	}
+	custom_attributes = {
+		DD_GER_minister_election = yes
+	}
+	fixed_rank = 3
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#德意志联邦 - 首相掌权
+NYDD_GER_fed_reform2 = {
+	icon = "blood_and_iron"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_GER_fed_reform2
+	}
+	modifiers = {
+		max_possible_parliament_seats = 30
+		state_maintenance_modifier = -0.25
+		global_manpower_modifier = 0.2
+		nobles_loyalty_modifier = 0.1
+		nobles_influence_modifier = 0.1
+		chance_to_inherit = -100
+	}
+	fixed_rank = 3
+	queen = no
+	heir = no
+	has_term_election = yes
+	republican_name = yes
+	duration = 5
+	conditional = {
+		allow = { }
+		has_parliament = yes
+	}
+	custom_attributes = {
+		DD_GER_minister_election_power = yes
+		has_unique_election = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#帝国公海舰队
+NYDD_BRA_navy_reform = {
+	icon = "merchant_ship"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_BRA_navy_reform
+	}
+	modifiers = {
+		naval_forcelimit_modifier = 0.25
+		naval_maintenance_modifier = -0.25
+		navy_tradition_decay = -0.02
+		naval_morale = 0.25
+	}
+	custom_attributes = {
+		admirals_become_rulers = yes
+		force_admiral_leader = yes
+		cheaper_coastal_province_core_DD = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#2
+#凯撒联盟
+NYDD_BRA_kaiser_union_reform = {
+	icon = "kaiser_union"
+	potential = {
+		has_reform = NYDD_BRA_kaiser_union_reform
+	}
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	modifiers = {
+		liberty_desire_from_subject_development = -0.1
+		vassal_manpower_bonus = 0.1
+		vassal_forcelimit_bonus = 0.1
+		vassal_income = 0.1
+	}
+	custom_attributes = {
+		NYDD_BRA_kaiser_union_reform_tt = yes
+		unlock_german_union_subject = yes
+	}
+	government_abilities = {
+		cultural_unity_mechanic
+	}
+}
+#3
+#德意志联邦宪法
+NYDD_BRA_fed_law_reform = {
+	icon = "constitution"
+	potential = {
+		has_mission = NYDD_BRA_german
+	}
+	trigger = {
+		mission_completed = NYDD_BRA_german
+	}
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	modifiers = {
+		autonomy_change_time = -0.5
+		centralize_state_cost = -0.5
+	}
+	custom_attributes = {
+		centralize_state_development = yes
+		unlock_empire_state_holy_order = yes
+	}
+}
+#6
+#帝国议会与联邦议会
+NYDD_BRA_fed_parliament_reform = {
+	icon = "assembly_hall"
+	potential = {
+		has_mission = NYDD_BRA_german
+	}
+	trigger = {
+		mission_completed = NYDD_BRA_german
+		has_parliament = yes
+	}
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	modifiers = {
+		parliament_backing_chance = 0.5
+		parliament_effect_duration = 5
+		can_revoke_parliament_seats = yes
+		num_of_parliament_issues = 5
+		all_estate_influence_modifier = -0.10
+	}
+	custom_attributes = {
+		halved_parliament_bribes = yes
+	}
+}
+#9
+#民族边疆
+NYDD_BRA_nationist_reform = {
+	icon = "blood_and_iron"
+	potential = {
+		has_mission = NYDD_BRA_german
+	}
+	trigger = {
+		mission_completed = NYDD_BRA_german
+	}
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	modifiers = {
+		culture_conversion_time = -0.1
+		culture_conversion_cost = -0.1
+		cultural_unity_gain_modifier = 0.1
+		ignore_coring_distance = yes
+	}
+	custom_attributes = {
+		NYDD_BRA_nationist_reform = yes
+		free_religious_culture = yes
+		increase_nobles_loyalty_per_culture_conversion = yes
+	}
+	effect = {
+		hidden_effect = {
+			every_province = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					culture_group = germanic
+				}
+				add_province_modifier = {
+					name = NYDD_BRA_nationist_reform_modifier
+					duration = -1
+				}
+			}
+		}
+	}
+	removed_effect = {
+		every_province = {
+			remove_province_modifier = NYDD_BRA_nationist_reform_modifier
+		}
+	}
+	post_removed_effect = {
+		every_province = {
+			remove_province_modifier = NYDD_BRA_nationist_reform_modifier
+		}
+	}
+}

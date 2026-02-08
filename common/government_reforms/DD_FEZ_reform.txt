@@ -1,0 +1,49 @@
+DD_FEZ_3_3_reform = { #总督摄政
+	icon = "british_monarchy"
+	allow_normal_conversion = no
+	valid_for_nation_designer = yes
+	nation_designer_cost = 0
+	potential = {
+		AND = {
+			OR = {
+				tag = FEZ
+				was_tag = FEZ
+			}
+		}
+		OR = {
+			has_reform = DD_FEZ_3_3_reform
+			have_had_reform = DD_FEZ_3_3_reform
+		}
+	}
+	government_abilities = {
+		DD_FEZ_shezheng_ability
+	}
+	modifiers = {
+		all_estate_loyalty_equilibrium = 0.1
+		global_autonomy = -0.05
+	}
+}
+DD_FEZ_1_13_reform = { #常备十字军
+	icon = "black_army_reform"
+	allow_normal_conversion = no
+	potential = {
+		OR = {
+			tag = FEZ
+			was_tag = FEZ
+		}
+		OR = {
+			has_reform = DD_FEZ_1_13_reform
+			have_had_reform = DD_FEZ_1_13_reform
+		}
+	}
+	custom_attributes = {
+		#DD_FEZ_1_13_reform_attributes = yes
+		enables_estate_knights = yes
+		holy_war_gloden_bull_ga = yes
+	}
+	modifiers = {
+		cav_to_inf_ratio = 0.5
+		cavalry_shock = 0.25
+		manpower_in_true_faith_provinces = 0.25
+	}
+}

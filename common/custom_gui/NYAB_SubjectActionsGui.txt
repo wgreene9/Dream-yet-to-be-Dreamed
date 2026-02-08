@@ -1,0 +1,119 @@
+custom_text_box = {
+    name = toggle_subject_coloration_textbox
+    potential = {
+		ai = no
+	}
+}
+
+custom_button = {
+	name = toggle_subject_coloration_button_on
+	potential = {
+		ai = no
+	}
+	trigger = {
+	}
+	frame = {
+        number = 1
+        trigger = {
+			NOT = { has_country_flag = overlord_color_toggled_from_ui }
+		}
+    }
+	frame = {
+        number = 2
+        trigger = {
+			has_country_flag = overlord_color_toggled_from_ui
+		}
+    }
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					has_country_flag = overlord_color_toggled_from_ui
+				}
+				clr_country_flag = overlord_color_toggled_from_ui
+			}
+			else = {
+				set_country_flag = overlord_color_toggled_from_ui
+			}
+			every_subject_country = {
+				limit = {
+					NOT = { is_playing_custom_nation = yes }
+					NOT = { is_colonial_nation = yes }
+					is_subject_other_than_tributary_trigger = yes
+					NOT = {
+						is_subject_of_type = daimyo_vassal
+					}
+				}
+				if = {
+					limit = {
+						NOT = { has_country_flag = has_overriden_color_flag }
+					}
+					clr_country_flag = color_toggled_from_ui
+					restore_country_color = yes
+				}
+				if = {
+					limit = {
+						ROOT = {
+							has_country_flag = overlord_color_toggled_from_ui
+						}
+						is_subject_other_than_tributary_trigger = yes
+					}
+					change_country_color = { country = ROOT }
+					set_country_flag = color_toggled_from_ui
+				}
+				else_if = {
+					limit = {
+						NOT = { has_country_flag = has_overriden_color_flag }
+					}
+					clr_country_flag = color_toggled_from_ui
+					restore_country_color = yes
+				}
+			}
+		}
+	}
+	tooltip = toggle_subject_coloration_button_text
+}
+
+#召唤附庸进战
+custom_text_box = {
+    name = DD_call_favor_subject_into_war_text
+    potential = {
+		ai = no
+	}
+}
+custom_button = {
+	name = DD_call_favor_subject_into_war_gui
+	tooltip = DD_call_favor_subject_into_war_tooltip
+	potential = {
+		ai = no
+	}
+	trigger = {
+	}
+	frame = {
+        number = 1
+        trigger = {
+			NOT = { has_country_flag = DD_call_favor_subject_into_war_flag }
+		}
+    }
+	frame = {
+        number = 2
+        trigger = {
+			has_country_flag = DD_call_favor_subject_into_war_flag
+		}
+    }
+	effect = {
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = DD_call_favor_subject_into_war_flag
+				}
+			}
+			set_country_flag = DD_call_favor_subject_into_war_flag
+			custom_tooltip = DD_call_favor_subject_into_war_tt1
+		}
+		else = {
+			clr_country_flag = DD_call_favor_subject_into_war_flag
+			custom_tooltip = DD_call_favor_subject_into_war_tt2
+		}
+	}
+}

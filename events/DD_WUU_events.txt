@@ -1,0 +1,332 @@
+namespace = DD_WUU
+
+#1 炎色蔽空
+country_event = {
+	id = DD_WUU.1
+	title = DD_WUU_1_t
+	desc = DD_WUU_1_d
+	picture = VILLAGE_BURNING_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+	major = yes
+	major_trigger = {
+		capital_scope = {
+			continent = asia
+		}
+	}
+
+	option = {
+		name = DD_WUU_1a
+		if = {
+			limit = {
+				ai = yes
+			}
+			custom_tooltip = DD_WUU_1a
+			custom_tooltip = " "
+		}
+		if = {
+			limit = {
+				has_ruler_flag = DD_start_ruler
+			}
+			tooltip = {
+				kill_ruler = yes
+			}
+		}
+		DD_WUU_1a = yes
+	}
+
+}
+#2 谦恭未篡时
+country_event = {
+	id = DD_WUU.2
+	title = DD_WUU_2_t
+	desc = DD_WUU_2_d
+	picture = GIFTS_TO_EMPEROR_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+	major = yes
+
+	option = {
+		name = DD_WUU_2a
+		set_global_flag = DD_WUU_control_mandate_flag
+		add_mandate = 100
+		DD_add_ruler_personality = {
+			personality = legendary_conqueror_personality
+		}
+		DD_add_ruler_personality = {
+			personality = humane_personality
+		}
+		add_ruler_modifier = {
+			name = DD_WUU_2a_modifier
+			duration = -1
+		}
+		custom_tooltip = DD_WUU_2a_tt
+
+	}
+	after = {
+		if = {
+			limit = {
+				exists = CN4
+			}
+			CN4 = {
+				country_event = {
+					id = DD_WUU.3
+					days = 1
+				}
+			}
+		}
+	}
+}
+#3 城头变幻大王旗
+country_event = {
+	id = DD_WUU.3
+	title = DD_WUU_3_t
+	desc = DD_WUU_3_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_WUU_3a
+		declare_war_with_cb = {
+			casus_belli = cb_chinese_unification
+			who = WUU
+		}
+	}
+	option = {
+		name = DD_WUU_3b
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+	}
+	option = {
+		name = DD_WUU_3c
+		add_prestige = -25
+		complete_mission = NYDD_HMU_fight_for_heaven
+		set_country_flag = DD_WUU_3c
+	}
+}
+#4
+country_event = {
+	id = DD_WUU.4
+	title = DD_WUU_4_t
+	desc = DD_WUU_4_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_WUU_4a
+
+	}
+}
+#5
+country_event = {
+	id = DD_WUU.5
+	title = DD_WUU_5_t
+	desc = DD_WUU_5_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_WUU_5a
+
+	}
+}
+#6
+country_event = {
+	id = DD_WUU.6
+	title = DD_WUU_6_t
+	desc = DD_WUU_6_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_WUU_6a
+
+	}
+}
+#7
+country_event = {
+	id = DD_WUU.7
+	title = DD_WUU_7_t
+	desc = DD_WUU_7_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_WUU_7a
+
+	}
+}
+#8
+country_event = {
+	id = DD_WUU.8
+	title = DD_WUU_8_t
+	desc = DD_WUU_8_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_WUU_8a
+
+	}
+}
+#9
+country_event = {
+	id = DD_WUU.9
+	title = DD_WUU_9_t
+	desc = DD_WUU_9_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_WUU_9a
+
+	}
+}
+#10
+country_event = {
+	id = DD_WUU.10
+	title = DD_WUU_10_t
+	desc = DD_WUU_10_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_WUU_10a
+
+	}
+}
+#11
+country_event = {
+	id = DD_WUU.11
+	title = DD_WUU_11_t
+	desc = DD_WUU_11_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_WUU_11a
+
+	}
+}
+#12
+country_event = {
+	id = DD_WUU.12
+	title = DD_WUU_12_t
+	desc = DD_WUU_12_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_WUU_12a
+
+	}
+}
+#13
+country_event = {
+	id = DD_WUU.13
+	title = DD_WUU_13_t
+	desc = DD_WUU_13_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_WUU_13a
+
+	}
+}
+#14
+country_event = {
+	id = DD_WUU.14
+	title = DD_WUU_14_t
+	desc = DD_WUU_14_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_WUU_14a
+
+	}
+}
+#15
+country_event = {
+	id = DD_WUU.15
+	title = DD_WUU_15_t
+	desc = DD_WUU_15_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_WUU_15a
+
+	}
+}
+#16
+country_event = {
+	id = DD_WUU.16
+	title = DD_WUU_16_t
+	desc = DD_WUU_16_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_WUU_16a
+
+	}
+}
+#17
+country_event = {
+	id = DD_WUU.17
+	title = DD_WUU_17_t
+	desc = DD_WUU_17_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_WUU_17a
+
+	}
+}
+#18
+country_event = {
+	id = DD_WUU.18
+	title = DD_WUU_18_t
+	desc = DD_WUU_18_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_WUU_18a
+
+	}
+}
+#19
+country_event = {
+	id = DD_WUU.19
+	title = DD_WUU_19_t
+	desc = DD_WUU_19_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_WUU_19a
+
+	}
+}
+#20
+country_event = {
+	id = DD_WUU.20
+	title = DD_WUU_20_t
+	desc = DD_WUU_20_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_WUU_20a
+
+	}
+}

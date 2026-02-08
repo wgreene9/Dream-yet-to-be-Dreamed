@@ -1,0 +1,404 @@
+custom_button = {
+	name = DD_HMU_set_dao_subject_gui
+	tooltip = DD_HMU_set_dao_subject_gui
+	potential = {
+		FROM = {
+			ai = no
+			has_country_flag = DD_HMU_unlock_dao_gui
+			has_government_mechanic = NYAB_HMU_absulute_mechanic
+		}
+		owned_by = FROM
+	}
+	trigger = {
+		FROM = {
+			adm_power_cost = 50
+		}
+		#superregion = china_superregion
+
+		#这个有意义吗？
+		#穷举地狱真的不会卡死？
+		custom_trigger_tooltip = {
+			tooltip = DD_HMU_set_dao_subject_gui_ttt
+			OR = {
+				AND = {
+					OR = {
+						area = guangdong_area
+						area = guangxi_area
+						area = west_guangdong_area
+					}
+					FROM = {
+						OR = {
+							NOT = { exists = HM0 }
+							overlord_of = HM0
+						}
+					}
+				}
+				AND = {
+					OR = {
+						area = yun_gui_area
+						area = yun_gui_borderland_area
+					}
+					FROM = {
+						OR = {
+							NOT = { exists = HM1 }
+							overlord_of = HM1
+						}
+					}
+				}
+
+				AND = {
+					OR = {
+						area = huguang_area
+						area = hunan_area
+					}
+					FROM = {
+						OR = {
+							NOT = { exists = HM2 }
+							overlord_of = HM2
+						}
+					}
+				}
+
+				AND = {
+					OR = {
+						area = chuanbei_area
+						area = chuannan_area
+						area = sichuan_area
+					}
+					FROM = {
+						OR = {
+							NOT = { exists = HM3 }
+							overlord_of = HM3
+						}
+					}
+				}
+
+				AND = {
+					OR = {
+						area = liaoning_area
+						area = south_hebei_area
+						area = hebei_area
+					}
+					FROM = {
+						OR = {
+							NOT = { exists = HM4 }
+							overlord_of = HM4
+						}
+					}
+				}
+
+				AND = {
+					OR = {
+						province_id = 702
+						province_id = 4223
+						province_id = 701
+						area = shanxi_area
+					}
+					FROM = {
+						OR = {
+							NOT = { exists = HM5 }
+							overlord_of = HM5
+						}
+					}
+				}
+				AND = {
+					OR = {
+						area = gansu_area
+						area = shaanxi_area
+						area = west_gansu_area
+						province_id = 2191
+						province_id = 4676
+						province_id = 709
+					}
+					FROM = {
+						OR = {
+							NOT = { exists = HM6 }
+							overlord_of = HM6
+						}
+					}
+				}
+				AND = {
+					OR = {
+						area = shandong_area
+						area = jiangsu_area
+						area = anhui_area
+					}
+					FROM = {
+						OR = {
+							NOT = { exists = HM7 }
+							overlord_of = HM7
+						}
+					}
+				}
+				AND = {
+					OR = {
+						area = henan_area
+						area = north_henan_area
+					}
+					FROM = {
+						OR = {
+							NOT = { exists = HM8 }
+							overlord_of = HM8
+						}
+					}
+				}
+				AND = {
+					OR = {
+						area = turpan_kumul_area
+						area = zungaria_area
+						area = north_zungaria
+						area = jetysuu_area
+						area = kashgaria_area
+						area = tarim_basin_area
+						area = shanshan_area
+					}
+					FROM = {
+						OR = {
+							NOT = { exists = HM9 }
+							overlord_of = HM9
+						}
+					}
+				}
+				AND = {
+					OR = {
+						area = red_river_delta_area
+						area = vietnam_area
+						area = champa_area
+					}
+					FROM = {
+						OR = {
+							NOT = { exists = JOO }
+							overlord_of = JOO
+						}
+					}
+				}
+				AND = {
+					OR = {
+						region = korea_region
+					}
+					FROM = {
+						OR = {
+							NOT = { exists = KOR }
+							overlord_of = KOR
+						}
+					}
+				}
+				AND = {
+					OR = {
+						region = mongolia_region
+					}
+					NOT = {
+						OR = {
+							area = turpan_kumul_area
+							area = zungaria_area
+							area = north_zungaria
+							area = ordos_area
+							province_id = 702
+						}
+					}
+					FROM = {
+						OR = {
+							NOT = { exists = KHA }
+							overlord_of = KHA
+						}
+					}
+				}
+				AND = {
+					OR = {
+						region = manchuria_region
+					}
+					NOT = {
+						OR = {
+							area = liaoning_area
+						}
+					}
+					FROM = {
+						OR = {
+							NOT = { exists = MCH }
+							overlord_of = MCH
+						}
+					}
+				}
+				AND = {
+					OR = {
+						region = tibet_region
+					}
+					FROM = {
+						OR = {
+							NOT = { exists = TIB }
+							overlord_of = TIB
+						}
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		custom_tooltip = DD_HMU_set_dao_subject_gui_tt
+		DD_HMU_release_dao_effect = {
+			scope = "
+			OR = {
+				area = guangdong_area
+				area = guangxi_area
+				area = west_guangdong_area
+			}
+			"
+			tag = HM0
+		}
+		DD_HMU_release_dao_effect = {
+			scope = "
+			OR = {
+				area = yun_gui_area
+				area = yun_gui_borderland_area
+			}
+			"
+			tag = HM1
+		}
+		DD_HMU_release_dao_effect = {
+			scope = "
+			OR = {
+				area = huguang_area
+				area = hunan_area
+			}
+			"
+			tag = HM2
+		}
+		DD_HMU_release_dao_effect = {
+			scope = "
+			OR = {
+				area = chuanbei_area
+				area = chuannan_area
+				area = sichuan_area
+			}
+			"
+			tag = HM3
+		}
+		DD_HMU_release_dao_effect = {
+			scope = "
+			OR = {
+				area = liaoning_area
+				area = south_hebei_area
+				area = hebei_area
+			}
+			"
+			tag = HM4
+		}
+
+		DD_HMU_release_dao_effect = {
+			scope = "
+			OR = {
+				province_id = 702
+				province_id = 4223
+				province_id = 701
+				area = shanxi_area
+			}
+			"
+			tag = HM5
+		}
+
+		DD_HMU_release_dao_effect = {
+			scope = "
+			OR = {
+				area = gansu_area
+				area = shaanxi_area
+				area = west_gansu_area
+				province_id = 2191
+				province_id = 4676
+				province_id = 709
+			}
+			"
+			tag = HM6
+		}
+
+		DD_HMU_release_dao_effect = {
+			scope = "
+			OR = {
+				area = shandong_area
+				area = jiangsu_area
+				area = anhui_area
+			}
+			"
+			tag = HM7
+		}
+		DD_HMU_release_dao_effect = {
+			scope = "
+			OR = {
+				area = henan_area
+				area = north_henan_area
+			}
+			"
+			tag = HM8
+		}
+		DD_HMU_release_dao_effect = {
+			scope = "
+			OR = {
+				area = turpan_kumul_area
+				area = zungaria_area
+				area = north_zungaria
+				area = jetysuu_area
+				area = kashgaria_area
+				area = tarim_basin_area
+				area = shanshan_area
+			}
+			"
+			tag = HM9
+		}
+		DD_HMU_release_dao_effect = {
+			scope = "
+			OR = {
+				area = red_river_delta_area
+				area = vietnam_area
+				area = champa_area
+			}
+			"
+			tag = JOO
+		}
+		DD_HMU_release_dao_effect = {
+			scope = "
+			OR = {
+				region = korea_region
+			}
+			"
+			tag = KOR
+		}
+		DD_HMU_release_dao_effect = {
+			scope = "
+			OR = {
+				region = mongolia_region
+			}
+			NOT = {
+				OR = {
+					area = turpan_kumul_area
+					area = zungaria_area
+					area = north_zungaria
+					area = ordos_area
+					province_id = 702
+				}
+			}
+			"
+			tag = KHA
+		}
+		DD_HMU_release_dao_effect = {
+			scope = "
+			OR = {
+				region = manchuria_region
+			}
+			NOT = {
+				OR = {
+					area = liaoning_area
+				}
+			}
+			"
+			tag = MCH
+		}
+		DD_HMU_release_dao_effect = {
+			scope = "
+			OR = {
+				region = tibet_region
+			}
+			"
+			tag = TIB
+		}
+
+	}
+}

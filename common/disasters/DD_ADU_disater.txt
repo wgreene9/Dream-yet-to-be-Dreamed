@@ -1,0 +1,227 @@
+#阴霾
+DD_ADU_religiou_war = {
+	potential = {
+		NOT = {
+			has_country_flag = DD_ADU_religiou_war_end
+		}
+		tag = ADU
+	}
+	
+	can_start = {
+		num_of_owned_provinces_with = {
+			value = 40
+		}
+	}
+	
+	can_stop = {
+		always = no
+	}
+	
+	progress = {
+		modifier = {
+			factor = 100
+			always = yes
+		}
+	}
+	
+	can_end = {
+		custom_trigger_tooltip = {
+			tooltip = DD_ADU_religiou_war_ttt
+			has_country_flag = DD_ADU_religiou_war_end
+		}
+		NOT = {
+			num_of_rebel_armies = 1
+		}
+		NOT = {
+			num_of_rebel_controlled_provinces = 1
+		}
+		stability = 1
+	}
+	
+	modifier = {
+		stability_cost_modifier = 0.25
+		no_religion_penalty = yes
+		global_unrest = 4
+	}
+	on_monthly = {
+		
+		random_events = {
+			380 = 0
+			20 = DD_ADU.54
+		}
+	}
+	
+	on_start = DD_ADU.50
+	on_end = DD_ADU.51
+}
+#冷焰
+DD_ADU_religiou_war_cold = {
+	potential = {
+		NOT = {
+			has_country_flag = DD_ADU_religiou_war_end
+		}
+		tag = ADU
+	}
+	
+	can_start = {
+		has_disaster = DD_ADU_religiou_war
+	}
+	
+	can_stop = {
+		always = no
+	}
+	
+	progress = {
+		modifier = {
+			factor = 1
+			custom_trigger_tooltip = {
+				tooltip = DD_ADU_religiou_war_cold_ttt1
+				has_country_flag = DD_ADU_tolerance_flag
+			}
+		}
+		modifier = {
+			factor = 1
+			culture = andalucian
+		}
+		modifier = {
+			factor = -1
+			is_at_war = yes
+		}
+		modifier = {
+			factor = 1
+			has_estate_privilege = estate_dhimmi_guaranteed_autonomy
+		}
+		modifier = {
+			factor = 1
+			has_estate_privilege = estate_dhimmi_tolerance
+		}
+	}
+	
+	can_end = {
+		NOT = {
+			num_of_rebel_armies = 1
+		}
+		NOT = {
+			num_of_rebel_controlled_provinces = 1
+		}
+		stability = 1
+	}
+	
+	modifier = {
+		stability_cost_modifier = 0.25
+		global_unrest = 4
+	}
+	on_monthly = {
+	}
+	on_start = DD_ADU.52
+	on_end = DD_ADU.51
+}
+#爆燃
+DD_ADU_religiou_war_hot = {
+	potential = {
+		NOT = {
+			has_country_flag = DD_ADU_religiou_war_end
+		}
+		tag = ADU
+	}
+	
+	can_start = {
+		has_disaster = DD_ADU_religiou_war
+	}
+	
+	can_stop = {
+		always = no
+	}
+	
+	progress = {
+		modifier = {
+			factor = 1
+			custom_trigger_tooltip = {
+				tooltip = DD_ADU_religiou_war_hot_ttt1
+				has_country_flag = DD_ADU_religious_flag
+			}
+		}
+		modifier = {
+			factor = 1
+			custom_trigger_tooltip = {
+				tooltip = DD_ADU_religiou_war_hot_ttt3
+				has_country_flag = DD_ADU_55a
+			}
+		}
+		modifier = {
+			factor = 0.5
+			custom_trigger_tooltip = {
+				tooltip = DD_ADU_religiou_war_hot_ttt4
+				has_country_flag = DD_ADU_55b
+			}
+		}
+		modifier = {
+			factor = 1
+			culture = adalusi
+		}
+		modifier = {
+			factor = 1
+			is_at_war = yes
+		}
+		modifier = {
+			factor = 1
+			has_estate_privilege = estate_church_enforced_one_faith
+		}
+		modifier = {
+			factor = 1
+			has_estate_privilege = estate_church_for_the_faith
+		}
+		modifier = {
+			factor = 0.5
+			custom_trigger_tooltip = {
+				tooltip = DD_ADU_religiou_war_hot_ttt21
+				NOT = {
+					has_global_modifier_value = {
+						which = tolerance_heathen
+						value = 0.01
+					}
+				}
+			}
+		}
+		modifier = {
+			factor = 0.5
+			custom_trigger_tooltip = {
+				tooltip = DD_ADU_religiou_war_hot_ttt22
+				NOT = {
+					has_global_modifier_value = {
+						which = tolerance_heathen
+						value = -0.99
+					}
+				}
+			}
+		}
+		modifier = {
+			factor = 0.5
+			custom_trigger_tooltip = {
+				tooltip = DD_ADU_religiou_war_hot_ttt23
+				NOT = {
+					has_global_modifier_value = {
+						which = tolerance_heathen
+						value = -1.99
+					}
+				}
+			}
+		}
+	}
+	
+	can_end = {
+		always = no
+	}
+	
+	modifier = {
+		tolerance_heathen = -6
+		global_unrest = 2
+		tolerance_own = 2
+		cb_on_religious_enemies = yes
+		manpower_in_true_faith_provinces = 0.25
+	}
+	on_monthly = {
+	}
+	on_start = DD_ADU.53
+	on_end = DD_ADU.51
+}

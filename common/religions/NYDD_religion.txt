@@ -1,0 +1,1398 @@
+# eastern = {
+
+
+# }
+muslim = {
+
+	khawarij = {
+		color = { 227 41 71 }
+		icon = 41
+		allowed_center_conversion = {
+			ibadi
+			shiite
+			sunni
+		}
+		country = {
+			tolerance_own = 1
+			monthly_piety_accelerator = 0.001
+		}
+		country_as_secondary = {
+			tolerance_own = 1
+		}
+		province = {
+			local_missionary_strength = -0.02
+		}
+
+		heretic = { BEKTASHI AHMADI ZIKRI YAZIDI sunni}
+
+		uses_piety = yes				# Uses piety mechanics
+	}
+}
+christian = {
+	NYDD_bosnia_religion = {
+		color = { 0 156 147 }
+		icon = 40
+		country = {
+			missionaries = 1
+			warscore_cost_vs_other_religion = -0.1
+		}
+		country_as_secondary = {
+			warscore_cost_vs_other_religion = -0.1
+		}
+		province = {
+			local_missionary_strength = -0.02
+		}
+
+		on_convert = {
+			change_religion = NYDD_bosnia_religion
+			remove_country_modifier = counter_reformation
+			remove_country_modifier = the_statue_in_restraint_of_appeals
+			remove_country_modifier = revocation_of_restraint_of_appeals
+			remove_country_modifier = bavarian_jesuits
+			remove_country_modifier = the_societas_jesu
+			remove_country_modifier = the_declaration_of_indulgence
+			remove_country_modifier = de_heretico_comburendo
+			remove_country_modifier = the_conventicle_act
+			add_country_modifier = {
+				name = "conversion_zeal"
+				duration = 3650
+			}
+			every_known_country = {
+				limit = {
+					reverse_has_opinion_modifier = {
+						who = ROOT
+						modifier = opinion_demote_pope
+					}
+				}
+				reverse_remove_opinion = {
+					who = ROOT
+					modifier = opinion_demote_pope
+				}
+			}
+		}
+
+		heretic = { METHODIST BAPTIST QUAKER }
+
+		fervor = yes
+	}
+	DD_armenian_religion = {
+
+		flags_with_emblem_percentage = 20
+		flag_emblem_index_range = { 1 4 }
+
+		color = { 178 0 76 }
+		icon = 14
+		country = {
+			manpower_in_true_faith_provinces = 0.1
+			tolerance_own = 1
+		}
+		country_as_secondary = {
+			manpower_in_true_faith_provinces = 0.15
+		}
+		province = {
+			local_missionary_strength = -0.02
+		}
+
+		heretic = { ZAMIKAELITES STEPHANITES EUSTATHIANS }
+
+		misguided_heretic = yes
+
+		holy_sites = { 358 1227 2313 1234 419 }
+
+		blessings = {
+			legitimize_government
+			encourage_warriors_of_the_faith
+			send_monks_to_establish_monasteries
+			promote_territorial_rights
+			will_of_the_martyrs
+		}
+	}
+	rus_orthodox = {
+		color = { 178 127 50 }
+		icon = 46
+		country = {
+			stability_cost_modifier = -0.1
+			tolerance_own = 1
+		}
+		country_as_secondary = {
+			global_colonial_growth = 10
+			tolerance_own = 1
+		}
+		province = {
+			local_missionary_strength = -0.01
+		}
+
+
+		heretic = { OLD_BELIEVER MOLOKAN DUKHOBOR KHLYST SKOPTSY ICONOCLAST }
+
+		has_patriarchs = yes		# Uses patriarch authority
+		misguided_heretic = yes		# Other christians hate them less
+
+		orthodox_icons = {
+			# If no icon has ai_will_do above 1 - <current patriarch authority> , the AI will not enact it. (60% PA = 0.6 -> ai_will_do has to be at least 0.4)
+
+			#东正教通用
+			icon_michael = {
+				discipline = 0.05
+				manpower_recovery_speed = 0.1
+
+				allow = {
+					always = yes
+				}
+
+				visible = {
+					always = yes
+				}
+
+				ai_will_do = {
+					factor = 0.05
+					modifier = {
+						factor = 0
+						is_at_war = no
+					}
+					modifier = {
+						factor = 3
+						is_in_important_war = yes
+					}
+				}
+			}
+			icon_eleusa = {
+				global_unrest = -3
+				harsh_treatment_cost = -0.25
+
+				allow = {
+					always = yes
+				}
+
+				visible = {
+					always = yes
+				}
+
+				ai_will_do = {
+					factor = 0.02
+					modifier = {
+						factor = 0
+						NOT = {
+							calc_true_if = {
+								all_owned_province = {
+									unrest = 1
+								}
+								amount = 2
+							}
+						}
+					}
+					modifier = {
+						factor = 3
+						calc_true_if = {
+							all_owned_province = {
+								unrest = 1
+							}
+							amount = 5
+						}
+					}
+				}
+			}
+			icon_pancreator = {
+				development_cost = -0.10
+				build_cost = -0.1
+
+				allow = {
+					always = yes
+				}
+
+				visible = {
+					always = yes
+				}
+
+				ai_will_do = {
+					factor = 0
+				}
+			}
+			icon_nicholas = {
+				improve_relation_modifier = 0.25
+				ae_impact = -0.1
+
+				visible = {
+					always = yes
+				}
+
+				allow = {
+					always = yes
+				}
+				ai_will_do = {
+					factor = 0.01
+				}
+			}
+			icon_climacus = {
+				global_institution_spread = 0.5
+				embracement_cost = -0.25
+
+				visible = {
+					always = yes
+				}
+
+				allow = {
+					always = yes
+				}
+				ai_will_do = {
+					factor = 0.02
+					modifier = {
+						factor = 0
+						NOT = {
+							calc_true_if = {
+								all_owned_province = {
+									current_institution = 1
+									NOT = { current_institution = 95 }
+								}
+								amount = 1
+							}
+						}
+					}
+					modifier = {
+						factor = 3
+						calc_true_if = {
+							all_owned_province = {
+								current_institution = 1
+								NOT = { current_institution = 95 }
+							}
+							amount = 5
+						}
+					}
+				}
+			}
+
+			#DD
+			#希腊正教
+			icon_greek_constantine_the_great = {
+				visible = {
+					OR = {
+						religion = greek_orthodox
+						religion = orthodox
+					}
+				}
+
+				allow = {
+					OR = {
+						religion = greek_orthodox
+						religion = orthodox
+					}
+				}
+				core_creation = -0.1
+				tolerance_heretic = 3
+				ai_will_do = {
+					factor = 0.5
+				}
+			}
+			icon_greek_helena = {
+				visible = {
+					OR = {
+						religion = greek_orthodox
+						religion = orthodox
+					}
+				}
+
+				allow = {
+					OR = {
+						religion = greek_orthodox
+						religion = orthodox
+					}
+				}
+				war_exhaustion = -0.1
+				warscore_cost_vs_other_religion = -0.1
+				ai_will_do = {
+					factor = 0.5
+				}
+			}
+			icon_greek_theodora = {
+				visible = {
+					OR = {
+						religion = greek_orthodox
+						religion = orthodox
+					}
+				}
+
+				allow = {
+					OR = {
+						religion = greek_orthodox
+						religion = orthodox
+					}
+				}
+				tolerance_own = 3
+				same_religion_advisor_cost = -0.25
+				ai_will_do = {
+					factor = 0.5
+				}
+			}
+			icon_greek_theodosius = {
+				visible = {
+					OR = {
+						religion = greek_orthodox
+						religion = orthodox
+					}
+				}
+
+				allow = {
+					OR = {
+						religion = greek_orthodox
+						religion = orthodox
+					}
+				}
+				global_missionary_strength = 0.03
+				missionaries = 1
+				ai_will_do = {
+					factor = 0.5
+				}
+			}
+			icon_greek_justinian = {
+				visible = {
+					OR = {
+						religion = greek_orthodox
+						religion = orthodox
+					}
+				}
+
+				allow = {
+					OR = {
+						religion = greek_orthodox
+						religion = orthodox
+					}
+				}
+				global_autonomy = -0.1
+				min_autonomy_in_territories = -0.1
+				ai_will_do = {
+					factor = 0.5
+				}
+			}
+
+			#罗斯正教
+			icon_rus_olga = {
+				visible = {
+					OR = {
+						religion = rus_orthodox
+						religion = orthodox
+					}
+				}
+
+				allow = {
+					OR = {
+						religion = rus_orthodox
+						religion = orthodox
+					}
+				}
+				female_advisor_chance = 1
+				religious_unity = 0.5
+				ai_will_do = {
+					factor = 0.5
+				}
+			}
+			icon_rus_vladimir = {
+				visible = {
+					OR = {
+						religion = rus_orthodox
+						religion = orthodox
+					}
+				}
+
+				allow = {
+					OR = {
+						religion = rus_orthodox
+						religion = orthodox
+					}
+				}
+				tolerance_own = 3
+				manpower_in_true_faith_provinces = 0.1
+				ai_will_do = {
+					factor = 0.5
+				}
+			}
+			icon_rus_boris = {
+				visible = {
+					OR = {
+						religion = rus_orthodox
+						religion = orthodox
+					}
+				}
+
+				allow = {
+					OR = {
+						religion = rus_orthodox
+						religion = orthodox
+					}
+				}
+				no_stability_loss_on_monarch_death = yes
+				stability_cost_modifier = -0.25
+				ai_will_do = {
+					factor = 0.5
+				}
+			}
+			icon_rus_nevsky = {
+				visible = {
+					OR = {
+						religion = rus_orthodox
+						religion = orthodox
+					}
+				}
+
+				allow = {
+					OR = {
+						religion = rus_orthodox
+						religion = orthodox
+					}
+				}
+				land_morale = 0.05
+				morale_damage_received = -0.1
+				ai_will_do = {
+					factor = 0.5
+				}
+			}
+			icon_rus_dmitry = {
+				visible = {
+					OR = {
+						religion = rus_orthodox
+						religion = orthodox
+					}
+				}
+
+				allow = {
+					OR = {
+						religion = rus_orthodox
+						religion = orthodox
+					}
+				}
+				diplomatic_reputation = 3
+				diplomatic_upkeep = 1
+				ai_will_do = {
+					factor = 0.5
+				}
+			}
+		}
+	}
+	greek_orthodox = {
+		color = { 178 127 128 }
+		icon = 45
+		country = {
+			stability_cost_modifier = -0.1
+			tolerance_own = 1
+		}
+		country_as_secondary = {
+			global_colonial_growth = 10
+			tolerance_own = 1
+		}
+		province = {
+			local_missionary_strength = -0.01
+		}
+
+
+		heretic = { OLD_BELIEVER MOLOKAN DUKHOBOR KHLYST SKOPTSY ICONOCLAST }
+
+		has_patriarchs = yes		# Uses patriarch authority
+		misguided_heretic = yes		# Other christians hate them less
+
+		orthodox_icons = {
+			# If no icon has ai_will_do above 1 - <current patriarch authority> , the AI will not enact it. (60% PA = 0.6 -> ai_will_do has to be at least 0.4)
+
+			#东正教通用
+			icon_michael = {
+				discipline = 0.05
+				manpower_recovery_speed = 0.1
+
+				allow = {
+					always = yes
+				}
+
+				visible = {
+					always = yes
+				}
+
+				ai_will_do = {
+					factor = 0.05
+					modifier = {
+						factor = 0
+						is_at_war = no
+					}
+					modifier = {
+						factor = 3
+						is_in_important_war = yes
+					}
+				}
+			}
+			icon_eleusa = {
+				global_unrest = -3
+				harsh_treatment_cost = -0.25
+
+				allow = {
+					always = yes
+				}
+
+				visible = {
+					always = yes
+				}
+
+				ai_will_do = {
+					factor = 0.02
+					modifier = {
+						factor = 0
+						NOT = {
+							calc_true_if = {
+								all_owned_province = {
+									unrest = 1
+								}
+								amount = 2
+							}
+						}
+					}
+					modifier = {
+						factor = 3
+						calc_true_if = {
+							all_owned_province = {
+								unrest = 1
+							}
+							amount = 5
+						}
+					}
+				}
+			}
+			icon_pancreator = {
+				development_cost = -0.10
+				build_cost = -0.1
+
+				allow = {
+					always = yes
+				}
+
+				visible = {
+					always = yes
+				}
+
+				ai_will_do = {
+					factor = 0
+				}
+			}
+			icon_nicholas = {
+				improve_relation_modifier = 0.25
+				ae_impact = -0.1
+
+				visible = {
+					always = yes
+				}
+
+				allow = {
+					always = yes
+				}
+				ai_will_do = {
+					factor = 0.01
+				}
+			}
+			icon_climacus = {
+				global_institution_spread = 0.5
+				embracement_cost = -0.25
+
+				visible = {
+					always = yes
+				}
+
+				allow = {
+					always = yes
+				}
+				ai_will_do = {
+					factor = 0.02
+					modifier = {
+						factor = 0
+						NOT = {
+							calc_true_if = {
+								all_owned_province = {
+									current_institution = 1
+									NOT = { current_institution = 95 }
+								}
+								amount = 1
+							}
+						}
+					}
+					modifier = {
+						factor = 3
+						calc_true_if = {
+							all_owned_province = {
+								current_institution = 1
+								NOT = { current_institution = 95 }
+							}
+							amount = 5
+						}
+					}
+				}
+			}
+
+			#DD
+			#希腊正教
+			icon_greek_constantine_the_great = {
+				visible = {
+					OR = {
+						religion = greek_orthodox
+						religion = orthodox
+					}
+				}
+
+				allow = {
+					OR = {
+						religion = greek_orthodox
+						religion = orthodox
+					}
+				}
+				core_creation = -0.1
+				tolerance_heretic = 3
+				ai_will_do = {
+					factor = 0.5
+				}
+			}
+			icon_greek_helena = {
+				visible = {
+					OR = {
+						religion = greek_orthodox
+						religion = orthodox
+					}
+				}
+
+				allow = {
+					OR = {
+						religion = greek_orthodox
+						religion = orthodox
+					}
+				}
+				war_exhaustion = -0.1
+				warscore_cost_vs_other_religion = -0.1
+				ai_will_do = {
+					factor = 0.5
+				}
+			}
+			icon_greek_theodora = {
+				visible = {
+					OR = {
+						religion = greek_orthodox
+						religion = orthodox
+					}
+				}
+
+				allow = {
+					OR = {
+						religion = greek_orthodox
+						religion = orthodox
+					}
+				}
+				tolerance_own = 3
+				same_religion_advisor_cost = -0.25
+				ai_will_do = {
+					factor = 0.5
+				}
+			}
+			icon_greek_theodosius = {
+				visible = {
+					OR = {
+						religion = greek_orthodox
+						religion = orthodox
+					}
+				}
+
+				allow = {
+					OR = {
+						religion = greek_orthodox
+						religion = orthodox
+					}
+				}
+				global_missionary_strength = 0.03
+				missionaries = 1
+				ai_will_do = {
+					factor = 0.5
+				}
+			}
+			icon_greek_justinian = {
+				visible = {
+					OR = {
+						religion = greek_orthodox
+						religion = orthodox
+					}
+				}
+
+				allow = {
+					OR = {
+						religion = greek_orthodox
+						religion = orthodox
+					}
+				}
+				global_autonomy = -0.1
+				min_autonomy_in_territories = -0.1
+				ai_will_do = {
+					factor = 0.5
+				}
+			}
+
+			#罗斯正教
+			icon_rus_olga = {
+				visible = {
+					OR = {
+						religion = rus_orthodox
+						religion = orthodox
+					}
+				}
+
+				allow = {
+					OR = {
+						religion = rus_orthodox
+						religion = orthodox
+					}
+				}
+				female_advisor_chance = 1
+				religious_unity = 0.5
+				ai_will_do = {
+					factor = 0.5
+				}
+			}
+			icon_rus_vladimir = {
+				visible = {
+					OR = {
+						religion = rus_orthodox
+						religion = orthodox
+					}
+				}
+
+				allow = {
+					OR = {
+						religion = rus_orthodox
+						religion = orthodox
+					}
+				}
+				tolerance_own = 3
+				manpower_in_true_faith_provinces = 0.1
+				ai_will_do = {
+					factor = 0.5
+				}
+			}
+			icon_rus_boris = {
+				visible = {
+					OR = {
+						religion = rus_orthodox
+						religion = orthodox
+					}
+				}
+
+				allow = {
+					OR = {
+						religion = rus_orthodox
+						religion = orthodox
+					}
+				}
+				no_stability_loss_on_monarch_death = yes
+				stability_cost_modifier = -0.25
+				ai_will_do = {
+					factor = 0.5
+				}
+			}
+			icon_rus_nevsky = {
+				visible = {
+					OR = {
+						religion = rus_orthodox
+						religion = orthodox
+					}
+				}
+
+				allow = {
+					OR = {
+						religion = rus_orthodox
+						religion = orthodox
+					}
+				}
+				land_morale = 0.05
+				morale_damage_received = -0.1
+				ai_will_do = {
+					factor = 0.5
+				}
+			}
+			icon_rus_dmitry = {
+				visible = {
+					OR = {
+						religion = rus_orthodox
+						religion = orthodox
+					}
+				}
+
+				allow = {
+					OR = {
+						religion = rus_orthodox
+						religion = orthodox
+					}
+				}
+				diplomatic_reputation = 3
+				diplomatic_upkeep = 1
+				ai_will_do = {
+					factor = 0.5
+				}
+			}
+		}
+	}
+	jingjiao = {
+		color = { 230 210 170 }
+		icon = 33
+		country = {
+			religious_unity = 0.25
+			tolerance_own = 1
+		}
+		country_as_secondary = {
+			religious_unity = 0.25
+		}
+		province = {
+			local_missionary_strength = -0.01
+		}
+		heretic = { OLD_BELIEVER MOLOKAN DUKHOBOR KHLYST SKOPTSY ICONOCLAST }
+
+		has_patriarchs = yes		# Uses patriarch authority
+		misguided_heretic = yes		# Other christians hate them less
+
+		orthodox_icons = {
+			# If no icon has ai_will_do above 1 - <current patriarch authority> , the AI will not enact it. (60% PA = 0.6 -> ai_will_do has to be at least 0.4)
+
+			icon_michael = {
+				discipline = 0.05
+				manpower_recovery_speed = 0.1
+
+				allow = {
+					always = yes
+				}
+
+				visible = {
+					always = yes
+				}
+
+				ai_will_do = {
+					factor = 0.05
+					modifier = {
+						factor = 0
+						is_at_war = no
+					}
+					modifier = {
+						factor = 3
+						is_in_important_war = yes
+					}
+				}
+			}
+
+			icon_eleusa = {
+				global_unrest = -3
+				harsh_treatment_cost = -0.25
+
+				allow = {
+					always = yes
+				}
+
+				visible = {
+					always = yes
+				}
+
+				ai_will_do = {
+					factor = 0.02
+					modifier = {
+						factor = 0
+						NOT = {
+							calc_true_if = {
+								all_owned_province = {
+									unrest = 1
+								}
+								amount = 2
+							}
+						}
+					}
+					modifier = {
+						factor = 3
+						calc_true_if = {
+							all_owned_province = {
+								unrest = 1
+							}
+							amount = 5
+						}
+					}
+				}
+			}
+
+			icon_pancreator = {
+				development_cost = -0.10
+				build_cost = -0.1
+
+				allow = {
+					always = yes
+				}
+
+				visible = {
+					always = yes
+				}
+
+				ai_will_do = {
+					factor = 0
+				}
+			}
+
+			icon_nicholas = {
+				improve_relation_modifier = 0.25
+				ae_impact = -0.1
+
+				visible = {
+					always = yes
+				}
+
+				allow = {
+					always = yes
+				}
+				ai_will_do = {
+					factor = 0.01
+				}
+			}
+
+			icon_climacus = {
+				global_institution_spread = 0.25
+				embracement_cost = -0.2
+
+				visible = {
+					always = yes
+				}
+
+				allow = {
+					always = yes
+				}
+				ai_will_do = {
+					factor = 0.02
+					modifier = {
+						factor = 0
+						NOT = {
+							calc_true_if = {
+								all_owned_province = {
+									current_institution = 1
+									NOT = { current_institution = 95 }
+								}
+								amount = 1
+							}
+						}
+					}
+					modifier = {
+						factor = 3
+						calc_true_if = {
+							all_owned_province = {
+								current_institution = 1
+								NOT = { current_institution = 95 }
+							}
+							amount = 5
+						}
+					}
+				}
+			}
+		}
+	}
+	empire_catholic = {
+		color = { 150 204 0 }
+		icon = 42
+		allowed_center_conversion = {
+			reformed
+			protestant
+			catholic
+		}
+		country = {
+			tolerance_own = 1
+			imperial_authority_value = 0.1
+		}
+
+		country_as_secondary = {
+			diplomatic_reputation = 1
+			advisor_pool = 1
+		}
+
+		#hre_religion = yes
+
+		on_convert = {
+			change_religion = empire_catholic
+			add_prestige = -100
+
+			remove_country_modifier = the_test_act
+			remove_country_modifier = superintendent_office
+			remove_country_modifier = the_popery_act
+
+			add_country_modifier = {
+				name = "conversion_zeal"
+				duration = 3650
+			}
+
+		}
+		holy_sites = {
+			1878 85 1876 80 104 118 266
+		}
+		blessings = {
+			blessing_emp_warrior
+			blessing_emp_honor
+			blessing_emp_rightful
+			blessing_emp_faith
+			blessing_emp_harmory
+			blessing_emp_inter_trade
+			blessing_emp_reform
+			blessing_emp_defender
+		}
+		heretic = { BOGOMILIST WALDENSIAN FRATICELLI LOLLARD SOCINIAN }
+
+	}
+	insular_catholic = {
+		color = { 100 190 205 }
+		misguided_heretic = yes
+		icon = 37
+		allowed_center_conversion = {
+			reformed
+			protestant
+			catholic
+		}
+		country = {
+			relation_with_heretics = 10
+			reverse_relation_with_heretic_religion = 10
+		}
+		province = {
+			local_missionary_strength = -0.01
+		}
+
+		country_as_secondary = {
+			build_cost = -0.1
+			build_time = -0.1
+		}
+
+		#hre_religion = yes
+
+		on_convert = {
+			change_religion = insular_catholic
+			add_prestige = -100
+
+			remove_country_modifier = the_test_act
+			remove_country_modifier = superintendent_office
+			remove_country_modifier = the_popery_act
+
+			add_country_modifier = {
+				name = "conversion_zeal"
+				duration = 3650
+			}
+
+		}
+		fervor = yes
+		heretic = { BOGOMILIST WALDENSIAN FRATICELLI LOLLARD SOCINIAN }
+
+	}
+}
+DD_confucianism_group = {
+
+	flags_with_emblem_percentage = 33
+	flag_emblem_index_range = { 58 80 }
+
+	#巫学
+	wu_confucianism = {
+		color = { 161 130 60 }
+		icon = 9
+		country = {
+			tolerance_heretic = 2
+			global_unrest = -1
+		}
+		country_as_secondary = {
+			global_unrest = -1
+			stability_cost_modifier = -0.1
+		}
+		heretic = { outward_confucianism }
+		uses_harmony = yes
+		harmonized_modifier = harmonized_confucianism
+	}
+	#回学
+	muslim_confucianism = {
+		color = { 124 255 100 }
+		icon = 9
+		country = {
+			tolerance_heretic = 2
+			trade_efficiency = 0.1
+		}
+		country_as_secondary = {
+			trade_efficiency = 0.1
+			stability_cost_modifier = -0.1
+		}
+		heretic = { outward_confucianism }
+		uses_harmony = yes
+		harmonized_modifier = harmonized_confucianism
+	}
+	#天学
+	jesu_confucianism = {
+		color = { 255 248 196 }
+		icon = 9
+		country = {
+			tolerance_heretic = 2
+			dip_tech_cost_modifier = -0.1
+		}
+		country_as_secondary = {
+			dip_tech_cost_modifier = -0.1
+			stability_cost_modifier = -0.1
+		}
+		heretic = { outward_confucianism }
+		uses_harmony = yes
+		harmonized_modifier = harmonized_confucianism
+	}
+	#攘夷派
+	outward_confucianism = {
+		color = { 214 229 200 }
+		icon = 9
+		country = {
+			tolerance_heretic = 2
+			mil_tech_cost_modifier = -0.1
+		}
+		country_as_secondary = {
+			mil_tech_cost_modifier = -0.1
+			land_morale  = 0.05
+		}
+		heretic = { confucianism }
+		# aspects = {
+
+		# }
+		uses_harmony = yes
+		harmonized_modifier = harmonized_confucianism
+	}
+	confucianism = {
+		color = { 214 229 140 }
+		icon = 9
+		country = {
+			tolerance_heretic = 2
+			adm_tech_cost_modifier = -0.1
+		}
+		country_as_secondary = {
+			adm_tech_cost_modifier = -0.1
+			stability_cost_modifier = -0.1
+		}
+		heretic = { TAOIST }
+		uses_harmony = yes
+		harmonized_modifier = harmonized_confucianism
+	}
+	religious_schools = {
+		rangyi_school = {
+			potential_invite_scholar = {
+				always = no
+			}
+
+			# THIS = Nation wanting to invite the scholar, FROM = Nation that follows that school
+			can_invite_scholar = {
+				always = no
+			}
+
+			# THIS = Nation wanting to invite the scholar, FORM = Nation that sends scholar
+			on_invite_scholar = {
+			}
+
+			# If you don't set this it will expand on_invite_scholar effect which might be super big
+			invite_scholar_modifier_display = rangyi_school_scholar_modifier
+
+			picture = "GFX_icon_lixue_shcool"
+
+			# religion_sub_modifier = no is possible, will hide icon in religious screen
+			land_morale = 0.05
+		}
+		mingzheng_school = {
+			potential_invite_scholar = {
+				always = no
+			}
+			can_invite_scholar = {
+				always = no
+			}
+			on_invite_scholar = {
+			}
+			invite_scholar_modifier_display = rangyi_school_scholar_modifier
+			picture = "GFX_icon_lixue_shcool"
+
+			legitimacy = 1
+		}
+		tongde_school = {
+			potential_invite_scholar = {
+				always = no
+			}
+			can_invite_scholar = {
+				always = no
+			}
+			on_invite_scholar = {
+			}
+			invite_scholar_modifier_display = rangyi_school_scholar_modifier
+			picture = "GFX_icon_lixue_shcool"
+
+			idea_cost = -0.05
+		}
+		juzheng_school = {
+			potential_invite_scholar = {
+				always = no
+			}
+			can_invite_scholar = {
+				always = no
+			}
+			on_invite_scholar = {
+			}
+			invite_scholar_modifier_display = rangyi_school_scholar_modifier
+			picture = "GFX_icon_lixue_shcool"
+
+			tolerance_own = 1
+		}
+		huaiming_school = {
+			potential_invite_scholar = {
+				always = no
+			}
+			can_invite_scholar = {
+				always = no
+			}
+			on_invite_scholar = {
+			}
+			invite_scholar_modifier_display = rangyi_school_scholar_modifier
+			picture = "GFX_icon_lixue_shcool"
+
+			adm_tech_cost_modifier = -0.1
+		}
+		fengjiao_school = {
+			potential_invite_scholar = {
+				always = no
+			}
+			can_invite_scholar = {
+				always = no
+			}
+			on_invite_scholar = {
+			}
+			invite_scholar_modifier_display = rangyi_school_scholar_modifier
+			picture = "GFX_icon_lixue_shcool"
+
+			global_unrest = -1
+		}
+		jichen_school = {
+			potential_invite_scholar = {
+				always = no
+			}
+			can_invite_scholar = {
+				always = no
+			}
+			on_invite_scholar = {
+			}
+			invite_scholar_modifier_display = rangyi_school_scholar_modifier
+			picture = "GFX_icon_lixue_shcool"
+
+			innovativeness_gain = 0.2
+		}
+		tongming_school = {
+			potential_invite_scholar = {
+				always = no
+			}
+			can_invite_scholar = {
+				always = no
+			}
+			on_invite_scholar = {
+			}
+			invite_scholar_modifier_display = rangyi_school_scholar_modifier
+			picture = "GFX_icon_lixue_shcool"
+
+			land_morale = 0.05
+		}
+		chuhuai_school = {
+			potential_invite_scholar = {
+				always = no
+			}
+			can_invite_scholar = {
+				always = no
+			}
+			on_invite_scholar = {
+			}
+			invite_scholar_modifier_display = rangyi_school_scholar_modifier
+			picture = "GFX_icon_lixue_shcool"
+
+			land_morale = 0.05
+		}
+	}
+	crusade_name = JIAOHUA_NAME
+
+}
+pagan = {
+	greek_religion = {
+		color = { 227 41 71 }
+		icon = 35
+
+		country = {
+			development_cost = -0.1
+			missionaries = 1
+		}
+		country_as_secondary = {
+			missionaries = 1
+		}
+		province = {
+
+		}
+		heretic = { pagan }
+	}
+	slavic_pagan = {
+		color = { 148 180 200 }
+		icon = 30
+
+		country = {
+			shock_damage = 0.05
+			tolerance_own = 1
+		}
+		country_as_secondary = {
+			shock_damage = 0.05
+		}
+		province = {
+			local_missionary_strength = 0.02
+		}
+		heretic = { pagan }
+	}
+	luomuwa_pagan = {
+		color = { 107 166 41 }
+		icon = 31
+
+		country = {
+			infantry_power = 0.1
+			tolerance_own = 1
+		}
+		country_as_secondary = {
+			infantry_power = 0.1
+		}
+		province = {
+			local_missionary_strength = 0.02
+		}
+		heretic = { pagan }
+	}
+	suomi_pagan = {
+		color = { 132 138 131 }
+		icon = 32
+
+		country = {
+			cavalry_power = 0.1
+			tolerance_own = 1
+		}
+		country_as_secondary = {
+			cavalry_power = 0.1
+		}
+		province = {
+			local_missionary_strength = 0.02
+		}
+		heretic = { pagan }
+	}
+}
+zoroastrian_group = {
+	manichean = {
+		icon = 38
+		color = { 222 198 123 }
+		province = {
+			local_missionary_strength = -0.02
+		}
+		country = {
+			tolerance_own = 2
+			trade_efficiency = 0.1
+		}
+		country_as_secondary = {
+			merchants = 1
+			tolerance_own = 1
+		}
+		allowed_center_conversion = {
+			sunni
+			shiite
+			orthodox
+			coptic
+			hinduism
+		}
+
+		heretic = { MAZDAKI zoroastrian }
+	}
+
+
+
+}

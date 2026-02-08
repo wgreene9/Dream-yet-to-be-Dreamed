@@ -1,0 +1,271 @@
+DD_ARA_falanke_reform = { #法兰克之王
+	icon = "holy_roman_emperor"
+	allow_normal_conversion = no
+	potential = {
+		AND = {
+			OR = {
+				tag = SP7
+				was_tag = ARA
+			}
+			has_country_flag = DD_ARA_lading_flag
+		}
+	}
+	trigger = {
+		OR = {
+			has_reform = DD_ARA_falanke_reform
+			have_had_reform = DD_ARA_falanke_reform
+		}
+	}
+	custom_attributes = {
+		falanxi_personality = yes
+		falanke_personality = yes
+		centralize_state_development = yes
+	}
+	modifiers = {
+		vassal_forcelimit_bonus = 0.25
+		vassal_income = 0.25
+		monarch_lifespan = 0.25
+		max_absolutism_effect = 0.2
+		all_estate_influence_modifier = -0.1
+		centralize_state_cost = -0.5
+	}
+}
+DD_ARA_beautiful_reform = { #伊比利亚璀璨世纪
+	icon = "house_of_lords"
+	lock_level_when_selected = yes
+	allow_normal_conversion = no
+	fixed_rank = 3
+	valid_for_nation_designer = yes
+	nation_designer_cost = 0
+	potential = {
+		OR = {
+			tag = SP7
+			was_tag = ARA
+		}
+	}
+	trigger = {
+		OR = {
+			has_reform = DD_ARA_beautiful_reform
+			have_had_reform = DD_ARA_beautiful_reform
+		}
+	}
+	government_abilities = {
+		DD_ARA_beautiful_ability
+	}
+	modifiers = {
+		allow_free_estate_privilege_revocation = yes
+		state_maintenance_modifier = -0.25
+		establish_order_cost = -0.1
+	}
+	custom_attributes = {
+		locked_government_type = yes
+	}
+}
+DD_ARA_falanxi_reform = { #法兰西之王
+	icon = "absolutist_france_reform"
+	allow_normal_conversion = no
+	valid_for_nation_designer = yes
+	nation_designer_cost = 0
+	potential = {
+		AND = {
+			OR = {
+				tag = SP7
+				was_tag = ARA
+			}
+			has_country_flag = DD_ARA_lading_flag
+		}
+		NOT = {
+			has_reform = DD_ARA_falanke_reform
+		}
+	}
+	trigger = {
+		OR = {
+			has_reform = DD_ARA_falanxi_reform
+			have_had_reform = DD_ARA_falanxi_reform
+		}
+	}
+	custom_attributes = {
+		falanxi_personality = yes
+	}
+	modifiers = {
+		max_absolutism_effect = 0.1
+		all_estate_influence_modifier = -0.1
+		centralize_state_cost = -0.25
+	}
+}
+DD_ARA_fight_reform = { #阿拉贡派系斗争
+	icon = "admiral_king_reform"
+	lock_level_when_selected = yes
+	allow_normal_conversion = no
+	fixed_rank = 2
+	valid_for_nation_designer = yes
+	nation_designer_cost = 0
+	potential = {
+		tag = ARA
+		has_reform = DD_ARA_fight_reform
+	}
+	government_abilities = {
+		DD_ARA_fight_ability
+	}
+	modifiers = {
+		land_forcelimit_modifier = 0.1
+		global_tax_modifier = 0.1
+	}
+	custom_attributes = {
+		locked_government_type = yes
+	}
+}
+DD_ARA_jiaozong_reform = { #圣座保护人
+	icon = "papacy"
+	allow_normal_conversion = no
+	valid_for_nation_designer = yes
+	nation_designer_cost = 0
+	potential = {
+		AND = {
+			OR = {
+				tag = SP7
+				was_tag = ARA
+			}
+			has_country_flag = DD_ARA_bandao_flag
+		}
+		OR = {
+			has_reform = DD_ARA_jiaozong_reform
+			have_had_reform = DD_ARA_jiaozong_reform
+		}
+	}
+	trigger = {
+		religion = catholic
+	}
+	custom_attributes = {
+		jiaozong_personality = yes
+	}
+	modifiers = {
+		global_missionary_strength = 0.03
+		prestige_per_development_from_conversion = 0.5
+	}
+}
+DD_ARA_luoma_1_reform = { #S.P.Q.R
+	icon = "restoration_of_the_senate_reform"
+	potential = {
+		AND = {
+			OR = {
+				tag = SP7
+				was_tag = ARA
+			}
+			has_country_flag = DD_ARA_bandao_flag
+		}
+		OR = {
+			has_reform = DD_ARA_luoma_1_reform
+			have_had_reform = DD_ARA_luoma_1_reform
+		}
+	}
+	conditional = {
+		allow = { }
+		has_parliament = yes
+	}
+	modifiers = {
+		max_absolutism = 10
+		governing_capacity_modifier = 0.1
+		max_possible_parliament_seats = 12
+	}
+}
+DD_ARA_luoma_2_reform = { #C.A.E.S
+	icon = "reform_the_pronoiars_reform"
+	potential = {
+		AND = {
+			OR = {
+				tag = SP7
+				was_tag = ARA
+			}
+			has_country_flag = DD_ARA_bandao_flag
+		}
+		OR = {
+			has_reform = DD_ARA_luoma_2_reform
+			have_had_reform = DD_ARA_luoma_2_reform
+		}
+	}
+	conditional = {
+		allow = { }
+		has_parliament = yes
+	}
+	modifiers = {
+		reduced_liberty_desire = 20
+		vassal_income = 0.2
+		max_possible_parliament_seats = 12
+	}
+}
+DD_ARA_shengzuo_reform = { #圣座保护人
+	icon = "papacy"
+	allow_normal_conversion = no
+	valid_for_nation_designer = yes
+	nation_designer_cost = 0
+	potential = {
+		AND = {
+			OR = {
+				tag = SP7
+				was_tag = ARA
+			}
+			has_country_flag = DD_ARA_lading_flag
+		}
+		has_reform = DD_ARA_shengzuo_reform
+	}
+	trigger = {
+		religion = catholic
+	}
+	custom_attributes = {
+		shengzuo_personality = yes
+	}
+	modifiers = {
+		tolerance_own = 1
+		global_heathen_missionary_strength = 0.01
+	}
+}
+DD_ARA_shizijun_reform = { #十字军之王
+	icon = "holy_horde"
+	allow_normal_conversion = no
+	valid_for_nation_designer = yes
+	nation_designer_cost = 0
+	potential = {
+		AND = {
+			OR = {
+				tag = SP7
+				was_tag = ARA
+			}
+			has_country_flag = DD_ARA_bandao_flag
+		}
+		OR = {
+			has_reform = DD_ARA_shizijun_reform
+			have_had_reform = DD_ARA_shizijun_reform
+		}
+	}
+	trigger = {
+		religion = catholic
+	}
+	custom_attributes = {
+		shizijunzhiwang_personality = yes
+	}
+	modifiers = {
+		morale_damage = 0.1
+		reduced_liberty_desire_on_other_continent = -10
+		all_estate_loyalty_equilibrium = 0.1
+	}
+}
+
+DD_ARA_haijunzhimindi_reform = { #海军与殖民地部
+	icon = "pirate_ship"
+	allow_normal_conversion = yes
+	potential = {
+		OR = {
+			tag = SP7
+			tag = ARA
+		}
+	}
+	custom_attributes = {
+		haijunzhimindi_personality = yes
+	}
+	modifiers = {
+		naval_morale = 0.1
+		trade_efficiency = 0.1
+		colonists = 1
+	}
+}

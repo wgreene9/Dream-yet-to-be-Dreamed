@@ -1,0 +1,101 @@
+convert_subject_to_Lord_of_Latin_Empire_vassal = {#附属国到封臣
+	category = influence
+
+	require_acceptance = no
+	is_visible = {
+		has_reform = DD_LSK_Latin_Empire_reform
+		FROM = {
+			is_subject_of = ROOT
+		}
+		NOT = {
+			FROM = {
+				is_subject_of_type = Lord_of_Latin_Empire_vassal
+		    }
+		}
+
+	}
+	is_allowed = {
+		hidden_trigger = {
+			has_reform = DD_LSK_Latin_Empire_reform
+		}
+		is_at_war = no
+		FROM = {
+			is_at_war = no
+			NOT = {
+				liberty_desire = 25
+			}
+			#years_in_vassalage_under = { who = ROOT  years = 10 }
+			religion = ROOT
+		}
+		mil_power = 50
+		adm_power = 50
+	}
+	on_accept = {
+		create_subject = {
+			subject = FROM
+			subject_type = Lord_of_Latin_Empire_vassal
+		}
+		add_adm_power = -50
+		add_mil_power = -50
+	}
+	ai_will_do = {
+		always = no
+	}
+}
+
+
+convert_Lord_of_Latin_Empire_vassal_to_core = {#核心化封臣
+	category = influence
+
+	require_acceptance = no
+	is_visible = {
+		has_country_flag = Convert_Lord_of_Latin_Empire_vassal_to_core_flag
+		OR = {
+			has_reform = DD_LSK_Latin_Empire_reform
+			have_had_reform = DD_LSK_Latin_Empire_reform
+		}
+		FROM = {
+			is_subject_of = ROOT
+			is_subject_of_type = Lord_of_Latin_Empire_vassal
+		}
+		NOT = {
+			FROM = {
+				has_country_flag = core_Lord_of_Latin_Empire_vassal_flag
+		    }
+		}
+
+	}
+	is_allowed = {
+		hidden_trigger = {
+			has_country_flag = Convert_Lord_of_Latin_Empire_vassal_to_core_flag
+		}
+		is_at_war = no
+		has_government_power = {
+			mechanic_type = LSK_holy_dedication_power_mechanic
+			power_type = DD_LSK_holy_dedication_power
+			value = 25
+		}
+		FROM = {
+			is_at_war = no
+			NOT = {
+				liberty_desire = 25
+			}
+			#years_in_vassalage_under = { who = ROOT  years = 10 }
+			religion = ROOT
+		}
+
+	}
+	on_accept = {
+		add_government_power = {
+			mechanic_type = LSK_holy_dedication_power_mechanic
+			power_type = DD_LSK_holy_dedication_power
+			value = -25
+		}
+		FROM = {
+			set_country_flag = core_Lord_of_Latin_Empire_vassal_flag
+		}
+	}
+	ai_will_do = {
+		always = no
+	}
+}

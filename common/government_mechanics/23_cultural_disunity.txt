@@ -1,0 +1,107 @@
+cultural_unity_mechanic = {
+	alert_icon_gfx = GFX_alerticons_government_mechanics
+	alert_icon_index = 21
+	available = {
+	}
+
+	powers = {
+		cultural_unity = {
+			gui = cultural_unity_gov_mech
+			show_before_interactions = yes
+			max = 100
+			min = 0
+			base_monthly_growth = 1
+			scaled_modifier = {
+				trigger = {
+					always = yes
+				}
+				modifier = {
+
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = {
+					OR = {
+						has_country_flag = GER_integrating_pommeranian
+						has_country_flag = GER_integrating_austrian
+						has_country_flag = GER_integrating_bavarian
+						has_country_flag = GER_integrating_swiss
+						has_country_flag = GER_integrating_swabian
+						has_country_flag = GER_integrating_franconian
+						has_country_flag = GER_integrating_saxon
+						has_country_flag = GER_integrating_hessian
+						has_country_flag = GER_integrating_hannoverian
+						has_country_flag = GER_integrating_lower_saxon
+						has_country_flag = GER_integrating_prussian
+						has_country_flag = GER_integrating_netherland_germanic
+					}
+				}
+				modifier = {
+					monthly_cultural_unity = 0.5
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = {
+					OR = {
+						has_country_flag = GER_integrating_polish
+						has_country_flag = GER_integrating_hungarian
+						has_country_flag = GER_integrating_romania_germanic
+						has_country_flag = GER_integrating_west_saxons
+						has_country_flag = GER_integrating_frankish_germanic
+						has_country_flag = GER_integrating_Nordseedeutsch_germanic
+						has_country_flag = GER_integrating_danish
+						has_country_flag = GER_integrating_norwegian
+						has_country_flag = GER_integrating_swedish
+					}
+				}
+				modifier = {
+					monthly_cultural_unity = -0.5
+				}
+				start_value = 0
+				end_value = 100
+			}
+			# range_modifier = {
+			# 	trigger = {
+			# 		GER_is_accepting_culture_being_integrated = yes
+			# 	}
+			# 	modifier = {
+			# 		monthly_cultural_unity = 0.33
+			# 	}
+			# 	start_value = 0
+			# 	end_value = 100
+			# }
+			on_max_reached = {
+				country_event = { id = flavor_ger.10 }
+			}
+		}
+	}
+	interactions = {
+		DD_start_cultural_integrate = {
+			gui = cultural_unity_gov_mech
+			icon = GFX_prussian_militarization_rewrite_military_manual
+			cost_type = cultural_unity
+			trigger = {
+				hidden_trigger = {
+					has_government_mechanic = cultural_unity_mechanic
+				}
+				custom_trigger_tooltip = {
+					tooltip = GET_can_integrate_a_culture
+					DD_GER_can_integrate_a_culture = yes
+				}
+				custom_trigger_tooltip = {
+					tooltip = GER_not_integrating_a_culture
+					NOT = { DD_GER_integrating_a_culture = yes }
+				}
+			}
+			effect = {
+				custom_tooltip = DD_start_cultural_integrate_tt
+				country_event = { id = flavor_ger.9 }
+				custom_tooltip = DD_start_cultural_integrate_tt2
+			}
+		}
+	}
+}

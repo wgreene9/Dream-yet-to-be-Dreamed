@@ -1,0 +1,6374 @@
+namespace = DD_BRA
+
+#1 北德意志邦联
+country_event = {
+	id = DD_BRA.1
+	title = DD_BRA_1_t
+	desc = DD_BRA_1_d
+	picture = GERMAN_UNIFICATION_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = DD_BRA_1a
+		custom_tooltip = DD_BRA_1a_tt
+	}
+	after = {
+		country_event = {
+			id = DD_BRA.20
+			days = 10
+			random = 10
+		}
+		#北德意志邦联机制组
+		RUG = {
+			country_event = {
+				id = DD_BRA.5
+				days = 30
+				random = 30
+			}
+		}
+		country_event = {
+			id = DD_BRA.6
+			days = 60
+			random = 30
+		}
+		HSA = {
+			country_event = {
+				id = DD_BRA.4
+				days = 120
+				random = 30
+			}
+		}
+		#德意志君主世系
+		country_event = {
+			id = DD_BRA.84
+			days = 40
+		}
+		country_event = {
+			id = DD_BRA.84
+			days = 10000
+		}
+		country_event = {
+			id = DD_BRA.84
+			days = 20075
+		}
+		country_event = {
+			id = DD_BRA.84
+			days = 33215
+		}
+		country_event = {
+			id = DD_BRA.84
+			days = 46355
+		}
+		country_event = {
+			id = DD_BRA.84
+			days = 56210
+		}
+		country_event = {
+			id = DD_BRA.84
+			days = 59860
+		}
+		country_event = {
+			id = DD_BRA.84
+			days = 63875
+		}
+		country_event = {
+			id = DD_BRA.84
+			days = 71540
+		}
+		country_event = {
+			id = DD_BRA.84
+			days = 89060
+		}
+		country_event = {
+			id = DD_BRA.84
+			days = 98185
+		}
+		country_event = {
+			id = DD_BRA.84
+			days = 108040
+		}
+		country_event = {
+			id = DD_BRA.84
+			days = 124830
+		}
+	}
+}
+#2 加入联邦，通用（给北德主席触发）
+country_event = {
+	id = DD_BRA.2
+	title = DD_BRA_2_t
+	desc = DD_BRA_2_d
+	picture = DIPLOMACY_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_BRA_2a
+		create_subject = {
+			subject_type = DD_german_fed_subject
+			subject = FROM
+		}
+	}
+	option = {
+		name = DD_BRA_2b
+		trigger = {
+			ai = no
+		}
+		FROM = {
+			add_opinion = {
+				who = ROOT
+				modifier = insulted
+			}
+		}
+	}
+}
+#3 加入联邦，通用（给对应国家触发）
+country_event = {
+	id = DD_BRA.3
+	title = DD_BRA_3_t
+	desc = DD_BRA_3_d
+	picture = DIPLOMACY_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_BRA_3a
+		FROM = {
+			create_subject = {
+				subject_type = DD_german_fed_subject
+				subject = ROOT
+			}
+		}
+	}
+	option = {
+		name = DD_BRA_3b
+		trigger = {
+			ai = no
+		}
+		FROM = {
+			add_opinion = {
+				who = ROOT
+				modifier = insulted
+			}
+		}
+	}
+}
+#4 关税同盟
+country_event = {
+	id = DD_BRA.4
+	title = DD_BRA_4_t
+	desc = DD_BRA_4_d
+	picture = TRADEGOODS_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		is_north_ger_fed_member = yes
+	}
+
+	option = {
+		name = DD_BRA_4a
+		set_global_flag = DD_BRA_has_taiff_union_flag
+		DD_change_german_nervous = {
+			amount = 20
+		}
+		every_country = {
+			limit = {
+				is_north_ger_fed_member = yes
+			}
+			add_country_modifier = {
+				name = DD_BRA_4a_modifier
+				duration = -1
+				desc = until_north_fed_dismntle
+			}
+			1876 = {
+				add_trade_modifier = {
+					who = PREV
+					duration = -1
+					power = -10
+					key = DD_BRA_4a_modifier
+				}
+			}
+			134 = {
+				add_trade_modifier = {
+					who = PREV
+					duration = -1
+					power = -10
+					key = DD_BRA_4a_modifier
+				}
+			}
+			59 = {
+				add_trade_modifier = {
+					who = PREV
+					duration = -1
+					power = 20
+					key = DD_BRA_4a_modifier
+				}
+			}
+			45 = {
+				add_trade_modifier = {
+					who = PREV
+					duration = -1
+					power = 20
+					key = DD_BRA_4a_modifier
+				}
+			}
+		}
+	}
+}
+#5 维京的威胁
+country_event = {
+	id = DD_BRA.5
+	title = DD_BRA_5_t
+	desc = DD_BRA_5_d
+	picture = VILLAGE_BURNING_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		is_north_ger_fed_member = yes
+	}
+	option = {
+		name = DD_BRA_5a
+		every_country = {
+			limit = {
+				is_north_ger_fed_member = yes
+			}
+			add_country_modifier = {
+				name = DD_BRA_5a_modifier
+				duration = 3650
+			}
+		}
+	}
+}
+#6 山雨欲来
+country_event = {
+	id = DD_BRA.6
+	title = DD_BRA_6_t
+	desc = DD_BRA_6_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	#让大家看看吧
+	# major_trigger = {
+	# 	OR = {
+	# 		is_north_ger_fed_member = yes
+	# 		is_part_of_hre = yes
+	# 	}
+	# }
+	trigger = {
+
+	}
+	option = {
+		name = DD_BRA_6a
+		custom_tooltip = DD_BRA_6a_tt
+		hidden_effect = {
+			1 = {
+				set_variable = {
+					german_nervous_var = 20
+				}
+			}
+			set_global_flag = DD_HRE_enable_german_nervous_flag
+		}
+	}
+}
+#7 随机事件组，用来判定每年有什么事件加紧张度的。
+country_event = {
+	id = DD_BRA.7
+	title = DD_BRA_7_t
+	desc = DD_BRA_7_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	hidden = yes
+	trigger = {
+		DD_germaen_war_or_northfed_exist = yes
+	}
+	immediate = {
+		if = {
+			limit = {
+				event_target:north_fed_leader = {
+					ai = no
+				}
+			}
+			event_target:north_fed_leader = {
+				save_event_target_as = german_country_nervous
+				set_country_flag = german_country_nervous1
+			}
+		}
+		else = {
+			random_country = {
+				limit = {
+					OR = {
+						AND = {
+							is_subject_of_type = DD_german_fed_subject
+							any_neighbor_country = {
+								is_part_of_hre = yes
+							}
+						}
+						AND = {
+							is_part_of_hre = yes
+							any_neighbor_country = {
+								is_subject_of_type = DD_german_fed_subject
+							}
+						}
+					}
+				}
+				save_event_target_as = german_country_nervous
+				set_country_flag = german_country_nervous1
+			}
+		}
+		#翻个倍
+		random_country = {
+			limit = {
+				NOT = {
+					has_country_flag = 	german_country_nervous1
+				}
+				OR = {
+					AND = {
+						is_subject_of_type = DD_german_fed_subject
+						any_neighbor_country = {
+							is_part_of_hre = yes
+						}
+					}
+					AND = {
+						is_part_of_hre = yes
+						any_neighbor_country = {
+							is_subject_of_type = DD_german_fed_subject
+						}
+					}
+				}
+			}
+			save_event_target_as = german_country_nervous2
+		}
+	}
+	after = {
+		every_country = {
+			limit = {
+				has_country_flag = german_country_nervous1
+			}
+			clr_country_flag = german_country_nervous1
+		}
+	}
+	option = {
+		ai_chance = { factor = 1 }
+		event_target:german_country_nervous = {
+			country_event = {
+				id = DD_BRA.8
+			}
+		}
+		event_target:german_country_nervous2 = {
+			country_event = {
+				id = DD_BRA.11
+			}
+		}
+	}
+	option = {
+		ai_chance = { factor = 1 }
+		event_target:german_country_nervous = {
+			country_event = {
+				id = DD_BRA.11
+			}
+		}
+		event_target:german_country_nervous2 = {
+			country_event = {
+				id = DD_BRA.12
+			}
+		}
+	}
+	option = {
+		ai_chance = { factor = 1 }
+		event_target:german_country_nervous = {
+			country_event = {
+				id = DD_BRA.12
+			}
+		}
+		event_target:german_country_nervous2 = {
+			country_event = {
+				id = DD_BRA.13
+			}
+		}
+	}
+	option = {
+		ai_chance = { factor = 1 }
+		event_target:german_country_nervous = {
+			country_event = {
+				id = DD_BRA.13
+			}
+		}
+		event_target:german_country_nervous2 = {
+			country_event = {
+				id = DD_BRA.14
+			}
+		}
+	}
+	option = {
+		ai_chance = { factor = 1 }
+		event_target:german_country_nervous = {
+			country_event = {
+				id = DD_BRA.14
+			}
+		}
+		event_target:german_country_nervous2 = {
+			country_event = {
+				id = DD_BRA.8
+			}
+		}
+	}
+}
+#8 南北冲突
+country_event = {
+	id = DD_BRA.8
+	title = DD_BRA_8_t
+	desc = DD_BRA_8_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_8a
+		add_yearly_manpower = 1
+		DD_change_german_nervous = {
+			amount = 10
+		}
+	}
+	option = {
+		name = DD_BRA_8b
+		trigger = {
+			is_at_war = no
+		}
+		DD_reduce_german_nervous = {
+			amount = 10
+		}
+	}
+}
+#9 第二次南北战争
+country_event = {
+	id = DD_BRA.9
+	title = DD_BRA_9_t
+	desc = DD_BRA_9_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = event_target:north_fed_leader
+		DD_germaen_war_or_northfed_exist = yes
+		check_german_nervous = {
+			amount = 100
+		}
+		hre_size = 1
+		is_emperor = no
+		emperor = {
+			NOT = {
+				war_with = ROOT
+			}
+		}
+	}
+	option = {
+		name = DD_BRA_9a
+		if = {
+			limit = {
+				hre_leagues_enabled = yes
+			}
+			custom_tooltip = DD_BRA_9a_tt
+			set_global_flag = DD_german_war_wait_flag
+		}
+		else = {
+			set_global_flag = DD_german_war_start_flag
+			declare_war_with_cb = {
+				casus_belli = cb_DD_brother_war
+				who = emperor
+			}
+			custom_tooltip = " "
+			every_country = {
+				limit = {
+					OR = {
+						is_subject_of_type = DD_german_fed_subject
+						AND = {
+							is_part_of_hre = yes
+							is_subject = no
+						}
+					}
+					NOT = {
+						tag = event_target:north_fed_leader
+					}
+					is_emperor = no
+				}
+				country_event = {
+					id = DD_BRA.19
+					days = 1
+				}
+			}
+			every_country = {
+				limit = {
+					has_country_flag = DD_FRA_BRA_union_flag
+					has_mission = NYDD_FRA_chaos_rule
+				}
+				country_event = {
+					id = DD_BRA.92
+					days = 1
+				}
+			}
+		}
+	}
+}
+#10 春雪消融
+country_event = {
+	id = DD_BRA.10
+	title = DD_BRA_10_t
+	desc = DD_BRA_10_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	immediate = {
+		hidden_effect = {
+			set_global_flag = DD_north_fed_dismatle_flag
+			set_global_flag = DD_german_war_end_flag
+		}
+	}
+	option = {
+		name = DD_BRA_10a
+		custom_tooltip = DD_BRA_10a_tt
+		hidden_effect = {
+			event_target:north_fed_leader = {
+				set_in_empire = yes
+				release_all_possible_countries = yes
+				every_subject_country = {
+					limit = {
+						is_subject_of_type = DD_german_fed_subject
+					}
+					grant_independence = yes
+					set_in_empire = yes
+					release_all_possible_countries = yes
+					if = {
+						limit = {
+							tag = HSA
+						}
+						country_event = {
+							id = DD_HRE.11
+						}
+					}
+					if = {
+						limit = {
+							owns = 2996
+							exists = MKL
+							2996 = {
+								is_core = MKL
+							}
+						}
+						2996 = {
+							cede_province = MKL
+						}
+					}
+					if = {
+						limit = {
+							owns = 46
+							exists = MKL
+							46 = {
+								is_core = MKL
+							}
+						}
+						46 = {
+							cede_province = MKL
+						}
+					}
+				}
+			}
+		}
+	}
+}
+#11 军队调动
+country_event = {
+	id = DD_BRA.11
+	title = DD_BRA_11_t
+	desc = DD_BRA_11_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_11a
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 2
+				ruler_has_good_mil_personality = yes
+			}
+		}
+		add_country_modifier = {
+			name = DD_BRA_11a_modifier
+			duration = 3650
+		}
+		DD_change_german_nervous = {
+			amount = 5
+		}
+	}
+	option = {
+		name = DD_BRA_11b
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 2
+				ruler_has_bad_mil_personality = yes
+			}
+		}
+		add_country_modifier = {
+			name = DD_BRA_11b_modifier
+			duration = 3650
+		}
+		DD_reduce_german_nervous = {
+			amount = 5
+		}
+	}
+}
+#12 农奴逃亡
+country_event = {
+	id = DD_BRA.12
+	title = DD_BRA_12_t
+	desc = DD_BRA_12_d
+	picture = CITY_DEVELOPMENT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_12a
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 2
+				ruler_has_good_dip_personality = yes
+			}
+		}
+		if = {
+			limit = {
+				num_of_cities = 2
+			}
+			random_owned_province = {
+				limit = {
+					is_capital = no
+				}
+				add_random_development = 1
+			}
+		}
+		else = {
+			random_owned_province = {
+				add_random_development = 1
+			}
+		}
+		DD_change_german_nervous = {
+			amount = 5
+		}
+	}
+	option = {
+		name = DD_BRA_12b
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 2
+				ruler_has_bad_dip_personality = yes
+			}
+		}
+		add_dip_power = 25
+		DD_reduce_german_nervous = {
+			amount = 5
+		}
+	}
+}
+#13 远游诗人
+country_event = {
+	id = DD_BRA.13
+	title = DD_BRA_13_t
+	desc = {
+		trigger = {
+			is_part_of_hre = yes
+		}
+		desc = DD_BRA_13_d2
+	}
+	desc = DD_BRA_13_d
+	picture = ADVISOR_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_13a
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 2
+				ruler_has_good_adm_personality = yes
+			}
+		}
+		add_prestige = -25
+		adm_power_cost = 25
+		DD_change_german_nervous = {
+			amount = 5
+		}
+	}
+	option = {
+		name = DD_BRA_13b
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 2
+				ruler_has_bad_adm_personality = yes
+			}
+		}
+
+		add_legitimacy = -10
+		if = {
+			limit = {
+				tag = event_target:north_fed_leader
+			}
+			custom_tooltip = DD_BRA_13b_tt
+			hidden_effect = {
+				1 = {
+					change_variable = {
+						which = north_fed_unity
+						value = -5
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				is_emperor = yes
+			}
+			add_imperial_influence = -5
+		}
+		DD_reduce_german_nervous = {
+			amount = 10
+		}
+	}
+}
+#14 怨声载道
+country_event = {
+	id = DD_BRA.14
+	title = DD_BRA_14_t
+	desc = DD_BRA_14_d
+	picture = ANGRY_MOB_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_13a
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 2
+				ruler_has_good_adm_personality = yes
+			}
+		}
+		if = {
+			limit = {
+				is_at_war = yes
+			}
+			add_war_exhaustion = 2
+		}
+		else = {
+			add_war_exhaustion = 3
+		}
+		DD_change_german_nervous = {
+			amount = 5
+		}
+	}
+	option = {
+		name = DD_BRA_13b
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 2
+				ruler_has_bad_adm_personality = yes
+			}
+		}
+		add_stability = -1
+		DD_reduce_german_nervous = {
+			amount = 5
+		}
+	}
+}
+#15 北德联邦改革
+country_event = {
+	id = DD_BRA.15
+	title = DD_BRA_15_t
+	desc = DD_BRA_15_d
+	picture = REFORM_eventPicture
+
+	is_triggered_only = yes
+	after = {
+		if = {
+			limit = {
+				has_global_flag = DD_north_fed_reform_1_2
+				has_global_flag = DD_north_fed_reform_2_2
+				has_global_flag = DD_north_fed_reform_3_2
+				NOT = {
+					tag = GR1
+				}
+			}
+			country_event = {
+				id = DD_BRA.16
+				days = 1
+			}
+		}
+	}
+	#北德邦联改革
+	option = {
+		name = DD_north_fed_reform_1_1
+		trigger = {
+			NOT = {
+				has_global_flag = DD_north_fed_reform_1_1
+			}
+		}
+		DD_north_fed_reform = {
+			reform = 1_1
+		}
+	}
+	option = {
+		name = DD_north_fed_reform_1_2
+		trigger = {
+			has_global_flag = DD_north_fed_reform_1_1
+			NOT = {
+				has_global_flag = DD_north_fed_reform_1_2
+			}
+		}
+		DD_north_fed_reform = {
+			reform = 1_2
+		}
+		custom_tooltip = DD_north_fed_reform_1_2_tt2
+		hidden_effect = {
+			every_country = {
+				limit = {
+					OR = {
+						tag = event_target:north_fed_leader
+						is_subject_of_type = DD_german_fed_subject
+					}
+				}
+				remove_country_modifier = DD_BRA_4a_modifier
+				1876 = {
+					remove_trade_modifier = {
+						who = PREV
+						key = DD_BRA_4a_modifier
+					}
+				}
+				134 = {
+					remove_trade_modifier = {
+						who = PREV
+						key = DD_BRA_4a_modifier
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_north_fed_reform_2_1
+		trigger = {
+			NOT = {
+				has_global_flag = DD_north_fed_reform_2_1
+			}
+		}
+		DD_north_fed_reform = {
+			reform = 2_1
+		}
+	}
+	option = {
+		name = DD_north_fed_reform_2_2
+		trigger = {
+			has_global_flag = DD_north_fed_reform_2_1
+			NOT = {
+				has_global_flag = DD_north_fed_reform_2_2
+			}
+		}
+		DD_north_fed_reform = {
+			reform = 2_2
+		}
+	}
+	option = {
+		name = DD_north_fed_reform_3_1
+		trigger = {
+			NOT = {
+				has_global_flag = DD_north_fed_reform_3_1
+			}
+		}
+		DD_north_fed_reform = {
+			reform = 3_1
+		}
+	}
+	option = {
+		name = DD_north_fed_reform_3_2
+		trigger = {
+			has_global_flag = DD_north_fed_reform_3_1
+			NOT = {
+				has_global_flag = DD_north_fed_reform_3_2
+			}
+		}
+		DD_north_fed_reform = {
+			reform = 3_2
+		}
+	}
+
+	#德意志邦联
+	option = {
+		name = DD_north_fed_reform_1_3
+		trigger = {
+			has_government_attribute = NYDD_BRA_kaiser_union_reform_tt
+			has_global_flag = DD_north_fed_reform_2_2
+			NOT = {
+				has_global_flag = DD_north_fed_reform_1_3
+			}
+		}
+		DD_north_fed_reform = {
+			reform = 1_3
+		}
+	}
+	option = {
+		name = DD_north_fed_reform_1_4
+		trigger = {
+			has_government_attribute = NYDD_BRA_kaiser_union_reform_tt
+			has_global_flag = DD_north_fed_reform_1_3
+			NOT = {
+				has_global_flag = DD_north_fed_reform_1_4
+			}
+		}
+		DD_north_fed_reform = {
+			reform = 1_4
+		}
+		custom_tooltip = DD_north_fed_reform_1_4_tt2
+	}
+	option = {
+		name = DD_north_fed_reform_2_3
+		trigger = {
+			has_government_attribute = NYDD_BRA_kaiser_union_reform_tt
+			has_global_flag = DD_north_fed_reform_2_2
+			NOT = {
+				has_global_flag = DD_north_fed_reform_2_3
+			}
+		}
+		DD_north_fed_reform = {
+			reform = 2_3
+		}
+	}
+	option = {
+		name = DD_north_fed_reform_2_4
+		trigger = {
+			has_government_attribute = NYDD_BRA_kaiser_union_reform_tt
+			has_global_flag = DD_north_fed_reform_2_3
+			NOT = {
+				has_global_flag = DD_north_fed_reform_2_4
+			}
+		}
+		DD_north_fed_reform = {
+			reform = 2_4
+		}
+	}
+	option = {
+		name = DD_north_fed_reform_3_3
+		trigger = {
+			has_government_attribute = NYDD_BRA_kaiser_union_reform_tt
+			has_global_flag = DD_north_fed_reform_3_2
+			NOT = {
+				has_global_flag = DD_north_fed_reform_3_3
+			}
+		}
+		DD_north_fed_reform = {
+			reform = 3_3
+		}
+	}
+	option = {
+		name = DD_north_fed_reform_3_4
+		trigger = {
+			has_government_attribute = NYDD_BRA_kaiser_union_reform_tt
+			has_global_flag = DD_north_fed_reform_3_3
+			NOT = {
+				has_global_flag = DD_north_fed_reform_3_4
+			}
+		}
+		DD_north_fed_reform = {
+			reform = 3_4
+		}
+	}
+}
+#16 北德意志邦联改革完全一阶段
+country_event = {
+	id = DD_BRA.16
+	title = DD_BRA_16_t
+	desc = DD_BRA_16_d
+	picture = REFORM_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = DD_BRA_16a
+		DD_change_german_nervous = {
+			amount = 20
+		}
+		custom_tooltip = " "
+		add_prestige_or_monarch_power = {
+			amount = 100
+		}
+		custom_tooltip = " "
+		add_ruler_modifier = {
+			name = DD_BRA_16a_modifier
+		}
+		if = {
+			limit = {
+				NOT = {
+					tag = GR1
+				}
+			}
+			override_country_name = NORTH_GERMAN_FED
+			change_government = monarchy
+			add_government_reform = NYDD_BRA_north_fed_reform
+		}
+	}
+}
+#17 首相选举
+country_event = {
+	id = DD_BRA.17
+	title = DD_BRA_17_t
+	desc = {
+		trigger = {
+			has_country_flag = DD_GER_first_minister
+		}
+		desc = DD_BRA_17_d2
+	}
+	desc = DD_BRA_17_d
+
+	picture = ELECTION_REPUBLICAN_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		OR = {
+			has_government_attribute = DD_GER_minister_election
+			has_government_attribute = DD_GER_minister_election_power
+		}
+	}
+
+	after = {
+		if = {
+			limit = {
+				has_government_attribute = DD_GER_minister_election
+			}
+			country_event = {
+				id = DD_BRA.17
+				days = 1826
+			}
+		}
+	}
+	option = {
+		name = DD_BRA_17a
+		trigger = {
+			NOT = {
+				has_country_flag = DD_GER_first_minister
+			}
+		}
+		set_country_flag = DD_GER_first_minister
+		DD_GER_minister_election = {
+			markish_germanic = yes
+		}
+	}
+	option = {
+		name = DD_BRA_17z
+		trigger = {
+			has_country_flag = DD_GER_first_minister
+			has_government_attribute = DD_GER_minister_election_power
+		}
+		DD_change_ruler_3_stat = {
+			amount = 1
+		}
+		custom_tooltip = DD_BRA_17z_tt
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					OR = {
+						region = north_german_region
+						region = south_german_region
+					}
+					culture_group = germanic
+					NOT = {
+						culture = new_variable:ruler_culture
+					}
+					NOT = {
+						has_province_modifier = DD_GER_no_minister_modifier
+					}
+				}
+				if = {
+					limit = {
+						check_variable = {
+							which = no_minister
+							value = 1
+						}
+					}
+					change_variable = {
+						which = no_minister
+						value = 2
+					}
+				}
+				else = {
+					set_variable = {
+						which = no_minister
+						value = 2
+					}
+				}
+				if = {
+					limit = {
+						check_variable = {
+							which = no_minister
+							value = 7
+						}
+					}
+					add_province_modifier = {
+						name = DD_GER_no_minister_modifier
+						duration = -1
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_BRA_17b
+		trigger = {
+			has_country_flag = DD_GER_first_minister
+		}
+		DD_GER_minister_election = {
+			markish_germanic = yes
+		}
+	}
+	option = {
+		name = DD_BRA_17c
+		trigger = {
+			has_country_flag = DD_GER_first_minister
+		}
+		DD_GER_minister_election = {
+			hessian = yes
+		}
+	}
+	option = {
+		name = DD_BRA_17d
+		trigger = {
+			has_country_flag = DD_GER_first_minister
+		}
+		DD_GER_minister_election = {
+			swabian = yes
+		}
+	}
+	option = {
+		name = DD_BRA_17e
+		trigger = {
+			has_country_flag = DD_GER_first_minister
+		}
+		DD_GER_minister_election = {
+			franconian = yes
+		}
+	}
+	option = {
+		name = DD_BRA_17f
+		trigger = {
+			has_country_flag = DD_GER_first_minister
+		}
+		DD_GER_minister_election = {
+			bavarian = yes
+		}
+	}
+	option = {
+		name = DD_BRA_17g
+		trigger = {
+			has_country_flag = DD_GER_first_minister
+		}
+		DD_GER_minister_election = {
+			austrian = yes
+		}
+	}
+	option = {
+		name = DD_BRA_17h
+		trigger = {
+			has_country_flag = DD_GER_first_minister
+			mission_completed = NYDD_BRA_integrate_czeck
+		}
+		DD_GER_minister_election = {
+			bohemia_germanic = yes
+		}
+
+	}
+}
+#18 首相死亡选举
+country_event = {
+	id = DD_BRA.18
+	title = DD_BRA_17_t
+	desc = DD_BRA_18_d
+
+	picture = ELECTION_REPUBLICAN_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		has_government_attribute = DD_GER_minister_election_power
+	}
+
+	option = {
+		name = DD_BRA_17b
+		trigger = {
+			has_country_flag = DD_GER_first_minister
+		}
+		DD_GER_minister_election = {
+			markish_germanic = yes
+		}
+	}
+	option = {
+		name = DD_BRA_17c
+		trigger = {
+			has_country_flag = DD_GER_first_minister
+		}
+		DD_GER_minister_election = {
+			hessian = yes
+		}
+	}
+	option = {
+		name = DD_BRA_17d
+		trigger = {
+			has_country_flag = DD_GER_first_minister
+		}
+		DD_GER_minister_election = {
+			swabian = yes
+		}
+	}
+	option = {
+		name = DD_BRA_17e
+		trigger = {
+			has_country_flag = DD_GER_first_minister
+		}
+		DD_GER_minister_election = {
+			franconian = yes
+		}
+	}
+	option = {
+		name = DD_BRA_17f
+		trigger = {
+			has_country_flag = DD_GER_first_minister
+		}
+		DD_GER_minister_election = {
+			bavarian = yes
+		}
+	}
+	option = {
+		name = DD_BRA_17g
+		trigger = {
+			has_country_flag = DD_GER_first_minister
+		}
+		DD_GER_minister_election = {
+			austrian = yes
+		}
+	}
+	option = {
+		name = DD_BRA_17h
+		trigger = {
+			has_country_flag = DD_GER_first_minister
+			mission_completed = NYDD_BRA_integrate_czeck
+		}
+		DD_GER_minister_election = {
+			bohemia_germanic = yes
+		}
+	}
+}
+#19 加入第二次南北战争
+country_event = {
+	id = DD_BRA.19
+	title = DD_BRA_19_t
+	desc = DD_BRA_19_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	#唉，放弃了，与其bug，不如就这样吧。
+	# immediate = {
+	# 	hidden_effect = {
+	# 		every_country = {
+	# 			limit = {
+	# 				NOT = {
+	# 					war_with = ROOT
+	# 				}
+	# 				NOT = {
+	# 					tag = event_target:north_fed_leader
+	# 				}
+	# 				is_emperor = no
+	# 				NOT = {
+	# 					alliance_with = emperor
+	# 				}
+	# 				NOT = {
+	# 					alliance_with = event_target:north_fed_leader
+	# 				}
+	# 			}
+	# 			set_country_flag = DD_innocent_war
+	# 		}
+	# 	}
+	# }
+	after = {
+		country_event = {
+			id = DD_BRA.199
+			days = 1
+		}
+	}
+	option = {
+		name = DD_BRA_19a
+		trigger = {
+			NOT = {
+				truce_with = emperor
+			}
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 2
+				NOT = {
+					has_opinion = {
+						who = emperor
+						value = 0
+					}
+				}
+			}
+			modifier = {
+				factor = 10
+				alliance_with = event_target:north_fed_leader
+			}
+			modifier = {
+				factor = 2
+				has_opinion = {
+					who = event_target:north_fed_leader
+					value = 100
+				}
+			}
+			modifier = {
+				factor = 5
+				is_subject_of_type = DD_german_fed_subject
+			}
+			modifier = {
+				factor = 100
+				OR = {
+					tag = HSA
+					tag = SAX
+				}
+			}
+			modifier = {
+				factor = 1000
+				is_subject_of_type = DD_german_fed_subject
+				event_target:north_fed_leader = {
+					mission_completed = NYDD_BRA_mil_union
+				}
+			}
+		}
+		join_all_offensive_wars_of = event_target:north_fed_leader
+	}
+	option = {
+		name = DD_BRA_19b
+		trigger = {
+			if = {
+				limit = {
+					is_subject_of_type = DD_german_fed_subject
+				}
+				NOT = {
+					event_target:north_fed_leader = {
+						mission_completed = NYDD_BRA_mil_union
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 0
+				is_subject_of_type = DD_german_fed_subject
+				event_target:north_fed_leader = {
+					mission_completed = NYDD_BRA_mil_union
+				}
+			}
+			modifier = {
+				factor = 2
+				NOT = {
+					has_opinion = {
+						who = event_target:north_fed_leader
+						value = 0
+					}
+				}
+			}
+			modifier = {
+				factor = 10
+				alliance_with = emperor
+			}
+			modifier = {
+				factor = 2
+				has_opinion = {
+					who = emperor
+					value = 100
+				}
+			}
+			modifier = {
+				factor = 10
+				is_elector = yes
+			}
+			modifier = {
+				factor = 2
+				imperial_influence = 20
+			}
+			modifier = {
+				factor = 2
+				is_part_of_hre = yes
+			}
+			modifier = {
+				factor = 2
+				event_target:north_fed_leader = {
+					has_country_flag = DD_FRA_BRA_union_flag
+				}
+			}
+		}
+		join_all_defensive_wars_of = emperor
+	}
+	option = {
+		name = DD_BRA_19c
+		trigger = {
+			if = {
+				limit = {
+					is_subject_of_type = DD_german_fed_subject
+				}
+				NOT = {
+					event_target:north_fed_leader = {
+						mission_completed = NYDD_BRA_mil_union
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 0
+				is_subject_of_type = DD_german_fed_subject
+				event_target:north_fed_leader = {
+					mission_completed = NYDD_BRA_mil_union
+				}
+			}
+			modifier = {
+				factor = 10
+				NOT = {
+					culture_group = germanic
+				}
+				NOT = {
+					culture = czech
+				}
+			}
+			modifier = {
+				factor = 10
+				NOT = {
+					has_opinion = {
+						who = emperor
+						value = 0
+					}
+				}
+				NOT = {
+					has_opinion = {
+						who = event_target:north_fed_leader
+						value = 0
+					}
+				}
+			}
+		}
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+	}
+}
+#199 和无关国家白和 #唉，放弃了，与其bug，不如就这样吧。
+# country_event = {
+# 	id = DD_BRA.199
+# 	is_triggered_only = yes
+# 	hidden = yes
+# 	immediate = {
+# 		every_war_enemy_country = {
+# 			limit = {
+# 				has_country_flag = DD_innocent_war
+# 				OR = {
+# 					is_in_war = {
+# 						attacker_leader = THIS
+# 					}
+# 					is_in_war = {
+# 						defender_leader = THIS
+# 					}
+# 				}
+# 				is_emperor = no
+# 				NOT = {
+# 					tag = event_target:north_fed_leader
+# 				}
+# 			}
+# 			white_peace = ROOT
+# 		}
+# 	}
+# 	after = {
+# 		every_country = {
+# 			clr_country_flag = DD_innocent_war
+# 		}
+# 	}
+# 	option = {
+# 	}
+# }
+#20 真理与自由
+country_event = {
+	id = DD_BRA.20
+	title = DD_BRA_20_t
+	desc = DD_BRA_20_d
+	picture = HUSSITE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_20a
+		wielkopolska_area = {
+			limit = {
+				owned_by = ROOT
+			}
+			add_core = POL
+			add_nationalism = 20
+		}
+		central_poland_area = {
+			limit = {
+				owned_by = ROOT
+			}
+			add_core = POL
+			add_nationalism = 20
+		}
+		custom_tooltip = " "
+		random_owned_province = {
+			limit = {
+				religion = hussite
+			}
+			hussite_rebels = 1
+			set_province_flag = temp
+		}
+		random_owned_province = {
+			limit = {
+				culture = poznan_WS
+				NOT = {
+					has_province_flag = temp
+				}
+			}
+			spawn_rebels = {
+				size = 3
+				type = nationalist_rebels
+				friend = POL
+				win = yes
+			}
+		}
+		every_owned_province = {
+			clr_province_flag = temp
+		}
+		set_country_flag = DD_BRA_poland_rebel
+	}
+}
+#21 德意志东进运动
+country_event = {
+	id = DD_BRA.21
+	title = DD_BRA_21_t
+	desc = DD_BRA_21_d
+	picture = COLONIZATION_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_21a
+		custom_tooltip = DD_BRA_21a_tt
+		add_country_modifier = {
+			name = DD_BRA_21a_modifier
+			duration = 9125
+		}
+		set_country_flag = DD_BRA_start_german_east_flag
+	}
+}
+#22 定居点
+country_event = {
+	id = DD_BRA.22
+	title = DD_BRA_22_t
+	desc = DD_BRA_22_d
+	picture = CITY_DEVELOPMENT_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = DD_BRA_start_german_east_flag
+		OR = {
+			NOT = {
+				has_country_flag = recent_set_german_settle
+			}
+			had_country_flag = {
+				flag = recent_set_german_settle
+				days = 365
+			}
+		}
+		any_province = {
+			country_or_subject_holds = ROOT
+			NOT = {
+				culture_group = germanic
+			}
+			OR = {
+				region = baltic_region
+				region = poland_region
+				region = ruthenia_region
+				region = russia_region
+			}
+			any_neighbor_province = {
+				OR = {
+					culture_group = germanic
+					has_province_modifier = DD_german_settle_modifier_small
+					has_province_modifier = DD_german_settle_modifier_medium
+					has_province_modifier = DD_german_settle_modifier_big
+				}
+			}
+			NOT = {
+				OR = {
+					has_province_modifier = DD_german_settle_modifier_small
+					has_province_modifier = DD_german_settle_modifier_medium
+					has_province_modifier = DD_german_settle_modifier_big
+				}
+			}
+		}
+	}
+	immediate = {
+		hidden_effect = {
+			random_province = {
+				limit = {
+					country_or_subject_holds = ROOT
+					NOT = {
+						culture_group = germanic
+					}
+					OR = {
+						region = baltic_region
+						region = poland_region
+						region = ruthenia_region
+						region = russia_region
+					}
+					any_neighbor_province = {
+						OR = {
+							culture_group = germanic
+							has_province_modifier = DD_german_settle_modifier_small
+							has_province_modifier = DD_german_settle_modifier_medium
+							has_province_modifier = DD_german_settle_modifier_big
+						}
+					}
+					NOT = {
+						OR = {
+							has_province_modifier = DD_german_settle_modifier_small
+							has_province_modifier = DD_german_settle_modifier_medium
+							has_province_modifier = DD_german_settle_modifier_big
+						}
+					}
+				}
+				save_event_target_as = german_settle
+				set_province_flag = temp
+			}
+			if = {
+				limit = {
+					mission_completed = NYDD_BRA_eastern_land
+				}
+				random_province = {
+					limit = {
+						NOT = {
+							has_province_flag = temp
+						}
+						country_or_subject_holds = ROOT
+						NOT = {
+							culture_group = germanic
+						}
+						OR = {
+							region = baltic_region
+							region = poland_region
+							region = ruthenia_region
+							region = russia_region
+						}
+						any_neighbor_province = {
+							OR = {
+								culture_group = germanic
+								has_province_modifier = DD_german_settle_modifier_small
+								has_province_modifier = DD_german_settle_modifier_medium
+								has_province_modifier = DD_german_settle_modifier_big
+							}
+						}
+						NOT = {
+							OR = {
+								has_province_modifier = DD_german_settle_modifier_small
+								has_province_modifier = DD_german_settle_modifier_medium
+								has_province_modifier = DD_german_settle_modifier_big
+							}
+						}
+
+					}
+					save_event_target_as = german_settle_2
+				}
+			}
+			every_province = {
+				clr_province_flag = temp
+			}
+		}
+	}
+	option = {
+		name = DD_BRA_22a
+		goto = german_settle
+		event_target:german_settle = {
+			add_permanent_province_modifier = {
+				name = DD_german_settle_modifier_small
+				duration = -1
+			}
+			hidden_effect = {
+				province_event = {
+					id = DD_BRA.23
+					days = 730
+					random = 730
+				}
+			}
+		}
+		if = {
+			limit = {
+				mission_completed = NYDD_BRA_eastern_land
+			}
+			event_target:german_settle_2 = {
+				add_permanent_province_modifier = {
+					name = DD_german_settle_modifier_small
+					duration = -1
+				}
+				hidden_effect = {
+					province_event = {
+						id = DD_BRA.23
+						days = 1825
+						random = 1825
+					}
+				}
+			}
+		}
+		custom_tooltip = DD_german_settle_tt_what_is_it
+		hidden_effect = {
+			clr_country_flag = recent_set_german_settle
+			set_country_flag = recent_set_german_settle
+		}
+	}
+	option = {
+		name = DD_BRA_22b
+		ai_chance = {
+			factor = 0
+		}
+
+	}
+	option = {
+		name = DD_BRA_22c
+		ai_chance = {
+			factor = 0
+		}
+		custom_tooltip = DD_BRA_22c_tt
+		clr_country_flag = DD_BRA_start_german_east_flag
+		set_country_flag = DD_BRA_22c_flag
+	}
+}
+#23 德意志据点的发展
+province_event = {
+	id = DD_BRA.23
+	title = DD_BRA_23_t
+	desc = DD_BRA_23_d
+	picture = CITY_DEVELOPMENT_eventPicture
+
+	is_triggered_only = yes
+	hidden = yes
+	trigger = {
+		NOT = {
+			culture_group = germanic
+		}
+		OR = {
+			has_province_modifier = DD_german_settle_modifier_small
+			has_province_modifier = DD_german_settle_modifier_medium
+			has_province_modifier = DD_german_settle_modifier_big
+		}
+	}
+	immediate = {
+		random_country = {
+			limit = {
+				ai = yes
+			}
+			country_event = {
+				id = DD_BRA.24
+			}
+		}
+	}
+	option = {
+		name = DD_BRA_23a
+
+	}
+}
+#24 德意志据点的发展(随机）
+country_event = {
+	id = DD_BRA.24
+	title = DD_BRA_24_t
+	desc = DD_BRA_24_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	hidden = yes
+	after = {
+		FROM = {
+			province_event = {
+				id = DD_BRA.23
+				days = 730
+				random = 730
+			}
+		}
+	}
+	option = {
+		name = DD_BRA_24a
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 3
+				FROM = {
+					has_province_flag = high
+				}
+			}
+			modifier = {
+				factor = 3
+				FROM = {
+					has_province_flag = high2
+				}
+			}
+			modifier = {
+				factor = 3
+				FROM = {
+					owner = {
+						OR = {
+							has_country_flag = DD_BRA_88a
+							overlord = {
+								has_country_flag = DD_BRA_88a
+							}
+						}
+					}
+				}
+			}
+		}
+		FROM = {
+			DD_german_settle_level_up = yes
+			clr_province_flag = high
+			clr_province_flag = high2
+		}
+	}
+	option = {
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 2
+				FROM = {
+					unrest = 1
+				}
+			}
+			modifier = {
+				factor = 2
+				FROM = {
+					owner = {
+						NOT = {
+							stability = 1
+						}
+					}
+				}
+			}
+		}
+		FROM = {
+			if = {
+				limit = {
+					has_province_flag = high
+				}
+				set_province_flag = high2
+			}
+			else = {
+				set_province_flag = high
+			}
+
+		}
+	}
+
+}
+#25
+country_event = {
+	id = DD_BRA.25
+	title = DD_BRA_25_t
+	desc = DD_BRA_25_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_25a
+
+	}
+}
+#26 选择一位霍亨索伦分支
+country_event = {
+	id = DD_BRA.26
+	title = DD_BRA_26_t
+	desc = DD_BRA_26_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		from = {
+			country_event = {
+				id = DD_BRA.29
+			}
+		}
+	}
+	option = {
+		name = DD_BRA_26a
+
+	}
+}
+#27 名义上的帝国
+country_event = {
+	id = DD_BRA.27
+	title = DD_BRA_27_t
+	desc = DD_BRA_27_d
+	picture = REFORM_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			set_country_flag = DD_GER_need_adm_reform_flag
+			every_owned_province = {
+				limit = {
+					OR = {
+						region = north_german_region
+						region = south_german_region
+					}
+					NOT = {
+						OR = {
+							area = mittelmark_area
+							area = neumark_area
+						}
+					}
+					NOT = {
+						culture = ROOT
+					}
+				}
+				add_province_modifier = {
+					name = DD_BRA_automany_modifier
+					duration = -1
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_BRA_27a
+		custom_tooltip = DD_BRA_27a_tt
+		tooltip = {
+			add_province_modifier = {
+				name = DD_BRA_automany_modifier
+				duration = -1
+			}
+		}
+		custom_tooltip = DD_BRA_27a_tt2
+		custom_tooltip = DD_BRA_27a_tt3
+		set_country_flag = DD_BRA_no_german_fed_war_flag
+	}
+}
+#28 王朝血脉
+country_event = {
+	id = DD_BRA.28
+	title = DD_BRA_28_t
+	desc = DD_BRA_28_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = DD_BRA_28a
+		custom_tooltip = DD_BRA_28a_tt
+	}
+}
+#29 为[From.GetName]选择一位霍亨索伦分支
+country_event = {
+	id = DD_BRA.29
+	title = DD_BRA_29_t
+	desc = DD_BRA_29_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_29z
+		FROM = {
+			DD_BRA_Hohenzollern_main = yes
+		}
+	}
+	option = {
+		name = DD_BRA_29a
+		FROM = {
+			DD_BRA_Hohenzollern_Nassau = yes
+		}
+	}
+	option = {
+		name = DD_BRA_29b
+		FROM = {
+			DD_BRA_Hohenzollern_Nuremberg = yes
+		}
+	}
+	option = {
+		name = DD_BRA_29c
+		FROM = {
+			DD_BRA_Hohenzollern_Tyrol = yes
+		}
+	}
+	option = {
+		name = DD_BRA_29d
+		FROM = {
+			DD_BRA_Hohenzollern_Swabia = yes
+		}
+	}
+	option = {
+		name = DD_BRA_29e
+		FROM = {
+			DD_BRA_Hohenzollern_Oldenburg = yes
+		}
+	}
+	option = {
+		name = DD_BRA_29f
+		FROM = {
+			DD_BRA_Hohenzollern_Haigloch = yes
+		}
+	}
+	option = {
+		name = DD_BRA_29g
+		FROM = {
+			DD_BRA_Hohenzollern_Prussia = yes
+		}
+	}
+	option = {
+		name = DD_BRA_29h
+		FROM = {
+			DD_BRA_Hohenzollern_Sigmaringen = yes
+		}
+	}
+	option = {
+		name = DD_BRA_29i
+		FROM = {
+			DD_BRA_Hohenzollern_Poitiers = yes
+		}
+
+	}
+}
+
+#邪恶鹿神的设计，先填着
+#30 统一之路
+country_event = {
+	id = DD_BRA.30
+	title = DD_BRA_30_t
+	desc = DD_BRA_30_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	immediate = {
+		hidden_effect = {
+			set_global_flag = DD_german_war_end_flag
+			set_country_flag = DD_german_war_win_flag
+		}
+	}
+	# option = {
+	# 	name = DD_BRA_30a
+	# 	set_emperor = yes
+	# 	custom_tooltip = DD_BRA_30a_tt
+	# 	north_german_region = {
+	# 		add_permanent_claim = ROOT
+	# 	}
+	# 	south_german_region = {
+	# 		add_permanent_claim = ROOT
+	# 	}
+	# 	hidden_effect = {
+	# 		set_in_empire = yes
+	# 		every_subject_country = {
+	# 			limit = {
+	# 				is_subject_of_type = DD_german_fed_subject
+	# 			}
+	# 			grant_independence = yes
+	# 			set_in_empire = yes
+	# 		}
+	# 	}
+	# }
+	option = {
+		name = DD_BRA_30b
+		remove_country_modifier = DD_BRA_32a_modifier
+		remove_country_modifier = DD_BRA_33a_modifier
+		dismantle_hre = yes
+		custom_tooltip = " "
+		add_ruler_modifier = {
+			name = DD_BRA_30b_modifier
+			duration = -1
+		}
+		north_german_region = {
+			add_permanent_claim = ROOT
+		}
+		south_german_region = {
+			add_permanent_claim = ROOT
+		}
+	}
+}
+#31 战车
+country_event = {
+	id = DD_BRA.31
+	title = DD_BRA_31_t
+	desc = DD_BRA_31_d
+	picture = KING_DOING_GREAT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_31a
+		# if = {
+		# 	limit = {
+		# 		tag = BRA
+		# 	}
+		# 	override_country_name = NORTH_GERMAN_FED
+		# 	change_government = monarchy
+		# 	add_government_reform = NYDD_BRA_north_fed_reform
+		# }
+		# else = {
+
+		# }
+		DD_change_ruler_3_stat = {
+			amount = 1
+		}
+	}
+}
+#32 铁与血
+country_event = {
+	id = DD_BRA.32
+	title = DD_BRA_32_t
+	desc = DD_BRA_32_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_32a
+		add_country_modifier = {
+			name = DD_BRA_32a_modifier
+			duration = 3650
+		}
+		country_event = {
+			id = DD_BRA.33
+			days = 7
+		}
+	}
+}
+#33 冲锋
+country_event = {
+	id = DD_BRA.33
+	title = DD_BRA_33_t
+	desc = DD_BRA_33_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_33a
+		add_country_modifier = {
+			name = DD_BRA_33a_modifier
+			duration = 3650
+		}
+	}
+}
+#34 军人之王的铁军改革
+country_event = {
+	id = DD_BRA.34
+	title = DD_BRA_34_t
+	desc = DD_BRA_34_d
+	picture = MILITARY_CAMP_eventPicture
+
+	fire_only_once = yes
+	mean_time_to_happen = {
+		years = 10
+		modifier = {
+			factor = 0.1
+			ruler_has_good_mil_personality = yes
+		}
+	}
+	trigger = {
+		has_mission = NYDD_BRA_german
+		mil = 6
+	}
+	option = {
+		name = DD_BRA_34a
+		add_army_professionalism = 0.05
+		add_country_modifier = {
+			name = DD_BRA_34a_modifier
+			duration = -1
+		}
+	}
+}
+#35 南山之梦
+country_event = {
+	id = DD_BRA.35
+	title = DD_BRA_35_t
+	desc = DD_BRA_35_d
+	picture = CONQUEST_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_35a
+		add_ruler_modifier = {
+			name = DD_BRA_35a_modifier
+			duration = -1
+		}
+		france_region = {
+			add_permanent_claim = ROOT
+		}
+		italy_region = {
+			add_permanent_claim = ROOT
+		}
+	}
+}
+#36 为德意志三呼万岁
+country_event = {
+	id = DD_BRA.36
+	title = DD_BRA_36_t
+	desc = DD_BRA_36_d
+	picture = GERMAN_UNIFICATION_eventPicture
+
+	is_triggered_only = yes
+	after = {
+		country_event = {
+			id = DD_BRA.27
+			days = 10
+			random = 10
+		}
+	}
+	option = {
+		name = DD_BRA_36a
+		hidden_effect = {
+			restore_country_color = yes
+			restore_country_name = yes
+		}
+		custom_tooltip = DD_BRA_36a_tt
+		remove_country_modifier = NYDD_BRA_north_fed_modifier
+		remove_country_modifier = NYDD_BRA_untie_road_modifier
+		if = {
+			limit = {
+				is_emperor = yes
+			}
+			dismantle_hre = yes
+		}
+		DD_on_change_tag = {
+			tag = GR1
+		}
+		add_prestige_or_monarch_power = {
+			amount = 50
+		}
+		add_country_modifier = {
+			name = DD_BRA_36a_modifier
+			duration = -1
+		}
+		jutland_area = {
+			add_permanent_claim = ROOT
+		}
+		denmark_area = {
+			add_permanent_claim = ROOT
+		}
+		low_countries_region = {
+			add_permanent_claim = ROOT
+		}
+		balkan_region = {
+			add_permanent_claim = ROOT
+		}
+		carpathia_region = {
+			add_permanent_claim = ROOT
+		}
+		custom_tooltip = " "
+		set_country_flag = DD_BRA_mission2_flag
+		swap_non_generic_missions = yes
+		swap_free_idea_group = yes
+
+		custom_tooltip = " "
+		change_government = monarchy
+		add_government_reform = NYDD_GER_fed_reform
+		custom_tooltip = " "
+		set_country_flag = GER_stuck_disunited
+		add_government_reform = german_cultural_disunity_reform
+		hidden_effect = {
+			freeze_government_power = {
+				mechanic_type = cultural_unity_mechanic
+				power_type = cultural_unity
+			}
+			country_event = {
+				id = DD_BRA.17
+				days = 1
+			}
+			save_global_event_target_as = north_fed_leader
+		}
+		if = {
+			limit = {
+				reform_level = 3
+			}
+			add_government_reform = NYDD_BRA_fed_law_reform
+		}
+		#获得低地，巴尔干永久宣称，获得修正第二帝国持续到游戏结束，年度正统性+1，年度威望+1，同文化组人力+15%，获得50威望。移除修正统一之路，继承所有德意志邦联国，成立德意志联邦，实现一级改革德意志联邦，启用议会，议会被称为帝国议会，附庸国进贡收入+50%，附庸国提供人力与军队规模+50%，直属州维护费-15%，属国独立倾向-50%，实行二级改革文化分歧，但每完成接纳一个德意志文化将加强一个国家理念。
+		# 启用帝国议会机制，勃兰登堡的君主将成为德意志的皇帝，每位德皇将为帝国提供一个修正，帝国的首相将通过帝国议会从邦国中选出。每次选举将会为首相相应的地区提供发展成本，本地税收，本地叛乱度，人力与繁荣度修正，如果一个邦国地区太久不选出首相将给相应地区负面修正自治度，发展成本，本地税收，本地叛乱度人力与繁荣度修正直到一位当地首相产生。皇帝可以通过决议来立刻重新任命一位首相，但每四年只能使用一次。触发事件设立首相（以后大选触发事件帝国大选）。
+		# （我们已经继承了神圣罗马帝国的法统，神圣罗马帝国将成为历史，德意志如今正是是欧洲唯一的帝国。）
+	}
+
+}
+#37 憧憬成为骑士
+country_event = {
+	id = DD_BRA.37
+	title = DD_BRA_37_t
+	desc = DD_BRA_37_d
+	picture = MILITARY_CAMP_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_37a
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+		custom_tooltip = " "
+		country_event = {
+			id = DD_BRA.38
+			days = 365
+		}
+	}
+}
+#38 海之诗
+country_event = {
+	id = DD_BRA.38
+	title = DD_BRA_38_t
+	desc = DD_BRA_38_d
+	picture = CITY_DEVELOPMENT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_38a
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+		custom_tooltip = " "
+		country_event = {
+			id = DD_BRA.39
+			days = 365
+		}
+	}
+}
+#39 致吾所爱
+country_event = {
+	id = DD_BRA.39
+	title = DD_BRA_39_t
+	desc = DD_BRA_39_d
+	picture = BIG_BOOK_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_39a
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+		custom_tooltip = " "
+		country_event = {
+			id = DD_BRA.40
+			days = 365
+		}
+	}
+}
+
+#40 战至终末
+country_event = {
+	id = DD_BRA.40
+	title = DD_BRA_40_t
+	desc = DD_BRA_40_d
+	picture = SIEGE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_40a
+		add_manpower = -0.001
+		set_country_flag = DD_BRA_40a
+	}
+	after = {
+		if = {
+			limit = {
+				mission_completed = NYDD_BRA_dream
+			}
+			country_event = {
+				id = DD_BRA.41
+				days = 365
+			}
+		}
+	}
+}
+#41 静语轻喃
+country_event = {
+	id = DD_BRA.41
+	title = DD_BRA_41_t
+	desc = DD_BRA_41_d
+	picture = BAD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_41a
+		add_manpower = 0.001
+	}
+}
+#42 高山之巅
+country_event = {
+	id = DD_BRA.42
+	title = DD_BRA_42_t
+	desc = DD_BRA_42_d
+	picture = FORT_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = DD_BRA_42a
+		trigger = {
+			NOT = {
+				overlord_of = SWI
+			}
+		}
+		romandie_area = {
+			limit = {
+				owned_by = ROOT
+			}
+			add_nationalism = -10
+			add_local_autonomy = -25
+		}
+		switzerland_area = {
+			limit = {
+				owned_by = ROOT
+			}
+			add_nationalism = -10
+			add_local_autonomy = -25
+		}
+	}
+	option = {
+		name = DD_BRA_42b
+		trigger = {
+			overlord_of = SWI
+		}
+		SWI = {
+			add_liberty_desire = -50
+		}
+	}
+	option = {
+		name = DD_BRA_42c
+		trigger = {
+			overlord_of = SWI
+		}
+		hidden_effect = {
+			SWI = {
+				change_government = monarchy
+				add_government_reform = feudalism_reform
+			}
+		}
+		create_subject = {
+			subject_type = integrated_personal_union
+			subject = SWI
+		}
+
+	}
+}
+#43 孤注一掷
+country_event = {
+	id = DD_BRA.43
+	title = DD_BRA_43_t
+	desc = DD_BRA_43_d
+	picture = SIEGE_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			set_country_flag = DD_cant_not_sent_peace_flag
+		}
+	}
+	after = {
+		clr_country_flag = DD_cant_not_sent_peace_flag
+	}
+	option = {
+		name = DD_BRA_43a
+		if = {
+			limit = {
+				183 = {
+					owner = {
+						culture_group = french
+						war_with = ROOT
+					}
+				}
+			}
+			add_country_modifier = {
+				name = DD_BRA_43a_modifier
+				duration = 9125
+			}
+			custom_tooltip = DD_BRA_43a_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						NOT = {
+							exists = PIC
+						}
+					}
+					picardy_area = {
+						add_core = PIC
+					}
+				}
+				if = {
+					limit = {
+						NOT = {
+							exists = CHP
+						}
+					}
+					champagne_area = {
+						add_core = CHP
+					}
+				}
+				if = {
+					limit = {
+						NOT = {
+							exists = BRI
+						}
+					}
+					brittany_area = {
+						add_core = BRI
+					}
+				}
+				if = {
+					limit = {
+						NOT = {
+							exists = ORL
+						}
+					}
+					orleans_area = {
+						add_core = ORL
+					}
+				}
+				if = {
+					limit = {
+						NOT = {
+							exists = NRM
+						}
+					}
+					normandy_area = {
+						add_core = NRM
+					}
+				}
+				183 = {
+					owner = {
+						# every_owned_province = {
+						# 	limit = {
+						# 		region = france_region
+						# 	}
+						# 	set_permanent_province_flag = temp
+						# }
+						release_all_possible_countries = yes
+						# every_country = {
+						# 	limit = {
+						# 		capital_scope = {
+						# 			region = france_region
+						# 			has_province_flag = temp
+						# 		}
+						# 		NOT = {
+						# 			owns = 183
+						# 		}
+						# 	}
+						# 	ROOT = {
+						# 		create_subject = {
+						# 			subject_type = appanage
+						# 			subject = PREV
+						# 		}
+						# 	}
+						# }
+						# every_province = {
+						# 	clr_province_flag = temp
+						# }
+					}
+				}
+			}
+		}
+		else = {
+			add_country_modifier = {
+				name = DD_BRA_43a_modifier
+				duration = -1
+			}
+			183 = {
+				add_core = ROOT
+				add_nationalism = -20
+			}
+
+		}
+
+
+		#法兰西将被肢解，所有开局法兰西地区法兰西拥有的省份和法兰西的封邑都将成为我们的附庸
+	}
+}
+#44 鸢尾之王
+country_event = {
+	id = DD_BRA.44
+	title = DD_BRA_44_t
+	desc = DD_BRA_44_d
+	picture = CONQUEST_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_BRA_44a
+		hidden_effect = {
+			DD_BRA_set_german_ally_subject = {
+				tag = FR2
+				scope = "
+				OR = {
+					area = brittany_area
+					area = normandy_area
+					area = ile_de_france_area
+					area = picardy_area
+					area = champagne_area
+					area = lorraine_area
+					area = loire_area
+					area = orleans_area
+				}
+				"
+			}
+			FR2 = {
+				override_country_name = WEST_FRANK_NAME
+				if = {
+					limit = {
+						NOT = {
+							ROOT = {
+								has_country_flag = overlord_color_toggled_from_ui
+							}
+						}
+					}
+					change_country_color = {
+						color = {
+							0 60 100
+						}
+					}
+				}
+			}
+		}
+		create_subject = {
+			subject_type = integrated_personal_union
+			subject = FR2
+		}
+	}
+	option = {
+		name = DD_BRA_44b
+		TT_NYDD_owns_province_get_tt = yes
+		tooltip = {
+			add_nationalism = -10
+			add_local_autonomy = -25
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					OR = {
+						area = brittany_area
+						area = normandy_area
+						area = ile_de_france_area
+						area = picardy_area
+						area = champagne_area
+						area = lorraine_area
+						area = loire_area
+						area = orleans_area
+					}
+				}
+				add_nationalism = -10
+				add_local_autonomy = -25
+			}
+		}
+	}
+}
+#45 南方王国
+country_event = {
+	id = DD_BRA.45
+	title = DD_BRA_45_t
+	desc = DD_BRA_45_d
+	picture = CONQUEST_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_45a
+		hidden_effect = {
+			DD_BRA_set_german_ally_subject = {
+				tag = AQT
+				scope = "
+				OR = {
+					area = savoy_dauphine_area
+					area = massif_central_area
+					area = west_burgundy_area
+					area = languedoc_area
+					area = bourgogne_area
+					area = pyrenees_area
+					area = guyenne_area
+					area = poitou_area
+					area = provence_area
+				}
+				"
+			}
+			AQT = {
+				define_ruler = {
+					change_adm = 1
+				}
+			}
+		}
+		create_subject = {
+			subject_type = integrated_personal_union
+			subject = AQT
+		}
+	}
+	option = {
+		name = DD_BRA_45b
+		TT_NYDD_owns_province_get_tt = yes
+		tooltip = {
+			add_nationalism = -10
+			add_local_autonomy = -25
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					OR = {
+						area = savoy_dauphine_area
+						area = massif_central_area
+						area = west_burgundy_area
+						area = languedoc_area
+						area = bourgogne_area
+						area = pyrenees_area
+						area = guyenne_area
+						area = poitou_area
+						area = provence_area
+					}
+				}
+				add_nationalism = -10
+				add_local_autonomy = -25
+			}
+		}
+	}
+}
+#46 莱赫之地
+country_event = {
+	id = DD_BRA.46
+	title = DD_BRA_46_t
+	desc = DD_BRA_46_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_46a
+		hidden_effect = {
+			every_province = {
+				remove_core = POL
+			}
+			mazovia_area = {
+				limit = {
+					country_or_subject_holds = ROOT
+				}
+				cede_province = ROOT
+				add_core = POL
+				remove_core = ROOT
+			}
+			kuyavia_area = {
+				limit = {
+					country_or_subject_holds = ROOT
+				}
+				cede_province = ROOT
+				add_core = POL
+				remove_core = ROOT
+			}
+		}
+		release = POL
+		create_subject = {
+			subject_type = personal_union
+			subject = POL
+		}
+		hidden_effect = {
+			POL = {
+				change_religion = ROOT
+			}
+		}
+	}
+	option = {
+		name = DD_BRA_46b
+		mazovia_area = {
+			limit = {
+				country_or_subject_holds = ROOT
+			}
+			add_local_autonomy = -25
+			add_nationalism = -10
+		}
+		kuyavia_area = {
+			limit = {
+				country_or_subject_holds = ROOT
+			}
+			add_local_autonomy = -25
+			add_nationalism = -10
+		}
+	}
+}
+#47 统治日德兰
+country_event = {
+	id = DD_BRA.47
+	title = DD_BRA_47_t
+	desc = DD_BRA_47_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_47a
+		hidden_effect = {
+			DD_BRA_set_german_ally_subject = {
+				tag = DAN
+				scope = "
+				OR = {
+					area = jutland_area
+					area = denmark_area
+				}
+				"
+			}
+		}
+		create_subject = {
+			subject_type = integrated_personal_union
+			subject = DAN
+		}
+	}
+	option = {
+		name = DD_BRA_47b
+		jutland_area = {
+			limit = {
+				country_or_subject_holds = ROOT
+			}
+			add_local_autonomy = -25
+			add_nationalism = -10
+		}
+		denmark_area = {
+			limit = {
+				country_or_subject_holds = ROOT
+			}
+			add_local_autonomy = -25
+			add_nationalism = -10
+		}
+	}
+}
+#48 法兰西的国王
+country_event = {
+	id = DD_BRA.48
+	title = DD_BRA_48_t
+	desc = DD_BRA_48_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_48a
+		FR2 = {
+			DD_BRA_48a = yes
+		}
+	}
+	option = {
+		name = DD_BRA_48b
+		highlight = yes
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DD_BRA_48b_ttt
+				always = yes
+			}
+		}
+		set_country_flag = DD_BRA_has_FR2_48b
+		FR2 = {
+			DD_BRA_48b = yes
+		}
+		custom_tooltip = DD_BRA_Hohenzollern_Poitiers_tt
+
+	}
+	option = {
+		name = DD_BRA_48c
+		FR2 = {
+			country_event = {
+				id = DD_BRA.26
+			}
+		}
+		custom_tooltip = DD_BRA_48c_tt
+	}
+}
+#49 阿基坦亲王
+country_event = {
+	id = DD_BRA.49
+	title = DD_BRA_49_t
+	desc = DD_BRA_49_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_49a
+		AQT = {
+			change_government = republic
+			add_government_reform = oligarchy_reform
+			DD_BRA_get_local_monarch = yes
+		}
+	}
+	option = {
+		name = DD_BRA_49b
+		highlight = yes
+		trigger = {
+			NOT = {
+				has_country_flag = DD_BRA_has_FR2_48b
+			}
+			custom_trigger_tooltip = {
+				tooltip = DD_BRA_48b_ttt
+				always = yes
+			}
+		}
+		AQT = {
+			DD_BRA_48b = yes
+		}
+		custom_tooltip = DD_BRA_Hohenzollern_Poitiers_tt
+	}
+	option = {
+		name = DD_BRA_49c
+		highlight = yes
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DD_BRA_48b_ttt
+				always = yes
+			}
+		}
+		AQT = {
+			DD_BRA_49c = yes
+		}
+		custom_tooltip = DD_BRA_Hohenzollern_Poitiers_tt
+	}
+	option = {
+		name = DD_BRA_48c
+		AQT = {
+			country_event = {
+				id = DD_BRA.26
+			}
+		}
+		custom_tooltip = DD_BRA_48c_tt
+	}
+}
+
+#50 条顿之剑
+country_event = {
+	id = DD_BRA.50
+	title = DD_BRA_50_t
+	desc = DD_BRA_50_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			DD_BRA_set_german_ally_subject = {
+				tag = SP9
+				scope = "
+				region = iberia_region
+				"
+			}
+		}
+	}
+	option = {
+		name = DD_BRA_50a
+		SP9 = {
+			DD_BRA_get_local_monarch = yes
+		}
+	}
+	option = {
+		name = DD_BRA_50b
+		highlight = yes
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DD_BRA_48b_ttt
+				always = yes
+			}
+		}
+		SP9 = {
+			DD_BRA_Hohenzollern_Sigmaringen = yes
+		}
+	}
+	option = {
+		name = DD_BRA_48c
+		SP9 = {
+			country_event = {
+				id = DD_BRA.26
+			}
+		}
+		custom_tooltip = DD_BRA_48c_tt
+	}
+}
+#51 鲁塞尼亚王国
+country_event = {
+	id = DD_BRA.51
+	title = DD_BRA_51_t
+	desc = DD_BRA_51_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			UKR = {
+				override_country_name = russland_germanic
+			}
+		}
+	}
+	option = {
+		name = DD_BRA_51a
+		highlight = yes
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DD_BRA_48b_ttt
+				always = yes
+			}
+		}
+		UKR = {
+			DD_BRA_Hohenzollern_main = yes
+		}
+	}
+	option = {
+		name = DD_BRA_51b
+		UKR = {
+			DD_BRA_get_local_monarch = yes
+		}
+	}
+	option = {
+		name = DD_BRA_51c
+		UKR = {
+			change_government = republic
+			add_government_reform = military_dictatorship_reform
+			DD_BRA_get_mil_monarch = yes
+		}
+	}
+	option = {
+		name = DD_BRA_48c
+		UKR = {
+			country_event = {
+				id = DD_BRA.26
+			}
+		}
+		custom_tooltip = DD_BRA_48c_tt
+	}
+}
+#52 波罗的联合公国
+country_event = {
+	id = DD_BRA.52
+	title = DD_BRA_52_t
+	desc = DD_BRA_52_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_BRA_52a
+		highlight = yes
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DD_BRA_48b_ttt
+				always = yes
+			}
+		}
+
+		if = {
+			limit = {
+				overlord_of = PRU
+			}
+			PRU = {
+				DD_BRA_Hohenzollern_Prussia = yes
+			}
+		}
+		else = {
+			KUR = {
+				DD_BRA_Hohenzollern_Prussia = yes
+			}
+		}
+
+	}
+	option = {
+		name = DD_BRA_48c
+		if = {
+			limit = {
+				overlord_of = PRU
+			}
+			PRU = {
+				country_event = {
+					id = DD_BRA.26
+				}
+			}
+		}
+		else = {
+			KUR = {
+				country_event = {
+					id = DD_BRA.26
+				}
+			}
+		}
+
+		custom_tooltip = DD_BRA_48c_tt
+	}
+}
+#53 挪威的国王
+country_event = {
+	id = DD_BRA.53
+	title = DD_BRA_53_t
+	desc = DD_BRA_53_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			NOR = {
+				override_country_name = NOR_GERMAN_NAME
+			}
+			DD_BRA_set_german_ally_subject = {
+				tag = NOR
+				scope = "
+				OR = {
+					area = eastern_norway
+					area = western_norway
+					area = northern_norway
+				}
+				"
+			}
+		}
+	}
+
+	option = {
+		name = DD_BRA_53a
+		NOR = {
+			DD_BRA_53a = yes
+		}
+	}
+	option = {
+		name = DD_BRA_53b
+		highlight = yes
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DD_BRA_48b_ttt
+				always = yes
+			}
+		}
+		NOR = {
+			DD_BRA_Hohenzollern_Haigloch = yes
+		}
+	}
+	option = {
+		name = DD_BRA_48c
+		NOR = {
+			country_event = {
+				id = DD_BRA.26
+			}
+		}
+		custom_tooltip = DD_BRA_48c_tt
+	}
+}
+#54 瑞典之王
+country_event = {
+	id = DD_BRA.54
+	title = DD_BRA_54_t
+	desc = DD_BRA_54_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			SW1 = {
+				override_country_name = SW1_GERMAN_NAME
+			}
+			DD_BRA_set_german_ally_subject = {
+				tag = SW1
+				scope = "
+				OR = {
+					area = skaneland_area
+					area = gotaland_area
+					area = vastra_gotaland_area
+					area = ostra_svealand_area
+					area = svealand_area
+					area = norrland_area
+				}
+				"
+			}
+		}
+	}
+	option = {
+		name = DD_BRA_54a
+		SW1 = {
+			define_ruler = {
+				max_age = 40
+			}
+			DD_BRA_get_local_monarch = yes
+		}
+	}
+	option = {
+		name = DD_BRA_54b
+		highlight = yes
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DD_BRA_48b_ttt
+				always = yes
+			}
+		}
+		SW1 = {
+			DD_BRA_Hohenzollern_Haigloch = yes
+		}
+	}
+	option = {
+		name = DD_BRA_48c
+		SW1 = {
+			country_event = {
+				id = DD_BRA.26
+			}
+		}
+		custom_tooltip = DD_BRA_48c_tt
+	}
+}
+#55 芬兰大公
+country_event = {
+	id = DD_BRA.55
+	title = DD_BRA_55_t
+	desc = DD_BRA_55_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			DD_BRA_set_german_ally_subject = {
+				tag = FIN
+				scope = "
+				OR = {
+					area = finland_area
+					area = bothnia_area
+					area = laponia_area
+				}
+				"
+			}
+		}
+	}
+	option = {
+		name = DD_BRA_55a
+		FIN = {
+			define_ruler = {
+				max_age = 40
+			}
+			DD_BRA_get_local_monarch = yes
+		}
+	}
+	option = {
+		name = DD_BRA_55b
+		highlight = yes
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DD_BRA_48b_ttt
+				always = yes
+			}
+		}
+		FIN = {
+			DD_BRA_Hohenzollern_Oldenburg = yes
+		}
+	}
+	option = {
+		name = DD_BRA_55c
+		FIN = {
+			change_government = republic
+			add_government_reform = military_dictatorship_reform
+			DD_BRA_get_mil_monarch = yes
+		}
+	}
+	option = {
+		name = DD_BRA_48c
+		FIN = {
+			country_event = {
+				id = DD_BRA.26
+			}
+		}
+		custom_tooltip = DD_BRA_48c_tt
+	}
+}
+#56 忏悔者的遗产
+country_event = {
+	id = DD_BRA.56
+	title = DD_BRA_56_t
+	desc = DD_BRA_56_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			DD_BRA_set_german_ally_subject = {
+				tag = GBR
+				scope = "
+				region = british_isles_region
+				"
+			}
+		}
+	}
+	option = {
+		name = DD_BRA_56a
+		GBR = {
+			DD_BRA_56a = yes
+		}
+	}
+	option = {
+		name = DD_BRA_56b
+		highlight = yes
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DD_BRA_48b_ttt
+				always = yes
+			}
+		}
+		GBR = {
+			DD_BRA_56b = yes
+		}
+		custom_tooltip = DD_BRA_56b_tt
+	}
+	option = {
+		name = DD_BRA_56c
+		GBR = {
+			override_country_name = KAISER_NAVY
+			change_government = republic
+			add_government_reform = NYDD_BRA_navy_reform
+		}
+	}
+	option = {
+		name = DD_BRA_48c
+		GBR = {
+			country_event = {
+				id = DD_BRA.26
+			}
+		}
+		custom_tooltip = DD_BRA_48c_tt
+	}
+}
+#57 支配阿尔卑斯
+country_event = {
+	id = DD_BRA.57
+	title = DD_BRA_57_t
+	desc = DD_BRA_57_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_57a
+		SWI = {
+			hidden_effect = {
+				change_government = monarchy
+				add_government_reform = feudalism_reform
+			}
+			DD_BRA_57a = yes
+			DD_BRA_get_local_monarch = yes
+		}
+	}
+	option = {
+		name = DD_BRA_57c
+		SWI = {
+			change_government = republic
+			add_country_modifier = {
+				name = DD_BRA_57c_modifier
+				duration = -1
+			}
+		}
+	}
+	option = {
+		name = DD_BRA_48c
+		SWI = {
+			country_event = {
+				id = DD_BRA.26
+			}
+		}
+		custom_tooltip = DD_BRA_48c_tt
+	}
+}
+#58 德意志化的诺斯王国
+country_event = {
+	id = DD_BRA.58
+	title = DD_BRA_58_t
+	desc = DD_BRA_58_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			DAN = {
+				override_country_name = DAN_GERMAN_NAME
+			}
+		}
+	}
+	option = {
+		name = DD_BRA_58a
+		DAN = {
+			DD_BRA_get_local_monarch = yes
+		}
+	}
+	option = {
+		name = DD_BRA_58b
+		DAN = {
+			DD_BRA_Hohenzollern_Oldenburg = yes
+		}
+	}
+	option = {
+		name = DD_BRA_48c
+		DAN = {
+			country_event = {
+				id = DD_BRA.26
+			}
+		}
+		custom_tooltip = DD_BRA_48c_tt
+	}
+
+}
+#59 我们的王国
+country_event = {
+	id = DD_BRA.59
+	title = DD_BRA_59_t
+	desc = DD_BRA_59_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_59a
+		POL = {
+			DD_BRA_get_local_monarch = yes
+		}
+	}
+	option = {
+		name = DD_BRA_59b
+		highlight = yes
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DD_BRA_48b_ttt
+				always = yes
+			}
+		}
+		POL = {
+			DD_BRA_Hohenzollern_main = yes
+		}
+	}
+	option = {
+		name = DD_BRA_48c
+		POL = {
+			country_event = {
+				id = DD_BRA.26
+			}
+		}
+		custom_tooltip = DD_BRA_48c_tt
+	}
+
+	option = {
+		name = DD_BRA_59c
+		inherit = POL
+		custom_tooltip = DD_BRA_59C_tt
+		set_country_flag = DD_GER_allow_integrate_polish
+		if = {
+			limit = {
+				NOT = {
+					has_government_attribute = NYDD_BRA_kaiser_union_reform_tt
+				}
+			}
+			custom_tooltip = DD_GER_need_to_unlock_kaiser_union_tt
+		}
+	}
+}
+
+#60 伦巴第铁冠
+country_event = {
+	id = DD_BRA.60
+	title = DD_BRA_60_t
+	desc = DD_BRA_60_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			DD_BRA_set_german_ally_subject = {
+				tag = ITA
+				scope = "
+				is_north_italy_prov = yes
+				"
+			}
+		}
+	}
+	option = {
+		name = DD_BRA_60a
+		highlight = yes
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DD_BRA_48b_ttt
+				always = yes
+			}
+		}
+		ITA = {
+			DD_BRA_Hohenzollern_main = yes
+		}
+	}
+	option = {
+		name = DD_BRA_48c
+		ITA = {
+			country_event = {
+				id = DD_BRA.26
+			}
+		}
+		custom_tooltip = DD_BRA_48c_tt
+	}
+}
+#61 西西里王冠
+country_event = {
+	id = DD_BRA.61
+	title = DD_BRA_61_t
+	desc = DD_BRA_61_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			DD_BRA_set_german_ally_subject = {
+				tag = SIC
+				scope = "
+				OR = {
+					is_south_italy_prov = yes
+					area = corsica_sardinia_area
+				}
+				"
+			}
+		}
+	}
+	option = {
+		name = DD_BRA_61a
+		SIC = {
+			DD_BRA_61a = yes
+		}
+	}
+	option = {
+		name = DD_BRA_61b
+		highlight = yes
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DD_BRA_48b_ttt
+				always = yes
+			}
+		}
+		SIC = {
+			DD_BRA_Hohenzollern_Swabia = yes
+		}
+	}
+	option = {
+		name = DD_BRA_48c
+		SIC = {
+			country_event = {
+				id = DD_BRA.26
+			}
+		}
+		custom_tooltip = DD_BRA_48c_tt
+	}
+
+}
+#62 终结克罗地亚乱局
+country_event = {
+	id = DD_BRA.62
+	title = DD_BRA_62_t
+	desc = DD_BRA_62_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+
+	}
+	option = {
+		name = DD_BRA_62a
+		CRO = {
+			DD_BRA_get_local_monarch = yes
+		}
+	}
+	option = {
+		name = DD_BRA_62b
+		highlight = yes
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DD_BRA_48b_ttt
+				always = yes
+			}
+		}
+		CRO = {
+			DD_BRA_Hohenzollern_Tyrol = yes
+		}
+	}
+	option = {
+		name = DD_BRA_48c
+		CRO = {
+			country_event = {
+				id = DD_BRA.26
+			}
+		}
+		custom_tooltip = DD_BRA_48c_tt
+	}
+
+}
+#63 罗马之主
+country_event = {
+	id = DD_BRA.63
+	title = DD_BRA_63_t
+	desc = DD_BRA_63_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_BRA_63a
+		highlight = yes
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DD_BRA_48b_ttt
+				always = yes
+			}
+		}
+		LAT = {
+			DD_BRA_Hohenzollern_main = yes
+		}
+	}
+	option = {
+		name = DD_BRA_48c
+		LAT = {
+			country_event = {
+				id = DD_BRA.26
+			}
+		}
+		custom_tooltip = DD_BRA_48c_tt
+	}
+}
+#64 凯撒之日
+country_event = {
+	id = DD_BRA.64
+	title = DD_BRA_64_t
+	desc = DD_BRA_64_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			DD_BRA_set_german_ally_subject = {
+				tag = RUS
+				scope = "
+				region = russia_region
+				"
+			}
+			RUS = {
+				override_country_name = MOSCOWEIN_NAME
+			}
+		}
+	}
+	option = {
+		name = DD_BRA_64a
+		RUS = {
+			DD_BRA_64a = yes
+		}
+	}
+	option = {
+		name = DD_BRA_64b
+		highlight = yes
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DD_BRA_48b_ttt
+				always = yes
+			}
+		}
+		RUS = {
+			DD_BRA_64b = yes
+		}
+		custom_tooltip = DD_BRA_Hohenzollern_main_tt
+	}
+	option = {
+		name = DD_BRA_48c
+		RUS = {
+			country_event = {
+				id = DD_BRA.26
+			}
+		}
+		custom_tooltip = DD_BRA_48c_tt
+	}
+}
+#65 马御东疆
+country_event = {
+	id = DD_BRA.65
+	title = DD_BRA_65_t
+	desc = DD_BRA_65_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_65a
+		trigger = {
+			NOT = {
+				exists = TEU
+			}
+		}
+		hidden_effect = {
+			DD_BRA_set_german_ally_subject = {
+				tag = TEU
+				scope = "
+				region = carpathia_region
+				"
+			}
+			TEU = {
+				change_religion = ROOT
+				change_government = theocracy
+				add_government_reform = teutonic_bishopric_reform
+			}
+		}
+		tooltip = {
+			release = TEU
+		}
+		create_subject = {
+			subject_type = DD_german_ally_subject
+			subject = TEU
+		}
+	}
+	option = {
+		name = DD_BRA_65b
+		highlight = yes
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DD_BRA_48b_ttt
+				always = yes
+			}
+		}
+		hidden_effect = {
+			DD_BRA_set_german_ally_subject = {
+				tag = HUN
+				scope = "
+				region = carpathia_region
+				"
+			}
+			HUN = {
+				change_religion = ROOT
+			}
+		}
+		tooltip = {
+			release = HUN
+		}
+		create_subject = {
+			subject_type = DD_german_ally_subject
+			subject = HUN
+		}
+		custom_tooltip = " "
+		HUN = {
+			DD_BRA_Hohenzollern_Nuremberg = yes
+			override_country_name = CARPATHIA_NAME
+		}
+	}
+	option = {
+		name = DD_BRA_65c
+		hidden_effect = {
+			DD_BRA_set_german_ally_subject = {
+				tag = HUN
+				scope = "
+				region = carpathia_region
+				"
+			}
+			HUN = {
+				change_religion = ROOT
+			}
+		}
+		tooltip = {
+			release = HUN
+		}
+		create_subject = {
+			subject_type = DD_german_ally_subject
+			subject = HUN
+		}
+		custom_tooltip = " "
+		HUN = {
+			DD_BRA_65c = yes
+			override_country_name = GREAT_HUN
+		}
+	}
+	option = {
+		name = DD_BRA_48c
+
+		hidden_effect = {
+			DD_BRA_set_german_ally_subject = {
+				tag = HUN
+				scope = "
+				region = carpathia_region
+				"
+			}
+			HUN = {
+				change_religion = ROOT
+			}
+		}
+		tooltip = {
+			release = HUN
+		}
+		create_subject = {
+			subject_type = DD_german_ally_subject
+			subject = HUN
+		}
+		custom_tooltip = " "
+		HUN = {
+			country_event = {
+				id = DD_BRA.26
+			}
+		}
+		custom_tooltip = DD_BRA_48c_tt
+		HUN = {
+			override_country_name = CARPATHIA_NAME
+		}
+	}
+}
+
+#66 乌德勒支条约
+country_event = {
+	id = DD_BRA.66
+	title = DD_BRA_66_t
+	desc = DD_BRA_66_d
+	picture = TRADEGOODS_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_66a
+		hidden_effect = {
+			if = {
+				limit = {
+					NOT = {
+						exists = NED
+					}
+				}
+				random_owned_province = {
+					limit = {
+						region = low_countries_region
+						country_or_subject_holds = ROOT
+					}
+					cede_province = ROOT
+					add_core = NED
+				}
+				release = NED
+				NED = {
+					NYDD_country_start_effect = yes
+				}
+			}
+			low_countries_region = {
+				limit = {
+					country_or_subject_holds = ROOT
+				}
+				add_core = NED
+				cede_province = NED
+				remove_core = ROOT
+			}
+			NED = {
+				change_government = monarchy
+				add_government_reform = feudalism_reform
+			}
+		}
+		create_subject = {
+			subject_type = DD_kommissariat_subject
+			subject = NED
+		}
+		NED = {
+			set_country_flag = DD_BRA_66a
+		}
+		hidden_effect = {
+			country_event = {
+				id = DD_BRA.68
+				days = 3650
+				random = 3650
+			}
+			NED = {
+				add_liberty_desire = -50
+			}
+		}
+	}
+	option = {
+		name = DD_BRA_66b
+		custom_tooltip = NYDD_BRA_low_countries_tt
+		set_country_flag = DD_GER_allow_integrate_netherland_germanic
+		low_countries_region = {
+			limit = {
+				country_or_subject_holds = ROOT
+			}
+			add_province_modifier = {
+				name = DD_BRA_66b_modifier
+				duration = -1
+			}
+		}
+		TT_NYDD_modifier_affect_future_province_tt = yes
+		set_country_flag = DD_BRA_66b
+	}
+}
+#67 低地王国
+country_event = {
+	id = DD_BRA.67
+	title = DD_BRA_67_t
+	desc = DD_BRA_67_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_67a
+		NED = {
+			DD_BRA_orange = yes
+		}
+	}
+	option = {
+		name = DD_BRA_67b
+		highlight = yes
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DD_BRA_48b_ttt
+				always = yes
+			}
+		}
+		NED = {
+			DD_BRA_Hohenzollern_Nassau = yes
+		}
+	}
+	option = {
+		name = DD_BRA_48c
+		NED = {
+			country_event = {
+				id = DD_BRA.26
+			}
+		}
+		custom_tooltip = DD_BRA_48c_tt
+	}
+
+}
+#68 尼德兰起义
+country_event = {
+	id = DD_BRA.68
+	title = DD_BRA_68_t
+	desc = DD_BRA_68_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+
+	}
+
+	option = {
+		name = DD_BRA_68a
+		custom_tooltip = DD_BRA_68a_tt
+		set_country_flag = DD_BRA_NED_rebel_flag
+		if = {
+			limit = {
+				overlord_of = NED
+			}
+			NED = {
+				grant_independence = yes
+			}
+		}
+		else = {
+			hidden_effect = {
+				if = {
+					limit = {
+						NOT = {
+							exists = NED
+						}
+					}
+					random_owned_province = {
+						limit = {
+							region = low_countries_region
+							country_or_subject_holds = ROOT
+						}
+						cede_province = ROOT
+						add_core = NED
+					}
+					release = NED
+					NED = {
+						NYDD_country_start_effect = yes
+					}
+				}
+				low_countries_region = {
+					limit = {
+						country_or_subject_holds = ROOT
+					}
+					add_core = NED
+					cede_province = NED
+				}
+				NED = {
+					change_government = republic
+					add_government_reform = dutch_republic
+				}
+			}
+			release = NED
+		}
+		hidden_effect = {
+			NED = {
+				add_country_modifier = {
+					name = DD_BRA_68a_modifier
+					duration = 1825
+				}
+				capital_scope = {
+					build_to_forcelimit = {
+						infantry = 1
+						cavalry = 0.5
+						artillery = 0.25
+					}
+				}
+				define_ruler = {
+					change_adm = 2
+					change_mil = 2
+				}
+			}
+		}
+		NED = {
+			declare_war_with_cb = {
+				casus_belli = cb_independence_war
+				who = ROOT
+			}
+		}
+	}
+	option = {
+		name = DD_BRA_68b
+		if = {
+			limit = {
+				overlord_of = NED
+			}
+			NED = {
+				add_country_modifier = {
+					name = DD_BRA_68b_modifier2
+					duration = 3650
+				}
+			}
+		}
+		else = {
+			low_countries_region = {
+				limit = {
+					country_or_subject_holds = ROOT
+				}
+				add_province_modifier = {
+					name = DD_BRA_68b_modifier3
+					duration = 3650
+				}
+			}
+		}
+		random_owned_area = {
+			limit = {
+				region = low_countries_region
+				country_or_subject_holds = ROOT
+			}
+			anti_tax_rebels = 3
+		}
+		low_countries_region = {
+			limit = {
+				country_or_subject_holds = ROOT
+			}
+			add_devastation = 25
+		}
+		custom_tooltip = " "
+		add_country_modifier = {
+			name = DD_BRA_68b_modifier
+			duration = 3650
+		}
+		create_subject = {
+			subject_type = integrated_personal_union
+			subject = NED
+		}
+	}
+}
+#69 尼德兰起义失败
+country_event = {
+	id = DD_BRA.69
+	title = DD_BRA_69_t
+	desc = DD_BRA_69_d
+	picture = ANGRY_MOB_eventPicture
+
+	fire_only_once = yes
+	mean_time_to_happen = {
+		days = 1
+	}
+	trigger = {
+		has_country_flag = DD_BRA_NED_rebel_flag
+		war_score_against = {
+			who = NED
+			value = 90
+		}
+	}
+	immediate = {
+		hidden_effect = {
+			set_country_flag = DD_cant_not_sent_peace_flag
+		}
+	}
+	after = {
+		clr_country_flag = DD_cant_not_sent_peace_flag
+	}
+	option = {
+		name = DD_BRA_69a
+		if = {
+			limit = {
+				war_with = NED
+			}
+			white_peace = NED
+		}
+		create_subject = {
+			subject_type = integrated_personal_union
+			subject = NED
+		}
+		NED = {
+			add_liberty_desire = -50
+			hidden_effect = {
+				change_government = monarchy
+				add_government_reform = feudalism_reform
+			}
+		}
+	}
+}
+#70 金与铁
+country_event = {
+	id = DD_BRA.70
+	title = DD_BRA_70_t
+	desc = DD_BRA_70_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_70a
+		add_treasury = -2500
+		if = {
+			limit = {
+				has_parliament = yes
+				has_active_debate = no
+			}
+			set_country_flag = unlock_DD_GER_bank_acts
+			start_debate = DD_GER_bank_acts
+			custom_tooltip = " "
+			custom_tooltip = DEBATE_EFFECT_TT
+			tooltip = {
+				add_country_modifier = {
+					name = DD_BRA_70a_modifier
+					duration = -1
+				}
+			}
+		}
+		else = {
+			set_country_flag = DD_GER_bank_acts_pass
+			add_country_modifier = {
+				name = DD_BRA_70a_modifier
+				duration = -1
+			}
+		}
+		#失去1500杜卡特，提交议案国家银行法案给议会，效果为获得修正帝国银行与帝国马克持续到游戏结束，年利息-0.1，国家税收修正+15%，通货膨胀-0.1，贸易效率+15%，贸易公司投资花费-20%
+	}
+}
+#71 帝国之心
+country_event = {
+	id = DD_BRA.71
+	title = DD_BRA_71_t
+	desc = DD_BRA_71_d
+	picture = INDUSTRIALIZATION_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_71a
+		lower_rhineland_area = {
+			limit = {
+				owned_by = ROOT
+			}
+			add_province_modifier = {
+				name = DD_BRA_71a_modifier2
+				duration = -1
+			}
+			add_institution_embracement = {
+				which = industrialization
+				value = 50
+			}
+		}
+		north_rhine_area = {
+			limit = {
+				owned_by = ROOT
+			}
+			add_province_modifier = {
+				name = DD_BRA_71a_modifier2
+				duration = -1
+			}
+			add_institution_embracement = {
+				which = industrialization
+				value = 50
+			}
+		}
+		palatinate_area = {
+			limit = {
+				owned_by = ROOT
+			}
+			add_province_modifier = {
+				name = DD_BRA_71a_modifier2
+				duration = -1
+			}
+			add_institution_embracement = {
+				which = industrialization
+				value = 50
+			}
+		}
+		#：获得修正早期工业化持续到游戏结束，建造花费-25%，建造时间-25%，发展成本-25%。商品产出+1，生产效率+25%，所有有工场的省份获得一点生产，所有莱茵地区省份获得50工场生产支持度。
+	}
+}
+#72 凯撒的喉舌
+country_event = {
+	id = DD_BRA.72
+	title = DD_BRA_72_t
+	desc = DD_BRA_72_d
+	picture = PRINTING_PRESS_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_72a
+		add_country_modifier = {
+			name = DD_BRA_72a_modifier
+			duration = -1
+		}
+		#获得修正凯撒的喉舌持续到游戏结束，分离主义年份-10，叛乱度-3，正统信仰容忍+3，转化文化花费-20%，传教强度+1%。
+	}
+}
+#73 团结在黑鹰之下
+country_event = {
+	id = DD_BRA.73
+	title = DD_BRA_73_t
+	desc = DD_BRA_73_d
+	picture = CULTURE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_73a
+		add_dip_power = 100
+		custom_tooltip = DD_BRA_73a_tt
+		hidden_effect = {
+			DD_culture_integrate_effect = {
+				old = "
+				OR = {
+					culture = czech
+					culture = moravia_WS
+				}
+				"
+				new = bohemia_germanic
+			}
+			DD_culture_integrate_effect = {
+				old = "
+				culture = sorbian
+				"
+				new = Sorben_germanic
+			}
+		}
+	}
+}
+#74 条条大道通柏林
+country_event = {
+	id = DD_BRA.74
+	title = DD_BRA_74_t
+	desc = DD_BRA_74_d
+	picture = CITY_DEVELOPMENT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_74a
+		#提交联邦公路议案给议会，效果：所有德意志省份友军移动速度+20%，本地贸易竞争力+20%
+		if = {
+			limit = {
+				has_parliament = yes
+				has_active_debate = no
+			}
+			set_country_flag = unlock_DD_GER_road_acts
+			start_debate = DD_GER_road_acts
+			custom_tooltip = " "
+			custom_tooltip = DEBATE_EFFECT_TT
+			tooltip = {
+				north_german_region = {
+					add_province_modifier = {
+						name = DD_BRA_74a_modifier
+						duration = -1
+					}
+				}
+				south_german_region = {
+					add_province_modifier = {
+						name = DD_BRA_74a_modifier
+						duration = -1
+					}
+				}
+				TT_NYDD_modifier_affect_future_province_tt = yes
+			}
+		}
+		else = {
+			set_country_flag = DD_GER_road_acts_pass
+			set_country_flag = DD_GER_road_acts_pass
+			add_country_modifier = {
+				name = DD_GER_road_acts_pass_modifier
+				duration = 3650
+			}
+			north_german_region = {
+				limit = {
+					country_or_subject_holds = ROOT
+				}
+				add_province_modifier = {
+					name = DD_BRA_74a_modifier
+					duration = -1
+				}
+			}
+			south_german_region = {
+				limit = {
+					country_or_subject_holds = ROOT
+				}
+				add_province_modifier = {
+					name = DD_BRA_74a_modifier
+					duration = -1
+				}
+			}
+			TT_NYDD_modifier_affect_future_province_tt = yes
+		}
+	}
+}
+#75 关税同盟的遗产
+country_event = {
+	id = DD_BRA.75
+	title = DD_BRA_75_t
+	desc = DD_BRA_75_d
+	picture = TRADEGOODS_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_75a
+		set_country_flag = DD_BRA_75a
+		#移除北德意志关税同盟的效果，所有德意志省份获得修正欧罗巴贸易协定（就是关税同盟的效果但没有debuff），所有联盟国将自动转移贸易，禁运宿敌且不增加独立倾向
+		north_german_region = {
+			limit = {
+				country_or_subject_holds = ROOT
+			}
+			add_province_modifier = {
+				name = DD_BRA_75a_modifier
+				duration = -1
+			}
+		}
+		south_german_region = {
+			limit = {
+				country_or_subject_holds = ROOT
+			}
+			add_province_modifier = {
+				name = DD_BRA_75a_modifier
+				duration = -1
+			}
+		}
+		TT_NYDD_modifier_affect_future_province_tt = yes
+	}
+}
+#76 提线木偶
+country_event = {
+	id = DD_BRA.76
+	title = DD_BRA_76_t
+	desc = DD_BRA_76_d
+	picture = REFORM_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_76a
+		add_absolutism = 20
+		add_country_modifier = {
+			name = DD_BRA_76a_modifier
+			duration = -1
+		}
+	}
+}
+#77 新世界
+country_event = {
+	id = DD_BRA.77
+	title = DD_BRA_77_t
+	desc = DD_BRA_77_d
+	picture = SHIP_SAILING_eventPicture
+
+	fire_only_once = yes
+	mean_time_to_happen = {
+		days = 1
+	}
+	trigger = {
+		tag = GR1
+		has_institution = new_world_i
+	}
+
+	option = {
+		name = DD_BRA_77a
+		custom_tooltip = DD_BRA_77a_tt
+		hidden_effect = {
+			for = {
+				amount = 5
+				effect = "
+				random_province = {
+					limit = {
+						OR = {
+							region = northeast_america_region
+							region = southeast_america_region
+						}
+						is_empty = yes
+						has_port = yes
+					}
+					add_siberian_construction = 200
+				}
+				"
+			}
+
+		}
+	}
+	option = {
+		name = DD_BRA_77b
+		custom_tooltip = DD_BRA_77b_tt
+		hidden_effect = {
+			DD_BRA_77b_effect = yes
+			DD_BRA_77b_effect = yes
+			DD_BRA_77b_effect = yes
+			DD_BRA_77b_effect = yes
+			DD_BRA_77b_effect = yes
+		}
+	}
+}
+#78 凯撒之国
+country_event = {
+	id = DD_BRA.78
+	title = DD_BRA_78_t
+	desc = DD_BRA_78_d
+	picture = GERMAN_UNIFICATION_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_78a
+		custom_tooltip = DD_BRA_78a_tt
+		add_country_modifier = {
+			name = DD_BRA_78a_modifier
+			duration = -1
+		}
+	}
+}
+#79 建设威廉港
+country_event = {
+	id = DD_BRA.79
+	title = DD_BRA_79_t
+	desc = DD_BRA_79_d
+	picture = CITY_DEVELOPMENT_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+
+	}
+	option = {
+		name = DD_BRA_79a
+		55 = {
+			DD_BRA_79a = yes
+
+			custom_tooltip = " "
+			upgrade_dock_building = yes
+			upgrade_shipyard_building = yes
+			if = {
+				limit = {
+					has_dlc = "Golden Century"
+				}
+				hidden_effect = {
+					create_flagship = {
+						type = heavy_ship
+					}
+				}
+				custom_tooltip = GER_get_a_heavy_flagship_in_this
+				custom_tooltip = " "
+			}
+
+			add_permanent_province_modifier = {
+				name = GER_wilhelmshaven_modifier
+				duration = -1
+			}
+		}
+	}
+}
+
+#80 不懈东进
+country_event = {
+	id = DD_BRA.80
+	title = DD_BRA_80_t
+	desc = DD_BRA_80_d
+	picture = CONQUEST_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_80a
+		hidden_effect = {
+			DD_BRA_set_german_ally_subject = {
+				tag = UKR
+				scope = "
+				OR = {
+					region = ruthenia_region
+					area = red_ruthenia_area
+				}
+				"
+			}
+		}
+		create_subject = {
+			subject_type = integrated_personal_union
+			subject = UKR
+		}
+	}
+	option = {
+		name = DD_BRA_80b
+		ruthenia_region = {
+			limit = {
+				country_or_subject_holds = ROOT
+			}
+			add_nationalism = -10
+			add_local_autonomy = -25
+		}
+	}
+}
+#81 乘胜追击
+country_event = {
+	id = DD_BRA.81
+	title = DD_BRA_81_t
+	desc = DD_BRA_81_d
+	picture = BATTLE_VISTULA_LAGOON_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_BRA_81a
+		if = {
+			limit = {
+				overlord_of = PRU
+			}
+			hidden_effect = {
+				DD_BRA_set_german_ally_subject = {
+					tag = PRU
+					scope = "
+					OR = {
+						area = samogitia_area
+						area = lithuania_area
+						area = livonia_area
+						area = curonia_area
+						area = estonia_ingria_area
+					}
+					NOT = {
+						owned_by = RIG
+					}
+					"
+				}
+			}
+			create_subject = {
+				subject_type = integrated_personal_union
+				subject = PRU
+			}
+		}
+		else = {
+			hidden_effect = {
+				DD_BRA_set_german_ally_subject = {
+					tag = KUR
+					scope = "
+					OR = {
+						area = samogitia_area
+						area = lithuania_area
+						area = livonia_area
+						area = curonia_area
+						area = estonia_ingria_area
+					}
+					NOT = {
+						owned_by = RIG
+					}
+					"
+				}
+			}
+
+			create_subject = {
+				subject_type = integrated_personal_union
+				subject = KUR
+			}
+			KUR = {
+				override_country_name = BALTIC_UNITED_DUCHY
+			}
+		}
+	}
+	option = {
+		name = DD_BRA_81b
+		set_country_flag = DD_BRA_81b
+		baltic_region = {
+			limit = {
+				country_or_subject_holds = ROOT
+			}
+			add_nationalism = -10
+			add_local_autonomy = -25
+			add_province_modifier = {
+				name = DD_BRA_81b_modifier
+				duration = -1
+			}
+		}
+		TT_NYDD_modifier_affect_future_province_tt = yes
+	}
+}
+#82 统治巴尔干
+country_event = {
+	id = DD_BRA.82
+	title = DD_BRA_82_t
+	desc = DD_BRA_82_d
+	picture = CONQUEST_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_82a
+		hidden_effect = {
+			DD_BRA_set_german_ally_subject = {
+				tag = CRO
+				scope = "
+				OR = {
+					area = croatia_area
+					area = serbia_area
+					area = bosnia_area
+					area = slavonia_area
+					area = east_adriatic_coast_area
+					area = rascia_area
+					area = bulgaria_area
+					area = silistria_area
+				}
+				"
+			}
+		}
+		create_subject = {
+			subject_type = integrated_personal_union
+			subject = CRO
+		}
+	}
+	option = {
+		name = DD_BRA_82b
+		balkan_region = {
+			limit = {
+				country_or_subject_holds = ROOT
+			}
+			add_nationalism = -10
+			add_local_autonomy = -25
+		}
+	}
+}
+#83 控制罗马
+country_event = {
+	id = DD_BRA.83
+	title = DD_BRA_83_t
+	desc = DD_BRA_83_d
+	picture = CONSTANTINOPLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_83a
+		hidden_effect = {
+			DD_BRA_set_german_ally_subject = {
+				tag = LAT
+				scope = "
+				OR = {
+					area = thrace_area
+					area = macedonia_area
+					area = morea_area
+					area = northern_greece_area
+					area = albania_area
+				}
+				"
+			}
+		}
+		create_subject = {
+			subject_type = integrated_personal_union
+			subject = LAT
+		}
+	}
+	option = {
+		name = DD_BRA_83b
+		custom_tooltip = DD_ASU_75a_tt
+		add_accepted_culture_or_dip_power = {
+			culture = greek
+			free = yes
+		}
+
+		hidden_effect = {
+			every_province = {
+				limit = {
+					culture_group = byzantine
+					country_or_subject_holds = ROOT
+				}
+				change_culture = greek
+				change_original_culture = greek
+				owner = {
+					if = {
+						limit = {
+							culture_group = byzantine
+						}
+						change_primary_culture = greek
+					}
+					set_ruler_culture = greek
+					set_heir_culture = greek
+				}
+
+			}
+		}
+	}
+}
+#84 鹿神强烈要求的德意志历史君主世系
+country_event = {
+	id = DD_BRA.84
+	title = DD_BRA_84_t
+	desc = {
+		trigger = {
+			is_year = 1471
+			NOT = {
+				is_year = 1499
+			}
+		}
+		desc = DD_BRA_84_d_1471
+	}
+	desc = {
+		trigger = {
+			is_year = 1499
+			NOT = {
+				is_year = 1535
+			}
+		}
+		desc = DD_BRA_84_d_1499
+	}
+	desc = {
+		trigger = {
+			is_year = 1535
+			NOT = {
+				is_year = 1571
+			}
+		}
+		desc = DD_BRA_84_d_1535
+	}
+	desc = {
+		trigger = {
+			is_year = 1571
+			NOT = {
+				is_year = 1598
+			}
+		}
+		desc = DD_BRA_84_d_1571
+	}
+	desc = {
+		trigger = {
+			is_year = 1598
+			NOT = {
+				is_year = 1608
+			}
+		}
+		desc = DD_BRA_84_d_1598
+	}
+	desc = {
+		trigger = {
+			is_year = 1608
+			NOT = {
+				is_year = 1619
+			}
+		}
+		desc = DD_BRA_84_d_1608
+	}
+	desc = {
+		trigger = {
+			is_year = 1619
+			NOT = {
+				is_year = 1640
+			}
+		}
+		desc = DD_BRA_84_d_1619
+	}
+	desc = {
+		trigger = {
+			is_year = 1640
+			NOT = {
+				is_year = 1688
+			}
+		}
+		desc = DD_BRA_84_d_1640
+	}
+	desc = {
+		trigger = {
+			is_year = 1688
+			NOT = {
+				is_year = 1713
+			}
+		}
+		desc = DD_BRA_84_d_1688
+	}
+	desc = {
+		trigger = {
+			is_year = 1713
+			NOT = {
+				is_year = 1740
+			}
+		}
+		desc = DD_BRA_84_d_1713
+	}
+	desc = {
+		trigger = {
+			is_year = 1740
+			NOT = {
+				is_year = 1786
+			}
+		}
+		desc = DD_BRA_84_d_1740
+	}
+	desc = {
+		trigger = {
+			is_year = 1786
+		}
+		desc = DD_BRA_84_d_1786
+	}
+	desc = DD_BRA_84_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		government = monarchy
+	}
+	option = {
+		name = DD_BRA_84a
+		if = {
+			limit = {
+				NOT = {
+					is_year = 1471
+				}
+			}
+			if = {
+				limit = {
+					has_government_attribute = DD_GER_minister_election_power
+				}
+				add_country_modifier = {
+					name = DD_BRA_monarch_1440
+					duration = -1
+					desc = until_next_german_kaiser
+				}
+			}
+			else = {
+				add_ruler_modifier = {
+					name = DD_BRA_monarch_1440
+				}
+			}
+		}
+		else = {
+			DD_BRA_monarch = yes
+		}
+	}
+	option = {
+		name = DD_BRA_84b
+		trigger = {
+			NOT = {
+				has_government_attribute = DD_GER_minister_election_power
+			}
+			is_year = 1446
+		}
+		add_legitimacy_or_mil_power = {
+			amount = 10
+		}
+	}
+}
+#85 支系势力庞大 之后再改
+country_event = {
+	id = DD_BRA.85
+	title = DD_BRA_85_t
+	desc = DD_BRA_85_d
+	picture = BAD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		has_country_modifier = DD_BRA_Hohenzollern_too_many
+		overlord = {
+			calc_true_if = {
+				amount = 3
+				all_subject_country = {
+					dynasty = ROOT
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_BRA_85a
+		custom_tooltip = DD_BRA_85a_tt
+
+	}
+	after = {
+		if = {
+			limit = {
+				is_subject = yes
+			}
+			overlord = {
+				country_event = {
+					id = DD_BRA.85
+				}
+			}
+		}
+	}
+}
+#86
+country_event = {
+	id = DD_BRA.86
+	title = DD_BRA_86_t
+	desc = DD_BRA_86_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_86a
+
+	}
+}
+#87 倾斜的天平
+country_event = {
+	id = DD_BRA.87
+	title = DD_BRA_87_t
+	desc = DD_BRA_87_d
+	picture = ADVISOR_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_87a
+		custom_tooltip = DD_BRA_87a_tt
+		change_government = monarchy
+		add_government_reform = NYDD_GER_fed_reform2
+		hidden_effect = {
+			exile_ruler_as = {
+				name = DD_BRA_87a_ruler
+			}
+		}
+		# country_event = {
+		# 	id = DD_BRA.17
+		# }
+	}
+	after = {
+		country_event = {
+			id = DD_BRA.84
+		}
+	}
+}
+#88 联络里加
+country_event = {
+	id = DD_BRA.88
+	title = DD_BRA_88_t
+	desc = DD_BRA_88_d
+	picture = BATTLE_VISTULA_LAGOON_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_88a
+		trigger = {
+			RIG = {
+				ai = yes
+			}
+		}
+		custom_tooltip = DD_BRA_88a_tt
+		set_country_flag = DD_BRA_88a
+		create_subject = {
+			subject_type = DD_german_fed_subject
+			subject = RIG
+		}
+		baltic_region = {
+			limit = {
+				country_or_subject_holds = ROOT
+			}
+			add_province_modifier = {
+				name = DD_BRA_88a_modifier
+				duration = -1
+			}
+		}
+		TT_NYDD_modifier_affect_future_province_tt = yes
+	}
+	option = {
+		name = DD_BRA_88b
+		custom_tooltip = DD_BRA_88b_tt
+		38 = {
+			add_core = ROOT
+		}
+		add_casus_belli = {
+			type = cb_vassalize_mission
+			target = LIV
+			months = 120
+		}
+	}
+}
+#89 普鲁士联邦
+country_event = {
+	id = DD_BRA.89
+	title = DD_BRA_89_t
+	desc = DD_BRA_89_d
+	picture = CITY_DEVELOPMENT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_89a
+		custom_tooltip = DD_BRA_89a_tt
+		east_prussia_area = {
+			limit = {
+				country_or_subject_holds = ROOT
+			}
+			add_core = DNZ
+			cede_province = DNZ
+		}
+		west_prussia_area = {
+			limit = {
+				country_or_subject_holds = ROOT
+			}
+			add_core = DNZ
+			cede_province = DNZ
+		}
+		DNZ = {
+			change_tag = PRU
+			hidden_effect = {
+				change_government = monarchy
+				add_government_reform = prussian_monarchy
+			}
+		}
+		custom_tooltip = " "
+		create_subject = {
+			subject_type = personal_union
+			subject = PRU
+		}
+	}
+	option = {
+		name = DD_BRA_89b
+		DNZ = {
+			add_liberty_desire = -10
+		}
+	}
+}
+#90 紧张度局势
+country_event = {
+	id = DD_BRA.90
+	title = DD_BRA_90_t
+	desc = DD_BRA_90_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_90a
+		dip_power_cost = 50
+		DD_change_german_nervous = {
+			amount = 10
+		}
+	}
+	option = {
+		name = DD_BRA_90b
+		dip_power_cost = 50
+		DD_reduce_german_nervous = {
+			amount = 10
+		}
+	}
+	option = {
+		name = DD_BRA_90c
+	}
+}
+#91 霍亨索伦继承
+country_event = {
+	id = DD_BRA.91
+	title = DD_BRA_91_t
+	desc = DD_BRA_91_d
+	picture = BAD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = BRA
+		hre_size = 1
+		has_global_flag = DD_HRE_enable_german_nervous_flag
+		DD_germaen_war_or_northfed_exist = yes
+		any_subject_country = {
+			is_subject_of_type = personal_union
+			is_part_of_hre = yes
+			OR = {
+				tag = ANS
+				tag = BYT
+				tag = TIR
+			}
+		}
+	}
+	option = {
+		name = DD_BRA_91a
+		custom_tooltip = DD_BRA_91a_tt
+		every_subject_country = {
+			limit = {
+				is_subject_of_type = personal_union
+				is_part_of_hre = yes
+			}
+			grant_independence = yes
+			hidden_effect = {
+				DD_reduce_german_nervous = {
+					amount = 5
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_BRA_91b
+		custom_tooltip = DD_BRA_91b_tt
+		every_subject_country = {
+			limit = {
+				is_subject_of_type = personal_union
+				is_part_of_hre = yes
+			}
+			add_liberty_desire = 25
+			hidden_effect = {
+				DD_change_german_nervous = {
+					amount = 5
+				}
+			}
+		}
+	}
+}
+#92 介入第二次南北战争
+country_event = {
+	id = DD_BRA.92
+	title = DD_BRA_92_t
+	desc = DD_BRA_92_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = DD_FRA_BRA_union_flag
+	}
+	option = {
+		name = DD_BRA_92a
+
+		if = {
+			limit = {
+				OR = {
+					truce_with = emperor
+					war_with = emperor
+				}
+			}
+			custom_tooltip = DD_BRA_92a_tt
+			tooltip = {
+				add_treasury = -100
+				add_manpower = -10
+				event_target:north_fed_leader = {
+					add_manpower = 10
+					add_treasury = 100
+				}
+			}
+			hidden_effect = {
+				event_target:north_fed_leader = {
+					country_event = {
+						id = DD_BRA.95
+					}
+				}
+			}
+		}
+		else = {
+			join_all_offensive_wars_of = event_target:north_fed_leader
+		}
+	}
+	option = {
+		name = DD_BRA_92b
+		trigger = {
+			ai = no
+		}
+		add_stability = -1
+
+		clr_country_flag = DD_FRA_BRA_union_flag
+		event_target:north_fed_leader = {
+			clr_country_flag = DD_FRA_BRA_union_flag
+			add_opinion = {
+				who = ROOT
+				modifier = insulted_tribe
+			}
+			country_event = {
+				id = DD_BRA.96
+			}
+		}
+	}
+}
+#93 与法兰西的友谊
+country_event = {
+	id = DD_BRA.93
+	title = DD_BRA_93_t
+	desc = DD_BRA_93_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_93a
+
+	}
+}
+#94 北德意志邦联解散
+country_event = {
+	id = DD_BRA.94
+	title = DD_BRA_94_t
+	desc = DD_BRA_94_d
+	picture = SIEGE_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		NOT = {
+			has_global_flag = DD_north_fed_dismatle_flag
+		}
+	}
+	major = yes
+	option = {
+		name = DD_BRA_94a
+		NYDD_add_mana_scaled_on_monarch_skill = yes
+		change_ruler_stat = {
+			amount = 1
+			type = mil
+		}
+		set_global_flag = DD_north_fed_dismatle_flag
+		hidden_effect = {
+			every_country = {
+				limit = {
+					is_subject_of_type = DD_german_fed_subject
+				}
+				grant_independence = yes
+			}
+			if = {
+				limit = {
+					exists = HSA
+				}
+				HSA = {
+					if = {
+						limit = {
+							owns = 2996
+							exists = MKL
+							2996 = {
+								is_core = MKL
+							}
+						}
+						2996 = {
+							cede_province = MKL
+						}
+					}
+					if = {
+						limit = {
+							owns = 46
+							exists = MKL
+							46 = {
+								is_core = MKL
+							}
+						}
+						46 = {
+							cede_province = MKL
+						}
+					}
+					country_event = {
+						id = DD_HRE.11
+					}
+				}
+			}
+		}
+	}
+}
+#95 [From.GetName]的消息
+country_event = {
+	id = DD_BRA.95
+	title = DD_BRA_95_t
+	desc = DD_BRA_95_d
+	picture = DIPLOMACY_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_95a
+		from = {
+			add_treasury = -100
+			add_manpower = -10
+		}
+		add_manpower = 10
+		add_treasury = 100
+	}
+}
+#96 [From.GetName]的消息
+country_event = {
+	id = DD_BRA.96
+	title = DD_BRA_96_t
+	desc = DD_BRA_96_d
+	picture = BAD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_96a
+		tooltip = {
+			from = {
+				add_stability = -1
+			}
+			add_opinion = {
+				who = FROM
+				modifier = insulted_tribe
+			}
+		}
+	}
+}
+#99
+country_event = {
+	id = DD_BRA.99
+	title = DD_BRA_99_t
+	desc = DD_BRA_99_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_99a
+
+	}
+}
+#98
+country_event = {
+	id = DD_BRA.98
+	title = DD_BRA_98_t
+	desc = DD_BRA_98_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_98a
+	}
+}
+#99
+country_event = {
+	id = DD_BRA.99
+	title = DD_BRA_99_t
+	desc = DD_BRA_99_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_99a
+
+	}
+}
+
+
+#100
+country_event = {
+	id = DD_BRA.100
+	title = DD_BRA_100_t
+	desc = DD_BRA_100_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_100a
+
+	}
+}
+#101
+country_event = {
+	id = DD_BRA.101
+	title = DD_BRA_101_t
+	desc = DD_BRA_101_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_101a
+
+	}
+}
+#102
+country_event = {
+	id = DD_BRA.102
+	title = DD_BRA_102_t
+	desc = DD_BRA_102_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_102a
+
+	}
+}
+#103
+country_event = {
+	id = DD_BRA.103
+	title = DD_BRA_103_t
+	desc = DD_BRA_103_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_103a
+
+	}
+}
+#104
+country_event = {
+	id = DD_BRA.104
+	title = DD_BRA_104_t
+	desc = DD_BRA_104_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_104a
+
+	}
+}
+#105
+country_event = {
+	id = DD_BRA.105
+	title = DD_BRA_105_t
+	desc = DD_BRA_105_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_105a
+		add_government_power = {
+			mechanic_type = cultural_unity_mechanic
+			power_type = cultural_unity
+			value = 100
+		}
+	}
+}
+#106
+country_event = {
+	id = DD_BRA.106
+	title = DD_BRA_106_t
+	desc = DD_BRA_106_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_106a
+
+	}
+}
+#107
+country_event = {
+	id = DD_BRA.107
+	title = DD_BRA_107_t
+	desc = DD_BRA_107_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_107a
+
+	}
+}
+#108
+country_event = {
+	id = DD_BRA.108
+	title = DD_BRA_108_t
+	desc = DD_BRA_108_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_108a
+
+	}
+}
+#109
+country_event = {
+	id = DD_BRA.109
+	title = DD_BRA_109_t
+	desc = DD_BRA_109_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BRA_109a
+
+	}
+}
+
+
+namespace = flavor_ger
+normal_or_historical_nations = yes
+
+
+country_event = {
+	id = flavor_ger.1
+	title = flavor_ger.1.t
+	desc = flavor_ger.1.d
+	picture = ECONOMY_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = flavor_ger.1.a
+
+		ai_chance = {
+			factor = 1
+		}
+
+		custom_tooltip = GER_upgrade_every_cot_in_low_countries_to_level_2
+		hidden_effect = {
+			low_countries_region = {
+				limit = {
+					province_has_center_of_trade_of_level = 1
+					NOT = { province_has_center_of_trade_of_level = 2 }
+					country_or_subject_holds = ROOT
+				}
+				add_center_of_trade_level = 1
+			}
+		}
+
+		custom_tooltip = " "
+
+		1269 = {
+			add_trade_modifier = {
+				who = ROOT
+				duration = -1
+				power = 50
+				key = GER_taking_over_channel
+			}
+		}
+	}
+
+	option = {
+		name = flavor_ger.1.b
+
+		ai_chance = {
+			factor = 1
+		}
+
+		45 = {
+			add_province_triggered_modifier = GER_staying_in_lubeck
+		}
+
+		custom_tooltip = GER_requirements
+
+		custom_tooltip = " "
+
+		add_years_of_trade_income = {
+			years = 2
+			custom_tooltip = BYZ_add_2_years_of_trade_income
+		}
+	}
+}
+
+country_event = {
+	id = flavor_ger.2
+	title = flavor_ger.2.t
+	desc = flavor_ger.2.d
+	picture = CONQUEST_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = flavor_ger.2.a
+
+		ai_chance = {
+			factor = 1
+		}
+		add_permanent_power_projection = {
+			amount = 5
+			type = GER_defeat_of_france
+		}
+
+		custom_tooltip = " "
+
+		add_country_modifier = {
+			name = GER_destruction_of_france
+			duration = -1
+		}
+
+		set_country_flag = GER_all_germanic_subjects_will_be_annexable_without_diplo_annex_penalty_flag
+		custom_tooltip = GER_all_germanic_subjects_will_be_annexable_without_diplo_annex_penalty
+	}
+}
+
+country_event = {
+	id = flavor_ger.3
+	title = flavor_ger.2.t
+	desc = flavor_ger.2.d
+	picture = SEJM_eventPicture
+
+	is_triggered_only = yes
+	hidden = yes
+
+	immediate = {
+		pick_best_provinces = {
+			3 = yes
+			scale = higher_development_than
+			scope = every_owned_province
+			event_target_name = germany_target
+			global_trigger = ""
+		}
+		event_target:germany_target_1 = {
+			add_permanent_province_modifier = {
+				name = GER_major_city
+				duration = -1
+			}
+		}
+		event_target:germany_target_2 = {
+			add_permanent_province_modifier = {
+				name = GER_major_city
+				duration = -1
+			}
+		}
+		event_target:germany_target_3 = {
+			add_permanent_province_modifier = {
+				name = GER_major_city
+				duration = -1
+			}
+		}
+	}
+
+	option = {
+		name = flavor_ger.2.a
+
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+country_event = {
+	id = flavor_ger.4
+	title = flavor_ger.4.t
+	desc = flavor_ger.4.d
+	picture = CONQUEST_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			random_owned_province = {
+				limit = {
+					OR = {
+						culture = polish
+						culture = polish_new
+					}
+					any_neighbor_province = {
+						culture_group = germanic
+					}
+				}
+				save_event_target_as = ger_germanization_of_poland
+			}
+			random_owned_province = {
+				limit = {
+					OR = {
+						culture = polish
+						culture = polish_new
+					}
+					calc_true_if = {
+						all_neighbor_province = {
+							culture_group = germanic
+						}
+						amount = 2
+					}
+				}
+				save_event_target_as = ger_germanization_of_poland
+			}
+		}
+	}
+	goto = ger_germanization_of_poland
+
+	option = {
+		name = flavor_ger.4.a
+
+		ai_chance = {
+			factor = 1
+		}
+
+		if = {
+			limit = {
+				has_saved_event_target = ger_germanization_of_poland
+			}
+			event_target:ger_germanization_of_poland = {
+				if = {
+					limit = {
+						any_neighbor_province = {
+							culture = prussian
+						}
+					}
+					change_culture = prussian
+				}
+				else_if = {
+					limit = {
+						any_neighbor_province = {
+							culture = saxon
+						}
+					}
+					change_culture = saxon
+				}
+				else_if = {
+					limit = {
+						ROOT = {
+							culture_group = germanic
+						}
+					}
+					change_culture = ROOT
+				}
+				else = {
+					change_culture = prussian
+				}
+			}
+		}
+
+		if = {
+			limit = {
+				NOT = { religion = catholic }
+			}
+			add_country_modifier = {
+				name = GER_fight_against_the_catholic_church
+				duration = -1
+			}
+		}
+		else = {
+			add_country_modifier = {
+				name = GER_stopping_polish_independence_drive
+				duration = -1
+			}
+		}
+
+		custom_tooltip = " "
+
+		custom_tooltip = GER_every_polish_province_loses_20_autonomy
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					culture = polish
+				}
+				add_local_autonomy = -20
+			}
+		}
+	}
+
+	option = {
+		name = flavor_ger.4.b
+
+		ai_chance = {
+			factor = 0
+		}
+
+		add_accepted_culture_or_dip_power = {
+			culture = polish
+			value = 100
+		}
+
+		custom_tooltip = " "
+
+		custom_tooltip = GER_every_polish_province_loses_10_separatism
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					culture = polish
+				}
+				add_nationalism = -10
+			}
+		}
+	}
+}
+
+country_event = {
+	id = flavor_ger.5
+	title = flavor_ger.5.t
+	desc = flavor_ger.5.d
+	picture = ELECTION_REPUBLICAN_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = flavor_ger.5.a
+
+		ai_chance = {
+			factor = 1
+		}
+
+		custom_tooltip = GER_unlock_diploma_andreanum
+		set_country_flag = GER_unlock_diploma_andreanum_flag
+
+		custom_tooltip = " "
+
+		1951 = {
+			add_local_autonomy = -20
+			add_province_modifier = {
+				name = GER_transylvanian_saxon_minority
+				duration = -1
+			}
+		}
+
+		4128 = {
+			add_local_autonomy = -20
+			add_province_modifier = {
+				name = GER_transylvanian_saxon_minority
+				duration = -1
+			}
+		}
+	}
+
+	option = {
+		name = flavor_ger.5.b
+
+		ai_chance = {
+			factor = 0
+		}
+
+		add_country_modifier = {
+			name = GER_refused_to_renew_diploma_andreanum
+			duration = -1
+		}
+
+		custom_tooltip = GER_distribute_10_base_tax_5_base_production
+		hidden_effect = {
+			for = {
+				amount = 10
+				effect = "
+					random_owned_province = {
+						limit = {
+							NOT = { culture_group = germanic }
+						}
+						add_base_tax = 1
+					}
+				"
+			}
+			for = {
+				amount = 5
+				effect = "
+					random_owned_province = {
+						limit = {
+							NOT = { culture_group = germanic }
+						}
+						add_base_production = 1
+					}
+				"
+			}
+		}
+
+		custom_tooltip = " "
+
+		add_accepted_culture_or_dip_power = { culture = transylvanian }
+	}
+}
+
+country_event = {
+	id = flavor_ger.6
+	title = flavor_ger.6.t
+	desc = flavor_ger.6.d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = flavor_ger.6.a
+
+		ai_chance = {
+			factor = 1
+		}
+
+		add_country_modifier = {
+			name = GER_shadow_kingdom
+			duration = -1
+		}
+
+		set_country_flag = GER_get_full_core_on_cored_italian_provinces_flag
+		custom_tooltip = GER_get_full_core_on_cored_italian_provinces
+		hidden_effect = {
+			every_core_province = {
+				limit = {
+					culture_group = latin
+					is_core = ROOT
+				}
+				add_core = ROOT
+			}
+		}
+
+		custom_tooltip = " "
+
+		custom_tooltip = GER_all_italian_provs_lose_nationalism
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					culture_group = latin
+				}
+				add_nationalism = -10
+			}
+		}
+	}
+}
+
+country_event = {
+	id = flavor_ger.7
+	title = flavor_ger.7.t
+	desc = flavor_ger.7.d
+	picture = COLONIZATION_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = flavor_ger.7.a
+
+		ai_chance = {
+			factor = 1
+		}
+
+		custom_tooltip = GER_unlock_cb_on_european_colonists
+		set_country_flag = GER_unlock_cb_on_european_colonists_flag
+	}
+
+	option = {
+		name = flavor_ger.7.b
+
+		ai_chance = {
+			factor = 1
+		}
+
+		custom_tooltip = GER_unlock_cb_on_african_natives
+		set_country_flag = GER_unlock_cb_on_african_natives_flag
+	}
+}
+
+country_event = {
+	id = flavor_ger.8
+	title = flavor_ger.8.t
+	desc = flavor_ger.8.d
+	picture = ADVISOR_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = flavor_ger.8.a
+
+		ai_chance = {
+			factor = 1
+		}
+
+		custom_tooltip = GER_statesmen_abso
+		set_country_flag = GER_statesmen_abso_flag
+
+		custom_tooltip = " "
+
+		add_country_modifier = {
+			name = GER_max_abso
+			duration = -1
+		}
+	}
+
+	option = {
+		name = flavor_ger.8.b
+
+		ai_chance = {
+			factor = 1
+		}
+
+		custom_tooltip = GER_statesmen_morale
+		set_country_flag = GER_statesmen_morale_flag
+
+		custom_tooltip = " "
+
+		add_yearly_manpower = 0.5
+	}
+
+	option = {
+		name = flavor_ger.8.c
+
+		ai_chance = {
+			factor = 1
+		}
+
+		custom_tooltip = GER_statesmen_autonomy
+		set_country_flag = GER_statesmen_autonomy_flag
+
+		custom_tooltip = " "
+
+		add_stability_or_adm_power = yes
+	}
+}
+
+country_event = {
+	id = flavor_ger.9
+	title = flavor_ger.9.t
+	desc = flavor_ger.9.d
+	picture = ARTWORK_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = flavor_ger.9.fallback
+		ai_chance = {
+			factor = 0
+		}
+	}
+	option = {
+		name = flavor_ger.9.pommeranian
+
+		ai_chance = {
+			factor = 1
+		}
+
+		trigger = {
+			DD_GER_can_integrate_culture = { culture = pommeranian }
+		}
+
+		DD_GER_start_integrating = { culture = pommeranian }
+	}
+
+	option = {
+		name = flavor_ger.9.austrian
+
+		ai_chance = {
+			factor = 1
+		}
+
+		trigger = {
+			DD_GER_can_integrate_culture = { culture = austrian }
+		}
+
+		DD_GER_start_integrating = { culture = austrian }
+	}
+
+	option = {
+		name = flavor_ger.9.bavarian
+
+		ai_chance = {
+			factor = 1
+		}
+
+		trigger = {
+			DD_GER_can_integrate_culture = { culture = bavarian }
+		}
+
+		DD_GER_start_integrating = { culture = bavarian }
+	}
+
+	option = {
+		name = flavor_ger.9.swiss
+
+		ai_chance = {
+			factor = 1
+		}
+
+		trigger = {
+			DD_GER_can_integrate_culture = { culture = swiss }
+		}
+
+		DD_GER_start_integrating = { culture = swiss }
+	}
+
+	option = {
+		name = flavor_ger.9.swabian
+
+		ai_chance = {
+			factor = 1
+		}
+
+		trigger = {
+			DD_GER_can_integrate_culture = { culture = swabian }
+		}
+
+		DD_GER_start_integrating = { culture = swabian }
+	}
+
+	option = {
+		name = flavor_ger.9.franconian
+
+		ai_chance = {
+			factor = 1
+		}
+
+		trigger = {
+			DD_GER_can_integrate_culture = { culture = franconian }
+		}
+
+		DD_GER_start_integrating = { culture = franconian }
+	}
+
+	option = {
+		name = flavor_ger.9.saxon
+
+		ai_chance = {
+			factor = 1
+		}
+
+		trigger = {
+			DD_GER_can_integrate_culture = { culture = saxon }
+		}
+
+		DD_GER_start_integrating = { culture = saxon }
+	}
+
+	option = {
+		name = flavor_ger.9.prussian
+
+		ai_chance = {
+			factor = 1
+		}
+
+		trigger = {
+			has_global_flag = DD_prussian_appear_flag
+			DD_GER_can_integrate_culture = { culture = prussian }
+		}
+
+		DD_GER_start_integrating = { culture = prussian }
+	}
+
+	option = {
+		name = flavor_ger.9.hessian
+
+		ai_chance = {
+			factor = 1
+		}
+
+		trigger = {
+			DD_GER_can_integrate_culture = { culture = hessian }
+		}
+
+		DD_GER_start_integrating = { culture = hessian }
+	}
+
+	option = {
+		name = flavor_ger.9.hannoverian
+
+		ai_chance = {
+			factor = 1
+		}
+
+		trigger = {
+			DD_GER_can_integrate_culture = { culture = hannoverian }
+		}
+
+		DD_GER_start_integrating = { culture = hannoverian }
+	}
+
+	option = {
+		name = flavor_ger.9.lower_saxon
+
+		ai_chance = {
+			factor = 1
+		}
+
+		trigger = {
+			DD_GER_can_integrate_culture = { culture = lower_saxon }
+		}
+
+		DD_GER_start_integrating = { culture = lower_saxon }
+	}
+
+	#德意志化地区
+	option = {
+		name = DD_GER_9_polish
+		trigger = {
+			DD_GER_can_integrate_culture = {
+				culture = polish
+			}
+			has_government_attribute = NYDD_BRA_kaiser_union_reform_tt
+			has_country_flag = DD_GER_allow_integrate_polish
+			owns_all_provinces = {
+				continent = europe
+				OR = {
+					culture = polish
+					culture = vistulan_WS
+					culture = poznan_WS
+					culture = mazowsze_WS
+				}
+			}
+		}
+		DD_GER_start_integrating = { culture = polish }
+	}
+	option = {
+		name = DD_GER_9_hungarian
+		trigger = {
+			DD_GER_can_integrate_culture = {
+				culture = hungarian
+			}
+			has_government_attribute = NYDD_BRA_kaiser_union_reform_tt
+			has_country_flag = DD_GER_allow_integrate_hungarian
+			owns_all_provinces = {
+				continent = europe
+				OR = {
+					culture = slovak
+					culture = hungarian
+				}
+			}
+		}
+		DD_GER_start_integrating = { culture = hungarian }
+	}
+	option = {
+		name = DD_GER_9_romania_germanic
+		trigger = {
+			DD_GER_can_integrate_culture = {
+				culture = romania_germanic
+			}
+			has_government_attribute = NYDD_BRA_kaiser_union_reform_tt
+			has_country_flag = DD_GER_allow_integrate_romania_germanic
+			owns_all_provinces = {
+				continent = europe
+				OR = {
+					culture = transylvanian
+					culture = wallachia
+					culture = moldavian
+					culture = romanian
+					culture = szekelys
+				}
+			}
+		}
+		DD_GER_start_integrating = { culture = romania_germanic }
+	}
+	option = {
+		name = DD_GER_9_west_saxons
+		trigger = {
+			DD_GER_can_integrate_culture = {
+				culture = west_saxons
+			}
+			has_government_attribute = NYDD_BRA_kaiser_union_reform_tt
+			has_country_flag = DD_GER_allow_integrate_west_saxons
+			owns_all_provinces = {
+				continent = europe
+				OR = {
+					culture_group = british
+					culture = anglois
+				}
+			}
+		}
+		DD_GER_start_integrating = { culture = west_saxons }
+	}
+	option = {
+		name = DD_GER_9_frankish_germanic
+		trigger = {
+			DD_GER_can_integrate_culture = {
+				culture = frankish_germanic
+			}
+			has_government_attribute = NYDD_BRA_kaiser_union_reform_tt
+			has_country_flag = DD_GER_allow_integrate_frankish_germanic
+			owns_all_provinces = {
+				continent = europe
+				OR = {
+					culture_group = french
+				}
+				NOT = {
+					culture = anglois
+				}
+				NOT = {
+					culture = wallonian
+				}
+			}
+		}
+		DD_GER_start_integrating = { culture = frankish_germanic }
+	}
+	option = {
+		name = DD_GER_9_netherland_germanic
+		trigger = {
+			DD_GER_can_integrate_culture = {
+				culture = netherland_germanic
+			}
+			has_government_attribute = NYDD_BRA_kaiser_union_reform_tt
+			has_country_flag = DD_GER_allow_integrate_netherland_germanic
+			owns_all_provinces = {
+				continent = europe
+				OR = {
+					culture = dutch
+					culture = frisian
+					culture = flemish
+					culture = friso_saxon_germanic
+					culture = wallonian
+				}
+			}
+
+		}
+		DD_GER_start_integrating = { culture = netherland_germanic }
+	}
+	option = {
+		name = DD_GER_9_Nordseedeutsch_germanic
+		trigger = {
+			DD_GER_can_integrate_culture = {
+				culture = Nordseedeutsch_germanic
+			}
+			has_government_attribute = NYDD_BRA_kaiser_union_reform_tt
+			has_country_flag = DD_GER_allow_integrate_Nordseedeutsch_germanic
+			owns_all_provinces = {
+				continent = europe
+				OR = {
+					culture = danish
+					culture = swedish
+					culture = icelandic
+					culture = norwegian
+					culture = Danemark_germanic
+					culture = Norwegen_germanic
+					culture = Schweden_germanic
+					culture = Eisland_germanic
+					culture = goltland_sca
+				}
+			}
+		}
+		DD_GER_start_integrating = { culture = Nordseedeutsch_germanic }
+	}
+	option = {
+		name = DD_GER_9_danish
+		trigger = {
+			DD_GER_can_integrate_culture = {
+				culture = danish
+			}
+			has_government_attribute = NYDD_BRA_kaiser_union_reform_tt
+			has_country_flag = DD_GER_allow_integrate_danish
+			owns_all_provinces = {
+				continent = europe
+				culture = danish
+			}
+		}
+		DD_GER_start_integrating = { culture = danish }
+	}
+	option = {
+		name = DD_GER_9_norwegian
+		trigger = {
+			DD_GER_can_integrate_culture = {
+				culture = norwegian
+			}
+			has_government_attribute = NYDD_BRA_kaiser_union_reform_tt
+			has_country_flag = DD_GER_allow_integrate_norwegian
+			owns_all_provinces = {
+				continent = europe
+				culture = norwegian
+			}
+		}
+		DD_GER_start_integrating = { culture = norwegian }
+	}
+	option = {
+		name = DD_GER_9_swedish
+		trigger = {
+			DD_GER_can_integrate_culture = {
+				culture = swedish
+			}
+			has_government_attribute = NYDD_BRA_kaiser_union_reform_tt
+			has_country_flag = DD_GER_allow_integrate_swedish
+			owns_all_provinces = {
+				continent = europe
+				culture = swedish
+			}
+		}
+		DD_GER_start_integrating = { culture = swedish }
+	}
+
+}
+
+country_event = {
+	id = flavor_ger.10
+	title = flavor_ger.10.t
+	desc = flavor_ger.10.d
+	picture = CULTURE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = flavor_ger.10.a
+
+		ai_chance = {
+			factor = 1
+		}
+
+		DD_GER_cultural_unity_integrated = yes
+	}
+	after = {
+		freeze_government_power = {
+			mechanic_type = cultural_unity_mechanic
+			power_type = cultural_unity
+		}
+	}
+}
+
+country_event = {
+	id = flavor_ger.11
+	title = flavor_ger.11.t
+	desc = flavor_ger.11.d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+
+	option = {
+		name = flavor_ger.11.a
+
+		ai_chance = {
+			factor = 1
+		}
+
+		GER_unlock_reform_based_on_culture = { reform = yes }
+	}
+
+	option = {
+		name = flavor_ger.11.b
+
+		ai_chance = {
+			factor = 1
+		}
+
+		GER_unlock_reform_based_on_culture = { }
+		custom_tooltip = GER_the_reform_is_unlocked
+	}
+
+	option = {
+		name = flavor_ger.11.c
+
+		ai_chance = {
+			factor = 0
+		}
+
+		trigger = {
+			is_germanic_but_not_swamp = yes
+		}
+
+		custom_tooltip = GER_other_reform
+		GER_unlock_reform_based_on_certain_culture = { culture = other }
+	}
+}

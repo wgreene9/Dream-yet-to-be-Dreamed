@@ -1,0 +1,29 @@
+DD_ARA_farmer_disaster_privilege = {
+	icon = privilege_gold_mint
+	land_share = 0
+	max_absolutism = -5
+	loyalty = 0.05
+	influence = 0.2
+	is_valid = {
+		has_country_flag = DD_ARA_farmer_disaster.7.flag
+	}
+	can_select = {
+		#has_country_flag = DD_ARA_farmer_disaster.7.flag
+	}
+	on_granted = {
+		add_years_of_income = 1
+	}
+	penalties = {
+		legitimacy = -1
+	}
+	
+	benefits = {
+		inflation_reduction = -0.1
+		global_monthly_devastation = -0.1
+		development_cost = -0.1
+	}
+	cooldown_years = 10
+	ai_will_do = {
+		factor = 0
+	}
+}

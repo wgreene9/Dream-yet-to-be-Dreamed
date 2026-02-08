@@ -1,0 +1,521 @@
+#通用
+#野心勃勃
+DD_ambitiou_personality = {
+	allow = {
+		always = no
+	}
+	wants_land = yes
+	wants_avoid_ugly_borders = yes
+	wants_gold = yes
+
+	all_power_cost = -0.025
+
+	nation_designer_cost = 100
+	chance = {
+	}
+}
+
+#波西米亚，贞德
+DD_BOH_rangna_personality_1 = {
+
+	allow = { always = no }
+
+	tolerance_own = 1
+	monarch_lifespan = 0.5
+	female_advisor_chance = 0.5
+	may_recruit_female_generals = yes
+
+	nation_designer_cost = 1000
+
+	wants_heathen_land = yes
+	wants_land = yes
+	wants_heretic_land = yes
+
+
+	chance = {
+	}
+}
+DD_BOH_rangna_personality_2 = {
+
+	allow = { always = no }
+
+	tolerance_own = 1
+	monarch_lifespan = 0.5
+	female_advisor_chance = 0.5
+	may_recruit_female_generals = yes
+
+	war_exhaustion_cost = -0.5
+
+
+	nation_designer_cost = 1000
+
+	wants_heathen_land = yes
+	wants_land = yes
+	wants_heretic_land = yes
+
+
+	chance = {
+	}
+}
+DD_BOH_rangna_personality_3 = {
+
+	allow = { always = no }
+
+	tolerance_own = 1
+	monarch_lifespan = 0.5
+	female_advisor_chance = 0.5
+	may_recruit_female_generals = yes
+
+	war_exhaustion_cost = -0.5
+	land_morale = 0.05
+
+
+	nation_designer_cost = 1000
+
+	wants_heathen_land = yes
+	wants_land = yes
+	wants_heretic_land = yes
+
+
+	chance = {
+	}
+}
+DD_BOH_rangna_personality_4 = {
+
+	allow = { always = no }
+
+	tolerance_own = 2
+	monarch_lifespan = 0.5
+	female_advisor_chance = 0.5
+	may_recruit_female_generals = yes
+
+	war_exhaustion_cost = -0.5
+	land_morale = 0.05
+
+
+	nation_designer_cost = 1000
+
+	wants_heathen_land = yes
+	wants_land = yes
+	wants_heretic_land = yes
+
+
+	chance = {
+	}
+}
+DD_BOH_rangna_personality_5 = {
+
+	allow = { always = no }
+
+	tolerance_own = 2
+	monarch_lifespan = 0.5
+	female_advisor_chance = 0.5
+	may_recruit_female_generals = yes
+
+	war_exhaustion_cost = -0.5
+	land_morale = 0.05
+	ae_impact = -0.1
+
+
+	nation_designer_cost = 1000
+
+	wants_heathen_land = yes
+	wants_land = yes
+	wants_heretic_land = yes
+
+
+	chance = {
+	}
+}
+#其他
+DD_deadman_personality = {
+
+	allow = { always = no }
+	administrative_efficiency = -0.05
+	monarch_lifespan = -0.5
+	nation_designer_cost = 30
+
+	wants_avoid_loans = yes
+	wants_betray_allies = yes
+
+
+	chance = {
+	}
+}
+DD_last_knight_personality = {
+
+	allow = { always = no }
+	morale_damage = 0.1
+	cavalry_power = 0.1
+	nation_designer_cost = 30
+
+	wants_avoid_ugly_borders = yes
+	wants_land = yes
+	wants_heathen_land = yes
+
+
+	chance = {
+	}
+}
+DD_sunking_personality = {
+
+	allow = {
+		has_country_flag = DD_sunking_personality
+	}
+	core_creation = -0.1
+	yearly_absolutism = 1
+	nation_designer_cost = 100
+
+	wants_avoid_ugly_borders = yes
+	wants_land = yes
+	wants_heathen_land = yes
+
+	ruler_allow = {
+		allow = {
+			OR = {
+				has_country_modifier = DD_FRA_132a_modifier6
+				AND = {
+					MIL = 3
+					ADM = 3
+					DIP = 3
+				}
+			}
+		}
+
+		chance = {
+			modifier = {
+				factor = 1
+				MIL = 5
+				ADM = 5
+				DIP = 5
+			}
+			modifier = {
+				factor = 1
+				has_country_modifier = DD_FRA_132a_modifier6
+			}
+		}
+	}
+
+	heir_allow = {
+		allow = {
+			OR = {
+				has_country_modifier = DD_FRA_132a_modifier6
+				AND = {
+					heir_adm = 3
+					heir_dip = 3
+					heir_mil = 3
+				}
+			}
+		}
+
+		chance = {
+			modifier = {
+				factor = 1
+				heir_adm = 5
+				heir_dip = 5
+				heir_mil = 5
+			}
+			modifier = {
+				factor = 1
+				has_country_modifier = DD_FRA_132a_modifier6
+			}
+		}
+	}
+
+	consort_allow = {
+		allow = {
+			OR = {
+				has_country_modifier = DD_FRA_132a_modifier6
+				AND = {
+					consort_MIL = 3
+					consort_adm = 3
+					consort_dip = 3
+				}
+			}
+		}
+
+		chance = {
+			modifier = {
+				factor = 1
+				consort_MIL = 5
+				consort_adm = 5
+				consort_dip = 5
+			}
+			modifier = {
+				factor = 1
+				has_country_modifier = DD_FRA_132a_modifier6
+			}
+		}
+	}
+}
+
+
+EDG_personality_BRI_white_rangna = {#白让娜
+	allow = {
+		always = no
+	}
+	chance = {
+	}
+
+	nation_designer_cost = 1000
+	global_unrest = -2
+	years_of_nationalism = -5
+	monarch_lifespan = 0.5
+
+	# War AI shit
+	enemy_strength_multiplier = 0.9 # Will slightly underestimate enemy force, more chance to declare war
+	easy_war_chance_multiplier = 10 # Will declare easy war more often
+	other_ai_help_us_multiplier = 2 # Other AI are most susceptible to help them (ally want to stay in good term with this great ruler)
+	war_chance_multiplier = 3 # More chance to declare war
+	wants_land = yes # Wants land, duh
+	# Diplomacy AI shit
+	other_ai_war_chance_multiplier = 0.5 # Other AI will think more before declaring war on this country
+}
+EDG_personality_BRI_white_rangna2 = {#白让娜
+	allow = {
+		always = no
+	}
+	chance = {
+	}
+
+	nation_designer_cost = 1000
+	global_unrest = -2
+	years_of_nationalism = -5
+	monarch_lifespan = 0.5
+
+	# War AI shit
+	enemy_strength_multiplier = 0.9 # Will slightly underestimate enemy force, more chance to declare war
+	easy_war_chance_multiplier = 10 # Will declare easy war more often
+	other_ai_help_us_multiplier = 2 # Other AI are most susceptible to help them (ally want to stay in good term with this great ruler)
+	war_chance_multiplier = 3 # More chance to declare war
+	wants_land = yes # Wants land, duh
+	# Diplomacy AI shit
+	other_ai_war_chance_multiplier = 0.5 # Other AI will think more before declaring war on this country
+}
+
+DD_ARA_qianxinzhe_personality = { #虔信者
+	allow = {
+		always = yes
+	}
+	chance = {
+		modifier = {
+			factor = -1
+			ai = no
+		}
+	}
+
+	tolerance_own = 1
+	papal_influence = 1
+	heir_chance = -1
+	nation_designer_cost = 1000
+}
+
+DD_ARA_tiaojiezhe_personality = { #调解者
+	ruler_allow = {
+		allow = {
+			always = no
+		}
+	}
+
+	heir_allow = {
+		allow = {
+			always = no
+		}
+	}
+
+	consort_allow = {
+		allow = {
+			always = no
+		}
+	}
+
+	allow = {
+		always = yes
+	}
+	chance = {
+		modifier = {
+			factor = -1
+			ai = no
+		}
+	}
+
+	tolerance_heretic = 1
+	tolerance_heathen = 1
+	religious_unity = 0.1
+	nation_designer_cost = 1000
+}
+
+DD_ARA_tuoxiezhe_personality = { #妥协者
+	ruler_allow = {
+		allow = {
+			always = no
+		}
+	}
+
+	heir_allow = {
+		allow = {
+			always = no
+		}
+	}
+
+	consort_allow = {
+		allow = {
+			always = no
+		}
+	}
+
+	allow = {
+		always = yes
+	}
+	chance = {
+		modifier = {
+			factor = -1
+			ai = no
+		}
+	}
+
+	diplomatic_reputation = 1
+	improve_relation_modifier = 0.1
+	nation_designer_cost = 1000
+}
+
+DD_ARA_pannizhe_personality = { #叛逆者
+	ruler_allow = {
+		allow = {
+			always = no
+		}
+	}
+
+	heir_allow = {
+		allow = {
+			always = no
+		}
+	}
+
+	consort_allow = {
+		allow = {
+			always = no
+		}
+	}
+
+	allow = {
+		always = yes
+	}
+	chance = {
+		modifier = {
+			factor = -1
+			ai = no
+		}
+	}
+
+	overextension_impact_modifier = 1
+	nation_designer_cost = 1000
+}
+
+DD_ARA_shizijunzhiwang_personality = { #十字军之王
+	ruler_allow = {
+		allow = {
+			has_reform = DD_ARA_shizijun_reform
+			mil = 5
+		}
+	}
+
+	heir_allow = {
+		allow = {
+			has_reform = DD_ARA_shizijun_reform
+			mil = 5
+		}
+	}
+
+	consort_allow = {
+		allow = {
+			always = no
+		}
+	}
+
+	allow = {
+		always = yes
+	}
+	chance = {
+		modifier = {
+			factor = -1
+			ai = no
+		}
+	}
+
+	legitimacy = 1
+	land_morale = 0.1
+	tolerance_own = 1
+	nation_designer_cost = 1000
+}
+
+DD_ARA_jiaozong_personality = { #圣座保护人
+	ruler_allow = {
+		allow = {
+			has_reform = DD_ARA_jiaozong_reform
+			dip = 5
+		}
+	}
+
+	heir_allow = {
+		allow = {
+			has_reform = DD_ARA_jiaozong_reform
+			dip = 5
+		}
+	}
+
+	consort_allow = {
+		allow = {
+			always = no
+		}
+	}
+
+	allow = {
+		always = yes
+	}
+	chance = {
+		modifier = {
+			factor = -1
+			ai = no
+		}
+	}
+
+	curia_powers_cost = -0.25
+	papal_influence = 1
+	tolerance_own = 1
+	nation_designer_cost = 1000
+}
+
+DD_FEZ_YIGENAXIU_personality = { #伊格纳修
+	ruler_allow = {
+		allow = {
+			always = no
+		}
+	}
+
+	heir_allow = {
+		allow = {
+			always = no
+		}
+	}
+
+	consort_allow = {
+		allow = {
+			always = no
+		}
+	}
+
+	allow = {
+		always = yes
+	}
+	chance = {
+		modifier = {
+			factor = -1
+			ai = no
+		}
+	}
+
+	legitimacy = 1
+	fire_damage = 0.1
+	nation_designer_cost = 1000
+}

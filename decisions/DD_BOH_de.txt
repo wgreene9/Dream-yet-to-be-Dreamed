@@ -1,0 +1,196 @@
+country_decisions = {
+	DD_BOH_resettle_wendia = {
+		potential = {
+			has_country_flag = DD_BOH_local_path_flag
+			mission_completed = NYDD_BOH_pommaria
+			NOT = {
+				has_country_flag = DD_BOH_resettle_wendia
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = mittelmark_area
+				area = neumark_area
+				area = vorpommern_area
+				area = hinter_pommern_area
+				area = mecklenburg_area
+			}
+			OR =  {
+				NOT = {
+					owner = {
+						culture_group = ROOT
+					}
+				}
+				nationalism = 5
+			}
+		}
+		allow = {
+			mission_completed = NYDD_BOH_pommaria
+			mission_completed = NYDD_BOH_deny_germanize
+			mittelmark_area = {
+				type = all
+				country_or_subject_holds = ROOT
+				owner = {
+					culture_group = ROOT
+				}
+				NOT = {
+					nationalism = 5
+				}
+			}
+			neumark_area = {
+				type = all
+				country_or_subject_holds = ROOT
+				owner = {
+					culture_group = ROOT
+				}
+				NOT = {
+					nationalism = 5
+				}
+			}
+			vorpommern_area = {
+				type = all
+				country_or_subject_holds = ROOT
+				owner = {
+					culture_group = ROOT
+				}
+				NOT = {
+					nationalism = 5
+				}
+			}
+			hinter_pommern_area = {
+				type = all
+				country_or_subject_holds = ROOT
+				owner = {
+					culture_group = ROOT
+				}
+				NOT = {
+					nationalism = 5
+				}
+			}
+			mecklenburg_area = {
+				type = all
+				country_or_subject_holds = ROOT
+				owner = {
+					culture_group = ROOT
+				}
+				NOT = {
+					nationalism = 5
+				}
+			}
+			dip_power_cost = 200
+		}
+
+		effect = {
+			dip_power_cost = 200
+			mittelmark_area = {
+				change_culture = wend_WS
+			}
+			neumark_area = {
+				change_culture = wend_WS
+			}
+			vorpommern_area = {
+				change_culture = wend_WS
+			}
+			hinter_pommern_area = {
+				change_culture = wend_WS
+			}
+			mecklenburg_area = {
+				change_culture = wend_WS
+			}
+			set_country_flag = DD_BOH_resettle_wendia
+			hidden_effect = {
+				country_event = {
+					id = DD_BOH.25
+					random = 1825
+					days = 1825
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	DD_BOH_expand_pannonia = {
+		potential = {
+			has_country_flag = DD_BOH_9a
+
+			mission_completed = NYDD_BOH_deny_germanize
+			NOT = {
+				has_country_flag = DD_BOH_expand_pannonia
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = transylvania_area
+				area = southern_transylvania_area
+			}
+			OR =  {
+				NOT = {
+					owner = {
+						culture_group = ROOT
+					}
+				}
+				is_owner_core = no
+			}
+		}
+		allow = {
+			mission_completed = NYDD_BOH_deny_germanize
+
+			transylvania_area = {
+				type = all
+				country_or_subject_holds = ROOT
+				is_owner_core = yes
+				owner = {
+					culture_group = ROOT
+				}
+			}
+			southern_transylvania_area = {
+				type = all
+				country_or_subject_holds = ROOT
+				is_owner_core = yes
+				owner = {
+					culture_group = ROOT
+				}
+			}
+			dip_power_cost = 100
+		}
+
+		effect = {
+			dip_power_cost = 100
+			TT_NYDD_owns_province_get_tt = yes
+			tooltip = {
+				change_culture = pannonia_WS
+				add_devastation = 25
+				anti_tax_rebels = 1
+			}
+			custom_tooltip = DD_BOH_expand_pannonia_tt
+			hidden_effect = {
+				every_province = {
+					limit = {
+						country_or_subject_holds = ROOT
+						OR = {
+							area = southern_transylvania_area
+							area = transylvania_area
+						}
+						NOT = {
+							culture_group = ROOT
+						}
+					}
+
+					change_culture = pannonia_WS
+					add_devastation = 25
+					if = {
+						limit = {
+							nationalism = 5
+						}
+						anti_tax_rebels = 1
+					}
+				}
+			}
+			set_country_flag = DD_BOH_expand_pannonia
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}

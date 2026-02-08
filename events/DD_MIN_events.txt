@@ -1,0 +1,811 @@
+namespace = NYAB_MIN
+
+#泰山祭礼
+country_event = {
+	id = NYAB_MIN.101
+	title = NYAB_MIN_101_t
+	desc = NYAB_MIN_101_d
+	picture = REFORM_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = NYAB_MIN_101a
+		highlight = yes
+		trigger = {
+			hidden_trigger = {
+				has_ruler_flag = DD_start_ruler
+			}
+		}
+		custom_tooltip = NYAB_MIN_101a_tt
+		country_event = {
+			id = NYAB_HMU.13
+			days = 1
+		}
+	}
+	option = {
+		highlight = yes
+		trigger = {
+			hidden_trigger = {
+				NOT = {
+					has_ruler_flag = DD_start_ruler
+				}
+			}
+		}
+		name = NYAB_MIN_101b
+		set_country_flag = NYAB_HMU_huamin_union_flag
+		override_country_name = HUM_china
+		change_government = republic
+		add_government_reform = NYAB_huaming_liandao_reform
+		custom_tooltip = " "
+		add_country_modifier = {
+			name = NYAB_MIN_101b_modifier
+			duration = -1
+		}
+		swap_free_idea_group = yes
+		set_meritocracy = 75
+	}
+	option = {
+		name = NYAB_MIN_101c
+		highlight = yes
+		trigger = {
+			hidden_trigger = {
+				has_ruler_flag = DD_start_ruler
+			}
+		}
+		set_country_flag = NYAB_MIN_101c
+		country_event = {
+			id = NYAB_HMU.16
+			days = 1
+		}
+	}
+}
+#血腥收获
+# country_event = {
+# 	id = NYAB_MIN.102
+# 	title = NYAB_MIN_102_t
+# 	# desc = {
+# 	# 	trigger = {
+# 	# 		has_country_flag = NYAB_MIN_101b_flag
+# 	# 	}
+# 	# 	desc = NYAB_MIN_102_d2
+# 	# }
+# 	desc = NYAB_MIN_102_d
+# 	picture = REFORM_eventPicture
+
+# 	is_triggered_only = yes
+# 	major = yes
+# 	immediate = {
+# 		hidden_effect = {
+# 			# if = {
+# 			# 	limit = {
+# 			# 		OR = {
+# 			# 			has_government_power = {
+# 			# 				mechanic_type = NYAB_HMU_absulute_mechanic
+# 			# 				power_type = NYAB_HMU_absulute_mechanic_power
+# 			# 				value = 75
+# 			# 			}
+# 			# 			AND = {
+# 			# 				has_ruler_flag = NYAB_HMU_xiaosu_flag
+# 			# 				has_government_power = {
+# 			# 					mechanic_type = NYAB_HMU_absulute_mechanic
+# 			# 					power_type = NYAB_HMU_absulute_mechanic_power
+# 			# 					value = 50
+# 			# 				}
+# 			# 			}
+# 			# 		}
+# 			# 	}
+# 			# 	#就这样吧
+# 			# }
+# 			# else = {
+# 			# 	release_all_possible_countries = yes
+# 			# 	release_all_subjects = yes
+# 			# }
+# 			# if = {
+# 			# 	limit = {
+# 			# 		has_ruler_flag = NYAB_HMU_xiaosu_flag
+# 			# 	}
+# 			# 	set_country_flag = NYAB_HMU_xiaosu_flag_has
+# 			# }
+# 			change_government = monarchy
+# 			add_government_reform = celestial_empire
+# 			if = {
+# 				limit = {
+# 					has_country_flag = NYAB_HMU_xiaosu_flag_has
+# 				}
+# 				set_ruler_flag = NYAB_HMU_xiaosu_flag
+# 			}
+
+# 		}
+# 	}
+# 	option = {
+# 		name = NYAB_MIN_102a
+# 		ai_chance = {
+# 			factor = 1
+# 		}
+# 		#change_tag = CLE
+# 		set_government_rank = 3
+# 		override_country_name = YING_NAME
+# 		restore_country_color = yes
+# 		custom_tooltip = " "
+# 		DD_change_ruler_3_stat = {
+# 			amount = 1
+# 		}
+# 		custom_tooltip = " "
+# 		tooltip = {
+# 			add_government_reform = celestial_empire
+# 		}
+# 		custom_tooltip = " "
+# 		add_country_modifier = {
+# 			name = NYAB_MIN_102a_modifier
+# 			duration = -1
+# 		}
+# 		#swap_free_idea_group = yes
+
+# 	}
+# }
+
+#连道事件链
+namespace = NYAB_HMU
+#肖肃终身执政
+country_event = {
+	id = NYAB_HMU.1
+	title = NYAB_HMU_1_t
+	desc = NYAB_HMU_1_d
+	picture = REFORM_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = NYAB_HMU_1a
+		custom_tooltip = NYAB_HMU_1a_tt
+		set_ruler_flag = NYAB_HMU_xiaosu_flag_forever
+		add_government_power = {
+			mechanic_type = NYAB_HMU_absulute_mechanic
+			power_type = NYAB_HMU_absulute_mechanic_power
+			value = 25
+		}
+		custom_tooltip = " "
+		DD_change_ruler_3_stat = {
+			amount = 1
+		}
+		add_ruler_modifier = {
+			name = NYAB_HMU_1a_modifier
+			duration = -1
+		}
+		hidden_effect = {
+			country_event = {
+				id = NYAB_HMU.2
+				days = 10950
+				random = 3650
+			}
+		}
+	}
+	option = {
+		name = NYAB_HMU_1b
+
+		add_ruler_modifier = {
+			name = NYAB_HMU_1b_modifier
+			duration = -1
+		}
+		add_government_power = {
+			mechanic_type = NYAB_HMU_absulute_mechanic
+			power_type = NYAB_HMU_absulute_mechanic_power
+			value = -25
+		}
+		clr_ruler_flag = NYAB_HMU_xiaosu_flag_forever
+	}
+}
+#2 肖肃之死
+country_event = {
+	id = NYAB_HMU.2
+	title = NYAB_HMU_2_t
+	desc = NYAB_HMU_2_d
+	picture = DEATH_OF_HEIR_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		government = republic
+	}
+
+	option = {
+		name = NYAB_HMU_2a
+		clr_ruler_flag = NYAB_HMU_xiaosu_flag_forever
+		add_government_power = {
+			mechanic_type = NYAB_HMU_absulute_mechanic
+			power_type = NYAB_HMU_absulute_mechanic_power
+			value = -25
+		}
+		add_country_modifier = {
+			name = NYAB_HMU_2a_modifier
+			duration = 365
+		}
+		kill_ruler = yes
+	}
+}
+#3 繁华商港
+country_event = {
+	id = NYAB_HMU.3
+	title = NYAB_HMU_3_t
+	desc = NYAB_HMU_3_d
+	picture = TRIBUTARY_FLEET_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = NYAB_HMU_3a
+		add_country_modifier = {
+			name = NYAB_HMU_3a_modifier
+			duration = -1
+		}
+		add_government_power = {
+			mechanic_type = NYAB_HMU_absulute_mechanic
+			power_type = NYAB_HMU_absulute_mechanic_power
+			value = 10
+		}
+
+	}
+	option = {
+		name = NYAB_HMU_3b
+		add_country_modifier = {
+			name = NYAB_HMU_3b_modifier
+			duration = -1
+		}
+		add_government_power = {
+			mechanic_type = NYAB_HMU_absulute_mechanic
+			power_type = NYAB_HMU_absulute_mechanic_power
+			value = -10
+		}
+
+	}
+}
+#4 沧溟远海
+country_event = {
+	id = NYAB_HMU.4
+	title = NYAB_HMU_4_t
+	desc = NYAB_HMU_4_d
+	picture = NANBAN_INCIDENT_eventPicture
+
+	is_triggered_only = yes
+
+	#显然我们本土的商人更为重要。
+	option = {
+		name = NYAB_HMU_4a
+		add_country_modifier = {
+			name = NYAB_HMU_4a_modifier
+			duration = -1
+		}
+		add_government_power = {
+			mechanic_type = NYAB_HMU_absulute_mechanic
+			power_type = NYAB_HMU_absulute_mechanic_power
+			value = 10
+		}
+
+	}
+	#开拓南洋。
+	option = {
+		name = NYAB_HMU_4b
+		add_country_modifier = {
+			name = NYAB_HMU_4b_modifier
+			duration = -1
+		}
+		moluccas_region = {
+			add_permanent_claim = ROOT
+		}
+		indonesia_region = {
+			add_permanent_claim = ROOT
+		}
+
+	}
+}
+#5 联袂共捷
+country_event = {
+	id = NYAB_HMU.5
+	title = NYAB_HMU_5_t
+	desc = NYAB_HMU_5_d
+	picture = MERITOCRACY_eventPicture
+
+	is_triggered_only = yes
+
+	#为天下苍生！
+	option = {
+		name = NYAB_HMU_5a
+		add_country_modifier = {
+			name = NYAB_HMU_5a_modifier
+			duration = -1
+		}
+		add_government_power = {
+			mechanic_type = NYAB_HMU_absulute_mechanic
+			power_type = NYAB_HMU_absulute_mechanic_power
+			value = 10
+		}
+
+	}
+	#为解放万民！
+	option = {
+		name = NYAB_HMU_5b
+		add_country_modifier = {
+			name = NYAB_HMU_5b_modifier
+			duration = -1
+		}
+		add_government_power = {
+			mechanic_type = NYAB_HMU_absulute_mechanic
+			power_type = NYAB_HMU_absulute_mechanic_power
+			value = -10
+		}
+
+	}
+}
+#6 有朋自远方来
+country_event = {
+	id = NYAB_HMU.6
+	title = NYAB_HMU_6_t
+	desc = NYAB_HMU_6_d
+	picture = CHINESE_GENERAL_eventPicture
+
+	is_triggered_only = yes
+
+	#我们将众志成城
+	option = {
+		name = NYAB_HMU_6a
+		add_country_modifier = {
+			name = NYAB_HMU_6a_modifier
+			duration = -1
+		}
+		add_government_power = {
+			mechanic_type = NYAB_HMU_absulute_mechanic
+			power_type = NYAB_HMU_absulute_mechanic_power
+			value = 10
+		}
+		custom_tooltip = " "
+		define_advisor = {
+			type = grand_captain
+			skill = 3
+			cost_multiplier = 0.33
+		}
+		define_advisor = {
+			type = diplomat
+			skill = 3
+			cost_multiplier = 0.33
+		}
+		define_advisor = {
+			type = treasurer
+			skill = 3
+			cost_multiplier = 0.33
+		}
+
+	}
+	#他们只会加剧连道的分裂
+	option = {
+		name = NYAB_HMU_6b
+		add_country_modifier = {
+			name = NYAB_HMU_6b_modifier
+			duration = -1
+		}
+		add_government_power = {
+			mechanic_type = NYAB_HMU_absulute_mechanic
+			power_type = NYAB_HMU_absulute_mechanic_power
+			value = -10
+		}
+
+	}
+}
+#7 天下愿景
+country_event = {
+	id = NYAB_HMU.7
+	title = NYAB_HMU_7_t
+	desc = NYAB_HMU_7_d
+	picture = SUFFERING_CHINESE_VILLAGE_eventPicture
+
+	is_triggered_only = yes
+
+	#许下一个强大的未来……
+	option = {
+		name = NYAB_HMU_7a
+		custom_tooltip = NYAB_HMU_7a_tt
+		set_country_flag = NYAB_HMU_powerful_future_flag
+		add_government_power = {
+			mechanic_type = NYAB_HMU_absulute_mechanic
+			power_type = NYAB_HMU_absulute_mechanic_power
+			value = 10
+		}
+
+	}
+	#……一个再也没有纷争的未来。
+	option = {
+		name = NYAB_HMU_7b
+		custom_tooltip = NYAB_HMU_7b_tt
+		set_country_flag = NYAB_HMU_peaceful_future_flag
+		add_government_power = {
+			mechanic_type = NYAB_HMU_absulute_mechanic
+			power_type = NYAB_HMU_absulute_mechanic_power
+			value = -10
+		}
+
+	}
+}
+#8 建有大业
+country_event = {
+	id = NYAB_HMU.8
+	title = NYAB_HMU_8_t
+	desc = NYAB_HMU_8_d
+	picture = CHINESE_GENERAL_eventPicture
+
+	is_triggered_only = yes
+
+	#将王侯们尽数击灭。
+	option = {
+		name = NYAB_HMU_8a
+		add_country_modifier = {
+			name = NYAB_HMU_a_land_lie_away_modifier
+			duration = -1
+		}
+		add_government_power = {
+			mechanic_type = NYAB_HMU_absulute_mechanic
+			power_type = NYAB_HMU_absulute_mechanic_power
+			value = 10
+		}
+
+	}
+	#我们要体谅到百姓的战火，决计不能擅动刀枪。
+	option = {
+		name = NYAB_HMU_8b
+		add_country_modifier = {
+			name = NYAB_HMU_a_land_lie_away_modifier2
+			duration = -1
+		}
+		add_government_power = {
+			mechanic_type = NYAB_HMU_absulute_mechanic
+			power_type = NYAB_HMU_absulute_mechanic_power
+			value = -10
+		}
+
+	}
+}
+#9 重设澎湖巡检司
+country_event = {
+	id = NYAB_HMU.9
+	title = NYAB_HMU_9_t
+	desc = NYAB_HMU_9_d
+	picture = COLONIZATION_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		738 = {
+			is_empty = yes
+		}
+	}
+
+	option = {
+		name = NYAB_HMU_9a
+		add_treasury = -100
+		add_dip_power = -50
+		random_owned_province = {
+			738 = {
+				create_colony = 100
+			}
+		}
+	}
+	option = {
+		name = NYAB_HMU_9b
+		add_dip_power = 50
+	}
+}
+#10 万国津梁
+country_event = {
+	id = NYAB_HMU.10
+	title = NYAB_HMU_10_t
+	desc = NYAB_HMU_10_d
+	picture = WOKOU_INCIDENT_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = NYAB_HMU_10a
+		1015 = {
+			cede_province = ROOT
+			add_core = ROOT
+			remove_core = RYU
+			center_of_trade = 1
+		}
+	}
+	option = {
+		name = NYAB_HMU_10b
+		create_subject = {
+			subject_type = tributary_state
+			subject = RYU
+		}
+	}
+}
+#11 天命玄鸟，降而生英
+country_event = {
+	id = NYAB_HMU.11
+	title = NYAB_HMU_11_t
+	desc = NYAB_HMU_11_d
+	picture = GIFTS_TO_EMPEROR_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = NYAB_HMU_11a
+		custom_tooltip = vassalize_tributaries_decision_tt
+		set_global_flag = eoc_vassalize_tributaries
+		custom_tooltip = " "
+		change_government = monarchy
+		add_government_reform = NYAB_HMU_dream_empire
+	}
+
+}
+#12 恢弘大道，被之八极
+country_event = {
+	id = NYAB_HMU.12
+	title = NYAB_HMU_12_t
+	desc = NYAB_HMU_12_d
+	picture = REFORM_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = NYAB_HMU_12a
+		custom_tooltip = NYAB_HMU_12a_tt
+		set_country_flag = NYAB_HMU_allow_dao_subject_flag
+		add_country_modifier = {
+			name = NYAB_HMU_12a_modifier
+			duration = -1
+		}
+		hidden_effect = {
+			every_subject_country = {
+				limit = {
+					is_colonial_nation = no
+					NOT = {
+						is_subject_of_type = tributary_state
+						is_subject_of_type = daimyo_vassal
+					}
+				}
+				ROOT = {
+					create_subject = {
+						subject_type = NYAB_dao_subject
+						subject = PREV
+					}
+				}
+				if = {
+					limit = {
+						NOT = { has_reform = papacy_reform }
+						NOT = { has_reform = celestial_empire }
+						NOT = { has_reform = shogunate }
+					}
+					if = {
+						limit = { NOT = { government = republic } }
+						change_government = republic
+					}
+					add_government_reform = NYAB_dao_reform
+					set_country_flag = has_eyalet_color # Enables decision to restore color
+					set_country_flag = has_overriden_color_flag
+					change_country_color = { country = ROOT }
+				}
+			}
+
+		}
+	}
+
+}
+#13 黄袍加身
+country_event = {
+	id = NYAB_HMU.13
+	title = NYAB_HMU_13_t
+	desc = NYAB_HMU_13_d
+	picture = GIFTS_TO_EMPEROR_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = {
+					has_ruler_flag = DD_start_ruler
+				}
+				set_country_flag = NYAB_HMU_xiaosu_flag_has
+			}
+			change_government = monarchy
+			add_government_reform = celestial_empire
+			change_country_color = {
+				color = { 254 210 20 }
+			}
+			if = {
+				limit = {
+					has_country_flag = NYAB_HMU_xiaosu_flag_has
+				}
+				set_ruler_flag = NYAB_HMU_xiaosu_flag
+			}
+		}
+	}
+	option = {
+		name = NYAB_HMU_13a
+		override_country_name = YING_NAME
+		custom_tooltip = " "
+		DD_change_ruler_3_stat = {
+			amount = 1
+		}
+		custom_tooltip = " "
+		tooltip = {
+			add_government_reform = celestial_empire
+		}
+	}
+}
+#14 周而复始
+country_event = {
+	id = NYAB_HMU.14
+	title = NYAB_HMU_14_t
+	desc = NYAB_HMU_14_d
+	picture = IMPERIAL_SEAL_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = NYAB_HMU_14a
+		custom_tooltip = NYAB_HMU_14a_tt
+		set_country_flag = DD_HMU_unlock_dao_gui
+		DD_on_change_tag = {
+			tag = HMU
+		}
+		swap_free_idea_group = yes
+		override_country_name = HMU
+		custom_tooltip = " "
+		if = {
+			limit = {
+				overlord_of = SNN
+			}
+			SNN = {
+				change_tag = HM0
+				hidden_effect = {
+					change_country_color = {
+						color = {
+							220 220 220
+						}
+					}
+				}
+			}
+			custom_tooltip = " "
+		}
+		change_government = republic
+		add_government_reform = NYAB_gonghe_reform
+	}
+}
+#15 联袂共捷
+country_event = {
+	id = NYAB_HMU.15
+	title = NYAB_HMU_15_t
+	desc = NYAB_HMU_15_d
+	picture = QUEEN_AT_COUNCIL_TABLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = NYAB_HMU_15a
+		custom_tooltip = NYAB_HMU_15a_tt
+		create_subject = {
+			subject_type = NYAB_dao_subject
+			subject = SNN
+		}
+		add_historical_friend = SNN
+		SNN = {
+			add_historical_friend = ROOT
+			hidden_effect = {
+				change_government = republic
+				add_government_reform = NYAB_dao_reform
+			}
+		}
+	}
+}
+#16 染血的理想
+country_event = {
+	id = NYAB_HMU.16
+	title = NYAB_HMU_16_t
+	desc = NYAB_HMU_16_d
+	picture = SWORD_OF_OSMAN_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = NYAB_HMU_16a
+		DD_change_ruler_3_stat = {
+			amount = 1
+		}
+		custom_tooltip = " "
+		set_country_flag = NYAB_HMU_huamin_union_flag
+		override_country_name = HUM_china
+		custom_tooltip = " "
+		change_government = republic
+		add_government_reform = NYAB_huaming_liandao_reform
+		custom_tooltip = " "
+		add_country_modifier = {
+			name = NYAB_MIN_101b_modifier
+			duration = -1
+		}
+		swap_free_idea_group = yes
+		set_meritocracy = 100
+	}
+}
+
+#17
+country_event = {
+	id = NYAB_HMU.17
+	title = NYAB_HMU_17_t
+	desc = NYAB_HMU_17_d
+	picture = GIFTS_TO_EMPEROR_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = NYAB_HMU_17a
+		set_country_flag = DD_HMU_unlock_dao_gui
+		china_superregion = {
+			cede_province = ROOT
+			add_core = ROOT
+		}
+		mongolia_region = {
+			cede_province = ROOT
+			add_core = ROOT
+		}
+		korea_region = {
+			cede_province = ROOT
+			add_core = ROOT
+		}
+		manchuria_region = {
+			cede_province = ROOT
+			add_core = ROOT
+		}
+		tibet_region = {
+			cede_province = ROOT
+			add_core = ROOT
+		}
+		central_asia_region = {
+			cede_province = ROOT
+			add_core = ROOT
+		}
+	}
+}
+
+#18
+country_event = {
+	id = NYAB_HMU.18
+	title = NYAB_HMU_18_t
+	desc = NYAB_HMU_18_d
+	picture = GIFTS_TO_EMPEROR_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = NYAB_HMU_18a
+
+	}
+}
+
+#19
+country_event = {
+	id = NYAB_HMU.19
+	title = NYAB_HMU_19_t
+	desc = NYAB_HMU_19_d
+	picture = GIFTS_TO_EMPEROR_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = NYAB_HMU_19a
+
+	}
+}
+
+#20
+country_event = {
+	id = NYAB_HMU.20
+	title = NYAB_HMU_20_t
+	desc = NYAB_HMU_20_d
+	picture = GIFTS_TO_EMPEROR_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = NYAB_HMU_20a
+
+	}
+}

@@ -1,0 +1,601 @@
+namespace = DD_ML2
+
+#1 老船长
+country_event = {
+	id = DD_ML2.1
+	title = DD_ML2_1_t
+	desc = DD_ML2_1_d
+	picture = PIRATE_CAPTAINS_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			set_variable = {
+				which = ml2_total_income_from_den
+				value = 0
+			}
+		}
+	}
+
+	option = {
+		name = DD_ML2_1a
+		add_ruler_personality = legendary_pirate_personality
+		add_country_modifier = {
+			name = DD_ML2_1a_modifier
+			duration = -1
+		}
+		country_event = {
+			id = DD_ML2.2
+			days = 30
+		}
+	}
+}
+#2 改头换面
+country_event = {
+	id = DD_ML2.2
+	title = DD_ML2_2_t
+	desc = DD_ML2_2_d
+	picture = MERCHANTS_TALKING_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_ML2_2a
+		custom_tooltip = DD_ML2_2a_tt
+		change_ruler_stat = {
+			type = adm
+			amount = 2
+		}
+		custom_tooltip = " "
+		country_event = {
+			id = DD_ML2.3
+			days = 30
+		}
+	}
+}
+#3 西岸暮日
+country_event = {
+	id = DD_ML2.3
+	title = DD_ML2_3_t
+	desc = DD_ML2_3_d
+	picture = COMET_SIGHTED_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_ML2_3a
+		change_ruler_stat = {
+			type = dip
+			amount = 2
+		}
+		custom_tooltip = " "
+		country_event = {
+			id = DD_ML2.4
+			days = 30
+		}
+	}
+}
+#4 腐坏之血
+country_event = {
+	id = DD_ML2.4
+	title = DD_ML2_4_t
+	desc = DD_ML2_4_d
+	picture = BAD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_ML2_4a
+		add_sailors = 2000
+		custom_tooltip = " "
+		country_event = {
+			id = DD_ML2.5
+			days = 30
+		}
+	}
+}
+#5 冰雨狂涛
+country_event = {
+	id = DD_ML2.5
+	title = DD_ML2_5_t
+	desc = DD_ML2_5_d
+	picture = PIRATES_CAPTURED_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ML2_5a
+		add_republican_tradition = 10
+		DD_ML2_5a = yes
+
+		add_ruler_personality = reaver_personality
+		add_ruler_personality = babbling_buffoon_personality
+		add_ruler_personality = embezzler_personality
+		complete_mission = NYDD_ML2_old_puzzle
+	}
+}
+#6 海盗港湾
+country_event = {
+	id = DD_ML2.6
+	title = DD_ML2_6_t
+	desc = DD_ML2_6_d
+	picture = SHIP_SAILING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ML2_6a
+
+		override_country_name = VIKINGAHON_NAME
+		change_government = republic
+		add_government_reform = NYDD_ML2_norse_old_way_reform
+		if = {
+			limit = {
+				NOT = {
+					government_rank = 2
+				}
+			}
+			set_government_rank = 2
+		}
+		custom_tooltip = " "
+		DD_change_primary_culture = {
+			culture = norse
+		}
+		capital_scope = {
+			change_culture = norse
+		}
+	}
+
+}
+#7 新大陆
+country_event = {
+	id = DD_ML2.7
+	title = DD_ML2_7_t
+	desc = DD_ML2_7_d
+	picture = CARIBBEAN_PIRATE_FORT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ML2_7a1
+		trigger = {
+			486 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		486 = {
+			center_of_trade = 1
+			cede_province = ROOT
+			add_core = ROOT
+			change_culture = ROOT
+			change_religion = ROOT
+			move_capital_effect = yes
+			DD_ML2_7a1 = yes
+			add_province_modifier = {
+				name = DD_ML2_7a_modifier
+				duration = -1
+			}
+		}
+		custom_tooltip = " "
+		if = {
+			limit = {
+				any_subject_country = {
+					is_colonial_nation = yes
+					capital_scope = {
+						OR = {
+							continent = north_america
+							continent = south_america
+						}
+					}
+				}
+			}
+			every_subject_country = {
+				limit = {
+					is_colonial_nation = yes
+					capital_scope = {
+						OR = {
+							continent = north_america
+							continent = south_america
+						}
+					}
+				}
+				ROOT = {
+					inherit = PREV
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_ML2_7a2
+		trigger = {
+			488 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		488 = {
+			cede_province = ROOT
+			add_core = ROOT
+			change_culture = ROOT
+			change_religion = ROOT
+			move_capital_effect = yes
+			DD_ML2_7a1 = yes
+			add_province_modifier = {
+				name = DD_ML2_7a_modifier
+				duration = -1
+			}
+		}
+		custom_tooltip = " "
+		if = {
+			limit = {
+				any_subject_country = {
+					is_colonial_nation = yes
+					capital_scope = {
+						OR = {
+							continent = north_america
+							continent = south_america
+						}
+					}
+				}
+			}
+			every_subject_country = {
+				limit = {
+					is_colonial_nation = yes
+					capital_scope = {
+						OR = {
+							continent = north_america
+							continent = south_america
+						}
+					}
+				}
+				ROOT = {
+					inherit = PREV
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_ML2_7a3
+		trigger = {
+			484 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		484 = {
+			cede_province = ROOT
+			add_core = ROOT
+			change_culture = ROOT
+			change_religion = ROOT
+			move_capital_effect = yes
+			DD_ML2_7a1 = yes
+			add_province_modifier = {
+				name = DD_ML2_7a_modifier
+				duration = -1
+			}
+		}
+		custom_tooltip = " "
+		if = {
+			limit = {
+				any_subject_country = {
+					is_colonial_nation = yes
+					capital_scope = {
+						OR = {
+							continent = north_america
+							continent = south_america
+						}
+					}
+				}
+			}
+			every_subject_country = {
+				limit = {
+					is_colonial_nation = yes
+					capital_scope = {
+						OR = {
+							continent = north_america
+							continent = south_america
+						}
+					}
+				}
+				ROOT = {
+					inherit = PREV
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_ML2_7a4
+		trigger = {
+			490 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		490 = {
+			cede_province = ROOT
+			add_core = ROOT
+			change_culture = ROOT
+			change_religion = ROOT
+			move_capital_effect = yes
+			DD_ML2_7a1 = yes
+			add_province_modifier = {
+				name = DD_ML2_7a_modifier
+				duration = -1
+			}
+		}
+		custom_tooltip = " "
+		if = {
+			limit = {
+				any_subject_country = {
+					is_colonial_nation = yes
+					capital_scope = {
+						OR = {
+							continent = north_america
+							continent = south_america
+						}
+					}
+				}
+			}
+			every_subject_country = {
+				limit = {
+					is_colonial_nation = yes
+					capital_scope = {
+						OR = {
+							continent = north_america
+							continent = south_america
+						}
+					}
+				}
+				ROOT = {
+					inherit = PREV
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_ML2_7b
+		capital_scope = {
+			add_base_3_development = {
+				amount = 1
+			}
+		}
+	}
+}
+#8 航向赫尔海姆彼端
+country_event = {
+	id = DD_ML2.8
+	title = DD_ML2_8_t
+	desc = DD_ML2_8_d
+	picture = SHIP_SAILING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ML2_8a
+		add_country_modifier = {
+			name = DD_ML2_8a_back_to_motherland_modifier
+			duration = 18250
+		}
+		371 = {
+			add_permanent_claim = ROOT
+		}
+		370 = {
+			add_permanent_claim = ROOT
+		}
+	}
+	option = {
+		name = DD_ML2_8b
+		add_country_modifier = {
+			name = DD_ML2_8n_into_the_beyond_modifier
+			duration = 18250
+		}
+		carribeans_region = {
+			add_permanent_claim = ROOT
+		}
+	}
+}
+#9 冰岛
+country_event = {
+	id = DD_ML2.9
+	title = DD_ML2_9_t
+	desc = DD_ML2_9_d
+	picture = PIRATE_CAPTAINS_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ML2_9a
+		add_country_modifier = {
+			name = DD_ML2_9a_modifier
+			duration = -1
+		}
+		371 = {
+			if = {
+				limit = {
+					NOT = {
+						owned_by = ROOT
+					}
+				}
+				cede_province = ROOT
+			}
+			else = {
+				add_base_production = 1
+			}
+			add_province_modifier = {
+				name = DD_ML2_9a_modifier2
+				duration = -1
+			}
+		}
+		370 = {
+			if = {
+				limit = {
+					NOT = {
+						owned_by = ROOT
+					}
+				}
+				cede_province = ROOT
+			}
+			else = {
+				add_base_production = 1
+			}
+			add_province_modifier = {
+				name = DD_ML2_9a_modifier2
+				duration = -1
+			}
+		}
+	}
+}
+#10 结局
+country_event = {
+	id = DD_ML2.10
+	title = DD_ML2_10_t
+	desc = DD_ML2_10_d
+	picture = PIRATE_CAPTAINS_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ML2_10a
+		custom_tooltip = DD_ML2_10a_tt
+		DD_extend_golden_age_or_reset = yes
+		add_country_modifier = {
+			name = DD_ML2_10a_modifier
+			duration = -1
+		}
+	}
+}
+#11 劫掠米克拉加德
+country_event = {
+	id = DD_ML2.11
+	title = DD_ML2_11_t
+	desc = DD_ML2_11_d
+	picture = CONSTANTINOPLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ML2_11a
+		add_country_modifier = {
+			name = DD_ML2_11a_modifier
+			duration = -1
+		}
+		add_treasury = 5000
+		151 = {
+			add_devastation = 100
+			destroy_great_project = {
+				type = hagia_sophia
+			}
+		}
+	}
+}
+#12 海盗避风港遭到围剿
+country_event = {
+	id = DD_ML2.12
+	title = DD_ML2_12_t
+	desc = DD_ML2_12_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ML2_12a
+		goto = ml2_den_destroy_prov
+		event_target:ml2_den_destroy_prov = {
+			anti_tax_rebels = 1
+			DD_ML2_level_down_den_effect = yes
+		}
+	}
+}
+#13
+country_event = {
+	id = DD_ML2.13
+	title = DD_ML2_13_t
+	desc = DD_ML2_13_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ML2_13a
+
+	}
+}
+#14
+country_event = {
+	id = DD_ML2.14
+	title = DD_ML2_14_t
+	desc = DD_ML2_14_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ML2_14a
+
+	}
+}
+#15
+country_event = {
+	id = DD_ML2.15
+	title = DD_ML2_15_t
+	desc = DD_ML2_15_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ML2_15a
+
+	}
+}
+#16
+country_event = {
+	id = DD_ML2.16
+	title = DD_ML2_16_t
+	desc = DD_ML2_16_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ML2_16a
+
+	}
+}
+#17
+country_event = {
+	id = DD_ML2.17
+	title = DD_ML2_17_t
+	desc = DD_ML2_17_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ML2_17a
+
+	}
+}
+#18
+country_event = {
+	id = DD_ML2.18
+	title = DD_ML2_18_t
+	desc = DD_ML2_18_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ML2_18a
+
+	}
+}
+#19
+country_event = {
+	id = DD_ML2.19
+	title = DD_ML2_19_t
+	desc = DD_ML2_19_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ML2_19a
+
+	}
+}
+#20
+country_event = {
+	id = DD_ML2.20
+	title = DD_ML2_20_t
+	desc = DD_ML2_20_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ML2_20a
+
+	}
+}

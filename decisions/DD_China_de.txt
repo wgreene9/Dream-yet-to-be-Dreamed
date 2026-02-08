@@ -1,0 +1,133 @@
+country_decisions = {
+
+
+
+	#吴篡权
+	DD_WUU_get_eoc = {
+		potential = {
+			tag = WUU
+			overlord_of = CN0
+			CN0 = {
+				is_emperor_of_china = yes
+			}
+		}
+		major = yes
+		allow = {
+			tag = WUU
+			is_year = 1446
+			is_at_war = no
+			is_subject = no
+		}
+
+		effect = {
+			set_emperor_of_china = ROOT
+			CN0 = {
+				every_subject_country = {
+					grant_independence = yes
+					add_truce_with = ROOT
+				}
+			}
+			inherit = CN0
+			set_capital = 1821
+			add_mandate = 100
+			add_treasury = 1000
+			add_manpower = 50
+			country_event = {
+				id = DD_WUU.2
+			}
+
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+	#重建中华帝国
+	DD_restore_China_empire = {
+		major = yes
+		potential = {
+			culture_group = east_asian
+			is_emperor_of_china = no
+			has_global_flag = empire_of_china_dismantled
+		}
+		provinces_to_highlight = {
+			superregion = china_superregion
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		allow = {
+			culture_group = east_asian
+			is_emperor_of_china = no
+			capital_scope = {
+				superregion = china_superregion
+			}
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 75
+				superregion = china_superregion
+			}
+		}
+		effect = {
+			clr_global_flag = empire_of_china_dismantled
+			dismantle_empire_of_china = no
+			set_emperor_of_china = ROOT
+			change_government_reform_progress = 100
+			set_mandate = 100
+			set_meritocracy = 100
+			add_stability = 1
+			add_prestige_or_monarch_power = {
+				amount = 100
+			}
+			DD_change_ruler_3_stat = {
+				amount = 1
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	#迁都
+	DD_eoc_set_capital_1821 = {
+		potential = {
+			is_emperor_of_china = yes
+			NOT = {
+				capital_scope = {
+					province_id = 1821
+				}
+			}
+			NOT = {
+				has_country_flag = DD_eoc_set_capital_1821
+			}
+		}
+		major = yes
+
+		provinces_to_highlight = {
+			province_id = 1821
+		}
+		allow = {
+			is_emperor_of_china = yes
+			is_at_war = no
+			owns_core_province = 1821
+			adm_power_cost = 100
+			1821 = {
+				is_state = yes
+			}
+		}
+
+		effect = {
+			adm_power_cost = 100
+			set_country_flag = DD_eoc_set_capital_1821
+			set_capital = 1821
+			1821 = {
+				add_nationalism = -30
+				add_devastation = -50
+				add_random_development = 1
+				add_core = ROOT
+			}
+			#1821_jinling_name = yes
+		}
+		ai_will_do = {
+			factor = 100
+		}
+	}
+}

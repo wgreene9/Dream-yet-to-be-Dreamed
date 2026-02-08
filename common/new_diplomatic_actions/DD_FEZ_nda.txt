@@ -1,0 +1,76 @@
+DD_FEZ_clear_action = { 
+	category = influence
+	require_acceptance = no	   
+	# 决定何时该行动是可见的
+	is_visible = {
+		mission_completed = DD_FEZ_3_14
+	}
+	# 决定何时该行动能被采用
+    is_allowed = {
+		dip_power = 50
+		ROOT = { 
+			navy_size = FROM
+		}
+		FROM = { 
+			has_opinion_modifier = {
+				who = ROOT
+				modifier = slaves_raided
+			}
+        }
+	}
+	# 接受时执行哪个效果
+    on_accept = {
+		dip_power_cost = 50
+		FROM = {
+			remove_opinion = {
+				who = ROOT
+				modifier = slaves_raided
+			}
+		}
+	}
+	# 控制AI对该行动的使用
+    ai_will_do = {
+        always = no
+    }
+}
+
+# DD_FEZ_chaojin_action = { 
+# 	category = influence
+# 	require_acceptance = no	   
+# 	# 决定何时该行动是可见的
+# 	is_visible = {
+# 		mission_completed = DD_FEZ_4_9
+# 	}
+# 	# 决定何时该行动能被采用
+#     is_allowed = {
+# 		ROOT = { 
+# 			385 = {
+# 				country_or_non_sovereign_subject_holds = ROOT
+# 			}
+# 			army_size = FROM
+# 		}
+# 		FROM = { 
+# 			religion_group = muslim
+# 			NOT = {
+# 				has_country_modifier = DD_FEZ_chaojin_action_buff
+# 			}
+#         }
+# 	}
+# 	# 接受时执行哪个效果
+#     on_accept = {
+# 		FROM = {
+# 			add_country_modifier = {
+# 				name = DD_FEZ_chaojin_action_buff
+# 				duration = 3650
+# 			}
+# 		}
+# 		ROOT = {
+# 			add_prestige_or_monarch_power = { amount = 10 }
+# 			add_years_of_income = 0.1
+# 		}
+# 	}
+# 	# 控制AI对该行动的使用
+#     ai_will_do = {
+#         always = no
+#     }
+# }

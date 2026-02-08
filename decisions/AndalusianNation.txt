@@ -1,0 +1,117 @@
+# country_decisions = {
+
+# 	andalusian_nation = {
+# 		major = yes
+# 		potential = {
+# 			OR = {
+# 				tag = SEW
+# 				tag = BDH
+# 				tag = GRA
+# 			}
+# 			NOT = { has_country_flag = formed_andalusia_flag }
+			
+# 			religion_group = muslim
+# 		}
+# 		provinces_to_highlight = {
+# 			OR = {
+# 				area = lower_andalucia_area
+# 				area = upper_andalucia_area
+# 				area = toledo_area
+# 				area = alentejo_area
+# 				province_id = 1747
+# 				province_id = 218
+# 				province_id = 228
+# 				province_id = 1851
+# 			}
+# 			OR = {
+# 				NOT = { owned_by = ROOT }
+# 				NOT = { is_core = ROOT }
+# 			}
+# 		}
+# 		allow = {
+# 			hidden_trigger = {
+# 				OR = {
+# 					tag = SEW
+# 					tag = BDH
+# 					tag = GRA
+# 				}
+# 			}
+# 			NOT = { exists = ADU }
+# 			is_nomad = no
+# 			is_free_or_tributary_trigger = yes
+# 			is_at_war = no
+# 			is_tribal = no
+# 			lower_andalucia_area = {
+# 				type = all
+# 				owned_by = ROOT
+# 				is_core = ROOT
+# 			}
+# 			upper_andalucia_area = {
+# 				type = all
+# 				owned_by = ROOT
+# 				is_core = ROOT
+# 			}
+# 			toledo_area = {
+# 				type = all
+# 				owned_by = ROOT
+# 				is_core = ROOT
+# 			}
+# 			alentejo_area = {
+# 				type = all
+# 				owned_by = ROOT
+# 				is_core = ROOT
+# 			}
+# 			owns_core_province = 1747
+# 			owns_core_province = 218
+# 			owns_core_province = 228
+# 			owns_core_province = 1851
+# 			225 = { 							# Cordoba
+# 				is_state = yes
+# 			}
+# 		}
+# 		effect = {
+# 			225 = {	#Cordoba
+# 				move_capital_effect = yes
+# 			}
+# 			change_tag = ADU
+# 			on_change_tag_effect = yes
+# 			swap_non_generic_missions = yes
+# 			remove_non_electors_emperors_from_empire_effect = yes
+# 			if = {
+# 				limit = {
+# 					NOT = { government_rank = 2 }
+# 				}
+# 				set_government_rank = 2
+# 			}
+# 			add_prestige = 25
+# 			add_country_modifier = {
+# 				name = centralization_modifier
+# 				duration = 3650
+# 			}
+# 			set_capital = 225 # Cordoba
+# 			if = {
+# 				limit = { 
+# 					NOT = { government = monarchy }
+# 					is_revolutionary = no
+# 				}
+# 				change_government = monarchy
+# 			}
+# 			if = {
+# 				limit = { is_revolutionary = no }
+# 				add_government_reform = al_andalusia_government
+# 			}
+# 			set_country_flag = formed_andalusia_flag
+			
+# 			if = {
+# 				limit = { has_custom_ideas = no }
+# 				country_event = { id = ideagroups.1 } #Swap Ideas
+# 			}
+# 			iberia_region = {
+# 				add_permanent_claim = ROOT
+# 			}
+# 		}
+# 		ai_will_do = {
+# 			factor = 400
+# 		}
+# 	}
+# }

@@ -1,0 +1,129 @@
+
+#时代能力
+ab_boombeach_ability = {
+	can_bypass_forts = yes
+}
+ab_holyrangna_modifier = {
+	global_heretic_missionary_strength = 0.04
+}
+ab_latincrusader_modifier = {
+	religious_unity = 0.5
+}
+ab_englishcomercia_modifier = {
+	trade_efficiency = 0.2
+}
+ab_NSE_modifier = {
+	global_colonial_growth = 50
+}
+
+ab_spain_shock_tactics_modifier = {
+	has_tercio = yes
+	allowed_tercio_fraction = 0.1
+}
+ab_musketeer_ability = {
+	fire_damage = 0.1
+}
+ab_BRA_ability = {
+	diplomats = 1
+}
+ab_gual_ability = {
+	culture_conversion_time = -0.33
+}
+
+
+
+
+
+#极端严寒
+DD_cold_cold_winter_modifier = {
+	global_unrest = 1
+}
+DD_mild_winter_more_cold = {
+	local_hostile_attrition = 1
+	supply_limit_modifier = -0.1
+	local_colonial_growth = -5
+	local_development_cost = 0.05
+
+	picture = "winter_mild"
+}
+DD_normal_winter_more_cold = {
+	local_hostile_attrition = 2
+	supply_limit_modifier = -0.2
+	migration_cost = 0.1
+	local_colonial_growth = -10
+	local_development_cost = 0.1
+	local_manpower_modifier = -0.05
+
+	picture = "winter_normal"
+}
+DD_severe_winter_more_cold = {
+	local_hostile_attrition = 3
+	attrition = 1
+	supply_limit_modifier = -0.3
+	migration_cost = 0.2
+	local_colonial_growth = -15
+	local_development_cost = 0.25
+	local_manpower_modifier = -0.1
+
+	picture = "winter_severe"
+}
+DD_tropical_more_cold = {
+	local_colonial_growth = 5
+	supply_limit_modifier = 0.15
+	local_hostile_attrition = -1
+	local_manpower_modifier = 0.1
+
+	local_development_cost = -0.025
+
+	picture = "climate_tropical"
+}
+DD_normal_climate_more_cold = {
+	local_hostile_attrition = 1
+	supply_limit_modifier = -0.1
+	local_colonial_growth = -5
+	local_development_cost = 0.05
+
+	picture = "winter_mild"
+}
+
+#极端炎热
+DD_tropical_more_hot = {
+	local_manpower_modifier = -0.15
+	local_hostile_attrition = 2
+	attrition = 1
+	supply_limit_modifier = -0.15
+	migration_cost = 0.1
+	local_colonial_growth = -30
+	local_development_cost = 0.25
+
+	picture = "climate_tropical"
+}
+DD_arid_more_hot = {
+	local_manpower_modifier = -0.1
+	local_hostile_attrition = 1
+	attrition = 1
+	supply_limit_modifier = -0.1
+	migration_cost = 0.1
+	local_colonial_growth = -15
+	local_development_cost = 0.15
+
+	picture = "climate_arid"
+}
+DD_arctic_more_hot = {
+	local_colonial_growth = 10
+	supply_limit_modifier = 0.2
+	local_hostile_attrition = -1
+
+	local_development_cost = -0.25
+
+	picture = "winter_mild"
+}
+DD_normal_climate_more_hot = {
+	local_manpower_modifier = -0.05
+	local_hostile_attrition = 1
+	supply_limit_modifier = -0.1
+	local_colonial_growth = -5
+	local_development_cost = 0.05
+
+	picture = "climate_arid"
+}

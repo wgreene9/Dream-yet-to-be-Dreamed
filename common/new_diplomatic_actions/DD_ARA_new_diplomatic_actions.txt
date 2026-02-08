@@ -1,0 +1,108 @@
+DD_ARA_farmer_disaster_da = {
+    category = economy          # 该行动会显示在哪个外交行动列表里。
+    
+    require_acceptance = no   # 是否该行动需要被目标国家接受，以便执行接受效果
+    
+    # 决定何时该行动是可见的
+    is_visible = {
+        has_country_flag = DD_ARA_farmer_disaster.9.a.flag
+    }
+    
+    # 决定何时该行动能被采用
+    is_allowed = {
+        ROOT = {
+            diplomatic_reputation = FROM
+        }
+		FROM = {
+			has_opinion = {
+				who = ROOT
+				value = 100
+			}
+		}
+        dip_power_cost = 50
+    }
+    
+    # 接受时执行哪个效果
+    on_accept = {
+        ROOT = {
+            add_years_of_income = 0.25
+		    dip_power_cost = 50
+        }
+    }
+    ai_will_do = {
+        always = no
+    }
+}
+
+# DD_SP7_shengzuo_juefa_da = {
+#     category = papacy       # 该行动会显示在哪个外交行动列表里。
+    
+#     require_acceptance = no   # 是否该行动需要被目标国家接受，以便执行接受效果
+    
+#     # 决定何时该行动是可见的
+#     is_visible = {
+#         has_reform = DD_ARA_shengzuo_reform
+#     }
+    
+#     # 决定何时该行动能被采用
+#     is_allowed = {
+# 		FROM = {
+#             is_excommunicated = no
+#             NOT = {
+#                 diplomatic_reputation = ROOT
+#             }
+# 		}
+#         ROOT = {
+#             NOT = {
+#                 has_country_modifier = DD_SP7_shengzuo_juefa_da_buff
+#             }
+#         }
+#     }
+    
+#     # 接受时执行哪个效果
+#     on_accept = {
+#        excommunicate = FROM
+#         ROOT = {
+#             add_country_modifier = {
+#                 name = DD_SP7_shengzuo_juefa_da_buff
+#                 duration = 3650
+#             }
+#         }
+#     }
+#     ai_will_do = {
+#         always = no
+#     }
+# }
+
+# DD_SP7_shengzuo_shizijun_da = {
+#     category = papacy       # 该行动会显示在哪个外交行动列表里。
+    
+#     require_acceptance = no   # 是否该行动需要被目标国家接受，以便执行接受效果
+    
+#     # 决定何时该行动是可见的
+#     is_visible = {
+#         is_papal_controller = no
+#         has_reform = DD_ARA_jiaozong_reform
+#     }
+    
+#     # 决定何时该行动能被采用
+#     is_allowed = {
+# 		FROM = {
+#             NOT = {
+#                 religion = catholic
+#                 has_country_flag = DD_SP7_shengzuo_shizijun_da_flag
+#             }
+# 		}
+#     }
+    
+#     # 接受时执行哪个效果
+#     on_accept = {
+#         custom_tooltip = DD_SP7_shengzuo_shizijun_da.t
+#         FROM = {
+#             set_country_flag = DD_SP7_shengzuo_shizijun_da_flag
+#         }
+#     }
+#     ai_will_do = {
+#         always = no
+#     }
+# }

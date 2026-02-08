@@ -1,0 +1,370 @@
+LSK_holy_dedication_power_mechanic = {
+    alert_icon_gfx = GFX_SAN_alerticons_government_mechanics
+ 	alert_icon_index = 2
+	powers = {
+		DD_LSK_holy_dedication_power = { #神圣奉献
+			gui = DD_LSK_holy_dedication_gui
+			show_before_interactions = yes ####
+			min = 0
+			max = 100
+			default = 50
+			reset_on_new_ruler = yes #统治者死后不重置
+			base_monthly_growth = -0.05
+			development_scaled_capped_monthly_growth = -0.15
+			development_scale_cap = 1
+
+            scaled_modifier = {
+				modifier = {
+					manpower_recovery_speed = 0.2
+					global_missionary_strength = 0.03
+					papal_influence = 1
+				}
+			}
+			scaled_modifier = {
+				trigger = { #官僚制强化
+					has_government_attribute = enhence_Latin_holy_dedication_adm_effect
+				}
+				modifier = {
+					technology_cost = -0.1
+					administrative_efficiency = 0.05
+				}
+			}
+			scaled_modifier = { #军事强化
+				trigger = {
+					has_government_attribute = enhence_Latin_holy_dedication_mil_effect
+				}
+				modifier = {
+					artillery_fire = 1
+				}
+			}
+			range_modifier = { #枢机1
+				trigger = {
+					num_of_cardinals = 1
+				}
+				modifier = {
+					monthly_DD_LSK_holy_dedication_power = 0.01
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = { #枢机5
+				trigger = {
+					num_of_cardinals = 5
+				}
+				modifier = {
+					monthly_DD_LSK_holy_dedication_power = 0.05
+				}
+				start_value = 0
+				end_value = 100
+			}
+
+			range_modifier = { #圣地
+				trigger = {
+					118 = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+				}
+				modifier = {
+					monthly_DD_LSK_holy_dedication_power = 0.03
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = { #圣地
+				trigger = {
+					379 = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+				}
+				modifier = {
+					monthly_DD_LSK_holy_dedication_power = 0.03
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = { #圣地
+				trigger = {
+					358 = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+				}
+				modifier = {
+					monthly_DD_LSK_holy_dedication_power = 0.02
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = { #圣地
+				trigger = {
+					151 = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+				}
+				modifier = {
+					monthly_DD_LSK_holy_dedication_power = 0.02
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = { #圣地
+				trigger = {
+					2313 = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+				}
+				modifier = {
+					monthly_DD_LSK_holy_dedication_power = 0.02
+				}
+				start_value = 0
+				end_value = 100
+			}
+			on_max_reached = {
+				if = {
+					limit = {
+						NOT = {
+							has_country_modifier = LSK_gov_max_modifier
+						}
+					}
+					country_event = {
+						id = DD_LSK.10
+					}
+				}
+			}
+			on_min_reached = {
+				country_event = {
+					id = DD_LSK.11
+				}
+			}
+
+		}
+	}
+
+	interactions = {
+		LSK_interactions_1 = {
+			gui = DD_LSK_holy_dedication_gov_mech
+			icon = GFX_LSK_holy_dedication_button1
+
+			trigger = {
+				adm_power = 50
+			}
+			effect = {
+				add_adm_power = -50
+				if = {
+					limit = {
+						has_country_modifier = LSK_gov_max_modifier
+					}
+					remove_country_modifier = LSK_gov_max_modifier
+					add_government_power = {
+						mechanic_type = LSK_holy_dedication_power_mechanic
+						power_type = DD_LSK_holy_dedication_power
+						value = -50
+					}
+					add_subjects_development_ducats = {
+						multiplier = 4
+					}
+					add_country_modifier = {
+						name = LSK_gov_modifier_1_ex
+						duration = 3650
+					}
+				}
+				else = {
+					add_subjects_development_ducats = {
+						multiplier = 2
+					}
+					add_country_modifier = {
+						name = LSK_gov_modifier_1
+						duration = 1825
+					}
+				}
+			}
+			cooldown_years = 20
+			cooldown_token = LSK_holy_dedication_power_mechanic
+			ai_chance = {
+				factor = 20
+			}
+		}
+		LSK_interactions_2 = {
+			gui = DD_LSK_holy_dedication_gov_mech
+			icon = GFX_LSK_holy_dedication_button2
+
+			trigger = {
+				dip_power = 50
+			}
+			effect = {
+				add_dip_power = -50
+
+				every_neighbor_province = {
+					limit = {
+						owner = {
+							exists = yes
+							not = { defensive_pact_with = ROOT }
+							not = { religion = ROOT }
+						}
+						not = { is_claim = ROOT }
+						not = { is_core = ROOT }
+						has_discovered = ROOT
+					}
+					add_permanent_claim = ROOT
+				}
+				if = {
+					limit = {
+						has_country_modifier = LSK_gov_max_modifier
+					}
+					remove_country_modifier = LSK_gov_max_modifier
+					add_government_power = {
+						mechanic_type = LSK_holy_dedication_power_mechanic
+						power_type = DD_LSK_holy_dedication_power
+						value = -50
+					}
+					add_country_modifier = {
+						name = LSK_gov_modifier_2_ex
+						duration = 3650
+					}
+				}
+				else = {
+					add_country_modifier = {
+						name = LSK_gov_modifier_2
+						duration = 1825
+					}
+				}
+
+			}
+			cooldown_years = 20
+			cooldown_token = LSK_holy_dedication_power_mechanic
+
+			ai_chance = {
+				factor = 20
+			}
+		}
+		LSK_interactions_3 = {
+			gui = DD_LSK_holy_dedication_gov_mech
+			icon = GFX_LSK_holy_dedication_button3
+
+			trigger = {
+				mil_power = 50
+			}
+			effect = {
+				add_mil_power = -50
+				if = {
+					limit = {
+						has_country_modifier = LSK_gov_max_modifier
+					}
+					remove_country_modifier = LSK_gov_max_modifier
+					add_government_power = {
+						mechanic_type = LSK_holy_dedication_power_mechanic
+						power_type = DD_LSK_holy_dedication_power
+						value = -50
+					}
+					add_subjects_development_manpower = {
+						multiplier = 0.1
+					}
+					add_country_modifier = {
+						name = LSK_gov_modifier_3_ex
+						duration = 3650
+					}
+				}
+				else = {
+					add_subjects_development_manpower = {
+						multiplier = 0.05
+					}
+					add_country_modifier = {
+						name = LSK_gov_modifier_3
+						duration = 1825
+					}
+				}
+
+			}
+			cooldown_years = 20
+			cooldown_token = LSK_holy_dedication_power_mechanic
+			ai_chance = {
+				factor = 20
+			}
+		}
+	}
+}
+
+LSK_lation_empire_council_mechanic = { #拉丁帝国委员会机制
+    alert_icon_gfx = GFX_SAN_alerticons_government_mechanics
+ 	alert_icon_index = 3
+
+	interactions = {
+		LSK_council_focus_interactions_1 = {
+			icon = GFX_LSK_holy_adm_button
+			gui = DD_LSK_holy_dedication_gov_mech
+			trigger = {
+			}
+			effect = {
+				add_adm_power = 50
+				hidden_effect = {
+
+					remove_country_modifier = LSK_council_focus_modifer_1
+					remove_country_modifier = LSK_council_focus_modifer_2
+					remove_country_modifier = LSK_council_focus_modifer_3
+				}
+				add_country_modifier = {
+					name = LSK_council_focus_modifer_1
+					duration = -1
+					desc = until_different_focus_tt
+				}
+			}
+			cooldown_years = 20
+			cooldown_token = LSK_lation_empire_council_mechanic
+			cooldown_desc = LSK_council_focus_interactions_desc
+			ai_chance = {
+				factor = 20
+			}
+		}
+		LSK_council_focus_interactions_2 = {
+			icon = GFX_LSK_holy_dip_button
+			gui = DD_LSK_holy_dedication_gov_mech
+			trigger = {
+			}
+			effect = {
+				add_dip_power = 50
+				hidden_effect = {
+
+					remove_country_modifier = LSK_council_focus_modifer_1
+					remove_country_modifier = LSK_council_focus_modifer_2
+					remove_country_modifier = LSK_council_focus_modifer_3
+				}
+				add_country_modifier = {
+					name = LSK_council_focus_modifer_2
+					duration = -1
+					desc = until_different_focus_tt
+				}
+			}
+			cooldown_years = 20
+			cooldown_token = LSK_lation_empire_council_mechanic
+			cooldown_desc = LSK_council_focus_interactions_desc
+			ai_chance = {
+				factor = 20
+			}
+		}
+		LSK_council_focus_interactions_3 = {
+			icon = GFX_LSK_holy_mil_button
+			gui = DD_LSK_holy_dedication_gov_mech
+			trigger = {
+			}
+			effect = {
+				add_mil_power = 50
+				hidden_effect = {
+
+					remove_country_modifier = LSK_council_focus_modifer_1
+					remove_country_modifier = LSK_council_focus_modifer_2
+					remove_country_modifier = LSK_council_focus_modifer_3
+				}
+				add_country_modifier = {
+					name = LSK_council_focus_modifer_3
+					duration = -1
+					desc = until_different_focus_tt
+				}
+			}
+			cooldown_years = 20
+			cooldown_token = LSK_lation_empire_council_mechanic
+			cooldown_desc = LSK_council_focus_interactions_desc
+			ai_chance = {
+				factor = 20
+			}
+		}
+	}
+}

@@ -1,0 +1,2699 @@
+NYDD_AFR_mission_1 = {
+	slot = 1
+	generic = no
+	potential = {
+		is_subject = no
+		tag = AFR
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_AFR_long_night = {
+		icon = mission_restore_faith_in_the_throne
+		position = 1
+		required_missions = {
+
+		}
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_AFR_long_night_ttt
+				always = no
+			}
+		}
+		effect = {
+
+		}
+	}
+	NYDD_AFR_rally_army = {
+		icon = mission_build_up_to_force_limit
+		position = 2
+		required_missions = {
+			NYDD_AFR_long_night
+		}
+		trigger = {
+			OR = {
+				army_size_percentage = 0.9
+				army_size = 40
+			}
+			num_of_generals = 2
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = NYDD_AFR_rally_army_modifier
+				duration = 3650
+			}
+		}
+	}
+	NYDD_AFR_wake_up_army = {
+		icon = fra_refine_bombards
+		position = 4
+		required_missions = {
+			NYDD_AFR_rally_army
+		}
+		trigger = {
+			num_of_generals = 2
+			if = {
+				limit = {
+					ai = no
+				}
+				OR = {
+					army_tradition = 30
+					army_professionalism = 0.05
+				}
+			}
+			else = {
+				is_year = 1450
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_AFR.16
+			}
+		}
+	}
+	NYDD_AFR_south_desert = {
+		icon = mission_mal_subjugate_zaf
+		position = 7
+		required_missions = {
+			NYDD_AFR_prepare_conquest
+		}
+		trigger = {
+			2466 = {
+				country_or_non_sovereign_subject_holds = ROOT
+				province_has_center_of_trade_of_level = 2
+				has_manpower_building_trigger = yes
+			}
+			2448 = {
+				country_or_non_sovereign_subject_holds = ROOT
+				has_manpower_building_trigger = yes
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 2466
+				province_id = 2448
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+				province_has_center_of_trade_of_level = 2
+				has_manpower_building_trigger = yes
+			}
+		}
+		effect = {
+			2448 = {
+				center_of_trade = 1
+			}
+			1127 = {
+				if = {
+					limit = {
+						is_empty = yes
+					}
+					add_siberian_construction = 1
+				}
+			}
+			1128 = {
+				if = {
+					limit = {
+						is_empty = yes
+					}
+					add_siberian_construction = 1
+				}
+			}
+			2474 = {
+				if = {
+					limit = {
+						is_empty = yes
+					}
+					add_siberian_construction = 1
+				}
+			}
+			2475 = {
+				if = {
+					limit = {
+						is_empty = yes
+					}
+					add_siberian_construction = 1
+				}
+			}
+			custom_tooltip = " "
+			create_conquistador = {
+				tradition = 50
+			}
+		}
+	}
+	NYDD_AFR_explore_sand = {
+		icon = mission_conquer_air
+		position = 8
+		required_missions = {
+			NYDD_AFR_south_desert
+		}
+		trigger = {
+			1127 = {
+				is_city = yes
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			2474 = {
+				is_city = yes
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			2475 = {
+				is_city = yes
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 1127
+				province_id = 2474
+				province_id = 2475
+			}
+			OR = {
+				is_city = no
+				NOT = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_AFR_explore_sand_modifier
+				duration = 9125
+			}
+			sahel_region = {
+				discover_country = ROOT
+				add_permanent_claim = ROOT
+			}
+			niger_region = {
+				discover_country = ROOT
+				add_permanent_claim = ROOT
+			}
+
+		}
+	}
+	NYDD_AFR_rule_nigar = {
+		icon = mission_mal_restore_the_mali_empire
+		position = 9
+		required_missions = {
+			NYDD_AFR_explore_sand
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 30
+				OR = {
+					region = sahel_region
+					region = niger_region
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				region = sahel_region
+				region = niger_region
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_AFR.27
+			}
+
+		}
+	}
+	NYDD_AFR_west_africa = {
+		icon = mission_mal_west_african_great_power
+		position = 10
+		required_missions = {
+			NYDD_AFR_rule_nigar
+		}
+		trigger = {
+			manding_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			jolof_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 60
+				OR = {
+					region = niger_region
+					region = guinea_region
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = manding_area
+				area = jolof_area
+				if = {
+					limit = {
+						ROOT = {
+							NOT = {
+								num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+									value = 60
+									OR = {
+										region = niger_region
+										region = guinea_region
+									}
+								}
+							}
+						}
+					}
+					OR = {
+						region = niger_region
+						region = guinea_region
+					}
+				}
+				else = {
+					always = no
+				}
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_AFR.39
+			}
+		}
+	}
+	NYDD_AFR_golden_crown = {
+		icon = mission_golden_seat
+		position = 11
+		required_missions = {
+			NYDD_AFR_west_africa
+		}
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 5
+				trade_goods = gold
+				base_production = 8
+			}
+		}
+		provinces_to_highlight = {
+			owned_by = ROOT
+			trade_goods = gold
+			NOT = {
+				base_production = 8
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_AFR.42
+			}
+
+		}
+	}
+	NYDD_AFR_cross_land = {
+		icon = mission_aragonese_navy
+		position = 12
+		required_missions = {
+			NYDD_AFR_traval
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 2
+				region = brazil_region
+			}
+		}
+		provinces_to_highlight = {
+			region = brazil_region
+			has_discovered = ROOT
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_AFR.37
+			}
+		}
+	}
+	NYDD_AFR_compromise = {
+		icon = mission_bridge_the_heresy
+		position = 16
+		required_missions = {
+			NYDD_AFR_heal_past
+		}
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 20
+				region = maghreb_region
+				num_of_times_improved = 2
+				num_of_buildings_in_province = 1
+			}
+		}
+		provinces_to_highlight = {
+			region = maghreb_region
+			owned_by = ROOT
+			NOT = {
+				num_of_times_improved = 2
+				num_of_buildings_in_province = 1
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					has_country_modifier = DD_AFR_17a_modifier
+				}
+				custom_tooltip = NYDD_AFR_compromise_tt1
+				country_event = {
+					id = DD_AFR.51
+				}
+			}
+			else = {
+				custom_tooltip = NYDD_AFR_compromise_tt2
+				country_event = {
+					id = DD_AFR.52
+				}
+			}
+		}
+	}
+}
+NYDD_AFR_mission_2 = {
+	slot = 2
+	generic = no
+	potential = {
+		is_subject = no
+		tag = AFR
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_AFR_pap_help = {
+		icon = mission_pol_negotiate_nunciature
+		position = 2
+		required_missions = {
+			NYDD_AFR_long_night
+		}
+		trigger = {
+			PAP = {
+				has_opinion = {
+					who = ROOT
+					value = 100
+				}
+			}
+		}
+		provinces_to_highlight = {
+			owned_by = PAP
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_country_flag = DD_AFR_2nd_rebel_end_flag
+					}
+				}
+				country_event = {
+					id = DD_AFR.6
+				}
+			}
+			else = {
+				add_papal_influence = 50
+			}
+		}
+	}
+	NYDD_AFR_stablize_country = {
+		icon = mission_empire
+		position = 3
+		required_missions = {
+			NYDD_AFR_crush_XLN_rebel
+		}
+		trigger = {
+			OR = {
+				stability = 0
+				estate_loyalty = {
+					estate = all
+					loyalty = 50
+				}
+			}
+		}
+		effect = {
+			add_legitimacy = 10
+			add_country_modifier = {
+				name = NYDD_AFR_stablize_country_modifier
+				duration = 3650
+			}
+		}
+	}
+	NYDD_AFR_no_more_corrution = {
+		icon = mission_diplomatic_relation
+		position = 4
+		required_missions = {
+			NYDD_AFR_stablize_country
+		}
+		trigger = {
+			if = {
+				limit = {
+					ai = no
+				}
+				NOT = {
+					corruption = 1
+				}
+			}
+			else = {
+				is_year = 1448
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_AFR.18
+			}
+		}
+	}
+	NYDD_AFR_nearby_future = {
+		icon = mission_swedish_military_advise
+		position = 5
+		required_missions = {
+			NYDD_AFR_wake_up_army
+			NYDD_AFR_no_more_corrution
+			NYDD_AFR_legacy_of_xide
+		}
+		trigger = {
+			stability = 1
+
+			is_at_war = no
+			NOT = {
+				num_of_rebel_armies = 1
+			}
+			NOT = {
+				num_of_rebel_controlled_provinces = 1
+			}
+			if = {
+				limit = {
+					ai = no
+				}
+				estate_loyalty = {
+					estate = all
+					loyalty = 50
+				}
+				OR = {
+					crown_land_share = 40
+					has_estate_privilege = estate_nobles_nobility_primacy
+					has_estate_privilege = estate_church_religious_state
+					has_estate_privilege = estate_burghers_land_of_commerce
+				}
+			}
+		}
+		provinces_to_highlight = {
+			controlled_by = REB
+			owned_by = ROOT
+		}
+		effect = {
+			country_event = {
+				id = DD_AFR.15
+			}
+		}
+	}
+	NYDD_AFR_prepare_conquest = {
+		icon = mission_teutonic_lancer
+		position = 6
+		required_missions = {
+			NYDD_AFR_nearby_future
+		}
+		trigger = {
+			num_of_generals = 2
+			is_monarch_leader = yes
+			OR = {
+				army_size = 40
+				army_size_percentage = 0.8
+				manpower_percentage = 0.5
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_AFR_prepare_conquest_modifier
+				duration = 18250
+			}
+			custom_tooltip = NYDD_AFR_prepare_conquest_tt
+			egypt_region = {
+				add_permanent_claim = ROOT
+			}
+			lower_andalucia_area = {
+				add_permanent_claim = ROOT
+			}
+			upper_andalucia_area = {
+				add_permanent_claim = ROOT
+			}
+			valencia_area = {
+				add_permanent_claim = ROOT
+			}
+
+		}
+	}
+	NYDD_AFR_homeland = {
+		icon = mission_raid_on_valencia
+		position = 7
+		required_missions = {
+			NYDD_AFR_prepare_conquest
+		}
+		trigger = {
+			valencia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			area = valencia_area
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			valencia_area = {
+				add_core = ROOT
+				add_nationalism = -30
+				add_devastation = -25
+				if = {
+					limit = {
+						has_dlc = "Lions of the North"
+					}
+					add_province_modifier = {
+						name = NYDD_AFR_homeland_modifier1
+						duration = -1
+					}
+				}
+				else = {
+					add_province_modifier = {
+						name = NYDD_AFR_homeland_modifier2
+						duration = -1
+					}
+				}
+			}
+			iberia_region = {
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+	NYDD_AFR_rule_iberia = {
+		icon = spa_new_capital
+		position = 8
+		required_missions = {
+			NYDD_AFR_homeland
+			NYDD_AFR_adu
+		}
+		trigger = {
+			iberia_region = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			region = iberia_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_AFR.26
+			}
+			custom_tooltip = " "
+			if = {
+				limit = {
+					has_country_modifier = NYDD_AFR_prepare_conquest_modifier
+				}
+				custom_tooltip = " "
+				custom_tooltip = NYDD_AFR_prepare_conquest_tt_has
+				custom_tooltip = DD_AFR_25a_tt
+				hidden_effect = {
+					extend_country_modifier = {
+						name = NYDD_AFR_prepare_conquest_modifier
+						duration = 1825
+					}
+				}
+			}
+		}
+	}
+	NYDD_AFR_knightland = {
+		icon = mission_protect_albania
+		position = 9
+		required_missions = {
+			NYDD_AFR_rule_iberia
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 15
+				region = iberia_region
+				has_manpower_building_trigger = yes
+			}
+			OR = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					value = 5
+					region = iberia_region
+					has_building = soldier_households
+				}
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					value = 15
+					region = iberia_region
+					has_forcelimit_building_trigger = yes
+				}
+
+			}
+		}
+		provinces_to_highlight = {
+			region = iberia_region
+		}
+		effect = {
+			country_event = {
+				id = DD_AFR.44
+			}
+		}
+	}
+	NYDD_AFR_traval = {
+		icon = mission_launch_a_flagship
+		position = 11
+		required_missions = {
+			NYDD_AFR_west_africa
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 1
+				has_port = yes
+				region = guinea_region
+				light_ships_in_province = 3
+				has_shipyard_building_trigger = yes
+			}
+		}
+		provinces_to_highlight = {
+			has_port = yes
+			region = guinea_region
+		}
+		effect = {
+			create_explorer = {
+				tradition = 50
+			}
+			add_country_modifier = {
+				name = NYDD_AFR_traval_modifier
+				duration = -1
+			}
+			custom_tooltip = NYDD_AFR_traval_tt
+		}
+	}
+	NYDD_AFR_kongol_mission = {
+		icon = mission_establish_jesuit_missions
+		position = 13
+		required_missions = {
+			NYDD_AFR_traval
+		}
+		trigger = {
+			OR = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					value = 5
+					region = kongo_region
+				}
+				custom_trigger_tooltip = {
+					tooltip = NYDD_AFR_kongol_mission_ttt
+					any_country = {
+						is_subject = no
+						culture_group = kongo_group
+						capital_scope = {
+							region = kongo_region
+						}
+						OR = {
+							has_opinion = {
+								who = ROOT
+								value = 100
+							}
+							alliance_with = ROOT
+						}
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+			region = kongo_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					custom_trigger_tooltip = {
+						tooltip = NYDD_AFR_kongol_mission_ttt
+						any_country = {
+							is_subject = no
+								culture_group = kongo_group
+							capital_scope = {
+								region = kongo_region
+							}
+							OR = {
+								has_opinion = {
+									who = ROOT
+									value = 100
+								}
+								alliance_with = ROOT
+							}
+						}
+					}
+				}
+				TT_NYDD_complete_by_dip_tt_yes = yes
+
+				random_country = {
+					limit = {
+						capital_scope = {
+							region = kongo_region
+						}
+						OR = {
+							has_opinion = {
+								who = ROOT
+								value = 100
+							}
+							alliance_with = ROOT
+						}
+					}
+					country_event = {
+						id = DD_AFR.45
+					}
+				}
+			}
+			else = {
+				TT_NYDD_complete_by_dip_tt_no = yes
+				custom_tooltip = NYDD_AFR_kongol_mission_tt
+			}
+			if = {
+				limit = {
+					num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+						value = 5
+						region = kongo_region
+					}
+					NOT = {
+						custom_trigger_tooltip = {
+							tooltip = NYDD_AFR_kongol_mission_ttt
+							any_country = {
+								is_subject = no
+								culture_group = kongo_group
+								capital_scope = {
+									region = kongo_region
+								}
+								OR = {
+									has_opinion = {
+										who = ROOT
+										value = 100
+									}
+									alliance_with = ROOT
+								}
+							}
+						}
+					}
+				}
+				TT_NYDD_complete_by_conquer_tt_yes = yes
+				kongo_region = {
+					add_permanent_claim = ROOT
+					add_permanent_province_modifier = {
+						name = NYDD_AFR_kongol_mission_modifier
+						duration = 9125
+					}
+				}
+			}
+			else = {
+				TT_NYDD_complete_by_conquer_tt_no = yes
+				tooltip = {
+					kongo_region = {
+						add_permanent_claim = ROOT
+						add_permanent_province_modifier = {
+							name = NYDD_AFR_kongol_mission_modifier
+							duration = 9125
+						}
+					}
+				}
+			}
+		}
+	}
+	NYDD_AFR_heal_past = {
+		icon = mission_devastate_christianity
+		position = 15
+		trigger = {
+			mission_completed = NYDD_AFR_nearby_future
+			custom_trigger_tooltip = {
+				tooltip = NYDD_AFR_heal_past_ttt
+				OR = {
+					has_country_flag = DD_AFR_3rd_rebel_end_flag
+
+				}
+			}
+			OR = {
+				if = {
+					limit = {
+						has_government_mechanic = DD_AFR_modern_mechanic
+					}
+					has_government_power = {
+						mechanic_type = DD_AFR_modern_mechanic
+						power_type = DD_AFR_modern_power
+						value = 25
+					}
+				}
+				else = {
+					has_adm_advisor_2 = yes
+				}
+				if = {
+					limit = {
+						has_government_mechanic = DD_AFR_holy_war_mechanic
+					}
+					NOT = {
+						has_government_power = {
+							mechanic_type = DD_AFR_holy_war_mechanic
+							power_type = DD_AFR_holy_war_power
+							value = 75
+						}
+					}
+				}
+				else = {
+					estate_loyalty = {
+						estate = all
+						loyalty = 50
+					}
+				}
+			}
+		}
+		effect = {
+			maghreb_region = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				add_nationalism = -10
+				add_devastation = -25
+				add_local_autonomy = -25
+				add_province_modifier = {
+					name = NYDD_AFR_heal_past_modifier
+					duration = 9125
+				}
+			}
+			custom_tooltip = NYDD_AFR_heal_past_tt
+		}
+	}
+	NYDD_AFR_reduce_tax = {
+		icon = mission_african_gold
+		position = 16
+		required_missions = {
+			NYDD_AFR_heal_past
+		}
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 20
+				region = maghreb_region
+				has_province_modifier = autonomy_increased
+			}
+		}
+		provinces_to_highlight = {
+			region = maghreb_region
+			owned_by = ROOT
+			NOT = {
+				has_province_modifier = autonomy_increased
+			}
+		}
+		effect = {
+			custom_tooltip = NYDD_AFR_reduce_tax_tt
+			hidden_effect = {
+				maghreb_region = {
+					add_province_triggered_modifier = AFR_north_africa_autonomy_ptm
+				}
+			}
+		}
+	}
+	NYDD_AFR_stable_kingdom = {
+		icon = mission_empire
+		position = 17
+		required_missions = {
+			NYDD_AFR_compromise
+			NYDD_AFR_reduce_tax
+		}
+		trigger = {
+			has_adm_advisor_3 = yes
+			has_dip_advisor_3 = yes
+			has_mil_advisor_3 = yes
+			NOT = {
+				average_home_autonomy = 20
+			}
+			stability = 2
+			reform_level = 6
+		}
+		provinces_to_highlight = {
+			local_autonomy = 20
+			owned_by = ROOT
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_AFR_stable_kingdom_modifier
+				duration = -1
+			}
+		}
+	}
+}
+NYDD_AFR_mission_3 = {
+	slot = 3
+	generic = no
+	potential = {
+		is_subject = no
+		tag = AFR
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_AFR_crush_XLN_rebel = {
+		icon = spa_spanish_road
+		position = 2
+		required_missions = {
+			NYDD_AFR_long_night
+			NYDD_AFR_time_has_come
+		}
+		trigger = {
+			OR = {
+				NOT = {
+					exists = XLN
+				}
+				war_score_against = {
+					who = XLN
+					value = 75
+				}
+				hidden_trigger = {
+					NOT = {
+						overlord_of = XLN
+					}
+					is_at_war = no
+				}
+			}
+		}
+		provinces_to_highlight = {
+			owned_by = XLN
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					exists = XLN
+					war_with = XLN
+				}
+				country_event = {
+					id = DD_AFR.14
+				}
+			}
+			else = {
+				add_mil_power = 100
+			}
+		}
+	}
+	NYDD_AFR_legacy_of_xide = {
+		icon = spa_reform_tercios
+		position = 4
+		required_missions = {
+			NYDD_AFR_stablize_country
+			NYDD_AFR_time_to_dosth
+		}
+		trigger = {
+			if = {
+				limit = {
+					ai = no
+				}
+				custom_trigger_tooltip = {
+					tooltip = NYDD_AFR_legacy_of_xide_ttt
+					check_variable = {
+						which = num_of_battles_won_var
+						value = 10
+					}
+				}
+			}
+			else = {
+				is_year = 1449
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_AFR.13
+			}
+		}
+	}
+	NYDD_AFR_rebuild_navy = {
+		icon = mission_russian_navy
+		position = 6
+		required_missions = {
+			NYDD_AFR_beautiful_land
+		}
+		trigger = {
+			OR = {
+				navy_size = 30
+				navy_size_percentage = 0.9
+			}
+			num_of_admirals = 2
+			num_of_owned_provinces_with = {
+				value = 10
+				OR = {
+					has_dock_building_trigger = yes
+					has_shipyard_building_trigger = yes
+				}
+			}
+			capital_scope = {
+				has_dock_building_trigger = yes
+				has_shipyard_building_trigger = yes
+			}
+		}
+		provinces_to_highlight = {
+			is_capital_of = ROOT
+		}
+		effect = {
+			capital_scope = {
+				upgrade_dock_building = yes
+				upgrade_shipyard_building = yes
+				add_province_modifier = {
+					name = NYDD_AFR_rebuild_navy_modifier2
+					duration = -1
+				}
+			}
+			add_yearly_sailors = 2
+			add_navy_tradition = 15
+			add_country_modifier = {
+				name = NYDD_AFR_rebuild_navy_modifier
+				duration = 18250
+			}
+		}
+	}
+	NYDD_AFR_adu = {
+		icon = mission_break_sicily
+		position = 7
+		required_missions = {
+			NYDD_AFR_prepare_conquest
+		}
+		trigger = {
+			upper_andalucia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			lower_andalucia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = upper_andalucia_area
+				area = lower_andalucia_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_AFR.25
+			}
+			custom_tooltip = " "
+			iberia_region = {
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+	NYDD_AFR_jeresulem = {
+		icon = jerusalem
+		position = 8
+		required_missions = {
+			NYDD_AFR_east_conquest
+		}
+		trigger = {
+			palestine_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			area = palestine_area
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_AFR.29
+			}
+
+		}
+	}
+	NYDD_AFR_crusader_king = {
+		icon = knights_of_the_new_world
+		position = 10
+		required_missions = {
+			NYDD_AFR_knightland
+			NYDD_AFR_jeresulem
+			NYDD_AFR_save_mistake
+		}
+		trigger = {
+			OR = {
+				NOT = {
+					exists = ATI
+				}
+				overlord_of = ATI
+			}
+			OR = {
+				NOT = {
+					exists = ADS
+				}
+				overlord_of = ADS
+			}
+			OR = {
+				NOT = {
+					exists = KOJ
+				}
+				overlord_of = KOJ
+			}
+			OR = {
+				NOT = {
+					exists = LAT
+				}
+				overlord_of = LAT
+			}
+			OR = {
+				NOT = {
+					exists = DLB
+				}
+				overlord_of = DLB
+			}
+			OR = {
+				NOT = {
+					exists = CAJ
+				}
+				overlord_of = CAJ
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				owned_by = ATI
+				owned_by = ADS
+				owned_by = KOJ
+				owned_by = LAT
+				owned_by = DLB
+				owned_by = CAJ
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_AFR.31
+			}
+		}
+	}
+	NYDD_AFR_anatolia = {
+		icon = shield_of_christendom
+		position = 12
+		required_missions = {
+			NYDD_AFR_holy_war
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 20
+				region = anatolia_region
+			}
+		}
+		provinces_to_highlight = {
+			region = anatolia_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_AFR_anatolia_modifier
+				duration = -1
+			}
+			if = {
+				limit = {
+					overlord_of = RUM
+				}
+				custom_tooltip = NYDD_AFR_anatolia_ttyes
+				hidden_effect = {
+					RUM = {
+						change_government = theocracy
+						add_government_reform = monastic_order_reform
+					}
+				}
+				create_subject = {
+					subject_type = DD_crusader_subject
+					subject = RUM
+				}
+			}
+			else = {
+				custom_tooltip = NYDD_AFR_anatolia_ttno
+				tooltip = {
+					create_subject = {
+						subject_type = DD_crusader_subject
+						subject = RUM
+					}
+				}
+			}
+		}
+	}
+	NYDD_AFR_church_my = {
+		icon = support_the_orders
+		position = 16
+		required_missions = {
+			NYDD_AFR_heal_past
+			NYDD_AFR_make_future
+		}
+		trigger = {
+			estate_loyalty = {
+				estate = estate_church
+				higher_than_influence = yes
+			}
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = NYDD_AFR_church_my_ttt
+					NOT = {
+						religion = catholic
+					}
+				}
+				is_papal_controller = yes
+				calc_true_if = {
+					amount = 3
+					has_country_modifier = papal_sanction_for_church_taxes
+					has_country_modifier = papal_blessing
+					has_country_modifier = papal_indulgence
+					has_country_modifier = usury_forgiven
+					has_country_modifier = papal_sanction_for_holy_war
+					has_country_modifier = papal_legate
+				}
+			}
+		}
+		effect = {
+			change_estate_land_share = {
+				estate = estate_church
+				share = -0.1
+			}
+			if = {
+				limit = {
+					OR = {
+						religion = catholic
+					}
+				}
+				custom_tooltip = NYDD_AFR_church_my_ttyes1
+				add_papal_influence = 25
+				add_country_modifier = {
+					name = NYDD_AFR_church_my_modifier
+					duration = 9125
+				}
+			}
+			else = {
+				custom_tooltip = NYDD_AFR_church_my_ttno1
+				tooltip = {
+					add_papal_influence = 25
+					add_country_modifier = {
+						name = NYDD_AFR_church_my_modifier
+						duration = 9125
+					}
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						OR = {
+							religion = catholic
+						}
+					}
+				}
+				custom_tooltip = NYDD_AFR_church_my_ttyes2
+				add_church_power = 50
+				add_country_modifier = {
+					name = NYDD_AFR_church_my_modifier2
+					duration = 9125
+				}
+			}
+			else = {
+				custom_tooltip = NYDD_AFR_church_my_ttno2
+				tooltip = {
+					add_church_power = 50
+					add_country_modifier = {
+						name = NYDD_AFR_church_my_modifier2
+						duration = 9125
+					}
+				}
+			}
+		}
+	}
+	NYDD_AFR_my_heart_will_go_on = {
+		icon = crush_heretic_strongholds
+		position = 17
+		required_missions = {
+			NYDD_AFR_church_my
+		}
+		trigger = {
+			NOT = {
+				current_age = age_of_discovery
+			}
+			religious_unity = 0.9
+			OR = {
+				theologian = 3
+				inquisitor = 3
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = eng_foreign_religious_control
+				duration = -1
+			}
+			custom_tooltip = flavor_gbr.109.a.tt
+		}
+	}
+	NYDD_AFR_mordern_country = {
+		icon = give_him_back_his_legions
+		position = 18
+		required_missions = {
+			NYDD_AFR_stable_kingdom
+			NYDD_AFR_my_heart_will_go_on
+			NYDD_AFR_new_army
+		}
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_AFR_mordern_country_ttt
+				has_country_flag = DD_AFR_finnish_modernize_flag
+			}
+			OR = {
+				has_had_golden_age = yes
+				in_golden_age = yes
+			}
+			OR = {
+				full_idea_group = innovativeness_ideas
+				full_idea_group = administrative_ideas
+				innovativeness = 50
+				num_of_owned_provinces_with = {
+					value = 10
+					has_building = university
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = NYDD_AFR_mordern_country_tt
+			hidden_effect = {
+				set_country_flag = ban_DD_AFR_holy_war_mechanic
+				regenerate_government_mechanics = yes
+				change_government = monarchy
+				add_government_reform = NYDD_AFR_new_kindom_reform2
+			}
+			DD_extend_golden_age_or_reset = yes
+		}
+	}
+}
+NYDD_AFR_mission_4 = {
+	slot = 4
+	generic = no
+	potential = {
+		is_subject = no
+		tag = AFR
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_AFR_morocco = {
+		icon = mission_moroccan_ports
+		position = 2
+		required_missions = {
+			NYDD_AFR_time_has_come
+		}
+		trigger = {
+			if = {
+				limit = {
+					overlord_of = FEZ
+				}
+				FEZ = {
+					is_at_war = no
+					has_opinion = {
+						who = ROOT
+						value = 190
+					}
+					NOT = {
+						liberty_desire = 50
+					}
+					religion = catholic
+				}
+			}
+			else = {
+				343 = {
+					num_of_units_in_province = {
+						amount = 20
+					}
+				}
+			}
+			northern_morocco_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			marrekesh_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			western_morocco_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = northern_morocco_area
+				area = marrekesh_area
+				area = western_morocco_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			northern_morocco_area = {
+				add_province_modifier = {
+					name = NYDD_AFR_morocco_modifier
+					duration = 9125
+				}
+			}
+			marrekesh_area = {
+				add_province_modifier = {
+					name = NYDD_AFR_morocco_modifier
+					duration = 9125
+				}
+			}
+			western_morocco_area = {
+				add_province_modifier = {
+					name = NYDD_AFR_morocco_modifier
+					duration = 9125
+				}
+			}
+			if = {
+				limit = {
+					overlord_of = FEZ
+					has_country_flag = DD_AFR_support_FEZ_flag
+				}
+				inherit = FEZ
+			}
+			else = {
+				northern_morocco_area = {
+					add_nationalism = -10
+				}
+				marrekesh_area = {
+					add_nationalism = -10
+				}
+				western_morocco_area = {
+					add_nationalism = -10
+				}
+			}
+			custom_tooltip = " "
+			maghreb_region = {
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+	NYDD_AFR_bad_root = {
+		icon = show_piety
+		position = 4
+		required_missions = {
+			NYDD_AFR_time_to_dosth
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 40
+				region = maghreb_region
+				religion = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			region = maghreb_region
+			country_or_non_sovereign_subject_holds = ROOT
+			NOT = {
+				religion = ROOT
+			}
+		}
+		effect = {
+			custom_tooltip = NYDD_AFR_bad_root_tt
+			tooltip = {
+				add_province_modifier = {
+					name = NYDD_AFR_bad_root_modifier
+					duration = -1
+				}
+			}
+			TT_NYDD_modifier_affect_future_province_tt = yes
+			hidden_effect = {
+				maghreb_region = {
+					limit = {
+						religion = ROOT
+					}
+					add_province_modifier = {
+						name = NYDD_AFR_bad_root_modifier
+						duration = -1
+					}
+				}
+			}
+		}
+	}
+	NYDD_AFR_beautiful_land = {
+		icon = mission_che_botanical_exports
+		position = 5
+		required_missions = {
+			NYDD_AFR_legacy_of_xide
+		}
+		trigger = {
+
+			num_of_owned_provinces_with = {
+				value = 10
+				region = maghreb_region
+				development = 10
+				num_of_buildings_in_province = 2
+			}
+			custom_trigger_tooltip = {
+				tooltip = NYDD_AFR_beautiful_land_ttt
+				all_owned_province = {
+					OR = {
+						NOT ={
+							region = maghreb_region
+						}
+						NOT = {
+							devastation = 5
+						}
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+			region = maghreb_region
+			owned_by = ROOT
+			devastation = 5
+		}
+		effect = {
+			enable_development_on_buildings_built = yes
+			add_country_modifier = {
+				name = NYDD_AFR_beautiful_land_modifier
+				duration = -1
+			}
+		}
+	}
+	NYDD_AFR_develop_desert = {
+		icon = mission_pacify_the_berbers
+		position = 6
+		required_missions = {
+			NYDD_AFR_beautiful_land
+		}
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 10
+				region = maghreb_region
+				num_of_times_improved = 3
+				OR = {
+					has_terrain = desert
+					has_terrain = coastal_desert
+				}
+			}
+		}
+		provinces_to_highlight = {
+			region = maghreb_region
+			OR = {
+				has_terrain = desert
+				has_terrain = coastal_desert
+			}
+			owned_by = ROOT
+			NOT = {
+				num_of_times_improved = 3
+			}
+		}
+		effect = {
+			maghreb_region = {
+				limit = {
+					owned_by = ROOT
+				}
+				add_province_modifier = {
+					name = NYDD_AFR_develop_desert_modifier
+					duration = -1
+				}
+			}
+			TT_NYDD_modifier_affect_future_province_tt = yes
+			unlock_estate_privilege = {
+				estate_privilege = estate_burghers_hydraulic_rights
+			}
+		}
+	}
+	NYDD_AFR_save_mistake = {
+		icon = the_latin_empire
+		position = 9
+		required_missions = {
+			NYDD_AFR_kailuo
+		}
+		trigger = {
+			thrace_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			OR = {
+				LAT = {
+					is_subject_of = ROOT
+				}
+				NOT = {
+					exists = LAT
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				owned_by = LAT
+				area = thrace_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_AFR.47
+			}
+		}
+	}
+	NYDD_AFR_holy_war = {
+		icon = kingdom_of_heaven
+		position = 11
+		required_missions = {
+			NYDD_AFR_crusader_king
+		}
+		trigger = {
+			num_of_generals = 2
+			cb_on_religious_enemies = yes
+			is_great_power = yes
+			OR = {
+				army_size = 100
+				army_size_percentage = 0.9
+			}
+		}
+		provinces_to_highlight = {
+
+		}
+		effect = {
+			if = {
+				limit = {
+					has_country_modifier = NYDD_AFR_prepare_conquest_modifier
+				}
+				custom_tooltip = NYDD_AFR_prepare_conquest_tt_has
+				custom_tooltip = NYDD_AFR_holy_war_tt
+				remove_country_modifier = NYDD_AFR_prepare_conquest_modifier
+				add_country_modifier = {
+					name = NYDD_AFR_holy_war_modifier2
+					duration = -1
+				}
+				hidden_effect = {
+					every_country = {
+						limit = {
+							religion_group = christian
+						}
+						add_aggressive_expansion = {
+							who = ROOT
+							value = -100
+							apply_calc = no
+						}
+					}
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = NYDD_AFR_holy_war_modifier
+					duration = -1
+				}
+			}
+			anatolia_region = {
+				add_permanent_claim = ROOT
+			}
+			caucasia_region = {
+				add_permanent_claim = ROOT
+			}
+			persia_region = {
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+	NYDD_AFR_white_horse = {
+		icon = restore_the_hospitallers
+		position = 12
+		required_missions = {
+			NYDD_AFR_holy_war
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 12
+				region = caucasia_region
+			}
+		}
+		provinces_to_highlight = {
+			region = caucasia_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			custom_tooltip = NYDD_AFR_white_horse_tt
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						OR = {
+							religion = greek_orthodox
+							religion = DD_armenian_religion
+							religion = coptic
+						}
+					}
+					change_religion = ROOT
+					ROOT = {
+						add_papal_influence = 1
+						add_church_power = 5
+						add_fervor = 2
+					}
+				}
+			}
+		}
+	}
+	NYDD_AFR_dawn = {
+		icon = spread_piety
+		position = 13
+		required_missions = {
+			NYDD_AFR_anatolia
+			NYDD_AFR_white_horse
+			NYDD_AFR_sun_still_rise
+		}
+		trigger = {
+			is_hegemon = yes
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 300
+				religion = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			country_or_non_sovereign_subject_holds = ROOT
+			NOT = {
+				religion = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_AFR.50
+			}
+		}
+	}
+	NYDD_AFR_make_future = {
+		icon = the_land_of_moses
+		position = 15
+		required_missions = {
+
+		}
+		trigger = {
+			mission_completed = NYDD_AFR_nearby_future
+			estate_loyalty = {
+				estate = all
+				loyalty = 50
+			}
+			OR = {
+				if = {
+					limit = {
+						has_government_mechanic = DD_AFR_modern_mechanic
+					}
+					has_government_power = {
+						mechanic_type = DD_AFR_modern_mechanic
+						power_type = DD_AFR_modern_power
+						value = 20
+					}
+				}
+				else = {
+					crown_land_share = 0.5
+				}
+				if = {
+					limit = {
+						has_government_mechanic = DD_AFR_holy_war_mechanic
+					}
+					NOT = {
+						has_government_power = {
+							mechanic_type = DD_AFR_holy_war_mechanic
+							power_type = DD_AFR_holy_war_power
+							value = 90
+						}
+					}
+				}
+				else = {
+					cb_on_religious_enemies = yes
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = NYDD_AFR_make_future_tt
+			add_ruler_modifier = {
+				name = NYDD_AFR_make_future_modifier
+				duration = 9125
+			}
+		}
+	}
+	NYDD_AFR_reform_army = {
+		icon = mission_united_knight_order
+		position = 16
+		required_missions = {
+			NYDD_AFR_make_future
+		}
+		trigger = {
+			army_professionalism = 0.15
+			army_tradition = 75
+		}
+		effect = {
+			country_event = {
+				id = DD_AFR.48
+			}
+		}
+	}
+	NYDD_AFR_new_army = {
+		icon = fra_grande_armee
+		position = 17
+		required_missions = {
+			NYDD_AFR_reform_army
+			NYDD_AFR_integrate_knight
+		}
+		trigger = {
+			if = {
+				limit = {
+					has_government_mechanic = DD_AFR_modern_mechanic
+				}
+				has_government_power = {
+					mechanic_type = DD_AFR_modern_mechanic
+					power_type = DD_AFR_modern_power
+					value = 50
+				}
+			}
+			else = {
+				crown_land_share = 0.6
+			}
+			num_of_owned_provinces_with = {
+				value = 10
+				has_manpower_building_trigger = yes
+			}
+			num_of_owned_provinces_with = {
+				value = 10
+				has_forcelimit_building_trigger = yes
+			}
+			has_mil_advisor_3 = yes
+			if = {
+				limit = {
+					has_country_modifier = DD_AFR_48a_modifier
+				}
+				army_professionalism = 0.5
+			}
+			else_if = {
+				limit = {
+					has_country_modifier = DD_AFR_48b_modifier
+				}
+				OR = {
+					full_idea_group = quantity_ideas
+					army_size_percentage = 0.75
+					num_of_owned_provinces_with = {
+						value = 5
+						has_building = soldier_households
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_modifier = DD_AFR_48c_modifier
+				}
+				num_of_owned_provinces_with = {
+					value = 5
+					has_supply_depot = ROOT
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = NYDD_AFR_new_army_ttt
+					always = no
+				}
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					has_country_modifier = DD_AFR_48a_modifier
+				}
+				custom_tooltip = NYDD_AFR_new_army_tt1
+				remove_country_modifier = DD_AFR_48a_modifier
+				add_country_modifier = {
+					name = DD_AFR_48a_modifier2
+					duration = -1
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_modifier = DD_AFR_48b_modifier
+				}
+				custom_tooltip = NYDD_AFR_new_army_tt2
+				remove_country_modifier = DD_AFR_48b_modifier
+				add_country_modifier = {
+					name = DD_AFR_48b_modifier2
+					duration = -1
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_modifier = DD_AFR_48c_modifier
+				}
+				custom_tooltip = NYDD_AFR_new_army_tt3
+				remove_country_modifier = DD_AFR_48c_modifier
+				add_country_modifier = {
+					name = DD_AFR_48c_modifier2
+					duration = -1
+				}
+			}
+			else = {
+				custom_tooltip = NYDD_AFR_new_army_ttt
+			}
+		}
+	}
+}
+NYDD_AFR_mission_5 = {
+	slot = 5
+	generic = no
+	potential = {
+		is_subject = no
+		tag = AFR
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_AFR_time_has_come = {
+		icon = mission_fire_of_london
+		position = 1
+		required_missions = {
+
+		}
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_AFR_time_has_come_ttt
+				has_country_flag = DD_AFR_happen_2nd_rebel_flag
+			}
+			land_maintenance = 1
+		}
+		provinces_to_highlight = {
+
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			custom_tooltip = NYDD_AFR_time_has_come_tt
+			hidden_effect = {
+				random_owned_province = {
+					limit = {
+						controlled_by = ROOT
+						area = tunisia_area
+					}
+					infantry = ROOT
+					infantry = ROOT
+					infantry = ROOT
+					infantry = ROOT
+					infantry = ROOT
+					infantry = ROOT
+					infantry = ROOT
+					infantry = ROOT
+					infantry = ROOT
+					infantry = ROOT
+				}
+			}
+			add_country_modifier = {
+				name = NYDD_AFR_time_has_come_modifier
+				duration = 3650
+			}
+		}
+	}
+	NYDD_AFR_back_alg = {
+		icon = mission_conquer_algiers
+		position = 2
+		required_missions = {
+			NYDD_AFR_time_has_come
+		}
+		trigger = {
+			if = {
+				limit = {
+					overlord_of = ALG
+				}
+				ALG = {
+					is_at_war = no
+					has_opinion = {
+						who = ROOT
+						value = 190
+					}
+					NOT = {
+						liberty_desire = 50
+					}
+					religion = catholic
+				}
+			}
+			else = {
+				336 = {
+					num_of_units_in_province = {
+						amount = 20
+					}
+				}
+			}
+			algiers_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			barbary_coast_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			hautes_plaines_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = algiers_area
+				area = barbary_coast_area
+				area = hautes_plaines_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			algiers_area = {
+				add_province_modifier = {
+					name = NYDD_AFR_morocco_modifier
+					duration = 9125
+				}
+			}
+			barbary_coast_area = {
+				add_province_modifier = {
+					name = NYDD_AFR_morocco_modifier
+					duration = 9125
+				}
+			}
+			hautes_plaines_area = {
+				add_province_modifier = {
+					name = NYDD_AFR_morocco_modifier
+					duration = 9125
+				}
+			}
+			if = {
+				limit = {
+					overlord_of = ALG
+					has_country_flag = DD_AFR_support_ALG_flag
+				}
+				inherit = ALG
+			}
+			else = {
+				algiers_area = {
+					add_nationalism = -10
+				}
+				barbary_coast_area = {
+					add_nationalism = -10
+				}
+				hautes_plaines_area = {
+					add_nationalism = -10
+				}
+			}
+			custom_tooltip = " "
+			maghreb_region = {
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+	NYDD_AFR_time_to_dosth = {
+		icon = mission_sword_of_the_reformation
+		position = 3
+		required_missions = {
+			NYDD_AFR_morocco
+			NYDD_AFR_back_alg
+		}
+		trigger = {
+			sus_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			tafilalt_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			southern_morocco_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = sus_area
+				area = tafilalt_area
+				area = southern_morocco_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_AFR_time_to_dosth_modifier
+				duration = 9125
+			}
+			custom_tooltip = NYDD_AFR_time_to_dosth_tt
+		}
+	}
+	NYDD_AFR_clear_land = {
+		icon = mission_venus
+		position = 4
+		required_missions = {
+			NYDD_AFR_time_to_dosth
+		}
+		trigger = {
+			if = {
+				limit = {
+					ai = yes
+				}
+				num_of_owned_provinces_with = {
+					value = 50
+					region = maghreb_region
+				}
+			}
+			else = {
+				religious_unity = 0.75
+				num_of_owned_provinces_with = {
+					value = 10
+					culture = africa_culture
+					region = maghreb_region
+				}
+			}
+		}
+		provinces_to_highlight = {
+			region = maghreb_region
+			owned_by = ROOT
+			NOT = {
+				culture = ROOT
+			}
+		}
+		effect = {
+			set_country_flag = DD_religious_culture_flag
+			custom_tooltip = NYDD_AFR_clear_land_tt
+			tooltip = {
+				add_province_modifier = {
+					name = NYDD_AFR_clear_land_modifier
+					duration =-1
+				}
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						culture = africa_culture
+						region = maghreb_region
+					}
+					add_province_modifier = {
+						name = NYDD_AFR_clear_land_modifier
+						duration =-1
+					}
+				}
+			}
+			country_event = {
+				id = DD_AFR.54
+			}
+		}
+	}
+	NYDD_AFR_new_nation = {
+		icon = mission_address_the_ethnic_situation
+		position = 5
+		required_missions = {
+			NYDD_AFR_bad_root
+			NYDD_AFR_clear_land
+		}
+		trigger = {
+			maghreb_region = {
+				type = all
+				custom_trigger_tooltip = {
+					tooltip = NYDD_AFR_new_nation_ttt2
+					OR = {
+						area = macaronesia_area
+						is_empty = yes
+						culture = ROOT
+						culture = maolitaniya_culture
+						culture = xln_culture
+					}
+				}
+				# custom_trigger_tooltip = {
+				# 	tooltip = NYDD_AFR_new_nation_ttt
+				# 	OR = {
+				# 		area = macaronesia_area
+				# 		is_empty = yes
+				# 		country_or_non_sovereign_subject_holds = ROOT
+				# 	}
+				# }
+			}
+		}
+		provinces_to_highlight = {
+			region = maghreb_region
+			NOT = {
+				area = macaronesia_area
+			}
+			is_empty = no
+			NOT = {
+				OR = {
+					culture = ROOT
+					culture = maolitaniya_culture
+					culture = xln_culture
+				}
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					any_owned_province = {
+						culture = maolitaniya_culture
+					}
+				}
+				country_event = {
+					id = DD_AFR.34
+				}
+				custom_tooltip = " "
+			}
+			set_country_flag = DD_AFR_3rd_rebel_end_flag
+			custom_tooltip = NYDD_AFR_new_nation_tt
+			tooltip = {
+				add_province_modifier = {
+					name = NYDD_AFR_new_nation_modifier
+					duration = -1
+				}
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						region = maghreb_region
+						has_province_modifier = NYDD_AFR_clear_land_modifier
+					}
+					remove_province_modifier = NYDD_AFR_clear_land_modifier
+					add_province_modifier = {
+						name = NYDD_AFR_new_nation_modifier
+						duration = -1
+					}
+				}
+
+			}
+		}
+	}
+	NYDD_AFR_land_of_church = {
+		icon = mission_european_church
+		position = 6
+		required_missions = {
+			NYDD_AFR_beautiful_land
+		}
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 20
+				has_tax_building_trigger = yes
+			}
+		}
+		provinces_to_highlight = {
+			owned_by = ROOT
+			has_tax_building_trigger = no
+		}
+		effect = {
+			custom_tooltip = NYDD_AFR_land_of_church_tt
+			tooltip = {
+				add_province_modifier = {
+					name = NYDD_AFR_land_of_church_modifier
+					duration = 9125
+				}
+			}
+			hidden_effect = {
+				maghreb_region = {
+					limit = {
+						has_tax_building_trigger = yes
+					}
+					add_province_modifier = {
+						name = NYDD_AFR_land_of_church_modifier
+						duration = 9125
+					}
+				}
+				for = {
+					amount = 5
+					effect = "
+					random_owned_province = {
+						limit = {
+							region = maghreb_region
+							has_tax_building_trigger = yes
+							NOT = {
+								has_building = cathedral
+							}
+						}
+						upgrade_tax_building = yes
+					}
+					"
+				}
+			}
+		}
+	}
+	NYDD_AFR_east_conquest = {
+		icon = mission_conquer_alexandria
+		position = 7
+		required_missions = {
+			NYDD_AFR_prepare_conquest
+		}
+		trigger = {
+			tripolitania_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			tripolitania_area = {
+				num_of_buildings_in_province = 1
+			}
+		}
+		provinces_to_highlight = {
+			area = tripolitania_area
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					exists = HSN
+				}
+				add_casus_belli = {
+					type = cb_crusade_pheasants
+					target = HSN
+					months = 240
+				}
+			}
+			if = {
+				limit = {
+					exists = MAM
+				}
+				add_casus_belli = {
+					type = cb_crusade_pheasants
+					target = MAM
+					months = 240
+				}
+			}
+			mashriq_region = {
+				add_permanent_claim = ROOT
+			}
+			egypt_region = {
+				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
+			if = {
+				limit = {
+					has_country_modifier = NYDD_AFR_prepare_conquest_modifier
+				}
+				custom_tooltip = NYDD_AFR_prepare_conquest_tt_has
+				custom_tooltip = NYDD_AFR_east_conquest_tt
+				add_ruler_modifier = {
+					name = NYDD_AFR_east_conquest_modifier
+					duration = 3650
+				}
+				tripolitania_area = {
+					add_or_upgrade_manpower_building = yes
+					add_or_upgrade_forcelimit_building = yes
+				}
+			}
+		}
+	}
+	NYDD_AFR_kailuo = {
+		icon = mission_reconquer_ceuta
+		position = 8
+		required_missions = {
+			NYDD_AFR_east_conquest
+		}
+		trigger = {
+			361 = {
+				OR = {
+					controlled_by = ROOT
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 361
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_AFR.28
+			}
+			custom_tooltip = " "
+			thrace_area = {
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+	NYDD_AFR_mecca = {
+		icon = kok_mam_holy_cities
+		position = 9
+		required_missions = {
+			NYDD_AFR_kailuo
+		}
+		trigger = {
+			owns_or_non_sovereign_subject_of = 385
+		}
+		provinces_to_highlight = {
+			province_id = 385
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_AFR.30
+			}
+			custom_tooltip = " "
+			horn_of_africa_region = {
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+	NYDD_AFR_east_africa = {
+		icon = mission_envoy_to_ethiopia
+		position = 10
+		required_missions = {
+			NYDD_AFR_mecca
+		}
+		trigger = {
+			OR = {
+				ETH = {
+					alliance_with = ROOT
+					has_opinion = {
+						who = ROOT
+						value = 100
+					}
+				}
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					value = 15
+					region = horn_of_africa_region
+				}
+			}
+		}
+		provinces_to_highlight = {
+			region = horn_of_africa_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					ETH = {
+						alliance_with = ROOT
+						has_opinion = {
+							who = ROOT
+							value = 100
+						}
+					}
+				}
+				TT_NYDD_complete_by_dip_tt_yes = yes
+				add_trust = {
+					who = ETH
+					value = 20
+				}
+				ETH = {
+					add_trust = {
+						who = ROOT
+						value = 20
+					}
+					custom_tooltip = " "
+					add_country_modifier = {
+						name = NYDD_AFR_east_africa_modifier_friend1
+						duration = -1
+						desc = UNTIL_ALLIANCE_BREAK
+					}
+				}
+				add_country_modifier = {
+					name = NYDD_AFR_east_africa_modifier_friend1
+					duration = -1
+					desc = UNTIL_ALLIANCE_BREAK
+				}
+			}
+			else = {
+				TT_NYDD_complete_by_dip_tt_no = yes
+				add_trust = {
+					who = ETH
+					value = 20
+				}
+				ETH = {
+					add_trust = {
+						who = ROOT
+						value = 20
+					}
+					custom_tooltip = " "
+					add_country_modifier = {
+						name = NYDD_AFR_east_africa_modifier_friend1
+						duration = -1
+						desc = UNTIL_ALLIANCE_BREAK
+					}
+				}
+				add_country_modifier = {
+					name = NYDD_AFR_east_africa_modifier_friend1
+					duration = -1
+					desc = UNTIL_ALLIANCE_BREAK
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						ETH = {
+							alliance_with = ROOT
+							has_opinion = {
+								who = ROOT
+								value = 100
+							}
+						}
+					}
+					num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+						value = 10
+						region = horn_of_africa_region
+					}
+				}
+				TT_NYDD_complete_by_conquer_tt_yes = yes
+				add_ruler_modifier = {
+					name = NYDD_AFR_east_africa_modifier
+					duration = -1
+				}
+				set_country_flag = NYDD_AFR_east_africa_modifier_flag
+			}
+			else = {
+				TT_NYDD_complete_by_conquer_tt_no = yes
+				tooltip = {
+					add_ruler_modifier = {
+						name = NYDD_AFR_east_africa_modifier
+						duration = -1
+					}
+				}
+			}
+			custom_tooltip = NYDD_AFR_east_africa_tt
+		}
+	}
+	NYDD_AFR_sun_still_rise = {
+		icon = mission_che_the_cave_country
+		position = 12
+		required_missions = {
+			NYDD_AFR_holy_war
+		}
+		trigger = {
+			410 = {
+				country_or_non_sovereign_subject_holds = ROOT
+				religion = ROOT
+			}
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 20
+				region = persia_region
+			}
+		}
+		provinces_to_highlight = {
+			if = {
+				limit = {
+					ROOT = {
+						num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+							value = 20
+							region = persia_region
+						}
+					}
+				}
+				province_id = 410
+			}
+			else = {
+				OR = {
+					province_id = 410
+					region = persia_region
+				}
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			custom_tooltip = NYDD_AFR_sun_still_rise_tt
+			set_country_flag = enabled_great_holy_war_cb
+			add_country_modifier = {
+				name = NYDD_AFR_sun_still_rise_modifier
+				duration = -1
+			}
+		}
+	}
+	NYDD_AFR_integrate_knight = {
+		icon = mission_knight
+		position = 16
+		required_missions = {
+			NYDD_AFR_make_future
+		}
+		trigger = {
+			if = {
+				limit = {
+					has_government_mechanic = DD_AFR_modern_mechanic
+				}
+				has_government_power = {
+					mechanic_type = DD_AFR_modern_mechanic
+					power_type = DD_AFR_modern_power
+					value = 50
+				}
+			}
+			else = {
+				crown_land_share = 0.6
+			}
+			estate_loyalty = {
+				estate = estate_knight
+				loyalty = 60
+			}
+			estate_loyalty = {
+				estate = estate_knight
+				higher_than_influence = yes
+			}
+			NOT = {
+				num_of_estate_privileges = {
+					estate = estate_knight
+					value = 4
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = NYDD_AFR_integrate_knight_tt
+			set_country_flag = disable_estate_knight
+			if = {
+				limit = {
+					has_dlc = "Lions of the North"
+				}
+				add_country_modifier = {
+					name = NYDD_AFR_integrate_knight_modifier
+					duration = -1
+				}
+				add_country_modifier = {
+					name = NYDD_AFR_integrate_knight_modifier3
+					duration = -1
+				}
+			}
+			else = {
+				add_country_modifier = {
+					name = NYDD_AFR_integrate_knight_modifier2
+					duration = -1
+				}
+			}
+		}
+	}
+}

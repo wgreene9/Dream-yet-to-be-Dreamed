@@ -1,0 +1,245 @@
+NYDD_NW1_mission_1 = {
+	slot = 1
+	generic = no
+	potential = {
+		NOT = {
+			map_setup = map_setup_random
+		}
+		tag = NW1
+	}
+	has_country_shield = yes
+
+	NYDD_NW1_army = {
+		icon = mission_conquer_50_development
+		position = 1
+		required_missions = {
+		}
+		trigger = {
+			OR = {
+				army_size = 20
+				army_size_percentage = 0.9
+			}
+		}
+		effect = {
+			DD_create_general_20 = yes
+			add_country_modifier = {
+				name = NYDD_NW1_army_modifier
+				duration = 9125
+			}
+			capital_scope = {
+				region = {
+					add_permanent_claim = ROOT
+				}
+			}
+		}
+	}
+	NYDD_NW1_expand = {
+		icon = mission_colonial
+		position = 2
+		required_missions = {
+			NYDD_NW1_army
+		}
+		trigger = {
+			num_of_cities = 10
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_NW1_expand_modifier
+				duration = 9125
+			}
+			if = {
+				limit = {
+					is_subject = yes
+				}
+				custom_tooltip = NYDD_NW1_overlord
+				overlord = {
+					define_advisor = {
+						type = colonial_governor
+						skill = 2
+						cost_multiplier = 0.25
+					}
+				}
+			}
+		}
+	}
+	NYDD_NW1_build = {
+		icon = mission_early_game_buildings
+		position = 3
+		required_missions = {
+			NYDD_NW1_expand
+		}
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 10
+				num_of_buildings_in_province = 1
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_NW1_build_modifier
+				duration = 9125
+			}
+			define_advisor = {
+				type = treasurer
+				skill = 2
+				cost_multiplier = 0.25
+			}
+			custom_tooltip = " "
+			if = {
+				limit = {
+					is_subject = yes
+				}
+				custom_tooltip = NYDD_NW1_overlord
+				overlord = {
+					add_years_of_income = 1
+				}
+			}
+		}
+	}
+}
+
+NYDD_NW1_mission_5 = {
+	slot = 5
+	generic = no
+	potential = {
+		NOT = {
+			map_setup = map_setup_random
+		}
+		tag = NW1
+	}
+	has_country_shield = yes
+
+	NYDD_NW1_exploration = {
+		icon = mississippi_company
+		position = 1
+		required_missions = {
+		}
+		trigger = {
+			num_of_conquistadors = 1
+			full_idea_group = expansion_ideas
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_NW1_exploration_modifier
+				duration = 9125
+			}
+			colonial_louisiana = {
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+	NYDD_NW1_exploration2 = {
+		icon = trade_with_the_natives
+		position = 2
+		required_missions = {
+			NYDD_NW1_exploration
+		}
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 20
+				is_core = ROOT
+				is_city = yes
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_NW1_exploration2_modifier
+				duration = 9125
+			}
+			southeast_america_region = {
+				add_permanent_claim = ROOT
+			}
+			northeast_america_region = {
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+	NYDD_NW1_exploration3 = {
+		icon = mission_asian_trader
+		position = 3
+		required_missions = {
+			NYDD_NW1_exploration2
+		}
+		trigger = {
+			is_in_deficit = no
+			NOT = {
+				num_of_loans = 1
+			}
+			has_adm_advisor = yes
+			has_dip_advisor = yes
+			has_mil_advisor = yes
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_NW1_exploration3_modifier
+				duration = 9125
+			}
+			custom_tooltip = NYDD_NW1_exploration3_tt
+			if = {
+				limit = {
+					is_subject = yes
+				}
+				custom_tooltip = NYDD_NW1_overlord
+				tooltip = {
+					overlord = {
+						add_country_modifier = {
+							name = NYDD_NW1_exploration3_modifier2
+							duration = -1
+						}
+					}
+				}
+			}
+
+		}
+	}
+	NYDD_NW1_north_war = {
+		icon = mission_rb_the_thirteen_colonies
+		position = 4
+		required_missions = {
+			NYDD_NW1_exploration3
+		}
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 20
+				is_core = ROOT
+				is_city = yes
+				OR = {
+					region = northeast_america_region
+					region = southeast_america_region
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				region = northeast_america_region
+				region = southeast_america_region
+			}
+			NOT = {
+				owned_by = ROOT
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_NW1_north_war_modifier
+				duration = -1
+			}
+			north_america_superregion = {
+				add_permanent_claim = ROOT
+			}
+			if = {
+				limit = {
+					is_subject = yes
+				}
+				custom_tooltip = NYDD_NW1_overlord
+				tooltip = {
+					overlord = {
+						add_country_modifier = {
+							name = NYDD_NW1_north_war_modifier2
+							duration = -1
+						}
+					}
+				}
+			}
+		}
+	}
+}

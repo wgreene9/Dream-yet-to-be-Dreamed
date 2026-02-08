@@ -1,0 +1,843 @@
+
+DD_LOM_is_holyp_prov = {
+	custom_trigger_tooltip = {
+		tooltip = DD_LOM_is_holyp_prov_ttt
+		OR = {
+			has_province_modifier = DD_LOM_holy_pai_modifier_uncor
+			has_province_modifier = DD_LOM_holy_pai_modifier_happy
+			has_province_modifier = DD_LOM_holy_pai_modifier_netur
+		}
+	}
+}
+DD_LOM_is_empirep_prov = {
+	custom_trigger_tooltip = {
+		tooltip = DD_LOM_is_empirep_prov_ttt
+		OR = {
+			has_province_modifier = DD_LOM_empire_pai_modifier_uncor
+			has_province_modifier = DD_LOM_empire_pai_modifier_happy
+			has_province_modifier = DD_LOM_empire_pai_modifier_netur
+		}
+	}
+}
+DD_LOM_is_republicp_prov = {
+	custom_trigger_tooltip = {
+		tooltip = DD_LOM_is_republicp_prov_ttt
+		OR = {
+			has_province_modifier = DD_LOM_republic_pai_modifier_uncor
+			has_province_modifier = DD_LOM_republic_pai_modifier_happy
+			has_province_modifier = DD_LOM_republic_pai_modifier_netur
+		}
+	}
+}
+DD_need_favor_subject_trigger = {
+	OR = {
+		is_subject_of_type = DD_german_ally_subject
+		is_subject_of_type = DD_german_fed_subject
+		is_subject_of_type = DD_FRA_ally_subject
+		is_subject_of_type = appanage
+		is_subject_of_type = DD_tribal_subject
+		is_subject_of_type = private_enterprise
+		is_subject_of_type = self_governing_colony
+	}
+}
+DD_culture_target_and_prov = {
+	 OR = {
+		DD_culture_target_and_prov_every = { culture = pommeranian }
+		DD_culture_target_and_prov_every = { culture = austrian }
+		DD_culture_target_and_prov_every = { culture = bavarian }
+		DD_culture_target_and_prov_every = { culture = swiss }
+		DD_culture_target_and_prov_every = { culture = swabian }
+		DD_culture_target_and_prov_every = { culture = franconian }
+		DD_culture_target_and_prov_every = { culture = saxon }
+		DD_culture_target_and_prov_every = { culture = hessian }
+		DD_culture_target_and_prov_every = { culture = hannoverian }
+		DD_culture_target_and_prov_every = { culture = lower_saxon }
+		DD_culture_target_and_prov_every = { culture = prussian }
+		DD_culture_target_and_prov_every = { culture = romania_germanic }
+	 }
+}
+DD_culture_target_and_prov_every = {
+	AND = {
+		culture = $culture$
+		owner = {
+			OR = {
+				has_country_flag = GER_integrating_$culture$
+				AND = {
+					is_subject = yes
+					overlord = {
+						has_country_flag = GER_integrating_$culture$
+					}
+				}
+			}
+		}
+	}
+}
+DD_germaen_war_or_northfed_exist = {
+	NOT = {
+		has_global_flag = DD_german_war_start_flag
+	}
+	NOT = {
+		has_global_flag = DD_german_war_wait_flag
+	}
+	NOT = {
+		has_global_flag = DD_german_war_end_flag
+	}
+	NOT = {
+		has_global_flag = DD_north_fed_dismatle_flag
+	}
+}
+
+DD_is_north_german_culture = {
+	OR = {
+		culture = markish_germanic
+		culture = saxon
+		culture = lower_saxon
+		culture = pommeranian
+		culture = friso_saxon_germanic
+		culture = mecklenburgisch_germanic
+		culture = hessian
+		culture = hessisc_germanic
+		culture = hannoverian
+		culture = Sorben_germanic
+	}
+}
+
+DD_has_papal_modifier = {
+	custom_trigger_tooltip = {
+		tooltip = DD_has_papal_modifier_ttt
+		AND = {
+			has_country_modifier = papal_sanction_for_church_taxes
+			has_country_modifier = papal_blessing
+			has_country_modifier = papal_indulgence
+			has_country_modifier = usury_forgiven
+			has_country_modifier = papal_sanction_for_holy_war
+			has_country_modifier = papal_legate
+		}
+	}
+}
+DD_BRA_trigger = {
+	OR = {
+		if = {
+			limit = {
+				area = tirol_area
+			}
+			province_id = 110
+		}
+		else = {
+			hidden_trigger = {
+				always = no
+			}
+		}
+		country_or_non_sovereign_subject_holds = ROOT
+		owner = {
+			if = {
+				limit = {
+					NOT = {
+						tag = BOH
+					}
+				}
+				culture_group = germanic
+			}
+			is_subject = no
+			custom_trigger_tooltip = {
+				tooltip = IS_NOT_PART_OF_HRE
+				is_part_of_hre = no
+			}
+			is_at_war = no
+			NOT = {
+				tag = SWA
+			}
+			custom_trigger_tooltip = {
+				tooltip = DD_BRA_trigger_ttt2
+				has_opinion = {
+					who = ROOT
+					value = 0
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = DD_BRA_trigger_ttt
+				OR = {
+					has_opinion = {
+						who = ROOT
+						value = 100
+					}
+					has_opinion_modifier = {
+						who = ROOT
+						value = 50
+						modifier = improved_relation
+					}
+				}
+			}
+		}
+
+	}
+}
+DD_GER_can_integrate_culture = {
+	NOT = { has_country_flag = GER_integrated_$culture$ }
+	NOT = { has_country_flag = GER_integrating_$culture$ }
+	# if = {
+	# 	limit = {
+	# 		NOT = {
+	# 			has_government_attribute = NYDD_BRA_kaiser_union_reform_tt
+	# 		}
+	# 	}
+	# 	num_of_provinces_owned_or_owned_by_subjects_with = {
+	# 		value = 1
+	# 		culture = $culture$
+	# 	}
+	# }
+	# any_owned_province = {
+	# 	culture = $culture$
+	# }
+	#NOT = { primary_culture = $culture$ }
+}
+
+DD_GER_can_integrate_a_culture = {
+	OR = {
+		DD_GER_can_integrate_culture = { culture = pommeranian }
+		DD_GER_can_integrate_culture = { culture = austrian }
+		DD_GER_can_integrate_culture = { culture = bavarian }
+		DD_GER_can_integrate_culture = { culture = swiss }
+		DD_GER_can_integrate_culture = { culture = swabian }
+		DD_GER_can_integrate_culture = { culture = franconian }
+		DD_GER_can_integrate_culture = { culture = saxon }
+		DD_GER_can_integrate_culture = { culture = hessian }
+		DD_GER_can_integrate_culture = { culture = hannoverian }
+		DD_GER_can_integrate_culture = { culture = lower_saxon }
+		AND = {
+			DD_GER_can_integrate_culture = { culture = prussian }
+			has_global_flag = DD_prussian_appear_flag
+		}
+		AND = {
+			DD_GER_can_integrate_culture = {
+				culture = polish
+			}
+			has_government_attribute = NYDD_BRA_kaiser_union_reform_tt
+			has_country_flag = DD_GER_allow_integrate_polish
+			owns_all_provinces = {
+				continent = europe
+				OR = {
+					culture = polish
+					culture = vistulan_WS
+					culture = poznan_WS
+					culture = mazowsze_WS
+				}
+			}
+		}
+		AND = {
+			DD_GER_can_integrate_culture = {
+				culture = hungarian
+			}
+			has_government_attribute = NYDD_BRA_kaiser_union_reform_tt
+			has_country_flag = DD_GER_allow_integrate_hungarian
+			owns_all_provinces = {
+				continent = europe
+				OR = {
+					culture = slovak
+					culture = hungarian
+				}
+			}
+		}
+		AND = {
+			DD_GER_can_integrate_culture = {
+				culture = romania_germanic
+			}
+			has_government_attribute = NYDD_BRA_kaiser_union_reform_tt
+			has_country_flag = DD_GER_allow_integrate_romania_germanic
+			owns_all_provinces = {
+				continent = europe
+				OR = {
+					culture = transylvanian
+					culture = wallachia
+					culture = moldavian
+					culture = romanian
+					culture = szekelys
+				}
+			}
+		}
+		AND = {
+			DD_GER_can_integrate_culture = {
+				culture = west_saxons
+			}
+			has_government_attribute = NYDD_BRA_kaiser_union_reform_tt
+			has_country_flag = DD_GER_allow_integrate_west_saxons
+			owns_all_provinces = {
+				continent = europe
+				OR = {
+					culture_group = british
+					culture = anglois
+				}
+			}
+		}
+		AND = {
+			DD_GER_can_integrate_culture = {
+				culture = frankish_germanic
+			}
+			has_government_attribute = NYDD_BRA_kaiser_union_reform_tt
+			has_country_flag = DD_GER_allow_integrate_frankish_germanic
+			owns_all_provinces = {
+				continent = europe
+				OR = {
+					culture_group = french
+				}
+				NOT = {
+					culture = anglois
+				}
+				NOT = {
+					culture = wallonian
+				}
+			}
+		}
+		AND = {
+			DD_GER_can_integrate_culture = {
+				culture = netherland_germanic
+			}
+			has_government_attribute = NYDD_BRA_kaiser_union_reform_tt
+			has_country_flag = DD_GER_allow_integrate_netherland_germanic
+			owns_all_provinces = {
+				continent = europe
+				OR = {
+					culture = dutch
+					culture = frisian
+					culture = flemish
+					culture = friso_saxon_germanic
+					culture = wallonian
+				}
+			}
+		}
+		AND = {
+			DD_GER_can_integrate_culture = {
+				culture = Nordseedeutsch_germanic
+			}
+			has_government_attribute = NYDD_BRA_kaiser_union_reform_tt
+			has_country_flag = DD_GER_allow_integrate_Nordseedeutsch_germanic
+			owns_all_provinces = {
+				continent = europe
+				OR = {
+					culture = danish
+					culture = swedish
+					culture = icelandic
+					culture = norwegian
+					culture = Danemark_germanic
+					culture = Norwegen_germanic
+					culture = Schweden_germanic
+					culture = Eisland_germanic
+					culture = goltland_sca
+				}
+			}
+		}
+		AND = {
+			DD_GER_can_integrate_culture = {
+				culture = danish
+			}
+			has_government_attribute = NYDD_BRA_kaiser_union_reform_tt
+			has_country_flag = DD_GER_allow_integrate_danish
+			owns_all_provinces = {
+				continent = europe
+				culture = danish
+			}
+		}
+		AND = {
+			DD_GER_can_integrate_culture = {
+				culture = norwegian
+			}
+			has_government_attribute = NYDD_BRA_kaiser_union_reform_tt
+			has_country_flag = DD_GER_allow_integrate_norwegian
+			owns_all_provinces = {
+				continent = europe
+				culture = norwegian
+			}
+		}
+		AND = {
+			DD_GER_can_integrate_culture = {
+				culture = swedish
+			}
+			has_government_attribute = NYDD_BRA_kaiser_union_reform_tt
+			has_country_flag = DD_GER_allow_integrate_swedish
+			owns_all_provinces = {
+				continent = europe
+				culture = swedish
+			}
+		}
+	}
+}
+
+DD_GER_integrating_a_culture = {
+	OR = {
+		has_country_flag = GER_integrating_pommeranian
+		has_country_flag = GER_integrating_austrian
+		has_country_flag = GER_integrating_bavarian
+		has_country_flag = GER_integrating_swiss
+		has_country_flag = GER_integrating_swabian
+		has_country_flag = GER_integrating_franconian
+		has_country_flag = GER_integrating_saxon
+		has_country_flag = GER_integrating_hessian
+		has_country_flag = GER_integrating_hannoverian
+		has_country_flag = GER_integrating_lower_saxon
+		has_country_flag = GER_integrating_prussian
+		has_country_flag = GER_integrating_polish
+		has_country_flag = GER_integrating_hungarian
+		has_country_flag = GER_integrating_romania_germanic
+		has_country_flag = GER_integrating_west_saxons
+		has_country_flag = GER_integrating_frankish_germanic
+		has_country_flag = GER_integrating_netherland_germanic
+		has_country_flag = GER_integrating_Nordseedeutsch_germanic
+		has_country_flag = GER_integrating_danish
+		has_country_flag = GER_integrating_norwegian
+		has_country_flag = GER_integrating_swedish
+	}
+}
+
+DD_GER_integrated_all_cultures = {
+	has_country_flag = GER_integrated_pommeranian
+	has_country_flag = GER_integrated_austrian
+	has_country_flag = GER_integrated_bavarian
+	has_country_flag = GER_integrated_swiss
+	has_country_flag = GER_integrated_swabian
+	has_country_flag = GER_integrated_franconian
+	has_country_flag = GER_integrated_saxon
+	has_country_flag = GER_integrated_hessian
+	has_country_flag = GER_integrated_hannoverian
+	has_country_flag = GER_integrated_lower_saxon
+}
+is_north_italy_prov = {
+	OR = {
+		area = tuscany_area
+		area = venetia_area
+		area = lombardy_area
+		area = po_valley_area
+		area = liguria_area
+		area = piedmont_area
+		area = emilia_romagna_area
+	}
+}
+is_south_italy_prov = {
+	OR = {
+		area = naples_area
+		area = sicily_area
+		area = western_sicily_area
+		area = calabria_area
+		area = apulia_area
+	}
+}
+has_dismantle_hre = {
+	custom_trigger_tooltip = {
+		tooltip = has_dismantle_hre_ttt
+		NOT = {
+			hre_size = 1
+		}
+	}
+}
+is_north_ger_fed_member = {
+	custom_trigger_tooltip = {
+		tooltip = is_north_ger_fed_member_ttt
+		OR = {
+			tag = event_target:north_fed_leader
+			is_subject_of =event_target:north_fed_leader
+		}
+	}
+}
+check_german_nervous = {
+	1 = {
+		check_variable = {
+			german_nervous_var = $amount$
+		}
+	}
+}
+DD_is_rival_or_enemy = {
+	OR = {
+		is_rival = $tag$
+		$tag$ = {
+			is_rival = ROOT
+		}
+		is_enemy = ROOT
+		$tag$ = {
+			is_enemy = ROOT
+		}
+	}
+}
+
+#爱尔兰省份组
+is_ireland_province_group = {
+	custom_trigger_tooltip = {
+		tooltip = is_ireland_province_group_ttt
+		OR = {
+			area = munster_area
+			area = connacht_area
+			area = leinster_area
+			area = ulster_area
+		}
+	}
+}
+ARA_ASU_holds = {
+	if = {
+		limit = {
+			ROOT = {
+				has_country_flag = DD_ARA.3.a_1_ex_decision_flag
+			}
+		}
+		OR = {
+			owned_by = ASU
+			country_or_non_sovereign_subject_holds = ROOT
+		}
+	}
+	else = {
+		country_or_non_sovereign_subject_holds = ROOT
+	}
+}
+controlled_by_ROOT_or_ally_or_subject = {
+	custom_trigger_tooltip = {
+		tooltip = controlled_by_ROOT_or_ally_or_subject_ttt
+		controller = {
+			OR = {
+				tag = ROOT
+				alliance_with = ROOT
+				is_subject_of = ROOT
+			}
+		}
+	}
+}
+DD_is_institution_origin = {
+	OR = {
+		is_institution_origin = renaissance
+		is_institution_origin = new_world_i
+		is_institution_origin = printing_press
+		is_institution_origin = global_trade
+		is_institution_origin = industrialization
+		is_institution_origin = enlightenment
+	}
+}
+DD_is_empty_or_country_or_non_sovereign_subject_holds = {
+	custom_trigger_tooltip = {
+		tooltip = DD_is_empty_or_country_or_non_sovereign_subject_holds_ttt
+		OR = {
+			country_or_non_sovereign_subject_holds = ROOT
+			is_empty = yes
+		}
+	}
+}
+
+DD_is_two_river_prov = {
+	OR = {
+		area = iraq_arabi_area
+		area = basra_area
+		area = al_jazira_area
+		area = khuzestan_area
+	}
+}
+DD_is_syria_prov = {
+	OR = {
+		area = trans_jordan_area
+		area = palestine_area
+		area = syria_area
+		area = aleppo_area
+		area = syrian_desert_area
+	}
+}
+
+DD_ADU_has_active_adm_center = {
+	OR = {
+		AND = {
+			region = france_region
+			183 = {
+				has_active_triggered_province_modifier = DD_ADU_adm_center
+			}
+		}
+		AND = {
+			region = italy_region
+			118 = {
+				has_active_triggered_province_modifier = DD_ADU_adm_center
+			}
+		}
+		AND = {
+			region = maghreb_region
+			341 = {
+				has_active_triggered_province_modifier = DD_ADU_adm_center
+			}
+		}
+		AND = {
+			region = egypt_region
+			361 = {
+				has_active_triggered_province_modifier = DD_ADU_adm_center
+			}
+		}
+		AND = {
+			region = anatolia_region
+			326 = {
+				has_active_triggered_province_modifier = DD_ADU_adm_center
+			}
+		}
+		AND = {
+			region = balkan_region
+			148 = {
+				has_active_triggered_province_modifier = DD_ADU_adm_center
+			}
+		}
+		AND = {
+			region = persia_region
+			416 = {
+				has_active_triggered_province_modifier = DD_ADU_adm_center
+			}
+		}
+		AND = {
+			region = arabia_region
+			385 = {
+				has_active_triggered_province_modifier = DD_ADU_adm_center
+			}
+		}
+	}
+}
+DD_ADU_S_for_mecca = {
+	if = {
+		limit = {
+			ROOT = {
+				has_country_flag = DD_ADU_42a
+			}
+		}
+		NOT = {
+			OR = {
+				area = medina_area
+				area = mecca_area
+			}
+		}
+	}
+}
+DD_ADU_S_for_yemen = {
+	if = {
+		limit = {
+			ROOT = {
+				has_country_flag = DD_ADU_43a
+			}
+		}
+		NOT = {
+			OR = {
+				area = asir_area
+				area = tihama_al_yemen_area
+				area = upper_yemen_area
+				area = yemen_area
+				area = hadramut_area
+			}
+		}
+	}
+}
+
+
+#不参加正常选举
+DD_not_normal_election = {
+	custom_trigger_tooltip = {
+		tooltip = DD_not_normal_election_tt
+		NOT = {
+			OR = {
+				has_ruler_flag = DD_not_election_flag
+				has_government_attribute = has_unique_election
+			}
+		}
+	}
+}
+new_world_prov = {
+	OR = {
+		continent = new_world
+		continent = north_america
+		continent = south_america
+		continent = oceania
+	}
+}
+DD_is_new_world_native = {
+	OR = {
+		technology_group = north_american
+		technology_group = south_american
+		technology_group = mesoamerican
+		technology_group = andean
+	}
+}
+#和宗教有关的顾问
+DD_adm_religion_adivor = {
+	OR = {
+		theologian = $skill$
+		inquisitor = $skill$
+	}
+}
+
+NYDD_be_insulted_trigger = {
+	custom_trigger_tooltip = {
+		tooltip = has_been_insulted_by_root
+		OR = {
+			has_opinion_modifier = {
+				who = ROOT
+				modifier = insulted
+			}
+			has_opinion_modifier = {
+				who = ROOT
+				modifier = scornfully_insulted
+			}
+		}
+	}
+}
+is_freekingdom_trigger = {
+	is_emperor = no
+	is_part_of_hre = yes
+	OR = {
+		capital_scope = { region = france_region }
+		AND = {
+			culture_group = french
+			any_owned_province = {
+				region = france_region
+			}
+		}
+	}
+}
+will_leave_for_free_kingdom_trigger = {
+	NOT = {
+		OR = {
+			has_country_flag = reined_in_for_shadow_kingdom
+			emperor = {
+				alliance_with = PREV
+			}
+			has_opinion = {
+				who = emperor
+				value = 150
+			}
+			is_subject_of = emperor
+			has_reform = free_city
+		}
+	}
+}
+
+
+has_adm_advisor_4 = {
+	custom_trigger_tooltip = {
+		tooltip = has_adm_advisor_4_tooltip
+		OR = {
+			treasurer = 4
+			philosopher = 4
+			artist = 4
+			theologian = 4
+			master_of_mint = 4
+			inquisitor = 4
+			natural_scientist = 4
+		}
+	}
+}
+has_adm_advisor_5 = {
+	custom_trigger_tooltip = {
+		tooltip = has_adm_advisor_5_tooltip
+		OR = {
+			treasurer = 5
+			philosopher = 5
+			artist = 5
+			theologian = 5
+			master_of_mint = 5
+			inquisitor = 5
+			natural_scientist = 5
+		}
+	}
+}
+has_dip_advisor_4 = {
+	custom_trigger_tooltip = {
+		tooltip = has_dip_advisor_4_tooltip
+		OR = {
+			statesman = 4
+			diplomat = 4
+			naval_reformer = 4
+			trader = 4
+			colonial_governor = 4
+			navigator = 4
+			spymaster = 4
+		}
+	}
+}
+has_dip_advisor_5 = {
+	custom_trigger_tooltip = {
+		tooltip = has_dip_advisor_5_tooltip
+		OR = {
+			statesman = 5
+			diplomat = 5
+			naval_reformer = 5
+			trader = 5
+			colonial_governor = 5
+			navigator = 5
+			spymaster = 5
+
+		}
+	}
+}
+has_mil_advisor_4 = {
+	custom_trigger_tooltip = {
+		tooltip = has_mil_advisor_4_tooltip
+		OR = {
+			army_organiser = 4
+			army_reformer = 4
+			commandant = 4
+			grand_captain = 4
+			recruitmaster = 4
+			fortification_expert = 4
+			quartermaster = 4
+
+		}
+	}
+}
+has_mil_advisor_5 = {
+	custom_trigger_tooltip = {
+		tooltip = has_mil_advisor_5_tooltip
+		OR = {
+			army_organiser = 5
+			army_reformer = 5
+			commandant = 5
+			grand_captain = 5
+			recruitmaster = 5
+			fortification_expert = 5
+			quartermaster = 5
+
+		}
+	}
+}
+
+#有任意2级贸易公司投资
+DD_has_any_l2_trade_company_building = {
+	custom_trigger_tooltip = {
+		tooltip = NYDD_has_any_l2_trade_company_building_ttt
+		OR = {
+
+			has_trade_company_investment_in_area = {
+				investment = permanent_quarters
+				investor = ROOT
+			}
+			has_trade_company_investment_in_area = {
+				investment = officers_mess
+				investor = ROOT
+			}
+			has_trade_company_investment_in_area = {
+				investment = company_depot
+				investor = ROOT
+			}
+			has_trade_company_investment_in_area = {
+				investment = admiralty
+				investor = ROOT
+			}
+			has_trade_company_investment_in_area = {
+				investment = brokers_exchange
+				investor = ROOT
+			}
+			has_trade_company_investment_in_area = {
+				investment = property_appraiser
+				investor = ROOT
+			}
+			has_trade_company_investment_in_area = {
+				investment = district
+				investor = ROOT
+			}
+			has_trade_company_investment_in_area = {
+				investment = townships
+				investor = ROOT
+			}
+			has_trade_company_investment_in_area = {
+				investment = military_administration
+				investor = ROOT
+			}
+			has_trade_company_investment_in_area = {
+				investment = governor_general_mansion
+				investor = ROOT
+			}
+		}
+	}
+}

@@ -1,0 +1,2266 @@
+namespace = DD_BOH
+
+#1 危如累卵
+country_event = {
+	id = DD_BOH.1
+	title = DD_BOH_1_t
+	desc = DD_BOH_1_d
+	picture = DEATH_OF_HEIR_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		OR = {
+			is_part_of_hre = yes
+			religion_group = christian
+		}
+	}
+	after = {
+		set_country_flag = DD_BOH_branch_1_flag_selected
+		swap_non_generic_missions = yes
+		country_event = {
+			id = DD_BOH.17
+			days = 60
+			random = 30
+		}
+	}
+
+	option = {
+		name = DD_BOH_1a
+		ai_chance = {
+			factor = 3
+		}
+		custom_tooltip = DD_BOH_1a_tt
+		DD_BOH_1a = yes
+		change_government = monarchy
+		add_government_reform = bohemian_elective_kingdom_reform
+		capital_scope = {
+			pretender_rebels = 2
+		}
+		custom_tooltip = " "
+		set_country_flag = DD_BOH_local_path_flag
+		clr_country_flag = DD_BOH_LUX_path_flag
+		clr_country_flag = DD_BOH_holy_path_flag
+	}
+	option = {
+		name = DD_BOH_1b
+		ai_chance = {
+			factor = 3
+		}
+		custom_tooltip = DD_BOH_1b_tt
+		DD_BOH_1b = yes
+		change_government = monarchy
+		add_government_reform = NYDD_BOH_LUX_dy_reform
+		hidden_effect = {
+			SLO = {
+				grant_independence = yes
+				clr_ruler_flag = DD_start_ruler
+			}
+			country_event = {
+				id = DD_BOH.22
+				days = 90
+				random = 30
+			}
+			set_global_flag = DD_BOH_LUX_path_flag_global
+		}
+		capital_scope = {
+			pretender_rebels = 2
+		}
+		custom_tooltip = " "
+		create_subject = {
+			subject_type = personal_union
+			subject = SLO
+		}
+		custom_tooltip = " "
+		clr_country_flag = DD_BOH_local_path_flag
+		set_country_flag = DD_BOH_LUX_path_flag
+		clr_country_flag = DD_BOH_holy_path_flag
+
+		custom_tooltip = " "
+		HUN = {
+			country_event = {
+				id = DD_BOH.2
+				days = 20
+			}
+		}
+		hidden_effect = {
+			swap_free_idea_group = yes
+		}
+	}
+	option = {
+		name = DD_BOH_1c
+		ai_chance = {
+			factor = 4
+		}
+		custom_tooltip = DD_BOH_1c_tt
+		change_government = theocracy
+		add_government_reform = NYDD_BOH_bishopric_reform
+		DD_BOH_1c = yes
+		capital_scope = {
+			pretender_rebels = 2
+		}
+		custom_tooltip = " "
+		clr_country_flag = DD_BOH_local_path_flag
+		clr_country_flag = DD_BOH_LUX_path_flag
+		set_country_flag = DD_BOH_holy_path_flag
+		hidden_effect = {
+			add_ruler_personality = DD_BOH_rangna_personality_1
+			set_ruler_flag = DD_BOH_rangna_ruler
+			set_country_flag = DD_BOH_rangna_ruler_alive
+			SOR = {
+				set_ruler_flag = DD_SOR_jieshika_flag
+			}
+			swap_free_idea_group = yes
+			country_event = {
+				id = DD_BOH.26
+				days = 180
+				random = 365
+			}
+		}
+	}
+
+}
+#2 尼特拉继承了波西米亚！
+country_event = {
+	id = DD_BOH.2
+	title = DD_BOH_2_t
+	desc = DD_BOH_2_d
+	picture = DEATH_OF_HEIR_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_BOH_2a
+		ai_chance = {
+			factor = 8
+			modifier = {
+				factor = 0.5
+				alliance_with = BOH
+			}
+			modifier = {
+				factor = 2
+				army_size = BOH
+			}
+		}
+		custom_tooltip = DD_BOH_2a_tt
+		BOH = {
+			country_event = {
+				id = DD_BOH.3
+				days = 3
+			}
+		}
+	}
+	option = {
+		name = DD_BOH_2b
+		ai_chance = {
+			factor = 2
+		}
+		trigger = {
+			ai = no
+		}
+		BOH = {
+			set_country_flag = DD_BOH_SLO_event_end_flag
+		}
+		add_casus_belli = {
+			type = cb_restore_personal_union
+			target = BOH
+			months = 240
+		}
+	}
+}
+#3 匈牙利要求补偿
+country_event = {
+	id = DD_BOH.3
+	title = DD_BOH_3_t
+	desc = DD_BOH_3_d
+	picture = DIPLOMACY_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_BOH_3a
+		trigger = {
+			overlord_of = SLO
+		}
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 2
+				OR = {
+					alliance_with = HUN
+					has_opinion = {
+						who = HUN
+						value = 100
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				NOT = {
+					army_size = HUN
+				}
+			}
+		}
+		SLO = {
+			grant_independence = yes
+		}
+		HUN = {
+			create_subject = {
+				subject_type = personal_union
+				subject = SLO
+			}
+			set_country_flag = DD_BOH_give_up_SLO_flag
+		}
+	}
+	option = {
+		name = DD_BOH_3b
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 5
+				army_size = HUN
+			}
+		}
+		custom_tooltip = DD_BOH_4b_tt
+		HUN = {
+			add_casus_belli = {
+				type = cb_restore_personal_union
+				target = BOH
+				months = 240
+			}
+			set_country_flag = DD_BOH_hold_SLO_flag
+		}
+	}
+	after = {
+		set_country_flag = DD_BOH_SLO_event_end_flag
+		HUN = {
+			country_event = {
+				id = DD_BOH.4
+				days = 1
+			}
+		}
+	}
+}
+#4 波西米亚的回复
+country_event = {
+	id = DD_BOH.4
+	title = DD_BOH_4_t
+	desc = {
+		trigger = {
+			has_country_flag = DD_BOH_give_up_SLO_flag
+		}
+		desc = DD_BOH_4_d2
+	}
+	desc = DD_BOH_4_d
+	picture = DIPLOMACY_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_BOH_4a
+		trigger = {
+			has_country_flag = DD_BOH_give_up_SLO_flag
+		}
+		tooltip = {
+			create_subject = {
+				subject_type = personal_union
+				subject = SLO
+			}
+		}
+	}
+	option = {
+		name = DD_BOH_4b
+		trigger = {
+			has_country_flag = DD_BOH_hold_SLO_flag
+		}
+		custom_tooltip = DD_BOH_4b_tt
+		tooltip = {
+			add_casus_belli = {
+				type = cb_restore_personal_union
+				target = BOH
+				months = 240
+			}
+		}
+	}
+}
+#5 漫漫余生
+country_event = {
+	id = DD_BOH.5
+	title = DD_BOH_5_t
+	desc = DD_BOH_5_d
+	picture = ICONS_IN_CHURCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_5a
+		DD_BOH_6a = yes
+		if = {
+			limit = {
+				SOR = {
+					has_ruler_flag = DD_start_ruler
+				}
+			}
+			SOR = {
+				kill_ruler = yes
+			}
+		}
+		create_subject = {
+			subject_type = incorporated_vassal
+			subject = SOR
+			keep_liberty_desire = yes
+		}
+	}
+}
+#6 归乡之旅
+country_event = {
+	id = DD_BOH.6
+	title = DD_BOH_6_t
+	desc = DD_BOH_6_d
+	picture = CITY_DEVELOPMENT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_6a
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+		add_splendor = 100
+	}
+}
+#7 理想与幸福
+country_event = {
+	id = DD_BOH.7
+	title = DD_BOH_7_t
+	desc = DD_BOH_7_d
+	picture = BIG_BOOK_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_7a
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+	}
+}
+#8 整合王冠领地
+country_event = {
+	id = DD_BOH.8
+	title = DD_BOH_8_t
+	desc = DD_BOH_8_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_8a1
+		highlight = yes
+		trigger = {
+			overlord_of = HUN
+			HUN = {
+				NOT = {
+					liberty_desire = 10
+				}
+				has_opinion = {
+					who = ROOT
+					value = 0
+				}
+			}
+		}
+		inherit = HUN
+	}
+	option = {
+		name = DD_BOH_8a
+		trigger = {
+			overlord_of = HUN
+		}
+		create_subject = {
+			subject_type = integrated_personal_union
+			subject = HUN
+		}
+	}
+	option = {
+		name = DD_BOH_8b
+		trigger = {
+			overlord_of = HUN
+			overlord_of = SLO
+		}
+		HUN = {
+			inherit = SLO
+		}
+		create_subject = {
+			subject_type = integrated_personal_union
+			subject = HUN
+		}
+	}
+	option = {
+		name = DD_BOH_8c
+		trigger = {
+			overlord_of = HUN
+		}
+		custom_tooltip = DD_BOH_8c_tt
+		hidden_effect = {
+			create_subject = {
+				subject_type = theodoro_personal_union
+				subject = HUN
+			}
+		}
+	}
+	option = {
+		name = DD_BOH_8d
+		trigger = {
+			NOT = {
+				overlord_of = HUN
+			}
+		}
+		slovakia_area = {
+			limit = {
+				owned_by = ROOT
+			}
+			add_local_autonomy = -50
+			add_nationalism = -10
+			add_province_modifier = {
+				name = DD_BOH_8d_modifier
+				duration = 9125
+			}
+		}
+		transdanubia_area = {
+			limit = {
+				owned_by = ROOT
+			}
+			add_local_autonomy = -50
+			add_nationalism = -10
+			add_province_modifier = {
+				name = DD_BOH_8d_modifier
+				duration = 9125
+			}
+		}
+		alfold_area = {
+			limit = {
+				owned_by = ROOT
+			}
+			add_local_autonomy = -50
+			add_nationalism = -10
+			add_province_modifier = {
+				name = DD_BOH_8d_modifier
+				duration = 9125
+			}
+		}
+	}
+	option = {
+		name = DD_BOH_8e
+		trigger = {
+			NOT = {
+				overlord_of = HUN
+			}
+			NOT = {
+				exists = HUN
+			}
+		}
+		hidden_effect = {
+			every_province = {
+				limit = {
+					OR = {
+						area = alfold_area
+						area = transdanubia_area
+					}
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				cede_province = ROOT
+				add_core = HUN
+			}
+			release = HUN
+			HUN = {
+				NYDD_country_start_effect = yes
+				change_religion = ROOT
+			}
+		}
+		tooltip = {
+			release = HUN
+		}
+		create_subject = {
+			subject_type = personal_union
+			subject = HUN
+		}
+		HUN = {
+			add_historical_friend = ROOT
+		}
+	}
+}
+#9 物归原主
+country_event = {
+	id = DD_BOH.9
+	title = DD_BOH_9_t
+	desc = DD_BOH_9_d
+	picture = REVOLT_HUNGARIAN_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_9a
+		set_country_flag = DD_BOH_9a
+		dip_power_cost = 100
+		custom_tooltip = " "
+		custom_tooltip = DD_BOH_9a_tt
+		tooltip = {
+			anti_tax_rebels = 1
+			change_culture = pannonia_WS
+			add_devastation = 50
+		}
+		hidden_effect = {
+			every_province = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					culture = hungarian
+				}
+				random = {
+					chance = 75
+					anti_tax_rebels = 1
+				}
+				change_culture = pannonia_WS
+				add_devastation = 50
+			}
+		}
+		custom_tooltip = " "
+		custom_tooltip = DD_BOH_9a_tt2
+	}
+	option = {
+		name = DD_BOH_9b
+		add_accepted_culture_or_dip_power = {
+			culture = hungarian
+			free = yes
+		}
+		custom_tooltip = " "
+		custom_tooltip = DD_BOH_9a_tt
+		tooltip = {
+			add_nationalism = -10
+		}
+		hidden_effect = {
+			every_province = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					culture = hungarian
+				}
+				add_nationalism = -10
+			}
+		}
+	}
+}
+#10 西里西亚管理
+country_event = {
+	id = DD_BOH.10
+	title = DD_BOH_10_t
+	desc = DD_BOH_10_d
+	picture = HUSSITE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_10a
+		highlight = yes
+		trigger = {
+			hidden_trigger = {
+				has_country_flag = DD_BOH_holy_path_flag
+				overlord_of = SOR
+				NOT = {
+					exists = SIL
+				}
+			}
+		}
+		silesia_area = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			cede_province = SOR
+			add_core = ROOT
+			add_core = SOR
+		}
+		lusatia_area = {
+			limit = {
+				owned_by = SOR
+			}
+			cede_province = ROOT
+			add_core = ROOT
+			remove_core = SOR
+		}
+		SOR = {
+			change_tag = SIL
+			swap_free_idea_group = yes
+			change_primary_culture = schlesian
+			add_country_modifier = {
+				name = DD_BOH_10a_modifier
+				duration = 3650
+			}
+		}
+	}
+	option = {
+		name = DD_BOH_10b
+		silesia_area = {
+			add_nationalism = -20
+			add_local_autonomy = -25
+		}
+		silesia_area = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+				NOT = {
+					religion = ROOT
+				}
+			}
+			add_province_modifier = {
+				name = DD_BOH_10b_modifier
+				duration = 9125
+			}
+			owner = {
+				if = {
+					limit = {
+						NOT = {
+							religion = ROOT
+						}
+					}
+					change_religion = ROOT
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_BOH_10c
+		trigger = {
+			NOT = {
+				has_country_flag = DD_BOH_holy_path_flag
+			}
+		}
+		silesia_area = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+				NOT = {
+					religion = ROOT
+				}
+			}
+			add_province_modifier = {
+				name = DD_BOH_10c_modifier
+				duration = 9125
+			}
+
+		}
+		hidden_effect = {
+			random_list = {
+				1 = {
+					set_country_flag = DD_BOH_hussite_happy_flag
+				}
+				1 = {
+					set_country_flag = DD_BOH_hussite_angry_flag
+				}
+			}
+			country_event = {
+				id = DD_BOH.11
+				days = 365
+			}
+		}
+		custom_tooltip = DD_BOH_10c_tt
+	}
+}
+#11 别开生面
+country_event = {
+	id = DD_BOH.11
+	title = DD_BOH_11_t
+	desc = {
+		trigger = {
+			has_country_flag = DD_BOH_hussite_happy_flag
+		}
+		desc = DD_BOH_11_d2
+	}
+	desc = DD_BOH_11_d
+	picture = RELIGION_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_11a
+		if = {
+			limit = {
+				has_country_flag = DD_BOH_hussite_happy_flag
+			}
+			every_province = {
+				limit = {
+					religion = hussite
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				change_religion = ROOT
+				add_nationalism = -5
+			}
+		}
+		else = {
+			random_province = {
+				limit = {
+					religion = hussite
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				anti_tax_rebels = 1
+			}
+			random_province = {
+				limit = {
+					religion = hussite
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				anti_tax_rebels = 1
+			}
+			random_province = {
+				limit = {
+					religion = hussite
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				anti_tax_rebels = 1
+			}
+			random_province = {
+				limit = {
+					religion = hussite
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				anti_tax_rebels = 1
+			}
+			every_province = {
+				limit = {
+					religion = hussite
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				add_nationalism = 5
+			}
+		}
+	}
+}
+#12 政府重组
+country_event = {
+	id = DD_BOH.12
+	title = DD_BOH_12_t
+	desc = DD_BOH_12_d
+	picture = REFORM_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_12a
+		custom_tooltip = DD_BOH_12a_tt
+		set_country_flag = DD_BOH_central_path_flag
+		clr_country_flag = DD_BOH_decentral_path_flag
+		set_country_flag = DD_BOH_branch_2_flag_selected
+		swap_non_generic_missions = yes
+	}
+	option = {
+		name = DD_BOH_12b
+		custom_tooltip = DD_BOH_12b_tt
+		set_country_flag = DD_BOH_decentral_path_flag
+		clr_country_flag = DD_BOH_central_path_flag
+		set_country_flag = DD_BOH_branch_2_flag_selected
+		swap_non_generic_missions = yes
+	}
+}
+#13 卷土重来
+country_event = {
+	id = DD_BOH.13
+	title = DD_BOH_13_t
+	desc = DD_BOH_13_d
+	picture = wihgfx_FEMALE_GENERAL_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_13a
+		if = {
+			limit = {
+				OPL = {
+					is_subject = no
+					exists = yes
+				}
+			}
+			declare_war_with_cb = {
+				casus_belli = cb_heretic
+				who = OPL
+			}
+		}
+		if = {
+			limit = {
+				GLG = {
+					is_subject = no
+					exists = yes
+				}
+			}
+			declare_war_with_cb = {
+				casus_belli = cb_heretic
+				who = GLG
+			}
+		}
+		if = {
+			limit = {
+				SIL = {
+					is_subject = no
+					exists = yes
+				}
+			}
+			declare_war_with_cb = {
+				casus_belli = cb_heretic
+				who = SIL
+			}
+		}
+		custom_tooltip = " "
+		add_ruler_modifier = {
+			name = DD_BOH_13a_modifier
+			duration = 3650
+		}
+	}
+}
+#14 世俗化改革
+country_event = {
+	id = DD_BOH.14
+	title = DD_BOH_14_t
+	desc = DD_BOH_14_d
+	picture = POPE_PREACHING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_14a
+		#custom_tooltip = DD_BOH_14a_tt
+		set_country_flag = DD_BOH_holy_human_path_flag
+		clr_country_flag = DD_BOH_holy_mil_path_flag
+		set_country_flag = DD_BOH_branch_2_flag_selected
+		swap_non_generic_missions = yes
+		custom_tooltip = " "
+		change_government = theocracy
+		add_government_reform = NYDD_BOH_bishopric_reform_theo
+	}
+}
+#15 举国一致
+country_event = {
+	id = DD_BOH.15
+	title = DD_BOH_15_t
+	desc = DD_BOH_15_d
+	picture = RELIGIOUS_WARS_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_15a
+		#custom_tooltip = DD_BOH_30a_tt2
+		set_country_flag = DD_BOH_holy_mil_path_flag
+		clr_country_flag = DD_BOH_holy_human_path_flag
+		set_country_flag = DD_BOH_branch_2_flag_selected
+		swap_non_generic_missions = yes
+		custom_tooltip = " "
+		change_government = theocracy
+		add_government_reform = NYDD_BOH_bishopric_reform_mil
+	}
+}
+#16 莱赫之地
+country_event = {
+	id = DD_BOH.16
+	title = DD_BOH_16_t
+	desc = DD_BOH_16_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_16a
+		trigger = {
+			NOT = {
+				has_country_flag = DD_BOH_local_path_flag
+			}
+		}
+		add_accepted_culture_or_dip_power = {
+			culture = polish
+			free = yes
+		}
+	}
+	option = {
+		name = DD_BOH_16b
+		trigger = {
+			NOT = {
+				has_country_flag = DD_BOH_local_path_flag
+			}
+			NOT = {
+				exists = POL
+			}
+		}
+		hidden_effect = {
+			every_province = {
+				remove_core = POL
+			}
+			mazovia_area = {
+				add_core = POL
+				if = {
+					limit = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					cede_province = ROOT
+					remove_core = ROOT
+				}
+			}
+
+		}
+		release = POL
+		create_subject = {
+			subject_type = personal_union
+			subject = POL
+		}
+		hidden_effect = {
+			POL = {
+				add_liberty_desire = -50
+				change_religion = ROOT
+			}
+		}
+	}
+	option = {
+		name = DD_BOH_16c
+		highlight = yes
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_BOH_is_local_path_tt_event
+				has_country_flag = DD_BOH_local_path_flag
+			}
+		}
+		add_accepted_culture_or_dip_power = {
+			culture = polish
+			free = yes
+		}
+		if = {
+			limit = {
+				has_country_flag = DD_BOH_local_path_flag
+			}
+			custom_tooltip = NYDD_BOH_is_local_path_tt
+			custom_tooltip = DD_BOH_16c_tt
+			hidden_effect = {
+				every_province = {
+					limit = {
+						culture = polish
+					}
+					add_core = ROOT
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_BOH_16d
+		highlight = yes
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_BOH_is_local_path_tt_event
+				has_country_flag = DD_BOH_local_path_flag
+			}
+			NOT = {
+				exists = POL
+			}
+		}
+		hidden_effect = {
+			every_province = {
+				remove_core = POL
+			}
+			mazovia_area = {
+				add_core = POL
+				if = {
+					limit = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					cede_province = ROOT
+					remove_core = ROOT
+				}
+			}
+
+		}
+		release = POL
+		create_subject = {
+			subject_type = integrated_personal_union
+			subject = POL
+		}
+		add_historical_friend = POL
+		POL = {
+			add_historical_friend = ROOT
+		}
+		custom_tooltip = DD_BOH_16d_tt
+		hidden_effect = {
+			POL = {
+				add_liberty_desire = -50
+				change_religion = ROOT
+			}
+			every_province = {
+				limit = {
+					culture = polish
+				}
+				add_core = POL
+			}
+		}
+	}
+}
+#17 车垒
+country_event = {
+	id = DD_BOH.17
+	title = DD_BOH_17_t
+	desc = DD_BOH_17_d
+	picture = HUSSITE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_17a
+		custom_tooltip = DD_BOH_17a_tt
+		set_country_flag = DD_BOH_chelei_allowed_flag
+		if = {
+			limit = {
+				capital_scope = {
+					has_siege = yes
+				}
+			}
+			random_owned_province = {
+				limit = {
+					has_siege = no
+				}
+				DD_BOH_chelei = ROOT
+				DD_BOH_chelei = ROOT
+			}
+		}
+		else = {
+			capital_scope = {
+				DD_BOH_chelei = ROOT
+				DD_BOH_chelei = ROOT
+			}
+		}
+		add_country_modifier = {
+			name = DD_BOH_17a_modifier
+			duration = -1
+			desc = unite_mil_7
+		}
+		hidden_effect = {
+			change_unit_type = eastern
+			change_unit_type = western
+			#刷新兵种
+		}
+	}
+}
+#18 薪火重燃
+country_event = {
+	id = DD_BOH.18
+	title = DD_BOH_18_t
+	desc = DD_BOH_18_d
+	picture = LUTHER_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_18a
+		add_reform_desire = 0.1
+		change_religion = protestant
+		# capital_scope = {
+		# 	change_religion = protestant
+		# 	add_reform_center = protestant
+		# }
+		#新教好像会送一个。
+		custom_tooltip = NYDD_BOH_back_to_live_tt
+		set_country_flag = DD_unlock_hussite_aspect_flag
+		every_owned_province = {
+			limit = {
+				OR = {
+					religion = hussite
+					culture = ROOT
+					culture = czech
+					culture = moravia_WS
+					culture = bohemia_germanic
+				}
+			}
+			change_religion = protestant
+		}
+	}
+}
+#19 他所见之日
+country_event = {
+	id = DD_BOH.19
+	title = DD_BOH_19_t
+	desc = DD_BOH_19_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_19a
+
+	}
+}
+#20 远在小河的对岸
+country_event = {
+	id = DD_BOH.20
+	title = DD_BOH_20_t
+	desc = DD_BOH_20_d
+	picture = BATTLE_VISTULA_LAGOON_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_20a
+		trigger = {
+			overlord_of = POL
+		}
+		west_prussia_area = {
+			limit = {
+				country_or_subject_holds = ROOT
+			}
+			cede_province = POL
+			add_core = POL
+			add_province_modifier = {
+				name = DD_BOH_20a_modifier
+				duration = -1
+			}
+		}
+		east_prussia_area = {
+			limit = {
+				country_or_subject_holds = ROOT
+			}
+			cede_province = POL
+			add_core = POL
+			add_province_modifier = {
+				name = DD_BOH_20a_modifier
+				duration = -1
+			}
+		}
+		POL = {
+			add_accepted_culture_or_dip_power = {
+				culture = prussian_baltic
+				free = yes
+			}
+		}
+	}
+	option = {
+		name = DD_BOH_20b
+		west_prussia_area = {
+			limit = {
+				country_or_subject_holds = ROOT
+			}
+			add_province_modifier = {
+				name = DD_BOH_20b_modifier
+				duration = 7300
+			}
+		}
+		east_prussia_area = {
+			limit = {
+				country_or_subject_holds = ROOT
+			}
+			add_province_modifier = {
+				name = DD_BOH_20b_modifier
+				duration = 7300
+			}
+		}
+		custom_tooltip = DD_BOH_20b_tt
+		hidden_effect = {
+			country_event = {
+				id = DD_BOH.21
+				days = 3650
+				random = 3650
+			}
+		}
+	}
+	option = {
+		name = DD_BOH_20c
+		highlight = yes
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_BOH_is_local_path_tt_event
+				has_country_flag = DD_BOH_local_path_flag
+			}
+		}
+		custom_tooltip = DD_BOH_20c_tt
+		hidden_effect = {
+			country_event = {
+				id = DD_BOH.23
+				days = 3650
+				random = 3650
+			}
+			for = {
+				amount = 5
+				effect = "
+				random_owned_province = {
+					limit = {
+						culture_group = west_slavic
+						base_tax = 2
+					}
+					add_base_tax = -1
+				}
+				"
+			}
+			while = {
+				limit = {
+					OR = {
+						west_prussia_area = {
+							country_or_subject_holds = ROOT
+							NOT = {
+								culture_group = west_slavic
+							}
+						}
+						east_prussia_area = {
+							country_or_subject_holds = ROOT
+							NOT = {
+								culture_group = west_slavic
+							}
+						}
+					}
+				}
+				random_owned_province = {
+					limit = {
+						culture_group = west_slavic
+						base_tax = 2
+						NOT = {
+							culture = kaszubski_WS
+						}
+						NOT = {
+							OR = {
+								area = west_prussia_area
+								area = east_prussia_area
+							}
+						}
+					}
+					add_base_tax = -1
+				}
+				random_province = {
+					limit = {
+						OR = {
+							area = west_prussia_area
+							area = east_prussia_area
+						}
+						country_or_subject_holds = ROOT
+						NOT = {
+							culture_group = west_slavic
+						}
+					}
+					change_culture = kaszubski_WS
+				}
+			}
+		}
+	}
+}
+#21 普鲁士人踊跃参军
+country_event = {
+	id = DD_BOH.21
+	title = DD_BOH_21_t
+	desc = DD_BOH_21_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_21a
+		add_country_modifier = {
+			name = DD_BOH_21a_modifier2
+			duration = 9125
+		}
+		west_prussia_area = {
+			limit = {
+				country_or_subject_holds = ROOT
+			}
+			remove_province_modifier = DD_BOH_20b_modifier
+			add_province_modifier = {
+				name = DD_BOH_21a_modifier
+				duration = -1
+			}
+		}
+		east_prussia_area = {
+			limit = {
+				country_or_subject_holds = ROOT
+			}
+			remove_province_modifier = DD_BOH_20b_modifier
+			add_province_modifier = {
+				name = DD_BOH_21a_modifier
+				duration = -1
+			}
+		}
+	}
+}
+#22 卢森堡的继承人
+country_event = {
+	id = DD_BOH.22
+	title = DD_BOH_22_t
+	desc = DD_BOH_22_d
+	picture = NEW_HEIR_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_22a
+		DD_BOH_22a = yes
+
+	}
+}
+#23 时过境迁
+country_event = {
+	id = DD_BOH.23
+	title = DD_BOH_23_t
+	desc = DD_BOH_23_d
+	picture = CULTURE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_23a
+		add_yearly_manpower = 1
+		add_country_modifier = {
+			name = DD_BOH_23a_modifier
+			duration = 9125
+		}
+	}
+}
+#24 罗斯皈依事件
+country_event = {
+	id = DD_BOH.24
+	title = DD_BOH_24_t
+	desc = DD_BOH_24_d
+	picture = RELIGION_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_24a
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 0
+				ai_attitude = {
+					who = FROM
+					attitude = attitude_rivalry
+				}
+				ai_attitude = {
+					who = FROM
+					attitude = attitude_hostile
+				}
+				ai_attitude = {
+					who = FROM
+					attitude = attitude_outraged
+				}
+			}
+		}
+		change_religion = FROM
+		capital_scope = {
+			if = {
+				limit = {
+					NOT = { religion = FROM }
+				}
+				change_religion = FROM
+			}
+		}
+		add_stability = -1
+		add_prestige = -30
+		FROM = {
+			add_papal_influence = 10
+			add_adm_power = 25
+			add_dip_power = 25
+			add_mil_power = 25
+			NYDD_add_church_power_or_power = {
+				amount = 25
+			}
+		}
+	}
+	option = {
+		name = DD_BOH_24a
+		ai_chance = {
+			factor = 1
+		}
+		add_stability = -2
+		every_owned_province = {
+			limit = {
+				religion_group = christian
+			}
+			add_core = FROM
+		}
+	}
+}
+
+#25 文德怪人
+country_event = {
+	id = DD_BOH.25
+	title = DD_BOH_25_t
+	desc = DD_BOH_25_d
+	picture = CITY_VIEW_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_25a
+		add_country_modifier = {
+			name = DD_BOH_25a_modifier
+			duration = 9125
+		}
+	}
+}
+#26 失格
+country_event = {
+	id = DD_BOH.26
+	title = DD_BOH_26_t
+	desc = DD_BOH_26_d
+	picture = VILLAGE_BURNING_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		has_ruler_flag = DD_BOH_rangna_ruler
+	}
+	option = {
+		name = DD_BOH_26a
+		custom_tooltip = DD_BOH_26a_tt
+		hidden_effect = {
+			remove_ruler_personality = DD_BOH_rangna_personality_1
+			add_ruler_personality = DD_BOH_rangna_personality_2
+		}
+		change_ruler_stat = {
+			amount = 1
+			type = adm
+		}
+	}
+	after = {
+		country_event = {
+			id = DD_BOH.27
+			days = 365
+		}
+	}
+}
+#27 告别
+country_event = {
+	id = DD_BOH.27
+	title = DD_BOH_27_t
+	desc = DD_BOH_27_d
+	picture = DEATH_OF_HEIR_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		has_ruler_flag = DD_BOH_rangna_ruler
+	}
+	option = {
+		name = DD_BOH_27a
+		custom_tooltip = DD_BOH_27a_tt
+		hidden_effect = {
+			remove_ruler_personality = DD_BOH_rangna_personality_2
+			add_ruler_personality = DD_BOH_rangna_personality_3
+		}
+		change_ruler_stat = {
+			amount = 1
+			type = dip
+		}
+		custom_tooltip = " "
+		if = {
+			limit = {
+				SOR = {
+					has_ruler_flag = DD_SOR_jieshika_flag
+				}
+			}
+			SOR = {
+				kill_ruler = yes
+			}
+		}
+	}
+	after = {
+		country_event = {
+			id = DD_BOH.28
+			days = 365
+		}
+	}
+}
+#28 诘问
+country_event = {
+	id = DD_BOH.28
+	title = DD_BOH_28_t
+	desc = DD_BOH_28_d
+	picture = BIG_BOOK_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_28a
+		custom_tooltip = DD_BOH_28a_tt
+		hidden_effect = {
+			remove_ruler_personality = DD_BOH_rangna_personality_3
+			add_ruler_personality = DD_BOH_rangna_personality_4
+		}
+		change_ruler_stat = {
+			amount = 1
+			type = adm
+		}
+	}
+	after = {
+		country_event = {
+			id = DD_BOH.29
+			days = 365
+		}
+	}
+}
+#29 答案
+country_event = {
+	id = DD_BOH.29
+	title = DD_BOH_29_t
+	desc = DD_BOH_29_d
+	picture = wihgfx_FEMALES_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_29a
+		custom_tooltip = DD_BOH_29a_tt
+		hidden_effect = {
+			remove_ruler_personality = DD_BOH_rangna_personality_4
+			add_ruler_personality = DD_BOH_rangna_personality_5
+		}
+		change_ruler_stat = {
+			amount = 1
+			type = dip
+		}
+	}
+}
+#30 变革之风
+country_event = {
+	id = DD_BOH.30
+	title = DD_BOH_30_t
+	desc = DD_BOH_30_d
+	picture = LUTHER_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			set_variable = {
+				which = boh_reform
+				value = 0
+			}
+		}
+	}
+	option = {
+		name = DD_BOH_30a
+		custom_tooltip = NYDD_BOH_reform_wave_tt
+		custom_tooltip = DD_BOH_30a_tt
+		custom_tooltip = DD_BOH_30a_tt2
+	}
+	after = {
+		country_event = {
+			id = DD_BOH.31
+			days = 30
+		}
+	}
+}
+#31 布拉格大会——第一日：信仰合法性
+country_event = {
+	id = DD_BOH.31
+	title = DD_BOH_31_t
+	desc = DD_BOH_31_d
+	picture = COUNCIL_TRENT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_31a
+		DD_BOH_level_up_human_path_modifier = yes
+
+	}
+	option = {
+		name = DD_BOH_31b
+		DD_BOH_level_up_mil_path_modifier = yes
+
+	}
+	after = {
+		country_event = {
+			id = DD_BOH.32
+			days = 30
+		}
+	}
+}
+#32 布拉格大会——第二日：教士组织
+country_event = {
+	id = DD_BOH.32
+	title = DD_BOH_32_t
+	desc = DD_BOH_32_d
+	picture = COUNCIL_TRENT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_32a
+		DD_BOH_level_up_human_path_modifier = yes
+
+	}
+	option = {
+		name = DD_BOH_32b
+		DD_BOH_level_up_mil_path_modifier = yes
+
+	}
+	after = {
+		country_event = {
+			id = DD_BOH.33
+			days = 30
+		}
+	}
+}
+#33 布拉格大会——第三日：宣教使命
+country_event = {
+	id = DD_BOH.33
+	title = DD_BOH_33_t
+	desc = DD_BOH_33_d
+	picture = COUNCIL_TRENT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_33a
+		DD_BOH_level_up_human_path_modifier = yes
+
+	}
+	option = {
+		name = DD_BOH_33b
+		DD_BOH_level_up_mil_path_modifier = yes
+
+	}
+	after = {
+		country_event = {
+			id = DD_BOH.34
+			days = 30
+		}
+	}
+}
+#34 布拉格大会——第四日：世俗化
+country_event = {
+	id = DD_BOH.34
+	title = DD_BOH_34_t
+	desc = DD_BOH_34_d
+	picture = COUNCIL_TRENT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_34a
+		DD_BOH_level_up_human_path_modifier = yes
+
+	}
+	option = {
+		name = DD_BOH_34b
+		DD_BOH_level_up_mil_path_modifier = yes
+
+	}
+	after = {
+		country_event = {
+			id = DD_BOH.35
+			days = 30
+		}
+	}
+}
+#35 布拉格大会——第五日：军事组织
+country_event = {
+	id = DD_BOH.35
+	title = DD_BOH_35_t
+	desc = DD_BOH_35_d
+	picture = COUNCIL_TRENT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_35a
+		DD_BOH_level_up_human_path_modifier = yes
+
+	}
+	option = {
+		name = DD_BOH_35b
+		DD_BOH_level_up_mil_path_modifier = yes
+
+	}
+	after = {
+		country_event = {
+			id = DD_BOH.36
+			days = 30
+		}
+	}
+}
+#36 布拉格大会——第六日：偶像崇拜
+country_event = {
+	id = DD_BOH.36
+	title = DD_BOH_36_t
+	desc = DD_BOH_36_d
+	picture = COUNCIL_TRENT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_36a
+		DD_BOH_level_up_human_path_modifier = yes
+
+	}
+	option = {
+		name = DD_BOH_36b
+		DD_BOH_level_up_mil_path_modifier = yes
+
+	}
+	after = {
+		country_event = {
+			id = DD_BOH.37
+			days = 30
+		}
+	}
+}
+#37 布拉格大会——第七日：未来已定
+country_event = {
+	id = DD_BOH.37
+	title = DD_BOH_37_t
+	desc = DD_BOH_37_d
+	picture = COUNCIL_TRENT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_37a
+		if = {
+			limit = {
+				NOT = {
+					has_government_power = {
+						mechanic_type = DD_BOH_holy_mechanic
+						power_type = DD_BOH_holy_power
+						value = 0
+					}
+				}
+			}
+			custom_tooltip = NYDD_BOH_reform_wave_ttyes1
+			country_event = {
+				id = DD_BOH.14
+			}
+			custom_tooltip = " "
+			custom_tooltip = NYDD_BOH_reform_wave_ttno2
+			tooltip = {
+				country_event = {
+					id = DD_BOH.15
+				}
+			}
+		}
+		else = {
+			custom_tooltip = NYDD_BOH_reform_wave_ttno1
+			tooltip = {
+				country_event = {
+					id = DD_BOH.14
+				}
+			}
+			custom_tooltip = " "
+			custom_tooltip = NYDD_BOH_reform_wave_ttyes2
+			country_event = {
+				id = DD_BOH.15
+			}
+		}
+		set_country_flag = DD_BOH_branch_2_flag_selected
+		custom_tooltip = " "
+		complete_mission = NYDD_BOH_reform_wave
+	}
+}
+#38 西斯拉夫征服
+country_event = {
+	id = DD_BOH.38
+	title = DD_BOH_38_t
+	desc = DD_BOH_38_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_38a
+		custom_tooltip = DD_BOH_38a_tt
+		override_country_name = HOLY_SLAVIC_NAME
+
+		add_country_modifier = {
+			name = DD_BOH_38a_modifier
+			duration = -1
+		}
+	}
+}
+#39 撕裂铁幕的红狮
+country_event = {
+	id = DD_BOH.39
+	title = DD_BOH_39_t
+	desc = DD_BOH_39_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_39a
+		custom_tooltip = DD_BOH_38a_tt
+		add_country_modifier = {
+			name = DD_BOH_39a_modifier
+			duration = -1
+		}
+	}
+}
+
+#40 圣瓦茨拉夫的帝国
+country_event = {
+	id = DD_BOH.40
+	title = DD_BOH_40_t
+	desc = DD_BOH_40_d
+	picture = RELIGIOUS_WARS_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_40a
+		custom_tooltip = DD_BOH_38a_tt
+		DD_on_change_tag = {
+			tag = BO2
+		}
+		custom_tooltip = " "
+		custom_tooltip = DD_BOH_40a_tt2
+		hidden_effect = {
+			swap_free_idea_group = yes
+			change_country_color = {
+				color = { 225 185 60 }
+			}
+		}
+		if = {
+			limit = {
+				has_country_flag = DD_BOH_holy_mil_path_flag
+			}
+			add_country_modifier = {
+				name = DD_BOH_40a_modifier1
+				duration = -1
+			}
+		}
+		else = {
+			add_country_modifier = {
+				name = DD_BOH_40a_modifier2
+				duration = -1
+			}
+		}
+	}
+}
+#41
+country_event = {
+	id = DD_BOH.41
+	title = DD_BOH_41_t
+	desc = DD_BOH_41_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_41a
+		set_country_flag = DD_BOH_set_glass_workshop_gui_flag
+		set_variable = {
+			which = boh_possible_glass_var
+			value = 1
+		}
+	}
+}
+#42 团结王冠领地
+country_event = {
+	id = DD_BOH.42
+	title = DD_BOH_42_t
+	desc = DD_BOH_42_d
+	picture = REFORM_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_42a
+		DD_on_change_tag = {
+			tag = BO1
+		}
+		custom_tooltip = " "
+		custom_tooltip = DD_BOH_42a_tt
+		hidden_effect = {
+			swap_free_idea_group = yes
+			change_country_color = {
+				color = {
+					175 15 15
+				}
+			}
+		}
+		change_government = monarchy
+		if = {
+			limit = {
+				mission_completed = NYDD_BOH_never_apart
+			}
+			add_government_reform = NYDD_BOH_LUX_dy_reform2_decen
+		}
+		else_if = {
+			limit = {
+				mission_completed = NYDD_BOH_never_apart
+			}
+			add_government_reform = NYDD_BOH_LUX_dy_reform2_cen
+		}
+		else = {
+			add_government_reform = NYDD_BOH_LUX_dy_reform2
+		}
+	}
+	option = {
+		name = DD_BOH_42b
+		trigger = {
+			ai = no
+		}
+		add_prestige_or_monarch_power = {
+			amount = 100
+		}
+	}
+}
+#43 行政重组
+country_event = {
+	id = DD_BOH.43
+	title = DD_BOH_43_t
+	desc = DD_BOH_43_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_43a
+		if = {
+			limit = {
+				has_country_flag = DD_BOH_LUX_path_flag
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_BOH_decentral_path_flag
+				}
+				add_government_reform = NYDD_BOH_LUX_dy_reform2_decen
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_BOH_central_path_flag
+				}
+				add_government_reform = NYDD_BOH_LUX_dy_reform2_cen
+			}
+		}
+		if = {
+			limit = {
+				has_country_flag = DD_BOH_local_path_flag
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_BOH_decentral_path_flag
+				}
+				add_government_reform = NYDD_BOH_elective_reform_decen
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_BOH_central_path_flag
+				}
+				add_government_reform = NYDD_BOH_elective_reform_cen
+			}
+		}
+	}
+	option = {
+		name = DD_BOH_42b
+		trigger = {
+			ai = no
+		}
+		add_prestige_or_monarch_power = {
+			amount = 100
+		}
+	}
+}
+#44 查理大学
+country_event = {
+	id = DD_BOH.44
+	title = DD_BOH_44_t
+	desc = DD_BOH_44_d
+	picture = UNIVERSITY_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_44a
+		change_innovativeness = 3
+		266 = {
+			add_prosperity = 50
+			if = {
+				limit = {
+					NOT = {
+						has_building = university
+					}
+				}
+				add_building = university
+			}
+			else = {
+				add_base_3_development = {
+					amount = 1
+				}
+			}
+		}
+
+	}
+}
+#45 宣称帝国
+country_event = {
+	id = DD_BOH.45
+	title = DD_BOH_45_t
+	desc = DD_BOH_45_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_45a
+		custom_tooltip = NYDD_BOH_our_empire_tt
+		hidden_effect = {
+			every_province = {
+				limit = {
+					is_part_of_hre = yes
+					NOT = {
+						owned_by = ROOT
+					}
+				}
+				add_core = ROOT
+			}
+		}
+	}
+	option = {
+		name = DD_BOH_45b
+		add_imperial_influence = 50
+		add_prestige_or_monarch_power = {
+			amount = 100
+		}
+	}
+}
+#46
+country_event = {
+	id = DD_BOH.46
+	title = DD_BOH_46_t
+	desc = DD_BOH_46_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_46a
+		add_government_power = {
+			mechanic_type = DD_BOH_nationalism_mechanic
+			power_type = DD_BOH_nationalism_power
+			value = 100
+		}
+	}
+	option = {
+		name = DD_BOH_46a
+		add_government_reform = NYDD_BOH_elective_reform_cen
+	}
+	option = {
+		name = DD_BOH_46a
+		add_government_reform = NYDD_BOH_elective_reform_decen
+	}
+}
+#47 宣称卢森堡家主
+country_event = {
+	id = DD_BOH.47
+	title = DD_BOH_47_t
+	desc = DD_BOH_47_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_47a
+		HUN = {
+			country_event = {
+				id = DD_BOH.48
+				days = 1
+			}
+		}
+		custom_tooltip = DD_BOH_47a_tt
+		tooltip = {
+			create_subject = {
+				subject_type = personal_union
+				subject = HUN
+			}
+		}
+	}
+	option = {
+		name = DD_BOH_47b
+		add_casus_belli = {
+			type = cb_claim_personal_union
+			months = 300
+			target = HUN
+		}
+		HUN = {
+			add_opinion = {
+				who = ROOT
+				modifier = claimed_throne_on_us
+			}
+		}
+	}
+}
+#48 何意味
+country_event = {
+	id = DD_BOH.48
+	title = DD_BOH_48_t
+	desc = DD_BOH_48_d
+	picture = DIPLOMACY_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		tag = FROM
+	}
+	option = {
+		name = DD_BOH_48a
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 2
+				alliance_with = FROM
+			}
+			modifier = {
+				factor = 2
+				NOT = {
+					military_strength = {
+						who = FROM
+						value = 1
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				NOT = {
+					total_own_and_non_tributary_subject_development = FROM
+				}
+			}
+			modifier = {
+				factor = 0.1
+				total_own_and_non_tributary_subject_development = 200
+			}
+		}
+		if = {
+			limit = {
+				overlord_of = SLO
+			}
+			inherit = SLO
+		}
+		from = {
+			create_subject = {
+				subject_type = personal_union
+				subject = ROOT
+			}
+		}
+	}
+	option = {
+		name = DD_BOH_48b
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 2
+				DD_is_rival_or_enemy = {
+					tag = FROM
+				}
+			}
+			modifier = {
+				factor = 2
+				total_own_and_non_tributary_subject_development = FROM
+			}
+		}
+		FROM = {
+			add_casus_belli = {
+				type = cb_claim_personal_union
+				months = 300
+				target = ROOT
+			}
+		}
+		add_opinion = {
+			who = FROM
+			modifier = claimed_throne_on_us
+		}
+	}
+}
+#49
+country_event = {
+	id = DD_BOH.49
+	title = DD_BOH_49_t
+	desc = DD_BOH_49_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_49a
+
+	}
+}
+#STOP！你应该复制下10个事件了
+
+#50
+country_event = {
+	id = DD_BOH.50
+	title = DD_BOH_50_t
+	desc = DD_BOH_50_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_50a
+
+	}
+}
+#51
+country_event = {
+	id = DD_BOH.51
+	title = DD_BOH_51_t
+	desc = DD_BOH_51_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_51a
+
+	}
+}
+#52
+country_event = {
+	id = DD_BOH.52
+	title = DD_BOH_52_t
+	desc = DD_BOH_52_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_52a
+
+	}
+}
+#55
+country_event = {
+	id = DD_BOH.55
+	title = DD_BOH_55_t
+	desc = DD_BOH_55_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_55a
+
+	}
+}
+#54
+country_event = {
+	id = DD_BOH.54
+	title = DD_BOH_54_t
+	desc = DD_BOH_54_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_54a
+
+	}
+}
+#55
+country_event = {
+	id = DD_BOH.55
+	title = DD_BOH_55_t
+	desc = DD_BOH_55_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_55a
+
+	}
+}
+#56
+country_event = {
+	id = DD_BOH.56
+	title = DD_BOH_56_t
+	desc = DD_BOH_56_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_56a
+
+	}
+}
+#57
+country_event = {
+	id = DD_BOH.57
+	title = DD_BOH_57_t
+	desc = DD_BOH_57_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_57a
+
+	}
+}
+#58
+country_event = {
+	id = DD_BOH.58
+	title = DD_BOH_58_t
+	desc = DD_BOH_58_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_58a
+
+	}
+}
+#59
+country_event = {
+	id = DD_BOH.59
+	title = DD_BOH_59_t
+	desc = DD_BOH_59_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_BOH_59a
+
+	}
+}
+

@@ -1,0 +1,1050 @@
+country_decisions = {
+	#博斯普鲁斯王国
+	DD_BOP_nation = {
+		major = yes
+		potential = {
+			OR = {
+				tag = FEO
+				culture = goths
+				culture = pontic_greek
+			}
+			NOT = { has_country_flag = formed_BOP_flag }
+			NOT = { tag = PAP }
+			NOT = { tag = HLR }
+			NOT = { tag = ROM }
+			NOT = {
+				tag = BYZ
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = crimea_area
+				area = azov_area
+				area = yedisan_area
+				area = zaporizhia_area
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			hidden_trigger = {
+				OR = {
+					tag = FEO
+					culture = goths
+					culture = pontic_greek
+				}
+			}
+			crimea_area = {
+				type = all
+				is_state = yes
+				owned_by = ROOT
+				is_state_core = ROOT
+			}
+			azov_area = {
+				type = all
+				owned_by = ROOT
+				is_core = ROOT
+			}
+			num_of_owned_provinces_with = {
+				value = 3
+				is_core = ROOT
+				OR = {
+					area = yedisan_area
+					area = zaporizhia_area
+				}
+			}
+			NOT = {
+				government_rank = 3
+			}
+		}
+		effect = {
+			add_prestige_or_monarch_power = {
+				amount = 25
+			}
+			custom_tooltip = " "
+			DD_on_change_tag = {
+				tag = BOP
+			}
+			DD_change_primary_culture = {
+				culture = BYZ_bosphorus
+			}
+			crimea_area = {
+				change_culture = BYZ_bosphorus
+				change_original_culture = BYZ_bosphorus
+			}
+			if = {
+				limit = {
+					NOT = {
+						capital = 2410
+					}
+				}
+				2410 = {
+					move_capital_effect = yes
+
+				}
+			}
+			2410 = {
+				center_of_trade = 1
+				add_base_3_development = {
+					amount = 1
+				}
+			}
+			custom_tooltip = " "
+			swap_non_generic_missions = yes
+			on_change_tag_effect = yes
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = {
+					NOT = {
+						government_rank = 2
+					}
+				}
+				set_government_rank = 2
+			}
+
+			crimea_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			if = {
+				limit = {
+					has_custom_ideas = no
+				}
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			set_country_flag = formed_BOP_flag
+			custom_tooltip = " "
+
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 400
+	}
+	#重建俄罗斯
+	DD_RUS_nation = {
+		major = yes
+		potential = {
+			culture_group = east_slavic
+			OR = {
+				primary_culture = russian
+				primary_culture = novgorodian
+				primary_culture = ryazanian
+			}
+			NOT = { has_country_flag = formed_russia_flag }
+			NOT = { tag = POL }
+			NOT = { exists = RUS }
+			NOT = { tag = PAP }
+			NOT = { tag = HLR }
+
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 295			# Moskva
+				province_id = 310			# Novgorod
+				province_id = 294		# Tver
+				province_id = 308		# Yaroslavl
+				province_id = 301		# Ryazan
+				province_id = 306		# Nijni-Novgorod
+				province_id = 307		# Vladimir
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			culture_group = east_slavic
+			NOT = { exists = RUS }
+			NOT = { exists = UKR }
+			adm_tech = 10
+			NOT = { has_reform = states_general_reform }
+			is_free_or_tributary_trigger = yes
+			is_nomad = no
+			is_at_war = no
+			owns_core_province = 295			# Moskva
+			owns_core_province = 310			# Novgorod
+			owns_core_province = 294		# Tver
+			owns_core_province = 308		# Yaroslavl
+			owns_core_province = 301		# Ryazan
+			#owns_core_province = 293		# Smolensk
+			owns_core_province = 306		# Nijni-Novgorod
+			owns_core_province = 307		# Vladimir
+		}
+		effect = {
+			add_prestige_or_monarch_power = {
+				amount = 25
+			}
+			custom_tooltip = " "
+			DD_on_change_tag = {
+				tag = RUS
+			}
+			custom_tooltip = " "
+			swap_non_generic_missions = yes
+			on_change_tag_effect = yes
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = { is_revolutionary = no }
+				if = {
+					limit = { government = republic }
+					add_government_reform = great_veche_republic
+				}
+				else = {
+					if = {
+						limit = { NOT = { government = monarchy } }
+						change_government = monarchy
+					}
+					add_government_reform = tsardom
+				}
+			}
+			set_government_rank = 3
+			russia_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			ruthenia_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			crimea_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			ural_region = {
+				limit = {
+					NOT = {
+						owned_by = ROOT
+					}
+					is_empty = no
+				}
+				add_permanent_claim = ROOT
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			if = {
+				limit = {
+					has_custom_ideas = no
+				}
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			set_country_flag = formed_russia_flag
+			custom_tooltip = " "
+			country_event = {
+				id = DD_RUS.2
+				days = 1
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 400
+	}
+	#重建罗斯
+	DD_UKR_nation = {
+		major = yes
+		potential = {
+			culture_group = east_slavic
+			NOT = {
+				OR = {
+					primary_culture = russian
+					primary_culture = novgorodian
+					primary_culture = ryazanian
+				}
+			}
+			NOT = { has_country_flag = formed_ruthenia_flag }
+			NOT = { tag = PAP }
+			NOT = { tag = HLR }
+			NOT = { exists = UKR }
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 280		#Kiev -center
+				province_id = 283		#Zaporozhie -eastern/southern center of rebellions
+				province_id = 261		#Ruthenia/Lvov -western
+				province_id = 279		#Volhynia -western
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			adm_tech = 10
+			is_free_or_tributary_trigger = yes
+			is_nomad = no
+			is_at_war = no
+			owns_all_provinces = {
+				OR = {
+					province_id = 261
+					province_id = 261		#Ruthenia/Lvov -western
+					province_id = 279		#Volhynia -western
+					province_id = 283		#Zaporozhie -eastern/southern center of rebellions
+					province_id = 280		#Kiev -center
+				}
+			}
+			280 = { 						#Kiev -center
+				is_state = yes
+				is_state_core = ROOT
+				owned_by = ROOT
+			}
+		}
+		effect = {
+			280 = {
+				move_capital_effect = yes
+			}
+			DD_on_change_tag = {
+				tag = UKR
+			}
+			if = {
+				limit = {
+					exists = RUS
+				}
+				override_country_name = RUTHENIA_NAME
+				add_casus_belli = {
+					type = cb_claim_personal_union
+					target = RUS
+					months = 240
+				}
+				reverse_add_casus_belli = {
+					type = cb_claim_personal_union
+					target = RUS
+					months = 240
+				}
+			}
+			swap_non_generic_missions = yes
+			on_change_tag_effect = yes
+			if = {
+				limit = {
+					technology_group = nomad_group
+				}
+				change_technology_group = eastern
+				change_unit_type = eastern
+			}
+			remove_non_electors_emperors_from_empire_effect = yes
+			set_government_rank = 3
+			if = {
+				limit = { is_revolutionary = no government = monarchy }
+				add_government_reform = ruthenian_tsardom
+			}
+			set_country_flag = formed_ruthenia_flag
+
+			ruthenia_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+					NOT = { is_permanent_claim = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			red_ruthenia_area = {
+				limit = {
+					NOT = { owned_by = ROOT }
+					NOT = { is_permanent_claim = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			if = {
+				limit = {
+					NOT = {
+						exists = RUS
+					}
+				}
+				russia_region = {
+					limit = {
+						NOT = { owned_by = ROOT }
+						NOT = { is_permanent_claim = ROOT }
+					}
+					add_permanent_claim = ROOT
+				}
+			}
+			custom_tooltip = " "
+			if = {
+				limit = { has_custom_ideas = no }
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			custom_tooltip = " "
+			country_event = {
+				id = DD_RUS.2
+				days = 1
+			}
+		}
+		ai_importance = 500
+	}
+	#鹿神逼我写的重建法兰西
+	DD_FRA_nation = {
+		major = yes
+		potential = {
+			culture_group = french
+			NOT = { has_country_flag = formed_france_flag }
+			NOT = { tag = HLR }
+			NOT = { tag = FRA }
+			NOT = { tag = PAP }
+			NOT = {
+				was_tag = FRA
+			}
+			NOT = {
+				tag = BRI
+			}
+			NOT = {
+				was_tag = BRI
+			}
+			NOT = {
+				OR = {
+					culture = DD_SP7_french
+					culture = DD_ARA_french
+				}
+			}
+			capital_scope = {
+				region = france_region
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				AND = {
+					region = france_region
+					root = {
+						NOT = {
+							num_of_owned_provinces_with = {
+								value = 15
+								region = france_region
+								is_core = root
+							}
+						}
+						owns_core_province = 183
+						owns_core_province = 184
+						owns_core_province = 186
+					}
+				}
+				province_id = 183	# �le-de-France
+				province_id = 184	# Orl�annais
+				province_id = 186	# Champagne
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			culture_group = french
+			is_at_war = no
+			is_free_or_tributary_trigger = yes
+			is_nomad = no
+			NOT = { exists = FRA }
+			owns_core_province = 184	# Orl�annais
+			owns_core_province = 186	# Champagne
+			owns_core_province = 183	# �le-de-France
+			183 = { 					# �le-de-France / Paris
+				is_state = yes
+			}
+			num_of_owned_provinces_with = {
+				value = 15
+				region = france_region
+				is_core = root
+			}
+		}
+		effect = {
+			183 = { #Paris
+				move_capital_effect = yes
+			}
+			DD_on_change_tag = {
+				tag = FR2
+			}
+			set_country_flag = formed_france_flag
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = {
+					NOT = { government_rank = 2 }
+				}
+				set_government_rank = 2
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			if = {
+				limit = {
+					has_custom_ideas = no
+				}
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			france_region = {
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+	#重建拜占庭
+	DD_BYZ_nation = {
+		major = yes
+		potential = {
+			culture_group = byzantine
+			NOT = { has_country_flag = formed_byzantium_flag }
+			NOT = { tag = HLR }
+			NOT = { tag = ROM }
+			NOT = { tag = TUR }
+			NOT = {
+				tag = BYZ
+			}
+			NOT = {
+				was_tag = BYZ
+			}
+			NOT = {
+				has_country_flag = DD_is_crusader_tag
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 151 # Constantinople
+				province_id = 149	# Edirne
+				province_id = 144  # Epiros
+				province_id = 147	# Salonica
+				province_id = 148	# Macedonia
+				province_id = 146	# Athens
+				province_id = 145	# Morea
+				province_id = 1773	# Achea
+				province_id = 316	# Bithynia
+				province_id = 317	# Bursa
+				province_id = 318	# Smyrna
+				province_id = 1853	# Kozani
+				province_id = 2296	# Biga
+			}
+			NOT = {
+				OR = {
+					owned_by = ROOT
+					is_core = ROOT
+				}
+			}
+		}
+		allow = {
+			culture_group = byzantine
+			owns_core_province = 149	# Edirne
+			owns_core_province = 144  # Epiros
+			owns_core_province = 147	# Salonica
+			owns_core_province = 148	# Macedonia
+			owns_core_province = 146	# Athens
+			owns_core_province = 145	# Morea
+			owns_core_province = 1773	# Achea
+			owns_core_province = 316	# Bithynia
+			owns_core_province = 317	# Bursa
+			owns_core_province = 318	# Smyrna
+			owns_core_province = 1853	# Kozani
+			owns_core_province = 2296	# Biga
+			owns_core_province = 151  # Constantinople
+			151 = {		# Constantinople
+				is_state = yes
+			}
+			is_at_war = no
+			is_free_or_tributary_trigger = yes
+			is_nomad = no
+		}
+		effect = {
+			remove_country_modifier = NYDD_LSW_start_modifier
+			custom_tooltip = " "
+			151 = {
+				add_core = ROOT
+				move_capital_effect = yes
+			}
+			DD_on_change_tag = {
+				tag = BYZ
+			}
+			custom_tooltip = " "
+			DD_change_primary_culture = {
+				culture = greek
+			}
+			custom_tooltip = DD_BYZ_nation_tt
+			hidden_effect = {
+				every_province = {
+					limit = {
+						OR = {
+							culture = BYZ_thrace
+							culture = BYZ_macadon
+							culture = BYZ_sesali
+							culture = BYZ_yibilusi
+							culture = BYZ_yagaiya
+						}
+					}
+					change_culture = greek
+					change_original_culture = greek
+				}
+				every_country = {
+					limit = {
+						OR = {
+							culture = BYZ_thrace
+							culture = BYZ_macadon
+							culture = BYZ_sesali
+							culture = BYZ_yibilusi
+							culture = BYZ_yagaiya
+						}
+					}
+					change_primary_culture = greek
+					set_ruler_culture = greek
+					set_heir_culture = greek
+					set_consort_culture = greek
+				}
+			}
+			swap_non_generic_missions = yes
+			on_change_tag_effect = yes
+			anatolia_region = {
+				add_permanent_claim = ROOT
+			}
+			balkan_region = {
+				add_permanent_claim = ROOT
+			}
+
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			if = {
+				limit = {
+					is_part_of_hre = yes
+				}
+				every_owned_province = {
+					limit = {
+						is_part_of_hre = yes
+					}
+					set_in_empire = no
+				}
+			}
+			if = {
+				limit = { has_global_flag = hagia_sophia_now_mosque }
+				clr_global_flag = hagia_sophia_now_mosque
+				show_ambient_object = hagia_sophia
+				hide_ambient_object = hagia_sophia_minarets
+			}
+			if = {
+				limit = { NOT = { government = monarchy } }
+				change_government = monarchy
+			}
+			if = {
+				limit = { has_not_locked_first_tier_reform = yes }
+				add_government_reform = byzantine_autocracy_reform
+			}
+			set_government_rank = 3
+			if = {
+				limit = { has_custom_ideas = no }
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			set_country_flag = formed_byzantium_flag
+		}
+	}
+	#收复安达卢斯
+	DD_IBM_nation = {
+		major = yes
+		potential = {
+			mission_completed = NYDD_MOR_unite_taifa
+			tag = MOR
+		}
+		allow = {
+			mission_completed = NYDD_MOR_unite_taifa
+			is_at_war = no
+			num_of_owned_provinces_with = {
+				value = 30
+				region = iberia_region
+				religion = ROOT
+				is_core = ROOT
+			}
+		}
+		effect = {
+			DD_on_change_tag = {
+				tag = IBM
+			}
+			country_event = {
+				id = DD_MOR.16
+			}
+		}
+	}
+
+	#重建英格兰
+	english_nation = {
+		major = yes
+		potential = {
+			OR = {
+				primary_culture = northumbria_british
+				primary_culture = anglish_british
+				primary_culture = mercia_british
+				primary_culture = english
+			}
+			NOT = { has_country_flag = formed_england_flag }
+			OR = {
+				ai = no
+				is_playing_custom_nation = no
+			}
+			NOT = { tag = ENG }
+			NOT = { exists = GBR }
+			NOT = { tag = AVE }
+			NOT = { tag = HLR }
+			NOT = { tag = PAP }
+			NOT = { tag = EN9 }
+			NOT = { tag = MJO }
+			is_colonial_nation = no
+			OR = {
+				is_former_colonial_nation = no
+				AND = {
+					is_former_colonial_nation = yes
+					ai = no
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 236		# London
+				province_id = 237		# Oxfordshire
+				province_id = 234		# Wessex
+				province_id = 235		# Kent
+				province_id = 238		# East Anglia
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			is_at_war = no
+			is_free_or_tributary_trigger = yes
+			is_nomad = no
+			NOT = { exists = ENG }
+			owns_core_province = 237		# Oxfordshire
+			owns_core_province = 234		# Wessex
+			owns_core_province = 235		# Kent
+			owns_core_province = 238		# East Anglia
+			owns_core_province = 236		# London
+			236 = { 						# London
+				is_state = yes
+			}
+		}
+		effect = {
+			236 = { #London
+				move_capital_effect = yes
+			}
+			change_tag = ENG
+			swap_non_generic_missions = yes
+			on_change_tag_effect = yes
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = {
+					NOT = { government_rank = 2 }
+				}
+				set_government_rank = 2
+			}
+			home_counties_area = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = ENG
+			}
+			yorkshire_area = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = ENG
+			}
+			east_midlands_area = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = ENG
+			}
+			west_midlands_area = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = ENG
+			}
+			east_anglia_area = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = ENG
+			}
+			wales_area = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = ENG
+			}
+			wessex_area = {
+				limit = {
+					NOT = { owned_by = ROOT }
+				}
+				add_permanent_claim = ENG
+			}
+			#Cumbria
+			247 = {
+				if = {
+					limit = {
+						NOT = { owned_by = ROOT }
+					}
+					add_permanent_claim = ENG
+				}
+			}
+			#Northumberland
+			246 = {
+				if = {
+					limit = {
+						NOT = { owned_by = ROOT }
+					}
+					add_permanent_claim = ENG
+				}
+			}
+
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			add_prestige_or_monarch_power = {
+				amount = 25
+			}
+			add_government_reform = english_parliamentary_republic_government
+			if = {
+				limit = {
+					government = republic
+					has_not_locked_first_tier_reform = yes
+				}
+				add_government_reform = english_parliamentary_republic_government
+			}
+			if = {
+				limit = {
+					government = monarchy
+					has_not_locked_first_tier_reform = yes
+				}
+				add_government_reform = english_monarchy
+			}
+			set_country_flag = formed_england_flag
+			if = {
+				limit = { has_custom_ideas = no }
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			custom_tooltip = " "
+			if = {
+				limit = { culture_group = british }
+				country_event = {
+					id = DD_ENG.2
+					days = 1
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 400
+	}
+	unite_english_culture = {
+		major = yes
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 400
+		potential = {
+			OR = {
+				primary_culture = northumbria_british
+				primary_culture = anglish_british
+				primary_culture = mercia_british
+			}
+			NOT = {
+				has_global_flag = unite_english_culture
+			}
+		}
+		allow = {
+			hidden_trigger = {
+				NOT = {
+					has_global_flag = unite_english_culture
+				}
+			}
+			OR = {
+				primary_culture = northumbria_british
+				primary_culture = anglish_british
+				primary_culture = mercia_british
+			}
+			owns_all_provinces = {
+				region = british_isles_region
+				OR = {
+					culture = northumbria_british
+					culture = anglish_british
+					culture = mercia_british
+				}
+			}
+		}
+		provinces_to_highlight = {
+			region = british_isles_region
+			OR = {
+				culture = northumbria_british
+				culture = anglish_british
+				culture = mercia_british
+			}
+			NOT = {
+				owned_by = ROOT
+			}
+		}
+		effect = {
+			change_primary_culture = english
+			set_ruler_culture = english
+			set_global_flag = unite_english_culture
+			hidden_effect = {
+				every_province = {
+					limit = {
+						region = british_isles_region
+						OR = {
+							culture = northumbria_british
+							culture = anglish_british
+							culture = mercia_british
+						}
+					}
+					change_culture = english
+					change_original_culture = english
+				}
+				every_country = {
+					limit = {
+						NOT = {
+							OR = {
+								tag = MJO
+								was_tag = MJO
+							}
+						}
+						OR = {
+							primary_culture = northumbria_british
+							primary_culture = anglish_british
+							primary_culture = mercia_british
+						}
+					}
+					change_primary_culture = english
+					set_ruler_culture = english
+				}
+			}
+		}
+	}
+	DD_YWK_nation = {
+		major = yes
+		potential = {
+			tag = DLW
+			NOT = { has_country_flag = DD_YWK_nation }
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = yorkshire_area
+				area = scottish_marches_area
+				area = west_midlands_area
+				area = east_midlands_area
+				area = home_counties_area
+				area = east_anglia_area
+				area = wales_area
+				AND = {
+					area = wessex_area
+					ROOT = {
+						NOT = {
+							lowlands_area = {
+								type = all
+								owned_by = ROOT
+							}
+						}
+					}
+				}
+				AND = {
+					area = lowlands_area
+					ROOT = {
+						NOT = {
+							wessex_area = {
+								type = all
+								owned_by = ROOT
+							}
+						}
+					}
+				}
+			}
+			NOT = { owned_by = ROOT }
+		}
+		allow = {
+			tag = DLW
+			is_at_war = no
+			is_free_or_tributary_trigger = yes
+			is_nomad = no
+			NOT = { exists = ENG }
+			owns_core_province = 237		# Oxfordshire
+			owns_core_province = 234		# Wessex
+			owns_core_province = 235		# Kent
+			owns_core_province = 238		# East Anglia
+			owns_core_province = 236		# London
+			# 236 = { 						# London
+			# 	is_state = yes
+			# }
+			owns_all_provinces = {
+				OR = {
+					area = yorkshire_area
+					area = scottish_marches_area
+					area = west_midlands_area
+					area = east_midlands_area
+					area = home_counties_area
+					area = east_anglia_area
+					area = wales_area
+				}
+			}
+			OR = {
+				wessex_area = {
+					type = all
+					owned_by = ROOT
+				}
+				lowlands_area = {
+					type = all
+					owned_by = ROOT
+				}
+			}
+		}
+		effect = {
+			DD_on_change_tag = {
+				tag = YWK
+			}
+			random_list = {
+				1 = {
+					country_event = {
+						id = DD_ENG.3
+					}
+				}
+				1 = {
+					country_event = {
+						id = DD_ENG.4
+					}
+				}
+			}
+			custom_tooltip = " "
+			on_change_tag_effect = yes
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = {
+					NOT = { government_rank = 2 }
+				}
+				set_government_rank = 2
+			}
+			british_isles_region = {
+				add_permanent_claim = ROOT
+			}
+
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			add_prestige_or_monarch_power = {
+				amount = 25
+			}
+			set_country_flag = DD_YWK_nation
+
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 400
+	}
+}

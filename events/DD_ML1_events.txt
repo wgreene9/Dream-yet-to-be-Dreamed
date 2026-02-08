@@ -1,0 +1,613 @@
+namespace = DD_ML1
+
+#1 往日之影
+country_event = {
+	id = DD_ML1.1
+	title = DD_ML1_1_t
+	desc = DD_ML1_1_d
+	picture = SHIP_SAILING_eventPicture
+
+	fire_only_once = yes
+	trigger = {
+		tag = ML1
+	}
+	is_triggered_only = yes
+	option = {
+		name = DD_ML1_1a
+		create_admiral = {
+			tradition = 50
+		}
+		add_sailors = 1000
+		capital_scope = {
+			DD_ML1_1a = yes
+		}
+		custom_tooltip = " "
+		add_country_modifier = {
+			name = DD_ML1_1a_modifier
+			duration = 7300
+		}
+	}
+
+}
+#2 航向彼方
+country_event = {
+	id = DD_ML1.2
+	title = DD_ML1_2_t
+	desc = DD_ML1_2_d
+	picture = SHIP_SAILING_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_ML1_2a
+		override_country_name = ML1_NAME1
+		custom_tooltip = DD_ML1_2a_tt
+		hidden_effect = {
+			set_country_flag = DD_ML1_ideas2_flag
+			swap_free_idea_group = yes
+		}
+		if = {
+			limit = {
+				NOT = {
+					government_rank = 3
+				}
+			}
+			set_government_rank = 2
+		}
+		change_government = republic
+		add_government_reform = NYDD_ML1_navy_reform
+
+		add_casus_belli = {
+			type = cb_DD_pirate_raid
+			target = VAL
+			months = 120
+		}
+		add_casus_belli = {
+			type = cb_DD_pirate_raid
+			target = GEN
+			months = 120
+		}
+		add_casus_belli = {
+			type = cb_DD_pirate_raid
+			target = SAR
+			months = 120
+		}
+	}
+}
+#3 重建帝国总督区
+country_event = {
+	id = DD_ML1.3
+	title = DD_ML1_3_t
+	desc = DD_ML1_3_d
+	picture = PARLIAMENT_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_ML1_3a
+		add_country_modifier = {
+			name = DD_ML1_3a_modifier
+			duration = -1
+		}
+	}
+}
+#4 安达卢斯的归复
+country_event = {
+	id = DD_ML1.4
+	title = DD_ML1_4_t
+	desc = DD_ML1_4_d
+	picture = CITY_VIEW_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_ML1_4a
+		DD_ML1_release_zongdu_effect = {
+			region = iberia_region
+			tag = ADU
+		}
+		hidden_effect = {
+			ADU = {
+				change_government = republic
+				change_primary_culture = adalusi
+			}
+		}
+	}
+	option = {
+		name = DD_ML1_4b
+		iberia_region = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			add_province_modifier = {
+				name = DD_ML1_4b_modifier
+				duration = -1
+			}
+		}
+	}
+}
+#5 永恒之城的终结
+country_event = {
+	id = DD_ML1.5
+	title = DD_ML1_5_t
+	desc = DD_ML1_5_d
+	picture = ST_PETERS_CHURCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ML1_5a
+		DD_ML1_release_zongdu_effect = {
+			region = italy_region
+			tag = ITL
+		}
+		ITA = {
+			set_capital = 118
+		}
+		custom_tooltip = " "
+		118 = {
+			add_devastation = 100
+			add_random_development = -5
+			change_religion = ROOT
+		}
+		capital_scope = {
+			add_random_development = 5
+		}
+		hidden_effect = {
+			ITA = {
+				change_government = republic
+				change_primary_culture = italyya
+			}
+		}
+	}
+	option = {
+		name = DD_ML1_5b
+		italy_region = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			add_province_modifier = {
+				name = DD_ML1_5b_modifier
+				duration = -1
+			}
+		}
+		118 = {
+			add_devastation = 100
+			add_random_development = -5
+			change_religion = ROOT
+		}
+		capital_scope = {
+			add_random_development = 5
+		}
+	}
+}
+#6 马格里布
+country_event = {
+	id = DD_ML1.6
+	title = DD_ML1_6_t
+	desc = DD_ML1_6_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ML1_6a
+		DD_ML1_release_zongdu_effect = {
+			region = maghreb_region
+			tag = MGB
+		}
+		hidden_effect = {
+			MGB = {
+				change_government = republic
+				change_primary_culture = berber
+			}
+		}
+	}
+	option = {
+		name = DD_ML1_6b
+		maghreb_region = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			add_province_modifier = {
+				name = DD_ML1_6b_modifier
+				duration = -1
+			}
+		}
+	}
+}
+#7 光复埃及
+country_event = {
+	id = DD_ML1.7
+	title = DD_ML1_7_t
+	desc = DD_ML1_7_d
+	picture = BIG_ARABIAN_CITY_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ML1_7a
+		DD_ML1_release_zongdu_effect = {
+			region = egypt_region
+			tag = EGY
+		}
+		hidden_effect = {
+			EGY = {
+				change_government = republic
+				change_primary_culture = al_misr_arabic
+			}
+		}
+	}
+	option = {
+		name = DD_ML1_7b
+		egypt_region = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			add_province_modifier = {
+				name = DD_ML1_7b_modifier
+				duration = -1
+			}
+		}
+	}
+}
+#8 沙海
+country_event = {
+	id = DD_ML1.8
+	title = DD_ML1_8_t
+	desc = DD_ML1_8_d
+	picture = BIG_ARABIAN_CITY_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ML1_8a
+		DD_ML1_release_zongdu_effect = {
+			region = arabia_region
+			tag = HED
+		}
+		hidden_effect = {
+			HED = {
+				change_government = republic
+				change_primary_culture = hejazi_culture
+			}
+		}
+	}
+	option = {
+		name = DD_ML1_8b
+		arabia_region = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			add_province_modifier = {
+				name = DD_ML1_8b_modifier
+				duration = -1
+			}
+		}
+	}
+}
+#9 战争的终结
+country_event = {
+	id = DD_ML1.9
+	title = DD_ML1_9_t
+	desc = DD_ML1_9_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ML1_9a
+		hidden_effect = {
+			if = {
+				limit = {
+					NOT = {
+						exists = SYR
+					}
+				}
+				every_province = {
+					remove_core = SYR
+				}
+			}
+			syria_area = {
+				add_core = SYR
+			}
+			aleppo_area = {
+				add_core = SYR
+			}
+			syrian_desert_area = {
+				add_core = SYR
+			}
+			trans_jordan_area = {
+				add_core = SYR
+			}
+			syria_area = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = {
+						owned_by = SYR
+					}
+				}
+				cede_province = ROOT
+			}
+			aleppo_area = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = {
+						owned_by = SYR
+					}
+				}
+				cede_province = ROOT
+			}
+			syrian_desert_area = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = {
+						owned_by = SYR
+					}
+				}
+				cede_province = ROOT
+			}
+		}
+		DD_ML1_release_zongdu_effect = {
+			tag = SYR
+		}
+		hidden_effect = {
+			SYR = {
+				change_primary_culture = al_suryah_arabic
+			}
+		}
+	}
+	option = {
+		name = DD_ML1_9b
+		mashriq_region = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			add_province_modifier = {
+				name = DD_ML1_9b_modifier
+				duration = -1
+			}
+		}
+	}
+}
+#10 贯彻圣训
+country_event = {
+	id = DD_ML1.10
+	title = DD_ML1_10_t
+	desc = DD_ML1_10_d
+	picture = BIG_BOOK_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ML1_10a
+		add_country_modifier = {
+			name = DD_ML1_10a_modifier
+			duration = -1
+		}
+		custom_tooltip = DD_ML1_10a_tt
+	}
+}
+#11 民主的阿拉伯
+country_event = {
+	id = DD_ML1.11
+	title = DD_ML1_11_t
+	desc = DD_ML1_11_d
+	picture = DEBATE_REPUBLICAN_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ML1_11a
+		DD_on_change_tag = {
+			tag = UMA
+		}
+		#swap_free_idea_group = yes
+		custom_tooltip = DD_ML1_11a_tt
+		add_country_modifier = {
+			name = DD_ML1_11a_modifier
+			duration = -1
+		}
+		if = {
+			limit = {
+				NOT = {
+					government_rank = 3
+				}
+			}
+			set_government_rank = 3
+		}
+		change_government = republic
+		add_government_reform = NYDD_ML1_navy_reform_republic
+		hidden_effect = {
+			every_province = {
+				limit = {
+					NOT = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					religion_group = muslim
+				}
+				add_permanent_claim = ROOT
+			}
+			every_subject_country = {
+				limit = {
+					is_subject_of_type = DD_zongdu_muslim_subject
+				}
+				ROOT = {
+					create_subject = {
+						subject_type = DD_zongdu_muslim_subject
+						subject = PREV
+					}
+				}
+			}
+		}
+	}
+}
+#12 怒海狂涛
+country_event = {
+	id = DD_ML1.12
+	title = DD_ML1_12_t
+	desc = DD_ML1_12_d
+	picture = PIRATES_CAPTURED_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		OR = {
+			tag = ML1
+			was_tag = ML1
+		}
+	}
+	option = {
+		name = DD_ML1_12a
+		add_prestige_or_monarch_power = {
+			amount = 25
+		}
+		add_ruler_personality = legendary_pirate_personality
+	}
+}
+#13 海港上的少年
+country_event = {
+	id = DD_ML1.13
+	title = DD_ML1_13_t
+	desc = DD_ML1_13_d
+	picture = SHIP_SAILING_eventPicture
+
+	fire_only_once = yes
+	trigger = {
+		tag = ML1
+		sicily_area = {
+			type = all
+			country_or_non_sovereign_subject_holds = ROOT
+		}
+		western_sicily_area = {
+			type = all
+			country_or_non_sovereign_subject_holds = ROOT
+		}
+	}
+	mean_time_to_happen = {
+		years = 5
+	}
+
+	option = {
+		name = DD_ML1_13a
+		add_navy_tradition = 15
+		add_sailors = 1
+	}
+	after = {
+		country_event = {
+			id = DD_ML1.14
+			days = 3650
+			random = 1825
+		}
+	}
+}
+#14 海港上的少年2
+country_event = {
+	id = DD_ML1.14
+	title = DD_ML1_14_t
+	desc = DD_ML1_14_d
+	picture = SHIP_SAILING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ML1_14a
+		DD_ML1_14a = yes
+
+	}
+	option = {
+		name = DD_ML1_14b
+		DD_ML1_14b = yes
+
+	}
+}
+#15 海雷丁
+country_event = {
+	id = DD_ML1.15
+	title = DD_ML1_15_t
+	desc = DD_ML1_15_d
+	picture = HAYREDDIN_eventPicture
+
+	fire_only_once = yes
+	trigger = {
+		is_year = 1500
+		OR = {
+			tag = ML1
+			has_country_flag = TLC
+		}
+		algiers_area = {
+			country_or_non_sovereign_subject_holds = ROOT
+		}
+	}
+	mean_time_to_happen = {
+		years = 20
+	}
+	option = {
+		name = DD_ML1_15a
+		DD_ML1_15a = yes
+		add_ruler_personality = legendary_pirate_personality
+		add_ruler_personality = navigator_personality
+	}
+	option = {
+		name = DD_ML1_15b
+		DD_ML1_15b = yes
+	}
+}
+
+#16
+country_event = {
+	id = DD_ML1.16
+	title = DD_ML1_16_t
+	desc = DD_ML1_16_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ML1_16a
+
+	}
+}
+#17
+country_event = {
+	id = DD_ML1.17
+	title = DD_ML1_17_t
+	desc = DD_ML1_17_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ML1_17a
+
+	}
+}
+#18
+country_event = {
+	id = DD_ML1.18
+	title = DD_ML1_18_t
+	desc = DD_ML1_18_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ML1_18a
+
+	}
+}
+#19
+country_event = {
+	id = DD_ML1.19
+	title = DD_ML1_19_t
+	desc = DD_ML1_19_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ML1_19a
+
+	}
+}
+#20
+country_event = {
+	id = DD_ML1.20
+	title = DD_ML1_20_t
+	desc = DD_ML1_20_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ML1_20a
+
+	}
+}

@@ -1,0 +1,477 @@
+country_decisions = {
+	DD_VAL_decisions_1 = {
+		potential = {
+			has_country_flag = val_able_to_gather_sailors
+		}
+
+		allow = {
+			custom_trigger_tooltip = {
+				tooltip = decision_once_every_five_years
+				has_country_flag = val_able_to_gather_sailors
+				OR = {
+					NOT = { has_country_flag = val_had_gathered_sailors }
+					had_country_flag = {
+						flag = val_had_gathered_sailors
+						days = 1825
+					}
+				}
+			}
+			treasury = 100
+		}
+
+		effect = {
+			add_treasury = -100
+			add_sailors = 5000
+			clr_country_flag = val_had_gathered_sailors
+			set_country_flag = val_had_gathered_sailors
+		}
+
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				OR = {
+					NOT = { treasury = 200 }
+					NOT = { sailors_percentage = 0.30}
+				}
+			}
+		}
+	}
+
+	# DD_VAL_decisions_2 = {
+	# 	potential = {
+	# 		has_country_flag = val_mil_unite_spain_init
+	# 	}
+	# 	major = yes
+	# 	color = { 255 51 51 }
+	# 	allow = {
+	# 		has_country_flag = val_mil_unite_spain_init
+	# 	}
+
+	# 	effect = {
+	# 		clr_country_flag = val_mil_unite_spain_init
+	# 		set_country_flag = val_mil_unite_spain_start
+	# 		add_country_modifier = {
+	# 			name = VAL_modifier_4
+	# 			duration = -1
+	# 		}
+	# 	}
+
+	# 	ai_will_do = {
+	# 		factor = 0
+	# 	}
+	# }
+
+	DD_VAL_decisions_3 = {
+		potential = {
+			has_country_flag = DD_VAL_unlock_decisions_3
+		}
+		allow = {
+			custom_trigger_tooltip = { tooltip = decision_once_every_five_years }
+			OR = {
+				NOT = { has_country_flag = val_had_changed_merchants_buff }
+				had_country_flag = {
+					flag = val_had_changed_merchants_buff
+					days = 1825
+				}
+			}
+		}
+
+		effect = {
+			remove_country_modifier = VAL_modifier_22
+			remove_country_modifier = VAL_modifier_23
+			remove_country_modifier = VAL_modifier_24
+			country_event = {
+				id = val_events.36
+			}
+			clr_country_flag = val_had_changed_merchants_buff
+			set_country_flag = val_had_changed_merchants_buff
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	DD_VAL_decisions_4 = {
+		potential = {
+			has_country_flag = DD_VAL_able_to_get_papal_controller
+			religion = catholic
+		}
+		allow = {
+			is_papal_controller = no
+			papal_influence = 100
+		}
+
+		effect = {
+			transfer_papal_controller = ROOT
+			add_papal_influence = -100
+			add_country_modifier = {
+				name = VAL_modifier_10
+				duration = 365
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+
+	DD_VAL_decisions_5 = {
+		potential = {
+			has_country_flag = DD_VAL_unlock_decisions_5
+			4316 = {
+				NOT = {
+					has_great_project = {
+						type = suez_canal
+					}
+				}
+			}
+		}
+		allow = {
+			treasury = 2000
+			manpower = 50
+		}
+
+
+		effect = {
+			add_treasury = -2000
+			add_manpower = -50
+			4316 = {
+				add_great_project = {
+					type = suez_canal
+					instant = no
+					builder = root
+				}
+			}
+			clr_country_flag = DD_VAL_unlock_decisions_5
+		}
+
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				OR = {
+					NOT = { treasury = 2500 }
+					NOT = { manpower = 100 }
+				}
+			}
+		}
+	}
+
+	DD_VAL_decisions_6 = {
+		potential = {
+			has_country_flag = DD_VAL_unlock_decisions_6
+		}
+		major = yes
+		allow = {
+			hidden_trigger = {
+				has_country_flag = DD_VAL_unlock_decisions_6
+			}
+			france_region = {
+				type = all
+				is_core = ROOT
+			}
+			treasury = 1000
+		}
+
+		effect = {
+			add_treasury = -1000
+			add_prestige_or_monarch_power = {
+				amount = 200
+			}
+			add_power_projection = {
+				type = mission_rewards_power_projection
+				amount = 50
+			}
+			custom_tooltip = " "
+			country_event = {
+				id = val_events.37
+			}
+			clr_country_flag = DD_VAL_unlock_decisions_6
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+
+	DD_VAL_decisions_7 = {
+		potential = { has_country_flag = DD_VAL_unlock_decisions_7 }
+		major = yes
+		allow = {
+			custom_trigger_tooltip = { tooltip = decision_once_every_five_years }
+			hidden_trigger = {
+				OR = {
+					NOT = { has_country_flag = val_had_adjust_tax }
+					had_country_flag = {
+						flag = val_had_adjust_tax
+						days = 1825
+					}
+				}
+			}
+		}
+
+		effect = {
+			country_event = {
+				id = val_events.38
+			}
+			clr_country_flag = val_had_adjust_tax
+			set_country_flag = val_had_adjust_tax
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	DD_VAL_decisions_8 = {
+		potential = { has_country_flag = VAL_COLLAPSE }
+		major = yes
+		allow = {
+			is_bankrupt = no
+			stability = 3
+			NOT = {
+				republican_tradition = 50
+			}
+		}
+
+		effect = {
+			change_government = monarchy
+			add_government_reform = DD_VAL_valencia_monarch
+			clr_country_flag = VAL_COLLAPSE
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	# DD_VAL_restore_roman_empire = {
+	# 	major = yes
+	# 	potential = {
+	# 		mission_completed = VAL_expansion_missions_12
+	# 	}
+	# 	allow = {
+	# 		is_at_war = no
+	# 		is_free_or_tributary_trigger = yes
+	# 		is_nomad = no
+	# 		owns = 118
+	# 		118 = { is_state = yes }
+	# 	}
+	# 	effect = {
+	# 		118 = {
+	# 			move_capital_effect = yes
+	# 		}
+	# 		restore_country_name = yes
+	# 		change_tag = ROM
+	# 		on_change_tag_effect = yes
+	# 		custom_tooltip = roman_culture_provinces_tooltip
+	# 		hidden_effect = {
+	# 			every_owned_province = {
+	# 				limit = {
+	# 					culture_group = ROOT
+	# 				}
+	# 				change_culture = roman
+	# 			}
+	# 		}
+	# 		change_primary_culture = roman
+	# 		custom_tooltip = restore_roman_empire_tt
+	# 		hidden_effect = {
+	# 			every_owned_province = {
+	# 				limit = {
+	# 					is_part_of_hre = yes
+	# 				}
+	# 				set_in_empire = no
+	# 			}
+	# 		}
+	# 		set_government_rank = 3
+	# 		add_prestige_or_monarch_power = { amount = 50 }
+	# 		if = {
+	# 			limit = {
+	# 				has_dlc = "Domination"
+	# 			}
+	# 			if = {
+	# 				limit = {
+	# 					government = monarchy
+	# 					is_revolutionary = no
+	# 					NOT = { has_reform = celestial_empire }
+	# 				}
+	# 				hidden_effect = {
+	# 					unlock_government_reform = {
+	# 						government_reform = roman_empire_reform
+	# 					}
+	# 					unlock_government_reform = {
+	# 						government_reform = roman_republic_government
+	# 					}
+	# 				}
+	# 				add_government_reform = roman_empire_reform
+	# 			}
+	# 			else_if = {
+	# 				limit = {
+	# 					government = republic
+	# 					is_revolutionary = no
+	# 				}
+	# 				hidden_effect = {
+	# 					unlock_government_reform = {
+	# 						government_reform = roman_empire_reform
+	# 					}
+	# 					unlock_government_reform = {
+	# 						government_reform = roman_republic_government
+	# 					}
+	# 				}
+	# 				add_government_reform = roman_republic_government
+	# 			}
+	# 			else = {
+	# 				unlock_government_reform = {
+	# 					government_reform = roman_empire_reform
+	# 				}
+	# 				unlock_government_reform = {
+	# 					government_reform = roman_republic_government
+	# 				}
+	# 			}
+	# 		}
+	# 		add_core = 118 # Rome
+	# 		#if = {
+	# 		#	limit = {
+	# 		#		is_part_of_hre = yes
+	# 		#		is_elector = no
+	# 		#	}
+	# 		#	every_owned_province = {
+	# 		#		limit = {
+	# 		#			is_part_of_hre = yes
+	# 		#		}
+	# 		#		set_in_empire = no
+	# 		#	}
+	# 		#}
+	# 		if = {
+	# 			limit = { has_custom_ideas = no }
+	# 			country_event = { id = ideagroups.1 } #Swap Ideas
+	# 		}
+	# 		add_country_modifier = {
+	# 			name = "centralization_modifier"
+	# 			duration = 7300
+	# 		}
+	# 		set_country_flag = restored_rome_flag
+
+
+	# 		if = {
+	# 			limit = {
+	# 				has_country_modifier = ITA_blatant_roman_larp
+	# 			}
+	# 			remove_country_modifier = ITA_blatant_roman_larp
+	# 		}
+	# 	}
+	# 	ai_will_do = {
+	# 		factor = 100
+	# 	}
+	# }
+
+
+	DD_VAL_decisions_9 = {
+		major = yes
+		potential = {
+			has_country_flag = DD_VAL_able_to_trade_turkish
+		}
+
+		allow = {
+			hidden_trigger = {
+				has_country_flag = DD_VAL_able_to_trade_turkish
+			}
+			treasury = 1000
+			any_owned_province = {
+				trade_company_region = trade_company_constantinople
+				has_port = yes
+			}
+		}
+
+		effect = {
+			add_treasury = -1000
+			clr_country_flag = DD_VAL_able_to_trade_turkish
+
+			custom_tooltip = DD_VAL_MISSION_DESC_1
+			tooltip = {
+				add_province_modifier = {
+					name = VAL_local_modifier_10
+					duration = -1
+				}
+			}
+			hidden_effect = {
+				random_owned_province = {
+					limit = {
+						trade_company_region = trade_company_constantinople
+						has_port = yes
+					}
+					add_province_modifier = {
+						name = VAL_local_modifier_10
+						duration = -1
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				OR = {
+					NOT = { treasury = 1000 }
+				}
+			}
+		}
+	}
+
+
+	DD_VAL_decisions_10 = {
+		major = yes
+		potential = {
+			has_country_flag = DD_VAL_able_to_trade_crimea
+		}
+
+		allow = {
+			hidden_trigger = {
+				has_country_flag = DD_VAL_able_to_trade_crimea
+			}
+			treasury = 1000
+			any_owned_province = {
+				trade_company_region = trade_company_crimea
+				has_port = yes
+			}
+		}
+
+		effect = {
+			add_treasury = -1000
+			clr_country_flag = DD_VAL_able_to_trade_crimea
+
+			custom_tooltip = DD_VAL_MISSION_DESC_1
+			tooltip = {
+				add_province_modifier = {
+					name = VAL_local_modifier_10
+					duration = -1
+				}
+			}
+			hidden_effect = {
+				random_owned_province = {
+					limit = {
+						trade_company_region = trade_company_crimea
+						has_port = yes
+					}
+					add_province_modifier = {
+						name = VAL_local_modifier_10
+						duration = -1
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				OR = {
+					NOT = { treasury = 1000 }
+				}
+			}
+		}
+	}
+}

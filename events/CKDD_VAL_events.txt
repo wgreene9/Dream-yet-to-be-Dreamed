@@ -1,0 +1,3294 @@
+namespace = val_events
+
+country_event = { # 开局选择阿拉贡继承人事件
+	id = val_events.1
+	title = val_events.1.t
+	desc = val_events.1.d
+	picture = RELIGION_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+	major = yes
+	major_trigger = {
+		tag = ARA
+	}
+
+	trigger = {
+		tag = VAL
+	}
+
+	option = {
+		name = val_events.1.aa
+		custom_tooltip = val_events.1.aa.d
+		ai_chance = {
+			factor = 6
+		}
+		trigger = {
+			exists = ARA
+		}
+		remove_government_reform = DD_VAL_valencia_monarch
+		change_government = monarchy
+		add_government_reform = feudalism_reform
+		kill_heir = { allow_new_heir = no }
+		DD_VAL_1a_ruler = yes
+		ARA = {
+			country_event = {
+				id = val_events.8
+				days = 1
+			}
+		}
+		hidden_effect = {
+			set_country_flag = DD_VAL_aragon_flag
+			swap_non_generic_missions = yes
+		}
+		custom_tooltip = " "
+		complete_mission = VAL_spain_missions_1
+		ai_chance = {
+			factor = 100
+		}
+	}
+
+	option = {
+		name = val_events.1.bb
+
+		DD_VAL_RO_heir = yes
+		add_country_modifier = {
+			name = aragon_yoke
+			duration = -1
+		}
+		complete_mission = VAL_spain_missions_1
+		ai_chance = {
+			factor = 4
+		}
+	}
+}
+
+country_event = { #附庸VAL
+	id = val_events.8
+	title = val_events.8.t
+	desc = val_events.8.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = val_events.8.aa
+		tooltip = {
+			FROM = {
+				define_ruler = {
+					dynasty = ROOT
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+country_event = { # 灾难爆发
+	id = val_events.2
+	title = val_events.2.t
+	desc = val_events.2.d
+	picture = LIBERUM_VETO_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = val_events.2.aa
+		#这里理论上有个修正，但我不知道是什么
+		# add_coun
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+country_event = { # 灾难月度事件触发器
+	id = val_events.28
+	title = val_events.28.t
+	desc = val_events.28.d
+	picture = LIBERUM_VETO_eventPicture
+
+	is_triggered_only = yes
+	hidden = yes
+
+	trigger = {
+		any_country = {
+			is_subject_of = ROOT
+			liberty_desire = 50
+		}
+	}
+
+	option = {
+		name = val_events.28.aa
+		random_country = {
+			limit = {
+				is_subject_of = ROOT
+				liberty_desire = 50
+			}
+			country_event = {
+				id = val_events.29
+			}
+		}
+	}
+}
+
+country_event = { # 灾难事件(宣战)
+	id = val_events.29
+	title = val_events.29.t
+	desc = val_events.29.d
+	picture = easterngfx_COURT_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = val_events.29.aa
+		set_country_flag = DD_VAL_REBEL_SUBJECT
+		FROM = {
+			country_event = {
+				id = val_events.30
+			}
+		}
+		declare_war_with_cb = {
+			casus_belli = cb_independence_war
+			who = FROM
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+
+	option = {
+		name = val_events.29.bb
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+country_event = { # 灾难事件(被宣战)
+	id = val_events.30
+	title = val_events.30.t
+	desc = val_events.30.d
+	picture = REVOLT_HUNGARIAN_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = val_events.30.aa
+		custom_tooltip = val_events.30.aa.d
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+country_event = { # 灾难事件触发器(吞并)
+	id = val_events.31
+	title = val_events.31.t
+	desc = val_events.31.d
+	picture = LIBERUM_VETO_eventPicture
+
+	is_triggered_only = yes
+	hidden = yes
+
+	option = {
+		name = val_events.31.aa
+		VAL = {
+			country_event = {
+				id = val_events.32
+			}
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+country_event = { # 灾难事件(吞并)
+	id = val_events.32
+	title = val_events.32.t
+	desc = val_events.32.d
+	picture = COUNTRY_COLLAPSE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = val_events.32.aa
+		custom_tooltip = val_events.32.aa.d
+		tooltip = {
+			add_province_modifier = {
+				name = VAL_local_modifier_8
+				duration = 3650
+			}
+		}
+		hidden_effect = {
+			from = {
+				every_owned_province = {
+					cede_province = ROOT
+					add_province_modifier = {
+						name = VAL_local_modifier_8
+						duration = 3650
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = val_events.32.bb
+
+		vassalize = from
+		from = {
+			add_country_modifier = {
+				name = VAL_modifier_19
+				duration = 7300
+			}
+
+		}
+	}
+}
+
+country_event = { # 解决灾难
+	id = val_events.33
+	title = val_events.33.t
+	desc = val_events.33.d
+	picture = DIPLOMAT_INTERROGATION_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = val_events.33.aa
+		DD_change_ruler_3_stat = {
+			amount = 1
+		}
+
+		add_country_modifier = {
+			name = VAL_local_autonomy
+			duration = -1
+		}
+		clr_country_flag = val_disaster_appear
+		ai_chance = {
+			factor = 0
+		}
+	}
+
+	option = {
+		name = val_events.33.bb
+		custom_tooltip = val_events.33.bb.d
+
+		set_country_flag = DD_VAL_advanced_monument
+		DD_change_ruler_3_stat = {
+			amount = 1
+		}
+
+		add_country_modifier = {
+			name = VAL_modifier_20
+			duration = -1
+		}
+		clr_country_flag = val_disaster_appear
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+country_event = { # 统治者遇刺，用于触发灾难
+	id = val_events.34
+	title = val_events.34.t
+	desc = val_events.34.d
+	picture = KING_ASSASSINATION_eventPicture
+	fire_only_once = yes
+
+	mean_time_to_happen = {
+		months = 240
+	}
+
+	trigger = {
+		has_ruler_flag = VAL_great_conqueror
+		has_country_flag = val_mil_unite_spain_end
+	}
+
+
+	option = {
+		name = val_events.34.aa
+		custom_tooltip = val_disaster_appear_tt
+		clr_country_flag = val_mil_unite_spain_end
+		set_country_flag = val_disaster_appear
+
+		kill_ruler = yes
+
+
+		add_government_power = {
+		    mechanic_type = DD_VAL_government_stability_ability
+			power_type = DD_VAL_government_stability_power
+		    value = -20
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+country_event = { # From the yearly Tatar Yoke Tribute 每年触发事件
+	id = val_events.3
+	title = val_events.3.t
+	desc = val_events.3.d
+	picture = TRIBUTE_TO_TATARS_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		exists = ARA
+		NOT = {
+			war_with = ARA
+		}
+		is_subject = no
+		has_country_modifier = aragon_yoke
+	}
+    immediate = {
+        hidden_effect = {
+            export_to_variable = {
+                which = val_tribute_to_pay
+                value = monthly_income
+                who = ROOT
+            }
+            multiply_variable = {
+                which = val_tribute_to_pay
+                value = 2
+            }
+        }
+    }
+
+	#Pay the Annual Tribute
+	option = {
+		name = val_events.3.aa
+		custom_tooltip = val_events.3.aa.d
+		hidden_effect = {
+			ARA = {
+				country_event = {
+					id = val_events.4
+					days = 1
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 0
+				OR = {
+					NOT = { years_of_income = 0.3 }
+					ARA = {
+						OR = {
+							is_at_war = yes
+							NOT = { manpower_percentage = 0.5 }
+							NOT = { mil_power_cost = 50 }
+						}
+					}
+				}
+			}
+		}
+	}
+
+	#Refuse to pay the Annual Tribute
+	option = {
+		name = val_events.3.bb
+		custom_tooltip = val_events.3.bb.d
+		hidden_effect = {
+			ARA = {
+				country_event = {
+					id = val_events.5
+					days = 1
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 0
+				years_of_income = 0.3
+				ARA = {
+					is_at_war = no
+					manpower_percentage = 0.5
+					mil_power_cost = 50
+				}
+			}
+		}
+	}
+}
+
+country_event = { # FROM pays Tribute
+	id = val_events.4
+	title = val_events.4.t
+	desc = val_events.4.d
+	picture = ECONOMICALLY_TALLANTED_RULER_eventPicture
+	is_triggered_only = yes
+
+    immediate = {
+        hidden_effect = {
+            export_to_variable = {
+                which = val_tribute_to_pay
+                value = monthly_income
+                who = FROM
+            }
+            multiply_variable = {
+                which = val_tribute_to_pay
+                value = 2
+            }
+        }
+    }
+
+	option = {
+		name = val_events.4.aa
+		add_truce_with = FROM
+		transfer_treasury = {
+			giver = FROM
+			taker = ROOT
+			variable = val_tribute_to_pay
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = val_events.5.aa
+		trigger = {
+			ai = no
+		}
+
+		add_casus_belli = {
+			type = cb_vassalize_mission
+			target = FROM
+			months = 120
+		}
+		FROM = {
+			every_owned_province = {
+				limit = {
+					region = iberia_region
+				}
+				add_claim = ROOT
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = { # FROM refuses to pay Tribute
+	id = val_events.5
+	title = val_events.5.t
+	desc = val_events.5.d
+	picture = PROTESTANT_RELIGIOUS_DOUBTS_eventPicture
+	is_triggered_only = yes
+
+	#Retaliate against them!
+	option = {
+		name = val_events.5.aa
+
+		add_casus_belli = {
+			type = cb_vassalize_mission
+			target = FROM
+			months = 120
+		}
+		FROM = {
+			every_owned_province = {
+				limit = {
+					region = iberia_region
+				}
+				add_claim = ROOT
+			}
+		}
+
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 0
+				OR = {
+					is_at_war = yes
+					NOT = { manpower_percentage = 0.5 }
+					NOT = { mil_power_cost = 50 }
+				}
+			}
+		}
+	}
+
+	#We have to live without it
+	option = {
+		name = val_events.5.bb
+		add_prestige = -5
+
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 0
+				is_at_war = no
+				manpower_percentage = 0.5
+				mil_power_cost = 50
+			}
+			modifier = {
+				factor = 0
+				truce_with = ROOT
+			}
+		}
+	}
+}
+
+country_event = { # 解放加泰罗尼亚
+	id = val_events.6
+	title = val_events.6.t
+	desc = val_events.6.d
+	picture = ANGRY_MOB_eventPicture
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			ARA = {
+				every_owned_province = {
+					limit = {
+						area = catalonia_area
+						has_influencing_fort = no
+						not = { is_capital_of = ARA }
+					}
+					add_core = CAT
+					cede_province = CAT
+				}
+			}
+			CAT = {
+				change_government = republic
+				add_government_reform = peasants_republic
+				NYDD_country_start_effect = yes
+			}
+			ARA = {
+				declare_war_with_cb = {
+					who = CAT
+					casus_belli = cb_annex
+				}
+			}
+		}
+	}
+
+	option = {
+		name = val_events.6.aa
+		custom_tooltip = val_events.6.aa.d
+		create_alliance = CAT
+		set_country_flag = support_cat_dependent
+		every_country = {
+			limit = {
+				capital_scope = { region = iberia_region }
+				dominant_religion = catholic
+				NOT = { tag = CAT }
+			}
+			add_opinion	 = {
+				who = ROOT
+				modifier = support_ara_remensa
+			}
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = val_events.6.bb
+		ai_chance = {
+			factor = 0
+		}
+	}
+
+	after = {
+
+	}
+}
+
+country_event = { # 附庸加泰
+	id = val_events.9
+	title = val_events.9.t
+	desc = val_events.9.d
+	picture = DIPLOMACY_SIGNING_eventPicture
+	fire_only_once = yes
+	mean_time_to_happen = {
+		days = 1
+	}
+
+	trigger = {
+		has_country_flag = support_cat_dependent
+		alliance_with = CAT
+		CAT = {
+			is_at_war = no
+		}
+	}
+
+	option = {
+		name = val_events.9.aa
+		vassalize = CAT
+		clr_country_flag = support_cat_dependent
+	}
+}
+
+country_event = { # 和阿非利加贸易
+	id = val_events.7
+	title = val_events.7.t
+	desc = val_events.7.d
+	picture = WESTERNISATION_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = val_events.7.aa
+		add_country_modifier = {
+			name = VAL_mil_support
+			duration = 7300
+		}
+		341 = {
+			add_trade_modifier = {
+				who = ROOT
+				duration = 7300
+				power = -25
+				key = VAL_trans_trade
+			}
+		}
+		VAL = {
+			country_event = {
+				id = val_events.10
+				days = 1
+			}
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = val_events.7.bb
+		VAL = {
+			country_event = {
+				id = val_events.11
+				days = 1
+			}
+		}
+		add_opinion = {
+			who = VAL
+			modifier = VAL_refuse_to_trans
+		}
+		add_country_modifier = {
+			name = VAL_refuse_trans_trade
+			duration = 3650
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+country_event = { # 同意👆
+	id = val_events.10
+	title = val_events.10.t
+	desc = val_events.10.d
+	picture = DIPLOMACY_SIGNING_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = val_events.10.aa
+		341 = {
+			add_trade_modifier = {
+				who = ROOT
+				duration = 7300
+				power = 50
+				key = VAL_trans_trade_acpt
+			}
+		}
+	}
+}
+
+country_event = { # 拒绝👆
+	id = val_events.11
+	title = val_events.11.t
+	desc = val_events.11.d
+	picture = MERCHANTS_ARGUING_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = val_events.11.aa
+		tooltip = {
+			from = {
+				add_country_modifier = {
+					name = VAL_refuse_trans_trade
+					duration = 3650
+				}
+			}
+		}
+	}
+}
+
+country_event = { # 海洋领事会 来自原版flavor_ara.2和flavor_ara.1事件结合
+	id = val_events.12
+	title = val_events.12.t
+	desc = val_events.12.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = val_events.12.aa
+		add_government_reform = DD_VAL_consulate_of_the_sea
+		add_country_modifier = {
+			name = ara_book_consulate_sea
+			duration = 7300
+		}
+	}
+}
+
+country_event = { # 开启伊比利亚征服
+	id = val_events.13
+	title = val_events.13.t
+	desc = val_events.13.d
+	picture = LIBERUM_VETO_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = val_events.13.aa
+		custom_tooltip = val_events.13.aa.d
+		custom_tooltip = DD_VAL_decisions_2_desc
+		set_country_flag = val_mil_unite_spain_start
+		add_country_modifier = {
+			name = VAL_modifier_4
+			duration = -1
+		}
+		#set_country_flag = val_mil_unite_spain_init # 解锁DD_VAL_decisions_2决议
+		ai_chance = {
+			factor = 0
+		}
+	}
+
+	option = {
+		name = val_events.13.bb
+		ai_chance = {
+			factor = 1
+		}
+		add_country_modifier = {
+			name = VAL_modifier_4_2
+			duration = 7300
+		}
+	}
+}
+
+country_event = { # 切萨雷 波吉亚
+	id = val_events.14
+	title = val_events.14.t
+	desc = val_events.14.d
+	picture = COURT_eventPicture
+	fire_only_once = yes
+
+	trigger = {
+		AND = {
+			tag = VAL
+			OR = {
+				has_reform = DD_VAL_valencia_monarch
+				has_reform = DD_VAL_valencia_monarch_reformed
+			}
+			is_year = 1485
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 12
+	}
+
+	option = {
+		name = val_events.14.aa
+		DD_VAL_CSR_heir = yes
+	}
+
+	option = {
+		name = val_events.14.bb
+	}
+}
+
+country_event = { # 政府能力，强制集权
+	id = val_events.15
+	title = val_events.15.t
+	desc = val_events.15.d
+	picture = NOBLE_ESTATE_DEMANDS_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = val_events.15.aa
+		add_dip_power = -50
+		add_country_modifier = {
+			name = VAL_govern_reform2
+			duration = 365
+		}
+	}
+
+	option = {
+		name = val_events.15.bb
+		add_mil_power = -50
+		add_country_modifier = {
+			name = VAL_govern_reform1
+			duration = 365
+		}
+	}
+
+	option = {
+		highlight = yes
+		trigger = {
+			OR = {
+				ruler_has_personality = well_connected_personality
+			}
+		}
+		name = val_events.15.cc
+		add_country_modifier = {
+			name = VAL_govern_reform1
+			duration = 365
+		}
+	}
+
+	option = {
+		highlight = yes
+		trigger = {
+			OR = {
+				ruler_has_personality = intricate_web_weaver_personality
+			}
+		}
+		name = val_events.15.dd
+		add_prestige = -20
+	}
+
+	option = {
+		highlight = yes
+		trigger = {
+			OR = {
+				ruler_has_personality = charismatic_negotiator_personality
+				ruler_has_personality = silver_tongue_personality
+			}
+		}
+		name = val_events.15.ee
+		add_dip_power = -50
+	}
+}
+
+country_event = { # 伟大凯旋
+	id = val_events.16
+	title = val_events.16.t
+	desc = val_events.16.d
+	picture = BYZ_REVOLUTION_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = val_events.16.aa
+		remove_country_modifier = VAL_modifier_4
+		set_ruler_flag = VAL_great_conqueror
+		DD_add_ruler_personality = {
+			personality = legendary_conqueror_personality
+		}
+		clr_country_flag = val_mil_unite_spain_start
+		set_country_flag = val_mil_unite_spain_end
+
+
+		add_government_power = {
+		    mechanic_type = DD_VAL_government_stability_ability
+			power_type = DD_VAL_government_stability_power
+		    value = 50
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+country_event = { # 灾难浮现
+	id = val_events.17
+	title = val_events.17.t
+	desc = val_events.17.d
+	picture = SPY_eventPicture
+
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_ruler_flag = VAL_great_conqueror }
+		has_country_flag = val_mil_unite_spain_end
+	}
+
+
+	option = {
+		name = val_events.17.aa
+		custom_tooltip = val_disaster_appear_tt
+		clr_country_flag = val_mil_unite_spain_end
+		set_country_flag = val_disaster_appear
+
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+country_event = { # 基督整合方案
+	id = val_events.18
+	title = val_events.18.t
+	desc = val_events.18.d
+	picture = LIBERUM_VETO_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = val_events.18.aa
+		add_accepted_culture_or_dip_power = {
+			culture = asutuliyasi
+			free = yes
+		}
+		add_accepted_culture_or_dip_power = {
+			culture = lusitania
+			free = yes
+		}
+		add_accepted_culture_or_dip_power = {
+			culture = castillian
+			free = yes
+		}
+		add_accepted_culture_or_dip_power = {
+			culture = leonese
+			free = yes
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+
+	option = {
+		name = val_events.18.bb
+		custom_tooltip = val_events.18.bb.d
+		tooltip = {
+			add_nationalism = -10
+			add_province_modifier = {
+				name = VAL_local_modifier_105
+				duration = -1
+			}
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					region = iberia_region
+					religion_group = christian
+					NOT = {
+						culture = ROOT
+					}
+				}
+				add_nationalism = -10
+				add_province_modifier = {
+					name = VAL_local_modifier_105
+					duration = -1
+				}
+			}
+
+		}
+
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+country_event = { # 穆斯林整合方案
+	id = val_events.19
+	title = val_events.19.t
+	desc = val_events.19.d
+	picture = muslimgfx_ANGRY_MOB_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = val_events.19.aa
+		custom_tooltip = val_events.19.aa.d
+		tooltip = {
+			add_province_modifier = {
+				name = VAL_local_modifier_6
+				duration = 7300
+			}
+		}
+
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					region = iberia_region
+					religion_group = muslim
+				}
+				add_province_modifier = {
+					name = VAL_local_modifier_6
+					duration = 7300
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = val_events.19.bb
+		custom_tooltip = val_events.19.bb.d
+		hidden_effect = {
+			iberia_region = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					OR = {
+						culture_group = adulusian_cg
+						culture_group = iberian
+					}
+					religion_group = muslim
+				}
+				change_culture = ROOT
+				change_religion = ROOT
+				set_variable = {
+					which = val_amount_of_dev
+					value = 0
+				}
+				export_to_variable = {
+					which = val_amount_of_dev
+					value = trigger_value:development
+				}
+				multiply_variable = {
+					which = val_amount_of_dev
+					value = 0.6
+				}
+				while = {
+					limit = {
+						check_variable = {
+							which = val_amount_of_dev
+							value = 0
+						}
+						OR = {
+							base_tax = 2
+							base_production = 2
+							base_manpower = 2
+						}
+					}
+					random_list = {
+						1 = {
+							trigger = {
+								base_tax = 2
+							}
+							add_base_tax = -1
+							add_devastation = 20
+							ROOT = { add_treasury = 10 }
+						}
+						1 = {
+							trigger = {
+								base_production = 2
+							}
+							add_base_production = -1
+							add_devastation = 20
+							ROOT = { add_treasury = 10 }
+						}
+						1 = {
+							trigger = {
+								base_manpower = 2
+							}
+							add_base_manpower = -1
+							add_devastation = 20
+							ROOT = { add_treasury = 10 }
+						}
+					}
+					change_variable = {
+						which = val_amount_of_dev
+						value = -1
+					}
+				}
+				set_variable = {
+					which = val_amount_of_dev
+					value = 0
+				}
+			}
+		}
+
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = val_events.19.cc
+		custom_tooltip = val_events.19.aa.d
+		tooltip = {
+			add_province_modifier = {
+				name = VAL_local_modifier_7
+				duration = 7300
+			}
+		}
+
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					OR = {
+						culture_group = adulusian_cg
+						culture_group = iberian
+					}
+					religion_group = muslim
+				}
+				add_province_modifier = {
+					name = VAL_local_modifier_7
+					duration = 7300
+				}
+			}
+		}
+
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+country_event = { # 政府能力，改革
+	id = val_events.20
+	title = val_events.20.t
+	desc = val_events.20.d
+	picture = REFORM_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		trigger = {
+			NOT = {
+				has_country_flag = VAL_adm_reform
+			}
+		}
+		name = val_events.20.aa
+		set_country_flag = VAL_adm_reform
+		add_country_modifier = {
+			name = VAL_modifier_12
+			duration = 18250
+		}
+	}
+
+	option = {
+		trigger = {
+			NOT = {
+				has_country_flag = VAL_mil_reform
+			}
+		}
+		name = val_events.20.bb
+		set_country_flag = VAL_mil_reform
+		custom_tooltip = unlock_merc_DD_VAL_citizen_tt
+		set_country_flag = merc_DD_VAL_citizen
+	}
+
+	option = {
+		trigger = {
+			NOT = {
+				has_country_flag = VAL_court_reform
+			}
+		}
+		name = val_events.20.cc
+		set_country_flag = VAL_court_reform
+		add_country_modifier = {
+			name = VAL_modifier_13
+			duration = 18250
+		}
+	}
+
+	option = {
+		trigger = {
+			NOT = {
+				has_country_flag = VAL_citizen_reform
+			}
+		}
+		name = val_events.20.dd
+		set_country_flag = VAL_citizen_reform
+		add_country_modifier = {
+			name = VAL_modifier_14
+			duration = 18250
+		}
+	}
+}
+
+country_event = { # 完成改革
+	id = val_events.21
+	title = val_events.21.t
+	desc = val_events.21.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = val_events.21.aa
+		set_country_flag = unlock_DD_VAL_valencia_monarch_reformed
+		add_government_reform = DD_VAL_valencia_monarch_reformed
+		custom_tooltip = val_events.21.aa.d
+	}
+}
+
+country_event = { # 脱离帝国
+	id = val_events.22
+	title = val_events.22.t
+	desc = val_events.22.d
+	picture = DIPLOMAT_INTERROGATION_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = val_events.22.aa
+		add_casus_belli = {
+		    target = FROM
+		    type = cb_force_join_hre
+		    months = 240
+		}
+
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+country_event = { # 用于触发val_events.22
+	id = val_events.23
+	title = val_events.23.t
+	desc = val_events.23.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+	hidden = yes
+
+	option = {
+		emperor = {
+			country_event = {
+				id = val_events.22
+			}
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+country_event = { # 变罗马前置事件1
+	id = val_events.24
+	title = val_events.24.t
+	desc = val_events.24.d
+	picture = BIG_BOOK_eventPicture
+	fire_only_once = yes
+
+	trigger = {
+		has_ruler_flag = DD_VAL_Cesare_OF_VALENCIA
+	}
+
+	mean_time_to_happen = {
+		months = 1000
+		modifier = {
+			factor = 0.8
+			total_development = 400
+		}
+		modifier = {
+			factor = 0.5
+			total_development = 1000
+		}
+		modifier = {
+			factor = 0.5
+			is_papal_controller =  yes
+		}
+		modifier = {
+			factor = 0.5
+			118 = {
+				country_or_subject_holds = ROOT
+			}
+		}
+	}
+
+	option = {
+		name = val_events.24.aa
+		add_treasury = -100
+		hidden_effect = {
+			set_country_flag = DD_VAL_FORM_ROME_1
+		}
+	}
+
+	option = {
+		name = val_events.24.bb
+	}
+}
+
+country_event = { # 变罗马前置事件2
+	id = val_events.25
+	title = val_events.25.t
+	desc = val_events.25.d
+	picture = COUNCIL_TRENT_eventPicture
+	fire_only_once = yes
+
+	trigger = {
+		has_country_flag = DD_VAL_FORM_ROME_1
+		#owns =
+		OR = {
+			is_papal_controller = yes
+			118 = {
+				country_or_subject_holds = ROOT
+			}
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 2000
+		modifier = {
+			factor = 0.8
+			ruler_has_personality = intricate_web_weaver_personality
+		}
+		modifier = {
+			factor = 0.8
+			total_development = 400
+		}
+		modifier = {
+			factor = 0.5
+			total_development = 1000
+		}
+		modifier = {
+			factor = 0.5
+			is_papal_controller =  yes
+		}
+		modifier = {
+			factor = 0.8
+			is_great_power = yes
+		}
+		modifier = {
+			factor = 0.5
+			118 = {
+				country_or_subject_holds = ROOT
+			}
+		}
+	}
+
+	option = {
+		name = val_events.25.aa
+		add_adm_power = -50
+		add_dip_power = -50
+		add_mil_power = -50
+		hidden_effect = {
+			clr_country_flag = DD_VAL_FORM_ROME_1
+			set_country_flag = DD_VAL_FORM_ROME_2
+		}
+	}
+
+	option = {
+		name = val_events.25.bb
+	}
+}
+
+country_event = { # 变罗马事件
+	id = val_events.26
+	title = val_events.26.t
+	desc = val_events.26.d
+	picture = DIET_eventPicture
+	fire_only_once = yes
+
+	trigger = {
+		has_country_flag = DD_VAL_FORM_ROME_2
+		118 = {
+			country_or_subject_holds = ROOT
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 1000
+		modifier = {
+			factor = 0.5
+			total_development = 1000
+		}
+		modifier = {
+			factor = 0.5
+			is_great_power = yes
+		}
+		modifier = {
+			factor = 1.6
+			great_power_rank = 4
+		}
+	}
+
+	option = {
+		name = val_events.26.aa
+		hidden_effect = {
+			clr_country_flag = DD_VAL_FORM_ROME_2
+			set_country_flag = DD_VAL_EASIER_ROME
+		}
+		custom_tooltip = NYDD_LON_new_roma_glory_tt
+		hidden_effect = {
+			set_country_flag = DD_reduce_roman_empire_trigger_flag
+			every_province = {
+				limit = {
+					BYZ_roman_empire_decision_trigger = yes
+				}
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+}
+
+country_event = { # 扩张行政机构
+	id = val_events.27
+	title = val_events.27.t
+	desc = val_events.27.d
+	picture = OVEREXTENSION_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = val_events.27.aa
+		add_country_modifier = {
+			name = VAL_modifier_17
+			duration = -1
+		}
+	}
+
+	option = {
+		name = val_events.27.bb
+		add_country_modifier = {
+			name = VAL_modifier_18
+			duration = -1
+		}
+	}
+}
+
+country_event = { # 东方贸易合作伙伴
+	id = val_events.35
+	title = val_events.35.t
+	desc = val_events.35.d
+	picture = TRADE_GOODS_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = val_events.35.aa
+		custom_tooltip = val_events.35.aa.d
+		set_country_flag = DD_VAL_cooperate_with_christian
+	}
+
+	option = {
+		name = val_events.35.bb
+		custom_tooltip = val_events.35.bb.d
+		set_country_flag = DD_VAL_cooperate_with_muslim
+	}
+
+	option = {
+		name = val_events.35.cc
+		custom_tooltip = val_events.35.cc.d
+		151 = {
+			add_permanent_claim = root
+		}
+		2315 = {
+			add_permanent_claim = root
+		}
+	}
+}
+
+country_event = { # 改变贸易政策
+	id = val_events.36
+	title = val_events.36.t
+	desc = val_events.36.d
+	picture = ECONOMY_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = val_events.36.aa
+		add_country_modifier = {
+			name = VAL_modifier_22
+			duration = -1
+		}
+	}
+
+	option = {
+		name = val_events.36.bb
+		add_country_modifier = {
+			name = VAL_modifier_23
+			duration = -1
+		}
+	}
+
+	option = {
+		name = val_events.36.cc
+		add_country_modifier = {
+			name = VAL_modifier_24
+			duration = -1
+		}
+	}
+}
+
+country_event = { # 加冕法兰西国王
+	id = val_events.37
+	title = val_events.37.t
+	desc = val_events.37.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = val_events.37.aa
+		custom_tooltip = val_events.37.aa.d
+
+		change_estate_land_share = {
+			estate = all
+			share = -20
+		}
+		hidden_effect = {
+			set_country_flag = DD_VAL_unlock_decisions_7
+			if = {
+				limit = {
+					has_country_flag = DD_VAL_TAX_LEVEL_1
+				}
+				france_region = {
+					limit = {
+						culture_group = french
+						owned_by = ROOT
+					}
+
+					add_province_modifier = {
+						name = VAL_local_modifier_11
+						duration = -1
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_flag = DD_VAL_TAX_LEVEL_2
+				}
+				france_region = {
+					limit = {
+						culture_group = french
+						owned_by = ROOT
+					}
+
+					add_province_modifier = {
+						name = VAL_local_modifier_12
+						duration = -1
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_flag = DD_VAL_TAX_LEVEL_3
+				}
+				france_region = {
+					limit = {
+						culture_group = french
+						owned_by = ROOT
+					}
+
+					add_province_modifier = {
+						name = VAL_local_modifier_13
+						duration = -1
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_flag = DD_VAL_TAX_LEVEL_4
+				}
+				france_region = {
+					limit = {
+						culture_group = french
+						owned_by = ROOT
+					}
+
+					add_province_modifier = {
+						name = VAL_local_modifier_14
+						duration = -1
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_flag = DD_VAL_TAX_LEVEL_5
+				}
+				france_region = {
+					limit = {
+						culture_group = french
+						owned_by = ROOT
+					}
+
+					add_province_modifier = {
+						name = VAL_local_modifier_15
+						duration = -1
+					}
+				}
+			}
+			else = {
+				set_country_flag = DD_VAL_TAX_LEVEL_1
+				france_region = {
+					limit = {
+						culture_group = french
+						owned_by = ROOT
+					}
+
+					add_province_modifier = {
+						name = VAL_local_modifier_11
+						duration = -1
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = val_events.37.bb
+		france_region = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			add_province_modifier = {
+				name = DD_VAL_self_govern_prov_modifier
+				duration = -1
+			}
+		}
+	}
+}
+
+country_event = { # 调整王室领地税收事件
+	id = val_events.38
+	title = val_events.38.t
+	desc = val_events.38.d
+	picture = ECONOMICALLY_TALLANTED_RULER_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		trigger = {
+			NOT = { has_country_flag = DD_VAL_TAX_LEVEL_5 }
+		}
+		name = val_events.38.aa
+
+		if = {
+			limit = {
+				has_country_flag = DD_VAL_TAX_LEVEL_1
+			}
+			custom_tooltip = DD_VAL_MISSION_DESC_3
+			tooltip = {
+				remove_province_modifier = VAL_local_modifier_11
+				add_province_modifier = {
+					name = "VAL_local_modifier_12"
+					duration = -1
+				}
+			}
+			hidden_effect = {
+				france_region = {
+					limit = {
+						has_province_modifier = VAL_local_modifier_11
+						owned_by = ROOT
+						culture_group = french
+					}
+					remove_province_modifier = VAL_local_modifier_11
+					add_province_modifier = {
+						name = VAL_local_modifier_12
+						duration = -1
+					}
+				}
+				italy_region = {
+					limit = {
+						has_province_modifier = VAL_local_modifier_11
+						owned_by = ROOT
+						culture_group = latin
+					}
+					remove_province_modifier = VAL_local_modifier_11
+					add_province_modifier = {
+						name = VAL_local_modifier_12
+						duration = -1
+					}
+				}
+				clr_country_flag = DD_VAL_TAX_LEVEL_1
+				set_country_flag = DD_VAL_TAX_LEVEL_2
+			}
+		}
+		else_if = {
+			limit = {
+				has_country_flag = DD_VAL_TAX_LEVEL_2
+			}
+			custom_tooltip = DD_VAL_MISSION_DESC_3
+			tooltip = {
+				remove_province_modifier = VAL_local_modifier_12
+				add_province_modifier = {
+					name = "VAL_local_modifier_13"
+					duration = -1
+				}
+			}
+			hidden_effect = {
+				france_region = {
+					limit = {
+						has_province_modifier = VAL_local_modifier_12
+						owned_by = ROOT
+						culture_group = french
+					}
+					remove_province_modifier = VAL_local_modifier_12
+					add_province_modifier = {
+						name = VAL_local_modifier_13
+						duration = -1
+					}
+				}
+				italy_region = {
+					limit = {
+						has_province_modifier = VAL_local_modifier_12
+						owned_by = ROOT
+						culture_group = latin
+					}
+					remove_province_modifier = VAL_local_modifier_12
+					add_province_modifier = {
+						name = VAL_local_modifier_13
+						duration = -1
+					}
+				}
+				clr_country_flag = DD_VAL_TAX_LEVEL_2
+				set_country_flag = DD_VAL_TAX_LEVEL_3
+			}
+		}
+		else_if = {
+			limit = {
+				has_country_flag = DD_VAL_TAX_LEVEL_3
+			}
+			custom_tooltip = DD_VAL_MISSION_DESC_3
+			tooltip = {
+				remove_province_modifier = VAL_local_modifier_13
+				add_province_modifier = {
+					name = "VAL_local_modifier_14"
+					duration = -1
+				}
+			}
+			hidden_effect = {
+				france_region = {
+					limit = {
+						has_province_modifier = VAL_local_modifier_13
+						owned_by = ROOT
+						culture_group = french
+					}
+					remove_province_modifier = VAL_local_modifier_13
+					add_province_modifier = {
+						name = VAL_local_modifier_14
+						duration = -1
+					}
+				}
+				italy_region = {
+					limit = {
+						has_province_modifier = VAL_local_modifier_13
+						owned_by = ROOT
+						culture_group = latin
+					}
+					remove_province_modifier = VAL_local_modifier_13
+					add_province_modifier = {
+						name = VAL_local_modifier_14
+						duration = -1
+					}
+				}
+				clr_country_flag = DD_VAL_TAX_LEVEL_3
+				set_country_flag = DD_VAL_TAX_LEVEL_4
+			}
+		}
+		else_if = {
+			limit = {
+				has_country_flag = DD_VAL_TAX_LEVEL_4
+			}
+			custom_tooltip = DD_VAL_MISSION_DESC_3
+			tooltip = {
+				remove_province_modifier = VAL_local_modifier_14
+				add_province_modifier = {
+					name = "VAL_local_modifier_15"
+					duration = -1
+				}
+			}
+			hidden_effect = {
+				france_region = {
+					limit = {
+						has_province_modifier = VAL_local_modifier_14
+						owned_by = ROOT
+						culture_group = french
+					}
+					remove_province_modifier = VAL_local_modifier_14
+					add_province_modifier = {
+						name = VAL_local_modifier_15
+						duration = -1
+					}
+				}
+				italy_region = {
+					limit = {
+						has_province_modifier = VAL_local_modifier_14
+						owned_by = ROOT
+						culture_group = latin
+					}
+					remove_province_modifier = VAL_local_modifier_14
+					add_province_modifier = {
+						name = VAL_local_modifier_15
+						duration = -1
+					}
+				}
+				clr_country_flag = DD_VAL_TAX_LEVEL_4
+				set_country_flag = DD_VAL_TAX_LEVEL_5
+			}
+		}
+	}
+
+	option = {
+		trigger = {
+			NOT = { has_country_flag = DD_VAL_TAX_LEVEL_1 }
+		}
+		name = val_events.38.bb
+		if = {
+			limit = {
+				has_country_flag = DD_VAL_TAX_LEVEL_2
+			}
+			custom_tooltip = DD_VAL_MISSION_DESC_3
+			tooltip = {
+				remove_province_modifier = VAL_local_modifier_12
+				add_province_modifier = {
+					name = "VAL_local_modifier_11"
+					duration = -1
+				}
+			}
+			hidden_effect = {
+				france_region = {
+					limit = {
+						has_province_modifier = VAL_local_modifier_12
+						culture_group = french
+					}
+					remove_province_modifier = VAL_local_modifier_12
+					add_province_modifier = {
+						name = VAL_local_modifier_11
+						duration = -1
+					}
+				}
+				italy_region = {
+					limit = {
+						has_province_modifier = VAL_local_modifier_12
+						culture_group = latin
+					}
+					remove_province_modifier = VAL_local_modifier_12
+					add_province_modifier = {
+						name = VAL_local_modifier_11
+						duration = -1
+					}
+				}
+				clr_country_flag = DD_VAL_TAX_LEVEL_2
+				set_country_flag = DD_VAL_TAX_LEVEL_1
+			}
+		}
+		else_if = {
+			limit = {
+				has_country_flag = DD_VAL_TAX_LEVEL_3
+			}
+			custom_tooltip = DD_VAL_MISSION_DESC_3
+			tooltip = {
+				remove_province_modifier = VAL_local_modifier_13
+				add_province_modifier = {
+					name = "VAL_local_modifier_12"
+					duration = -1
+				}
+			}
+			hidden_effect = {
+				france_region = {
+					limit = {
+						has_province_modifier = VAL_local_modifier_13
+						culture_group = french
+					}
+					remove_province_modifier = VAL_local_modifier_13
+					add_province_modifier = {
+						name = VAL_local_modifier_12
+						duration = -1
+					}
+				}
+				italy_region = {
+					limit = {
+						has_province_modifier = VAL_local_modifier_13
+						culture_group = latin
+					}
+					remove_province_modifier = VAL_local_modifier_13
+					add_province_modifier = {
+						name = VAL_local_modifier_12
+						duration = -1
+					}
+				}
+
+				clr_country_flag = DD_VAL_TAX_LEVEL_3
+				set_country_flag = DD_VAL_TAX_LEVEL_2
+			}
+		}
+		else_if = {
+			limit = {
+				has_country_flag = DD_VAL_TAX_LEVEL_4
+			}
+			custom_tooltip = DD_VAL_MISSION_DESC_3
+			tooltip = {
+				remove_province_modifier = VAL_local_modifier_14
+				add_province_modifier = {
+					name = "VAL_local_modifier_13"
+					duration = -1
+				}
+			}
+			hidden_effect = {
+				france_region = {
+					limit = {
+						has_province_modifier = VAL_local_modifier_14
+						culture_group = french
+					}
+					remove_province_modifier = VAL_local_modifier_14
+					add_province_modifier = {
+						name = VAL_local_modifier_13
+						duration = -1
+					}
+				}
+				italy_region = {
+					limit = {
+						has_province_modifier = VAL_local_modifier_14
+						culture_group = latin
+					}
+					remove_province_modifier = VAL_local_modifier_14
+					add_province_modifier = {
+						name = VAL_local_modifier_13
+						duration = -1
+					}
+				}
+
+				clr_country_flag = DD_VAL_TAX_LEVEL_4
+				set_country_flag = DD_VAL_TAX_LEVEL_3
+			}
+		}
+		else_if = {
+			limit = {
+				has_country_flag = DD_VAL_TAX_LEVEL_5
+			}
+			custom_tooltip = DD_VAL_MISSION_DESC_3
+			tooltip = {
+				remove_province_modifier = VAL_local_modifier_15
+				add_province_modifier = {
+					name = "VAL_local_modifier_14"
+					duration = -1
+				}
+			}
+			hidden_effect = {
+				france_region = {
+					limit = {
+						has_province_modifier = VAL_local_modifier_15
+						culture_group = french
+					}
+					remove_province_modifier = VAL_local_modifier_15
+					add_province_modifier = {
+						name = VAL_local_modifier_14
+						duration = -1
+					}
+				}
+				italy_region = {
+					limit = {
+						has_province_modifier = VAL_local_modifier_15
+						culture_group = latin
+					}
+					remove_province_modifier = VAL_local_modifier_15
+					add_province_modifier = {
+						name = VAL_local_modifier_14
+						duration = -1
+					}
+				}
+				clr_country_flag = DD_VAL_TAX_LEVEL_5
+				set_country_flag = DD_VAL_TAX_LEVEL_4
+			}
+		}
+	}
+
+	option = {
+		name = val_events.38.cc
+	}
+}
+
+country_event = { # 农民叛逃事件触发器
+	id = val_events.39
+	title = val_events.39.t
+	desc = val_events.39.d
+	picture = COURT_eventPicture
+	hidden = yes
+	trigger = {
+		has_country_flag = DD_VAL_unlock_decisions_7
+		OR = {
+			has_country_flag = DD_VAL_TAX_LEVEL_1
+			has_country_flag = DD_VAL_TAX_LEVEL_2
+			has_country_flag = DD_VAL_TAX_LEVEL_3
+			has_country_flag = DD_VAL_TAX_LEVEL_4
+			has_country_flag = DD_VAL_TAX_LEVEL_5
+		}
+		OR = {
+			NOT = { has_country_flag = DD_VAL_event_39_time }
+			had_country_flag = {
+				flag = DD_VAL_event_39_time
+				days = 1825
+			}
+		}
+	}
+	mean_time_to_happen = {
+		days = 3650
+
+		modifier = {
+			factor = 0.5
+			has_country_flag = DD_VAL_TAX_LEVEL_2
+		}
+		modifier = {
+			factor = 0.2
+			has_country_flag = DD_VAL_TAX_LEVEL_3
+		}
+		modifier = {
+			factor = 0.01
+			has_country_flag = DD_VAL_TAX_LEVEL_4
+		}
+		modifier = {
+			factor = 0.001
+			has_country_flag = DD_VAL_TAX_LEVEL_5
+		}
+		modifier = {
+			factor = 2
+			has_country_flag = DD_VAL_try_to_stop_escape
+		}
+	}
+
+	option = {
+		if = {
+			limit = {
+				has_country_flag = DD_VAL_TAX_LEVEL_1
+			}
+			random_list = {
+				60 = { }
+				30 = {
+					country_event = {
+						id = val_events.40
+					}
+				}
+				10 = {
+					country_event = {
+						id = val_events.41
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				has_country_flag = DD_VAL_TAX_LEVEL_2
+			}
+			random_list = {
+				20 = { }
+				50 = {
+					country_event = {
+						id = val_events.40
+					}
+				}
+				30 = {
+					country_event = {
+						id = val_events.41
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				has_country_flag = DD_VAL_TAX_LEVEL_3
+			}
+			random_list = {
+				10 = { }
+				30 = {
+					country_event = {
+						id = val_events.40
+					}
+				}
+				40 = {
+					country_event = {
+						id = val_events.41
+					}
+				}
+				20 = {
+					country_event = {
+						id = val_events.42
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				has_country_flag = DD_VAL_TAX_LEVEL_4
+			}
+			random_list = {
+				20 = {
+					country_event = {
+						id = val_events.40
+					}
+				}
+				40 = {
+					country_event = {
+						id = val_events.41
+					}
+				}
+				40 = {
+					country_event = {
+						id = val_events.42
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				has_country_flag = DD_VAL_TAX_LEVEL_5
+			}
+			random_list = {
+				10 = {
+					country_event = {
+						id = val_events.40
+					}
+				}
+				30 = {
+					country_event = {
+						id = val_events.41
+					}
+				}
+				60 = {
+					country_event = {
+						id = val_events.42
+					}
+				}
+			}
+		}
+
+		clr_country_flag = DD_VAL_event_39_time
+		clr_country_flag = DD_VAL_try_to_stop_escape
+		set_country_flag = DD_VAL_event_39_time
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+country_event = { # 小规模农民逃亡
+	id = val_events.40
+	title = val_events.40.t
+	desc = val_events.40.d
+	picture = FAMINE_eventPicture
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			random_province = {
+				limit = {
+					owned_by = ROOT
+					OR = {
+						has_province_modifier = VAL_local_modifier_11
+						has_province_modifier = VAL_local_modifier_12
+						has_province_modifier = VAL_local_modifier_13
+						has_province_modifier = VAL_local_modifier_14
+						has_province_modifier = VAL_local_modifier_15
+					}
+					base_tax = 2
+					base_production = 2
+					base_manpower = 2
+				}
+				set_province_flag = DD_VAL_RUUUUUUUUUUN
+
+				add_base_tax = -1
+				add_base_production = -1
+				add_base_manpower = -1
+			}
+		}
+	}
+
+	option = {
+		name = val_events.40.aa
+		random_province = {
+			limit = {
+				has_province_flag = DD_VAL_RUUUUUUUUUUN
+			}
+			tooltip = {
+				add_base_tax = -1
+				add_base_production = -1
+				add_base_manpower = -1
+			}
+			clr_province_flag = DD_VAL_RUUUUUUUUUUN
+		}
+	}
+
+	option = {
+		name = val_events.40.bb
+		random_province = {
+			limit = {
+				has_province_flag = DD_VAL_RUUUUUUUUUUN
+			}
+			tooltip = {
+				add_base_tax = -1
+				add_base_production = -1
+				add_base_manpower = -1
+			}
+			clr_province_flag = DD_VAL_RUUUUUUUUUUN
+		}
+		add_mil_power = -50
+		custom_tooltip = val_events.41.bb.d
+		set_country_flag = DD_VAL_try_to_stop_escape
+	}
+}
+
+country_event = { # 中规模农民逃亡
+	id = val_events.41
+	title = val_events.41.t
+	desc = val_events.40.d
+	picture = FAMINE_eventPicture
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			random_owned_province = {
+				limit = {
+					owned_by = ROOT
+					OR = {
+						has_province_modifier = VAL_local_modifier_11
+						has_province_modifier = VAL_local_modifier_12
+						has_province_modifier = VAL_local_modifier_13
+						has_province_modifier = VAL_local_modifier_14
+						has_province_modifier = VAL_local_modifier_15
+					}
+				}
+				set_province_flag = DD_VAL_RUUUUUUUUUUN
+
+				export_to_variable = {
+					which = DD_VAL_amount_of_dev
+					value = trigger_value:development
+				}
+				multiply_variable = {
+					which = DD_VAL_amount_of_dev
+					value = 0.2
+				}
+				while = {
+					limit = {
+						check_variable = {
+							which = DD_VAL_amount_of_dev
+							value = 1
+						}
+						OR = {
+							base_tax = 2
+							base_production = 2
+							base_manpower = 2
+						}
+					}
+					random_list = {
+						1 = {
+							trigger = {
+								base_tax = 2
+							}
+							add_base_tax = -1
+							ROOT = { add_treasury = 30 }
+						}
+						1 = {
+							trigger = {
+								base_production = 2
+							}
+							add_base_production = -1
+							ROOT = { add_treasury = 30 }
+						}
+						1 = {
+							trigger = {
+								base_manpower = 2
+							}
+							add_base_manpower = -1
+							ROOT = { add_treasury = 30 }
+						}
+					}
+					change_variable = {
+						which = DD_VAL_amount_of_dev
+						value = -1
+					}
+				}
+				set_variable = {
+					which = DD_VAL_amount_of_dev
+					value = 0
+				}
+			}
+		}
+	}
+
+	option = {
+		name = val_events.40.aa
+		random_province = {
+			limit = {
+				has_province_flag = DD_VAL_RUUUUUUUUUUN
+			}
+			custom_tooltip = val_events.41.aa.d
+			clr_province_flag = DD_VAL_RUUUUUUUUUUN
+		}
+	}
+
+	option = {
+		name = val_events.40.bb
+		random_province = {
+			limit = {
+				has_province_flag = DD_VAL_RUUUUUUUUUUN
+			}
+			custom_tooltip = val_events.41.aa.d
+			clr_province_flag = DD_VAL_RUUUUUUUUUUN
+		}
+		add_mil_power = -50
+		custom_tooltip = val_events.41.bb.d
+		set_country_flag = DD_VAL_try_to_stop_escape
+	}
+}
+
+country_event = { # 大规模农民逃亡
+	id = val_events.42
+	title = val_events.42.t
+	desc = val_events.40.d
+	picture = FAMINE_eventPicture
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			random_owned_province = {
+				limit = {
+					OR = {
+						has_province_modifier = VAL_local_modifier_11
+						has_province_modifier = VAL_local_modifier_12
+						has_province_modifier = VAL_local_modifier_13
+						has_province_modifier = VAL_local_modifier_14
+						has_province_modifier = VAL_local_modifier_15
+					}
+				}
+				area = {
+					set_province_flag = DD_VAL_RUUUUUUUUUUN
+
+					export_to_variable = {
+						which = DD_VAL_amount_of_dev
+						value = trigger_value:development
+					}
+					multiply_variable = {
+						which = DD_VAL_amount_of_dev
+						value = 0.15
+					}
+					while = {
+						limit = {
+							check_variable = {
+								which = DD_VAL_amount_of_dev
+								value = 1
+							}
+							OR = {
+								base_tax = 2
+								base_production = 2
+								base_manpower = 2
+							}
+						}
+						random_list = {
+							1 = {
+								trigger = {
+									base_tax = 2
+								}
+								add_base_tax = -1
+								ROOT = { add_treasury = 30 }
+							}
+							1 = {
+								trigger = {
+									base_production = 2
+								}
+								add_base_production = -1
+								ROOT = { add_treasury = 30 }
+							}
+							1 = {
+								trigger = {
+									base_manpower = 2
+								}
+								add_base_manpower = -1
+								ROOT = { add_treasury = 30 }
+							}
+						}
+						change_variable = {
+							which = DD_VAL_amount_of_dev
+							value = -1
+						}
+					}
+					set_variable = {
+						which = DD_VAL_amount_of_dev
+						value = 0
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = val_events.40.aa
+		random_province = {
+			limit = {
+				has_province_flag = DD_VAL_RUUUUUUUUUUN
+			}
+			custom_tooltip = val_events.42.aa.d
+			clr_province_flag = DD_VAL_RUUUUUUUUUUN
+		}
+	}
+
+	option = {
+		name = val_events.40.bb
+		random_province = {
+			limit = {
+				has_province_flag = DD_VAL_RUUUUUUUUUUN
+			}
+			custom_tooltip = val_events.42.aa.d
+			clr_province_flag = DD_VAL_RUUUUUUUUUUN
+		}
+		add_mil_power = -50
+		custom_tooltip = val_events.41.bb.d
+		set_country_flag = DD_VAL_try_to_stop_escape
+	}
+}
+
+country_event = { # 黄金之路任务事件
+	id = val_events.43
+	title = val_events.43.t
+	desc = val_events.43.d
+	picture = GFX_DD_VAL_DESERT_CARAVAN
+	is_triggered_only = yes
+
+	option = {
+		name = val_events.43.aa
+
+		capital_scope = {
+			change_trade_goods = gold
+		}
+		add_country_modifier = {
+			name = VAL_modifier_27
+			duration = -1
+		}
+	}
+
+	option = {
+		name = val_events.43.bb
+		add_country_modifier = {
+			name = VAL_modifier_28
+			duration = -1
+		}
+	}
+}
+
+country_event = { # 大分裂
+	id = val_events.44
+	title = val_events.44.t
+	desc = DD_HRE_50_d
+	picture = RELIGIOUS_WARS_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = val_events.44.aa
+
+		join_league = catholic
+		add_country_modifier = {
+			name = VAL_modifier_30
+			duration = 7300
+		}
+	}
+
+	option = {
+		name = val_events.44.bb
+
+		add_country_modifier = {
+			name = VAL_modifier_31
+			duration = 3650
+		}
+		add_opinion = {
+		    who = PAP
+		    modifier = VAL_betray_papal
+		}
+	}
+}
+
+country_event = { # 僭主统治的终结
+	id = val_events.45
+	title = val_events.45.t
+	desc = val_events.45.d
+	picture = FAILED_REVOLUTION_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = val_events.45.aa
+
+		set_bankruptcy = root
+		change_government = republic
+		remove_government_reform = DD_VAL_valencia_monarch
+		add_government_reform = merchants_reform
+		kill_heir = { allow_new_heir = no }
+		kill_ruler = yes
+		set_country_flag = VAL_COLLAPSE
+	}
+}
+
+country_event = { # 军改
+	id = val_events.46
+	title = val_events.46.t
+	desc = val_events.46.d
+	picture = DISCIPLINED_SOLDIERS_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = val_events.46.aa
+
+		trigger = {
+			OR = {
+				full_idea_group = mercenary_ideas
+				full_idea_group = quality_ideas
+				full_idea_group = offensive_ideas
+				full_idea_group = defensive_ideas
+			}
+		}
+
+		add_mil_power = -50
+		add_country_modifier = {
+			name = VAL_modifier_32
+			duration = -1
+		}
+	}
+
+	option = {
+		name = val_events.46.bb
+
+		trigger = {
+			OR = {
+				full_idea_group = quantity_ideas
+				full_idea_group = quality_ideas
+				full_idea_group = offensive_ideas
+				full_idea_group = defensive_ideas
+			}
+		}
+
+		add_mil_power = -50
+		add_country_modifier = {
+			name = VAL_modifier_33
+			duration = -1
+		}
+	}
+
+	option = {
+		name = val_events.46.cc
+
+		trigger = {
+			OR = {
+				full_idea_group = aristocracy_ideas
+				full_idea_group = theocracy_gov_ideas
+				full_idea_group = indigenous_ideas
+				full_idea_group = horde_gov_ideas
+				full_idea_group = plutocracy_ideas
+			}
+		}
+
+		add_mil_power = -50
+		add_country_modifier = {
+			name = VAL_modifier_34
+			duration = -1
+		}
+	}
+
+	option = {
+		name = val_events.46.dd
+
+		change_government_reform_progress = 100
+	}
+}
+
+country_event = { # 权利中心的人
+	id = val_events.47
+	title = val_events.47.t
+	desc = val_events.47.d
+	picture = RELIGIOUS_WARS_eventPicture #暂定
+	is_triggered_only = yes
+
+	option = {
+		name = val_events.47.aa
+
+		add_country_modifier = {
+			name = VAL_modifier_35
+			duration = -1
+		}
+	}
+
+	option = {
+		name = val_events.47.bb
+
+		add_country_modifier = {
+			name = VAL_modifier_36
+			duration = -1
+		}
+	}
+}
+
+country_event = { # 意大利领土
+	id = val_events.48
+	title = val_events.48.t
+	desc = val_events.48.d
+	picture = COURT_eventPicture #暂定
+	is_triggered_only = yes
+
+	option = {
+		name = val_events.48.aa
+		custom_tooltip = val_events.48.aa.d
+
+		change_estate_land_share = {
+			estate = all
+			share = -20
+		}
+		hidden_effect = {
+			set_country_flag = DD_VAL_unlock_decisions_7
+			if = {
+				limit = {
+					has_country_flag = DD_VAL_TAX_LEVEL_1
+				}
+				italy_region = {
+					limit = {
+						owned_by = ROOT
+					}
+					add_province_modifier = {
+						name = VAL_local_modifier_11
+						duration = -1
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_flag = DD_VAL_TAX_LEVEL_2
+				}
+				italy_region = {
+					limit = {
+						owned_by = ROOT
+					}
+					add_province_modifier = {
+						name = VAL_local_modifier_12
+						duration = -1
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_flag = DD_VAL_TAX_LEVEL_3
+				}
+				italy_region = {
+					limit = {
+						owned_by = ROOT
+					}
+					add_province_modifier = {
+						name = VAL_local_modifier_13
+						duration = -1
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_flag = DD_VAL_TAX_LEVEL_4
+				}
+				italy_region = {
+					limit = {
+						owned_by = ROOT
+					}
+					add_province_modifier = {
+						name = VAL_local_modifier_14
+						duration = -1
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_flag = DD_VAL_TAX_LEVEL_5
+				}
+				italy_region = {
+					limit = {
+						owned_by = ROOT
+					}
+					add_province_modifier = {
+						name = VAL_local_modifier_15
+						duration = -1
+					}
+				}
+			}
+			else = {
+				set_country_flag = DD_VAL_TAX_LEVEL_1
+				italy_region = {
+					limit = {
+						owned_by = ROOT
+					}
+					add_province_modifier = {
+						name = VAL_local_modifier_11
+						duration = -1
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = val_events.48.bb
+		italy_region = {
+			add_province_modifier = {
+				name = DD_VAL_self_govern_prov_modifier
+				duration = -1
+			}
+		}
+	}
+}
+
+country_event = { # 历史顾问 马基雅维利 摘自原版flavor_mlo.6事件
+	id = val_events.49
+	title = val_events.49.t
+	desc = val_events.49.d
+	picture = ADVISOR_eventPicture
+
+	fire_only_once = yes
+
+	trigger = {
+		OR = {
+			has_reform = DD_VAL_valencia_monarch
+			has_reform = DD_VAL_valencia_monarch_reformed
+		}
+		NOT = { exists = LAN }
+		is_year = 1490
+		NOT = { is_year = 1515 }
+	}
+
+	mean_time_to_happen = {
+		months = 12
+	}
+
+	option = {
+		name = val_events.49.aa
+		ai_chance = { factor = 90 }
+		if = {
+			limit = {
+				NOT = { has_completed_all_reforms_trigger = yes }
+			}
+			add_reform_progress_small_effect = yes
+		}
+		DD_VAL_Machiavelli_adm = yes
+		add_prestige = 20
+	}
+	option = {
+		name = val_events.49.bb
+		if = {
+			limit = {
+				NOT = { has_completed_all_reforms_trigger = yes }
+			}
+			add_reform_progress_small_effect = yes
+		}
+		DD_VAL_Machiavelli_dip = yes
+		add_stability_or_adm_power = yes
+	}
+}
+
+# province_event = {
+# 	id = val_events.50
+# 	title = val_events.50.t
+# 	desc = val_events.50.d
+# 	picture = FARMING_eventPicture
+# 	#hidden = yes
+
+# 	trigger = {
+# 		OR = {
+# 			AND = {
+# 				owner = {
+# 					has_country_flag = DD_VAL_turn_italy_culture
+# 				}
+# 				culture_group = latin
+# 				region = italy_region
+# 			}
+# 			AND = {
+# 				owner = {
+# 					has_country_flag = DD_VAL_turn_france_culture
+# 				}
+# 				culture_group = french
+# 				region = france_region
+# 			}
+# 		}
+# 	}
+
+# 	mean_time_to_happen = {
+# 		months = 240
+# 	}
+
+# 	option = {
+# 		name = val_events.50.aa
+# 		change_culture = owner
+# 		ai_chance = {
+# 			factor = 1
+# 		}
+# 	}
+# }
+
+###### 内阁管理事件 ######
+
+country_event = { # 管理行政内阁
+	id = val_events.100
+	title = val_events.100.t
+	desc = val_events.100.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+
+	option = {#扩张内阁
+		trigger = {
+			NOT = { has_country_modifier = VAL_modifier_adviser_cabinet_cost_5 }
+		}
+		name = val_events.100.aa
+
+		country_event = {
+			id = val_events.101
+		}
+	}
+
+	option = {#缩减内阁
+		trigger = {
+			NOT = { has_country_modifier = VAL_modifier_adviser_cabinet_cost_1 }
+		}
+		name = val_events.100.bb
+
+		country_event = {
+			id = val_events.102
+		}
+
+	}
+
+	option = {#无事发生
+		name = val_events.100.cc
+	}
+}
+
+country_event = { # 扩张行政内阁
+	id = val_events.101
+	title = val_events.101.t
+	desc = val_events.101.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+
+	option = {#税收
+		trigger = {
+			NOT = { has_country_modifier = VAL_modifier_adm_cabinet_1 }
+		}
+		name = val_events.101.aa
+
+		DD_VAL_expand_adm_cabinet = yes
+		DD_VAL_expand_cabinet = yes
+		add_country_modifier = {
+			name = VAL_modifier_adm_cabinet_1
+			duration = -1
+		}
+	}
+
+	option = {#行政容量Ⅰ
+		trigger = {
+			NOT = { has_country_modifier = VAL_modifier_adm_cabinet_2 }
+			NOT = { has_country_modifier = VAL_modifier_adm_cabinet_3 }
+		}
+		name = val_events.101.bb
+
+		DD_VAL_expand_adm_cabinet = yes
+		DD_VAL_expand_cabinet = yes
+		add_country_modifier = {
+			name = VAL_modifier_adm_cabinet_2
+			duration = -1
+		}
+	}
+
+	option = {#行政容量Ⅱ
+		trigger = {
+			has_country_modifier = VAL_modifier_adm_cabinet_2
+		}
+		name = val_events.101.bb
+
+		DD_VAL_expand_adm_cabinet = yes
+		DD_VAL_expand_cabinet = yes
+		remove_country_modifier = VAL_modifier_adm_cabinet_2
+		add_country_modifier = {
+			name = VAL_modifier_adm_cabinet_3
+			duration = -1
+		}
+	}
+
+	option = {#自治
+		trigger = {
+			NOT = { has_country_modifier = VAL_modifier_adm_cabinet_4 }
+		}
+		name = val_events.101.cc
+
+		DD_VAL_expand_adm_cabinet = yes
+		DD_VAL_expand_cabinet = yes
+		add_country_modifier = {
+			name = VAL_modifier_adm_cabinet_4
+			duration = -1
+		}
+	}
+
+	option = {
+		name = val_events.101.dd
+
+		country_event = {
+			id = val_events.100
+		}
+	}
+}
+
+country_event = { # 缩减行政内阁
+	id = val_events.102
+	title = val_events.102.t
+	desc = val_events.102.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+
+	option = {#税收
+		trigger = {
+			has_country_modifier = VAL_modifier_adm_cabinet_1
+		}
+		name = val_events.101.aa
+
+		DD_VAL_reduce_adm_cabinet = yes
+		DD_VAL_reduce_cabinet = yes
+		remove_country_modifier = VAL_modifier_adm_cabinet_1
+	}
+
+	option = {#行政容量Ⅰ
+		trigger = {
+			has_country_modifier = VAL_modifier_adm_cabinet_2
+		}
+		name = val_events.101.bb
+
+		DD_VAL_reduce_adm_cabinet = yes
+		DD_VAL_reduce_cabinet = yes
+		remove_country_modifier = VAL_modifier_adm_cabinet_2
+	}
+
+	option = {#行政容量Ⅱ
+		trigger = {
+			has_country_modifier = VAL_modifier_adm_cabinet_3
+		}
+		name = val_events.101.bb
+
+		DD_VAL_reduce_adm_cabinet = yes
+		DD_VAL_reduce_cabinet = yes
+		remove_country_modifier = VAL_modifier_adm_cabinet_3
+		add_country_modifier = {
+			name = VAL_modifier_adm_cabinet_2
+			duration = -1
+		}
+	}
+
+	option = {#自治
+		trigger = {
+			has_country_modifier = VAL_modifier_adm_cabinet_4
+		}
+		name = val_events.101.cc
+
+		DD_VAL_reduce_adm_cabinet = yes
+		DD_VAL_reduce_cabinet = yes
+		remove_country_modifier = VAL_modifier_adm_cabinet_4
+	}
+
+	option = {
+		name = val_events.101.dd
+
+		country_event = {
+			id = val_events.100
+		}
+	}
+}
+
+country_event = { # 管理外交内阁
+	id = val_events.200
+	title = val_events.200.t
+	desc = val_events.200.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+
+	option = {#扩张内阁
+		trigger = {
+			NOT = { has_country_modifier = VAL_modifier_adviser_cabinet_cost_5 }
+		}
+		name = val_events.100.aa
+
+		country_event = {
+			id = val_events.201
+		}
+	}
+
+	option = {#缩减内阁
+		trigger = {
+			NOT = { has_country_modifier = VAL_modifier_adviser_cabinet_cost_1 }
+		}
+		name = val_events.100.bb
+
+		country_event = {
+			id = val_events.202
+		}
+
+	}
+
+	option = {#无事发生
+		name = val_events.100.cc
+	}
+}
+
+country_event = { # 扩张外交内阁
+	id = val_events.201
+	title = val_events.201.t
+	desc = val_events.201.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+
+	option = {#改善关系
+		trigger = {
+			NOT = { has_country_modifier = VAL_modifier_dip_cabinet_1 }
+		}
+		name = val_events.201.aa
+
+		DD_VAL_expand_dip_cabinet = yes
+		DD_VAL_expand_cabinet = yes
+		add_country_modifier = {
+			name = VAL_modifier_dip_cabinet_1
+			duration = -1
+		}
+	}
+
+	option = {#战争分
+		trigger = {
+			NOT = { has_country_modifier = VAL_modifier_dip_cabinet_2 }
+		}
+		name = val_events.201.bb
+
+		DD_VAL_expand_dip_cabinet = yes
+		DD_VAL_expand_cabinet = yes
+		add_country_modifier = {
+			name = VAL_modifier_dip_cabinet_2
+			duration = -1
+		}
+	}
+
+	option = {#外交合并花费
+		trigger = {
+			NOT = { has_country_modifier = VAL_modifier_dip_cabinet_3 }
+		}
+		name = val_events.201.cc
+
+		DD_VAL_expand_dip_cabinet = yes
+		DD_VAL_expand_cabinet = yes
+		add_country_modifier = {
+			name = VAL_modifier_dip_cabinet_3
+			duration = -1
+		}
+	}
+
+	option = {#降低ae
+		trigger = {
+			NOT = { has_country_modifier = VAL_modifier_dip_cabinet_4 }
+		}
+		name = val_events.201.dd
+
+		DD_VAL_expand_dip_cabinet = yes
+		DD_VAL_expand_cabinet = yes
+		add_country_modifier = {
+			name = VAL_modifier_dip_cabinet_4
+			duration = -1
+		}
+	}
+
+	option = {
+		name = val_events.101.dd
+
+		country_event = {
+			id = val_events.200
+		}
+	}
+}
+
+country_event = { # 缩减外交内阁
+	id = val_events.202
+	title = val_events.202.t
+	desc = val_events.202.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+
+	option = {#改善关系
+		trigger = {
+			has_country_modifier = VAL_modifier_dip_cabinet_1
+		}
+		name = val_events.201.aa
+
+		DD_VAL_reduce_dip_cabinet = yes
+		DD_VAL_reduce_cabinet = yes
+		remove_country_modifier = VAL_modifier_dip_cabinet_1
+	}
+
+	option = {#战争分
+		trigger = {
+			has_country_modifier = VAL_modifier_dip_cabinet_2
+		}
+		name = val_events.201.bb
+
+		DD_VAL_reduce_dip_cabinet = yes
+		DD_VAL_reduce_cabinet = yes
+		remove_country_modifier = VAL_modifier_dip_cabinet_2
+	}
+
+	option = {#减少外交吞并花费
+		trigger = {
+			has_country_modifier = VAL_modifier_dip_cabinet_3
+		}
+		name = val_events.201.cc
+
+		DD_VAL_reduce_dip_cabinet = yes
+		DD_VAL_reduce_cabinet = yes
+		remove_country_modifier = VAL_modifier_dip_cabinet_3
+	}
+
+	option = {#降低侵扩
+		trigger = {
+			has_country_modifier = VAL_modifier_dip_cabinet_4
+		}
+		name = val_events.201.dd
+
+		DD_VAL_reduce_dip_cabinet = yes
+		DD_VAL_reduce_cabinet = yes
+		remove_country_modifier = VAL_modifier_dip_cabinet_4
+	}
+
+	option = {
+		name = val_events.101.dd
+
+		country_event = {
+			id = val_events.200
+		}
+	}
+}
+
+country_event = { # 管理军事内阁
+	id = val_events.300
+	title = val_events.300.t
+	desc = val_events.300.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+
+	option = {#扩张内阁
+		trigger = {
+			NOT = { has_country_modifier = VAL_modifier_adviser_cabinet_cost_5 }
+		}
+		name = val_events.100.aa
+
+		country_event = {
+			id = val_events.301
+		}
+	}
+
+	option = {#缩减内阁
+		trigger = {
+			NOT = { has_country_modifier = VAL_modifier_adviser_cabinet_cost_1 }
+		}
+		name = val_events.100.bb
+
+		country_event = {
+			id = val_events.302
+		}
+
+	}
+
+	option = {#无事发生
+		name = val_events.100.cc
+	}
+}
+
+country_event = { # 扩张军事内阁
+	id = val_events.301
+	title = val_events.301.t
+	desc = val_events.301.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+
+	option = {#税收
+		trigger = {
+			NOT = { has_country_modifier = VAL_modifier_mil_cabinet_1 }
+		}
+		name = val_events.301.aa
+
+		DD_VAL_expand_mil_cabinet = yes
+		DD_VAL_expand_cabinet = yes
+		add_country_modifier = {
+			name = VAL_modifier_mil_cabinet_1
+			duration = -1
+		}
+	}
+
+	option = {#行政容量Ⅰ
+		trigger = {
+			NOT = { has_country_modifier = VAL_modifier_mil_cabinet_2 }
+		}
+		name = val_events.301.bb
+
+		DD_VAL_expand_mil_cabinet = yes
+		DD_VAL_expand_cabinet = yes
+		add_country_modifier = {
+			name = VAL_modifier_mil_cabinet_2
+			duration = -1
+		}
+	}
+
+	option = {#行政容量Ⅱ
+		trigger = {
+			NOT = { has_country_modifier = VAL_modifier_mil_cabinet_3 }
+		}
+		name = val_events.301.cc
+
+		DD_VAL_expand_mil_cabinet = yes
+		DD_VAL_expand_cabinet = yes
+		add_country_modifier = {
+			name = VAL_modifier_mil_cabinet_3
+			duration = -1
+		}
+	}
+
+	option = {#自治
+		trigger = {
+			NOT = { has_country_modifier = VAL_modifier_mil_cabinet_4 }
+		}
+		name = val_events.301.dd
+
+		DD_VAL_expand_mil_cabinet = yes
+		DD_VAL_expand_cabinet = yes
+		add_country_modifier = {
+			name = VAL_modifier_mil_cabinet_4
+			duration = -1
+		}
+	}
+
+	option = {
+		name = val_events.101.dd
+
+		country_event = {
+			id = val_events.300
+		}
+	}
+}
+
+country_event = { # 缩减军事内阁
+	id = val_events.302
+	title = val_events.302.t
+	desc = val_events.302.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+
+	option = {#改善关系
+		trigger = {
+			has_country_modifier = VAL_modifier_mil_cabinet_1
+		}
+		name = val_events.301.aa
+
+		DD_VAL_reduce_mil_cabinet = yes
+		DD_VAL_reduce_cabinet = yes
+		remove_country_modifier = VAL_modifier_mil_cabinet_1
+	}
+
+	option = {#降低属国独立倾向
+		trigger = {
+			has_country_modifier = VAL_modifier_mil_cabinet_2
+		}
+		name = val_events.301.bb
+
+		DD_VAL_reduce_mil_cabinet = yes
+		DD_VAL_reduce_cabinet = yes
+		remove_country_modifier = VAL_modifier_mil_cabinet_2
+	}
+
+	option = {#减少外交吞并花费
+		trigger = {
+			has_country_modifier = VAL_modifier_mil_cabinet_3
+		}
+		name = val_events.301.cc
+
+		DD_VAL_reduce_mil_cabinet = yes
+		DD_VAL_reduce_cabinet = yes
+		remove_country_modifier = VAL_modifier_mil_cabinet_3
+	}
+
+	option = {#降低侵扩
+		trigger = {
+			has_country_modifier = VAL_modifier_mil_cabinet_4
+		}
+		name = val_events.301.dd
+
+		DD_VAL_reduce_mil_cabinet = yes
+		DD_VAL_reduce_cabinet = yes
+		remove_country_modifier = VAL_modifier_mil_cabinet_4
+	}
+
+	option = {
+		name = val_events.101.dd
+
+		country_event = {
+			id = val_events.300
+		}
+	}
+}

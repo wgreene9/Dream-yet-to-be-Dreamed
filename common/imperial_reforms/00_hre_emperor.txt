@@ -1,0 +1,413 @@
+#通用
+emperor_reichsreform = {
+	empire = hre
+	potential = {
+		has_dlc = "Emperor"
+	}
+	province = {
+		local_build_cost = -0.05
+		local_development_cost = -0.05
+	}
+	on_effect = {
+		imperial_ban_allowed = yes
+	}
+	off_effect = {
+		imperial_ban_allowed = no
+	}
+	gui_container = mainline
+}
+
+emperor_reichsregiment = {
+	empire = hre
+	potential = {
+		has_dlc = "Emperor"
+	}
+	province = {
+		local_unrest = -2
+	}
+	emperor = {
+		diplomatic_reputation = 1
+		diplomats = 1
+	}
+	required_reform = emperor_reichsreform
+	gui_container = mainline
+}
+
+emperor_reichsstabilitaet = {
+	empire = hre
+	required_reform = emperor_reichsregiment
+	gui_container = mainline
+
+	potential = {
+		has_dlc = "Emperor"
+	}
+	province = {
+		local_state_maintenance_modifier = -0.25
+	}
+	on_effect = {
+		custom_tooltip = "EXPAND_EMPIRE_CB"
+	}
+}
+
+emperor_gemeinerpfennig = {
+	empire = hre
+	potential = {
+		has_dlc = "Emperor"
+	}
+	all = {
+		diplomatic_reputation = 1
+	}
+	emperor_per_prince = {
+		global_tax_income = 0.5
+	}
+	emperor = {
+		max_free_cities = 3
+	}
+	required_reform = emperor_reichsstabilitaet
+	gui_container = mainline
+}
+
+emperor_perpetual_diet = {
+	empire = hre
+	required_reform = emperor_gemeinerpfennig
+	gui_container = mainline
+
+	potential = {
+		has_dlc = "Emperor"
+	}
+
+	emperor = {
+		free_city_imperial_authority = 1
+	}
+	on_effect = {
+		custom_tooltip = "PERPETUAL_DIET_ESTABLISHED"
+		hidden_effect = {
+			random_province = {
+				limit = {
+					is_part_of_hre = yes
+					is_capital = yes
+					OR = {
+						AND = {
+							has_dlc = "Art of War"
+							owner = { has_reform = free_city }
+						}
+						AND = {
+							owner = { is_elector = yes }
+							development = 20
+						}
+						development = 30
+						province_id = 2957 # Regensburg
+						province_id = 1868 # Augsburg
+						province_id = 1872 # Ulm
+					}
+				}
+				province_event = {
+					id = hre_event.6
+				}
+				add_province_triggered_modifier = perpetual_diet
+			}
+		}
+	}
+	off_effect = {
+		every_province = {
+			remove_province_triggered_modifier = perpetual_diet
+		}
+	}
+}
+
+emperor_landsknechtswesen = {
+	empire = hre
+	required_reform = emperor_perpetual_diet
+	gui_container = mainline
+
+	potential = {
+		has_dlc = "Emperor"
+	}
+	all = {
+		imperial_mercenary_cost = -0.25
+	}
+}
+#重建帝国
+emperor_renovatio = {
+	empire = hre
+	potential = {
+		has_dlc = "Emperor"
+	}
+	member = {
+		liberty_desire = -25
+	}
+	emperor_per_prince = {
+		global_tax_modifier = 0.01
+		global_manpower_modifier = 0.01
+	}
+	on_effect = {
+		custom_tooltip = emperor_renovatio_tt
+		# emperor = {
+		# 	country_event = { id = 9075 tooltip = renovatio_effect }
+		# }
+	}
+	required_reform = emperor_landsknechtswesen
+	gui_container = mainline
+}
+
+#分权
+#分享权力
+emperor_geteilte_macht = {
+	empire = hre
+	required_reform = emperor_reichsreform
+	gui_container = left_branch
+	ai_acceptance_decentralize = yes
+	disabled_by = emperor_hofgericht
+
+	potential = {
+		has_dlc = "Emperor"
+
+	}
+
+	emperor = {
+		imperial_authority = 0.25
+	}
+	elector_per_prince = {
+		global_tax_income = 0.5
+	}
+	emperor_per_prince = {
+		global_tax_income = -0.1
+	}
+}
+#增加公捐税
+emperor_expand_gemeiner_pfennig = {
+	empire = hre
+	required_reform = emperor_geteilte_macht
+	gui_container = left_branch
+	ai_acceptance_decentralize = yes
+
+	potential = {
+		has_dlc = "Emperor"
+	}
+	emperor_per_prince = {
+		global_manpower = 0.1
+	}
+	elector_per_prince = {
+		global_manpower = 0.2
+	}
+	province = {
+		local_friendly_movement_speed = 0.1
+	}
+}
+#采用问责制度
+emperor_rechenschaft = {
+	empire = hre
+	required_reform = emperor_expand_gemeiner_pfennig
+	gui_container = left_branch
+	ai_acceptance_decentralize = yes
+
+	potential = {
+		has_dlc = "Emperor"
+	}
+	emperor = {
+		imperial_reform_catholic_approval = 25
+		max_electors = 1
+		imperial_authority = 0.1
+	}
+	member = {
+		development_cost = -0.1
+	}
+}
+#重建帝国选举
+emperor_reichskrieg = {
+	empire = hre
+	required_reform = emperor_rechenschaft
+	gui_container = left_branch
+	ai_acceptance_decentralize = yes
+
+	potential = {
+		has_dlc = "Emperor"
+	}
+
+	emperor = {
+		reasons_to_elect = 50
+	}
+	elector = {
+		reasons_to_elect = 25
+	}
+	on_effect = {
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = DD_HRE_free_election_flag
+				}
+				NOT = {
+					has_country_flag = DD_HRE_lock_election_flag
+				}
+			}
+			hre_inheritable = no
+			set_global_flag = DD_HRE_free_election_flag
+		}
+
+	}
+}
+#帝国议会分权
+emperor_reichstag_collegia = {
+	empire = hre
+	required_reform = emperor_reichskrieg
+
+	gui_container = left_branch
+	ai_acceptance_decentralize = yes
+
+	potential = {
+		has_dlc = "Emperor"
+	}
+	emperor = {
+		administrative_efficiency = 0.05
+	}
+	elector = {
+		administrative_efficiency = 0.025
+	}
+	member = {
+		administrative_efficiency = 0.01
+	}
+}
+
+#集权
+#改革法院体系
+emperor_hofgericht = {
+	empire = hre
+	potential = {
+		has_dlc = "Emperor"
+		NOT = {
+			has_global_flag = DD_HRE_free_election_flag
+		}
+	}
+	disables_hre_badboy_points = yes
+	emperor = {
+		imperial_authority = 0.15
+	}
+	on_effect = {
+		custom_tooltip = GETEILTE_MACHT_EFFECT
+	}
+	required_reform = emperor_reichsreform
+	disabled_by = emperor_geteilte_macht
+	gui_container = right_branch
+	ai_acceptance_centralize = yes
+}
+#限制帝国诸侯
+emperor_imperial_estates = {
+	empire = hre
+	required_reform = emperor_hofgericht
+	gui_container = right_branch
+	ai_acceptance_centralize = yes
+	potential = {
+		has_dlc = "Emperor"
+		NOT = {
+			has_global_flag = DD_HRE_free_election_flag
+		}
+	}
+	emperor_per_prince = {
+		imperial_authority = 0.01
+	}
+	province = {
+		local_unrest = -2
+	}
+	on_effect = {
+		custom_tooltip = emperor_imperial_estates_tt
+	}
+}
+#帝国战争
+emperor_erbkaisertum = {
+	empire = hre
+	potential = {
+		has_dlc = "Emperor"
+		NOT = {
+			has_global_flag = DD_HRE_free_election_flag
+		}
+	}
+	emperor = {
+		imperial_authority = 0.25
+	}
+	all = {
+		war_exhaustion = -0.05
+		war_taxes_cost_modifier = -0.25
+	}
+	on_effect = {
+		enable_imperial_realm_war = yes
+		custom_tooltip = REICHSKRIEG_DEFENSE_OF_REALM_MODIFIER
+	}
+
+	off_effect = {
+		enable_imperial_realm_war = no
+	}
+
+	required_reform = emperor_imperial_estates
+	gui_container = right_branch
+	ai_acceptance_centralize = yes
+}
+#撤销特权
+emperor_privilegia_de_non_appelando = {
+	empire = hre
+	#war = yes			#this may cause a war, so special AI check needed, to not lose many.
+	#discounted_from_foreign_overlord_check = yes
+	potential = {
+		has_dlc = "Emperor"
+		NOT = {
+			has_global_flag = DD_HRE_free_election_flag
+		}
+	}
+	emperor = {
+		imperial_authority_value = 0.1
+		core_creation = -0.10
+		max_electors = -7
+	}
+	on_effect = {
+		custom_tooltip = emperor_privilegia_de_non_appelando_tt
+		hidden_effect = {
+			every_elector = {
+				elector = no
+			}
+		}
+		# emperor = {
+		# 	country_event = { id = 9073 tooltip = vassalize_empire2 }
+		# }
+		# hidden_effect = {
+		# 	every_country = {
+		# 		limit = {
+		# 			is_part_of_hre = yes
+		# 			is_emperor = no
+		# 			num_of_cities = 1
+		# 			NOT = { vassal_of = ROOT }
+		# 		}
+		# 		country_event = { id = 9074 }
+		# 	}
+		# }
+	}
+	required_reform = emperor_erbkaisertum
+	gui_container = right_branch
+	ai_acceptance_centralize = yes
+}
+#永久禁止复仇
+emperor_landfriede = {
+	empire = hre
+	potential = {
+		has_dlc = "Emperor"
+		NOT = {
+			has_global_flag = DD_HRE_free_election_flag
+		}
+	}
+	all = {
+		ae_impact = -0.1
+	}
+	emperor = {
+		technology_cost = -0.05
+	}
+	province = {
+		local_institution_spread = 0.1
+	}
+	on_effect = {
+		internal_hre_cb = no
+	}
+	off_effect = {
+		internal_hre_cb = yes
+	}
+	required_reform = emperor_privilegia_de_non_appelando
+	gui_container = right_branch
+	ai_acceptance_centralize = yes
+}

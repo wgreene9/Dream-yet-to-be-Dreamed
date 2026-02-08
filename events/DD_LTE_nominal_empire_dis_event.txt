@@ -1,0 +1,307 @@
+namespace = DD_LTE_nominal_empire_dis_event
+country_event = {  ###名义上的帝国灾难 开始
+    id = DD_LTE_nominal_empire_dis_event.1
+    title = DD_LTE_nominal_empire_dis_event.1.t
+    desc = DD_LTE_nominal_empire_dis_event.1.dec
+    picture = CIVIL_WAR_eventPicture
+    is_triggered_only = yes
+	major = yes
+    option = {
+        name = DD_LTE_nominal_empire_dis_event.1.a
+		add_stability = -1
+		custom_tooltip = LTE_nominal_empire_dis_happend_tooltip
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_LTE_nominal_empire_dis_event.1.b }
+}
+
+
+country_event = {  ###名义上的帝国灾难 结束
+    id = DD_LTE_nominal_empire_dis_event.2
+    title = DD_LTE_nominal_empire_dis_event.2.t
+    desc = DD_LTE_nominal_empire_dis_event.2.dec
+    picture = NOBLE_ESTATE_eventPicture
+    is_triggered_only = yes
+	major = yes
+
+    option = {
+        name = DD_LTE_nominal_empire_dis_event.2.a
+
+		add_stability_or_adm_power = yes
+		add_adm_power = 50
+		add_dip_power = 50
+		add_mil_power = 50
+
+		add_government_power = {
+			mechanic_type = LSK_holy_dedication_power_mechanic
+			power_type = DD_LSK_holy_dedication_power
+			value = 15
+		}
+
+		clr_country_flag = enable_LTE_nominal_empire_dis_flag #名义上的帝国 将不再触发
+		custom_tooltip = disable_LTE_nominal_empire_dis_tooltip
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_LTE_nominal_empire_dis_event.2.b }
+}
+
+country_event = { #文化叛军
+	id = DD_LTE_nominal_empire_dis_event.3
+	title = DD_LTE_nominal_empire_dis_event.3.t #Unionist Revolt
+	desc = DD_LTE_nominal_empire_dis_event.3.dec
+	picture = ANGRY_MOB_eventPicture
+	# mean_time_to_happen = {
+	# 	months = 90
+	# 	modifier = {
+	# 		factor = 0.5
+	# 		is_year = 1460
+	# 	}
+	# 	modifier = {
+	# 		factor = 0.5
+	# 		NOT = {
+	# 			stability = 2
+	# 		}
+	# 	}
+	# 	modifier = {
+	# 		factor = 0.5
+	# 		num_of_cities = 15 #no longer in danger
+	# 	}
+	# 	modifier = {
+	# 		factor = 0.5
+	# 		num_of_cities = 30 #definitely no longer in danger
+	# 	}
+	# }
+	is_triggered_only = yes
+	trigger = {
+		has_disaster = LTE_nominal_empire_dis #在灾难中
+		any_owned_province = {
+			culture_group = byzantine
+			NOT = {
+				culture = ROOT
+			}
+			NOT = {
+				has_province_modifier = LTE_NE_Dis_recent_culture_modifier #没有该修正
+			}
+		}
+		OR = {
+			NOT = {
+				has_country_flag = DD_LTE_nominal_empire_dis_event_3_flag
+			}
+			had_country_flag = {
+				flag = DD_LTE_nominal_empire_dis_event_3_flag
+				days = 730
+			}
+		}
+	}
+
+	goto = DD_LTE_nominal_empire_culture_revolt
+
+	immediate = {
+		hidden_effect = {
+			clr_country_flag = DD_LTE_nominal_empire_dis_event_3_flag
+			set_country_flag = DD_LTE_nominal_empire_dis_event_3_flag
+			random_owned_province = {
+				limit = {
+					culture_group = byzantine
+					NOT = {
+						culture = ROOT
+					}
+				}
+				save_event_target_as = DD_LTE_nominal_empire_culture_revolt
+			}
+		}
+	}
+
+	option = {
+		name = DD_LTE_nominal_empire_dis_event.3.a
+		random_list = {
+			5 = {
+
+			}
+			2 = {
+				add_legitimacy = -5
+			}
+			2 = {
+				add_adm_power = -25
+			}
+			1 = {
+				add_stability = -1
+			}
+		}
+
+		ai_chance = {
+			factor = 1
+		}
+
+		event_target:DD_LTE_nominal_empire_culture_revolt = {
+
+			add_province_modifier = {
+				name = LTE_NE_Dis_recent_culture_modifier
+				duration = 730
+			}
+
+			if = {
+				limit = {
+					ROOT = { total_development = 300 }
+				}
+				nationalist_rebels = 4
+			}
+			else_if = {
+				limit = {
+					ROOT = { total_development = 150 }
+				}
+				nationalist_rebels = 3
+			}
+			else = {
+				nationalist_rebels = 2
+			}
+		}
+	}
+
+	option = {
+		name = DD_LTE_nominal_empire_dis_event.3.b
+		add_years_of_income = -0.1
+
+		ai_chance = {
+			factor = 1
+		}
+
+		event_target:DD_LTE_nominal_empire_culture_revolt = {
+			add_local_autonomy = 50
+			add_province_modifier = {
+				name = LTE_NE_Dis_recent_culture_modifier
+				duration = 730
+			}
+		}
+	}
+}
+
+
+country_event = { #宗教叛军
+	id = DD_LTE_nominal_empire_dis_event.4
+	title = DD_LTE_nominal_empire_dis_event.4.t #Unionist Revolt
+	desc = DD_LTE_nominal_empire_dis_event.4.dec
+	picture = RELIGIOUS_TURMOIL_eventPicture
+
+	# mean_time_to_happen = {
+	# 	months = 90
+	# 	modifier = {
+	# 		factor = 0.5
+	# 		is_year = 1460
+	# 	}
+	# 	modifier = {
+	# 		factor = 0.5
+	# 		NOT = {
+	# 			stability = 2
+	# 		}
+	# 	}
+	# 	modifier = {
+	# 		factor = 0.5
+	# 		num_of_cities = 15 #no longer in danger
+	# 	}
+	# 	modifier = {
+	# 		factor = 0.5
+	# 		num_of_cities = 40 #definitely no longer in danger
+	# 	}
+	# }
+	is_triggered_only = yes
+	trigger = {
+		has_disaster = LTE_nominal_empire_dis #在灾难中
+		any_owned_province = {
+			religion = greek_orthodox
+			NOT = {
+				has_province_modifier = LTE_NE_Dis_recent_religion_modifier #没有该修正
+			}
+		}
+		OR = {
+			NOT = {
+				has_country_flag = DD_LTE_nominal_empire_dis_event_4_flag
+			}
+			had_country_flag = {
+				flag = DD_LTE_nominal_empire_dis_event_4_flag
+				days = 730
+			}
+		}
+	}
+
+	goto = DD_LTE_nominal_empire_religion_revolt
+
+	immediate = {
+		hidden_effect = {
+			clr_country_flag = DD_LTE_nominal_empire_dis_event_4_flag
+			set_country_flag = DD_LTE_nominal_empire_dis_event_4_flag
+			random_owned_province = {
+				limit = {
+					religion = greek_orthodox
+				}
+				save_event_target_as = DD_LTE_nominal_empire_religion_revolt
+			}
+		}
+	}
+
+	option = {
+		name = DD_LTE_nominal_empire_dis_event.4.a
+		random_list = {
+			5 = {
+
+			}
+			2 = {
+				add_legitimacy = -5
+			}
+			2 = {
+				add_adm_power = -25
+			}
+			1 = {
+				add_stability = -1
+			}
+		}
+		ai_chance = {
+			factor = 1
+		}
+
+		event_target:DD_LTE_nominal_empire_religion_revolt = {
+			add_province_modifier = {
+				name = LTE_NE_Dis_recent_religion_modifier
+				duration = 730
+			}
+			if = {
+				limit = {
+					ROOT = { total_development = 400 }
+				}
+				noble_rebels = 4
+			}
+			else_if = {
+				limit = {
+					ROOT = { total_development = 150 }
+				}
+				noble_rebels = 2
+			}
+			else = {
+				noble_rebels = 1
+			}
+		}
+	}
+	option = {
+		name = DD_LTE_nominal_empire_dis_event.4.b
+		add_prestige = -10
+
+		ai_chance = {
+			factor = 1
+		}
+
+		event_target:DD_LTE_nominal_empire_culture_revolt = {
+			add_local_autonomy = 50
+			add_province_modifier = {
+				name = LTE_NE_Dis_recent_culture_modifier
+				duration = 730
+			}
+		}
+	}
+}

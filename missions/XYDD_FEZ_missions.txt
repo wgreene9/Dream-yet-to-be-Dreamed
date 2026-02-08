@@ -1,0 +1,2621 @@
+DD_FEZ_1_branch = {
+	slot = 1
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+		OR = {
+			tag = FEZ
+			AND = {
+				tag = MOT
+				was_tag = FEZ
+			}
+		}
+	}
+
+	DD_FEZ_1_2 = {
+		icon = mission_fire_of_london
+		position = 2
+		required_missions = { DD_FEZ_2_1 }
+		provinces_to_highlight = {
+			OR = {
+				province_id = 2469
+				province_id = 4564
+				province_id = 342
+				province_id = 4563
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DD_FEZ_2_2_tooltip
+				OR = {
+					AFR = {
+						has_country_flag = DD_AFR_happen_2nd_rebel_flag
+					}
+					AFR = {
+						has_country_flag = DD_AFR_2nd_rebel_end_flag
+					}
+				}
+			}
+			2469 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			4564 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			342 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			4563 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			capital_scope = {
+				change_culture = ROOT
+				change_religion = ROOT
+			}
+			add_war_exhaustion = -2
+			2469 = {
+				add_unrest = -10
+				remove_core = MOR
+			}
+			4564 = {
+				add_unrest = -10
+				remove_core = MOR
+			}
+			342 = {
+				add_unrest = -10
+				remove_core = MOR
+			}
+			4563 = {
+				add_unrest = -10
+				remove_core = MOR
+			}
+			add_mil_power = 100
+			add_country_modifier = {
+				name = DD_FEZ_1_2_buff
+				duration = 9125
+			}
+			maghreb_region = {
+				add_permanent_claim = ROOT
+			}
+			add_casus_belli = {
+				target = SOS
+				type = cb_crusade_pheasants
+				months = 240
+			}
+			add_casus_belli = {
+				target = MRK
+				type = cb_crusade_pheasants
+				months = 240
+			}
+			add_casus_belli = {
+				target = TFL
+				type = cb_crusade_pheasants
+				months = 240
+			}
+		}
+	}
+
+	DD_FEZ_1_4 = {
+		icon = mission_che_the_cave_country
+		position = 4
+		required_missions = { DD_FEZ_1_2 }
+		trigger = {
+			sus_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			tafilalt_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			southern_morocco_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = sus_area
+				area = tafilalt_area
+				area = southern_morocco_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			TT_NYDD_owns_province_get_tt = yes
+			tooltip = {
+				add_local_autonomy = -50
+				add_nationalism = -10
+				add_province_modifier = {
+					name = NYDD_AFR_morocco_modifier
+					duration = 9125
+				}
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						OR = {
+							area = sus_area
+							area = tafilalt_area
+							area = southern_morocco_area
+						}
+					}
+					add_local_autonomy = -50
+					add_nationalism = -10
+					add_province_modifier = {
+						name = NYDD_AFR_morocco_modifier
+						duration = 9125
+					}
+				}
+			}
+		}
+	}
+
+	DD_FEZ_1_5 = {
+		icon = mission_moroccan_ports
+		position = 5
+		required_missions = { DD_FEZ_1_4 }
+		provinces_to_highlight = {
+			OR = {
+				province_id = 347
+				province_id = 1110
+				province_id = 348
+				province_id = 2464
+				province_id = 2470
+				province_id = 345
+				province_id = 344
+				province_id = 4568
+				province_id = 2466
+				province_id = 2460
+				province_id = 346
+			}
+			NOT = {
+				is_core = ROOT
+			}
+		}
+
+		trigger = {
+			NOT = {
+				exists = MRK
+				exists = SOS
+				exists = TFL
+			}
+			custom_trigger_tooltip = {
+				tooltip = DD_FEZ_1_5.tooltip
+				347 = {
+					is_core = ROOT
+				}
+				1110 = {
+					is_core = ROOT
+				}
+				348 = {
+					is_core = ROOT
+				}
+				2464 = {
+					is_core = ROOT
+				}
+				2470 = {
+					is_core = ROOT
+				}
+				345 = {
+					is_core = ROOT
+				}
+				344 = {
+					is_core = ROOT
+				}
+				4568 = {
+					is_core = ROOT
+				}
+				2466 = {
+					is_core = ROOT
+				}
+				2460 = {
+					is_core = ROOT
+				}
+				346 = {
+					is_core = ROOT
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = DD_FEZ_1_5.t
+			ouled_nail_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			north_saharan_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			hidden_effect = {
+				347 = {
+					add_province_modifier = {
+						name = DD_FEZ_1_5_buff
+						duration = -1
+					}
+				}
+				1110 = {
+					add_province_modifier = {
+						name = DD_FEZ_1_5_buff
+						duration = -1
+					}
+				}
+				348 = {
+					add_province_modifier = {
+						name = DD_FEZ_1_5_buff
+						duration = -1
+					}
+				}
+				2464 = {
+					add_province_modifier = {
+						name = DD_FEZ_1_5_buff
+						duration = -1
+					}
+				}
+				2470 = {
+					add_province_modifier = {
+						name = DD_FEZ_1_5_buff
+						duration = -1
+					}
+				}
+				345 = {
+					add_province_modifier = {
+						name = DD_FEZ_1_5_buff
+						duration = -1
+					}
+				}
+				344 = {
+					add_province_modifier = {
+						name = DD_FEZ_1_5_buff
+						duration = -1
+					}
+				}
+				4568 = {
+					add_province_modifier = {
+						name = DD_FEZ_1_5_buff
+						duration = -1
+					}
+				}
+				2466 = {
+					add_province_modifier = {
+						name = DD_FEZ_1_5_buff
+						duration = -1
+					}
+				}
+				2460 = {
+					add_province_modifier = {
+						name = DD_FEZ_1_5_buff
+						duration = -1
+					}
+				}
+				346 = {
+					add_province_modifier = {
+						name = DD_FEZ_1_5_buff
+						duration = -1
+					}
+				}
+			}
+		}
+	}
+
+	DD_FEZ_1_9 = {
+		icon = mission_castillian_aggression
+		position = 9
+		required_missions = {
+			DD_FEZ_2_8
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = valencia_area
+				area = catalonia_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			valencia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			catalonia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = DD_FEZ_1_9_buff
+				duration = -1
+			}
+			add_army_tradition_or_mil_power = {
+				amount = 10
+			}
+		}
+	}
+
+	DD_FEZ_1_13 = {
+		icon = crush_heretic_strongholds
+		position = 13
+		required_missions = { DD_FEZ_2_12 }
+		provinces_to_highlight = {  }
+
+		trigger = {
+
+			reform_level = 5
+			OR = {
+				innovativeness = 20
+				has_completed_idea_group_of_category = {
+					mil_ideas = yes
+				}
+			}
+			OR = {
+				cavalry_fraction = 0.5
+				num_of_cavalry = 20
+			}
+		}
+
+		effect = {
+			change_unit_type = western
+			change_technology_group = western
+			custom_tooltip = " "
+			add_government_reform = DD_FEZ_1_13_reform
+		}
+	}
+}
+DD_FEZ_2_branch = {
+	slot = 2
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+		OR = {
+			tag = FEZ
+			AND = {
+				tag = MOT
+				was_tag = FEZ
+			}
+		}
+	}
+
+	DD_FEZ_2_1 = {
+		icon = fra_refine_bombards
+		position = 1
+		provinces_to_highlight = {
+			province_id = 2467
+		}
+
+		trigger = {
+			mil_power = 100
+			if = {
+				limit = {
+					ai = no
+				}
+				army_size_percentage = 1
+				2467 = {
+					infantry_in_province = 5
+				}
+			}
+			else = {
+				is_year = 1448
+			}
+		}
+
+		effect = {
+			set_country_flag = DD_FEZ_2_1_flag
+			add_mil_power = -100
+			create_general = { tradition = 50 }
+			custom_tooltip = DD_FEZ_2_1.t
+			hidden_effect = {
+				2467 = {
+					infantry = ROOT
+				}
+				2467 = {
+					infantry = ROOT
+				}
+				2467 = {
+					infantry = ROOT
+				}
+			}
+			add_country_modifier = {
+				name = DD_FEZ_2_1_buff
+				duration = 9125
+			}
+		}
+	}
+
+	DD_FEZ_2_2 = {
+		icon = spa_spanish_road
+		position = 2
+		required_missions = { DD_FEZ_2_1 }
+		provinces_to_highlight = {
+			OR = {
+				owned_by = TLC
+			}
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DD_FEZ_2_2_tooltip
+				OR = {
+					AFR = {
+						has_country_flag = DD_AFR_happen_2nd_rebel_flag
+					}
+					AFR = {
+						has_country_flag = DD_AFR_2nd_rebel_end_flag
+					}
+				}
+			}
+			OR = {
+				war_with = TLC
+				NOT = {
+					exists = TLC
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					war_with = TLC
+				}
+				custom_tooltip = DD_FEZ_2_2_war_yes
+				add_yearly_manpower = 2
+				add_country_modifier = {
+					name = DD_FEZ_2_2_buff
+					duration = 365
+				}
+				if = {
+					limit = {
+						alliance_with = ALG
+					}
+					ALG = {
+						add_country_modifier = {
+							name = DD_FEZ_2_2_buff
+							duration = 365
+						}
+					}
+				}
+				custom_tooltip = DD_FEZ_2_2_no_war_no
+				tooltip = {
+					add_stability_or_adm_power = yes
+					add_yearly_manpower = 1
+				}
+			}
+			else = {
+				tooltip = {
+					custom_tooltip = DD_FEZ_2_2_war_no
+					add_yearly_manpower = 2
+					add_country_modifier = {
+						name = DD_FEZ_2_2_buff
+						duration = 365
+					}
+					if = {
+						limit = {
+							alliance_with = ALG
+						}
+						ALG = {
+							add_country_modifier = {
+								name = DD_FEZ_2_2_buff
+								duration = 365
+							}
+						}
+					}
+				}
+				custom_tooltip = DD_FEZ_2_2_no_war_yes
+				add_stability_or_adm_power = yes
+				add_yearly_manpower = 1
+			}
+		}
+	}
+
+	DD_FEZ_2_4 = {
+		icon = mission_reclaim_morocco
+		position = 4
+		required_missions = { DD_FEZ_3_3 }
+		provinces_to_highlight = {
+			OR = {
+				province_id = 334
+				province_id = 1751
+				province_id = 4561
+				province_id = 335
+				province_id = 4562
+			}
+			controlled_by = AFR
+		}
+
+		trigger = {
+			OR = {
+				NOT = {
+					exists = AFR
+				}
+				AFR = {
+					is_subject_of = ROOT
+				}
+				AND = {
+					war_with = AFR
+					334 = {
+						NOT = {
+							controlled_by = AFR
+						}
+					}
+					1751 = {
+						NOT = {
+							controlled_by = AFR
+						}
+					}
+					4561 = {
+						NOT = {
+							controlled_by = AFR
+						}
+					}
+					335 = {
+						NOT = {
+							controlled_by = AFR
+						}
+					}
+					4562 = {
+						NOT = {
+							controlled_by = AFR
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_legitimacy = 10
+			AFR = {
+				add_legitimacy = -10
+			}
+			if = {
+				limit = {
+					#war_with = AFR
+					AFR = {
+						any_owned_province = {
+							OR = {
+								province_id = 334
+								province_id = 1751
+								province_id = 4561
+								province_id = 335
+								province_id = 4562
+							}
+						}
+					}
+				}
+				every_province = {
+					limit = {
+						OR = {
+							province_id = 334
+							province_id = 1751
+							province_id = 4561
+							province_id = 335
+							province_id = 4562
+						}
+						owned_by = AFR
+					}
+					cede_province = ROOT
+					add_core = ROOT
+				}
+			}
+
+		}
+	}
+
+	DD_FEZ_2_6 = {
+		icon = mission_pacify_the_berbers
+		position = 6
+		required_missions = {
+			DD_FEZ_1_5
+			DD_FEZ_3_5
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = ouled_nail_area
+				area = north_saharan_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			ouled_nail_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			north_saharan_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			unlock_estate_privilege = {
+				estate_privilege = estate_burghers_hydraulic_rights
+			}
+			ouled_nail_area = {
+				add_province_modifier = {
+					name = DD_FEZ_2_6_buff
+					duration = -1
+				}
+			}
+			north_saharan_area = {
+				add_province_modifier = {
+					name = DD_FEZ_2_6_buff
+					duration = -1
+				}
+			}
+		}
+	}
+
+	DD_FEZ_2_8 = {
+		icon = mission_protect_granada
+		position = 8
+		required_missions = { DD_FEZ_3_7 }
+		provinces_to_highlight = {
+			OR = {
+				area = upper_andalucia_area
+				area = lower_andalucia_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			upper_andalucia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			lower_andalucia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = DD_FEZ_2_8_buff
+				duration = -1
+			}
+			iberia_region = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+
+		}
+	}
+
+	DD_FEZ_2_9 = {
+		icon = end_the_habsburgs
+		position = 9
+		required_missions = { DD_FEZ_2_8 }
+		provinces_to_highlight = {
+			province_id = 207
+		}
+
+		trigger = {
+			207 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			custom_tooltip = DD_FEZ_2_9.t
+			hidden_effect = {
+				every_province = {
+					limit = {
+						OR = {
+							is_core = ASU
+							is_core = CAS
+							is_core = LON
+							is_core = GAL
+						}
+					}
+					add_core = ROOT
+				}
+			}
+			add_country_modifier = {
+				name = DD_FEZ_2_9_buff
+				duration = -1
+			}
+		}
+	}
+
+	DD_FEZ_2_10 = {
+		icon = spread_the_von_wettins
+		position = 10
+		required_missions = { DD_FEZ_2_9 }
+		provinces_to_highlight = {
+			region = iberia_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			iberia_region = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			legitimacy = 100
+		}
+
+		effect = {
+			country_event = { id = DD_FEZ.1 }
+		}
+	}
+
+	DD_FEZ_2_12 = {
+		icon = spa_new_capital
+		position = 12
+		provinces_to_highlight = {
+			region = maghreb_region
+			is_empty = no
+			OR = {
+				NOT = {
+					owned_by = ROOT
+				}
+				AND = {
+					owned_by = ROOT
+					NOT = {
+						is_state_core = ROOT
+					}
+				}
+			}
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DD_FEZ_2_12_ttt
+				maghreb_region = {
+					type = all
+					OR = {
+						is_empty = yes
+						AND = {
+							owned_by = ROOT
+							is_state_core = ROOT
+						}
+					}
+				}
+			}
+
+		}
+
+		effect = {
+			maghreb_region = {
+				limit = {
+					owned_by = ROOT
+					is_state_core = ROOT
+				}
+				add_province_modifier = {
+					name = DD_FEZ_2_12_buff
+					duration = -1
+				}
+			}
+			custom_tooltip = DD_FEZ_2_12.t
+		}
+	}
+
+	DD_FEZ_2_13 = {
+		icon = mission_imperial_cities
+		position = 13
+		required_missions = { DD_FEZ_2_12 }
+		provinces_to_highlight = {
+			region = maghreb_region
+			is_empty = no
+			OR = {
+				NOT = {
+					owned_by = ROOT
+				}
+				AND = {
+					owned_by = ROOT
+					NOT = {
+						num_of_times_improved = 2
+					}
+				}
+			}
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DD_FEZ_2_13_ttt
+				maghreb_region = {
+					type = all
+					OR = {
+						is_empty = yes
+						AND = {
+							num_of_times_improved = 2
+							owned_by = ROOT
+						}
+					}
+				}
+			}
+
+		}
+
+		effect = {
+			maghreb_region = {
+				limit = {
+					num_of_times_improved = 2
+					owned_by = ROOT
+				}
+				add_province_modifier = {
+					name = DD_FEZ_2_13_buff
+					duration = -1
+				}
+			}
+			custom_tooltip = DD_FEZ_2_13.t
+		}
+	}
+
+	DD_FEZ_2_14 = {
+		icon = friends_in_high_places
+		position = 14
+		required_missions = { DD_FEZ_2_13 }
+		provinces_to_highlight = {
+			is_empty = no
+			region = maghreb_region
+			OR = {
+				NOT = {
+					owned_by = ROOT
+				}
+				AND = {
+					owned_by = ROOT
+					local_autonomy_above_min = 5
+				}
+			}
+		}
+
+		trigger = {
+			has_adm_advisor_3 = yes
+			has_dip_advisor_3 = yes
+			has_mil_advisor_3 = yes
+			custom_trigger_tooltip = {
+				tooltip = DD_FEZ_2_14_ttt
+				maghreb_region = {
+					type = all
+					OR = {
+						is_empty = yes
+						AND = {
+							NOT = {
+								local_autonomy_above_min = 5
+							}
+							owned_by = ROOT
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = DD_FEZ_2_14_buff2
+				duration = -1
+			}
+			maghreb_region = {
+				limit = {
+					NOT = {
+						local_autonomy_above_min = 5
+					}
+					owned_by = ROOT
+				}
+				add_province_modifier = {
+					name = DD_FEZ_2_14_buff
+					duration = -1
+				}
+			}
+		}
+	}
+}
+DD_FEZ_3_branch = {
+	slot = 3
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+		OR = {
+			tag = FEZ
+			AND = {
+				tag = MOT
+				was_tag = FEZ
+			}
+		}
+	}
+
+	DD_FEZ_3_3 = {
+		icon = mission_plc_purple_phoenix
+		position = 3
+		required_missions = {
+			DD_FEZ_1_2
+			DD_FEZ_2_2
+			DD_FEZ_4_2
+			DD_FEZ_5_2
+		}
+		provinces_to_highlight = {
+			owned_by = AFR
+		}
+
+		trigger = {
+			OR = {
+				heir_age = 16
+				ruler_has_personality = DD_FEZ_YIGENAXIU_personality
+			}
+			OR = {
+				war_with = AFR
+				AND = {
+					stability = 1
+					army_size_percentage = 0.9
+				}
+			}
+		}
+
+		effect = {
+
+			if = {
+				limit = {
+					NOT = {
+						war_with = AFR
+					}
+				}
+				add_casus_belli = {
+					type = cb_claim_personal_union
+					target = AFR
+					months = 240
+				}
+			}
+			if = {
+				limit = {
+					AFR = {
+						ai = yes
+					}
+				}
+				AFR = {
+					add_legitimacy = -50
+					add_ruler_modifier = {
+						name = DD_FEZ_3_3_buff
+						duration = 3650
+					}
+				}
+			}
+			hidden_effect = {
+				country_event = {
+					id = DD_FEZ.3
+					days = 1826
+				}
+				add_government_power = {
+					mechanic_type = DD_FEZ_shezheng_ability
+					power_type = DD_FEZ_shezheng_power
+					value = 50
+				}
+			}
+		}
+	}
+
+	DD_FEZ_3_4 = {
+		icon = mission_conquer_algiers
+		position = 4
+		required_missions = { DD_FEZ_3_3 }
+		provinces_to_highlight = {
+			OR = {
+				province_id = 337
+				province_id = 2461
+				province_id = 338
+				province_id = 339
+				province_id = 1882
+				province_id = 340
+			}
+			controlled_by = AFR
+		}
+
+		trigger = {
+			OR = {
+				NOT = {
+					exists = AFR
+				}
+				AFR = {
+					is_subject_of = ROOT
+				}
+				AND = {
+					war_with = AFR
+					337 = {
+						NOT = {
+							controlled_by = AFR
+						}
+					}
+					2461 = {
+						NOT = {
+							controlled_by = AFR
+						}
+					}
+					338 = {
+						NOT = {
+							controlled_by = AFR
+						}
+					}
+					339 = {
+						NOT = {
+							controlled_by = AFR
+						}
+					}
+					1882 = {
+						NOT = {
+							controlled_by = AFR
+						}
+					}
+					340 = {
+						NOT = {
+							controlled_by = AFR
+						}
+					}
+				}
+
+			}
+		}
+
+		effect = {
+			add_legitimacy = 10
+			AFR = {
+				add_legitimacy = -10
+			}
+			AFR = {
+				add_legitimacy = -10
+			}
+			if = {
+				limit = {
+					AFR = {
+						any_owned_province = {
+							OR = {
+								province_id = 337
+								province_id = 2461
+								province_id = 338
+								province_id = 339
+								province_id = 1882
+								province_id = 340
+							}
+						}
+					}
+				}
+				every_province = {
+					limit = {
+						owned_by = AFR
+						OR = {
+							province_id = 337
+							province_id = 2461
+							province_id = 338
+							province_id = 339
+							province_id = 1882
+							province_id = 340
+						}
+					}
+					cede_province = ROOT
+					add_core = ROOT
+				}
+				custom_tooltip = " "
+			}
+			FEZ_zunwang = yes
+		}
+	}
+
+	DD_FEZ_3_5 = {
+		icon = mission_eliminate_pretenders
+		position = 5
+		required_missions = {
+			DD_FEZ_2_4
+			DD_FEZ_3_4
+			DD_FEZ_4_4
+		}
+		provinces_to_highlight = {
+			owned_by = AFR
+		}
+
+		trigger = {
+			OR = {
+				NOT = {
+					exists = AFR
+				}
+				war_score_against = {
+					who = AFR
+					value = 90
+				}
+				overlord_of = AFR
+				AFR = {
+					all_owned_province = {
+						controlled_by = ROOT
+					}
+				}
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_FEZ.4
+			}
+			hidden_effect = {
+				country_event = {
+					id = DD_FEZ.5
+					days = 30
+				}
+			}
+		}
+	}
+
+	DD_FEZ_3_7 = {
+		icon = mission_ottoman_law
+		position = 7
+		required_missions = {
+			DD_FEZ_2_6
+			DD_FEZ_4_6
+		}
+		provinces_to_highlight = {
+			region = maghreb_region
+			is_empty = no
+			NOT = {
+				area = macaronesia_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DD_FEZ_3_7_ttt
+				maghreb_region = {
+					type = all
+					OR = {
+						is_empty = yes
+						country_or_non_sovereign_subject_holds = ROOT
+						area = macaronesia_area
+					}
+				}
+			}
+			legitimacy = 100
+		}
+
+		effect = {
+			change_tag = MOT
+			set_government_rank = 2
+			swap_free_idea_group = yes
+			change_primary_culture = maolitaniya_culture
+			custom_tooltip = DD_FEZ_3_7_culture.t
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						religion = owner
+					}
+					change_culture = maolitaniya_culture
+				}
+			}
+			add_ruler_modifier = {
+				name = DD_FEZ_3_7_buff
+				duration = -1
+			}
+			upper_andalucia_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			lower_andalucia_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			egypt_region = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			baleares_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			corsica_sardinia_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			western_sicily_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			sicily_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			palestine_area = {
+				add_permanent_claim = ROOT
+			}
+			add_casus_belli = {
+				target = HSN
+				type = cb_crusade_pheasants
+				months = 240
+			}
+			set_country_flag = DD_AFR_unlock_plantation_gui
+			custom_tooltip = DD_FEZ_3_11.t
+			hidden_effect = {
+				complete_mission = DD_FEZ_3_7
+			}
+		}
+	}
+
+	DD_FEZ_3_9 = {
+		icon = mission_dominate_the_mediterranean
+		position = 9
+		required_missions = {
+			DD_FEZ_2_8
+			DD_FEZ_3_7
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = baleares_area
+				area = corsica_sardinia_area
+				area = western_sicily_area
+				area = sicily_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 8
+				OR = {
+					area = baleares_area
+					area = corsica_sardinia_area
+					area = western_sicily_area
+					area = sicily_area
+				}
+			}
+		}
+
+		effect = {
+			add_navy_tradition = 10
+			add_country_modifier = {
+				name = DD_FEZ_3_9_buff
+				duration = 9125
+			}
+			custom_tooltip = DD_FEZ_3_9.t
+			tooltip = {
+				add_province_modifier = {
+					name = DD_FEZ_3_9_b_buff
+					duration = -1
+				}
+			}
+			hidden_effect = {
+				baleares_area = {
+					limit = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					add_province_modifier = {
+						name = DD_FEZ_3_9_b_buff
+						duration = -1
+					}
+				}
+				corsica_sardinia_area = {
+					limit = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					add_province_modifier = {
+						name = DD_FEZ_3_9_b_buff
+						duration = -1
+					}
+				}
+				western_sicily_area = {
+					limit = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					add_province_modifier = {
+						name = DD_FEZ_3_9_b_buff
+						duration = -1
+					}
+				}
+				sicily_area = {
+					limit = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					add_province_modifier = {
+						name = DD_FEZ_3_9_b_buff
+						duration = -1
+					}
+				}
+			}
+		}
+	}
+
+	DD_FEZ_3_11 = {
+		icon = knights_of_the_new_world
+		position = 11
+		required_missions = {
+			DD_FEZ_4_10
+			DD_FEZ_2_10
+			DD_FEZ_3_9
+			DD_FEZ_5_10
+		}
+		provinces_to_highlight = {
+			owned_by = ROOT
+			NOT = {
+				religion = ROOT
+			}
+		}
+
+		trigger = {
+			army_size = 100
+			land_forcelimit = 100
+			religious_unity = 1
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 100
+				religion = ROOT
+			}
+		}
+
+		effect = {
+			country_event = {
+				id = DD_FEZ.6
+			}
+		}
+	}
+
+	DD_FEZ_3_13 = {
+		icon = mission_rb_mediterranean_authority
+		position = 13
+		required_missions = { DD_FEZ_2_12 }
+		provinces_to_highlight = {
+			OR = {
+				AND = {
+					is_capital = yes
+					NOT = { owned_by = root }
+					owner = {
+						any_owned_province = {
+							has_port = yes
+							sea_zone = {
+								region = mediterrenean_region
+							}
+						}
+						num_of_light_ship = ROOT
+					}
+				}
+				AND = {
+					OR = {
+						AND = {
+							NOT = { 1298 = { is_strongest_trade_power = ROOT } }
+							province_id = 1298
+						}
+						AND = {
+							NOT = { 1308 = { is_strongest_trade_power = ROOT } }
+							province_id = 1308
+						}
+						AND = {
+							NOT = { 1293 = { is_strongest_trade_power = ROOT } }
+							province_id = 1293
+						}
+						AND = {
+							NOT = { 1110 = { is_strongest_trade_power = ROOT } }
+							province_id = 1110
+						}
+						AND = {
+							NOT = { 137 = { is_strongest_trade_power = ROOT } }
+							province_id = 137
+						}
+						AND = {
+							NOT = { 341 = { is_strongest_trade_power = ROOT } }
+							province_id = 341
+						}
+						AND = {
+							NOT = { 1320 = { is_strongest_trade_power = ROOT } }
+							province_id = 1320
+						}
+						AND = {
+							NOT = { 1322 = { is_strongest_trade_power = ROOT } }
+							province_id = 1322
+						}
+						AND = {
+							NOT = { 377 = { is_strongest_trade_power = ROOT } }
+							province_id = 377
+						}
+						AND = {
+							NOT = { 358 = { is_strongest_trade_power = ROOT } }
+							province_id = 358
+						}
+						AND = {
+							NOT = { 1295 = { is_strongest_trade_power = ROOT } }
+							province_id = 1295
+						}
+					}
+					ROOT = {
+						NOT = {
+							calc_true_if = {
+								amount = 6
+								1298 = { is_strongest_trade_power = ROOT }
+								1308 = { is_strongest_trade_power = ROOT }
+								1293 = { is_strongest_trade_power = ROOT }
+								1110 = { is_strongest_trade_power = ROOT }
+								137 = { is_strongest_trade_power = ROOT }
+								341 = { is_strongest_trade_power = ROOT }
+								1320 = { is_strongest_trade_power = ROOT }
+								1322 = { is_strongest_trade_power = ROOT }
+								377 = { is_strongest_trade_power = ROOT }
+								358 = { is_strongest_trade_power = ROOT }
+								1295 = { is_strongest_trade_power = ROOT }
+							}
+						}
+					}
+				}
+			}
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DD_FEZ_3_13_1_tooltip
+				NOT = {
+					any_country = {
+		 				any_owned_province = {
+							has_port = yes
+							sea_zone = {
+								region = mediterrenean_region
+							}
+						}
+						num_of_light_ship = ROOT
+					}
+				}
+			}
+			calc_true_if = {
+				desc = DD_FEZ_3_13_2_tooltip
+				amount = 2
+				1298 = { is_strongest_trade_power = ROOT }
+				1308 = { is_strongest_trade_power = ROOT }
+				1293 = { is_strongest_trade_power = ROOT }
+				1110 = { is_strongest_trade_power = ROOT }
+				137 = { is_strongest_trade_power = ROOT }
+				341 = { is_strongest_trade_power = ROOT }
+				1320 = { is_strongest_trade_power = ROOT }
+				1322 = { is_strongest_trade_power = ROOT }
+				377 = { is_strongest_trade_power = ROOT }
+				358 = { is_strongest_trade_power = ROOT }
+				1295 = { is_strongest_trade_power = ROOT }
+			}
+		}
+
+		effect = {
+			add_dip_power = 100
+			add_mercantilism_or_monarch_power = { amount = 10 }
+			custom_tooltip = fra_improve_trade_power_state_edict_tt
+			set_country_flag = fra_improve_trade_power_state_edict_flag
+		}
+	}
+
+	DD_FEZ_3_14 = {
+		icon = mission_combat_barbary_piracy
+		position = 14
+		required_missions = { DD_FEZ_3_13 }
+		provinces_to_highlight = {  }
+
+		trigger = {
+			OR = {
+				light_ship_fraction = 0.5
+				num_of_light_ship = 30
+			}
+			OR = {
+				navy_size = 80
+				navy_size_percentage = 0.9
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = DD_FEZ_3_14_buff
+				duration = -1
+			}
+			custom_tooltip = DD_FEZ_3_14.t
+		}
+	}
+
+	DD_FEZ_3_15 = {
+		icon = holy_state
+		position = 15
+		required_missions = {
+			DD_FEZ_2_14
+			DD_FEZ_3_14
+			DD_FEZ_4_14
+		}
+		provinces_to_highlight = {
+			owned_by = ROOT
+			unrest = 2
+		}
+
+		trigger = {
+			stability = 3
+			NOT = {
+				average_unrest = 2
+			}
+			legitimacy = 100
+			custom_trigger_tooltip = {
+				tooltip = DD_FEZ_3_15.tooltip
+				OR = {
+					has_country_flag = DD_FEZ_4_14_huanzheng_flag
+					has_country_flag = DD_FEZ_4_14_shijun_flag
+				}
+			}
+		}
+
+		effect = {
+			tooltip = {
+				country_event = {
+					id = DD_FEZ.7
+				}
+			}
+			custom_tooltip = " "
+			custom_tooltip = DD_FEZ_3_15_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						has_country_flag = DD_FEZ_4_14_huanzheng_flag
+					}
+					country_event = {
+						id = DD_FEZ.7
+					}
+				}
+				if = {
+					limit = {
+						has_country_flag = DD_FEZ_4_14_shijun_flag
+					}
+					country_event = {
+						id = DD_FEZ.8
+					}
+				}
+			}
+		}
+	}
+}
+DD_FEZ_4_branch = {
+	slot = 4
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+		OR = {
+			tag = FEZ
+			AND = {
+				tag = MOT
+				was_tag = FEZ
+			}
+		}
+	}
+
+	DD_FEZ_4_1 = {
+		icon = mission_humiliate_provence
+		position = 1
+		provinces_to_highlight = {  }
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DD_FEZ_4_1.tooltip
+				has_country_flag = DD_FEZ.a.flag
+			}
+		}
+
+		effect = {
+
+			custom_tooltip = DD_FEZ_4_1.t
+			add_country_modifier = {
+				name = DD_FEZ_4_1_buff
+				duration = 3650
+			}
+
+		}
+	}
+
+	DD_FEZ_4_2 = {
+		icon = mission_friends_or_enemies
+		position = 2
+		required_missions = { DD_FEZ_4_1 }
+		provinces_to_highlight = {
+			owned_by = ALG
+		}
+
+		trigger = {
+			OR = {
+				NOT = {
+					exists = ALG
+				}
+				AND = {
+					ALG = {
+						is_at_war = no
+						alliance_with = ROOT
+						has_opinion = {
+							who = ROOT
+							value = 150
+						}
+						NOT = {
+							army_size = ROOT
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_years_of_income = 1
+			add_prestige_or_monarch_power = { amount = 10 }
+			add_casus_belli = {
+				target = TLC
+				type = cb_crusade_pheasants
+				months = 240
+			}
+			custom_tooltip = " "
+			if = {
+				limit = {
+					has_country_modifier = DD_FEZ_4_1_buff
+				}
+				custom_tooltip = DD_FEZ_4_2.yes.t
+				hidden_effect = {
+					extend_country_modifier = {
+						name = DD_FEZ_4_1_buff
+						duration = 3650
+					}
+				}
+			}
+			else = {
+				custom_tooltip = DD_FEZ_4_2.no.t
+			}
+			if = {
+				limit = {
+					ALG = {
+						ai = yes
+					}
+					ALG = {
+						is_at_war = no
+						alliance_with = ROOT
+						has_opinion = {
+							who = ROOT
+							value = 150
+						}
+						NOT = {
+							army_size = ROOT
+						}
+					}
+				}
+				custom_tooltip = DD_FEZ_4_2_yes
+				create_subject = {
+					subject_type = vassal
+					subject = ALG
+				}
+				ALG = {
+					add_years_of_income = 1
+				}
+			}
+			else = {
+				custom_tooltip = DD_FEZ_4_2_no
+				tooltip = {
+					create_subject = {
+						subject_type = vassal
+						subject = ALG
+					}
+					ALG = {
+						add_years_of_income = 1
+					}
+				}
+			}
+		}
+	}
+
+	DD_FEZ_4_4 = {
+		icon = mission_conquer_tunis
+		position = 4
+		required_missions = { DD_FEZ_3_3 }
+		provinces_to_highlight = {
+			OR = {
+				province_id = 2455
+				province_id = 341
+				province_id = 4566
+				province_id = 2454
+				province_id = 2473
+			}
+			controlled_by = AFR
+		}
+
+		trigger = {
+			OR = {
+				NOT = {
+					exists = AFR
+				}
+				AFR = {
+					is_subject_of = ROOT
+				}
+				AND = {
+					war_with = AFR
+					2455 = {
+						NOT = {
+							controlled_by = AFR
+						}
+					}
+					341 = {
+						NOT = {
+							controlled_by = AFR
+						}
+					}
+					4566 = {
+						NOT = {
+							controlled_by = AFR
+						}
+					}
+					2454 = {
+						NOT = {
+							controlled_by = AFR
+						}
+					}
+					2473 = {
+						NOT = {
+							controlled_by = AFR
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_legitimacy = 10
+			AFR = {
+				add_legitimacy = -10
+			}
+			if = {
+				limit = {
+					AFR = {
+						any_owned_province = {
+							OR = {
+								province_id = 2455
+								province_id = 341
+								province_id = 4566
+								province_id = 2454
+								province_id = 2473
+							}
+						}
+					}
+				}
+				every_province = {
+					limit = {
+						owned_by = AFR
+						OR = {
+							province_id = 2455
+							province_id = 341
+							province_id = 4566
+							province_id = 2454
+							province_id = 2473
+						}
+					}
+					cede_province = ROOT
+					add_core = ROOT
+				}
+				custom_tooltip = " "
+			}
+			FEZ_zunwang = yes
+		}
+	}
+
+	DD_FEZ_4_6 = {
+		icon = mission_conquer_tunisia
+		position = 6
+		required_missions = { DD_FEZ_3_5 }
+		provinces_to_highlight = {
+			OR = {
+				area = tripolitania_area
+				province_id = 4567
+				province_id = 2448
+				province_id = 2449
+				owned_by = XLN
+				owned_by = FZA
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			tripolitania_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			4567 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			2448 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			2449 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			NOT = {
+				exists = XLN
+			}
+			NOT = {
+				exists = FZA
+			}
+		}
+
+		effect = {
+			tripolitania_area = {
+				add_province_modifier = {
+					name = DD_FEZ_4_6_buff
+					duration = -1
+				}
+			}
+			add_country_modifier = {
+				name = DD_FEZ_4_6_b_buff
+				duration = 9125
+			}
+			if = {
+				limit = {
+					2474 = {
+						is_colony = no
+					}
+				}
+				add_treasury = -100
+				2474 = {
+					add_siberian_construction = 1
+				}
+			}
+		}
+	}
+
+	DD_FEZ_4_8 = {
+		icon = shield_of_christendom
+		position = 8
+		required_missions = { DD_FEZ_3_7 }
+		provinces_to_highlight = {
+			region = egypt_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			OR = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					region = egypt_region
+					value = 25
+				}
+				war_score_against = {
+					who = HSN
+					value = 90
+				}
+			}
+		}
+
+		effect = {
+			add_accepted_culture_or_dip_power_stated = {
+				culture = al_misr_arabic
+				value = 100
+			}
+			custom_tooltip = " "
+			medina_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			mecca_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
+			if = {
+				limit = {
+					war_score_against = {
+						who = HSN
+						value = 90
+					}
+				}
+				custom_tooltip = DD_FEZ_4_8_yes_t
+				add_country_modifier = {
+					name = DD_FEZ_4_8_modifier
+					duration = 9125
+				}
+				egypt_region = {
+					limit = {
+						country_or_non_sovereign_subject_holds = HSN
+					}
+					cede_province = ROOT
+				}
+			}
+			else = {
+				custom_tooltip = DD_FEZ_4_8_no_t
+				tooltip = {
+					add_country_modifier = {
+						name = DD_FEZ_4_8_modifier
+						duration = 9125
+					}
+					egypt_region = {
+						limit = {
+							country_or_non_sovereign_subject_holds = HSN
+						}
+						cede_province = ROOT
+					}
+				}
+			}
+		}
+	}
+
+	DD_FEZ_4_9 = {
+		icon = convert_the_holy_lands
+		position = 9
+		required_missions = { DD_FEZ_4_8 }
+		provinces_to_highlight = {
+			OR = {
+				area = medina_area
+				area = mecca_area
+			}
+			OR = {
+				NOT = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				NOT = {
+					OR = {
+						religion = ROOT
+						has_province_modifier = DD_estate_muslim_work_together_modifier_prov
+					}
+				}
+			}
+		}
+
+		trigger = {
+			medina_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+				OR = {
+					religion = ROOT
+					has_province_modifier = DD_estate_muslim_work_together_modifier_prov
+				}
+			}
+			mecca_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+				OR = {
+					religion = ROOT
+					has_province_modifier = DD_estate_muslim_work_together_modifier_prov
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = DD_FEZ_4_9.t
+			hidden_effect = {
+				set_country_flag = DD_build_mecca_church_flag
+				385 = {
+					destroy_great_project = {
+						type = kaaba
+					}
+					add_great_project = {
+						type = DD_mecca_church
+						instant = yes
+					}
+				}
+			}
+
+			#custom_tooltip = DD_FEZ_4_9.tt
+			arabia_region = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+
+	DD_FEZ_4_10 = {
+		icon = spread_piety
+		position = 10
+		required_missions = { DD_FEZ_4_9 }
+		provinces_to_highlight = {
+			region = arabia_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 18
+				region = arabia_region
+			}
+		}
+
+		effect = {
+			custom_tooltip = DD_FEZ_4_10.t
+			set_country_flag = DD_FEZ_arabia_religion_reward_flag
+			custom_tooltip = YEM_upgrade_propagate_religion_to_30
+			set_country_flag = 30_trade_power_for_propogate_religion
+		}
+	}
+
+	DD_FEZ_4_12 = {
+		icon = balance_the_estates
+		position = 12
+		provinces_to_highlight = {  }
+
+		trigger = {
+			reform_level = 3
+			monthly_adm = 9
+			prestige = 25
+		}
+
+		effect = {
+			country_event = {
+				id = DD_FEZ.9
+			}
+			custom_tooltip = " "
+			change_government_reform_progress = 25
+
+			custom_tooltip = SEPERATOR_TOOLTIP
+
+			add_estate_loyalty = {
+				estate = all
+				loyalty = 5
+			}
+			custom_tooltip = add_5_crown_land_share
+			hidden_effect = {
+				change_estate_land_share = {
+					estate = all
+					share = -5
+				}
+			}
+		}
+	}
+
+	DD_FEZ_4_13 = {
+		icon = balance_of_power
+		position = 13
+		required_missions = { DD_FEZ_4_12 }
+		provinces_to_highlight = {  }
+
+		trigger = {
+			has_dip_advisor_3 = yes
+			OR = {
+				full_idea_group = diplomatic_ideas
+				diplomatic_reputation = 5
+				dip = 6
+			}
+		}
+
+		effect = {
+			country_event = {
+				id = DD_FEZ.10
+			}
+			custom_tooltip = " "
+			custom_tooltip = HAB_UNLOCK_HABSBURG_CONNECTIONS_ESTATE_PRIVILEGE
+			set_country_flag = hab_unlocked_habsburg_connections
+		}
+	}
+
+	DD_FEZ_4_14 = {
+		icon = mission_monarch_in_throne_room
+		position = 14
+		required_missions = {
+			DD_FEZ_4_13
+			DD_FEZ_5_13
+		}
+		provinces_to_highlight = {  }
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DD_FEZ_4_14.tooltip
+				OR = {
+					has_country_flag = DD_FEZ.20.a.flag
+				}
+			}
+			if = {
+				limit = {
+					has_government_mechanic = DD_FEZ_shezheng_ability
+				}
+				OR = {
+					has_government_power = {
+						mechanic_type = DD_FEZ_shezheng_ability
+						power_type = DD_FEZ_shezheng_power
+						value = 80
+					}
+					NOT = {
+						has_government_power = {
+							mechanic_type = DD_FEZ_shezheng_ability
+							power_type = DD_FEZ_shezheng_power
+							value = 20
+						}
+					}
+				}
+			}
+			else = {
+				crown_land_share = 60
+			}
+		}
+
+		effect = {
+			tooltip = {
+				country_event = {
+					id = DD_FEZ.11
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						has_government_power = {
+							mechanic_type = DD_FEZ_shezheng_ability
+							power_type = DD_FEZ_shezheng_power
+							value = 80
+						}
+					}
+					country_event = {
+						id = DD_FEZ.11
+					}
+				}
+				if = {
+					limit = {
+						NOT = {
+							has_government_power = {
+								mechanic_type = DD_FEZ_shezheng_ability
+								power_type = DD_FEZ_shezheng_power
+								value = 20
+							}
+						}
+					}
+					country_event = {
+						id = DD_FEZ.12
+					}
+				}
+			}
+		}
+	}
+}
+DD_FEZ_5_branch = {
+	slot = 5
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+		OR = {
+			tag = FEZ
+			AND = {
+				tag = MOT
+				was_tag = FEZ
+			}
+		}
+	}
+
+	DD_FEZ_5_2 = {
+		icon = mission_landsknecht_soldier
+		position = 2
+		provinces_to_highlight = {
+			owned_by = AFR
+		}
+
+		trigger = {
+			OR = {
+				AFR = {
+					has_opinion = {
+						who = ROOT
+						value = 100
+					}
+				}
+				AFR = {
+					NYDD_be_insulted_trigger = yes
+				}
+				war_with = AFR
+			}
+			custom_trigger_tooltip = {
+				tooltip = DD_FEZ_2_2_tooltip
+				OR = {
+					AFR = {
+						has_country_flag = DD_AFR_happen_2nd_rebel_flag
+					}
+					AFR = {
+						has_country_flag = DD_AFR_2nd_rebel_end_flag
+					}
+				}
+			}
+		}
+
+		effect = {
+			tooltip = {
+				AFR = {
+					country_event = {
+						id = DD_FEZ.16
+					}
+				}
+
+			}
+			custom_tooltip = DD_FEZ_5_2.t
+			hidden_effect = {
+				if = {
+					limit = {
+						AFR = {
+							has_opinion = {
+								who = ROOT
+								value = 100
+							}
+						}
+					}
+					AFR = {
+						country_event = {
+							id = DD_FEZ.16
+						}
+					}
+				}
+			}
+		}
+	}
+
+	DD_FEZ_5_4 = {
+		icon = defenestrate_the_heretics
+		position = 4
+		required_missions = { DD_FEZ_3_3 }
+		provinces_to_highlight = {
+			owned_by = ROOT
+			has_tax_building_trigger = no
+			ROOT = {
+				NOT = {
+					num_of_owned_provinces_with = {
+						value = 10
+						has_tax_building_trigger = yes
+					}
+				}
+			}
+		}
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 10
+				has_tax_building_trigger = yes
+			}
+			if = {
+				limit = {
+					has_estate = estate_church
+				}
+				OR = {
+					num_of_estate_privileges = { estate = estate_church value = 3 }
+					estate_loyalty = { estate = estate_church loyalty = 50 }
+					num_of_estate_agendas_completed = { estate = estate_church value = 2 }
+				}
+			}
+		}
+
+		effect = {
+			define_advisor = {
+				type = inquisitor
+				skill = 3
+				culture = ROOT
+				religion = ROOT
+				cost_multiplier = 0.1
+			}
+			custom_tooltip = " "
+			if = {
+				limit = {
+					religion = catholic
+					capital_scope = {
+						NOT = {
+							has_cardinal = yes
+						}
+					}
+				}
+				custom_tooltip = DD_FEZ_5_4_yes
+			}
+			else = {
+				custom_tooltip = DD_FEZ_5_4_no
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						religion = catholic
+						capital_scope = {
+							NOT = {
+								has_cardinal = yes
+							}
+						}
+					}
+					capital_scope = {
+						add_cardinal = yes
+					}
+				}
+			}
+			add_papal_influence = 100
+		}
+	}
+
+	DD_FEZ_5_6 = {
+		icon = subiaco_press
+		position = 6
+		required_missions = { DD_FEZ_5_4 }
+		provinces_to_highlight = {
+			owned_by = ROOT
+			religion_group = muslim
+			unrest = 1
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DD_FEZ_5_6_ttt
+				OR = {
+					NOT = {
+						any_owned_province = {
+							religion_group = muslim
+						}
+					}
+					AND = {
+						NOT = {
+							any_owned_province = {
+								religion_group = muslim
+								unrest = 1
+							}
+						}
+						development_in_provinces = {
+							value = 100
+							religion_group = muslim
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					NOT = {
+						any_owned_province = {
+							religion_group = muslim
+						}
+					}
+				}
+				custom_tooltip = DD_FEZ_5_6_chuanjiao_yes
+				add_country_modifier = {
+					name =  DD_FEZ_5_6_chuanjiao_buff
+					duration = -1
+				}
+				custom_tooltip = DD_FEZ_5_6_rongren_no
+				tooltip = {
+					custom_tooltip = DD_FEZ_5_6.t
+					add_country_modifier = {
+						name =  DD_FEZ_5_6_rongren_buff
+						duration = -1
+					}
+				}
+			}
+			else = {
+				custom_tooltip = DD_FEZ_5_6_chuanjiao_no
+				tooltip = {
+					add_country_modifier = {
+						name =  DD_FEZ_5_6_chuanjiao_buff
+						duration = -1
+					}
+				}
+				custom_tooltip = DD_FEZ_5_6_rongren_yes
+				custom_tooltip = DD_FEZ_5_6.t
+				set_country_flag = enable_estate_muslim
+            	hidden_effect = {
+               		for = {
+                	amount = 10
+                	effect = "
+                    	random_owned_province = {
+                        	limit = {
+                            	religion_group = muslim
+								NOT = {
+									has_province_flag = temp
+								}
+                        	}
+							add_random_development = 1
+                        	set_province_flag = temp
+                    	}
+                		"
+                	}
+					every_owned_province = {
+						clr_province_flag = temp
+					}
+            	}
+				add_country_modifier = {
+					name =  DD_FEZ_5_6_rongren_buff
+					duration = -1
+				}
+			}
+		}
+	}
+
+	DD_FEZ_5_9 = {
+		icon = kingdom_of_heaven
+		position = 9
+		required_missions = { DD_FEZ_4_8 }
+		provinces_to_highlight = {
+			area = palestine_area
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			OR = {
+				palestine_area = {
+					type = all
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				AND = {
+					KOJ = {
+						has_opinion = {
+							who = ROOT
+							value = 180
+						}
+						trust = {
+							who = ROOT
+							value = 60
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+
+			palestine_area = {
+				add_province_modifier = {
+					name = DD_FEZ_5_9_buff
+					duration = -1
+				}
+			}
+			custom_tooltip = NYDD_AFR_sun_still_rise_tt
+			set_country_flag = enabled_great_holy_war_cb
+			mashriq_region = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
+			if = {
+				limit = {
+					KOJ = {
+						ai = yes
+						has_opinion = {
+							who = ROOT
+							value = 180
+						}
+						trust = {
+							who = ROOT
+							value = 60
+						}
+					}
+				}
+				custom_tooltip = DD_FEZ_5_9_yes.t
+				create_subject = {
+					subject_type = DD_crusader_subject
+					subject = KOJ
+				}
+				KOJ = {
+					add_country_modifier = {
+						name = DD_FEZ_4_8_zhanzheng_buff
+						duration = -1
+					}
+				}
+			}
+			else = {
+				custom_tooltip = DD_FEZ_5_9_no.t
+				tooltip = {
+					create_subject = {
+						subject_type = DD_crusader_subject
+						subject = KOJ
+					}
+					KOJ = {
+						add_country_modifier = {
+							name = DD_FEZ_4_8_zhanzheng_buff
+							duration = -1
+						}
+					}
+				}
+			}
+		}
+	}
+
+	DD_FEZ_5_10 = {
+		icon = mission_cradle_of_civilization
+		position = 10
+		required_missions = {
+			DD_FEZ_5_9
+		}
+		provinces_to_highlight = {
+			region = mashriq_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 18
+				region = mashriq_region
+			}
+			410 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			custom_tooltip = DD_FEZ_5_10.t
+			set_country_flag = DD_FEZ_5_10
+			set_country_flag = DD_wisdom_house
+			410 = {
+				add_or_upgrade_tax_building = yes
+				set_center_level_3_center_of_trade = yes
+				add_province_modifier = {
+					name = tur_the_gem_of_worlds_desire
+					duration = -1
+				}
+			}
+		}
+	}
+
+	DD_FEZ_5_13 = {
+		icon = catholic_volunteers
+		position = 13
+		required_missions = { DD_FEZ_4_12 }
+		provinces_to_highlight = {  }
+
+		trigger = {
+			num_of_wars = { amount = 5 }
+			is_great_power = yes
+			OR = {
+				is_papal_controller = yes
+				is_previous_papal_controller = yes
+				is_defender_of_faith_of_tier = 4
+				in_golden_age = yes
+			}
+		}
+
+		effect = {
+			country_event = {
+				id = DD_FEZ.13
+			}
+			custom_tooltip = " "
+			set_country_flag = hun_empower_religious_diplomats
+			custom_tooltip = DD_FEZ_5_13.t
+		}
+	}
+}

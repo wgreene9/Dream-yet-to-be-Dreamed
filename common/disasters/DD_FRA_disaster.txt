@@ -1,0 +1,240 @@
+#反法同盟
+DD_FRA_coalition = {
+	potential = {
+		ai = no
+		has_mission = NYDD_FRA_chaos_rule
+		NOT = {
+			mission_completed = NYDD_FRA_frank_strong
+		}
+	}
+	can_start = {
+		any_neighbor_country = {
+			has_opinion_modifier = {
+				who = ROOT
+				modifier = aggressive_expansion
+			}
+		}
+	}
+	can_stop = {
+		has_country_modifier = just_lost_war_timer
+	}
+	can_end = {
+		NOT = {
+			num_of_rebel_armies = 1
+		}
+		NOT = {
+			num_of_rebel_controlled_provinces = 1
+		}
+		is_at_war = no
+	}
+	progress = {
+		modifier = {
+			factor = -1
+			is_at_war = no
+		}
+		modifier = {
+			factor = 0.3
+			calc_true_if = {
+				amount = 3
+				all_country = {
+					coalition_target = ROOT
+					exists = yes
+				}
+			}
+		}
+		modifier = {
+			factor = 0.1
+			calc_true_if = {
+				amount = 4
+				all_country = {
+					coalition_target = ROOT
+					exists = yes
+				}
+			}
+		}
+		modifier = {
+			factor = 0.1
+			calc_true_if = {
+				amount = 5
+				all_country = {
+					coalition_target = ROOT
+					exists = yes
+				}
+			}
+		}
+		modifier = {
+			factor = 0.1
+			calc_true_if = {
+				amount = 6
+				all_country = {
+					coalition_target = ROOT
+					exists = yes
+				}
+			}
+		}
+		modifier = {
+			factor = 0.1
+			calc_true_if = {
+				amount = 7
+				all_country = {
+					coalition_target = ROOT
+					exists = yes
+				}
+			}
+		}
+		modifier = {
+			factor = 0.1
+			calc_true_if = {
+				amount = 8
+				all_country = {
+					coalition_target = ROOT
+					exists = yes
+				}
+			}
+		}
+		modifier = {
+			factor = 0.1
+			calc_true_if = {
+				amount = 9
+				all_country = {
+					coalition_target = ROOT
+					exists = yes
+				}
+			}
+		}
+		modifier = {
+			factor = 0.1
+			calc_true_if = {
+				amount = 10
+				all_country = {
+					coalition_target = ROOT
+					exists = yes
+				}
+			}
+		}
+		modifier = {
+			factor = 0.1
+			calc_true_if = {
+				amount = 11
+				all_country = {
+					coalition_target = ROOT
+					exists = yes
+				}
+			}
+		}
+		modifier = {
+			factor = 0.1
+			calc_true_if = {
+				amount = 12
+				all_country = {
+					coalition_target = ROOT
+					exists = yes
+				}
+			}
+		}
+		modifier = {
+			factor = 0.1
+			calc_true_if = {
+				amount = 13
+				all_country = {
+					coalition_target = ROOT
+					exists = yes
+				}
+			}
+		}
+		modifier = {
+			factor = 0.1
+			calc_true_if = {
+				amount = 14
+				all_country = {
+					coalition_target = ROOT
+					exists = yes
+				}
+			}
+		}
+		modifier = {
+			factor = 0.1
+			calc_true_if = {
+				amount = 15
+				all_country = {
+					coalition_target = ROOT
+					exists = yes
+				}
+			}
+		}
+	}
+
+	modifier = {
+		ae_impact = 0.5
+		diplomatic_reputation = -5
+		stability_cost_modifier = 0.25
+	}
+	on_monthly = {
+		random_events = {
+			90 = 0
+			5 = DD_FRA.104
+			5 = DD_FRA.103
+		}
+	}
+
+	on_start = DD_FRA.101
+	on_end = DD_FRA.102
+}
+
+#法兰西内战
+DD_FRA_civil_war = {
+	potential = {
+
+		ai = no
+		mission_completed = NYDD_FRA_berlin
+		mission_completed = NYDD_FRA_frank_strong
+		mission_completed = NYDD_FRA_italy
+		NOT = {
+			has_country_flag = DD_FRA_start_final_war_flag
+		}
+	}
+	can_start = {
+		mission_completed = NYDD_FRA_berlin
+		mission_completed = NYDD_FRA_frank_strong
+		mission_completed = NYDD_FRA_italy
+		NOT = {
+			mission_completed = NYDD_FRA_unknow_rev_misison
+		}
+	}
+	can_stop = {
+		always = no
+	}
+	can_end = {
+		NOT = {
+			num_of_rebel_armies = 1
+		}
+		NOT = {
+			num_of_rebel_controlled_provinces = 1
+		}
+		stability = 1
+		is_at_war = no
+	}
+	progress = {
+		modifier = {
+			factor = 5
+			always = yes
+		}
+	}
+
+	modifier = {
+		global_unrest = 20
+		stability_cost_modifier = 0.25
+	}
+	on_monthly = {
+		random_events = {
+			60 = 0
+			10 = DD_FRA.104
+			10 = DD_FRA.103
+			10 = DD_FRA.124
+			10 = DD_FRA.125
+		}
+	}
+
+	on_start = DD_FRA.106
+	on_end = DD_FRA.107
+}

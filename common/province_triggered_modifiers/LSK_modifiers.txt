@@ -1,0 +1,34 @@
+LSK_Latin_Patriarchate_of_Constantinople = {
+	potential = {
+		owner = {
+			mission_completed = LSK_mission_religion_1_1
+		}
+	}
+
+	trigger = {
+		owner = {
+			mission_completed = LSK_mission_religion_1_1
+			stability = 1
+		}
+		controlled_by = owner
+		# all_neighbor_province = {
+		# 	controlled_by = owner
+		# }
+		NOT = { devastation = 1 }
+		has_tax_building_trigger = yes
+	}
+
+	tax_income = 12
+	local_development_cost = -0.1
+	papal_influence = 0.5
+
+	#Province scope
+	on_activation = {
+
+	}
+
+	on_deactivation = {
+
+	}
+
+}

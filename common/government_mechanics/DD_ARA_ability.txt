@@ -1,0 +1,730 @@
+DD_ARA_fight_ability = { #阿拉贡派系斗争
+    alert_icon_gfx = GFX_alerticons_government_mechanics
+    alert_icon_index = 13
+
+    powers = {
+        DD_ARA_fight_power = { #派系斗争度
+            gui = DD_ARA_against_gui
+            show_before_interactions = yes
+            max = 100
+            min = -100
+            base_monthly_growth = 0
+            reset_on_new_ruler = no
+            scaled_modifier = {
+				trigger = {
+					has_government_power = { 
+						mechanic_type = DD_ARA_fight_ability
+						power_type = DD_ARA_fight_power
+						value = 0
+					}
+				}
+                modifier = {
+					tolerance_heathen = 2
+                    legitimacy = 2
+					reduced_liberty_desire = 20
+                }
+				start_value = 0
+				end_value = 100
+            }
+            reverse_scaled_modifier = {
+				trigger = {
+					NOT = {
+						has_government_power = { 
+							mechanic_type = DD_ARA_fight_ability
+							power_type = DD_ARA_fight_power
+							value = 0
+						}
+					}
+				}
+				modifier = {
+					diplomatic_reputation = 2
+					army_tradition = 2
+                    province_warscore_cost = -0.2
+				}
+				start_value = -100
+				end_value = 0
+			}
+            on_max_reached = {}
+            on_min_reached = {}
+        }
+    }
+
+    interactions = {
+		DD_ARA_fight_interaction_1 = {
+			icon = GFX_DD_ARA_4
+			cooldown_years = 10
+			trigger = {
+				NOT = { has_country_modifier = DD_ARA_fight_interaction_1 }
+			}
+			effect = {
+				custom_tooltip = DD_ARA_fight_interaction_1_tt
+				add_country_modifier = {
+					name = DD_ARA_fight_interaction_1
+					duration = 3650
+				}
+				add_government_power = {
+					mechanic_type = DD_ARA_fight_ability
+					power_type = DD_ARA_fight_power
+					value = 10
+				}
+			}
+		}
+		DD_ARA_fight_interaction_2 = {
+			icon = GFX_DD_ARA_6
+			cooldown_years = 10
+			trigger = {
+				NOT = { has_country_modifier = DD_ARA_fight_interaction_2 }
+			}
+			effect = {
+				custom_tooltip = DD_ARA_fight_interaction_2_tt
+				custom_tooltip = DD_ARA_fight_interaction_2.t
+				hidden_effect = {
+					add_legitimacy = -10
+					random_list = {
+						1 = {
+							country_event = {
+								id = DD_ARA_ex.1
+							}
+						}
+						1 = {
+							country_event = {
+								id = DD_ARA_ex.2
+							}
+						}
+						1 = {
+							country_event = {
+								id = DD_ARA_ex.3
+							}
+						}
+						1 = {
+							country_event = {
+								id = DD_ARA_ex.4
+							}
+						}
+						1 = {
+							country_event = {
+								id = DD_ARA_ex.5
+							}
+						}
+						5 = {
+							country_event = {
+								id = DD_ARA_ex.6
+							}
+						}
+						5 = {
+							country_event = {
+								id = DD_ARA_ex.7
+							}
+						}
+						5 = {
+							country_event = {
+								id = DD_ARA_ex.8
+							}
+						}
+						5 = {
+							country_event = {
+								id = DD_ARA_ex.9
+							}
+						}
+						5 = {
+							country_event = {
+								id = DD_ARA_ex.10
+							}
+						}
+						10 = {
+							country_event = {
+								id = DD_ARA_ex.11
+							}
+						}
+						10 = {
+							country_event = {
+								id = DD_ARA_ex.12
+							}
+						}
+						10 = {
+							country_event = {
+								id = DD_ARA_ex.13
+							}
+						}
+						10 = {
+							country_event = {
+								id = DD_ARA_ex.14
+							}
+						}
+						10 = {
+							country_event = {
+								id = DD_ARA_ex.15
+							}
+						}
+						10 = {
+							country_event = {
+								id = DD_ARA_ex.16
+							}
+						}
+						10 = {
+							country_event = { 
+								id = DD_ARA_ex.17 
+							}
+						}
+					}
+				}
+				add_country_modifier = {
+					name = DD_ARA_fight_interaction_2
+					duration = 3650
+				}
+			}
+		}
+		DD_ARA_fight_interaction_3 = {
+			icon = GFX_DD_ARA_2
+			cooldown_years = 10
+			trigger = {
+				NOT = { has_country_modifier = DD_ARA_fight_interaction_3 }
+			}
+			effect = {
+				custom_tooltip = DD_ARA_fight_interaction_3_tt
+				add_country_modifier = {
+					name = DD_ARA_fight_interaction_3
+					duration = 3650
+				}
+				add_government_power = {
+					mechanic_type = DD_ARA_fight_ability
+					power_type = DD_ARA_fight_power
+					value = -10
+				}
+			}
+		}
+	}
+}
+DD_ARA_beautiful_ability = { #璀璨世纪
+    alert_icon_gfx = GFX_alerticons_government_mechanics
+    alert_icon_index = 13
+
+    powers = {
+        DD_ARA_beautiful_power = { #璀璨值
+            gui = DD_ARA_beautiful_gui
+            show_before_interactions = yes
+            max = 100
+            min = 0
+            base_monthly_growth = 0
+            reset_on_new_ruler = no
+            scaled_modifier = {
+                modifier = {
+					global_prosperity_growth = 1
+					stability_cost_modifier = -0.25
+					monthly_splendor = 2
+                }
+				start_value = 0
+				end_value = 100
+            }
+			scaled_modifier = {
+				trigger = {
+					mission_completed = DD_SP7_lading_ex_3_16
+				}
+                modifier = {
+					reduced_liberty_desire = 100
+                }
+				start_value = 0
+				end_value = 100
+            }
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_SP7_bandao_2_13_flag
+				}
+                modifier = {
+					global_trade_goods_size_modifier = 0.1
+                }
+				start_value = 0
+				end_value = 100
+            }
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_SP7_bandao_2_14_flag
+				}
+                modifier = {
+					technology_cost = -0.1
+                }
+				start_value = 0
+				end_value = 100
+            }
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_SP7_bandao_2_15_flag
+				}
+                modifier = {
+					all_power_cost = -0.05
+                }
+				start_value = 0
+				end_value = 100
+            }
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_SP7_bandao_3_13_flag
+				}
+                modifier = {
+					global_tax_modifier = 0.2
+                }
+				start_value = 0
+				end_value = 100
+            }
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_SP7_bandao_3_15_flag
+				}
+                modifier = {
+					trade_efficiency = 0.2
+                }
+				start_value = 0
+				end_value = 100
+            }
+			# scaled_modifier = {
+			# 	trigger = {
+			# 		has_country_flag = DD_SP7_bandao_3_6.flag
+			# 	}
+            #     modifier = {
+			# 		colonists = 10
+            #     }
+			# 	start_value = 0
+			# 	end_value = 100
+            # }
+			# scaled_modifier = {
+			# 	trigger = {
+			# 		has_country_flag = DD_SP7_bandao_3_11.flag
+			# 	}
+            #     modifier = {
+			# 		own_coast_naval_combat_bonus = 1
+            #     }
+			# 	start_value = 0
+			# 	end_value = 1000
+            # }
+			# scaled_modifier = {
+			# 	trigger = {
+			# 		has_country_flag = DD_SP7_bandao_4_15.flag
+			# 	}
+            #     modifier = {
+			# 		max_flagships = 100
+            #     }
+			# 	start_value = 0
+			# 	end_value = 1000
+            # }
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_SP7_bandao_5_15.flag
+				}
+                modifier = {
+					allowed_tercio_fraction = 0.2
+                }
+				start_value = 0
+				end_value = 100
+            }
+			range_modifier = {
+                trigger = {
+					adm = 4
+                }
+                modifier = {
+                    monthly_DD_ARA_beautiful_power = 0.1
+                }
+            }
+			range_modifier = {
+                trigger = {
+					adm = 5
+                }
+                modifier = {
+                    monthly_DD_ARA_beautiful_power = 0.1
+                }
+            }
+			range_modifier = {
+                trigger = {
+					adm = 6
+                }
+                modifier = {
+                    monthly_DD_ARA_beautiful_power = 0.1
+                }
+            }
+			range_modifier = {
+                trigger = {
+					dip = 4
+                }
+                modifier = {
+                    monthly_DD_ARA_beautiful_power = 0.1
+                }
+            }
+			range_modifier = {
+                trigger = {
+					dip = 5
+                }
+                modifier = {
+                    monthly_DD_ARA_beautiful_power = 0.1
+                }
+            }
+			range_modifier = {
+                trigger = {
+					dip = 6
+                }
+                modifier = {
+                    monthly_DD_ARA_beautiful_power = 0.1
+                }
+            }
+			range_modifier = {
+                trigger = {
+					mil = 4
+                }
+                modifier = {
+                    monthly_DD_ARA_beautiful_power = 0.1
+                }
+            }
+			range_modifier = {
+                trigger = {
+					mil = 5
+                }
+                modifier = {
+                    monthly_DD_ARA_beautiful_power = 0.1
+                }
+            }
+			range_modifier = {
+                trigger = {
+					mil = 6
+                }
+                modifier = {
+                    monthly_DD_ARA_beautiful_power = 0.1
+                }
+            }
+			range_modifier = {
+                trigger = {
+					is_papal_controller = yes
+                }
+                modifier = {
+                    monthly_DD_ARA_beautiful_power = 0.1
+                }
+            }
+			range_modifier = {
+                trigger = {
+					is_defender_of_faith = yes
+                }
+                modifier = {
+                    monthly_DD_ARA_beautiful_power = 0.1
+                }
+            }
+			range_modifier = {
+                trigger = {
+					in_golden_age = yes
+                }
+                modifier = {
+                    monthly_DD_ARA_beautiful_power = 1
+                }
+            }
+			range_modifier = {
+                trigger = {
+                    is_lacking_institutions = yes
+                }
+                modifier = {
+                    monthly_DD_ARA_beautiful_power = -1
+                }
+            }
+			range_modifier = {
+                trigger = {
+                    is_bankrupt = yes
+                }
+                modifier = {
+                    monthly_DD_ARA_beautiful_power = -1
+                }
+            }
+			range_modifier = {
+                trigger = {
+                    is_in_deficit = yes
+                }
+                modifier = {
+                    monthly_DD_ARA_beautiful_power = -1
+                }
+            }
+        }
+    }
+
+    interactions = {
+		DD_ARA_beautiful_interaction_1 = {
+			icon = GFX_DD_ARA_4
+			cooldown_years = 10
+			trigger = {
+				NOT = {
+					has_country_modifier = DD_ARA_beautiful_interaction_1
+				}
+				has_government_power = {
+					mechanic_type = DD_ARA_beautiful_ability
+					power_type = DD_ARA_beautiful_power
+					value = 10
+				}
+			}
+			effect = {
+				custom_tooltip = DD_ARA_beautiful_interaction_1_tt
+				if = {
+					limit = {
+						has_country_flag = DD_SP7_bandao_5_13.flag
+					}
+					add_yearly_manpower = 1
+					custom_tooltip = " "
+				}
+				add_country_modifier = {
+					name = DD_ARA_beautiful_interaction_1
+					duration = 3650
+				}
+				add_government_power = {
+					mechanic_type = DD_ARA_beautiful_ability
+					power_type = DD_ARA_beautiful_power
+					value = -10
+				}
+			}
+		}
+		DD_ARA_beautiful_interaction_2 = {
+			icon = GFX_DD_ARA_6
+			cooldown_years = 10
+			trigger = {
+				has_government_power = {
+					mechanic_type = DD_ARA_beautiful_ability
+					power_type = DD_ARA_beautiful_power
+					value = 10
+				}
+				NOT = { has_country_modifier = DD_ARA_beautiful_interaction_2 }
+			}
+			effect = {
+				custom_tooltip = DD_ARA_beautiful_interaction_2_tt
+				custom_tooltip = DD_ARA_beautiful_interaction_2.t
+				hidden_effect = {
+					add_legitimacy = -10
+					if = {
+						limit = {
+							has_country_flag = DD_ARA.60.a.flag
+							NOT = {
+								has_country_flag = DD_ARA_ex_18
+							}
+						}
+						country_event = {
+							id = DD_ARA_ex.18
+						}
+					}
+					else = {
+						random_list = {
+							1 = {
+								country_event = {
+									id = DD_ARA_ex.1
+								}
+							}
+							1 = {
+								country_event = {
+									id = DD_ARA_ex.2
+								}
+							}
+							1 = {
+								country_event = {
+									id = DD_ARA_ex.3
+								}
+							}
+							1 = {
+								country_event = {
+									id = DD_ARA_ex.4
+								}
+							}
+							1 = {
+								country_event = {
+									id = DD_ARA_ex.5
+								}
+							}
+							5 = {
+								country_event = {
+									id = DD_ARA_ex.6
+								}
+							}
+							5 = {
+								country_event = {
+									id = DD_ARA_ex.7
+								}
+							}
+							5 = {
+								country_event = {
+									id = DD_ARA_ex.8
+								}
+							}
+							5 = {
+								country_event = {
+									id = DD_ARA_ex.9
+								}
+							}
+							5 = {
+								country_event = {
+									id = DD_ARA_ex.10
+								}
+							}
+							10 = {
+								country_event = {
+									id = DD_ARA_ex.11
+								}
+							}
+							10 = {
+								country_event = {
+									id = DD_ARA_ex.12
+								}
+							}
+							10 = {
+								country_event = {
+									id = DD_ARA_ex.13
+								}
+							}
+							10 = {
+								country_event = {
+									id = DD_ARA_ex.14
+								}
+							}
+							10 = {
+								country_event = {
+									id = DD_ARA_ex.15
+								}
+							}
+							10 = {
+								country_event = {
+									id = DD_ARA_ex.16
+								}
+							}
+							10 = {
+								country_event = { 
+									id = DD_ARA_ex.17 
+								}
+							}
+						}
+					}
+				}
+				add_country_modifier = {
+					name = DD_ARA_beautiful_interaction_2
+					duration = 3650
+				}
+                add_government_power = {
+					mechanic_type = DD_ARA_beautiful_ability
+					power_type = DD_ARA_beautiful_power
+					value = -10
+				}
+			}
+		}
+		DD_ARA_beautiful_interaction_3 = {
+			icon = GFX_DD_ARA_2
+			cooldown_years = 10
+			trigger = {
+				has_government_power = {
+					mechanic_type = DD_ARA_beautiful_ability
+					power_type = DD_ARA_beautiful_power
+					value = 10
+				}
+				NOT = { has_country_modifier = DD_ARA_beautiful_interaction_3 }
+			}
+			effect = {
+				custom_tooltip = DD_ARA_beautiful_interaction_3_tt
+				if = {
+					limit = {
+						mission_completed = DD_SP7_lading_ex_4_9
+					}
+					add_army_professionalism = 0.025
+					custom_tooltip = " "
+				}
+				add_country_modifier = {
+					name = DD_ARA_beautiful_interaction_3
+					duration = 3650
+				}
+				add_government_power = {
+					mechanic_type = DD_ARA_beautiful_ability
+					power_type = DD_ARA_beautiful_power
+					value = -10
+				}
+			}
+		}
+        DD_ARA_beautiful_interaction_4 = {
+			icon = GFX_DD_ARA_3
+			cooldown_years = 10
+			trigger = {
+				has_government_power = {
+					mechanic_type = DD_ARA_beautiful_ability
+					power_type = DD_ARA_beautiful_power
+					value = 10
+				}
+				NOT = { has_country_modifier = DD_ARA_beautiful_interaction_4 }
+			}
+			effect = {
+				custom_tooltip = DD_ARA_beautiful_interaction_4_tt
+				if = {
+					limit = {
+						has_country_flag = DD_SP7_bandao_2_13_flag
+					}
+					add_years_of_income = 1
+					custom_tooltip = " "
+				}
+				add_country_modifier = {
+					name = DD_ARA_beautiful_interaction_4
+					duration = 3650
+				}
+				add_government_power = {
+					mechanic_type = DD_ARA_beautiful_ability
+					power_type = DD_ARA_beautiful_power
+					value = -10
+				}
+			}
+		}
+        DD_ARA_beautiful_interaction_5 = {
+			icon = GFX_DD_ARA_1
+			cooldown_years = 10
+			trigger = {
+				has_government_power = {
+					mechanic_type = DD_ARA_beautiful_ability
+					power_type = DD_ARA_beautiful_power
+					value = 10
+				}
+				NOT = { has_country_modifier = DD_ARA_beautiful_interaction_5 }
+			}
+			effect = {
+				custom_tooltip = DD_ARA_beautiful_interaction_5_tt
+				if = {
+					limit = {
+						has_country_flag = DD_SP7_bandao_4_12_flag
+					}
+					add_yearly_sailors = 2
+					custom_tooltip = " "
+				}
+				add_country_modifier = {
+					name = DD_ARA_beautiful_interaction_5
+					duration = 3650
+				}
+				add_government_power = {
+					mechanic_type = DD_ARA_beautiful_ability
+					power_type = DD_ARA_beautiful_power
+					value = -10
+				}
+			}
+		}
+        DD_ARA_beautiful_interaction_6 = {
+			icon = GFX_DD_ARA_5
+			cooldown_years = 10
+			trigger = {
+				has_government_power = {
+					mechanic_type = DD_ARA_beautiful_ability
+					power_type = DD_ARA_beautiful_power
+					value = 10
+				}
+				NOT = { has_country_modifier = DD_ARA_beautiful_interaction_6 }
+			}
+			effect = {
+				if = {
+					limit = {
+						has_country_flag = DD_ARA.59.c.flag
+					}
+					add_army_tradition_or_mil_power = {
+						amount = 10
+					}
+					custom_tooltip = " "
+				}
+				add_country_modifier = {
+					name = DD_ARA_beautiful_interaction_6
+					duration = 3650
+				}
+				add_government_power = {
+					mechanic_type = DD_ARA_beautiful_ability
+					power_type = DD_ARA_beautiful_power
+					value = -10
+				}
+			}
+		}
+	}
+}

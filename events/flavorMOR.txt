@@ -1,0 +1,228 @@
+###########################################
+# Flavor Events for Morocco
+#
+# Scripted by Henrik Lohmander
+###########################################
+
+namespace = flavor_mor
+normal_or_historical_nations = yes
+
+
+
+
+
+#Idrisid Cult of Fez
+country_event = {
+	id = flavor_mor.4
+	title = flavor_mor.4.t
+	desc = flavor_mor.4.d
+	picture = RELIGIOUS_CONVERSION_eventPicture
+	
+	fire_only_once = yes
+	
+	trigger = {
+		tag = MOR
+		NOT = { is_year = 1500 }
+	}
+	
+	mean_time_to_happen = {
+		months = 168
+	}
+	
+	option = {
+		name = flavor_mor.4.a #Ok
+		add_piety = -0.25
+		add_country_modifier = {
+			name = "mor_idrisid_cult_soaring"
+			duration = 3650
+		}
+	}
+	
+	option = {
+		name = flavor_mor.4.b #Ok
+		add_piety = 0.1
+	}
+}
+
+
+#The Sudanese Expedition
+country_event = {
+	id = flavor_mor.9
+	title = flavor_mor.9.t
+	desc = flavor_mor.9.d
+	picture = EXPLORERS_eventPicture
+	
+	fire_only_once = yes
+	
+	trigger = {
+		OR = {
+			AND = {
+				NOT = { has_dlc = "Golden Century" }
+				tag = MOR
+				is_year = 1550
+				OR = {
+					owns_core_province = 2466
+					owns_core_province = 2460
+				}
+				1127 = {
+					is_empty = yes
+				}
+				NOT = { owns = 1128 }
+			}
+			has_country_flag = mor_sudanese_expedition
+		}
+	}
+	
+	immediate = {
+		hidden_effect = {
+			every_country = {
+				limit = {
+					owns = 1128
+					owns = 1129
+					owns = 1132
+					owns = 2247
+				}
+				set_country_flag = mor_crosses_sahara
+			}
+		}
+	}
+	
+	mean_time_to_happen = {
+		months = 150
+	}
+	
+	option = {
+		name = flavor_mor.9.a #Let us cross the Sahara!
+		ai_chance = { factor = 1 }
+		1127 = {
+			add_core = MOR
+			cede_province = MOR
+		}
+		every_province = {
+			limit = {
+				OR = {
+					province_id = 1128
+					province_id = 1129
+					province_id = 1132
+					province_id = 2247
+				}
+			}
+			add_permanent_claim = MOR
+		}
+		every_country = {
+			limit = { has_country_flag = mor_crosses_sahara }
+			country_event = { id = flavor_mor.10 }
+		}
+		
+	}	
+}
+
+#The Sudanese Expedition - Info Popup
+country_event = {
+	id = flavor_mor.10
+	title = flavor_mor.10.t
+	desc = flavor_mor.10.d
+	picture = BORDER_TENSION_eventPicture
+	
+	is_triggered_only = yes
+	
+	trigger = {
+		NOT = { tag = MOR }
+	}
+	
+	option = {
+		name = flavor_mor.10.a #This cannot end well.
+		tooltip = {
+			every_province = {
+				limit = {
+					OR = {
+						province_id = 1128
+						province_id = 1129
+						province_id = 1132
+						province_id = 2247
+					}
+				}
+				add_permanent_claim = MOR
+			}
+		}
+	}
+	
+}
+
+# New for 1.28
+
+# Imperial Cities of Morocco by Daniel Tolman
+country_event = {
+	id = flavor_mor.12
+	title = flavor_mor.12.t
+	desc = flavor_mor.12.desc
+	picture = CITY_VIEW_eventPicture
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = "flavor_mor.12.a"
+		343 = {
+			if = {
+				limit = {
+					NOT = {
+						is_capital = yes
+					}
+				}
+				move_capital_effect = yes
+			}
+			add_base_tax = 1
+			add_base_production = 1
+			add_base_manpower = 1
+		}
+	}
+	option = {
+		name = "flavor_mor.12.b"
+		344 = {
+			if = {
+				limit = {
+					NOT = {
+						is_capital = yes
+					}
+				}
+				move_capital_effect = yes
+			}
+			add_base_tax = 1
+			add_base_production = 1
+			add_base_manpower = 1
+		}
+	}
+	option = {
+		name = "flavor_mor.12.c"
+		2467 = {
+			if = {
+				limit = {
+					NOT = {
+						is_capital = yes
+					}
+				}
+				move_capital_effect = yes
+			}
+			add_base_tax = 1
+			add_base_production = 1
+			add_base_manpower = 1
+		}
+	}
+	option = {
+		name = "flavor_mor.12.d"
+		342 = {
+			if = {
+				limit = {
+					NOT = {
+						is_capital = yes
+					}
+				}
+				move_capital_effect = yes
+			}
+			add_base_tax = 1
+			add_base_production = 1
+			add_base_manpower = 1
+		}
+	}
+}
+

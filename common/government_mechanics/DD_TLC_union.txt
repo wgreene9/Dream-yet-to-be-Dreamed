@@ -1,0 +1,232 @@
+DD_TLC_union_mechanic = {
+	alert_icon_gfx = GFX_alerticons_government_mechanics
+	alert_icon_index = 13
+	available = {
+		#has_dlc = "Domination"
+	}
+
+	powers = {
+		DD_TLC_union_power = {
+			gui = DD_TLC_union_gui
+			min = 0
+			max = 100
+			monarch_power = DIP
+			reset_on_new_ruler = yes
+			base_monthly_growth = -0.1
+			scaled_modifier = {
+				modifier = {
+					development_cost = -0.2
+					development_cost_in_primary_culture = 0.1
+					same_culture_advisor_cost = -0.2
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					mission_completed = NYDD_TLC_union
+				}
+				modifier = {
+					development_cost = -0.2
+					development_cost_in_primary_culture = 0.1
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					accepted_culture = moroccan
+					owns_all_provinces = {
+						culture = moroccan
+					}
+				}
+				modifier = { 
+					cavalry_power = 0.1
+				}
+			}
+			scaled_modifier = {
+				trigger = {
+					accepted_culture = adalusi
+					owns_all_provinces = {
+						culture = adalusi
+					}
+				}
+				modifier = { 
+					global_manpower_modifier = 0.1
+				}
+			}
+			scaled_modifier = {
+				trigger = {
+					accepted_culture = tunisian
+					owns_all_provinces = {
+						culture = tunisian
+					}
+				}
+				modifier = { 
+					trade_efficiency = 0.1
+				}
+			}
+			scaled_modifier = {
+				trigger = {
+					accepted_culture = al_misr_arabic
+					owns_all_provinces = {
+						culture = al_misr_arabic
+					}
+				}
+				modifier = { 
+					production_efficiency = 0.1
+				}
+			}
+			scaled_modifier = {
+				trigger = {
+					accepted_culture = arabic_culture
+					owns_all_provinces = {
+						culture = arabic_culture
+					}
+				}
+				modifier = { 
+					tolerance_own = 2
+				}
+			}
+			scaled_modifier = {
+				trigger = {
+					accepted_culture = al_suryah_arabic
+					owns_all_provinces = {
+						culture = al_suryah_arabic
+					}
+				}
+				modifier = { 
+					global_missionary_strength = 0.02
+				}
+			}
+			scaled_modifier = {
+				trigger = {
+					accepted_culture = al_iraqiya_arabic
+					owns_all_provinces = {
+						culture = al_iraqiya_arabic
+					}
+				}
+				modifier = { 
+					development_cost = -0.1
+				}
+			}
+			#翻倍效果
+			scaled_modifier = {
+				trigger = {
+					has_government_attribute = TLC_bonus_for_culture_ruler
+					ruler_culture = moroccan
+					accepted_culture = moroccan
+					owns_all_provinces = {
+						culture = moroccan
+					}
+				}
+				modifier = { 
+					cavalry_power = 0.1
+				}
+			}
+			scaled_modifier = {
+				trigger = {
+					has_government_attribute = TLC_bonus_for_culture_ruler
+					ruler_culture = adalusi
+					accepted_culture = adalusi
+					owns_all_provinces = {
+						culture = adalusi
+					}
+				}
+				modifier = { 
+					global_manpower_modifier = 0.1
+				}
+			}
+			scaled_modifier = {
+				trigger = {
+					has_government_attribute = TLC_bonus_for_culture_ruler
+					ruler_culture = tunisian
+					accepted_culture = tunisian
+					owns_all_provinces = {
+						culture = tunisian
+					}
+				}
+				modifier = { 
+					trade_efficiency = 0.1
+				}
+			}
+			scaled_modifier = {
+				trigger = {
+					has_government_attribute = TLC_bonus_for_culture_ruler
+					ruler_culture = al_misr_arabic
+					accepted_culture = al_misr_arabic
+					owns_all_provinces = {
+						culture = al_misr_arabic
+					}
+				}
+				modifier = { 
+					production_efficiency = 0.1
+				}
+			}
+			scaled_modifier = {
+				trigger = {
+					has_government_attribute = TLC_bonus_for_culture_ruler
+					ruler_culture = arabic_culture
+					accepted_culture = arabic_culture
+					owns_all_provinces = {
+						culture = arabic_culture
+					}
+				}
+				modifier = { 
+					tolerance_own = 2
+				}
+			}
+			scaled_modifier = {
+				trigger = {
+					has_government_attribute = TLC_bonus_for_culture_ruler
+					ruler_culture = al_suryah_arabic
+					accepted_culture = al_suryah_arabic
+					owns_all_provinces = {
+						culture = al_suryah_arabic
+					}
+				}
+				modifier = { 
+					global_missionary_strength = 0.02
+				}
+			}
+			scaled_modifier = {
+				trigger = {
+					has_government_attribute = TLC_bonus_for_culture_ruler
+					ruler_culture = al_iraqiya_arabic
+					accepted_culture = al_iraqiya_arabic
+					owns_all_provinces = {
+						culture = al_iraqiya_arabic
+					}
+				}
+				modifier = { 
+					development_cost = -0.1
+				}
+			}
+		}
+		
+	}
+	
+}
+# DD_TLC_califa_mechanic = {
+# 	alert_icon_gfx = GFX_alerticons_government_mechanics
+# 	alert_icon_index = 13
+# 	available = {
+# 		#has_dlc = "Domination"
+# 	}
+# 	interactions = {
+# 		#组建正信军
+# 		DD_TLC_califa_interaction1 = {
+# 			icon = GFX_system_of_councils_adm_button
+# 			trigger = { 
+                
+#             }
+# 			effect = {
+				
+# 			}
+# 			ai_chance = {
+# 				factor = 1
+# 			}
+# 		}
+# 	}
+	
+# }

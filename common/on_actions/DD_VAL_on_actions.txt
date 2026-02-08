@@ -1,0 +1,35 @@
+#游戏开始时
+on_startup = {
+	country_event = {
+		id = val_events.1 # 开局选继承人事件
+	}
+}
+
+on_yearly_pulse = {
+	events = {
+		val_events.3 # 每年给阿拉贡交税
+	}
+}
+
+on_siege_won_country = {
+	if = {  # 瓦伦西亚灾难，占领首都即可镇压属国叛乱
+		limit = {
+			ROOT = {
+				has_disaster = VAL_disasters_1
+			}
+			from = {
+				is_capital = yes
+				owner = {
+					has_country_flag = DD_VAL_REBEL_SUBJECT
+				}
+			}
+		}
+		from = {
+			owner = {
+				country_event = {
+					id = val_events.31
+				}
+			}
+		}
+	}
+}

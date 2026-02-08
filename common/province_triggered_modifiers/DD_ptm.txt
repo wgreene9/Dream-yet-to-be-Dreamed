@@ -1,0 +1,243 @@
+DD_ML2_pirate_den_modifier_trigger = {
+	potential = {
+	}
+	trigger = {
+		owner = {
+			custom_trigger_tooltip = {
+				tooltip = DD_ML2_pirate_den_modifier_trigger_ttt
+				NOT = {
+					has_government_attribute = is_pirate_republic_reform
+				}
+			}
+		}
+	}
+	local_monthly_devastation = 0.08
+	on_activation = {
+
+	}
+	on_deactivation = {
+		remove_province_modifier = DD_ML2_pirate_den_modifier_1
+		remove_province_modifier = DD_ML2_pirate_den_modifier_2
+		remove_province_modifier = DD_ML2_pirate_den_modifier_3
+		every_country = {
+			ROOT = {
+				remove_trade_modifier = {
+					who = PREV
+					key = DD_ML2_pirate_den_modifier_1
+				}
+				remove_trade_modifier = {
+					who = PREV
+					key = DD_ML2_pirate_den_modifier_2
+				}
+				remove_trade_modifier = {
+					who = PREV
+					key = DD_ML2_pirate_den_modifier_3
+				}
+			}
+		}
+	}
+}
+DD_VLD_death_modifier = {
+	potential = {
+	}
+	trigger = {
+		OR = {
+			NOT = {
+				devastation = 100
+			}
+			devastation = 10
+		}
+	}
+	local_monthly_devastation = 0.1
+	on_activation = {
+	}
+	on_deactivation = {
+		remove_province_triggered_modifier = DD_VLD_death_modifier
+		if = {
+			limit = {
+				devastation = 99
+			}
+			decolonize = yes
+		}
+	}
+}
+DD_insular_catholic_373_holy_site_modifier_trigger = {
+	potential = {
+	}
+
+	trigger = {
+		owner = {
+			religion = insular_catholic
+		}
+		religion = insular_catholic
+	}
+	religious_unity = 0.25
+	tolerance_own = 1
+	legitimacy = 1
+	republican_tradition = 0.25
+	devotion = 0.25
+	meritocracy = 0.25
+	horde_unity = 0.25
+
+	#Province scope
+	on_activation = {
+    }
+    on_deactivation = {
+	}
+}
+DD_FRA_channel_ptm = {
+	potential = {
+		owner = {
+			mission_completed = NYDD_FRA_our_channel
+		}
+	}
+
+	trigger = {
+		owner = {
+			mission_completed = NYDD_FRA_our_channel
+		}
+		is_strongest_trade_power = owner
+	}
+	#Province scope
+	on_activation = {
+        owner = {
+			every_owned_province = {
+				limit = {
+					same_trade_node_as = 168
+				}
+				add_province_modifier = {
+					name = NYDD_FRA_our_channel_modifier
+					duration = -1
+				}
+			}
+		}
+    }
+    on_deactivation = {
+		owner = {
+			every_owned_province = {
+				remove_province_modifier = NYDD_FRA_our_channel_modifier
+			}
+		}
+	}
+}
+DD_ALG_peace_time_ptm = {
+	potential = {
+		owner = {
+			mission_completed = NYDD_ALG_peace_time
+		}
+	}
+
+	trigger = {
+		owner = {
+			mission_completed = NYDD_ALG_peace_time
+			is_at_war = no
+		}
+	}
+	war_exhaustion = -0.1
+	#Province scope
+	on_activation = {
+        owner = {
+			every_owned_province = {
+				limit = {
+					region = maghreb_region
+				}
+				remove_province_modifier = NYDD_ALG_peace_time_modifier2
+				add_province_modifier = {
+					name = NYDD_ALG_peace_time_modifier1
+					duration = -1
+					desc = UNTIL_AT_WAR
+				}
+			}
+		}
+    }
+    on_deactivation = {
+		owner = {
+			every_owned_province = {
+				limit = {
+					region = maghreb_region
+				}
+				remove_province_modifier = NYDD_ALG_peace_time_modifier1
+				add_province_modifier = {
+					name = NYDD_ALG_peace_time_modifier2
+					duration = -1
+					desc = UNTIL_AT_PEACE
+				}
+			}
+		}
+	}
+}
+DD_ADU_adm_center = {
+
+	potential = {
+		owner = {
+			mission_completed = NYDD_ADU_claim_andalus
+		}
+	}
+	allowed_num_of_buildings = 1
+	trigger = {
+		owner = {
+			mission_completed = NYDD_ADU_claim_andalus
+		}
+		development = 25
+		has_courthouse_building_trigger = yes
+		has_tax_building_trigger = yes
+		has_trade_building_trigger = yes
+		has_production_building_trigger = yes
+	}
+	on_activation = {
+        region = {
+			limit = {
+				owner = {
+					mission_completed = NYDD_ADU_claim_andalus
+				}
+			}
+			add_province_modifier = {
+				name = DD_ADU_adm_center_modifier
+				duration = -1
+			}
+		}
+    }
+    on_deactivation = {
+		region = {
+			remove_province_modifier = DD_ADU_adm_center_modifier
+		}
+	}
+}
+AFR_north_africa_autonomy_ptm = {
+	potential = {
+		always = no
+	}
+
+	trigger = {
+		owner = {
+			mission_completed = NYDD_AFR_reduce_tax
+		}
+		OR = {
+			has_province_modifier = autonomy_decreased
+			has_province_modifier = autonomy_increased
+		}
+	}
+
+	#Province scope
+	on_activation = {
+        if = {
+			limit = {
+				has_province_modifier = autonomy_decreased
+			}
+			add_province_modifier = {
+				name = AFR_north_africa_autonomy_modifier
+				duration = 18250
+			}
+		}
+		if = {
+			limit = {
+				has_province_modifier = autonomy_increased
+			}
+			add_local_autonomy = -10
+		}
+    }
+    on_deactivation = {
+		remove_province_modifier = AFR_north_africa_autonomy_modifier
+		#remove_province_modifier = AFR_north_africa_autonomy_modifier2
+	}
+}

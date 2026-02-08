@@ -1,0 +1,440 @@
+namespace = DD_CRO
+
+#1 克罗地亚独立
+country_event = {
+	id = DD_CRO.1
+	title = DD_CRO_1_t
+	desc = DD_CRO_1_d
+	picture = BAD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = DD_CRO_1a
+		trigger = {
+			is_subject = no
+			VEN = {
+				is_subject = no
+			}
+		}
+		ai_chance = {
+			factor = 2
+		}
+		tooltip = {
+			VEN = {
+				create_subject = {
+					subject_type = tributary_state
+					subject = ROOT
+				}
+			}
+			add_liberty_desire = -100
+		}
+		custom_tooltip = " "
+		VEN = {
+			country_event = {
+				id = DD_CRO.3
+			}
+		}
+		custom_tooltip = " "
+		HUN = {
+			add_opinion = {
+				who = ROOT
+				modifier = insulted
+			}
+		}
+	}
+	option = {
+		name = DD_CRO_1b
+		trigger = {
+			is_subject = no
+			VEN = {
+				is_subject = no
+			}
+		}
+		ai_chance = {
+			factor = 2
+		}
+		tooltip = {
+			HUN = {
+				create_subject = {
+					subject_type = tributary_state
+					subject = ROOT
+				}
+			}
+			add_liberty_desire = -100
+		}
+		custom_tooltip = " "
+		HUN = {
+			country_event = {
+				id = DD_CRO.3
+			}
+		}
+		custom_tooltip = " "
+		VEN = {
+			add_opinion = {
+				who = ROOT
+				modifier = insulted
+			}
+		}
+	}
+	option = {
+		name = DD_CRO_1c
+		ai_chance = {
+			factor = 6
+		}
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+	}
+	after = {
+		if = {
+			limit = {
+				is_subject = yes
+			}
+			set_country_flag = DD_CRO_boom
+			country_event = {
+				id = DD_CRO.2
+				days = 100
+				random = 60
+			}
+		}
+	}
+}
+#2 克罗地亚内战
+country_event = {
+	id = DD_CRO.2
+	title = DD_CRO_2_t
+	desc = DD_CRO_2_d
+	picture = SIEGE_PRAGUE_CASTLE_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = DD_CRO_2a
+		kill_ruler = yes
+		custom_tooltip = " "
+		NYDD_release_a_country_effect = {
+			tag = MON
+			plus = "
+			declare_war_with_cb = {
+				casus_belli = cb_civil_war_triggered_DD
+				who = MOB
+			}
+			"
+		}
+		NYDD_release_a_country_effect = {
+			tag = ALB
+			plus = "
+			declare_war_with_cb = {
+				casus_belli = cb_civil_war_triggered_DD
+				who = ALB
+			}
+			"
+		}
+		NYDD_release_a_country_effect = {
+			tag = SER
+			plus = "
+			declare_war_with_cb = {
+				casus_belli = cb_civil_war_triggered_DD
+				who = SER
+			}
+			"
+		}
+		NYDD_release_a_country_effect = {
+			tag = BOS
+			plus = "
+			declare_war_with_cb = {
+				casus_belli = cb_civil_war_triggered_DD
+				who = BOS
+			}
+			"
+		}
+		NYDD_release_a_country_effect = {
+			tag = BUL
+			plus = "
+			declare_war_with_cb = {
+				casus_belli = cb_civil_war_triggered_DD
+				who = BUL
+			}
+			"
+		}
+	}
+}
+#3 克罗地亚请求保护
+country_event = {
+	id = DD_CRO.3
+	title = DD_CRO_3_t
+	desc = DD_CRO_3_d
+	picture = DIPLOMACY_SIGNING_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_CRO_3a
+		create_subject = {
+			subject_type = tributary_state
+			subject = FROM
+		}
+		FROM = {
+			add_liberty_desire = -100
+		}
+		if = {
+			limit = {
+				tag = HUN
+			}
+			VEN = {
+				add_opinion = {
+					who = ROOT
+					modifier = insulted
+				}
+			}
+		}
+		if = {
+			limit = {
+				tag = VEN
+			}
+			HUN = {
+				add_opinion = {
+					who = ROOT
+					modifier = insulted
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_CRO_3b
+		trigger = {
+			ai = no
+		}
+		from = {
+			add_opinion = {
+				who = ROOT
+				modifier = vassal_abandoned
+			}
+		}
+	}
+}
+#4
+country_event = {
+	id = DD_CRO.4
+	title = DD_CRO_4_t
+	desc = DD_CRO_4_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_CRO_4a
+
+	}
+}
+#5
+country_event = {
+	id = DD_CRO.5
+	title = DD_CRO_5_t
+	desc = DD_CRO_5_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CRO_5a
+
+	}
+}
+#6
+country_event = {
+	id = DD_CRO.6
+	title = DD_CRO_6_t
+	desc = DD_CRO_6_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CRO_6a
+
+	}
+}
+#7
+country_event = {
+	id = DD_CRO.7
+	title = DD_CRO_7_t
+	desc = DD_CRO_7_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CRO_7a
+
+	}
+}
+#8
+country_event = {
+	id = DD_CRO.8
+	title = DD_CRO_8_t
+	desc = DD_CRO_8_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CRO_8a
+
+	}
+}
+#9
+country_event = {
+	id = DD_CRO.9
+	title = DD_CRO_9_t
+	desc = DD_CRO_9_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CRO_9a
+
+	}
+}
+#10
+country_event = {
+	id = DD_CRO.10
+	title = DD_CRO_10_t
+	desc = DD_CRO_10_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CRO_10a
+
+	}
+}
+#11
+country_event = {
+	id = DD_CRO.11
+	title = DD_CRO_11_t
+	desc = DD_CRO_11_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CRO_11a
+
+	}
+}
+#12
+country_event = {
+	id = DD_CRO.12
+	title = DD_CRO_12_t
+	desc = DD_CRO_12_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CRO_12a
+
+	}
+}
+#13
+country_event = {
+	id = DD_CRO.13
+	title = DD_CRO_13_t
+	desc = DD_CRO_13_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CRO_13a
+
+	}
+}
+#14
+country_event = {
+	id = DD_CRO.14
+	title = DD_CRO_14_t
+	desc = DD_CRO_14_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CRO_14a
+
+	}
+}
+#15
+country_event = {
+	id = DD_CRO.15
+	title = DD_CRO_15_t
+	desc = DD_CRO_15_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CRO_15a
+
+	}
+}
+#16
+country_event = {
+	id = DD_CRO.16
+	title = DD_CRO_16_t
+	desc = DD_CRO_16_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CRO_16a
+
+	}
+}
+#17
+country_event = {
+	id = DD_CRO.17
+	title = DD_CRO_17_t
+	desc = DD_CRO_17_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CRO_17a
+
+	}
+}
+#18
+country_event = {
+	id = DD_CRO.18
+	title = DD_CRO_18_t
+	desc = DD_CRO_18_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CRO_18a
+
+	}
+}
+#19
+country_event = {
+	id = DD_CRO.19
+	title = DD_CRO_19_t
+	desc = DD_CRO_19_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CRO_19a
+
+	}
+}
+#20
+country_event = {
+	id = DD_CRO.20
+	title = DD_CRO_20_t
+	desc = DD_CRO_20_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CRO_20a
+
+	}
+}

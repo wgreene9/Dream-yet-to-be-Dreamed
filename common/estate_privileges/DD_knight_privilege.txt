@@ -1,0 +1,259 @@
+DD_estate_knight_landright = {
+	icon = privilege_grant_autonomy
+	land_share = 5
+	max_absolutism = -5
+	loyalty = 0.05
+	can_select = {
+	}
+	on_granted = {
+	}
+	penalties = {
+	}
+	benefits = {
+		governing_capacity = 100
+	}
+	ai_will_do = {
+		factor = 1
+		modifier = {
+			factor = 1.4
+			num_of_territories = 5
+		}
+		modifier = {
+			factor = 1.5
+			num_of_territories = 10
+		}
+		modifier = {
+			factor = 1.5
+			num_of_territories = 15
+		}
+	}
+}
+DD_estate_knight_happy = {
+	icon = privilege_grant_autonomy
+	land_share = 0
+	max_absolutism = -5
+	loyalty = 0.1
+	influence = 0.1
+	can_select = {
+	}
+	on_granted = {
+	}
+	penalties = {
+	}
+	benefits = {
+
+	}
+	ai_will_do = {
+		factor = 1
+		modifier = {
+			factor = 1.4
+			num_of_territories = 5
+		}
+		modifier = {
+			factor = 1.5
+			num_of_territories = 10
+		}
+		modifier = {
+			factor = 1.5
+			num_of_territories = 15
+		}
+	}
+}
+DD_estate_knight_recuit_knight = {
+	icon = privilege_royal_authority
+	land_share = 5
+	max_absolutism = -5
+	loyalty = 0.1
+	influence = 0.1
+	can_select = {
+		has_dlc = "Lions of the North"
+	}
+	on_granted = {
+	}
+	penalties = {
+	}
+	modifier_by_land_ownership = {
+		amount_of_hussars = 10
+	}
+	benefits = {
+		can_recruit_hussars = yes
+	}
+	
+	ai_will_do = {
+		factor = 100
+	}
+}
+DD_estate_knight_empower_knight = {
+	icon = privilege_carolean_march
+	land_share = 5
+	max_absolutism = -5
+	loyalty = 0.05
+	influence = 0.05
+	can_select = {
+		has_dlc = "Lions of the North"
+		has_estate_privilege = DD_estate_knight_recuit_knight
+	}
+	on_granted = {
+		add_country_modifier = {
+			name = DD_estate_knight_empower_knight_modifier
+			duration = -1
+		}
+	}
+	on_revoked = {
+		remove_country_modifier = DD_estate_knight_empower_knight_modifier
+	}
+	penalties = {
+	}
+	modifier_by_land_ownership = {
+	}
+	benefits = {
+		cav_to_inf_ratio = 0.1
+		cavalry_cost = -0.1
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+DD_estate_knight_training_knight = {
+	icon = privilege_supply_arms
+	land_share = 5
+	max_absolutism = -5
+	loyalty = 0.05
+	influence = 0.05
+	can_select = {
+		has_dlc = "Lions of the North"
+		has_estate_privilege = DD_estate_knight_recuit_knight
+	}
+	on_granted = {
+		add_country_modifier = {
+			name = DD_estate_knight_training_knight_modifier
+			duration = -1
+		}
+	}
+	on_revoked = {
+		remove_country_modifier = DD_estate_knight_training_knight_modifier
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+DD_estate_knight_more_knight = {
+	icon = privilege_demand_more_troops
+	land_share = 5
+	max_absolutism = -5
+	loyalty = 0.05
+	influence = 0.05
+	can_select = {
+		has_dlc = "Lions of the North"
+		has_estate_privilege = DD_estate_knight_recuit_knight
+	}
+	on_granted = {
+		add_country_modifier = {
+			name = DD_estate_knight_more_knight_modifier
+			duration = -1
+		}
+	}
+	on_revoked = {
+		remove_country_modifier = DD_estate_knight_more_knight_modifier
+	}
+	penalties = {
+	}
+	modifier_by_land_ownership = {
+		amount_of_hussars = 5
+	}
+	benefits = {
+		cav_to_inf_ratio = 0.15
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+DD_estate_knight_new_gun_knight = {
+	icon = privilege_carolean_charge
+	land_share = 5
+	max_absolutism = -5
+	loyalty = 0.05
+	influence = 0.05
+	can_select = {
+		has_dlc = "Lions of the North"
+		has_estate_privilege = DD_estate_knight_recuit_knight
+		has_completed_idea_group_of_category = {
+			mil_ideas = yes
+		}
+	}
+	on_granted = {
+		add_country_modifier = {
+			name = DD_estate_knight_new_gun_knight_modifier
+			duration = -1
+		}
+	}
+	on_revoked = {
+		remove_country_modifier = DD_estate_knight_new_gun_knight_modifier
+	}
+	penalties = {
+		cavalry_fire = 0.25
+	}
+	benefits = {
+		cavalry_cost = 0.25
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+DD_estate_knight_give_a_castle = {
+	icon = privilege_seek_support_of_clergy
+	land_share = 5
+	max_absolutism = -5
+	loyalty = 0.1
+	influence = 0.1
+	can_select = {
+	}
+	on_granted = {
+		custom_tooltip = DD_estate_knight_give_a_castle_tt
+		tooltip = {
+			add_province_modifier = {
+				name = DD_estate_knight_give_a_castle_modifier_prov
+				duration = -1
+			}
+		}
+	}
+	on_granted_province = {
+		if = {
+			limit = {
+				has_fort_building_trigger = yes
+				is_overseas = no
+				is_capital = no
+			}
+			add_province_modifier = {
+				name = DD_estate_knight_give_a_castle_modifier_prov
+				duration = -1
+			}
+		}
+		else_if = {
+			limit = {
+				has_province_modifier = DD_estate_knight_give_a_castle_modifier_prov
+			}
+			remove_province_modifier = DD_estate_knight_give_a_castle_modifier_prov
+		}
+	}
+
+	on_revoked_province = {
+		if = {
+			limit = {
+				has_province_modifier = DD_estate_knight_give_a_castle_modifier_prov
+			}
+			remove_province_modifier = DD_estate_knight_give_a_castle_modifier_prov
+		}
+	}
+	on_invalid_province = {
+		if = {
+			limit = {
+				has_province_modifier = DD_estate_knight_give_a_castle_modifier_prov
+			}
+			remove_province_modifier = DD_estate_knight_give_a_castle_modifier_prov
+		}
+	}
+	ai_will_do = {
+		factor = 0
+	}
+}

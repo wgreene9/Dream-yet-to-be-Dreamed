@@ -1,0 +1,268 @@
+custom_window = {
+	name = DD_branch_gui_window
+	potential = {
+		ai = no
+		#always = no
+		has_country_flag = DD_branch_gui_window_flag
+	}
+}
+custom_window = {
+	name = DD_branch_gui_window_3
+	potential = {
+		ai = no
+		has_country_flag = DD_branch_gui_window_3_flag
+	}
+}
+#法兰西
+#1
+custom_window = {
+	name = DD_branch_gui_window_FRA
+	potential = {
+		ai = no
+		#always = no
+		has_country_flag = DD_branch_gui_window_flag_FRA_1
+	}
+}
+custom_icon = {
+	name = DD_FRA_fate_gui_title1
+	potential = { }
+}
+custom_button = {
+	name = gui_branch_DD_FRA_form_RHL
+	tooltip = gui_branch_DD_FRA_form_RHL_t
+	potential = {
+		ai = no
+	}
+	trigger = {
+
+	}
+	effect = {
+		custom_tooltip = gui_branch_DD_FRA_form_RHL_tt
+		set_country_flag = DD_FRA_release_RHL_unlock
+		tooltip = {
+			dip_power_cost = 100
+
+			north_rhine_area = {
+				add_core = RHL
+			}
+			lower_rhineland_area = {
+				add_core = RHL
+			}
+			custom_tooltip = " "
+			DD_FRA_set_subject = {
+				tag = RHL
+			}
+
+			DD_FRA_sprit_peace = yes
+		}
+		clr_country_flag = DD_branch_gui_window_flag
+		clr_country_flag = DD_branch_gui_window_flag_FRA_1
+	}
+}
+custom_button = {
+	name = gui_branch_DD_FRA_integrate_RHL
+	tooltip = gui_branch_DD_FRA_integrate_RHL_t
+	potential = {
+		ai = no
+	}
+	trigger = {
+	}
+	effect = {
+		custom_tooltip = gui_branch_DD_FRA_integrate_RHL_tt
+		set_country_flag = DD_FRA_integrate_RHL_unlock
+		tooltip = {
+			dip_power_cost = 200
+			custom_tooltip = " "
+			custom_tooltip = DD_FRA_integrate_RHL_tt1
+			tooltip = {
+				add_province_modifier = {
+					name = DD_FRA_integrate_RHL_modifier
+					duration = 1825
+				}
+			}
+			set_country_flag = DD_FRA_integrate_RHL
+			custom_tooltip = DD_FRA_integrate_RHL_tt2
+			DD_FRA_sprit_war = yes
+		}
+		clr_country_flag = DD_branch_gui_window_flag
+		clr_country_flag = DD_branch_gui_window_flag_FRA_1
+	}
+}
+
+#2
+custom_window = {
+	name = DD_branch_gui_window_FRA_2
+	potential = {
+		ai = no
+		has_country_flag = DD_branch_gui_window_flag_FRA_2
+	}
+}
+custom_icon = {
+	name = DD_FRA_fate_gui_title2
+	potential = { }
+}
+custom_button = {
+	name = gui_branch_DD_FRA_help_RHL
+	tooltip = gui_branch_DD_FRA_help_RHL_t
+	potential = {
+		ai = no
+	}
+	trigger = {
+		overlord_of = RHL
+	}
+	effect = {
+		custom_tooltip = gui_branch_DD_FRA_help_RHL_tt
+		set_country_flag = DD_FRA_expand_RHL_unlock
+		tooltip = {
+			custom_tooltip = DD_FRA_expand_RHL_tt2
+			RHL = {
+				change_tag = GER
+				add_liberty_desire = -100
+				hidden_effect = {
+					swap_free_idea_group = yes
+					swap_non_generic_missions = yes
+				}
+			}
+			DD_FRA_sprit_war = yes
+		}
+		clr_country_flag = DD_branch_gui_window_3_flag
+		clr_country_flag = DD_branch_gui_window_flag_FRA_2
+	}
+}
+custom_button = {
+	name = gui_branch_DD_FRA_help_BAV
+	tooltip = gui_branch_DD_FRA_help_BAV_t
+	potential = {
+		ai = no
+	}
+	trigger = {
+
+	}
+	effect = {
+		custom_tooltip = gui_branch_DD_FRA_help_BAV_tt
+		set_country_flag = DD_FRA_release_BAV_unlock
+		tooltip = {
+			dip_power_cost = 100
+			custom_tooltip = " "
+			lower_bavaria_area = {
+				add_core = BAV
+			}
+			upper_bavaria_area = {
+				add_core = BAV
+			}
+			east_bavaria_area = {
+				add_core = BAV
+			}
+			custom_tooltip = " "
+			DD_FRA_set_subject = {
+				tag = BAV
+			}
+			DD_FRA_sprit_peace = yes
+		}
+		clr_country_flag = DD_branch_gui_window_3_flag
+		clr_country_flag = DD_branch_gui_window_flag_FRA_2
+
+	}
+}
+custom_button = {
+	name = gui_branch_DD_FRA_control_SG
+	tooltip = gui_branch_DD_FRA_control_SG_t
+	potential = {
+		ai = no
+	}
+	trigger = {
+
+	}
+	effect = {
+		custom_tooltip = gui_branch_DD_FRA_control_SG_tt
+		south_german_region = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			add_nationalism = -10
+			add_local_autonomy = -25
+			add_province_modifier = {
+				name = DD_FRA_control_SG_modifier
+				duration = 9125
+			}
+		}
+		clr_country_flag = DD_branch_gui_window_3_flag
+		clr_country_flag = DD_branch_gui_window_flag_FRA_2
+		DD_FRA_sprit_war = yes
+	}
+}
+
+#布列塔尼
+#1
+custom_window = {
+	name = DD_branch_gui_window_BRI
+	potential = {
+		ai = no
+		#always = no
+		has_country_flag = DD_BRI_choose_branch_flag1
+	}
+}
+custom_icon = {
+	name = DD_BRI_fate_title1
+	potential = { }
+}
+custom_button = {
+	name = button_DD_BRI_gaul
+	tooltip = EDG_flavor_BRI_mission_1_a_flag_tt
+	potential = {
+		ai = no
+	}
+	trigger = {
+
+	}
+	effect = {
+		set_country_flag = EDG_flavor_BRI_mission_1_a_flag
+		#custom_tooltip = EDG_flavor_BRI_mission_1_a_flag_tt
+		every_owned_province = {
+			limit = {
+				culture = ROOT
+			}
+			change_culture = gaul
+		}
+		custom_tooltip = " "
+		DD_change_primary_culture = {
+			culture = gaul
+		}
+		capital_scope = {
+			change_culture = gaul
+		}
+		clr_country_flag = DD_branch_gui_window_flag
+		clr_country_flag = DD_BRI_choose_branch_flag1
+	}
+}
+custom_button = {
+	name = button_DD_BRI_france
+	tooltip = EDG_flavor_BRI_mission_2_a_flag_tt
+	potential = {
+		ai = no
+	}
+	trigger = {
+	}
+	effect = {
+		set_country_flag = EDG_flavor_BRI_mission_2_a_flag
+		#custom_tooltip = EDG_flavor_BRI_mission_2_a_flag_tt
+		DD_change_primary_culture = {
+			culture = breton
+		}
+		custom_tooltip = " "
+		brittany_area = {
+			limit = {
+				NOT = {
+					culture = breton
+				}
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			change_culture = breton
+		}
+		capital_scope = {
+			change_culture = breton
+		}
+		clr_country_flag = DD_branch_gui_window_flag
+		clr_country_flag = DD_BRI_choose_branch_flag1
+	}
+}

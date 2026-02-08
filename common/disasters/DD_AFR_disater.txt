@@ -1,0 +1,240 @@
+DD_AFR_2nd_rebel = {
+	potential = {
+		NOT = {
+			has_country_flag = DD_AFR_2nd_rebel_end_flag
+		}
+		tag = AFR
+	}
+	
+	can_start = {
+		custom_trigger_tooltip = {
+			tooltip = DD_AFR_2nd_rebel_ttt
+			NOT = {
+				has_ruler_flag = DD_AFR_dage_flag
+			}
+		}
+	}
+	
+	can_stop = {
+		always = no
+	}
+	
+	progress = {
+		modifier = {
+			factor = 25
+			custom_trigger_tooltip = {
+				tooltip = DD_AFR_2nd_rebel_ttt
+				NOT = {
+					has_ruler_flag = DD_AFR_dage_flag
+				}
+			}
+		}
+	}
+	
+	can_end = {
+		stability = 1
+		if = {
+			limit = {
+				has_country_flag = DD_AFR_support_FEZ_flag
+			}
+			NOT = { 
+				exists = MOR
+			}
+		}
+		if = {
+			limit = {
+				has_country_flag = DD_AFR_support_ALG_flag
+			}
+			NOT = { 
+				exists = TLC
+			}
+		}
+		NOT = {
+			num_of_rebel_armies = 1
+		}
+		NOT = {
+			num_of_rebel_controlled_provinces = 1
+		}
+	}
+	
+	modifier = {
+		global_unrest = 10
+		land_maintenance_modifier = 0.1
+		stability_cost_to_declare_war = 1
+		stability_cost_modifier = 0.25
+	}
+	on_monthly = {
+		events = {
+			DD_AFR.43
+			DD_AFR.36
+		}
+	}
+	on_start = DD_AFR.33
+	on_end = DD_AFR.38
+}
+
+DD_AFR_3rd_rebel = {
+	potential = {
+		has_country_flag = DD_AFR_2nd_rebel_end_flag
+		tag = AFR
+		NOT = {
+			has_country_flag = DD_AFR_3rd_rebel_end_flag
+		}
+	}
+	
+	can_start = {
+		custom_trigger_tooltip = {
+			tooltip = DD_AFR_3rd_rebel_ttt
+			had_country_flag = {
+				flag = DD_AFR_2nd_rebel_end_flag
+				days = 18250
+			}
+			NOT = {
+				has_ruler_flag = DD_AFR_dage_flag
+			}
+		}
+	}
+	
+	can_stop = {
+		always = no
+	}
+	
+	progress = {
+		modifier = {
+			factor = 0.1
+			always = yes
+		}
+		modifier = {
+			factor = 0.1
+			NOT = {
+				ADM = 3
+			}
+		}
+		modifier = {
+			factor = 0.1
+			any_owned_province = {
+				has_missionary = yes
+			}
+		}
+		modifier = {
+			factor = 0.1
+			num_of_owned_provinces_with = {
+				value = 2
+				trade_goods = slaves
+			}
+		}
+		modifier = {
+			factor = 0.1
+			NOT = {
+				religious_unity = 1
+			}
+		}
+		modifier = {
+			factor = 0.1
+			has_government_mechanic = DD_AFR_holy_war_mechanic
+			has_government_power = {
+				mechanic_type = DD_AFR_holy_war_mechanic
+				power_type = DD_AFR_holy_war_power
+				value = 90
+			}
+		}
+		modifier = {
+			factor = 0.1
+			has_government_mechanic = DD_AFR_holy_war_mechanic
+			has_government_power = {
+				mechanic_type = DD_AFR_holy_war_mechanic
+				power_type = DD_AFR_holy_war_power
+				value = 80
+			}
+		}
+		modifier = {
+			factor = 0.1
+			has_government_mechanic = DD_AFR_holy_war_mechanic
+			has_government_power = {
+				mechanic_type = DD_AFR_holy_war_mechanic
+				power_type = DD_AFR_holy_war_power
+				value = 70
+			}
+		}
+		modifier = {
+			factor = 0.1
+			has_government_mechanic = DD_AFR_holy_war_mechanic
+			has_government_power = {
+				mechanic_type = DD_AFR_holy_war_mechanic
+				power_type = DD_AFR_holy_war_power
+				value = 60
+			}
+		}
+		modifier = {
+			factor = 0.1
+			custom_trigger_tooltip = {
+				tooltip = DD_AFR_3rd_rebel_ttt1
+				NOT = {
+					has_global_modifier_value = {
+						which = tolerance_heathen
+						value = 0
+					}
+				}
+			}
+		}
+		modifier = {
+			factor = 0.1
+			custom_trigger_tooltip = {
+				tooltip = DD_AFR_3rd_rebel_ttt2
+				NOT = {
+					has_global_modifier_value = {
+						which = tolerance_heathen
+						value = -1
+					}
+				}
+			}
+		}
+		modifier = {
+			factor = 0.1
+			custom_trigger_tooltip = {
+				tooltip = DD_AFR_3rd_rebel_ttt3
+				NOT = {
+					has_global_modifier_value = {
+						which = tolerance_heathen
+						value = -2
+					}
+				}
+			}
+		}
+	}
+	
+	can_end = {
+		stability = 1
+		NOT = {
+			num_of_rebel_armies = 1
+		}
+		NOT = {
+			num_of_rebel_controlled_provinces = 1
+		}
+		custom_trigger_tooltip = {
+			tooltip = DD_AFR_3nd_rebel_happen_2_years
+			had_country_flag = {
+				flag = DD_AFR_3rd_rebel_happen_flag
+				days = 730
+			}
+			
+		}
+	}
+	
+	modifier = {
+		global_unrest = 10
+		tolerance_heathen = -5
+		stability_cost_modifier = 0.25
+	}
+	
+	on_monthly = {
+		random_events = {
+			100 = 0
+			100 = DD_AFR.21
+			100 = DD_AFR.22
+			100 = DD_AFR.23
+		}
+	}
+	on_start = DD_AFR.20
+	on_end = DD_AFR.24
+}

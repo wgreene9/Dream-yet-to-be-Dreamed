@@ -1,0 +1,86 @@
+# For Government Reforms to identify properly influence and loyalty modifiers, remember to put disqualifying triggers before the has_reform
+
+estate_knight = {
+	icon = 10
+
+	# If true, country will get estate
+	trigger = {
+		NOT = {
+			has_country_flag = disable_estate_knight
+		}
+		OR = {
+			has_government_attribute = enables_estate_knights
+			has_country_flag = enable_estate_knight
+		}
+	}
+
+	# These scale with loyalty & power
+	country_modifier_happy = {
+		tolerance_own = 1
+		cavalry_power = 0.1	
+	}
+	country_modifier_neutral = {
+		tolerance_own = 1
+	}	
+	country_modifier_angry = {
+		cavalry_power = -0.2	
+		tolerance_own = -2
+		global_unrest = 2
+	}
+	land_ownership_modifier = {
+		estate_knight_loyalty_modifier = 0.2
+	}
+	province_independence_weight = {
+		factor = 1
+		modifier = {
+			factor = 1.5
+			culture_group = owner
+			religion_group = owner
+		}
+		modifier = {
+			factor = 1.5
+			base_manpower = 5
+		}
+		modifier = {
+			factor = 0.75
+			development = 20
+		}
+		modifier = {
+			factor = 0.5
+			NOT = { is_state_core = owner }
+		}
+	}
+
+	# Influence modifiers
+	base_influence = 10
+	loyalty_modifier = {
+		desc = EST_VAL_HEATHEN_WAR
+		trigger = {
+			any_known_country = {
+				war_with = ROOT
+				NOT = { religion_group = ROOT }
+			}
+		}
+		loyalty = 10
+	}
+
+	privileges = {
+		DD_estate_knight_landright
+		DD_estate_knight_happy
+		DD_estate_knight_recuit_knight
+		DD_estate_knight_empower_knight
+		DD_estate_knight_training_knight
+		DD_estate_knight_more_knight
+		DD_estate_knight_new_gun_knight
+		DD_estate_knight_give_a_castle
+		
+	}
+
+	agendas = {
+		
+	}
+
+	color = { 220 220 20 }
+	
+	influence_from_dev_modifier = 1.0
+}

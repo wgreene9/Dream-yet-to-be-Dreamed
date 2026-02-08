@@ -1,0 +1,52 @@
+po_fra_crash_public_union = {
+
+	category = 6
+	power_projection = no
+	power_cost_base = 0
+	prestige_base = 0.01
+	ae_base = 0.0
+	warscore_cost = {
+		all_provinces = 100
+		no_provinces = 100.0
+		owner_keeps = 0.0
+		conquered = 0.0
+		returned_core = 0.0
+		released_nation = 0.0
+		cancelled_subject = 0.0
+		concede_colonial_region = 0.0
+	}
+	warscore_cap = 100
+	requires_demand_independence = yes
+	is_make_subject = yes
+	requires_is_allowed = yes
+	is_allowed = {
+		tag = FRA
+		FROM = {
+			has_country_flag = DD_FRA_part_of_public_union_flag
+		}
+	}
+	effect = {
+		set_global_flag = DD_FRA_win_win_public_war_flag
+		every_country = {
+			limit = {
+				has_country_flag = DD_FRA_part_of_public_union_flag
+			}
+			add_liberty_desire = -50
+			ROOT = {
+				create_subject = {
+					subject_type = appanage
+					subject = prev
+				}
+			}
+			clr_country_flag = DD_FRA_part_of_public_union_flag
+			clr_country_flag = DD_FRA_public_union_leader_flag
+			set_country_flag = DD_FRA_loser_public_union_flag
+		}
+	}
+	ai_weight = {
+		export_to_variable = {
+			variable_name = ai_value
+			value = 100
+		}
+	}
+}

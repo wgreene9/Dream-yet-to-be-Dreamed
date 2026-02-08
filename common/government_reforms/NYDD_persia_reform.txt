@@ -1,0 +1,36 @@
+#1
+#伊利汗国
+NYDD_ILK_reform = {
+	icon = "retain_tribal_hierarchy"
+	allow_normal_conversion = yes
+	potential = {
+		tag = ILK
+	}
+	modifiers = {
+		cavalry_power = 0.1
+		cavalry_cost = -0.1
+		legitimacy = 1
+		yearly_harmony = 0.5
+		liberty_desire_from_subject_development = -0.25
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+NYDD_ILK_subject_reform = {
+	icon = "retain_tribal_hierarchy"
+	allow_normal_conversion = yes
+	potential = {
+		is_subject_of = ILK
+		has_reform = NYDD_ILK_subject_reform
+	}
+	modifiers = {
+		cavalry_power = 0.15
+		cavalry_cost = -0.15
+		governing_capacity = 100
+		yearly_harmony = 0.5
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}

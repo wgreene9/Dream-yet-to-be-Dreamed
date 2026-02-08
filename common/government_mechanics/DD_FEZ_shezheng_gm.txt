@@ -1,0 +1,549 @@
+DD_FEZ_shezheng_ability = { #非斯摄政
+    alert_icon_gfx = GFX_alerticons_government_mechanics
+    alert_icon_index = 13
+
+    powers = {
+        DD_FEZ_shezheng_power = { #摄政权力
+            gui = xizhilang_government_abilities_gui
+            show_before_interactions = yes
+            max = 100
+            min = 0
+            base_monthly_growth = 0
+            reset_on_new_ruler = no
+            # scaled_modifier = {
+            #     modifier = {
+			# 		stability_cost_modifier = -0.5
+					
+            #     }
+			# 	start_value = 0
+			# 	end_value = 100
+            # }
+
+            scaled_modifier = {
+                trigger = {
+                    has_government_power = {
+                        mechanic_type = DD_FEZ_shezheng_ability
+                        power_type = DD_FEZ_shezheng_power
+                        value = 50
+                    }
+                }
+                modifier = {
+                    global_autonomy = -0.1
+                    advisor_cost = -0.25
+                    max_absolutism = 20
+                }
+				start_value = 50
+				end_value = 100
+            }
+            scaled_modifier = {
+                trigger = {
+                    has_government_power = {
+                        mechanic_type = DD_FEZ_shezheng_ability
+                        power_type = DD_FEZ_shezheng_power
+                        value = 50
+                    }
+                    NOT = {
+                        mission_completed = DD_FEZ_3_15
+                    }
+                }
+                modifier = {
+					legitimacy = -2
+                    global_unrest = 2
+                }
+				start_value = 50
+				end_value = 100
+            }
+            reverse_scaled_modifier = {
+                trigger = {
+                    NOT = {
+                        has_government_power = {
+                            mechanic_type = DD_FEZ_shezheng_ability
+                            power_type = DD_FEZ_shezheng_power
+                            value = 50
+                        }
+                    }
+                    NOT = {
+                        mission_completed = DD_FEZ_3_15
+                    }
+                }
+                modifier = {
+                    advisor_cost = 0.2
+                    global_autonomy = 0.05
+                }
+				start_value = 0
+				end_value = 50
+            }
+            reverse_scaled_modifier = {
+                trigger = {
+                    NOT = {
+                        has_government_power = {
+                            mechanic_type = DD_FEZ_shezheng_ability
+                            power_type = DD_FEZ_shezheng_power
+                            value = 50
+                        }
+                    }
+                }
+                modifier = {
+					legitimacy = 2
+                    global_unrest = -2
+                    max_absolutism = 20
+                }
+				start_value = 0
+				end_value = 50
+            }
+
+
+            range_modifier = {
+                trigger = {
+                    has_ruler_flag = DD_FEZ_start_ruler
+                }
+                modifier = {
+                    monthly_DD_FEZ_shezheng_power = 0.1
+                }
+            }
+            range_modifier = {
+                trigger = {
+                    estate_loyalty = {
+                        estate = estate_church
+                        loyalty = 60
+                    }
+                }
+                modifier = {
+                    monthly_DD_FEZ_shezheng_power = 0.05
+                }
+            }
+            range_modifier = {
+                trigger = {
+                    estate_loyalty = {
+                        estate = estate_nobles
+                        loyalty = 60
+                    }
+                }
+                modifier = {
+                    monthly_DD_FEZ_shezheng_power = 0.05
+                }
+            }
+            range_modifier = {
+                trigger = {
+                    estate_loyalty = {
+                        estate = estate_burghers
+                        loyalty = 60
+                    }
+                }
+                modifier = {
+                    monthly_DD_FEZ_shezheng_power = 0.05
+                }
+            }
+            range_modifier = {
+                trigger = {
+                    NOT = {
+                        estate_loyalty = {
+                            estate = estate_church
+                            loyalty = 30
+                        }
+                    }
+                }
+                modifier = {
+                    monthly_DD_FEZ_shezheng_power = -0.1
+                }
+            }
+            range_modifier = {
+                trigger = {
+                    NOT = {
+                        estate_loyalty = {
+                            estate = estate_nobles
+                            loyalty = 30
+                        }
+                    }
+                }
+                modifier = {
+                    monthly_DD_FEZ_shezheng_power = -0.1
+                }
+            }
+            range_modifier = {
+                trigger = {
+                    NOT = {
+                        estate_loyalty = {
+                            estate = estate_burghers
+                            loyalty = 30
+                        }
+                    }
+                }
+                modifier = {
+                    monthly_DD_FEZ_shezheng_power = -0.1
+                }
+            }
+            range_modifier = {
+                trigger = {
+                    ruler_has_personality = DD_FEZ_YIGENAXIU_personality
+                    ruler_age = 15
+                }
+                modifier = {
+                    monthly_DD_FEZ_shezheng_power = -0.025
+                }
+            }
+            range_modifier = {
+                trigger = {
+                    ruler_has_personality = DD_FEZ_YIGENAXIU_personality
+                    ruler_age = 16
+                }
+                modifier = {
+                    monthly_DD_FEZ_shezheng_power = -0.025
+                }
+            }
+            range_modifier = {
+                trigger = {
+                    ruler_has_personality = DD_FEZ_YIGENAXIU_personality
+                    ruler_age = 17
+                }
+                modifier = {
+                    monthly_DD_FEZ_shezheng_power = -0.025
+                }
+            }
+            range_modifier = {
+                trigger = {
+                    ruler_has_personality = DD_FEZ_YIGENAXIU_personality
+                    ruler_age = 18
+                }
+                modifier = {
+                    monthly_DD_FEZ_shezheng_power = -0.025
+                }
+            }
+            range_modifier = {
+                trigger = {
+                    ruler_has_personality = DD_FEZ_YIGENAXIU_personality
+                    ruler_age = 19
+                }
+                modifier = {
+                    monthly_DD_FEZ_shezheng_power = -0.025
+                }
+            }
+            range_modifier = {
+                trigger = {
+                    ruler_has_personality = DD_FEZ_YIGENAXIU_personality
+                    ruler_age = 20
+                }
+                modifier = {
+                    monthly_DD_FEZ_shezheng_power = -0.025
+                }
+            }
+            range_modifier = {
+                trigger = {
+                    ruler_has_personality = DD_FEZ_YIGENAXIU_personality
+                    ruler_age = 21
+                }
+                modifier = {
+                    monthly_DD_FEZ_shezheng_power = -0.025
+                }
+            }
+            range_modifier = {
+                trigger = {
+                    ruler_has_personality = DD_FEZ_YIGENAXIU_personality
+                    ruler_age = 22
+                }
+                modifier = {
+                    monthly_DD_FEZ_shezheng_power = -0.025
+                }
+            }
+            range_modifier = {
+                trigger = {
+                    ruler_has_personality = DD_FEZ_YIGENAXIU_personality
+                    ruler_age = 23
+                }
+                modifier = {
+                    monthly_DD_FEZ_shezheng_power = -0.025
+                }
+            }
+            range_modifier = {
+                trigger = {
+                    ruler_has_personality = DD_FEZ_YIGENAXIU_personality
+                    ruler_age = 24
+                }
+                modifier = {
+                    monthly_DD_FEZ_shezheng_power = -0.025
+                }
+            }
+            range_modifier = {
+                trigger = {
+                    ruler_has_personality = DD_FEZ_YIGENAXIU_personality
+                    ruler_age = 25
+                }
+                modifier = {
+                    monthly_DD_FEZ_shezheng_power = -0.025
+                }
+            }
+            range_modifier = {
+                trigger = {
+                    ruler_has_personality = DD_FEZ_YIGENAXIU_personality
+                    ruler_age = 26
+                }
+                modifier = {
+                    monthly_DD_FEZ_shezheng_power = -0.025
+                }
+            }
+            range_modifier = {
+                trigger = {
+                    ruler_has_personality = DD_FEZ_YIGENAXIU_personality
+                    ruler_age = 27
+                }
+                modifier = {
+                    monthly_DD_FEZ_shezheng_power = -0.025
+                }
+            }
+            range_modifier = {
+                trigger = {
+                    ruler_has_personality = DD_FEZ_YIGENAXIU_personality
+                    ruler_age = 28
+                }
+                modifier = {
+                    monthly_DD_FEZ_shezheng_power = -0.025
+                }
+            }
+            range_modifier = {
+                trigger = {
+                    ruler_has_personality = DD_FEZ_YIGENAXIU_personality
+                    ruler_age = 29
+                }
+                modifier = {
+                    monthly_DD_FEZ_shezheng_power = -0.025
+                }
+            }
+            range_modifier = {
+                trigger = {
+                    ruler_has_personality = DD_FEZ_YIGENAXIU_personality
+                    ruler_age = 30
+                }
+                modifier = {
+                    monthly_DD_FEZ_shezheng_power = -0.025
+                }
+            }
+            range_modifier = {
+                trigger = {
+                    ruler_has_personality = DD_FEZ_YIGENAXIU_personality
+                    ruler_age = 31
+                }
+                modifier = {
+                    monthly_DD_FEZ_shezheng_power = -0.025
+                }
+            }
+            range_modifier = {
+                trigger = {
+                    ruler_has_personality = DD_FEZ_YIGENAXIU_personality
+                    ruler_age = 32
+                }
+                modifier = {
+                    monthly_DD_FEZ_shezheng_power = -0.025
+                }
+            }
+            range_modifier = {
+                trigger = {
+                    ruler_has_personality = DD_FEZ_YIGENAXIU_personality
+                    ruler_age = 33
+                }
+                modifier = {
+                    monthly_DD_FEZ_shezheng_power = -0.025
+                }
+            }
+            range_modifier = {
+                trigger = {
+                    ruler_has_personality = DD_FEZ_YIGENAXIU_personality
+                    ruler_age = 34
+                }
+                modifier = {
+                    monthly_DD_FEZ_shezheng_power = -0.025
+                }
+            }
+            range_modifier = {
+                trigger = {
+                    ruler_has_personality = DD_FEZ_YIGENAXIU_personality
+                    ruler_age = 35
+                }
+                modifier = {
+                    monthly_DD_FEZ_shezheng_power = -0.025
+                }
+            }
+            range_modifier = {
+                trigger = {
+                    ruler_has_personality = DD_FEZ_YIGENAXIU_personality
+                    ruler_age = 36
+                }
+                modifier = {
+                    monthly_DD_FEZ_shezheng_power = -0.025
+                }
+            }
+            range_modifier = {
+                trigger = {
+                    ruler_has_personality = DD_FEZ_YIGENAXIU_personality
+                    ruler_age = 37
+                }
+                modifier = {
+                    monthly_DD_FEZ_shezheng_power = -0.025
+                }
+            }
+            range_modifier = {
+                trigger = {
+                    ruler_has_personality = DD_FEZ_YIGENAXIU_personality
+                    ruler_age = 38
+                }
+                modifier = {
+                    monthly_DD_FEZ_shezheng_power = -0.025
+                }
+            }
+            range_modifier = {
+                trigger = {
+                    ruler_has_personality = DD_FEZ_YIGENAXIU_personality
+                    ruler_age = 39
+                }
+                modifier = {
+                    monthly_DD_FEZ_shezheng_power = -0.025
+                }
+            }
+            range_modifier = {
+                trigger = {
+                    ruler_has_personality = DD_FEZ_YIGENAXIU_personality
+                    ruler_age = 40
+                }
+                modifier = {
+                    monthly_DD_FEZ_shezheng_power = -0.025
+                }
+            }
+           
+            on_max_reached = {}
+            on_min_reached = {}
+        }
+    }
+
+    interactions = {
+		DD_FEZ_shezheng_interaction_1 = {
+			icon = xizhilang_1
+			cooldown_years = 10
+			effect = {
+                if = {
+                    limit = {
+                        mission_completed = DD_FEZ_3_15
+                    }
+                    add_legitimacy_or_mil_power = {
+                        amount = 10
+                    }
+                }
+                else = {
+                    add_country_modifier = {
+                        name = DD_FEZ_shezheng_interaction_1_modifier
+                        duration = 3650
+                    }
+                    add_legitimacy_or_mil_power = {
+                        amount = 10
+                    }
+                    add_government_power = {
+                        mechanic_type = DD_FEZ_shezheng_ability
+                        power_type = DD_FEZ_shezheng_power
+                        value = -10
+                    }
+                }
+			}
+		}
+		DD_FEZ_shezheng_interaction_2 = {
+			icon = xizhilang_2
+			cooldown_years = 10
+			effect = {
+				if = {
+                    limit = {
+                        has_government_power = {
+							mechanic_type = DD_FEZ_shezheng_ability
+							power_type = DD_FEZ_shezheng_power
+							value = 50
+						}
+                    }
+                    custom_tooltip = DD_FEZ_shezheng_interaction_2_tt1yes
+                    add_government_power = {
+                        mechanic_type = DD_FEZ_shezheng_ability
+                        power_type = DD_FEZ_shezheng_power
+                        value = -10
+                    }
+                    add_country_modifier = {
+                        name = DD_FEZ_shezheng_interaction_2_2_buff
+                        duration = 3650
+                    }
+                    
+                    custom_tooltip = DD_FEZ_shezheng_interaction_2_tt2no
+                    tooltip = {
+                        add_government_power = {
+                            mechanic_type = DD_FEZ_shezheng_ability
+                            power_type = DD_FEZ_shezheng_power
+                            value = 10
+                        }
+                        add_country_modifier = {
+                            name = DD_FEZ_shezheng_interaction_2_1_buff
+                            duration = 3650
+                        }
+                    
+                    }
+                }
+                else_if = {
+                    limit = {
+                       NOT = {
+                            has_government_power = {
+							    mechanic_type = DD_FEZ_shezheng_ability
+							    power_type = DD_FEZ_shezheng_power
+							    value = 50
+						    }
+                       }
+                    }
+                    custom_tooltip = DD_FEZ_shezheng_interaction_2_tt1no
+                    tooltip = {
+                        add_government_power = {
+                            mechanic_type = DD_FEZ_shezheng_ability
+                            power_type = DD_FEZ_shezheng_power
+                            value = -10
+                        }
+                        add_country_modifier = {
+                            name = DD_FEZ_shezheng_interaction_2_2_buff
+                            duration = 3650
+                        }
+                        
+                    }
+                
+                    custom_tooltip = DD_FEZ_shezheng_interaction_2_tt2yes
+                    add_government_power = {
+                        mechanic_type = DD_FEZ_shezheng_ability
+                        power_type = DD_FEZ_shezheng_power
+                        value = 10
+                    }
+                    add_country_modifier = {
+                        name = DD_FEZ_shezheng_interaction_2_1_buff
+                        duration = 3650
+                    }
+                    
+                }
+			}
+		}
+		DD_FEZ_shezheng_interaction_3 = {
+			icon = xizhilang_3
+			cooldown_years = 10
+			effect = {
+               if = {
+                    limit = {
+                        mission_completed = DD_FEZ_3_15
+                    }
+                    add_adm_power = 50
+                    add_dip_power = 50
+                    add_mil_power = 50
+                }
+                else = {
+                    add_country_modifier = {
+                        name = DD_FEZ_shezheng_interaction_3_modifier
+                        duration = 3650
+                    }
+                    add_adm_power = 50
+                    add_dip_power = 50
+                    add_mil_power = 50
+                    add_government_power = {
+                        mechanic_type = DD_FEZ_shezheng_ability
+                        power_type = DD_FEZ_shezheng_power
+                        value = 10
+                    }
+                }
+			}
+		}
+	}
+}

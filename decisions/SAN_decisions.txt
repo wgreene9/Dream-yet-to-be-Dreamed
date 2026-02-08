@@ -1,0 +1,78 @@
+country_decisions = {
+  	SSL_restore_Thessalonica_kingdom = {  #重建萨罗尼卡王国 （十字军）
+	  	major = yes
+	 	potential = {
+			OR = {
+				primary_culture = BYZ_macadon
+				primary_culture = BYZ_sesali
+			}
+			religion = catholic
+			NOT = { has_country_flag = restored_LSK_flag }
+			government = monarchy
+			NOT = {
+				exists = LSK
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+			  province_id = 148	# Macedonia
+			}
+			NOT = { owned_by = ROOT }
+		  }
+		allow = {
+			OR = {
+				primary_culture = BYZ_macadon
+				primary_culture = BYZ_sesali
+			}
+			religion = catholic
+			owns_core_province = 148	# Macedonia
+			148 = {
+				is_state = yes
+			}
+			is_at_war = no
+			is_free_or_tributary_trigger = yes
+			is_nomad = no
+		}
+		effect = {
+			add_legitimacy_or_mil_power = {
+				amount = 10
+			}
+			add_prestige_or_monarch_power = {
+				amount = 25
+			}
+			148 = {
+			 	move_capital_effect = yes
+			}
+
+			if = {
+				limit = {
+					NOT = { primary_culture = BYZ_macadon }
+					NOT = { accepted_culture = BYZ_macadon }
+				}
+				add_accepted_culture = BYZ_macadon
+			}
+
+			if = {
+				limit = {
+					has_custom_ideas = no
+				}
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			DD_on_change_tag = {
+				tag = LSK
+			}
+			swap_non_generic_missions = yes
+
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+
+			set_government_rank = 2
+			set_country_flag = restored_LSK_flag
+		}
+		ai_will_do = {
+		  factor = 1
+		}
+ 	}
+}

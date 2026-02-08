@@ -1,0 +1,403 @@
+DD_VAL_government_stability_ability = { #瓦伦西亚政府稳定
+	alert_icon_gfx = GFX_alerticons_government_mechanics
+	alert_icon_index = 13
+
+	powers = {
+		DD_VAL_government_stability_power = { #瓦伦西亚稳定进度
+			gui = DD_VAL_stability_gui
+			show_before_interactions = yes
+			max = 100
+			min = -100
+			base_monthly_growth = -2
+			reset_on_new_ruler = no
+
+			scaled_modifier = {
+				modifier = {
+					stability_cost_modifier = -0.2
+					reform_progress_growth = 0.5
+					parliament_backing_chance = 0.5
+					advisor_cost = -0.5
+					all_power_cost = -0.05
+				}
+				start_value = 0
+				end_value = 100
+			}
+
+			reverse_scaled_modifier = {
+				modifier = {
+					stability_cost_modifier = 0.5
+					parliament_backing_chance = -1.0
+					legitimacy = -1
+					yearly_corruption = 0.1
+					all_power_cost = 0.1
+					advisor_cost = 0.5
+				}
+				start_value = -100
+				end_value = 0
+			}
+			range_modifier = {
+				start_value = -100
+				end_value = 100
+				trigger = {average_unrest = 0}
+				modifier = {monthly_DD_VAL_government_stability_power = -0.25}
+			}
+			range_modifier = {
+				start_value = -100
+				end_value = 100
+				trigger = {average_unrest = 2}
+				modifier = {monthly_DD_VAL_government_stability_power = -0.5}
+			}
+			range_modifier = {
+				start_value = -100
+				end_value = 100
+				trigger = {average_unrest = 5}
+				modifier = {monthly_DD_VAL_government_stability_power = -0.75}
+			}
+
+			range_modifier = {
+				trigger = {
+					has_adm_advisor = yes
+				}
+				modifier = {
+					monthly_DD_VAL_government_centralism_power = 0.1
+				}
+				start_value = -100
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = {
+					has_adm_advisor_2 = yes
+				}
+				modifier = {
+					monthly_DD_VAL_government_centralism_power = 0.1
+				}
+				start_value = -100
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = {
+					has_adm_advisor_3 = yes
+				}
+				modifier = {
+					monthly_DD_VAL_government_centralism_power = 0.1
+				}
+				start_value = -100
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = {
+					has_adm_advisor_4 = yes
+				}
+				modifier = {
+					monthly_DD_VAL_government_centralism_power = 0.1
+				}
+				start_value = -100
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = {
+					has_adm_advisor_5 = yes
+				}
+				modifier = {
+					monthly_DD_VAL_government_centralism_power = 0.1
+				}
+				start_value = -100
+				end_value = 100
+			}
+			on_min_reached = {
+				country_event = {
+					id = val_events.45
+				}
+			}
+		}
+	}
+
+}
+
+DD_VAL_government_centralism_ability = { #瓦伦西亚集权
+	alert_icon_gfx = GFX_alerticons_government_mechanics
+	alert_icon_index = 13
+
+	powers = {
+		DD_VAL_government_centralism_power = { #瓦伦西亚集权进度
+			gui = DD_VAL_centralism_gui
+			show_before_interactions = yes
+			max = 100
+			min = 0
+			base_monthly_growth = -0.5
+			reset_on_new_ruler = no
+			monarch_power = ADM
+			scaled_modifier = {
+				modifier = {
+					global_tax_modifier	= 0.2
+					global_manpower_modifier = 0.2
+					global_autonomy = -0.1
+					state_governing_cost = -0.1
+					all_estate_loyalty_equilibrium	= -0.05
+					all_estate_influence_modifier = -0.1
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = {
+					NOT = {
+						crown_land_share = 30
+					}
+				}
+				modifier = {
+					monthly_DD_VAL_government_centralism_power = -0.15
+				}
+			}
+			range_modifier = {
+				trigger = {
+					NOT = {
+						crown_land_share = 20
+					}
+				}
+				modifier = {
+					monthly_DD_VAL_government_centralism_power = -0.15
+				}
+			}
+			range_modifier = {
+				trigger = {
+					NOT = {
+						crown_land_share = 10
+					}
+				}
+				modifier = {
+					monthly_DD_VAL_government_centralism_power = -0.15
+				}
+			}
+			range_modifier = {
+				trigger = {crown_land_share = 30}
+				modifier = {monthly_DD_VAL_government_centralism_power = 0.15}
+			}
+			range_modifier = {
+				trigger = {crown_land_share = 50}
+				modifier = {monthly_DD_VAL_government_centralism_power = 0.15}
+			}
+			range_modifier = {
+				trigger = {crown_land_share = 70}
+				modifier = {monthly_DD_VAL_government_centralism_power = 0.15}
+			}
+			range_modifier = {
+				trigger = {crown_land_share = 70}
+				modifier = {monthly_DD_VAL_government_centralism_power = 0.15}
+			}
+			# range_modifier = {
+			# 	trigger = {adm = 2}
+			# 	modifier = {monthly_DD_VAL_government_centralism_power = 0.25}
+			# }
+			# range_modifier = {
+			# 	trigger = {adm = 4}
+			# 	modifier = {monthly_DD_VAL_government_centralism_power = 0.25}
+			# }
+			# range_modifier = {
+			# 	trigger = {adm = 6}
+			# 	modifier = {monthly_DD_VAL_government_centralism_power = 0.25}
+			# }
+			range_modifier = {
+				trigger = {
+					has_adm_advisor = yes
+				}
+				modifier = {
+					monthly_DD_VAL_government_centralism_power = 0.1
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = {
+					has_adm_advisor_2 = yes
+				}
+				modifier = {
+					monthly_DD_VAL_government_centralism_power = 0.1
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = {
+					has_adm_advisor_3 = yes
+				}
+				modifier = {
+					monthly_DD_VAL_government_centralism_power = 0.1
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = {
+					has_adm_advisor_4 = yes
+				}
+				modifier = {
+					monthly_DD_VAL_government_centralism_power = 0.1
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = {
+					has_adm_advisor_5 = yes
+				}
+				modifier = {
+					monthly_DD_VAL_government_centralism_power = 0.1
+				}
+				start_value = 0
+				end_value = 100
+			}
+		}
+	}
+
+	interactions = {
+		DD_VAL_government_centralism_interaction1 = {
+			icon = GFX_council_of_ten_adm_interaction_button
+			cost_type = DD_VAL_government_centralism_power
+			cost = 0
+			cooldown_years = 5
+			trigger = {
+				stability = 2
+			}
+			effect = {
+				country_event = {
+					id = val_events.15
+				}
+				add_government_power = {
+				    mechanic_type = DD_VAL_government_centralism_ability
+					power_type = DD_VAL_government_centralism_power
+				    value = 30
+				}
+			}
+		}
+		DD_VAL_government_centralism_interaction2 = {
+			icon = GFX_council_of_ten_dip_interaction_button
+			cost_type = DD_VAL_government_centralism_power
+			cost = 20
+			cooldown_years = 3
+			trigger = {
+				prestige = 0
+			}
+			effect = {
+				add_prestige = -10
+				add_government_power = {
+				    mechanic_type = DD_VAL_government_centralism_ability
+					power_type = DD_VAL_government_centralism_power
+				    value = -20
+				}
+				add_government_power = {
+				    mechanic_type = DD_VAL_government_stability_ability
+					power_type = DD_VAL_government_stability_power
+				    value = 5
+				}
+			}
+		}
+		DD_VAL_government_centralism_interaction3 = {
+			icon = GFX_council_of_ten_mil_interaction_button
+			cost_type = DD_VAL_government_centralism_power
+			cost = 90
+			cooldown_years = 0
+			trigger = {
+				has_government_power = {
+					mechanic_type = DD_VAL_government_centralism_ability
+					power_type = DD_VAL_government_centralism_power
+					value = 90
+				}
+				custom_trigger_tooltip = {
+					tooltip = DD_VAL_government_centralism_interaction3_trigger
+					NOT = {has_country_flag = VAL_grand_reform }
+				}
+			}
+			effect = {
+				set_country_flag = DD_VAL_debating_reform
+				start_debate = DD_VAL_reform_issue
+				custom_tooltip = DD_VAL_government_centralism_interaction3_tt
+				if = {
+					limit = {adm=3}
+					add_government_power = {
+					    mechanic_type = DD_VAL_government_centralism_ability
+						power_type = DD_VAL_government_centralism_power
+					    value = 5
+					}
+				}
+				if = {
+					limit = {adm=4}
+					add_government_power = {
+					    mechanic_type = DD_VAL_government_centralism_ability
+						power_type = DD_VAL_government_centralism_power
+					    value = 5
+					}
+				}
+				if = {
+					limit = {adm=5}
+					add_government_power = {
+					    mechanic_type = DD_VAL_government_centralism_ability
+						power_type = DD_VAL_government_centralism_power
+					    value = 5
+					}
+				}
+				if = {
+					limit = {adm=6}
+					add_government_power = {
+					    mechanic_type = DD_VAL_government_centralism_ability
+						power_type = DD_VAL_government_centralism_power
+					    value = 5
+					}
+				}
+				if = {
+					limit = {ruler_has_personality = reformist_personality}
+					add_government_power = {
+					    mechanic_type = DD_VAL_government_centralism_ability
+						power_type = DD_VAL_government_centralism_power
+					    value = 10
+					}
+				}
+				if = {
+					limit = {ruler_has_personality = lawgiver_personality}
+					add_government_power = {
+					    mechanic_type = DD_VAL_government_centralism_ability
+						power_type = DD_VAL_government_centralism_power
+					    value = 10
+					}
+				}
+			}
+		}
+	}
+}
+
+DD_VAL_valencia_cabinet_ability = {
+	alert_icon_gfx = GFX_alerticons_government_mechanics
+	alert_icon_index = 13
+
+	interactions = {
+		DD_VAL_valencia_cabinet_interaction1 = {
+			icon = GFX_table_of_ranks_adm_button
+			cooldown_years = 2
+			effect = {
+				country_event = {
+					id = val_events.100
+				}
+			}
+		}
+		DD_VAL_valencia_cabinet_interaction2 = {
+			icon = GFX_table_of_ranks_dip_button
+			cooldown_years = 2
+			effect = {
+				country_event = {
+					id = val_events.200
+				}
+			}
+
+		}
+		DD_VAL_valencia_cabinet_interaction3 = {
+			icon = GFX_table_of_ranks_mil_button
+			cooldown_years = 2
+			effect = {
+				country_event = {
+					id = val_events.300
+				}
+			}
+
+		}
+	}
+}

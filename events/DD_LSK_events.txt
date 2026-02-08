@@ -1,0 +1,1454 @@
+namespace = DD_LSK
+
+country_event = { #
+    id = DD_LSK.0
+    title = DD_LSK.0.t
+    desc = DD_LSK.0.dec
+    picture = LSK_on_start_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_LSK.0.a
+        add_country_modifier = {
+            name = LSK_modifier0
+            duration = -1
+        }
+        add_manpower = 2
+        add_estate_loyalty = {
+            estate = all
+            loyalty = 10
+        }
+
+        set_heir_flag = SSL_Dmitry_flag  #开局继承人flag判断
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_LSK.0.b }
+}
+
+country_event = { #十字军
+    id = DD_LSK.1
+    title = DD_LSK.1.t
+    desc = DD_LSK.1.dec
+    picture = LSK_crusade_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_LSK.1.a
+
+        add_yearly_manpower = 1
+        add_country_modifier = {
+            name = LSK_modifier20
+            duration = 7300
+        }
+        balkan_region = { add_permanent_claim = ROOT }
+        custom_tooltip = LSK_mission_3_5_effect_tooltip
+        set_country_flag = Convert_Lord_of_Latin_Empire_vassal_to_core_flag
+        custom_tooltip = LSK_mission_enhence_Lord_of_Latin_effect10
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_LSK.1.b }
+}
+
+country_event = {  #帝国新生
+    id = DD_LSK.2
+    title = DD_LSK.2.t
+    desc = DD_LSK.2.dec
+    picture = LSK_Constantinople_eventPicture
+    is_triggered_only = yes
+    major = yes
+    option = {
+        name = DD_LSK.2.a
+        151 = {
+            add_province_modifier = {
+                name = LSK_modifier11
+                duration = -1
+            }
+        }
+        add_prestige_or_monarch_power = { amount = 50 }
+        add_war_exhaustion = -10
+        add_country_modifier = {
+            name = LSK_modifier_87
+            duration = -1
+        }
+        #统一文化组
+        DD_change_primary_culture = {
+            culture = greek
+        }
+        custom_tooltip = DD_BYZ_nation_tt
+        hidden_effect = {
+            every_province = {
+                limit = {
+                    OR = {
+                        culture = BYZ_thrace
+                        culture = BYZ_macadon
+                        culture = BYZ_sesali
+                        culture = BYZ_yibilusi
+                        culture = BYZ_yagaiya
+                    }
+                }
+                change_culture = greek
+                change_original_culture = greek
+            }
+            every_country = {
+                limit = {
+                    OR = {
+                        culture = BYZ_thrace
+                        culture = BYZ_macadon
+                        culture = BYZ_sesali
+                        culture = BYZ_yibilusi
+                        culture = BYZ_yagaiya
+                    }
+                }
+                change_primary_culture = greek
+                set_ruler_culture = greek
+                set_heir_culture = greek
+                set_consort_culture = greek
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_LSK.2.b }
+}
+
+country_event = {  #海路保障
+    id = DD_LSK.3
+    title = DD_LSK.3.t
+    desc = DD_LSK.3.dec
+    picture = LSK_eventpicture2
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_LSK.3.a
+        add_yearly_sailors = 3
+        add_country_modifier = {
+            name = LSK_modifier21
+            duration = 7300
+        }
+        delta_area = { add_permanent_claim = ROOT }
+        cyrenaica_area = { add_permanent_claim = ROOT }
+        bahari_area = { add_permanent_claim = ROOT }
+        palestine_area = { add_permanent_claim = ROOT }
+
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_LSK.3.b }
+}
+
+country_event = {  #加冕典礼
+    id = DD_LSK.4
+    title = DD_LSK.4.t
+    desc = DD_LSK.4.dec
+    picture = LSK_eventpicture3
+    is_triggered_only = yes
+    major = yes
+    option = {
+        name = DD_LSK.4.a
+
+        151 = {
+			add_core = ROOT
+            move_capital_effect = yes
+        }
+        add_war_exhaustion = -10
+
+        set_country_flag = LSK_reform_LATIN_flag
+		swap_free_idea_group = yes
+		custom_tooltip = " "
+        add_government_reform = DD_LSK_Latin_Empire_reform
+        custom_tooltip = DD_LSK_Latin_Empire_reform_tooltip
+		custom_tooltip = " "
+		country_event = {
+			id = DD_LSK.101
+		}
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_LSK.4.b }
+}
+
+country_event = { #直面帝国
+    id = DD_LSK.5
+    title = DD_LSK.5.t
+    desc = DD_LSK.5.dec
+    picture = LSK_eventpicture4
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_LSK.5.a
+
+        south_german_region = { add_permanent_claim = ROOT }
+        north_german_region = { add_permanent_claim = ROOT }
+        poland_region = { add_permanent_claim = ROOT }
+		custom_tooltip = " "
+        #custom_tooltip = LSK_mission_enhence_Lord_of_Latin_effect4
+        custom_tooltip = LSK_mission_enhence_Lord_of_Latin_effect12
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_LSK.5.b }
+}
+
+country_event = {  #希腊火奖励
+    id = DD_LSK.6
+    title = DD_LSK.6.t
+    desc = DD_LSK.6.dec
+    picture = Greek_fire_picture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_LSK.6.a
+		remove_country_modifier = LSK_modifier_89
+        add_country_modifier = {
+            name = LSK_modifier_89_ex
+            duration = 9125
+        }
+
+        
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_LSK.6.b }
+}
+
+country_event = {  #第聂伯河的圣行
+    id = DD_LSK.7
+    title = DD_LSK.7.t
+    desc = DD_LSK.7.dec
+    picture = LSK_eventpicture6
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_LSK.7.a
+
+        add_country_modifier = {
+            name = LSK_modifier26
+            duration = 9125
+        }
+        russia_region = { add_permanent_claim = ROOT }
+        ural_region = { add_permanent_claim = ROOT }
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_LSK.7.b }
+}
+
+country_event = {
+    id = DD_LSK.8
+    title = DD_LSK.8.t
+    desc = DD_LSK.8.dec
+    picture = LSK_eventpicture7
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_LSK.8.a
+        add_country_modifier = {
+            name = LSK_modifier_97
+            duration = -1
+        }
+        add_splendor = 200
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_LSK.8.b }
+}
+
+country_event = {  #码头或是船厂
+	id = DD_LSK.9
+	title = DD_LSK.9.t
+	desc = DD_LSK.9.dec
+	picture = BUCCANEERS_eventPicture
+	is_triggered_only = yes
+	immediate = {
+	}
+
+	option = {
+		name = DD_LSK.9.a
+		147 = {
+			add_or_upgrade_dock_building = yes
+		}
+
+		ai_chance = {
+			factor = 10
+		}
+	}
+	option = {
+		name = DD_LSK.9.b
+		147 = {
+			add_or_upgrade_shipyard_building = yes
+		}
+
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+
+country_event = {  #神圣奉献
+	id = DD_LSK.10
+	title = DD_LSK.10.t
+	desc = DD_LSK.10.dec
+	picture = ORTHODOX_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LSK.10.a
+		add_stability_or_adm_power = yes
+		add_country_modifier = {
+			name = LSK_gov_max_modifier
+			duration = -1
+		}
+		ai_chance = {
+			factor = 1
+        }
+    }
+}
+
+country_event = { #篡位叛军
+	id = DD_LSK.11
+	title = DD_LSK.11.t
+	desc = DD_LSK.11.dec
+	picture = ANGRY_MOB_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_LSK.11.a
+		add_stability = -1
+		custom_tooltip = " "
+		capital_scope = {
+			spawn_rebels = {
+				type = pretender_rebels
+				size = 5
+			}
+		}
+		random_owned_province = {
+			limit = {
+				is_capital = no
+			}
+			spawn_rebels = {
+				type = pretender_rebels
+				size = 4
+			}
+		}
+		random_owned_province = {
+			limit = {
+				is_capital = no
+			}
+			spawn_rebels = {
+				type = pretender_rebels
+				size = 3
+			}
+		}
+		custom_tooltip = " "
+        add_government_power = {
+            mechanic_type = LSK_holy_dedication_power_mechanic
+            power_type = DD_LSK_holy_dedication_power
+            value = 25
+        }
+		ai_chance = {
+			factor = 1
+        }
+    }
+}
+
+country_event = { #12  控制君士坦丁堡
+
+    id = DD_LSK.12
+    title = DD_LSK.12.t
+    desc = DD_LSK.12.dec
+    picture = SAN_Constantinople_eventPicture
+    is_triggered_only = yes
+    major = yes
+    option = {
+        name = DD_LSK.12.a
+        add_stability_or_adm_power = yes
+        151 = {
+            add_province_modifier = {
+                name = "LSK_modifier4"
+                duration = -1
+            }
+        }
+        add_country_modifier = {
+            name = LSK_modifier13
+            duration = 7300
+        }
+        custom_tooltip = enable_potential_LTE_nominal_empire_dis_tooltip
+        custom_tooltip = LSK_mission_3_3_effect
+        hidden_effect = {
+            every_owned_province = {
+            limit = {
+                NOT = { religion = catholic }
+                culture_group = byzantine
+            }
+            add_province_modifier = {
+                name = "LSK_pro_modifier2a"
+                duration = -1
+            }
+            }
+            every_owned_province = {
+                limit = {
+                    religion = catholic
+                    culture_group = byzantine
+                }
+                add_province_modifier = {
+                    name = "LSK_pro_modifier2b"
+                    duration = -1
+                }
+            }
+		}
+        set_country_flag = Greek_province_add_buff_effect_flag
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+}
+
+
+country_event = {
+	id = DD_LSK.13
+	title = DD_LSK.13.t
+	desc = DD_LSK.13.dec
+	picture = {
+		picture = CONSTANTINOPLE_eventPicture
+		trigger = {
+			has_dlc = "King of Kings"
+		}
+	}
+	picture = {
+		picture = CITY_VIEW_eventPicture
+		trigger = {
+			not = { has_dlc = "King of Kings" }
+		}
+	}
+
+	is_triggered_only = yes
+
+	major = yes
+	goto = 123
+
+	immediate = {
+		hidden_effect = {
+			pick_best_provinces = {
+				3 = yes
+				scale = higher_development_than
+				global_trigger = "
+					country_or_non_sovereign_subject_holds = ROOT
+					OR = {
+						area = apulia_area
+						area = calabria_area
+						area = sicily_area
+						area = western_sicily_area
+					}
+					NOT = { province_id = 123 }
+					NOT = { province_id = 122 }
+				"
+				scope = every_province
+				event_target_name = "Byz_griko_target"
+			}
+		}
+	}
+
+	option = {
+		name = DD_LSK.13.a
+
+		ai_chance = {
+			factor = 1
+		}
+
+		123 = {
+			change_culture = griko
+			add_base_tax = 1
+			add_base_production = 1
+		}
+		122 = {
+			change_culture = griko
+			add_base_tax = 1
+			add_base_production = 1
+		}
+
+		event_target:Byz_griko_target_1 = {
+			change_culture = griko
+		}
+
+		event_target:Byz_griko_target_2 = {
+			change_culture = griko
+		}
+
+		event_target:Byz_griko_target_3 = {
+			change_culture = griko
+		}
+
+		add_years_of_trade_income = {
+			years = 1
+			custom_tooltip = BYZ_add_1_years_of_trade_income
+		}
+	}
+}
+
+
+country_event = { #麦加
+	id = DD_LSK.14
+	title = DD_LSK.14.t
+	desc = DD_LSK.14.dec
+	picture = BIG_ARABIAN_CITY_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_LSK.14.a
+        add_government_power = {
+            mechanic_type = LSK_holy_dedication_power_mechanic
+            power_type = DD_LSK_holy_dedication_power
+            value = 25
+        }
+        add_country_modifier = {
+            name = LSK_modifier_85a
+            duration = -1
+        }
+		385 = {
+			add_devastation = 50
+			destroy_great_project = {
+				type = kaaba
+			}
+            add_province_modifier = {
+                name = LSK_modifier_84a
+                duration = 18250
+            }
+		}
+        384 = {
+            add_province_modifier = {
+                name = LSK_modifier_84a
+                duration = 18250
+            }
+        }
+		custom_tooltip = " "
+		custom_tooltip = DD_AFR_30a_tt
+		hidden_effect = {
+			every_country = {
+				limit = {
+					religion_group = muslim
+				}
+				add_opinion = {
+					who = ROOT
+					modifier = opinion_modifier_destroy_kaaba
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_LSK.14.b
+        add_government_power = {
+            mechanic_type = LSK_holy_dedication_power_mechanic
+            power_type = DD_LSK_holy_dedication_power
+            value = 20
+        }
+        add_country_modifier = {
+            name = LSK_modifier_85b
+            duration = -1
+        }
+        385 = {
+            add_province_modifier = {
+                name = LSK_modifier_84b
+                duration = 18250
+            }
+		}
+        384 = {
+            add_province_modifier = {
+                name = LSK_modifier_84b
+                duration = 18250
+            }
+        }
+		custom_tooltip = DD_AFR_30b_tt
+		set_country_flag = allow_great_project_kaaba_flag
+	}
+    option = {
+		name = DD_LSK.14.c
+        add_government_power = {
+            mechanic_type = LSK_holy_dedication_power_mechanic
+            power_type = DD_LSK_holy_dedication_power
+            value = 15
+        }
+        add_country_modifier = {
+            name = LSK_modifier_85c
+            duration = -1
+        }
+        385 = {
+            add_province_modifier = {
+                name = LSK_modifier_84c
+                duration = 18250
+            }
+		}
+        384 = {
+            add_province_modifier = {
+                name = LSK_modifier_84c
+                duration = 18250
+            }
+        }
+		custom_tooltip = DD_AFR_30b_tt
+		set_country_flag = allow_great_project_kaaba_flag
+	}
+}
+
+country_event = {
+    id = DD_LSK.15
+    title = DD_LSK.15.t
+    desc = DD_LSK.15.dec
+    picture = SSL_LTE_eventPicture1
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_LSK.15.a
+
+        add_country_modifier = {
+            name = "LSK_modifier_92"
+            duration = -1
+        }
+        add_papal_influence = 50
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_LSK.1.b }
+}
+country_event = { #统领十字军
+    id = DD_LSK.16
+    title = DD_LSK.16.t
+    desc = DD_LSK.16.dec
+    picture = SSL_LTE_eventPicture2
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_LSK.16.a
+        add_government_power = {
+            mechanic_type = LSK_holy_dedication_power_mechanic
+            power_type = DD_LSK_holy_dedication_power
+            value = 25
+        }
+		custom_tooltip = " "
+        hidden_effect = {
+            unlock_government_reform = { government_reform = DD_LSK_crusader_nobility_reform }
+        }
+        set_country_flag = enhenced_Latin_Empire_authority_flag
+        add_country_modifier = {
+            name = "LSK_modifier_93"
+            duration = -1
+        }
+        if = {
+			limit = {
+				reform_level = 2
+			}
+			add_government_reform = DD_LSK_crusader_nobility_reform
+		}
+		else = {
+			custom_tooltip = LSK_mission_5_7_tooltip_effect
+			tooltip = {
+				add_government_reform = DD_LSK_crusader_nobility_reform
+			}
+		}
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_LSK.1.b }
+}
+
+country_event = {
+    id = DD_LSK.17
+    title = DD_LSK.17.t
+    desc = DD_LSK.17.dec
+    picture = SSL_LTE_eventPicture3
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_LSK.17.a
+        add_government_power = {
+            mechanic_type = LSK_holy_dedication_power_mechanic
+            power_type = DD_LSK_holy_dedication_power
+            value = 25
+        }
+        add_country_modifier = {
+            name = "LSK_modifier_94"
+            duration = -1
+        }
+
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_LSK.1.b }
+}
+country_event = { #意大利之冠
+    id = DD_LSK.97
+    title = DD_LSK.97.t
+    desc = DD_LSK.97.dec
+    picture = LSK_eventpicture5
+
+    is_triggered_only = yes
+    major = yes
+    option = {
+        name = DD_LSK.97.a
+        add_country_modifier = {
+            name = "LSK_modifier_95"
+            duration = -1
+        }
+        france_region = { add_permanent_claim = ROOT }
+        low_countries_region = { add_permanent_claim = ROOT }
+        iberia_region = { add_permanent_claim = ROOT }
+        british_isles_region = { add_permanent_claim = ROOT }
+        custom_tooltip = LSK_mission_enhence_Lord_of_Latin_effect7
+        custom_tooltip = LSK_mission_enhence_Lord_of_Latin_effect8
+        custom_tooltip = LSK_mission_enhence_Lord_of_Latin_effect9
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_LSK.0.b }
+}
+
+
+
+country_event = { #约柜
+    id = DD_LSK.98
+    title = DD_LSK.98.t
+    desc = DD_LSK.98.dec
+    picture = DEATH_OF_HEIR_eventPicture
+    is_triggered_only = yes
+    major = yes
+    option = {
+        name = DD_LSK.98.a
+        add_stability_or_adm_power = yes
+        add_country_modifier = {
+            name = LSK_modifier_98
+            duration = -1
+        }
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_LSK.0.b }
+}
+
+
+country_event = { #青春之泉
+    id = DD_LSK.99
+    title = DD_LSK.99.t
+    desc = DD_LSK.99.dec
+    picture = LSK_eventpicture1
+    is_triggered_only = yes
+    major = yes
+    option = {
+        name = DD_LSK.99.a
+        add_prestige_or_monarch_power = { amount = 25 }
+        add_country_modifier = {
+            name = LSK_modifier_99
+            duration = -1
+        }
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_LSK.0.b }
+}
+
+
+country_event = { #天国降临
+    id = DD_LSK.100
+    title = DD_LSK.100.t
+    desc = DD_LSK.100.dec
+    picture = LSK_eventpicture100
+    is_triggered_only = yes
+    major = yes
+    option = {
+        name = DD_LSK.100.a
+		custom_tooltip = DD_LSK.100.a_tt
+        override_country_name = Regnum_Caeleste_in_Terra
+        add_splendor = 200
+        add_country_modifier = {
+            name = LSK_modifier_100
+            duration = -1
+        }
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_LSK.0.b }
+}
+
+
+#——————————————————————————————# 君主相关事件 start
+
+country_event = { #41 黄昏下的誓约 (开局60天触发)
+    id = DD_LSK.41
+    title = DD_LSK.41.t
+    desc = DD_LSK.41.dec
+    picture = LSK_female_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_LSK.41.a
+		if = {
+			limit = {
+				has_ruler_flag = SSL_Dmitry_flag
+			}
+			change_ruler_stat = {
+				type = adm
+				amount = 1
+			}
+		}
+		else = {
+			change_heir_adm = 1
+		}
+    }
+	after = {
+		country_event = {
+			id = DD_LSK.42
+			days = 365
+		}
+	}
+}
+
+country_event = { #42 德米特里的诞生
+    id = DD_LSK.42
+    title = DD_LSK.42.t
+    desc = DD_LSK.42.dec
+    picture = NEW_HEIR_eventPicture
+    trigger = {
+		OR = {
+			has_heir_flag = SSL_Dmitry_flag
+			has_ruler_flag = SSL_Dmitry_flag
+		}
+    }
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_LSK.42.a
+        if = {
+			limit = {
+				has_ruler_flag = SSL_Dmitry_flag
+			}
+			change_ruler_stat = {
+				type = dip
+				amount = 1
+			}
+		}
+		else = {
+			change_heir_dip = 1
+		}
+    }
+	after = {
+		country_event = {
+			id = DD_LSK.43
+			days = 730
+		}
+	}
+}
+
+country_event = { #43 胜之不武
+    id = DD_LSK.43
+    title = DD_LSK.43.t
+    desc = DD_LSK.43.dec
+    picture = CORRUPTION_eventPicture
+    trigger = {
+		OR = {
+			has_heir_flag = SSL_Dmitry_flag
+			has_ruler_flag = SSL_Dmitry_flag
+		}
+    }
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_LSK.43.a
+        if = {
+			limit = {
+				has_ruler_flag = SSL_Dmitry_flag
+			}
+			change_ruler_stat = {
+				type = dip
+				amount = 1
+			}
+		}
+		else = {
+			change_heir_dip = 1
+		}
+    }
+}
+
+country_event = { #44 迟来的慰藉
+    id = DD_LSK.44
+    title = DD_LSK.44.t
+    desc = DD_LSK.44.dec
+    picture = SAN_event_picture1
+    trigger = {
+		has_mission = LSK_mission_1_1
+        148 = {
+            owned_by = ROOT #拥有塞萨洛尼基
+        }
+        OR = {
+			had_heir_flag = {
+				flag = SSL_Dmitry_flag  #开局继承人flag判断
+				days = 1095
+			}
+			had_ruler_flag = {
+				flag = SSL_Dmitry_flag  #开局继承人flag判断
+				days = 1095
+			}
+		}
+        has_consort_regency = no
+        has_regency = no
+    }
+    mean_time_to_happen = {
+		days = 1
+	}
+    fire_only_once = yes
+    option = {
+        name = DD_LSK.44.a
+        if = {
+			limit = {
+				has_ruler_flag = SSL_Dmitry_flag
+			}
+			change_ruler_stat = {
+				type = mil
+				amount = 1
+			}
+		}
+		else = {
+			change_heir_mil = 1
+		}
+    }
+}
+
+country_event = { #45 冠冕与使命（）
+    id = DD_LSK.45
+    title = DD_LSK.45.t
+    desc = DD_LSK.45.dec
+    picture = SAN_Constantinople_eventPicture
+    trigger = {
+		has_mission = LSK_mission_1_1
+        has_consort_regency = no
+        has_regency = no
+        151 = {
+            owned_by = ROOT #君士坦丁堡
+        }
+        has_country_flag = LSK_reform_LATIN_flag #已经宣称拉丁帝国
+        OR = {
+			had_heir_flag = {
+				flag = SSL_Dmitry_flag  #开局继承人flag判断
+				days = 1095
+			}
+			had_ruler_flag = {
+				flag = SSL_Dmitry_flag  #开局继承人flag判断
+				days = 1095
+			}
+		}
+    }
+    mean_time_to_happen = {
+		days = 1
+	}
+    fire_only_once = yes
+    option = {
+        name = DD_LSK.45.a
+
+		if = {
+			limit = {
+				has_ruler_flag = SSL_Dmitry_flag
+			}
+			change_ruler_stat = {
+				type = adm
+				amount = 1
+			}
+			change_ruler_stat = {
+				type = mil
+				amount = 1
+			}
+		}
+		else = {
+			change_heir_adm = 1
+        	change_heir_mil = 1
+		}
+    }
+}
+
+country_event = { #46 新王加冕 （德米特里即位时触发）
+    id = DD_LSK.46
+    title = DD_LSK.46.t
+    desc = DD_LSK.46.dec
+    picture = LSK_death_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_LSK.46.a
+
+        change_ruler_stat = {
+            type = adm
+            amount = 1
+        }
+        change_ruler_stat = {
+            type = dip
+            amount = 1
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+}
+
+country_event = { #最后之言
+    id = DD_LSK.47
+    title = DD_LSK.47.t
+    desc = DD_LSK.47.dec
+    picture = LSK_eventpicture0
+    trigger = {
+		has_country_flag = LSK_reform_LATIN_flag #已经宣称拉丁帝国
+        151 = {
+            owned_by = ROOT #君士坦丁堡
+        }
+        has_ruler_flag = SSL_Dmitry_flag  #开局继承人flag判断
+        ruler_age = 30
+    }
+    mean_time_to_happen = {
+		days = 1
+	}
+    fire_only_once = yes
+    option = {
+        name = DD_LSK.47.a
+        if = {
+            limit = {
+                ruler_has_personality = cruel_personality
+            }
+            remove_ruler_personality = cruel_personality
+        }
+        if = {
+            limit = {
+                NOT = { num_of_ruler_traits = { amount = 3 } }
+            }
+            add_ruler_personality = just_personality
+        }
+
+        change_ruler_stat = {
+            type = mil
+            amount = 1
+        }
+        change_ruler_stat = {
+            type = dip
+            amount = 1
+        }
+        hidden_effect = {
+            country_event =  {
+                id = DD_LSK.48
+                days = 30
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+}
+
+country_event = { #余温尚存
+    id = DD_LSK.48
+    title = DD_LSK.48.t
+    desc = DD_LSK.48.dec
+    picture = LSK_letter_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_LSK.48.a
+
+        if = {
+            limit = {
+                ruler_has_personality = malevolent_personality
+            }
+            remove_ruler_personality = malevolent_personality
+        }
+        if = {
+            limit = {
+                NOT = { num_of_ruler_traits = { amount = 3 } }
+            }
+            add_ruler_personality = benevolent_personality
+        }
+
+        add_estate_loyalty = {
+            estate = all
+            loyalty = 10
+        }
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+}
+
+#——————————————————————————————# 君主相关事件 end
+
+
+country_event = { #50 名义上的帝国 潜在危机提示
+#是色萨利/萨洛尼卡 发展度达到120，主流宗教占比低于100%且天主教省份比例低于80时触发
+    id = DD_LSK.50
+    title = DD_LSK.50.t
+    desc = DD_LSK.50.dec
+    picture = RELIGIOUS_WARS_eventPicture
+ 	trigger = {
+		OR = {
+			tag = SSL
+			was_tag = SSL
+		}
+        total_development = 120
+        NOT = {
+            religious_unity = 1
+        }
+        NOT = {
+            num_of_religion = {
+				religion = catholic
+				value = 0.5
+            }
+        }
+        151 = {
+			owned_by = ROOT #拥有君士坦丁堡
+		}
+        NOT = {
+            has_country_flag = enable_LTE_nominal_empire_dis_flag
+        }
+        mission_completed = LSK_mission_3_3 # 完成此任务后可能触发
+        NOT = {
+            mission_completed = LSK_mission_2_7
+        }
+	}
+    mean_time_to_happen = {
+		months = 1
+	}
+
+    option = {
+        name = DD_LSK.50.a
+
+        #启动灾难
+        set_country_flag = enable_LTE_nominal_empire_dis_flag
+        custom_tooltip = enable_LTE_nominal_empire_dis_tooltip
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+}
+
+
+
+province_event = { #51  转变宗教 宽容路线的效果
+    #随机满足条件的希腊 异教省份转变为天主教
+    id = DD_LSK.51
+    title = DD_LSK.51.t
+    desc = DD_LSK.51.dec
+    picture = FARMING_eventPicture
+ 	trigger = {
+		owner = {
+			has_country_modifier = LSK_modifier14_b_religion_cov
+		}
+		owner = {
+			culture_group = byzantine
+		}
+		has_province_modifier = LSK_pro_modifier2a_type2
+        NOT = {
+            religion = catholic
+        }
+	}
+	goto = ROOT
+
+    mean_time_to_happen = {
+		months = 240
+		modifier = {
+			factor = 0.75
+			owner = {
+				stability = 2
+			}
+		}
+		modifier = {
+			factor = 0.75
+			owner = {
+				papal_influence = 50
+			}
+		}
+        modifier = {
+			factor = 0.75
+			owner = {
+                has_government_power = {
+                    mechanic_type = LSK_holy_dedication_power_mechanic
+                    power_type = DD_LSK_holy_dedication_power
+                    value = 75
+                }
+			}
+		}
+	}
+
+    option = {
+        name = DD_LSK.51.a
+        change_religion = catholic
+        random_list = {
+			3 = {
+				add_base_tax = 1
+			}
+			3 = {
+				add_base_production = 1
+			}
+			3 = {
+				add_base_manpower = 1
+			}
+		}
+        hidden_effect = {
+            #替换省份buff
+            remove_province_modifier = LSK_pro_modifier2a_type2
+            add_province_modifier = {
+                name = LSK_pro_modifier2b
+                duration = -1
+            }
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+}
+
+
+
+country_event = {
+    id = DD_LSK.52
+    title = DD_LSK.52.t
+    desc = DD_LSK.52.dec
+    picture = BORDER_TENSION_eventPicture
+ 	trigger = {
+        has_country_modifier = LSK_modifier14_b_religion_cov
+        NOT = {
+            any_province = {
+                OR = {
+                    region = crimea_region
+                    region = balkan_region
+                    region = anatolia_region
+                }
+                culture_group = byzantine
+                NOT = { religion = catholic }
+            }
+        }
+	}
+	fire_only_once = yes
+    mean_time_to_happen = {
+		months = 1
+	}
+    option = {
+        name = DD_LSK.52.a
+        remove_country_modifier = LSK_modifier14_b_religion_cov
+        add_adm_power = 100
+        add_dip_power = 100
+        add_mil_power = 100
+
+        add_government_power = {
+            mechanic_type = LSK_holy_dedication_power_mechanic
+            power_type = DD_LSK_holy_dedication_power
+            value = 15
+        }
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+}
+
+
+
+country_event = {
+    id = DD_LSK.53
+    title = DD_LSK.53.t
+    desc = DD_LSK.53.dec
+    picture = BORDER_TENSION_eventPicture
+    fire_only_once = yes
+ 	trigger = {
+		OR = {
+            was_tag = SSL
+            tag = SSL
+        }
+        SSL_Monferrato_trigger = yes
+        2981 = {
+            country_or_non_sovereign_subject_holds = ROOT
+        }
+	}
+    mean_time_to_happen = {
+		days = 1
+	}
+    option = {
+        name = DD_LSK.53.a
+
+        2981 = {
+            add_permanent_province_modifier = {
+                name = LSK_modifier_54
+                duration = -1
+            }
+        }
+        add_country_modifier = {
+            name = LSK_modifier_58
+            duration = -1
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+}
+
+#改名拉丁帝国
+country_event = {
+    id = DD_LSK.101
+    title = DD_LSK.101.t
+    desc = DD_LSK.101.dec
+    picture = GOOD_WITH_MONARCH_eventPicture
+    fire_only_once = yes
+	is_triggered_only = yes
+    option = {
+        name = DD_LSK.101.a
+		override_country_name = LAE
+    }
+	option = {
+        name = DD_LSK.101.b
+		override_country_name = "LSK_LATIN"
+		hidden_effect = {
+			LAT = {
+				override_country_name = LAE
+			}
+		}
+    }
+	option = {
+        name = DD_LSK.101.c
+		override_country_name = BYZ
+    }
+	option = {
+        name = DD_LSK.101.d
+		restore_country_name = yes
+    }
+}
+
+country_event = { #十字军 测试用
+    id = DD_LSK.1000
+    title = DD_LSK.1000.t
+    desc = DD_LSK.1000.dec
+    picture = LSK_crusade_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_LSK.1000.a
+		every_province = {
+			limit = {
+				OR = {
+					region = balkan_region
+				}
+			}
+			add_core = ROOT
+			cede_province = ROOT
+			change_religion = ROOT
+            add_building = temple
+            add_base_tax = 3
+            add_base_production = 1
+		}
+        151 = {
+            add_building = temple
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+     option = {
+        name = DD_LSK.1000.b
+
+		every_province = {
+			limit = {
+				OR = {
+					region = balkan_region
+				}
+			}
+			add_core = ROOT
+			cede_province = ROOT
+		}
+        151 = {
+            add_building = temple
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+    option = {
+        name = DD_LSK.1000.c
+
+		every_province = {
+			limit = {
+				OR = {
+					region = anatolia_region
+					region = balkan_region
+                    region = carpathia_region
+                    region = italy_region
+                    region = crimea_region
+                    region = ruthenia_region
+                    region = russia_region
+                    region = ural_region
+                    region = horn_of_africa_region
+                    region = caucasia_region
+                    region = egypt_region
+                    region = persia_region
+                    region = mashriq_region
+                    region = arabia_region
+
+				}
+			}
+			add_core = ROOT
+			cede_province = ROOT
+			change_religion = ROOT
+		}
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_LSK.1.b }
+}

@@ -1,0 +1,49 @@
+#1
+NYDD_LOM_shaking_reform = {
+	icon = "FRA_1"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_LOM_shaking_reform
+	}
+	modifiers = {
+		min_autonomy = 25
+		can_not_declare_war = yes
+		capped_by_forcelimit = yes
+		stability_cost_modifier = 0.25
+	}
+	has_term_election = no
+	election_on_death = yes
+
+	custom_attributes = {
+		can_not_lottery_reform = yes
+		can_not_nepotism_reform = yes
+	}
+	fixed_rank = 2
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+NYDD_LOM_reformed_gov_reform = {
+	icon = "FRA_1"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_LOM_reformed_gov_reform
+	}
+	modifiers = {
+		min_autonomy = 10
+		global_trade_goods_size_modifier = 0.1
+		candidate_random_bonus = 2
+	}
+	has_term_election = yes
+	duration = 6
+	custom_attributes = {
+		can_not_lottery_reform = yes
+		can_not_nepotism_reform = yes
+		diff_pai_get_bouns = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}

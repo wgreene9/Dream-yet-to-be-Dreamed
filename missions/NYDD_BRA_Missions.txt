@@ -1,0 +1,3892 @@
+NYDD_BRA_mission_1 = {
+	slot = 1
+	generic = no
+	potential = {
+		OR = {
+			tag = BRA
+			AND = {
+				tag = GR1
+				was_tag = BRA
+			}
+		}
+		NOT = {
+			map_setup = map_setup_random
+		}
+		is_subject = no
+	}
+	has_country_shield = yes
+
+	NYDD_BRA_poland_rebel = {
+		icon = mission_plc_dominate_european_markets
+		position = 2
+		required_missions = {
+			NYDD_BRA_unite
+		}
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DD_BRA_poland_rebel_ttt
+				has_country_flag = DD_BRA_poland_rebel
+			}
+			NOT = {
+				num_of_rebel_armies = 1
+			}
+			NOT = {
+				num_of_rebel_controlled_provinces = 1
+			}
+		}
+		provinces_to_highlight = {
+			controlled_by = REB
+			owned_by = ROOT
+		}
+		effect = {
+			wielkopolska_area = {
+				limit = {
+					owned_by = ROOT
+				}
+				add_province_modifier = {
+					name = NYDD_BRA_poland_rebel_modifier
+					duration = 9125
+				}
+			}
+			central_poland_area = {
+				limit = {
+					owned_by = ROOT
+				}
+				add_province_modifier = {
+					name = NYDD_BRA_poland_rebel_modifier
+					duration = 9125
+				}
+			}
+			custom_tooltip = NYDD_BRA_poland_rebel_tt
+			hidden_effect = {
+				wielkopolska_area = {
+					limit = {
+						owned_by = ROOT
+						religion = ROOT
+					}
+					add_nationalism = -10
+				}
+				central_poland_area = {
+					limit = {
+						owned_by = ROOT
+						religion = ROOT
+					}
+					add_nationalism = -10
+				}
+			}
+			poland_region = {
+				add_permanent_claim = ROOT
+			}
+			if = {
+				limit = {
+					exists = POL
+					POL = {
+						is_subject = no
+					}
+				}
+				add_casus_belli = {
+					type = cb_vassalize_mission
+					target = POL
+					months = 240
+				}
+			}
+		}
+	}
+	NYDD_BRA_end_poland = {
+		icon = polish_diplomacy
+		position = 3
+		required_missions = {
+			NYDD_BRA_poland_rebel
+		}
+		trigger = {
+			OR = {
+				NOT = {
+					exists = POL
+				}
+				overlord_of = POL
+			}
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+				OR = {
+					area = mazovia_area
+					area = kuyavia_area
+					area = central_poland_area
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = mazovia_area
+				area = kuyavia_area
+				area = central_poland_area
+			}
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					overlord_of = POL
+				}
+				custom_tooltip = NYDD_BRA_end_poland_ttyes
+				create_subject = {
+					subject_type = integrated_personal_union
+					subject = POL
+				}
+				custom_tooltip = " "
+				TT_NYDD_complete_by_else_tt_no = yes
+				tooltip = {
+					country_event = {
+						id = DD_BRA.46
+					}
+				}
+			}
+			else = {
+				custom_tooltip = NYDD_BRA_end_poland_ttno
+				tooltip = {
+					create_subject = {
+						subject_type = integrated_personal_union
+						subject = POL
+					}
+				}
+				custom_tooltip = " "
+				TT_NYDD_complete_by_else_tt_yes = yes
+				country_event = {
+					id = DD_BRA.46
+				}
+			}
+		}
+	}
+	NYDD_BRA_lit = {
+		icon = mission_king_of_eastern_europe
+		position = 5
+		required_missions = {
+			NYDD_BRA_end_poland
+			NYDD_BRA_prussia
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 18
+				OR = {
+					area = samogitia_area
+					area = lithuania_area
+					area = podlasie_area
+					area = livonia_area
+					area = curonia_area
+					area = estonia_ingria_area
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = samogitia_area
+				area = lithuania_area
+				area = podlasie_area
+				area = livonia_area
+				area = curonia_area
+				area = estonia_ingria_area
+			}
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_BRA.81
+			}
+		}
+	}
+	NYDD_BRA_eastern_settle = {
+		icon = mission_settlers_north_america
+		position = 6
+		required_missions = {
+			NYDD_BRA_lit
+			NYDD_BRA_baltic
+		}
+		trigger = {
+			has_adm_advisor_2 = yes
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 30
+				NOT = {
+					unrest = 0
+				}
+				NOT = {
+					nationalism = 5
+				}
+				# 波兰
+				# owner = {
+				# 	culture_group = germanic
+				# }
+				OR = {
+					region = baltic_region
+					area = podlasie_area
+					area = mazovia_area
+					area = kuyavia_area
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				region = baltic_region
+				area = samogitia_area
+				area = lithuania_area
+				area = podlasie_area
+				area = mazovia_area
+				area = kuyavia_area
+			}
+			OR = {
+				unrest = 0
+				nationalism = 5
+				# NOT = {
+				# 	owner = {
+				# 		culture_group = germanic
+				# 	}
+				# }
+				NOT = {
+					country_or_subject_holds = ROOT
+				}
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_BRA.21
+			}
+			custom_tooltip = " "
+			ruthenia_region = {
+				add_permanent_claim = ROOT
+			}
+			russia_region = {
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+	NYDD_BRA_eastern_land = {
+		icon = mission_lit_harness_steppes
+		position = 8
+		required_missions = {
+			NYDD_BRA_eastern_settle
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 30
+				culture_group = germanic
+				num_of_times_improved = 1
+				OR = {
+					region = poland_region
+					region = baltic_region
+					region = ruthenia_region
+				}
+				OR = {
+					culture = prussian
+					culture = east_germanic
+					culture = russland_germanic
+					culture = baltic_german
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				region = poland_region
+				region = baltic_region
+				region = ruthenia_region
+			}
+			OR = {
+				culture = prussian
+				culture = east_germanic
+				culture = russland_germanic
+				culture = baltic_german
+			}
+			OR = {
+				NOT = {
+					country_or_subject_holds = ROOT
+				}
+				NOT = {
+					num_of_times_improved = 1
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = NYDD_BRA_eastern_land_tt
+			TT_NYDD_owns_province_get_tt = yes
+			tooltip = {
+				add_prosperity = 50
+				add_province_modifier = {
+					name = NYDD_BRA_eastern_land_modifier
+					duration = -1
+				}
+			}
+			custom_tooltip = NYDD_BRA_eastern_land_tt2
+			hidden_effect = {
+				every_province = {
+					limit = {
+						country_or_subject_holds = ROOT
+						OR = {
+							region = poland_region
+							region = baltic_region
+							region = ruthenia_region
+						}
+						OR = {
+							culture = prussian
+							culture = east_germanic
+							culture = russland_germanic
+							culture = baltic_german
+						}
+						num_of_buildings_in_province = 1
+					}
+					add_prosperity = 50
+					add_province_modifier = {
+						name = NYDD_BRA_eastern_land_modifier
+						duration = -1
+					}
+				}
+			}
+		}
+	}
+}
+NYDD_BRA_mission_2 = {
+	slot = 2
+	generic = no
+	potential = {
+		OR = {
+			tag = BRA
+			AND = {
+				tag = GR1
+				was_tag = BRA
+			}
+		}
+		NOT = {
+			map_setup = map_setup_random
+		}
+		is_subject = no
+	}
+	has_country_shield = yes
+
+	NYDD_BRA_danzig = {
+		icon = mission_diplomatic_relation
+		position = 3
+		required_missions = {
+			NYDD_BRA_army
+		}
+		trigger = {
+			OR = {
+				owns_or_non_sovereign_subject_of = 43
+				DNZ = {
+					is_subject = no
+					is_at_war = no
+					has_opinion = {
+						who = ROOT
+						value = 150
+					}
+					NOT = {
+						num_of_cities = 10
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 43
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					DNZ = {
+						is_at_war = no
+						has_opinion = {
+							who = ROOT
+							value = 150
+						}
+					}
+				}
+				TT_NYDD_complete_by_dip_tt_yes = yes
+				DNZ = {
+					country_event = {
+						id = DD_BRA.3
+					}
+				}
+			}
+			else = {
+				TT_NYDD_complete_by_dip_tt_no = yes
+				tooltip = {
+					DNZ = {
+						country_event = {
+							id = DD_BRA.3
+						}
+					}
+				}
+			}
+			custom_tooltip = " "
+			if = {
+				limit = {
+					owns_or_non_sovereign_subject_of = 43
+				}
+				TT_NYDD_complete_by_conquer_tt_yes = yes
+				43 = {
+					add_core = ROOT
+					add_base_manpower = 1
+					add_base_production = 1
+					add_base_tax = 1
+				}
+			}
+			else = {
+				TT_NYDD_complete_by_conquer_tt_no = yes
+				tooltip = {
+					43 = {
+						add_core = ROOT
+						add_base_manpower = 1
+						add_base_production = 1
+						add_base_tax = 1
+					}
+				}
+			}
+		}
+	}
+	NYDD_BRA_prussia = {
+		icon = develop_konigsberg
+		position = 4
+		required_missions = {
+			NYDD_BRA_danzig
+		}
+		trigger = {
+			east_prussia_area = {
+				type = all
+				country_or_subject_holds = ROOT
+			}
+			west_prussia_area = {
+				type = all
+				country_or_subject_holds = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = east_prussia_area
+				area = west_prussia_area
+			}
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			baltic_region = {
+				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
+			east_prussia_area = {
+				limit = {
+					NOT = {
+						culture_group = germanic
+					}
+					country_or_subject_holds = ROOT
+				}
+				add_permanent_province_modifier = {
+					name = DD_german_settle_modifier_small
+					duration = -1
+				}
+				hidden_effect = {
+					province_event = {
+						id = DD_BRA.23
+						days = 365
+						random = 365
+					}
+				}
+			}
+			west_prussia_area = {
+				limit = {
+					NOT = {
+						culture_group = germanic
+					}
+					country_or_subject_holds = ROOT
+				}
+				add_permanent_province_modifier = {
+					name = DD_german_settle_modifier_small
+					duration = -1
+				}
+				hidden_effect = {
+					province_event = {
+						id = DD_BRA.23
+						days = 365
+						random = 365
+					}
+				}
+			}
+			custom_tooltip = DD_german_settle_tt_what_is_it
+			if = {
+				limit = {
+					overlord_of = DNZ
+					NOT = {
+						exists = PRU
+					}
+				}
+				custom_tooltip = NYDD_BRA_prussia_ttyes1
+				country_event = {
+					id = DD_BRA.89
+				}
+
+			}
+			else = {
+				custom_tooltip = NYDD_BRA_prussia_ttno1
+				tooltip = {
+					country_event = {
+						id = DD_BRA.89
+					}
+				}
+			}
+			hidden_effect = {
+				country_event = {
+					id = DD_BRA.37
+					days = 365
+					random = 730
+				}
+			}
+		}
+	}
+	NYDD_BRA_baltic = {
+		icon = mission_conquer_baltic_region
+		position = 5
+		required_missions = {
+			NYDD_BRA_prussia
+		}
+		trigger = {
+			OR = {
+				owns_or_non_sovereign_subject_of = 38
+				RIG = {
+					is_at_war = no
+					is_subject = no
+					has_opinion = {
+						who = ROOT
+						value = 125
+					}
+					NOT = {
+						num_of_cities = 4
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 38
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					RIG = {
+						is_subject = no
+						has_opinion = {
+							who = ROOT
+							value = 125
+						}
+					}
+				}
+				TT_NYDD_complete_by_dip_tt_yes = yes
+				country_event = {
+					id = DD_BRA.88
+				}
+				custom_tooltip = " "
+				TT_NYDD_complete_by_conquer_tt_no = yes
+				tooltip = {
+					38 = {
+						add_core = ROOT
+						add_province_modifier = {
+							name = NYDD_BRA_baltic_modifier
+							duration = -1
+						}
+					}
+				}
+			}
+			else = {
+				TT_NYDD_complete_by_dip_tt_no = yes
+				tooltip = {
+					country_event = {
+						id = DD_BRA.88
+					}
+				}
+				custom_tooltip = " "
+				TT_NYDD_complete_by_conquer_tt_yes = yes
+				38 = {
+					add_core = ROOT
+					add_province_modifier = {
+						name = NYDD_BRA_baltic_modifier
+						duration = -1
+					}
+				}
+			}
+
+		}
+	}
+	NYDD_BRA_lorrine = {
+		icon = integrate_lorraine
+		position = 7
+		required_missions = {
+			NYDD_BRA_rhine
+		}
+		trigger = {
+			BAD = {
+				OR = {
+					exists = no
+					is_subject_of = ROOT
+					AND = {
+						is_subject = no
+						has_opinion = {
+							who = ROOT
+							value = 0
+						}
+					}
+				}
+			}
+			upper_rhineland_area = {
+				type = all
+				DD_BRA_trigger = yes
+			}
+			alsace_area = {
+				type = all
+				DD_BRA_trigger = yes
+			}
+			palatinate_area = {
+				type = all
+				DD_BRA_trigger = yes
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = upper_rhineland_area
+				area = alsace_area
+				area = palatinate_area
+			}
+			NOT = {
+				DD_BRA_trigger = yes
+			}
+		}
+		effect = {
+			DD_BRA_set_german_fed_subject = {
+				tag = BAD
+				scope = "
+				OR = {
+					area = upper_rhineland_area
+					area = alsace_area
+					area = palatinate_area
+				}
+				DD_BRA_trigger = yes
+				"
+			}
+		}
+	}
+	NYDD_BRA_swiss = {
+		icon = reorganize_the_confederacy
+		position = 8
+		required_missions = {
+			NYDD_BRA_lorrine
+		}
+		trigger = {
+			SWI = {
+				OR = {
+					exists = no
+					is_subject_of = ROOT
+					AND = {
+						is_subject = no
+						has_opinion = {
+							who = ROOT
+							value = 0
+						}
+					}
+				}
+			}
+			switzerland_area = {
+				type = all
+				DD_BRA_trigger = yes
+			}
+			romandie_area = {
+				type = all
+				DD_BRA_trigger = yes
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = switzerland_area
+				area = romandie_area
+			}
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			DD_BRA_set_german_fed_subject = {
+				tag = SWI
+				scope = "
+				OR = {
+					area = switzerland_area
+					area = romandie_area
+				}
+				DD_BRA_trigger = yes
+				"
+			}
+
+		}
+	}
+}
+NYDD_BRA_mission_3 = {
+	slot = 3
+	generic = no
+	potential = {
+		OR = {
+			tag = BRA
+			AND = {
+				tag = GR1
+				was_tag = BRA
+			}
+		}
+		NOT = {
+			map_setup = map_setup_random
+		}
+		is_subject = no
+	}
+	has_country_shield = yes
+
+	NYDD_BRA_unite = {
+		icon = renovate_berlin
+		position = 1
+		required_missions = {
+
+		}
+		trigger = {
+			OR = {
+				all_subject_country = {
+					has_opinion = {
+						who = ROOT
+						value = 50
+					}
+				}
+				calc_true_if = {
+					amount = 4
+					desc = NYDD_BRA_unite_ttt
+					all_subject_country = {
+						has_opinion = {
+							who = ROOT
+							value = 75
+						}
+					}
+				}
+				hidden_trigger = {
+					ai = yes
+					is_year = 1446
+				}
+			}
+		}
+		provinces_to_highlight = {
+			owner = {
+				is_subject_of = ROOT
+				NOT = {
+					has_opinion = {
+						who = ROOT
+						value = 75
+					}
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = NYDD_BRA_unite_tt
+			add_country_modifier = {
+				name = NYDD_BRA_unite_modifier
+				duration = 7300
+			}
+			define_advisor = {
+				type = diplomat
+				skill = 2
+				cost_multiplier = 0.5
+			}
+
+		}
+	}
+	NYDD_BRA_army = {
+		icon = army_reforms
+		position = 2
+		required_missions = {
+			NYDD_BRA_unite
+		}
+		trigger = {
+			OR = {
+				army_size = 30
+				army_size_percentage = 0.75
+			}
+			num_of_generals = 2
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = NYDD_BRA_army_modifier
+				duration = 9125
+			}
+			east_prussia_area = {
+				add_permanent_claim = ROOT
+			}
+			west_prussia_area = {
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+	NYDD_BRA_what_will_be_will_be = {
+		icon = king_of_poland
+		position = 4
+		required_missions = {
+			NYDD_BRA_army
+		}
+		trigger = {
+			if = {
+				limit = {
+					hre_size = 1
+				}
+				custom_trigger_tooltip = {
+					tooltip = NYDD_BRA_what_will_be_will_be_ttt
+					OR = {
+						has_global_flag = DD_german_war_start_flag
+						has_global_flag = DD_german_war_end_flag
+					}
+				}
+			}
+			else = {
+				has_dismantle_hre = yes
+			}
+		}
+		provinces_to_highlight = {
+			owner = {
+				is_emperor = yes
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					hre_size = 1
+				}
+				country_event = {
+					id = DD_BRA.32
+				}
+			}
+			else = {
+				DD_change_ruler_3_stat = {
+					amount = 1
+				}
+			}
+		}
+	}
+	NYDD_BRA_rhine = {
+		icon = rhineland_conquest
+		position = 6
+		required_missions = {
+			NYDD_BRA_untie_road
+		}
+		trigger = {
+			RHL = {
+				OR = {
+					exists = no
+					alliance_with = ROOT
+					is_subject_of = ROOT
+				}
+			}
+			lower_rhineland_area = {
+				type = all
+				DD_BRA_trigger = yes
+			}
+			north_rhine_area = {
+				type = all
+				DD_BRA_trigger = yes
+			}
+			hesse_area = {
+				type = all
+				DD_BRA_trigger = yes
+			}
+
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = lower_rhineland_area
+				area = north_rhine_area
+				area = hesse_area
+			}
+			NOT = {
+				DD_BRA_trigger = yes
+			}
+		}
+		effect = {
+			DD_BRA_set_german_fed_subject = {
+				tag = RHL
+				scope = "
+				OR = {
+					area = lower_rhineland_area
+					area = north_rhine_area
+					area = hesse_area
+				}
+				DD_BRA_trigger = yes
+				"
+			}
+		}
+	}
+	NYDD_BRA_swabia = {
+		icon = westphalian_conquest
+		position = 7
+		required_missions = {
+			NYDD_BRA_rhine
+		}
+		trigger = {
+			WUR = {
+				OR = {
+					exists = no
+					alliance_with = ROOT
+					is_subject_of = ROOT
+				}
+			}
+			lower_swabia_area = {
+				type = all
+				DD_BRA_trigger = yes
+			}
+			upper_swabia_area = {
+				type = all
+				DD_BRA_trigger = yes
+			}
+			# upper_rhineland_area = {
+			# 	type = all
+			# 	DD_BRA_trigger = yes
+			# }
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = lower_swabia_area
+				area = upper_swabia_area
+				#area = upper_rhineland_area
+			}
+			NOT = {
+				DD_BRA_trigger = yes
+			}
+		}
+		effect = {
+			DD_BRA_set_german_fed_subject = {
+				tag = WUR
+				scope = "
+				OR = {
+					area = lower_swabia_area
+					area = upper_swabia_area
+				}
+				DD_BRA_trigger = yes
+				"
+			}
+		}
+	}
+	NYDD_BRA_german = {
+		icon = glory_to_von_habsburg
+		position = 9
+		required_missions = {
+			NYDD_BRA_swiss
+			NYDD_BRA_dream
+		}
+		trigger = {
+			north_german_region = {
+				type = all
+				OR = {
+					province_id = 13
+					country_or_subject_holds = ROOT
+				}
+			}
+			south_german_region = {
+				type = all
+				OR = {
+					area = carinthia_area
+					country_or_subject_holds = ROOT
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				region = north_german_region
+				region = south_german_region
+			}
+			NOT = {
+				area = carinthia_area
+			}
+			NOT = {
+				province_id = 13
+			}
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_BRA.36
+			}
+		}
+	}
+}
+NYDD_BRA_mission_4 = {
+	slot = 4
+	generic = no
+	potential = {
+		OR = {
+			tag = BRA
+			AND = {
+				tag = GR1
+				was_tag = BRA
+			}
+		}
+		NOT = {
+			map_setup = map_setup_random
+		}
+		is_subject = no
+	}
+	has_country_shield = yes
+
+	NYDD_BRA_triff = {
+		icon = reform_the_state
+		position = 3
+		required_missions = {
+			NYDD_BRA_union
+		}
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_BRA_triff_ttt
+				has_global_flag = DD_north_fed_reform_1_2
+			}
+		}
+		effect = {
+			custom_tooltip = NYDD_BRA_triff_tt
+			hidden_effect = {
+				1 = {
+					change_variable = {
+						north_fed_unity = 10
+					}
+				}
+			}
+			custom_tooltip = GER_enable_the_customs_union_estate_privilege
+			set_country_flag = estate_burghers_GER_customs_union
+			#解锁汉萨同盟舰队
+			custom_tooltip = " "
+			custom_tooltip = GER_unlock_the_hanseatic_doctrine
+			set_country_flag = GER_unlock_the_hanseatic_doctrine_flag
+		}
+	}
+	NYDD_BRA_untie_road = {
+		icon = mission_conquer_prussia #the_balance_of_power
+		position = 5
+		required_missions = {
+			#NYDD_BRA_what_will_be_will_be
+
+		}
+		trigger = {
+			OR = {
+				mission_completed = NYDD_BRA_what_will_be_will_be
+				mission_completed = NYDD_BRA_north_fed
+			}
+			OR = {
+				army_size = 50
+				army_size_percentage = 0.75
+				manpower_percentage = 0.5
+				custom_trigger_tooltip = {
+					tooltip = NYDD_BRA_untie_road_ttt
+					has_country_flag = DD_german_war_win_flag
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_country_flag = DD_german_war_win_flag
+					}
+					hre_size = 1
+				}
+				add_country_modifier = {
+					name = NYDD_BRA_untie_road_modifier
+					duration = 9125
+				}
+				custom_tooltip = NYDD_BRA_untie_road_tt
+			}
+			else = {
+				add_country_modifier = {
+					name = NYDD_BRA_untie_road_modifier
+					duration = 18250
+				}
+			}
+			north_german_region = {
+				add_permanent_claim = ROOT
+			}
+			south_german_region = {
+				add_permanent_claim = ROOT
+			}
+			silesia_area = {
+				add_permanent_claim = ROOT
+			}
+			lusatia_area = {
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+	NYDD_BRA_south = {
+		icon = conquer_franconia
+		position = 6
+		required_missions = {
+			NYDD_BRA_untie_road
+		}
+		trigger = {
+			FKN = {
+				OR = {
+					exists = no
+					is_subject_of = ROOT
+					AND = {
+						is_subject = no
+						has_opinion = {
+							who = ROOT
+							value = 0
+						}
+					}
+				}
+			}
+			franconia_area = {
+				type = all
+				DD_BRA_trigger = yes
+			}
+			upper_franconia_area = {
+				type = all
+				DD_BRA_trigger = yes
+			}
+
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = franconia_area
+				area = upper_franconia_area
+			}
+			NOT = {
+				DD_BRA_trigger = yes
+			}
+		}
+		effect = {
+			DD_BRA_set_german_fed_subject = {
+				tag = FKN
+				scope = "
+				OR = {
+					area = franconia_area
+					area = upper_franconia_area
+				}
+				DD_BRA_trigger = yes
+				"
+			}
+		}
+	}
+	NYDD_BRA_south2 = {
+		icon = duchy_of_bavaria
+		position = 7
+		required_missions = {
+			NYDD_BRA_south
+		}
+		trigger = {
+			BAV = {
+				OR = {
+					exists = no
+					is_subject_of = ROOT
+					AND = {
+						is_subject = no
+						has_opinion = {
+							who = ROOT
+							value = 0
+						}
+					}
+				}
+			}
+			east_bavaria_area = {
+				type = all
+				DD_BRA_trigger = yes
+			}
+			lower_bavaria_area = {
+				type = all
+				DD_BRA_trigger = yes
+			}
+			upper_bavaria_area = {
+				type = all
+				DD_BRA_trigger = yes
+			}
+
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = east_bavaria_area
+				area = lower_bavaria_area
+				area = upper_bavaria_area
+			}
+			NOT = {
+				DD_BRA_trigger = yes
+			}
+		}
+		effect = {
+			DD_BRA_set_german_fed_subject = {
+				tag = BAV
+				scope = "
+				OR = {
+					area = east_bavaria_area
+					area = lower_bavaria_area
+					area = upper_bavaria_area
+				}
+				DD_BRA_trigger = yes
+				"
+			}
+		}
+	}
+	NYDD_BRA_dream = {
+		icon = claim_the_borderlands
+		position = 8
+		required_missions = {
+			NYDD_BRA_swabia
+			NYDD_BRA_south2
+			NYDD_BRA_austria
+		}
+		trigger = {
+			south_german_region = {
+				type = all
+				OR = {
+					area = carinthia_area
+					DD_BRA_trigger = yes
+				}
+			}
+		}
+		provinces_to_highlight = {
+			region = south_german_region
+			NOT = {
+				area = carinthia_area
+			}
+			NOT = {
+				DD_BRA_trigger = yes
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_BRA.35
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						has_country_flag = DD_BRA_40a
+					}
+					country_event = {
+						id = DD_BRA.41
+						days = 365
+					}
+				}
+			}
+		}
+	}
+}
+NYDD_BRA_mission_5 = {
+	slot = 5
+	generic = no
+	potential = {
+		OR = {
+			tag = BRA
+			AND = {
+				tag = GR1
+				was_tag = BRA
+			}
+		}
+		NOT = {
+			map_setup = map_setup_random
+		}
+		is_subject = no
+	}
+	has_country_shield = yes
+
+	NYDD_BRA_union = {
+		icon = ansbach_succession
+		position = 2
+		required_missions = {
+			NYDD_BRA_unite
+		}
+		trigger = {
+			diplomat = 2
+			custom_trigger_tooltip = {
+				tooltip = NYDD_BRA_union_ttt
+				1 = {
+					check_variable = {
+						north_fed_unity = 50
+					}
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = NYDD_BRA_union_tt
+			set_country_flag = DD_free_north_fed_reform_flag
+			add_country_modifier = {
+				name = NYDD_BRA_union_modifier
+				duration = 9125
+			}
+		}
+	}
+	NYDD_BRA_mil_union = {
+		icon = electorate_of_brandenburg
+		position = 3
+		required_missions = {
+			NYDD_BRA_union
+		}
+		trigger = {
+			has_mil_advisor_2 = yes
+			custom_trigger_tooltip = {
+				tooltip = NYDD_BRA_mil_union_ttt
+				has_global_flag = DD_north_fed_reform_3_1
+				has_global_flag = DD_north_fed_reform_3_2
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_BRA_mil_union_modifier2
+				duration = 9125
+			}
+			custom_tooltip = NYDD_BRA_mil_union_tt
+			#custom_tooltip = NYDD_BRA_mil_union_tt2
+		}
+	}
+	NYDD_BRA_north_fed = {
+		icon = ger_kaiserreich
+		position = 4
+		required_missions = {
+			NYDD_BRA_mil_union
+			NYDD_BRA_triff
+		}
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_BRA_north_fed_ttt1
+				NOT = {
+					has_global_flag = DD_north_fed_dismatle_flag
+				}
+				tag = event_target:north_fed_leader
+			}
+			custom_trigger_tooltip = {
+				tooltip = NYDD_BRA_north_fed_ttt2
+				has_global_flag = DD_north_fed_reform_1_2
+				has_global_flag = DD_north_fed_reform_2_2
+				has_global_flag = DD_north_fed_reform_3_2
+			}
+			all_subject_country = {
+				NOT = {
+					liberty_desire = 10
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = NYDD_BRA_north_fed_tt
+			hidden_effect = {
+				every_subject_country = {
+					limit = {
+						is_subject_of_type = DD_german_fed_subject
+					}
+					every_ally = {
+						limit = {
+							is_subject = no
+						}
+						break_alliance = PREV
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_german_war_win_flag
+					NOT = {
+						hre_size = 1
+					}
+				}
+				custom_tooltip = NYDD_BRA_north_fed_ttyes1
+				DD_change_ruler_3_stat = {
+					amount = 1
+				}
+				every_subject_country = {
+					limit = {
+						is_subject_of_type = DD_german_fed_subject
+						capital_scope = {
+							region = north_german_region
+						}
+						NOT = {
+							tag = BOH
+						}
+						NOT = {
+							tag = RHL
+						}
+					}
+					ROOT = {
+						inherit = PREV
+					}
+				}
+				custom_tooltip = " "
+				TT_NYDD_complete_by_else_tt_no = yes
+				tooltip = {
+					disable_annexation_penalty = yes
+					add_country_modifier = {
+						name = NYDD_BRA_north_fed_modifier
+						duration = -1
+						desc = until_we_form_german
+					}
+					country_event = {
+						id = DD_BRA.31
+					}
+				}
+			}
+			else = {
+				custom_tooltip = NYDD_BRA_north_fed_ttno1
+				tooltip = {
+					DD_change_ruler_3_stat = {
+						amount = 1
+					}
+					every_subject_country = {
+						limit = {
+							is_subject_of_type = DD_german_fed_subject
+							capital_scope = {
+								region = north_german_region
+							}
+							NOT = {
+								tag = BOH
+							}
+							NOT = {
+								tag = RHL
+							}
+						}
+						ROOT = {
+							inherit = PREV
+						}
+					}
+				}
+				custom_tooltip = " "
+				TT_NYDD_complete_by_else_tt_yes = yes
+				disable_annexation_penalty = yes
+				add_country_modifier = {
+					name = NYDD_BRA_north_fed_modifier
+					duration = -1
+					desc = until_we_form_german
+				}
+				country_event = {
+					id = DD_BRA.31
+				}
+			}
+
+		}
+	}
+	NYDD_BRA_bohemia = {
+		icon = bohemian_commonwealth
+		position = 6
+		required_missions = {
+			NYDD_BRA_untie_road
+		}
+		trigger = {
+			BOH = {
+				OR = {
+					exists = no
+					is_subject_of = ROOT
+					AND = {
+						is_subject = no
+						has_opinion = {
+							who = ROOT
+							value = 0
+						}
+					}
+				}
+			}
+			bohemia_area = {
+				type = all
+				DD_BRA_trigger = yes
+			}
+			erzgebirge_area = {
+				type = all
+				DD_BRA_trigger = yes
+			}
+			moravia_area = {
+				type = all
+				DD_BRA_trigger = yes
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = bohemia_area
+				area = erzgebirge_area
+				area = moravia_area
+			}
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			DD_BRA_set_german_fed_subject = {
+				tag = BOH
+				scope = "
+				OR = {
+					area = bohemia_area
+					area = erzgebirge_area
+					area = moravia_area
+				}
+				DD_BRA_trigger = yes
+				"
+			}
+		}
+	}
+	NYDD_BRA_austria = {
+		icon = humiliate_austria
+		position = 7
+		required_missions = {
+			NYDD_BRA_bohemia
+		}
+		trigger = {
+			HAB = {
+				OR = {
+					exists = no
+					is_subject_of = ROOT
+					AND = {
+						is_subject = no
+						has_opinion = {
+							who = ROOT
+							value = 0
+						}
+					}
+				}
+			}
+			austria_proper_area = {
+				type = all
+				DD_BRA_trigger = yes
+			}
+			inner_austria_area = {
+				type = all
+				DD_BRA_trigger = yes
+			}
+			tirol_area = {
+				type = all
+				DD_BRA_trigger = yes
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = austria_proper_area
+				area = inner_austria_area
+				area = tirol_area
+			}
+			NOT = {
+				DD_BRA_trigger = yes
+			}
+		}
+		effect = {
+			DD_BRA_set_german_fed_subject = {
+				tag = HAB
+				scope = "
+				OR = {
+					area = austria_proper_area
+					area = inner_austria_area
+					area = tirol_area
+				}
+				DD_BRA_trigger = yes
+				"
+			}
+		}
+	}
+	NYDD_BRA_integrate_czeck = {
+		icon = bohemian_crystal
+		position = 9
+		required_missions = {
+			NYDD_BRA_austria
+		}
+		trigger = {
+			owns_all_provinces = {
+				culture = sorbian
+			}
+			owns_all_provinces = {
+				culture = czech
+			}
+			owns_all_provinces = {
+				culture = moravia_WS
+			}
+			lusatia_area = {
+				type = all
+				owned_by = ROOT
+				NOT = {
+					nationalism = 1
+				}
+				NOT = {
+					unrest = 0
+				}
+			}
+			bohemia_area = {
+				type = all
+				owned_by = ROOT
+				NOT = {
+					nationalism = 1
+				}
+				NOT = {
+					unrest = 0
+				}
+			}
+			erzgebirge_area = {
+				type = all
+				owned_by = ROOT
+				NOT = {
+					nationalism = 1
+				}
+				NOT = {
+					unrest = 0
+				}
+			}
+			moravia_area = {
+				type = all
+				owned_by = ROOT
+				NOT = {
+					nationalism = 1
+				}
+				NOT = {
+					unrest = 0
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = bohemia_area
+				area = erzgebirge_area
+				area = moravia_area
+				area = lusatia_area
+				culture = czech
+				culture = moravia_WS
+				culture = sorbian
+			}
+			OR = {
+				NOT = {
+					owned_by = ROOT
+				}
+				nationalism = 1
+				unrest = 0
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_BRA.73
+			}
+			custom_tooltip = " "
+			custom_tooltip = NYDD_BRA_integrate_czeck_tt
+		}
+	}
+}
+NYDD_BRA_mission_3_lock = {
+	slot = 3
+	generic = no
+	potential = {
+		OR = {
+			tag = BRA
+		}
+		NOT = {
+			map_setup = map_setup_random
+		}
+		is_subject = no
+	}
+	has_country_shield = yes
+
+	NYDD_BRA_destiny = {
+		icon = mission_unknown_mission
+		position = 10
+		required_missions = {
+			NYDD_BRA_german
+		}
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_BRA_destiny_ttt
+				always = no
+			}
+		}
+		provinces_to_highlight = {
+			continent = europe
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			custom_tooltip = NYDD_BRA_destiny_tt
+
+		}
+	}
+}
+
+NYDD_BRA_mission2_1 = {
+	slot = 1
+	generic = no
+	potential = {
+		OR = {
+			AND = {
+				tag = GR1
+				was_tag = BRA
+			}
+		}
+		has_country_flag = DD_BRA_mission2_flag
+		NOT = {
+			map_setup = map_setup_random
+		}
+		is_subject = no
+	}
+	has_country_shield = yes
+
+	NYDD_BRA_keep_eastern = {
+		icon = mission_develop_kiev
+		position = 10
+		required_missions = {
+			NYDD_BRA_eastern_land
+			NYDD_BRA_german
+		}
+		trigger = {
+			UKR = {
+				OR = {
+					exists = no
+					is_subject_of = ROOT
+				}
+			}
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 30
+				region = ruthenia_region
+			}
+		}
+		provinces_to_highlight = {
+			region = ruthenia_region
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_BRA.80
+			}
+			custom_tooltip = " "
+			custom_tooltip = NYDD_BRA_keep_eastern_tt
+			hidden_effect = {
+				every_province = {
+					limit = {
+						has_province_modifier = NYDD_BRA_eastern_land_modifier
+					}
+					remove_province_modifier = NYDD_BRA_eastern_land_modifier
+					add_province_modifier = {
+						name = NYDD_BRA_eastern_land_modifier2
+						duration = -1
+					}
+				}
+				every_province = {
+					limit = {
+						country_or_subject_holds = ROOT
+						OR = {
+							culture = prussian
+							culture = east_germanic
+							culture = russland_germanic
+							culture = baltic_german
+						}
+					}
+					add_province_modifier = {
+						name = NYDD_BRA_eastern_land_modifier2
+						duration = -1
+					}
+				}
+			}
+		}
+	}
+	NYDD_BRA_end_darkness = {
+		icon = mission_serfdom
+		position = 12
+		required_missions = {
+			NYDD_BRA_keep_eastern
+		}
+		trigger = {
+			RUS = {
+				OR = {
+					exists = no
+					is_subject_of = ROOT
+				}
+			}
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 30
+				region = russia_region
+			}
+		}
+		provinces_to_highlight = {
+			region = russia_region
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_BRA.64
+			}
+			custom_tooltip = " "
+			custom_tooltip = NYDD_BRA_end_darkness_tt
+			hidden_effect = {
+				every_province = {
+					limit = {
+						has_province_modifier = NYDD_BRA_eastern_land_modifier2
+					}
+					remove_province_modifier = NYDD_BRA_eastern_land_modifier2
+					add_province_modifier = {
+						name = NYDD_BRA_eastern_land_modifier3
+						duration = -1
+					}
+				}
+				every_province = {
+					limit = {
+						country_or_subject_holds = ROOT
+						OR = {
+							culture = prussian
+							culture = east_germanic
+							culture = russland_germanic
+							culture = baltic_german
+						}
+					}
+					add_province_modifier = {
+						name = NYDD_BRA_eastern_land_modifier3
+						duration = -1
+					}
+				}
+			}
+		}
+	}
+	NYDD_BRA_france = {
+		icon = the_hundred_years_war
+		position = 13
+		required_missions = {
+
+		}
+		trigger = {
+			183 = {
+				OR = {
+					country_or_subject_holds = ROOT
+					owner = {
+						culture_group = french
+						ROOT = {
+							war_score_against = {
+								who = PREV
+								value = 90
+							}
+						}
+					}
+				}
+			}
+
+		}
+		provinces_to_highlight = {
+			province_id = 183
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_BRA.43
+			}
+			custom_tooltip = " "
+			british_isles_region = {
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+	NYDD_BRA_france2 = {
+		icon = versailles_palace
+		position = 14
+		required_missions = {
+			NYDD_BRA_france
+		}
+		trigger = {
+			FR2 = {
+				OR = {
+					exists = no
+					is_subject_of = ROOT
+				}
+			}
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 20
+				OR = {
+					area = brittany_area
+					area = normandy_area
+					area = ile_de_france_area
+					area = picardy_area
+					area = champagne_area
+					area = lorraine_area
+					area = loire_area
+					area = orleans_area
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = brittany_area
+				area = normandy_area
+				area = ile_de_france_area
+				area = picardy_area
+				area = champagne_area
+				area = lorraine_area
+				area = loire_area
+				area = orleans_area
+			}
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_BRA.44
+			}
+			custom_tooltip = " "
+			custom_tooltip = NYDD_BRA_france2_tt
+			set_country_flag = DD_GER_allow_integrate_frankish_germanic
+		}
+	}
+	NYDD_BRA_england = {
+		icon = english_alliance
+		position = 15
+		required_missions = {
+			NYDD_BRA_france2
+		}
+		trigger = {
+			GBR = {
+				OR = {
+					exists = no
+					is_subject_of = ROOT
+				}
+			}
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 20
+				region = british_isles_region
+			}
+		}
+		provinces_to_highlight = {
+			region = british_isles_region
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_BRA.56
+			}
+			custom_tooltip = " "
+			custom_tooltip = NYDD_BRA_england_tt
+			set_country_flag = DD_GER_allow_integrate_west_saxons
+		}
+	}
+	JHC_GER_urbanization = {
+		icon = promote_urbanization
+		required_missions = { }
+		position = 16
+		provinces_to_highlight = {
+			OR = {
+				region = north_german_region
+				region = south_german_region
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { development = 30 }
+			}
+		}
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 10
+				OR = {
+					region = north_german_region
+					region = south_german_region
+				}
+				development = 30
+			}
+			custom_trigger_tooltip = {
+				tooltip = ITA_developed_provinces_at_least_50_times
+				check_variable = {
+					which = num_of_times_developed
+					value = 50
+				}
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					has_estate = estate_burghers
+				}
+				add_estate_loyalty_modifier = {
+					estate = estate_burghers
+					desc = EST_VAL_GER_URBAN
+					loyalty = 15
+					duration = -1
+				}
+
+				custom_tooltip = " "
+			}
+			else = {
+				add_mercantilism = 5
+
+				custom_tooltip = " "
+			}
+
+			if = {
+				limit = {
+					has_dlc = "Domination"
+				}
+				custom_tooltip = ITA_upgrade_city_expansion_privileges
+				set_country_flag = ITA_upgrade_city_expansion_privileges_flag
+			}
+			else = {
+				add_stability_or_adm_power = yes
+			}
+
+			custom_tooltip = " "
+
+			custom_tooltip = GER_3_most_developed_provinces
+			tooltip = {
+				add_permanent_province_modifier = {
+					name = GER_major_city
+					duration = -1
+				}
+			}
+
+			hidden_effect = {
+				country_event = { id = flavor_ger.3 } #hidden, executing the effect without error
+			}
+			DD_GER_inside_modifier_effect = yes
+		}
+	}
+	GER_german_industry = {
+		icon = saxon_manufacturing
+		required_missions = { JHC_GER_urbanization }
+		position = 17
+		provinces_to_highlight = {
+			owned_by = ROOT
+			NOT = { has_manufactory_trigger = yes }
+		}
+		trigger = {
+			num_of_owned_provinces_with = {
+				has_manufactory_trigger = yes
+				value = 30
+			}
+		}
+		effect = {
+			change_government_reform_progress = 100
+
+			custom_tooltip = " "
+
+			add_country_modifier = {
+				name = GER_rapid_industrialization
+				duration = 10950
+			}
+
+		}
+	}
+	JHC_GER_rhineland = {
+		icon = industrialized_rhineland
+		required_missions = { GER_german_industry }
+		position = 18
+		provinces_to_highlight = {
+			OR = {
+				area = north_rhine_area
+				area = lower_rhineland_area
+				area = palatinate_area
+			}
+			OR = {
+				NOT = {
+					owned_by = ROOT
+				}
+				has_manufactory_trigger = no
+			}
+		}
+		trigger = {
+			development_in_provinces = {
+				OR = {
+					area = north_rhine_area
+					area = lower_rhineland_area
+					area = palatinate_area
+				}
+				has_manufactory_trigger = yes
+				value = 200
+			}
+			1878 = { owned_by = ROOT }
+		}
+		effect = {
+			if = {
+				limit = {
+					has_dlc = "Rule Britannia"
+				}
+				1878 = {
+					custom_tooltip = GER_early_coal
+					set_province_flag = GER_specific_coal
+				}
+			}
+			else = {
+				1878 = {
+					add_province_triggered_modifier = GER_early_coal_mining
+				}
+				custom_tooltip = GER_early_coal_mining_reqs
+			}
+
+			custom_tooltip = " "
+
+			add_country_modifier = {
+				name = GER_industrialization_rhineland
+				duration = -1
+			}
+			country_event = {
+				id = DD_BRA.71
+			}
+		}
+	}
+	GER_kiel_canal = {
+		icon = construct_the_kiel_canal
+		required_missions = { NYDD_BRA_develop_economy }
+		position = 19
+		provinces_to_highlight = {
+			province_id = 1775
+		}
+		trigger = {
+			1775 = {
+				owned_by = ROOT
+				province_trade_power = 50
+				has_great_project = {
+					type = kiel_canal
+					tier = 2
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = GER_kiel_canal_will_now_give_better_traders_and_merchants
+
+			custom_tooltip = " "
+
+			custom_tooltip = GER_upgrade_traders
+			set_country_flag = GER_upgrade_traders_flag
+
+			custom_tooltip = " "
+
+			1775 = {
+				add_base_tax = 2
+				add_base_production = 2
+				add_base_manpower = 1
+			}
+			4141 = {
+				add_base_tax = 2
+				add_base_production = 2
+				add_base_manpower = 1
+			}
+		}
+	}
+	JHC_GER_protected_markets = {
+		icon = defend_the_city
+		required_missions = { GER_kiel_canal }
+		position = 20
+		provinces_to_highlight = {
+			OR = {
+				AND = {
+					OR = {
+						province_id = 61
+						province_id = 45
+						province_id = 134
+						province_id = 1876
+					}
+					NOT = {
+						trade_share = {
+							country = ROOT
+							share = 75
+						}
+					}
+				}
+			}
+		}
+		trigger = {
+			61 = {
+				trade_share = {
+					country = ROOT
+					share = 75
+				}
+			}
+			45 = {
+				trade_share = {
+					country = ROOT
+					share = 75
+				}
+			}
+			134 = {
+				trade_share = {
+					country = ROOT
+					share = 75
+				}
+			}
+			1876 = {
+				trade_share = {
+					country = ROOT
+					share = 75
+				}
+			}
+		}
+		effect = {
+			set_country_flag = GER_protected_markets_flag
+			if = {
+				limit = {
+					has_dlc = "Mare Nostrum"
+				}
+				add_country_modifier = {
+					name = "protected_markets_modifier"
+					duration = -1
+				}
+			}
+			else = {
+				add_mercantilism = 10
+
+				custom_tooltip = " "
+			}
+
+			add_country_modifier = {
+				name = GER_a_turn_inwards
+				duration = 7300
+			}
+
+			custom_tooltip = GER_a_turn_towards_mercantilism_privilege
+			set_country_flag = GER_a_turn_towards_mercantilism_privilege_flag
+			custom_tooltip = " "
+			DD_GER_inside_modifier_effect = yes
+		}
+	}
+
+}
+NYDD_BRA_mission2_2 = {
+	slot = 2
+	generic = no
+	potential = {
+		OR = {
+			AND = {
+				tag = GR1
+				was_tag = BRA
+			}
+		}
+		has_country_flag = DD_BRA_mission2_flag
+		NOT = {
+			map_setup = map_setup_random
+		}
+		is_subject = no
+	}
+	has_country_shield = yes
+
+	NYDD_BRA_low_countries = {
+		icon = mission_rb_control_the_hansa
+		position = 10
+		required_missions = {
+			NYDD_BRA_german
+		}
+		trigger = {
+			NED = {
+				OR = {
+					exists = no
+					is_subject_of = ROOT
+				}
+			}
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 20
+				region = low_countries_region
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				region = low_countries_region
+				owned_by = NED
+			}
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_BRA.66
+			}
+			custom_tooltip = " "
+			# custom_tooltip = NYDD_BRA_low_countries_tt
+			# set_country_flag = DD_GER_allow_integrate_netherland_germanic
+		}
+	}
+	NYDD_BRA_fed_law = {
+		icon = the_emden_company
+		position = 11
+		required_missions = {
+			NYDD_BRA_low_countries
+			NYDD_BRA_heal_pain
+		}
+		trigger = {
+			has_adm_advisor_3 = yes
+			NOT = {
+				average_autonomy_above_min = 10
+			}
+		}
+		provinces_to_highlight = {
+			owned_by = ROOT
+			local_autonomy_above_min = 10
+		}
+		effect = {
+			custom_tooltip = NYDD_BRA_fed_law_tt
+
+			hidden_effect = {
+				1 = {
+					change_variable = {
+						which = north_fed_unity
+						value = 10
+					}
+				}
+				clr_country_flag = DD_GER_need_adm_reform_flag
+				every_owned_province = {
+					remove_province_modifier = DD_BRA_automany_modifier
+					remove_province_modifier = DD_BRA_automany_modifier_integrate
+				}
+			}
+		}
+	}
+	NYDD_BRA_south_france = {
+		icon = mission_invade_occitania
+		position = 14
+		required_missions = {
+			NYDD_BRA_france
+		}
+		trigger = {
+			FR2 = {
+				OR = {
+					exists = NO
+					is_subject_of = ROOT
+				}
+			}
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 20
+				OR = {
+					area = savoy_dauphine_area
+					area = massif_central_area
+					area = west_burgundy_area
+					area = languedoc_area
+					area = bourgogne_area
+					area = pyrenees_area
+					area = guyenne_area
+					area = poitou_area
+					area = provence_area
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = savoy_dauphine_area
+				area = massif_central_area
+				area = west_burgundy_area
+				area = languedoc_area
+				area = bourgogne_area
+				area = pyrenees_area
+				area = guyenne_area
+				area = poitou_area
+				area = provence_area
+			}
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_BRA.45
+			}
+			custom_tooltip = " "
+			iberia_region = {
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+	NYDD_BRA_road = {
+		icon = promote_urbanization
+		position = 17
+		required_missions = {
+
+		}
+		trigger = {
+			north_german_region = {
+				type = all
+				country_or_subject_holds = ROOT
+				num_of_times_improved = 1
+			}
+			south_german_region = {
+				type = all
+				country_or_subject_holds = ROOT
+				num_of_times_improved = 1
+			}
+			if = {
+				limit = {
+					has_parliament = yes
+				}
+				has_active_debate = no
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				region = north_german_region
+				region = south_german_region
+			}
+			OR = {
+				NOT = {
+					country_or_subject_holds = ROOT
+				}
+				NOT = {
+					num_of_times_improved = 1
+				}
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_BRA.74
+			}
+		}
+	}
+	GER_silesia = {
+		icon = mission_rb_build_furnaces
+		required_missions = { GER_german_industry }
+		position = 18
+		provinces_to_highlight = {
+			area = silesia_area
+			OR = {
+				NOT = {
+					owned_by = ROOT
+				}
+				has_manufactory_trigger = no
+			}
+		}
+		trigger = {
+			development_in_provinces = {
+				area = silesia_area
+				has_manufactory_trigger = yes
+				value = 100
+			}
+			263 = { owned_by = ROOT }
+		}
+		effect = {
+			if = {
+				limit = {
+					has_dlc = "Rule Britannia"
+				}
+				263 = {
+					custom_tooltip = GER_early_coal
+					set_province_flag = GER_specific_coal
+				}
+			}
+			else = {
+				263 = {
+					add_province_triggered_modifier = GER_early_coal_mining
+				}
+				custom_tooltip = GER_early_coal_mining_reqs
+			}
+
+			custom_tooltip = " "
+			silesia_area = {
+				limit = {
+					owned_by = ROOT
+				}
+				add_province_modifier = {
+					name = DD_GER_silesia_modifier
+					duration = -1
+				}
+			}
+			add_country_modifier = {
+				name = GER_industrialization_silesia
+				duration = -1
+			}
+		}
+	}
+	NYDD_BRA_control_noble = {
+		icon = empower_the_junkers
+		position = 19
+		required_missions = {
+			NYDD_BRA_develop_economy
+		}
+		trigger = {
+			if = {
+				limit = {
+					has_estate = estate_nobles
+				}
+				estate_loyalty = {
+					estate = estate_nobles
+					loyalty = 60
+				}
+				NOT = {
+					num_of_estate_privileges = {
+						estate = estate_nobles
+						value = 4
+					}
+				}
+			}
+			OR = {
+				crown_land_share = 70
+				absolutism = 50
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_BRA.76
+			}
+			custom_tooltip = " "
+			if = {
+				limit = {
+					has_estate = estate_nobles
+				}
+				add_estate_loyalty_modifier = {
+					estate = estate_nobles
+					desc = EST_VAL_GERMAN_JUNKERS
+					loyalty = 15
+					duration = -1
+				}
+
+				custom_tooltip = " "
+
+				add_country_modifier = {
+					name = GER_privilege_slot
+					duration = -1
+				}
+			}
+			else = {
+				add_adm_power = 100
+				custom_tooltip = " "
+			}
+
+			if = {
+				limit = {
+					has_estate = estate_nobles
+				}
+				custom_tooltip = GER_upgrade_primacy_of_the_nobility
+				set_country_flag = GER_upgrade_primacy_of_the_nobility_flag
+
+				custom_tooltip = " "
+
+				custom_tooltip = GER_give_5_mil_power_for_every_5_loyalty_at_75
+				hidden_effect = {
+					if = {
+						limit = {
+							estate_loyalty = {
+								estate = estate_nobles
+								loyalty = 75
+							}
+						}
+						add_mil_power = 75
+					}
+					else_if = {
+						limit = {
+							estate_loyalty = {
+								estate = estate_nobles
+								loyalty = 70
+							}
+						}
+						add_mil_power = 70
+					}
+					else_if = {
+						limit = {
+							estate_loyalty = {
+								estate = estate_nobles
+								loyalty = 65
+							}
+						}
+						add_mil_power = 65
+					}
+					else_if = {
+						limit = {
+							estate_loyalty = {
+								estate = estate_nobles
+								loyalty = 60
+							}
+						}
+						add_mil_power = 60
+					}
+					else_if = {
+						limit = {
+							estate_loyalty = {
+								estate = estate_nobles
+								loyalty = 55
+							}
+						}
+						add_mil_power = 55
+					}
+					else_if = {
+						limit = {
+							estate_loyalty = {
+								estate = estate_nobles
+								loyalty = 50
+							}
+						}
+						add_mil_power = 50
+					}
+					else_if = {
+						limit = {
+							estate_loyalty = {
+								estate = estate_nobles
+								loyalty = 45
+							}
+						}
+						add_mil_power = 45
+					}
+					else_if = {
+						limit = {
+							estate_loyalty = {
+								estate = estate_nobles
+								loyalty = 40
+							}
+						}
+						add_mil_power = 40
+					}
+					else_if = {
+						limit = {
+							estate_loyalty = {
+								estate = estate_nobles
+								loyalty = 35
+							}
+						}
+						add_mil_power = 35
+					}
+					else_if = {
+						limit = {
+							estate_loyalty = {
+								estate = estate_nobles
+								loyalty = 30
+							}
+						}
+						add_mil_power = 30
+					}
+					else_if = {
+						limit = {
+							estate_loyalty = {
+								estate = estate_nobles
+								loyalty = 25
+							}
+						}
+						add_mil_power = 25
+					}
+					else_if = {
+						limit = {
+							estate_loyalty = {
+								estate = estate_nobles
+								loyalty = 20
+							}
+						}
+						add_mil_power = 20
+					}
+					else_if = {
+						limit = {
+							estate_loyalty = {
+								estate = estate_nobles
+								loyalty = 15
+							}
+						}
+						add_mil_power = 15
+					}
+					else_if = {
+						limit = {
+							estate_loyalty = {
+								estate = estate_nobles
+								loyalty = 10
+							}
+						}
+						add_mil_power = 10
+					}
+					else_if = {
+						limit = {
+							estate_loyalty = {
+								estate = estate_nobles
+								loyalty = 5
+							}
+						}
+						add_mil_power = 5
+					}
+					else = { }
+				}
+			}
+			else = {
+				change_ruler_stat = {
+					type = mil
+					amount = 1
+				}
+			}
+		}
+	}
+}
+NYDD_BRA_mission2_3 = {
+	slot = 3
+	generic = no
+	potential = {
+		OR = {
+			AND = {
+				tag = GR1
+				was_tag = BRA
+			}
+		}
+		has_country_flag = DD_BRA_mission2_flag
+		NOT = {
+			map_setup = map_setup_random
+		}
+		is_subject = no
+	}
+	has_country_shield = yes
+
+	NYDD_BRA_heal_pain = {
+		icon = mission_humiliate_lubeck
+		position = 10
+		required_missions = {
+			NYDD_BRA_german
+		}
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_BRA_heal_pain_ttt
+				has_country_flag = GER_integrated_pommeranian
+				has_country_flag = GER_integrated_austrian
+				has_country_flag = GER_integrated_bavarian
+				has_country_flag = GER_integrated_swiss
+				has_country_flag = GER_integrated_swabian
+				has_country_flag = GER_integrated_franconian
+				has_country_flag = GER_integrated_saxon
+				has_country_flag = GER_integrated_hessian
+				has_country_flag = GER_integrated_hannoverian
+				has_country_flag = GER_integrated_lower_saxon
+			}
+		}
+		effect = {
+			custom_tooltip = NYDD_BRA_heal_pain_tt
+			add_government_reform = NYDD_BRA_kaiser_union_reform
+		}
+	}
+	NYDD_BRA_norway = {
+		icon = mission_conquer_norway
+		position = 11
+		required_missions = {
+			NYDD_BRA_justland
+		}
+		trigger = {
+			NOR = {
+				OR = {
+					exists = no
+					is_subject_of = ROOT
+				}
+			}
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+				OR = {
+					area = eastern_norway
+					area = western_norway
+					area = northern_norway
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = eastern_norway
+				area = western_norway
+				area = northern_norway
+			}
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_BRA.53
+			}
+		}
+	}
+	NYDD_BRA_finland = {
+		icon = mission_conquer_finland
+		position = 12
+		required_missions = {
+			NYDD_BRA_norway
+			NYDD_BRA_sweden
+		}
+		trigger = {
+			FIN = {
+				OR = {
+					exists = no
+					is_subject_of = ROOT
+				}
+			}
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+				OR = {
+					area = finland_area
+					area = bothnia_area
+					area = laponia_area
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = finland_area
+				area = bothnia_area
+				area = laponia_area
+			}
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_BRA.55
+			}
+
+		}
+	}
+	NYDD_BRA_sicily = {
+		icon = end_genoese_competition
+		position = 14
+		required_missions = {
+
+		}
+		trigger = {
+			SIC = {
+				OR = {
+					exists = no
+					is_subject_of = ROOT
+				}
+			}
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+				is_south_italy_prov = yes
+			}
+		}
+		provinces_to_highlight = {
+			is_south_italy_prov = yes
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_BRA.61
+			}
+		}
+	}
+	NYDD_BRA_iberia = {
+		icon = give_him_back_his_legions
+		position = 15
+		required_missions = {
+			NYDD_BRA_south_france
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 40
+				region = iberia_region
+			}
+		}
+		provinces_to_highlight = {
+			region = iberia_region
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_BRA.50
+			}
+			custom_tooltip = " "
+			maghreb_region = {
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+	NYDD_BRA_build_brandenbrug_gate = {
+		icon = renovate_berlin
+		position = 17
+		trigger = {
+			50 = {
+				has_manpower_building_trigger = yes
+				has_tax_building_trigger = yes
+				has_courthouse_building_trigger = yes
+				development = 30
+				has_great_project = {
+					type = brandenburg_gate
+					tier = 2
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 50
+		}
+		effect = {
+			50 = {
+				add_province_modifier = {
+					name = NYDD_BRA_build_brandenbrug_gate_modifier
+					duration = -1
+				}
+				upgrade_courthouse_building = yes
+				upgrade_tax_building = yes
+				upgrade_manpower_building = yes
+				DD_add_great_project = {
+					type = brandenburg_gate
+				}
+			}
+		}
+	}
+	NYDD_BRA_develop_economy = {
+		icon = dominant_economy
+		position = 18
+		required_missions = {
+			NYDD_BRA_build_brandenbrug_gate
+			NYDD_BRA_road
+			NYDD_BRA_bank
+		}
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 2
+				province_has_center_of_trade_of_level = 3
+			}
+			trader = 3
+			num_of_owned_provinces_with = {
+				value = 20
+				has_trade_building_trigger = yes
+			}
+		}
+		provinces_to_highlight = {
+			owned_by = ROOT
+			province_has_center_of_trade_of_level = 1
+			NOT = {
+				province_has_center_of_trade_of_level = 3
+			}
+		}
+		effect = {
+			custom_tooltip = GER_may_build_canal_regardless_of_tech
+			custom_tooltip = " "
+			add_country_modifier = {
+				name = NYDD_BRA_develop_economy_modiifer
+				duration = -1
+			}
+			add_country_modifier = {
+				name = NYDD_BRA_develop_economy_modiifer2
+				duration = 1825
+			}
+			DD_GER_inside_modifier_effect = yes
+		}
+	}
+	NYDD_BRA_land_under_the_sun = {
+		icon = mission_pol_breadbasket_europe
+		position = 19
+		required_missions = {
+			NYDD_BRA_develop_economy
+		}
+		trigger = {
+			OR = {
+				num_of_colonists = 1
+				has_institution = new_world_i
+			}
+			guinea_region = {
+				has_discovered = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			region = guinea_region
+		}
+		effect = {
+			country_event = {
+				id = flavor_ger.7
+			}
+			custom_tooltip = " "
+			guinea_region = {
+				add_permanent_claim = ROOT
+			}
+			niger_region = {
+				add_claim = ROOT
+			}
+			sahel_region = {
+				add_claim = ROOT
+			}
+			kongo_region = {
+				add_claim = ROOT
+			}
+		}
+	}
+	NYDD_BRA_africa = {
+		icon = scramble_for_africa
+		position = 20
+		required_missions = {
+			NYDD_BRA_land_under_the_sun
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 40
+				continent = africa
+			}
+		}
+		provinces_to_highlight = {
+			continent = africa
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+			has_discovered = ROOT
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_BRA_africa_modifier
+				duration = -1
+			}
+			custom_tooltip = NYDD_BRA_africa_tt
+			niger_region = {
+				add_permanent_claim = ROOT
+			}
+			sahel_region = {
+				add_permanent_claim = ROOT
+			}
+			kongo_region = {
+				add_permanent_claim = ROOT
+			}
+			east_africa_region = {
+				add_permanent_claim = ROOT
+			}
+			horn_of_africa_region = {
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+}
+NYDD_BRA_mission2_4 = {
+	slot = 4
+	generic = no
+	potential = {
+		OR = {
+			AND = {
+				tag = GR1
+				was_tag = BRA
+			}
+		}
+		has_country_flag = DD_BRA_mission2_flag
+		NOT = {
+			map_setup = map_setup_random
+		}
+		is_subject = no
+	}
+	has_country_shield = yes
+
+	NYDD_BRA_justland = {
+		icon = mission_danish_flag
+		position = 10
+		required_missions = {
+			NYDD_BRA_german
+		}
+		trigger = {
+			DAN = {
+				OR = {
+					exists = no
+					is_subject_of = ROOT
+				}
+			}
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 8
+				OR = {
+					area = jutland_area
+					area = denmark_area
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = jutland_area
+				area = denmark_area
+			}
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_BRA.47
+			}
+			custom_tooltip = " "
+			scandinavia_region = {
+				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
+			custom_tooltip = NYDD_BRA_justland_tt
+			set_country_flag = DD_GER_allow_integrate_danish
+			set_country_flag = DD_GER_allow_integrate_swedish
+			set_country_flag = DD_GER_allow_integrate_norwegian
+		}
+	}
+	NYDD_BRA_sweden = {
+		icon = mission_conquer_sweden
+		position = 11
+		required_missions = {
+			NYDD_BRA_justland
+		}
+		trigger = {
+			if = {
+				limit = {
+					exists = SW1
+				}
+				SW1 = {
+					OR = {
+						exists = no
+						is_subject_of = ROOT
+					}
+				}
+			}
+
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 15
+				OR = {
+					area = skaneland_area
+					area = gotaland_area
+					area = vastra_gotaland_area
+					area = ostra_svealand_area
+					area = svealand_area
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = skaneland_area
+				area = gotaland_area
+				area = vastra_gotaland_area
+				area = ostra_svealand_area
+				area = svealand_area
+			}
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_BRA.54
+			}
+		}
+	}
+	NYDD_BRA_north_italy = {
+		icon = alpine_defenses
+		position = 13
+		required_missions = {
+
+		}
+		trigger = {
+			ITA = {
+				OR = {
+					exists = no
+					is_subject_of = ROOT
+				}
+			}
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 20
+				is_north_italy_prov = yes
+			}
+		}
+		provinces_to_highlight = {
+			is_north_italy_prov = yes
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_BRA.60
+			}
+		}
+	}
+	NYDD_BRA_papal = {
+		icon = holy_state
+		position = 14
+		required_missions = {
+			NYDD_BRA_north_italy
+		}
+		trigger = {
+			PAP = {
+				OR = {
+					is_subject = no
+					alliance_with = ROOT
+					exists = no
+				}
+			}
+			OR = {
+				AND = {
+					lazio_area = {
+						type = all
+						country_or_subject_holds = ROOT
+					}
+					central_italy_area = {
+						type = all
+						country_or_subject_holds = ROOT
+					}
+				}
+				AND = {
+					PAP = {
+						religion = ROOT
+						is_subject = no
+						alliance_with = ROOT
+						trust = {
+							who = ROOT
+							value = 75
+						}
+						ai = yes
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = lazio_area
+				area = central_italy_area
+				owned_by = PAP
+			}
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			DD_no_roma_debuff = yes
+			if = {
+				limit = {
+					PAP = {
+						religion = ROOT
+						is_subject = no
+						alliance_with = ROOT
+						trust = {
+							who = ROOT
+							value = 75
+						}
+						ai = yes
+					}
+				}
+				TT_NYDD_complete_by_dip_tt_yes = yes
+				create_subject = {
+					subject_type = DD_german_ally_subject
+					subject = PAP
+				}
+				add_country_modifier = {
+					name = NYDD_BRA_papal_modifier
+					duration = -1
+				}
+				TT_NYDD_complete_by_conquer_tt_no = yes
+				tooltip = {
+					create_subject = {
+						subject_type = DD_german_ally_subject
+						subject = PAP
+					}
+					add_country_modifier = {
+						name = NYDD_BRA_papal_modifier2
+						duration = -1
+					}
+				}
+			}
+			else = {
+				TT_NYDD_complete_by_dip_tt_no = yes
+				tooltip = {
+					create_subject = {
+						subject_type = DD_german_ally_subject
+						subject = PAP
+					}
+					add_country_modifier = {
+						name = NYDD_BRA_papal_modifier
+						duration = -1
+					}
+				}
+				TT_NYDD_complete_by_conquer_tt_yes = yes
+				hidden_effect = {
+					every_province = {
+						limit = {
+							is_core = PAP
+						}
+						remove_core = PAP
+					}
+					if = {
+						limit = {
+							exists = PAP
+						}
+						central_italy_area = {
+							limit = {
+								country_or_subject_holds = ROOT
+							}
+							cede_province = PAP
+							add_core = PAP
+							remove_core = ROOT
+						}
+						lazio_area = {
+							limit = {
+								country_or_subject_holds = ROOT
+							}
+							cede_province = PAP
+							add_core = PAP
+							remove_core = ROOT
+						}
+						every_province = {
+							limit = {
+								owned_by = PAP
+								NOT = {
+									OR = {
+										area = central_italy_area
+										area = lazio_area
+									}
+								}
+							}
+							cede_province = ROOT
+						}
+					}
+					else = {
+						central_italy_area = {
+							limit = {
+								country_or_subject_holds = ROOT
+							}
+							cede_province = ROOT
+							add_core = PAP
+							remove_core = ROOT
+						}
+						lazio_area = {
+							limit = {
+								country_or_subject_holds = ROOT
+							}
+							cede_province = ROOT
+							add_core = PAP
+							remove_core = ROOT
+						}
+						release = PAP
+						PAP = {
+							NYDD_country_start_effect = yes
+							change_religion = ROOT
+						}
+					}
+				}
+				create_subject = {
+					subject_type = DD_german_ally_subject
+					subject = PAP
+				}
+				add_country_modifier = {
+					name = NYDD_BRA_papal_modifier2
+					duration = -1
+				}
+
+			}
+		}
+	}
+	NYDD_BRA_real_roma = {
+		icon = mission_prussian_kaiserreich
+		position = 15
+		required_missions = {
+			NYDD_BRA_sicily
+			NYDD_BRA_papal
+			NYDD_BRA_byz
+		}
+		trigger = {
+			mission_completed = NYDD_BRA_england
+			mission_completed = NYDD_BRA_iberia
+			mission_completed = NYDD_BRA_africa
+			mission_completed = NYDD_BRA_finland
+			mission_completed = NYDD_BRA_fed_law
+			italy_region = {
+				type = all
+				country_or_subject_holds = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			region = italy_region
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_BRA.78
+			}
+		}
+	}
+	NYDD_BRA_bank = {
+		icon = medici_bank_ledgers
+		position = 17
+		required_missions = {
+		}
+		trigger = {
+			treasury = 2500
+			NOT = {
+				inflation = 4
+			}
+			OR = {
+				full_idea_group = economic_ideas
+				full_idea_group = infrastructure_ideas
+				full_idea_group = innovativeness_ideas
+				treasurer = 5
+			}
+			if = {
+				limit = {
+					has_parliament = yes
+				}
+				has_active_debate = no
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_BRA.70
+			}
+		}
+	}
+	NYDD_JHC_GER_chancellorship = {
+		icon = establish_the_chancellorship
+		required_missions = { JHC_GER_concert_of_europe }
+		provinces_to_highlight = {
+			owned_by = ROOT
+			is_capital = yes
+			has_courthouse_building_trigger = no
+		}
+		position = 18
+		trigger = {
+			monthly_dip = 10
+			capital_scope = {
+				has_courthouse_building_trigger = yes
+			}
+			is_in_deficit = no
+			has_mil_advisor_3 = yes
+			has_adm_advisor_3 = yes
+			has_dip_advisor_3 = yes
+		}
+		effect = {
+			add_country_modifier = {
+				name = "NYDD_ger_chancellorship"
+				duration = -1
+			}
+
+			if = {
+				limit = {
+					has_dlc = "Domination"
+				}
+				custom_tooltip = GER_upgrade_the_statesman_privilege
+				set_country_flag = GER_upgrade_the_statesman_privilege_flag
+			}
+			else = {
+				add_dip_power = 200
+			}
+
+			custom_tooltip = " "
+			country_event = {
+				id = DD_BRA.87
+			}
+		}
+	}
+	NYDD_BRA_control_media = {
+		icon = balance_of_power
+		position = 19
+		required_missions = {
+			NYDD_BRA_develop_economy
+		}
+		trigger = {
+			has_institution = printing_press
+			has_adm_advisor_3 = yes
+			has_completed_idea_group_of_category = {
+				adm_ideas = yes
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_BRA.72
+			}
+		}
+	}
+}
+NYDD_BRA_mission2_5 = {
+	slot = 5
+	generic = no
+	potential = {
+		OR = {
+			AND = {
+				tag = GR1
+				was_tag = BRA
+			}
+		}
+		has_country_flag = DD_BRA_mission2_flag
+		NOT = {
+			map_setup = map_setup_random
+		}
+		is_subject = no
+	}
+	has_country_shield = yes
+
+	NYDD_BRA_hungry = {
+		icon = the_great_city_of_buda
+		position = 10
+		required_missions = {
+			NYDD_BRA_german
+		}
+		trigger = {
+			HUN = {
+				OR = {
+					exists = no
+					is_subject_of = ROOT
+				}
+			}
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 20
+				region = carpathia_region
+			}
+		}
+		provinces_to_highlight = {
+			region = carpathia_region
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_BRA.65
+			}
+			custom_tooltip = " "
+			balkan_region = {
+				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
+			custom_tooltip = NYDD_BRA_hungry_tt
+			set_country_flag = DD_GER_allow_integrate_hungarian
+			set_country_flag = DD_GER_allow_integrate_romania_germanic
+		}
+	}
+	NYDD_BRA_balkan = {
+		icon = mission_balkan_conquest
+		position = 12
+		required_missions = {
+			NYDD_BRA_hungry
+		}
+		trigger = {
+			CRO = {
+				OR = {
+					exists = no
+					is_subject_of = ROOT
+				}
+			}
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 20
+				OR = {
+					area = croatia_area
+					area = serbia_area
+					area = bosnia_area
+					area = slavonia_area
+					area = east_adriatic_coast_area
+					area = rascia_area
+					area = bulgaria_area
+					area = silistria_area
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = croatia_area
+				area = serbia_area
+				area = bosnia_area
+				area = slavonia_area
+				area = east_adriatic_coast_area
+				area = rascia_area
+				area = bulgaria_area
+				area = silistria_area
+			}
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_BRA.82
+			}
+		}
+	}
+	NYDD_BRA_byz = {
+		icon = take_constantinople
+		position = 14
+		required_missions = {
+			NYDD_BRA_balkan
+		}
+		trigger = {
+			LAT = {
+				OR = {
+					exists = no
+					is_subject_of = ROOT
+				}
+			}
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 15
+				OR = {
+					area = thrace_area
+					area = macedonia_area
+					area = morea_area
+					area = northern_greece_area
+					area = albania_area
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = thrace_area
+				area = macedonia_area
+				area = morea_area
+				area = northern_greece_area
+				area = albania_area
+			}
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_BRA.83
+			}
+		}
+	}
+	GER_diplomatic_revolution = {
+		icon = imperial_ascendancy
+		required_missions = {  }
+		position = 16
+		provinces_to_highlight = {
+			OR = {
+				has_dlc = "Rights of Man"
+				has_dlc = "Emperor"
+			}
+			owner = {
+				NOT = { tag = ROOT }
+				NOT = { great_power_rank = 6 }
+			}
+		}
+		trigger = {
+			if = {
+				limit = {
+					OR = {
+						has_dlc = "Rights of Man"
+						has_dlc = "Emperor"
+					}
+				}
+				NOT = { great_power_rank = 6 }
+			}
+			else = {
+				total_development = 500
+			}
+			army_size = 200
+			power_projection = 25
+			if = {
+				limit = {
+					has_dlc = "Mandate of Heaven"
+				}
+				num_of_age_rewards_taken = {
+					amount = 4
+				}
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					has_dlc = "Mandate of Heaven"
+				}
+				custom_tooltip = ITA_gain_100_splendor
+				set_country_flag = ITA_gain_100_splendor_flag
+
+				custom_tooltip = " "
+			}
+
+			add_stability_or_adm_power = yes
+
+			custom_tooltip = " "
+
+			add_country_modifier = {
+				name = GER_diplomatic_revolution
+				duration = -1
+			}
+		}
+	}
+	JHC_GER_concert_of_europe = {
+		icon = concert_of_europe
+		required_missions = { GER_diplomatic_revolution }
+		position = 17
+		trigger = {
+			OR = {
+				power_projection = 75
+				total_own_and_non_tributary_subject_development = 2500
+			}
+			custom_trigger_tooltip = {
+				tooltip = kaiserreich_tt
+				NOT = {
+					any_country = { total_own_and_non_tributary_subject_development = ROOT }
+				}
+			}
+		}
+		provinces_to_highlight = {
+			owner = {
+				NOT = {
+					tag = ROOT
+				}
+				total_own_and_non_tributary_subject_development = ROOT
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						has_dlc = "Rights of Man"
+						has_dlc = "Emperor"
+					}
+				}
+				custom_tooltip = GER_buff_great_power_interactions
+				set_country_flag = GER_buff_great_power_interactions_flag
+				if = {
+					limit = {
+						OR = {
+							has_dlc = "The Cossacks"
+							has_dlc = "Leviathan"
+						}
+					}
+					custom_tooltip = GER_buff_influence_nation
+					set_country_flag = GER_buff_influence_nation_flag
+				}
+
+				custom_tooltip = " "
+			}
+
+			add_country_modifier = {
+				name = "ger_concert_of_europe"
+				duration = -1
+			}
+
+			add_dip_power = 100
+		}
+	}
+	JHC_GER_crush_the_revolution = {
+		icon = crush_the_revolution
+		position = 18
+		required_missions = { JHC_GER_concert_of_europe }
+		provinces_to_highlight = {
+			is_capital = yes
+			owner = {
+				is_revolution_target = yes
+			}
+		}
+		trigger = {
+			OR = {
+				has_reform = revolutionary_empire_reform
+				has_reform = revolutionary_republic_reform
+				any_known_country = {
+					is_revolution_target = yes
+					war_with = ROOT
+					capital_scope = {
+						controlled_by = ROOT
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = center_of_revolution.3000.A.tt
+					has_global_flag = no_more_revolutions_ever
+				}
+			}
+		}
+		effect = {
+			complex_dynamic_effect = {
+				first_custom_tooltip = GER_if_done_via_revolution_destruction
+				first_limit = "
+					OR = {
+						any_known_country = {
+							is_revolution_target = yes
+							war_with = ROOT
+							capital_scope = {
+								controlled_by = ROOT
+							}
+						}
+						custom_trigger_tooltip = {
+							tooltip = center_of_revolution.3000.A.tt
+							has_global_flag = no_more_revolutions_ever
+						}
+					}
+				"
+				first_effect = "
+					add_country_modifier = {
+						name = ger_reactionary_zeal
+						duration = -1
+					}
+
+					add_permanent_power_projection = {
+						amount = 10
+						type = GER_crushed_revolution
+					}
+				"
+				second_custom_tooltip = GER_if_done_via_revolution
+				second_limit = "
+					OR = {
+						has_reform = revolutionary_empire_reform
+						has_reform = revolutionary_republic_reform
+					}
+				"
+				second_effect = "
+					add_country_modifier = {
+						name = GER_revolutionary
+						duration = -1
+					}
+
+					if = {
+						limit = {
+							has_dlc = \"Emperor\"
+						}
+						add_country_modifier = {
+							name = GER_guard_upgrade
+							duration = -1
+						}
+					}
+				"
+			}
+		}
+	}
+	NYDD_BRA_integrate_others = {
+		icon = bohemian_borderlands
+		position = 19
+		required_missions = {
+			NYDD_BRA_develop_economy
+		}
+		trigger = {
+			calc_true_if = {
+				amount = 4
+				desc = NYDD_BRA_integrate_others_ttt
+				has_country_modifier = DD_GER_polish_modifier
+				has_country_modifier = DD_GER_hungarian_modifier
+				has_country_modifier = DD_GER_romania_germanic_modifier
+				has_country_modifier = DD_GER_west_saxons_modifier
+				has_country_modifier = DD_GER_frankish_germanic_modifier
+				has_country_modifier = DD_GER_netherland_germanic_modifier
+				#因为变北海会移除掉其他三个，所以判定算四次。
+				has_country_modifier = DD_GER_Nordseedeutsch_germanic_modifier
+				has_country_modifier = DD_GER_Nordseedeutsch_germanic_modifier
+				has_country_modifier = DD_GER_Nordseedeutsch_germanic_modifier
+				has_country_modifier = DD_GER_Nordseedeutsch_germanic_modifier
+				has_country_modifier = DD_GER_danish_modifier
+				has_country_modifier = DD_GER_norwegian_modifier
+				has_country_modifier = DD_GER_swedish_modifier
+				has_country_modifier = DD_GER_prussian_modifier
+			}
+		}
+
+		effect = {
+			custom_tooltip = NYDD_BRA_integrate_others_tt
+			add_country_modifier = {
+				name = NYDD_BRA_integrate_others_modifier
+				duration = -1
+			}
+		}
+	}
+	JHC_GER_education = {
+		icon = Compulsory_Education
+		required_missions = {
+			NYDD_BRA_control_media
+			NYDD_BRA_integrate_others
+		}
+		provinces_to_highlight = {
+			owned_by = ROOT
+			NOT = { has_building = university }
+		}
+		position = 20
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 10
+				has_building = university
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = "ger_german_education"
+				duration = -1
+			}
+
+			custom_tooltip = GER_can_have_radical_reforms_twice
+			if = {
+				limit = {
+					NOT = { has_country_flag = radical_mercantilist_reforms }
+				}
+				set_country_flag = can_have_radical_reforms_twice
+			}
+			else = {
+				clr_country_flag = radical_mercantilist_reforms
+			}
+
+			custom_tooltip = " "
+
+			add_innovativeness_or_monarch_power = {
+				amount = 5
+				adm = 50
+				dip = 50
+				mil = 50
+			}
+		}
+	}
+}

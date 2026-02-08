@@ -1,0 +1,602 @@
+
+
+custom_window = {
+	name = ibe_religiou_window
+	potential = {
+		FROM = {
+			has_country_flag = DD_ibe_religious_gui_flag
+		}
+		country_or_non_sovereign_subject_holds = FROM
+		owner = {
+			religion_group = christian
+		}
+		OR = {
+			region = iberia_region
+			AND = {
+				FROM = {
+					has_country_flag = ibe_judge_africa_flag
+				}
+				region = maghreb_region
+			}
+			AND = {
+				FROM = {
+					has_country_flag = ibe_judge_lev_flag
+				}
+				superregion = near_east_superregion
+			}
+		}
+	}
+}
+custom_icon = {
+	name = ibe_religiou_window_bg
+	potential = {
+		FROM = {
+			has_country_flag = DD_open_ibe_religion_window_flag
+		}
+
+	}
+
+}
+custom_button = {
+	name = ibe_religiou_window_close_button
+	potential = {
+		FROM = {
+			has_country_flag = DD_open_ibe_religion_window_flag
+		}
+	}
+	trigger = { }
+	effect = {
+		FROM = {
+			clr_country_flag = DD_open_ibe_religion_window_flag
+		}
+	}
+	tooltip = DD_close_ibe_religion_window_tt
+}
+custom_button = {
+	name = ibe_religious_small_button
+	potential = {
+		FROM = {
+			NOT = {
+				has_country_flag = DD_open_ibe_religion_window_flag
+			}
+		}
+	}
+	trigger = { }
+	effect = {
+		FROM = {
+			set_country_flag = DD_open_ibe_religion_window_flag
+		}
+	}
+	tooltip = DD_open_ibe_religion_window_tt
+}
+custom_button = {
+	tooltip = ibe_religious_action_tt1
+	name = ibe_religious_action1
+	potential = {
+		FROM = {
+			has_country_flag = DD_open_ibe_religion_window_flag
+		}
+	}
+	trigger = {
+		FROM = {
+			if = {
+				limit = {
+					has_country_flag = ibe_judge_cost_half_flag
+				}
+				adm_power_cost = 25
+			}
+			else = {
+				adm_power_cost = 50
+			}
+		}
+		NOT = {
+			has_province_modifier = ibe_religious_action1_modifier
+		}
+	}
+	effect = {
+		hidden_effect = {
+			FROM = {
+				change_variable = {
+					which = ibe_judge_action_var
+					value = 1
+				}
+			}
+			if = {
+				limit = {
+					region = maghreb_region
+				}
+				FROM = {
+					change_variable = {
+						which = ibe_judge_action_var_africa
+						value = 1
+					}
+				}
+			}
+			if = {
+				limit = {
+					superregion = near_east_superregion
+				}
+				FROM = {
+					change_variable = {
+						which = ibe_judge_action_var_lev
+						value = 1
+					}
+				}
+			}
+		}
+		FROM = {
+			if = {
+				limit = {
+					has_country_flag = ibe_judge_cost_half_flag
+				}
+				adm_power_cost = 25
+			}
+			else = {
+				adm_power_cost = 50
+			}
+		}
+
+		area = {
+			limit = {
+				country_or_non_sovereign_subject_holds = FROM
+				owner = {
+					religion_group = christian
+				}
+			}
+			if = {
+				limit = {
+					FROM = {
+						AND = {
+							has_country_flag = NYDD_ASU_mor_fire2_flag
+							employed_advisor = {
+								type = inquisitor
+							}
+						}
+					}
+				}
+				add_province_modifier = {
+					name = ibe_religious_action1_modifier
+					duration = 5475
+				}
+			}
+			else_if = {
+				limit = {
+					FROM = {
+						has_country_flag = DD_ibe_CAS_improve_action1_flag
+					}
+				}
+				add_province_modifier = {
+					name = ibe_religious_action1_modifier
+					duration = 4380
+				}
+			}
+			else = {
+				add_province_modifier = {
+					name = ibe_religious_action1_modifier
+					duration = 3650
+				}
+			}
+		}
+		if = {
+			limit = {
+				FROM = {
+					has_country_flag = NYDD_ASU_mor_fire2_flag
+					employed_advisor = {
+						type = theologian
+					}
+				}
+			}
+			custom_tooltip = NYDD_ASU_mor_fire2_tt2
+			add_nationalism = -2.5
+		}
+		if = {
+			limit = {
+				FROM = {
+					has_country_flag = NYDD_ASU_mor_fire2_flag
+					employed_advisor = {
+						type = inquisitor
+					}
+				}
+			}
+			custom_tooltip = NYDD_ASU_mor_fire2_tt3
+		}
+	}
+}
+custom_button = {
+	tooltip = ibe_religious_action_tt2
+	name = ibe_religious_action2
+	potential = {
+		FROM = {
+			has_country_flag = DD_open_ibe_religion_window_flag
+		}
+	}
+	trigger = {
+		FROM = {
+			if = {
+				limit = {
+					has_country_flag = ibe_judge_cost_half_flag
+				}
+				dip_power_cost = 25
+			}
+			else = {
+				dip_power_cost = 50
+			}
+		}
+		NOT = {
+			has_province_modifier = ibe_religious_action2_modifier
+		}
+	}
+	effect = {
+		hidden_effect = {
+			FROM = {
+				change_variable = {
+					which = ibe_judge_action_var
+					value = 1
+				}
+			}
+			if = {
+				limit = {
+					region = maghreb_region
+				}
+				FROM = {
+					change_variable = {
+						which = ibe_judge_action_var_africa
+						value = 1
+					}
+				}
+			}
+			if = {
+				limit = {
+					superregion = near_east_superregion
+				}
+				FROM = {
+					change_variable = {
+						which = ibe_judge_action_var_lev
+						value = 1
+					}
+				}
+			}
+		}
+		FROM = {
+			if = {
+				limit = {
+					has_country_flag = ibe_judge_cost_half_flag
+				}
+				dip_power_cost = 25
+			}
+			else = {
+				dip_power_cost = 50
+			}
+		}
+
+		area = {
+			limit = {
+				country_or_non_sovereign_subject_holds = FROM
+				owner = {
+					religion_group = christian
+				}
+			}
+			if = {
+				limit = {
+					FROM = {
+						AND = {
+							has_country_flag = NYDD_ASU_mor_fire2_flag
+							employed_advisor = {
+								type = inquisitor
+							}
+						}
+					}
+				}
+				add_province_modifier = {
+					name = ibe_religious_action2_modifier
+					duration = 5475
+				}
+			}
+			else_if = {
+				limit = {
+					FROM = {
+						has_country_flag = DD_ibe_CAS_improve_action1_flag
+					}
+				}
+				add_province_modifier = {
+					name = ibe_religious_action2_modifier
+					duration = 4380
+				}
+			}
+			else = {
+				add_province_modifier = {
+					name = ibe_religious_action2_modifier
+					duration = 3650
+				}
+			}
+		}
+		if = {
+			limit = {
+				FROM = {
+					has_country_flag = NYDD_ASU_mor_fire2_flag
+					employed_advisor = {
+						type = theologian
+					}
+				}
+			}
+			custom_tooltip = NYDD_ASU_mor_fire2_tt2
+			add_nationalism = -2.5
+		}
+		if = {
+			limit = {
+				FROM = {
+					has_country_flag = NYDD_ASU_mor_fire2_flag
+					employed_advisor = {
+						type = inquisitor
+					}
+				}
+			}
+			custom_tooltip = NYDD_ASU_mor_fire2_tt3
+		}
+	}
+}
+custom_button = {
+	tooltip = ibe_religious_action_tt3
+	name = ibe_religious_action3
+	potential = {
+		FROM = {
+			has_country_flag = DD_open_ibe_religion_window_flag
+
+		}
+	}
+	trigger = {
+		FROM = {
+			if = {
+				limit = {
+					has_country_flag = ibe_judge_cost_half_flag
+				}
+				dip_power_cost = 25
+			}
+			else = {
+				dip_power_cost = 50
+			}
+		}
+		NOT = {
+			has_province_modifier = ibe_religious_action3_modifier
+		}
+	}
+	effect = {
+		hidden_effect = {
+			FROM = {
+				change_variable = {
+					which = ibe_judge_action_var
+					value = 1
+				}
+			}
+			if = {
+				limit = {
+					region = maghreb_region
+				}
+				FROM = {
+					change_variable = {
+						which = ibe_judge_action_var_africa
+						value = 1
+					}
+				}
+			}
+			if = {
+				limit = {
+					superregion = near_east_superregion
+				}
+				FROM = {
+					change_variable = {
+						which = ibe_judge_action_var_lev
+						value = 1
+					}
+				}
+			}
+		}
+		FROM = {
+			if = {
+				limit = {
+					has_country_flag = ibe_judge_cost_half_flag
+				}
+				dip_power_cost = 25
+			}
+			else = {
+				dip_power_cost = 50
+			}
+		}
+		area = {
+			limit = {
+				country_or_non_sovereign_subject_holds = FROM
+				owner = {
+					religion_group = christian
+				}
+			}
+			if = {
+				limit = {
+					FROM = {
+						AND = {
+							has_country_flag = NYDD_ASU_mor_fire2_flag
+							employed_advisor = {
+								type = inquisitor
+							}
+						}
+					}
+				}
+				add_province_modifier = {
+					name = ibe_religious_action3_modifier
+					duration = 5475
+				}
+			}
+			else_if = {
+				limit = {
+					FROM = {
+						has_country_flag = DD_ibe_CAS_improve_action1_flag
+					}
+				}
+				add_province_modifier = {
+					name = ibe_religious_action3_modifier
+					duration = 4380
+				}
+			}
+			else = {
+				add_province_modifier = {
+					name = ibe_religious_action3_modifier
+					duration = 3650
+				}
+			}
+		}
+		if = {
+			limit = {
+				FROM = {
+					has_country_flag = NYDD_ASU_mor_fire2_flag
+					employed_advisor = {
+						type = theologian
+					}
+				}
+			}
+			custom_tooltip = NYDD_ASU_mor_fire2_tt2
+			add_nationalism = -2.5
+		}
+		if = {
+			limit = {
+				FROM = {
+					has_country_flag = NYDD_ASU_mor_fire2_flag
+					employed_advisor = {
+						type = inquisitor
+					}
+				}
+			}
+			custom_tooltip = NYDD_ASU_mor_fire2_tt3
+		}
+	}
+}
+custom_button = {
+	tooltip = ibe_religious_action_tt4
+	name = ibe_religious_action4
+	potential = {
+		FROM = {
+			has_country_flag = DD_open_ibe_religion_window_flag
+		}
+	}
+	trigger = {
+		FROM = {
+			if = {
+				limit = {
+					has_country_flag = ibe_judge_cost_half_flag
+				}
+				mil_power_cost = 25
+			}
+			else = {
+				mil_power_cost = 50
+			}
+		}
+		NOT = {
+			has_province_modifier = ibe_religious_action4_modifier
+		}
+	}
+	effect = {
+		hidden_effect = {
+			FROM = {
+				change_variable = {
+					which = ibe_judge_action_var
+					value = 1
+				}
+			}
+			if = {
+				limit = {
+					region = maghreb_region
+				}
+				FROM = {
+					change_variable = {
+						which = ibe_judge_action_var_africa
+						value = 1
+					}
+				}
+			}
+			if = {
+				limit = {
+					superregion = near_east_superregion
+				}
+				FROM = {
+					change_variable = {
+						which = ibe_judge_action_var_lev
+						value = 1
+					}
+				}
+			}
+		}
+		FROM = {
+			if = {
+				limit = {
+					has_country_flag = ibe_judge_cost_half_flag
+				}
+				mil_power_cost = 25
+			}
+			else = {
+				mil_power_cost = 50
+			}
+		}
+		area = {
+			limit = {
+				country_or_non_sovereign_subject_holds = FROM
+				owner = {
+					religion_group = christian
+				}
+			}
+			if = {
+				limit = {
+					FROM = {
+						AND = {
+							has_country_flag = NYDD_ASU_mor_fire2_flag
+							employed_advisor = {
+								type = inquisitor
+							}
+						}
+					}
+				}
+				add_province_modifier = {
+					name = ibe_religious_action4_modifier
+					duration = 5475
+				}
+			}
+			else_if = {
+				limit = {
+					FROM = {
+						has_country_flag = DD_ibe_CAS_improve_action1_flag
+					}
+				}
+				add_province_modifier = {
+					name = ibe_religious_action4_modifier
+					duration = 4380
+				}
+			}
+			else = {
+				add_province_modifier = {
+					name = ibe_religious_action4_modifier
+					duration = 3650
+				}
+			}
+		}
+		if = {
+			limit = {
+				FROM = {
+					has_country_flag = NYDD_ASU_mor_fire2_flag
+					employed_advisor = {
+						type = theologian
+					}
+				}
+			}
+			custom_tooltip = NYDD_ASU_mor_fire2_tt2
+			add_nationalism = -2.5
+		}
+		if = {
+			limit = {
+				FROM = {
+					has_country_flag = NYDD_ASU_mor_fire2_flag
+					employed_advisor = {
+						type = inquisitor
+					}
+				}
+			}
+			custom_tooltip = NYDD_ASU_mor_fire2_tt3
+		}
+	}
+}

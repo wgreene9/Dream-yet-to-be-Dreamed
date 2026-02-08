@@ -1,0 +1,51 @@
+custom_button = {
+	name = DD_BOH_set_glass_workshop_gui
+	tooltip = DD_BOH_set_glass_workshop_tooltip
+	potential = {
+		FROM = {
+			has_country_flag = DD_BOH_set_glass_workshop_gui_flag
+		}
+		OR = {
+			area = bohemia_area
+			area = erzgebirge_area
+			area = moravia_area
+		}
+		owned_by = FROM
+	}
+	trigger = {
+		FROM = {
+			dip_power_cost = 50
+		}
+		NOT = {
+			trade_goods = glass
+		}
+		NOT = {
+			trade_goods = gold
+		}
+		custom_trigger_tooltip = {
+			tooltip = DD_BOH_set_glass_workshop_ttt
+			from = {
+				check_variable = {
+					boh_possible_glass_var = 1
+				}
+			}
+		}
+	}
+	effect = {
+		custom_tooltip = DD_BOH_set_glass_workshop_tt1
+		FROM = {
+			dip_power_cost = 50
+			hidden_effect = {
+				change_variable = {
+					which = boh_possible_glass_var
+					value = -1
+				}
+			}
+		}
+		change_trade_goods = glass
+		add_province_modifier = {
+			name = DD_BOH_set_glass_workshop_modifier
+			duration = 9125
+		}
+	}
+}

@@ -1,0 +1,1568 @@
+namespace = DD_ALG
+
+#1 烽火连月
+country_event = {
+	id = DD_ALG.1
+	title = DD_ALG_1_t
+	desc = DD_ALG_1_d
+	picture = HORDE_ON_HORSEBACK_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_ALG_1a
+		custom_tooltip = DD_ALG_1a_tt
+		add_country_modifier = {
+			name = DD_ALG_1a_modifier
+			duration = 3650
+		}
+		complete_mission = NYDD_ALG_night
+	}
+
+}
+#2 绝望求助
+country_event = {
+	id = DD_ALG.2
+	title = DD_ALG_2_t
+	desc = DD_ALG_2_d
+	picture = PRAYING_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			country_event = {
+				id = DD_ALG.21
+				days = 30
+			}
+		}
+	}
+	after = {
+		set_country_flag = end_DD_ALG_2a
+	}
+	option = {
+		name = DD_ALG_2a
+		ai_chance = {
+			factor = 1
+		}
+		trigger = {
+			TLC = {
+				ai = yes
+			}
+			FEZ = {
+				ai = yes
+			}
+			MOR = {
+				ai = yes
+			}
+			AFR = {
+				ai = yes
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = DD_ALG_21a3
+				}
+			}
+			AFR = {
+				country_event = {
+					id = DD_ALG.3
+					days = 3
+					random = 3
+				}
+			}
+			custom_tooltip = " "
+			custom_tooltip = DD_ALG_2a_tt
+		}
+
+	}
+	option = {
+		name = DD_ALG_2b
+		ai_chance = {
+			factor = 9
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = DD_ALG_21a3
+				}
+			}
+			add_prestige_or_monarch_power = {
+				amount = 10
+			}
+			set_country_flag = DD_ALG_refuse_become_subject_flag
+			custom_tooltip = DD_ALG_2b_tt
+		}
+
+	}
+}
+#3 阿尔及尔的求助
+country_event = {
+	id = DD_ALG.3
+	title = DD_ALG_3_t
+	desc = DD_ALG_3_d
+	picture = DIPLOMACY_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		capital_scope = {
+			region = maghreb_region
+		}
+	}
+
+	option = {
+		name = DD_ALG_3a
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 100
+				from = {
+					ai = no
+				}
+			}
+		}
+		create_subject = {
+			subject_type = DD_AFR_subject
+			subject = FROM
+		}
+		add_historical_friend = FROM
+		FROM = {
+			add_historical_friend = ROOT
+			set_country_flag = DD_ALG_become_subject_again_flag
+			remove_country_modifier = DD_ALG_1a_modifier
+			add_country_modifier = {
+				name = DD_ALG_3a_modifier
+				duration = 3650
+			}
+			if = {
+				limit = {
+					government = monarchy
+				}
+				add_government_reform = NYDD_ALG_zongdu_reform
+			}
+		}
+	}
+	option = {
+		name = DD_ALG_3b
+		ai_chance = {
+			factor = 2
+		}
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+		FROM = {
+			set_country_flag = DD_ALG_refuse_become_subject_flag
+		}
+	}
+}
+#4 同一种心情
+country_event = {
+	id = DD_ALG.4
+	title = DD_ALG_4_t
+	desc = DD_ALG_4_d
+	picture = DIPLOMACY_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_ALG_4a
+		ai_chance = {
+			factor = 1
+		}
+		dip_power_cost = 10
+		random_list = {
+			3 = {
+				custom_tooltip = DD_ALG_4a_tt1
+				TLC = {
+					country_event = {
+						id = DD_ALG.5
+					}
+				}
+			}
+			1 = {
+				custom_tooltip = DD_ALG_4a_tt2
+				country_event = {
+					id = DD_ALG.6
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_ALG_4b
+		ai_chance = {
+			factor = 0
+		}
+		set_country_flag = DD_ALG_4b
+		custom_tooltip = DD_ALG_4b_tt
+		custom_tooltip = NYDD_ALG_forward_tt
+		tooltip = {
+			remove_core = TLC
+			add_local_autonomy = -25
+			add_devastation = -25
+			add_province_modifier = {
+				name = NYDD_ALG_forward_modifier
+				duration = 3650
+			}
+		}
+		complete_mission = NYDD_ALG_forward
+
+	}
+}
+#5 放下争端
+country_event = {
+	id = DD_ALG.5
+	title = DD_ALG_5_t
+	desc = DD_ALG_5_d
+	picture = DIPLOMACY_SIGNING_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		capital_scope = {
+			region = maghreb_region
+		}
+	}
+	option = {
+		name = DD_ALG_5a
+		trigger = {
+			ai = yes
+		}
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 2
+				FROM = {
+					army_size = ROOT
+				}
+			}
+		}
+		FROM = {
+			inherit = ROOT
+			remove_country_modifier = DD_ALG_1a_modifier
+		}
+	}
+	option = {
+		name = DD_ALG_5b
+		ai_chance = {
+			factor = 1
+		}
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+		FROM = {
+			add_country_modifier = {
+				name = DD_ALG_5b_modifier
+				duration = 1825
+			}
+		}
+	}
+}
+#6 消逝沙海
+country_event = {
+	id = DD_ALG.6
+	title = DD_ALG_6_t
+	desc = DD_ALG_6_d
+	picture = BAD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ALG_6a
+		add_country_modifier = {
+			name = DD_ALG_5b_modifier
+			duration = 1825
+		}
+	}
+}
+#7 投名状
+country_event = {
+	id = DD_ALG.7
+	title = DD_ALG_7_t
+	desc = DD_ALG_7_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			set_country_flag = DD_cant_not_sent_peace_flag
+		}
+	}
+	after = {
+		clr_country_flag = DD_cant_not_sent_peace_flag
+	}
+	option = {
+		name = DD_ALG_7a
+		change_religion = catholic
+		if = {
+			limit = {
+				war_with = TLC
+			}
+			inherit = TLC
+		}
+		custom_tooltip = " "
+		custom_tooltip = DD_ALG_7a_tt
+		tooltip = {
+			add_country_modifier = {
+				name = NYDD_ALG_zhian_modifier
+				duration = -1
+			}
+			add_country_modifier = {
+				name = NYDD_ALG_taxes_modifier
+				duration = -1
+			}
+		}
+		set_country_flag = DD_ALG_7a
+		add_stability_or_adm_power = yes
+		add_years_of_income = 2
+		add_yearly_manpower = 2
+		add_country_modifier = {
+			name = DD_ALG_7a_modifier
+			duration = 9125
+		}
+	}
+}
+#8 赎罪书
+country_event = {
+	id = DD_ALG.8
+	title = DD_ALG_8_t
+	desc = DD_ALG_8_d
+	picture = DEBATE_REPUBLICAN_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ALG_8a
+		change_religion = sunni
+		capital_scope = {
+			change_religion = sunni
+		}
+		change_government = republic
+		add_government_reform = NYDD_ALG_free_republic_reform
+		add_republican_tradition = 50
+		exile_ruler_as = {
+			name = DD_ALG_8a
+		}
+	}
+}
+#9 全权代表
+country_event = {
+	id = DD_ALG.9
+	title = DD_ALG_9_t
+	desc = DD_ALG_9_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ALG_9a
+		custom_tooltip = DD_ALG_9a_tt
+		AFR = {
+			country_event = {
+				id = DD_ALG.10
+				days = 1
+			}
+		}
+
+
+	}
+}
+#10 阿尔及尔的提案
+country_event = {
+	id = DD_ALG.10
+	title = DD_ALG_10_t
+	desc = DD_ALG_10_d
+	picture = DIPLOMACY_SIGNING_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		capital_scope = {
+			region = maghreb_region
+		}
+	}
+	option = {
+		name = DD_ALG_10a
+		custom_tooltip = DD_ALG_10a_tt
+		FROM = {
+			add_liberty_desire = -100
+			set_country_flag = DD_ALG_allow_morrocan_land_flag
+		}
+		hidden_effect = {
+			create_subject = {
+				subject_type = DD_AFR_subject2
+				subject = FROM
+			}
+			every_province = {
+				limit = {
+					OR = {
+						area = ouled_nail_area
+						area = hautes_plaines_area
+						area = barbary_coast_area
+						area = algiers_area
+						area = north_saharan_area
+						area = tafilalt_area
+						area = sus_area
+						area = southern_morocco_area
+						area = western_morocco_area
+						area = marrekesh_area
+						area = northern_morocco_area
+					}
+				}
+				if = {
+					limit = {
+						NOT = {
+							OR = {
+								culture = maolitaniya_culture
+								culture = africa_culture
+							}
+						}
+						owned_by = ROOT
+					}
+					cede_province = FROM
+					if = {
+						limit = {
+							is_core = ROOT
+						}
+						add_core = FROM
+						remove_core = ROOT
+					}
+				}
+				else = {
+					add_permanent_claim = FROM
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_ALG_10b
+		trigger = {
+			ai = no
+		}
+		FROM = {
+			add_liberty_desire = 25
+		}
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+	}
+}
+#11 我们的土地，我们的血
+country_event = {
+	id = DD_ALG.11
+	title = DD_ALG_11_t
+	desc = DD_ALG_11_d
+	picture = FARMING_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_ALG_11a
+		custom_tooltip = DD_ALG_11a_tt
+		add_country_modifier = {
+			name = DD_ALG_11a_modifier
+			duration = -1
+		}
+		hidden_effect = {
+			change_religion = noreligion
+			change_religion = catholic
+		}
+	}
+}
+#12 新秩序
+country_event = {
+	id = DD_ALG.12
+	title = DD_ALG_12_t
+	desc = DD_ALG_12_d
+	picture = CORRUPTION_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ALG_12a
+		hidden_effect = {
+			change_government = republic
+			add_government_reform = NYDD_ALG_afr_republic_reform
+			add_republican_tradition = 25
+		}
+		exile_ruler_as = {
+			name = ALG_ruler
+		}
+		AFR = {
+			add_treasury = 500
+		}
+		add_liberty_desire = -50
+
+		tooltip = {
+			change_government = republic
+			add_government_reform = NYDD_ALG_afr_republic_reform
+		}
+		if = {
+			limit = {
+				owns = 336
+			}
+			set_capital = 336
+			336 = {
+				change_culture = ROOT
+				change_religion = ROOT
+			}
+		}
+	}
+}
+#13 谈判
+country_event = {
+	id = DD_ALG.13
+	title = DD_ALG_13_t
+	desc = DD_ALG_13_d
+	picture = DIPLOMAT_INTERROGATION_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ALG_13a
+		if = {
+			limit = {
+				has_country_flag = DD_ALG_more_tax_flag_30
+			}
+			custom_tooltip = DD_ALG_13a_tt_max
+			clr_country_flag = DD_ALG_more_tax_flag_30
+			clr_country_flag = DD_ALG_more_tax_flag_20
+			clr_country_flag = DD_ALG_more_tax_flag_10
+		}
+		else_if = {
+			limit = {
+				has_country_flag = DD_ALG_more_tax_flag_20
+			}
+			custom_tooltip = DD_ALG_13a_tt_20_now
+			custom_tooltip = DD_ALG_13a_tt_10
+			set_country_flag = DD_ALG_more_tax_flag_30
+		}
+		else_if = {
+			limit = {
+				has_country_flag = DD_ALG_more_tax_flag_10
+			}
+			custom_tooltip = DD_ALG_13a_tt_10_now
+			custom_tooltip = DD_ALG_13a_tt_10
+			set_country_flag = DD_ALG_more_tax_flag_20
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					has_country_flag = DD_ALG_more_tax_flag_10
+				}
+			}
+			custom_tooltip = DD_ALG_13a_tt_0_now
+			custom_tooltip = DD_ALG_13a_tt_10
+			set_country_flag = DD_ALG_more_tax_flag_10
+		}
+		hidden_effect = {
+			country_event = {
+				id = DD_ALG.30
+			}
+		}
+	}
+	option = {
+		name = DD_ALG_13b
+		if = {
+			limit = {
+				has_country_flag = DD_ALG_more_manpower_flag_15
+			}
+			custom_tooltip = DD_ALG_13b_tt_max
+			clr_country_flag = DD_ALG_more_manpower_flag_15
+			clr_country_flag = DD_ALG_more_manpower_flag_10
+			clr_country_flag = DD_ALG_more_manpower_flag_5
+		}
+		else_if = {
+			limit = {
+				has_country_flag = DD_ALG_more_manpower_flag_10
+			}
+			custom_tooltip = DD_ALG_13b_tt_20_now
+			custom_tooltip = DD_ALG_13b_tt_10
+			set_country_flag = DD_ALG_more_manpower_flag_15
+		}
+		else_if = {
+			limit = {
+				has_country_flag = DD_ALG_more_manpower_flag_5
+			}
+			custom_tooltip = DD_ALG_13b_tt_10_now
+			custom_tooltip = DD_ALG_13b_tt_10
+			set_country_flag = DD_ALG_more_manpower_flag_10
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					has_country_flag = DD_ALG_more_manpower_flag_5
+				}
+			}
+			custom_tooltip = DD_ALG_13b_tt_0_now
+			custom_tooltip = DD_ALG_13b_tt_10
+			set_country_flag = DD_ALG_more_manpower_flag_5
+		}
+		hidden_effect = {
+			country_event = {
+				id = DD_ALG.30
+			}
+		}
+	}
+	option = {
+		name = DD_ALG_13z
+		custom_tooltip = DD_ALG_13z_tt
+	}
+}
+#14 再入风雨
+country_event = {
+	id = DD_ALG.14
+	title = DD_ALG_14_t
+	desc = DD_ALG_14_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ALG_14a
+		custom_tooltip = DD_ALG_14a_tt
+
+		declare_war_with_cb = {
+			casus_belli = cb_independence_war
+			who = AFR
+		}
+		custom_tooltip = " "
+
+		add_country_modifier = {
+			name = DD_ALG_14a_modifier
+			duration = 3650
+		}
+		add_yearly_manpower = 5
+		add_years_of_income = 5
+		capital_scope = {
+			infantry = ROOT
+			infantry = ROOT
+			infantry = ROOT
+			infantry = ROOT
+			infantry = ROOT
+			infantry = ROOT
+			infantry = ROOT
+			infantry = ROOT
+			infantry = ROOT
+			infantry = ROOT
+		}
+		custom_tooltip = " "
+
+		hidden_effect = {
+			clr_country_flag = DD_no_subject_debuff_flag
+			clr_country_flag = NYDD_ALG_care_tribal_modifier
+			clr_country_flag = no_gank_50_debuff
+			clr_country_flag = NYDD_ALG_dev_possible
+			clr_country_flag = DD_ALG_more_tax_flag_30
+			clr_country_flag = DD_ALG_more_tax_flag_20
+			clr_country_flag = DD_ALG_more_tax_flag_10
+			clr_country_flag = DD_ALG_more_manpower_flag_15
+			clr_country_flag = DD_ALG_more_manpower_flag_10
+			clr_country_flag = DD_ALG_more_manpower_flag_5
+			remove_country_modifier = NYDD_ALG_is_not_my_fault_modifier
+			remove_country_modifier = NYDD_ALG_no_chaos_modifier
+			remove_country_modifier = DD_ALG_11a_modifier
+			remove_country_modifier = DD_ALG_7a_modifier
+			remove_country_modifier = DD_ALG_11a_modifier
+			change_government = republic
+			add_government_reform = NYDD_ALG_free_republic_reform
+			add_republican_tradition = 25
+			remove_historical_friend = AFR
+			AFR = {
+				remove_historical_friend = ROOT
+			}
+		}
+	}
+}
+#15 中抹点
+country_event = {
+	id = DD_ALG.15
+	title = DD_ALG_15_t
+	desc = DD_ALG_15_d
+	picture = SIEGE_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			set_country_flag = DD_cant_not_sent_peace_flag
+		}
+	}
+	after = {
+		clr_country_flag = DD_cant_not_sent_peace_flag
+	}
+
+	option = {
+		name = DD_ALG_15a
+		if = {
+			limit = {
+				war_with = AFR
+			}
+			AFR = {
+				add_stability = -3
+				kill_ruler = yes
+				set_bankruptcy = AFR
+				hidden_effect = {
+					every_ally = {
+						break_alliance = AFR
+					}
+				}
+			}
+			tunisia_area = {
+				limit = {
+					owned_by = AFR
+				}
+				cede_province = ROOT
+				add_core = ROOT
+			}
+		}
+		else = {
+			add_war_exhaustion = -10
+			add_yearly_manpower = 2
+
+			tunisia_area = {
+				add_core = ROOT
+				add_local_autonomy = -100
+				add_nationalism = -20
+			}
+		}
+		change_ruler_stat = {
+			amount = 1
+			type = mil
+		}
+	}
+}
+#16 暗潮
+country_event = {
+	id = DD_ALG.16
+	title = DD_ALG_16_t
+	desc = DD_ALG_16_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		NOT = {
+			has_country_flag = DD_ALG_21a3
+		}
+	}
+	option = {
+		name = DD_ALG_16a
+		define_ruler = {
+			change_adm = 5
+			change_dip = 5
+			change_mil = 5
+			max_age = 30
+		}
+		change_government = republic
+		add_government_reform = presidential_despot_reform
+		add_republican_tradition = -50
+		set_country_flag = DD_ALG_16a
+	}
+}
+#17 明日
+country_event = {
+	id = DD_ALG.17
+	title = DD_ALG_17_t
+	desc = DD_ALG_17_d
+	picture = KING_SICK_IN_BED_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ALG_17a
+		kill_ruler = yes
+		change_government = republic
+		add_government_reform = NYDD_ALG_free_republic_reform
+		add_republican_tradition = 100
+	}
+}
+#18 结局
+country_event = {
+	id = DD_ALG.18
+	title = DD_ALG_18_t
+	desc = DD_ALG_18_d
+	picture = COMET_SIGHTED_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ALG_18a
+		custom_tooltip = DD_ALG_18a_tt
+		set_country_flag = DD_ALG_mission2_flag
+		add_country_modifier = {
+			name = DD_ALG_18a_modifier
+			duration = -1
+		}
+		hidden_effect = {
+			swap_non_generic_missions = yes
+			complete_mission = NYDD_ALG_swordmaker
+		}
+	}
+}
+#差分结局
+country_event = {
+	id = DD_ALG.188
+	title = DD_ALG_188_t
+	desc = DD_ALG_188_d
+	picture = COMET_SIGHTED_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ALG_188a
+		custom_tooltip = DD_ALG_18a_tt
+		set_country_flag = DD_ALG_mission2_flag
+		add_country_modifier = {
+			name = DD_ALG_188a_modifier
+			duration = -1
+		}
+		hidden_effect = {
+			swap_non_generic_missions = yes
+			complete_mission = NYDD_ALG_swordmaker
+		}
+	}
+}
+#19 正义
+country_event = {
+	id = DD_ALG.19
+	title = DD_ALG_19_t
+	desc = DD_ALG_19_d
+	picture = TRADE_GOODS_METALS_AND_MINING_EQUIPENT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ALG_19a
+		add_manpower = 0.001
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+	}
+}
+#20 徒劳
+country_event = {
+	id = DD_ALG.20
+	title = DD_ALG_20_t
+	desc = DD_ALG_20_d
+	picture = COMET_SIGHTED_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ALG_20a
+		add_manpower = -0.001
+		add_prestige = -10
+	}
+}
+#21 犹豫
+country_event = {
+	id = DD_ALG.21
+	title = DD_ALG_21_t
+	desc = {
+		trigger = {
+			has_country_flag = DD_ALG_21a2
+		}
+		desc = DD_ALG_21_d2
+	}
+	desc = {
+		trigger = {
+			has_country_flag = DD_ALG_21a1
+		}
+		desc = DD_ALG_21_d1
+	}
+	desc = DD_ALG_21_d
+	picture = BIG_BOOK_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		NOT = {
+			has_country_flag = end_DD_ALG_2a
+		}
+		NOT = {
+			has_country_flag = DD_ALG_21a3
+		}
+	}
+	after = {
+		hidden_effect = {
+			country_event = {
+				id = DD_ALG.21
+				days = 30
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_ALG_21a3
+				}
+				complete_mission = NYDD_ALG_ally_in_shadow
+				complete_mission = NYDD_ALG_land_under_sun
+			}
+		}
+	}
+	option = {
+		name = DD_ALG_21a
+		trigger = {
+			NOT = {
+				has_country_flag = DD_ALG_21a1
+			}
+		}
+		set_country_flag = DD_ALG_21a1
+	}
+	option = {
+		name = DD_ALG_21a1
+		trigger = {
+			has_country_flag = DD_ALG_21a1
+			NOT = {
+				has_country_flag = DD_ALG_21a2
+			}
+		}
+		set_country_flag = DD_ALG_21a2
+	}
+	option = {
+		name = DD_ALG_21a2
+		trigger = {
+			has_country_flag = DD_ALG_21a2
+		}
+		custom_tooltip = DD_ALG_21a3_tt
+		set_country_flag = DD_ALG_21a3
+	}
+}
+#22 新的希望
+country_event = {
+	id = DD_ALG.22
+	title = DD_ALG_22_t
+	desc = DD_ALG_22_d
+	picture = COMET_SIGHTED_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ALG_22a
+		declare_war_with_cb = {
+			casus_belli = cb_crusade_pheasants
+			who = AFR
+		}
+		custom_tooltip = DD_ALG_22a_tt
+	}
+	after = {
+		country_event = {
+			id = DD_ALG.23
+			days = 365
+			random = 365
+		}
+	}
+}
+#23 理想对决
+country_event = {
+	id = DD_ALG.23
+	title = DD_ALG_23_t
+	desc = DD_ALG_23_d
+	picture = COMET_SIGHTED_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		NOT = {
+			has_country_flag = DD_ALG_battle_AFR_flag
+		}
+	}
+	option = {
+		name = DD_ALG_23a
+
+	}
+	option = {
+		name = DD_ALG_23b
+
+	}
+	after = {
+		country_event = {
+			id = DD_ALG.24
+			days = 1
+		}
+	}
+}
+#24 理想之王
+country_event = {
+	id = DD_ALG.24
+	title = DD_ALG_24_t
+	desc = DD_ALG_24_d
+	picture = COMET_SIGHTED_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ALG_24a
+		custom_tooltip = DD_ALG_24a_tt
+		random_list = {
+			1 = {
+				custom_tooltip = DD_ALG_24a_tt1
+			}
+			1 = {
+				custom_tooltip = DD_ALG_24a_tt2
+			}
+		}
+	}
+	after = {
+		country_event = {
+			id = DD_ALG.25
+			days = 1
+		}
+	}
+}
+#25 万物之中
+country_event = {
+	id = DD_ALG.25
+	title = DD_ALG_25_t
+	desc = DD_ALG_25_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ALG_25a
+		hidden_effect = {
+			change_government = republic
+			add_government_reform = NYDD_ALG_free_republic_reform
+			add_republican_tradition = 50
+		}
+		white_peace = AFR
+		inherit = AFR
+		custom_tooltip = " "
+		DD_AFR_12a = yes
+		custom_tooltip = " "
+		complete_mission = NYDD_ALG_control
+		complete_mission = NYDD_ALG_model
+		complete_mission = NYDD_ALG_care_tribal
+		complete_mission = NYDD_ALG_dev_possible
+		complete_mission = NYDD_ALG_paid_for_loyaty
+		complete_mission = NYDD_ALG_ally_in_shadow
+		complete_mission = NYDD_ALG_our_land_our_blood
+		complete_mission = NYDD_ALG_no_chaos
+		complete_mission = NYDD_ALG_is_not_my_fault
+		complete_mission = NYDD_ALG_our_end
+		complete_mission = NYDD_ALG_encourage
+		complete_mission = NYDD_ALG_land_under_sun
+		complete_mission = NYDD_ALG_live_or_die
+		complete_mission = NYDD_ALG_not_a_slave
+		complete_mission = NYDD_ALG_freedom
+		set_country_flag = DD_ALG_ge_flag
+	}
+}
+#26 尾声
+country_event = {
+	id = DD_ALG.26
+	title = DD_ALG_26_t
+	desc = DD_ALG_26_d
+	picture = COMET_SIGHTED_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ALG_26a
+		custom_tooltip = DD_ALG_26a_tt
+		add_country_modifier = {
+			name = DD_ALG_26a_modifier
+			duration = -1
+		}
+	}
+}
+#27 选举
+country_event = {
+	id = DD_ALG.27
+	title = DD_ALG_27_t
+	desc = {
+		trigger = {
+			has_reform = NYDD_ALG_afr_republic_reform
+		}
+		desc = DD_ALG_27_d1
+	}
+	desc = DD_ALG_27_d
+	picture = ELECTION_REPUBLICAN_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		OR = {
+			has_reform = NYDD_ALG_afr_republic_reform
+			has_reform = NYDD_ALG_free_republic_reform
+		}
+	}
+	option = {
+		name = DD_ALG_27a
+		DD_change_ruler_3_stat = {
+			amount = 1
+		}
+		if = {
+			limit = {
+				has_country_flag = increased_election_cost
+			}
+			add_scaled_republican_tradition = -15
+			clr_country_flag = increased_election_cost
+		}
+		else = {
+			add_scaled_republican_tradition = -10
+		}
+	}
+
+	option = {
+		name = DD_ALG_27a1
+		trigger = {
+			has_reform = NYDD_ALG_afr_republic_reform
+		}
+		define_ruler = {
+			culture = africa_culture
+			religion = catholic
+			adm = 3
+			dip = 3
+			mil = 3
+			min_age = 30
+			max_age = 50
+		}
+		if = {
+			limit = {
+				has_government_attribute = ALG_AFR_zongdu_plus
+			}
+			add_ruler_modifier = {
+				name = DD_ALG_27a1_modifier
+				duration = -1
+			}
+			custom_tooltip = DD_ALG_27a1_tt
+			hidden_effect = {
+				random_list = {
+					1 = {
+						change_adm = 1
+					}
+					1 = {
+						change_dip = 1
+					}
+					1 = {
+						change_mil = 1
+					}
+				}
+			}
+		}
+
+	}
+	option = {
+		name = DD_ALG_27a2
+		trigger = {
+			has_reform = NYDD_ALG_free_republic_reform
+		}
+		if = {
+			limit = {
+				has_government_attribute = NYDD_ALG_real_election_refrom
+				NOT = {
+					has_country_flag = DD_ALG_27a2
+				}
+			}
+			define_ruler = {
+				culture = africa_culture
+				religion = catholic
+				adm = 4
+				dip = 4
+				mil = 4
+				min_age = 30
+				max_age = 50
+			}
+			clr_country_flag = DD_ALG_27a2
+		}
+		else = {
+			define_ruler = {
+				culture = africa_culture
+				religion = catholic
+				adm = 3
+				dip = 3
+				mil = 3
+				min_age = 30
+				max_age = 50
+			}
+			set_country_flag = DD_ALG_27a2
+		}
+
+	}
+	option = {
+		name = DD_ALG_27b1
+		if = {
+			limit = {
+				has_government_attribute = NYDD_ALG_real_election_refrom
+				NOT = {
+					has_country_flag = DD_ALG_27b1
+				}
+			}
+			define_ruler = {
+				culture = algerian
+				religion = sunni
+				adm = 5
+				dip = 3
+				mil = 3
+				min_age = 30
+				max_age = 50
+			}
+			clr_country_flag = DD_ALG_27b1
+		}
+		else = {
+			define_ruler = {
+				culture = algerian
+				religion = sunni
+				adm = 4
+				dip = 2
+				mil = 2
+				min_age = 30
+				max_age = 50
+			}
+			set_country_flag = DD_ALG_27b1
+		}
+
+		if = {
+			limit = {
+				has_reform = NYDD_ALG_afr_republic_reform
+			}
+			custom_tooltip = DD_ALG_27b_tt
+			adm_power_cost = 10
+			dip_power_cost = 10
+			mil_power_cost = 10
+		}
+	}
+	option = {
+		name = DD_ALG_27b2
+		if = {
+			limit = {
+				has_government_attribute = NYDD_ALG_real_election_refrom
+				NOT = {
+					has_country_flag = DD_ALG_27b2
+				}
+			}
+			define_ruler = {
+				culture = berber
+				religion = sunni
+				adm = 3
+				dip = 3
+				mil = 5
+				min_age = 30
+				max_age = 50
+			}
+			clr_country_flag = DD_ALG_27b2
+		}
+		else = {
+			define_ruler = {
+				culture = berber
+				religion = sunni
+				adm = 2
+				dip = 2
+				mil = 4
+				min_age = 30
+				max_age = 50
+			}
+			set_country_flag = DD_ALG_27b2
+		}
+
+		if = {
+			limit = {
+				has_reform = NYDD_ALG_afr_republic_reform
+			}
+			custom_tooltip = DD_ALG_27b_tt
+			adm_power_cost = 10
+			dip_power_cost = 10
+			mil_power_cost = 10
+		}
+	}
+
+}
+#28 死亡选举
+country_event = {
+	id = DD_ALG.28
+	title = DD_ALG_27_t
+	desc = {
+		trigger = {
+			has_reform = NYDD_ALG_afr_republic_reform
+		}
+		desc = DD_ALG_27_d1
+	}
+	desc = DD_ALG_27_d
+	picture = ELECTION_REPUBLICAN_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		OR = {
+			has_reform = NYDD_ALG_afr_republic_reform
+			has_reform = NYDD_ALG_free_republic_reform
+		}
+	}
+	option = {
+		name = DD_ALG_27a1
+		trigger = {
+			has_reform = NYDD_ALG_afr_republic_reform
+		}
+		define_ruler = {
+			culture = africa_culture
+			religion = catholic
+			adm = 3
+			dip = 3
+			mil = 3
+			min_age = 30
+			max_age = 50
+		}
+		if = {
+			limit = {
+				has_government_attribute = ALG_AFR_zongdu_plus
+			}
+			add_ruler_modifier = {
+				name = DD_ALG_27a1_modifier
+				duration = -1
+			}
+			custom_tooltip = DD_ALG_27a1_tt
+			hidden_effect = {
+				random_list = {
+					1 = {
+						change_adm = 1
+					}
+					1 = {
+						change_dip = 1
+					}
+					1 = {
+						change_mil = 1
+					}
+				}
+			}
+		}
+
+	}
+	option = {
+		name = DD_ALG_27a2
+		trigger = {
+			has_reform = NYDD_ALG_free_republic_reform
+		}
+		if = {
+			limit = {
+				has_government_attribute = NYDD_ALG_real_election_refrom
+				NOT = {
+					has_country_flag = DD_ALG_27a2
+				}
+			}
+			define_ruler = {
+				culture = africa_culture
+				religion = catholic
+				adm = 4
+				dip = 4
+				mil = 4
+				min_age = 30
+				max_age = 50
+			}
+			clr_country_flag = DD_ALG_27a2
+		}
+		else = {
+			define_ruler = {
+				culture = africa_culture
+				religion = catholic
+				adm = 3
+				dip = 3
+				mil = 3
+				min_age = 30
+				max_age = 50
+			}
+			set_country_flag = DD_ALG_27a2
+		}
+
+	}
+	option = {
+		name = DD_ALG_27b1
+		if = {
+			limit = {
+				has_government_attribute = NYDD_ALG_real_election_refrom
+				NOT = {
+					has_country_flag = DD_ALG_27b1
+				}
+			}
+			define_ruler = {
+				culture = algerian
+				religion = sunni
+				adm = 5
+				dip = 3
+				mil = 3
+				min_age = 30
+				max_age = 50
+			}
+			clr_country_flag = DD_ALG_27b1
+		}
+		else = {
+			define_ruler = {
+				culture = algerian
+				religion = sunni
+				adm = 4
+				dip = 2
+				mil = 2
+				min_age = 30
+				max_age = 50
+			}
+			set_country_flag = DD_ALG_27b1
+		}
+
+		if = {
+			limit = {
+				has_reform = NYDD_ALG_afr_republic_reform
+			}
+			custom_tooltip = DD_ALG_27b_tt
+			adm_power_cost = 10
+			dip_power_cost = 10
+			mil_power_cost = 10
+		}
+	}
+	option = {
+		name = DD_ALG_27b2
+		if = {
+			limit = {
+				has_government_attribute = NYDD_ALG_real_election_refrom
+				NOT = {
+					has_country_flag = DD_ALG_27b2
+				}
+			}
+			define_ruler = {
+				culture = berber
+				religion = sunni
+				adm = 3
+				dip = 3
+				mil = 5
+				min_age = 30
+				max_age = 50
+			}
+			clr_country_flag = DD_ALG_27b2
+		}
+		else = {
+			define_ruler = {
+				culture = berber
+				religion = sunni
+				adm = 2
+				dip = 2
+				mil = 4
+				min_age = 30
+				max_age = 50
+			}
+			set_country_flag = DD_ALG_27b2
+		}
+
+		if = {
+			limit = {
+				has_reform = NYDD_ALG_afr_republic_reform
+			}
+			custom_tooltip = DD_ALG_27b_tt
+			adm_power_cost = 10
+			dip_power_cost = 10
+			mil_power_cost = 10
+		}
+	}
+}
+#29 寄啦
+country_event = {
+	id = DD_ALG.29
+	title = DD_ALG_29_t
+	desc = DD_ALG_29_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ALG_29a
+		set_country_flag = DD_ALG_refuse_become_subject_flag
+		complete_mission = NYDD_ALG_encourage
+		add_yearly_manpower = 1
+		add_years_of_income = 1
+		add_country_modifier = {
+			name = NYDD_ALG_encourage_modifier
+			duration = 3650
+		}
+		country_event = {
+			id = DD_ALG.8
+		}
+	}
+}
+#30 谈判
+country_event = {
+	id = DD_ALG.30
+	title = DD_ALG_13_t
+	desc = DD_ALG_13_d
+	picture = DIPLOMAT_INTERROGATION_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ALG_13a
+		if = {
+			limit = {
+				has_country_flag = DD_ALG_more_tax_flag_30
+			}
+			custom_tooltip = DD_ALG_13a_tt_max
+			clr_country_flag = DD_ALG_more_tax_flag_30
+			clr_country_flag = DD_ALG_more_tax_flag_20
+			clr_country_flag = DD_ALG_more_tax_flag_10
+		}
+		else_if = {
+			limit = {
+				has_country_flag = DD_ALG_more_tax_flag_20
+			}
+			custom_tooltip = DD_ALG_13a_tt_20_now
+			custom_tooltip = DD_ALG_13a_tt_10
+			set_country_flag = DD_ALG_more_tax_flag_30
+		}
+		else_if = {
+			limit = {
+				has_country_flag = DD_ALG_more_tax_flag_10
+			}
+			custom_tooltip = DD_ALG_13a_tt_10_now
+			custom_tooltip = DD_ALG_13a_tt_10
+			set_country_flag = DD_ALG_more_tax_flag_20
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					has_country_flag = DD_ALG_more_tax_flag_10
+				}
+			}
+			custom_tooltip = DD_ALG_13a_tt_0_now
+			custom_tooltip = DD_ALG_13a_tt_10
+			set_country_flag = DD_ALG_more_tax_flag_10
+		}
+		hidden_effect = {
+			country_event = {
+				id = DD_ALG.13
+			}
+		}
+	}
+	option = {
+		name = DD_ALG_13b
+		if = {
+			limit = {
+				has_country_flag = DD_ALG_more_manpower_flag_15
+			}
+			custom_tooltip = DD_ALG_13b_tt_max
+			clr_country_flag = DD_ALG_more_manpower_flag_15
+			clr_country_flag = DD_ALG_more_manpower_flag_10
+			clr_country_flag = DD_ALG_more_manpower_flag_5
+		}
+		else_if = {
+			limit = {
+				has_country_flag = DD_ALG_more_manpower_flag_10
+			}
+			custom_tooltip = DD_ALG_13b_tt_20_now
+			custom_tooltip = DD_ALG_13b_tt_10
+			set_country_flag = DD_ALG_more_manpower_flag_15
+		}
+		else_if = {
+			limit = {
+				has_country_flag = DD_ALG_more_manpower_flag_5
+			}
+			custom_tooltip = DD_ALG_13b_tt_10_now
+			custom_tooltip = DD_ALG_13b_tt_10
+			set_country_flag = DD_ALG_more_manpower_flag_10
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					has_country_flag = DD_ALG_more_manpower_flag_5
+				}
+			}
+			custom_tooltip = DD_ALG_13b_tt_0_now
+			custom_tooltip = DD_ALG_13b_tt_10
+			set_country_flag = DD_ALG_more_manpower_flag_5
+		}
+		hidden_effect = {
+			country_event = {
+				id = DD_ALG.13
+			}
+		}
+	}
+	option = {
+		name = DD_ALG_13z
+		custom_tooltip = DD_ALG_13z_tt
+	}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+

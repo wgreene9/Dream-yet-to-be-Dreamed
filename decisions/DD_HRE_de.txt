@@ -1,0 +1,287 @@
+country_decisions = {
+	DD_HRE_end_SWA = {
+		major = yes
+		potential = {
+			is_elector = yes
+			is_emperor = no
+			emperor = {
+				tag = SWA
+			}
+			NOT = {
+				hre_reform_passed = emperor_imperial_estates
+			}
+			NOT = {
+				has_global_flag = DD_HRE_free_election_flag
+			}
+		}
+		allow = {
+			is_elector = yes
+			if = {
+				limit = {
+					mission_completed = NYDD_BOH_control_north
+				}
+				emperor = {
+					tag = SWA
+					is_at_war = yes
+					NOT = {
+						war_score = -50
+					}
+
+				}
+			}
+			else = {
+				emperor = {
+					tag = SWA
+					is_at_war = yes
+					NOT = {
+						war_score = -90
+					}
+				}
+				NOT = {
+					hre_reform_passed = emperor_imperial_estates
+				}
+			}
+
+			hre_leagues_enabled = no
+
+			emperor = {
+				NOT = {
+					is_in_war = {
+						casus_belli = cb_DD_brother_war
+					}
+				}
+			}
+			emperor = {
+				NOT = {
+					is_in_war = {
+						casus_belli = cb_religious_league
+					}
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = DD_HRE_end_SWA_tt
+			country_event = {
+				id = DD_HRE.12
+			}
+		}
+		ai_will_do = {
+			factor = 100
+		}
+	}
+	DD_unite_HRE = {
+		major = yes
+		potential = {
+			is_emperor = yes
+			hre_reform_passed = emperor_renovatio
+		}
+		allow = {
+			is_emperor = yes
+			hre_reform_passed = emperor_renovatio
+			is_at_war = no
+			if = {
+				limit = {
+					has_country_flag = DD_easier_form_HRE_flag
+				}
+			}
+			else = {
+				owns_all_provinces = {
+					is_part_of_hre = yes
+				}
+				OR = {
+					hre_reform_passed = emperor_reichstag_collegia
+					hre_reform_passed = emperor_privilegia_de_non_appelando
+				}
+			}
+		}
+		effect = {
+			emperor = {
+				country_event = { id = 9075 tooltip = renovatio_effect }
+			}
+		}
+	}
+	DD_form_HRE = {
+		major = yes
+		potential = {
+			has_country_flag = DD_allow_form_HRE_flag
+			NOT = { tag = HLR }
+			NOT = { tag = ROM }
+			NOT = { tag = PAP }
+		}
+		allow = {
+			hidden_trigger = {
+				has_country_flag = DD_allow_form_HRE_flag
+			}
+			is_at_war = no
+			is_free_or_tributary_trigger = yes
+			owns_all_provinces = {
+				OR = {
+					region = north_german_region
+					region = south_german_region
+					area = tuscany_area
+					area = venetia_area
+					area = lombardy_area
+					area = po_valley_area
+					area = liguria_area
+					area = piedmont_area
+					area = emilia_romagna_area
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				region = north_german_region
+				region = south_german_region
+				area = tuscany_area
+				area = venetia_area
+				area = lombardy_area
+				area = po_valley_area
+				area = liguria_area
+				area = piedmont_area
+				area = emilia_romagna_area
+			}
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			DD_on_change_tag = {
+				tag = HLR
+			}
+			restore_country_name_effect = yes
+			add_country_modifier = {
+				name = "rome_reborn"
+				duration = -1
+			}
+			custom_tooltip = hre_core_tt
+			hidden_effect = {
+				every_province = {
+					limit = {
+						is_part_of_hre = yes
+						OR = {
+							owned_by = ROOT
+							owner = { is_neighbor_of = ROOT }
+						}
+						NOT = { is_core = ROOT }
+					}
+					add_core = emperor
+				}
+			}
+			custom_tooltip = hre_inheritance_tt
+			hidden_effect = {
+				every_country = {
+					limit = {
+						is_part_of_hre = yes
+						is_emperor = no
+						num_of_cities = 1
+					}
+					country_event = { id = 9076 }
+				}
+			}
+			dismantle_hre = yes
+			set_government_rank = 3
+			if = {
+				limit = { has_dlc = "Domination" }
+				add_government_reform = holy_imperial_monarchy_reform
+			}
+			add_adm_power = 250
+			if = {
+				limit = {
+					has_custom_ideas = no
+				}
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			swap_non_generic_missions = yes
+			on_change_tag_effect = yes
+		}
+	}
+	DD_SIC_exit_empire = {
+		major = yes
+		potential = {
+			tag = SIC
+			is_subject = no
+			is_part_of_hre = yes
+			NOT = {
+				has_country_flag = DD_SIC_exit_empire_flag
+			}
+		}
+		allow = {
+			tag = SIC
+			is_subject = no
+		}
+		effect = {
+			set_in_empire = no
+			every_owned_province = {
+				set_in_empire = no
+			}
+			set_country_flag = DD_SIC_exit_empire_flag
+		}
+	}
+	DD_emp_control_free_kingdom = {
+		major = yes
+		potential = {
+			is_emperor = yes
+			has_global_flag = emperor_trying_to_avert_free_kingdom
+			NOT = { has_global_flag = franchs_leave_hre }
+			NOT = { is_year = 1500 }
+		}
+		provinces_to_highlight = {
+			owner = {
+				is_freekingdom_trigger = yes
+				will_leave_for_free_kingdom_trigger = yes
+			}
+		}
+		allow = {
+
+			custom_trigger_tooltip = {
+				tooltip = DD_emp_control_free_kingdom_ttt
+				NOT = {
+					any_country = {
+						will_leave_for_shadow_kingdom_trigger = yes
+						is_shadow_kingdom_eligible_trigger = yes
+						OR = {
+							is_subject = no
+							AND = {
+								is_subject = yes
+								overlord = { # overlord chooses for their vassals if eligible to leave themselves
+									NOT = {
+										is_part_of_hre = yes
+										capital_scope = { region = italy_region }
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		effect = {
+			set_country_flag = free_kingdom_early_success
+			every_country = {
+				limit = {
+					is_shadow_kingdom_eligible_trigger = yes
+					will_leave_for_shadow_kingdom_trigger = yes
+					OR = {
+						is_subject = no
+						AND = {
+							is_subject = yes
+							overlord = { # overlord chooses for their vassals if eligible to leave themselves
+								NOT = {
+									is_part_of_hre = yes
+									capital_scope = { region = italy_region }
+								}
+							}
+						}
+					}
+				}
+				custom_tooltip = shadow_kingdom_will_leave_info_decision_tt
+			}
+			# country_event = {
+			# 	id = shadow_kingdom.3
+			# }
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}

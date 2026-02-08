@@ -1,0 +1,8414 @@
+namespace = DD_FRA
+
+#1
+country_event = {
+	id = DD_FRA.1
+	title = DD_FRA_1_t
+	desc = DD_FRA_1_d
+	picture = CONQUEST_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			every_subject_country = {
+				limit = {
+					is_subject_of_type = appanage
+				}
+				if = {
+					limit = {
+						government = monarchy
+					}
+					add_government_reform = appanage_reform
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_1a
+		# add_country_modifier = {
+		# 	name = DD_FRA_1a_modifier
+		# 	duration = -1
+		# }
+		france_region = {
+			add_permanent_claim = ROOT
+		}
+	}
+
+}
+#2 法兰西统一战争
+country_event = {
+	id = DD_FRA.2
+	title = DD_FRA_2_t
+	desc = DD_FRA_2_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	after = {
+		country_event = {
+			id = DD_FRA.59
+			days = 180
+			random = 180
+		}
+	}
+
+	option = {
+		name = DD_FRA_2a
+		custom_tooltip = DD_FRA_2a_tt
+		set_global_flag = DD_FRA_untie_war_flag
+		custom_tooltip = " "
+		if = {
+			limit = {
+				has_mission = NYDD_FRA_chaos_rule
+			}
+			country_event = {
+				id = DD_FRA.19
+				days = 1
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_2b
+		highlight = yes
+		trigger = {
+			hidden_trigger = {
+				ai = no
+				has_country_flag = DD_FRA_bro_path_flag
+			}
+		}
+		custom_tooltip = DD_FRA_2b_tt
+		every_country = {
+			limit = {
+				is_subject = no
+				capital_scope = {
+					OR = {
+						area = guyenne_area
+						area = languedoc_area
+						area = provence_area
+						area = poitou_area
+						area = bourgogne_area
+						area = west_burgundy_area
+						area = massif_central_area
+						area = savoy_dauphine_area
+						area = pyrenees_area
+					}
+				}
+			}
+			country_event = {
+				id = DD_FRA.29
+				days = 1
+			}
+		}
+		custom_tooltip = DD_FRA_2b_tt2
+		country_event = {
+			id = DD_FRA.60
+			days = 30
+		}
+	}
+}
+#3 法兰西再一统
+country_event = {
+	id = DD_FRA.3
+	title = DD_FRA_3_t
+	desc = DD_FRA_3_d
+	picture = ITALIAN_wars_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = DD_FRA_3a
+		if = {
+			limit = {
+				has_country_flag = DD_FRA_bro_path_flag
+			}
+			DD_on_change_tag = {
+				tag = FR6
+			}
+			custom_tooltip = " "
+			#override_country_name = UNITED_FRANCE
+
+			custom_tooltip = DD_FRA_35b_tt
+			hidden_effect = {
+				swap_free_idea_group = yes
+
+			}
+			hidden_effect = {
+				change_country_color = {
+					color = {
+						20 100 210
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = DD_FRA_mil_path_flag
+				}
+			}
+			custom_tooltip = DD_FRA_3a_tt
+			set_country_flag = DD_FRA_no_more_war_tax_flag
+		}
+		add_prestige_or_monarch_power = {
+			amount = 25
+		}
+		DD_change_ruler_3_stat = {
+			amount = 1
+		}
+		DD_FRA_sprit_war = yes
+	}
+}
+#4 法兰西再一统 （南方）
+country_event = {
+	id = DD_FRA.4
+	title = DD_FRA_4_t
+	desc = {
+		trigger = {
+			is_part_of_hre = yes
+		}
+		desc = DD_FRA_4_d
+	}
+	desc = DD_FRA_4_d2
+	picture = ITALIAN_wars_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+
+
+	option = {
+		name = DD_FRA_4a
+		add_prestige_or_monarch_power = {
+			amount = 25
+		}
+	}
+}
+#5 洛林危机
+country_event = {
+	id = DD_FRA.5
+	title = DD_FRA_5_t
+	desc = DD_FRA_5_d
+	picture = DEATH_OF_HEIR_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		is_subject = yes
+		overlord = {
+			has_mission = NYDD_FRA_chaos_rule
+		}
+		hre_size = 1
+	}
+	option = {
+		name = DD_FRA_5a
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 2
+			}
+		}
+		custom_tooltip = DD_FRA_5a_tt
+		set_country_flag = DD_FRA_5a_flag
+	}
+	option = {
+		name = DD_FRA_5b
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 2
+			}
+		}
+		custom_tooltip = DD_FRA_5b_tt
+		set_country_flag = DD_FRA_5b_flag
+	}
+	after = {
+		if = {
+			limit = {
+				ai = yes
+			}
+			country_event = {
+				id = DD_FRA.6
+				days = 1
+			}
+		}
+		if = {
+			limit = {
+				has_country_flag = DD_FRA_5a_flag
+			}
+			custom_tooltip = DD_FRA_5a_tt
+			emperor = {
+				country_event = {
+					id = DD_FRA.7
+					days = 2
+				}
+			}
+			overlord = {
+				country_event = {
+					id = DD_FRA.8
+					days = 6
+				}
+			}
+		}
+		else = {
+			custom_tooltip = DD_FRA_5b_tt
+			overlord = {
+				country_event = {
+					id = DD_FRA.7
+					days = 2
+				}
+			}
+			emperor = {
+				country_event = {
+					id = DD_FRA.9
+					days = 6
+				}
+			}
+		}
+	}
+}
+#6 洛林危机（广播版）
+country_event = {
+	id = DD_FRA.6
+	title = DD_FRA_5_t
+	desc = DD_FRA_5_d
+	picture = DEATH_OF_HEIR_eventPicture
+
+	major = yes
+	major_trigger = {
+		OR = {
+			capital_scope = {
+				continent = europe
+			}
+			religion_group = christian
+		}
+	}
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_6a
+		tooltip = {
+			if = {
+				limit = {
+					has_country_flag = DD_FRA_5a_flag
+				}
+				custom_tooltip = DD_FRA_5a_tt
+				emperor = {
+					country_event = {
+						id = DD_FRA.7
+						days = 1
+					}
+				}
+				overlord = {
+					country_event = {
+						id = DD_FRA.8
+						days = 5
+					}
+				}
+			}
+			else = {
+				custom_tooltip = DD_FRA_5b_tt
+				overlord = {
+					country_event = {
+						id = DD_FRA.7
+						days = 1
+					}
+				}
+				emperor = {
+					country_event = {
+						id = DD_FRA.9
+						days = 5
+					}
+				}
+			}
+		}
+	}
+}
+#7 洛林宣誓效忠
+country_event = {
+	id = DD_FRA.7
+	title = DD_FRA_7_t
+	desc = DD_FRA_7_d
+	picture = CONQUEST_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_7a
+		create_subject = {
+			subject_type = vassal
+			subject = FROM
+		}
+		FROM = {
+			add_liberty_desire = -25
+		}
+	}
+}
+#8 最后通牒（法兰西）
+country_event = {
+	id = DD_FRA.8
+	title = DD_FRA_8_t
+	desc = DD_FRA_8_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		capital_scope = {
+			OR = {
+				region = france_region
+				is_part_of_hre = yes
+			}
+		}
+	}
+
+	option = {
+		name = DD_FRA_8a
+		ai_chance = {
+			factor = 4
+			modifier = {
+				factor = 2
+				army_strength = {
+					who = emperor
+					value = 1.0
+				}
+			}
+			modifier = {
+				factor = 2
+				is_rival = emperor
+			}
+			modifier = {
+				factor = 2
+				emperor = {
+					NOT = {
+						num_of_allies = 6
+					}
+				}
+			}
+		}
+		custom_tooltip = DD_FRA_8a_tt
+		emperor = {
+			country_event = {
+				id = DD_FRA.11
+				days = 5
+			}
+		}
+		custom_tooltip = " "
+		lorraine_area = {
+			add_permanent_claim = ROOT
+		}
+	}
+	option = {
+		name = DD_FRA_8b
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 2
+				alliance_with = emperor
+			}
+		}
+		add_truce_with = emperor
+		add_prestige = -10
+		add_legitimacy = -10
+		lorraine_area = {
+			limit = {
+				country_or_non_sovereign_subject_holds = emperor
+			}
+			remove_claim = ROOT
+			remove_core = ROOT
+		}
+	}
+}
+#9 出尔反尔（帝国）
+country_event = {
+	id = DD_FRA.9
+	title = DD_FRA_9_t
+	desc = DD_FRA_9_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		capital_scope = {
+			OR = {
+				region = france_region
+				is_part_of_hre = yes
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_9a
+		ai_chance = {
+			factor = 4
+			modifier = {
+				factor = 2
+				LOR = {
+					overlord = {
+						NOT = {
+							army_strength = {
+								who = ROOT
+								value = 0.8
+							}
+						}
+					}
+				}
+
+			}
+			modifier = {
+				factor = 2
+				LOR = {
+					overlord = {
+						is_rival = ROOT
+					}
+				}
+			}
+			modifier = {
+				factor = 5
+				LOR = {
+					overlord = {
+						army_size = FRA
+					}
+				}
+
+			}
+		}
+		custom_tooltip = DD_FRA_9a_tt
+		LOR = {
+			overlord = {
+				country_event = {
+					id = DD_FRA.10
+					days = 5
+				}
+			}
+		}
+		custom_tooltip = " "
+		lorraine_area = {
+			add_permanent_claim = ROOT
+		}
+	}
+	option = {
+		name = DD_FRA_9b
+		ai_chance = {
+			factor = 2
+		}
+		LOR = {
+			overlord = {
+				add_truce_with = ROOT
+			}
+		}
+		add_prestige = -10
+		add_legitimacy = -10
+		lorraine_area = {
+			limit = {
+				country_or_non_sovereign_subject_holds = LOR
+			}
+			set_in_empire = no
+			remove_claim = ROOT
+			remove_core = ROOT
+		}
+	}
+}
+#10 箭在弦上 （法兰西）
+country_event = {
+	id = DD_FRA.10
+	title = DD_FRA_10_t
+	desc = DD_FRA_10_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		capital_scope = {
+			OR = {
+				region = france_region
+				is_part_of_hre = yes
+			}
+		}
+	}
+	after = {
+		hidden_effect = {
+			set_global_flag = DD_FRA_lorrine_happen_flag
+		}
+	}
+	option = {
+		name = DD_FRA_10a
+		ai_chance = {
+			factor = 4
+			modifier = {
+				factor = 2
+				army_strength = {
+					who = FROM
+					value = 0.8
+				}
+			}
+			modifier = {
+				factor = 2
+				is_rival = FROM
+			}
+			modifier = {
+				factor = 2
+				army_size = FROM
+			}
+		}
+		FROM = {
+			declare_war_with_cb = {
+				casus_belli = cb_conquest
+				who = LOR
+				war_goal_province = 189
+			}
+		}
+		189 = {
+			change_controller = FROM
+		}
+		188 = {
+			change_controller = FROM
+		}
+	}
+	option = {
+		name = DD_FRA_10b
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 4
+				is_bankrupt = yes
+			}
+			modifier = {
+				factor = 2
+				is_at_war = yes
+			}
+		}
+		add_truce_with = FROM
+		add_prestige = -10
+		add_legitimacy = -10
+		if = {
+			limit = {
+				overlord_of = LOR
+			}
+			FROM = {
+				create_subject = {
+					subject_type = vassal
+					subject = LOR
+				}
+			}
+		}
+		else = {
+			lorraine_area = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				cede_province = FROM
+				add_core = FROM
+				remove_core = ROOT
+			}
+		}
+	}
+}
+#11 别无选择 （帝国）
+country_event = {
+	id = DD_FRA.11
+	title = DD_FRA_11_t
+	desc = DD_FRA_11_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		capital_scope = {
+			OR = {
+				region = france_region
+				is_part_of_hre = yes
+			}
+		}
+	}
+	after = {
+		hidden_effect = {
+			set_global_flag = DD_FRA_lorrine_happen_flag
+		}
+	}
+	option = {
+		name = DD_FRA_10a
+		ai_chance = {
+			factor = 4
+			modifier = {
+				factor = 2
+				army_strength = {
+					who = FROM
+					value = 0.8
+				}
+			}
+			modifier = {
+				factor = 2
+				is_rival = FROM
+			}
+			modifier = {
+				factor = 2
+				army_size = FROM
+			}
+		}
+		FROM = {
+			declare_war_with_cb = {
+				casus_belli = cb_conquest
+				who = LOR
+				war_goal_province = 189
+			}
+		}
+		4766 = {
+			change_controller = FROM
+		}
+		187 = {
+			change_controller = FROM
+		}
+	}
+	option = {
+		name = DD_FRA_10b
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 4
+				is_bankrupt = yes
+			}
+			modifier = {
+				factor = 2
+				is_at_war = yes
+			}
+		}
+		add_truce_with = FROM
+		add_prestige = -10
+		add_legitimacy = -10
+		if = {
+			limit = {
+				overlord_of = LOR
+			}
+			FROM = {
+				create_subject = {
+					subject_type = vassal
+					subject = LOR
+				}
+			}
+		}
+		else = {
+			lorraine_area = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				cede_province = FROM
+				add_core = FROM
+				remove_core = ROOT
+			}
+		}
+	}
+}
+#12 香槟公爵
+country_event = {
+	id = DD_FRA.12
+	title = DD_FRA_12_t
+	desc = {
+		trigger = {
+			has_country_flag = DD_FRA_mil_path_flag
+		}
+		desc = DD_FRA_12_d2
+	}
+	desc = DD_FRA_12_d
+	picture = DEATH_OF_HEIR_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		overlord_of = CHP
+	}
+	immediate = {
+		hidden_effect = {
+			set_country_flag = DD_cant_not_sent_peace_flag
+		}
+	}
+	after = {
+		clr_country_flag = DD_cant_not_sent_peace_flag
+	}
+
+	option = {
+		name = DD_FRA_12a
+		trigger = {
+			has_country_flag = DD_FRA_bro_path_flag
+		}
+		create_subject = {
+			subject_type = integrated_personal_union
+			subject = CHP
+		}
+	}
+	option = {
+		name = DD_FRA_12b
+		trigger = {
+			has_country_flag = DD_FRA_bro_path_flag
+		}
+		CHP = {
+			add_liberty_desire = -50
+		}
+	}
+	option = {
+		name = DD_FRA_12c
+		trigger = {
+			has_country_flag = DD_FRA_mil_path_flag
+		}
+		tooltip = {
+			inherit = CHP
+		}
+		hidden_effect = {
+			CHP = {
+				every_owned_province = {
+					cede_province = ROOT
+					if = {
+						limit = {
+							is_core = CHP
+						}
+						add_core = ROOT
+					}
+				}
+			}
+		}
+	}
+}
+#13 公益同盟
+country_event = {
+	id = DD_FRA.13
+	title = DD_FRA_13_t
+	desc = DD_FRA_13_d
+	picture = NOBLE_ESTATE_DEMANDS_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_13a
+		ai_chance = {
+			factor = 8
+		}
+		set_country_flag = DD_FRA_public_union_leader_flag
+		custom_tooltip = DD_FRA_13a_tt
+		set_global_flag = DD_FRA_form_public_union_flag
+		set_country_flag = DD_FRA_part_of_public_union_flag
+		hidden_effect = {
+			save_global_event_target_as = fra_public_union_leader
+			FRA = {
+				country_event = {
+					id = DD_FRA.14
+					days = 30
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_13b
+		ai_chance = {
+			factor = 2
+		}
+		trigger = {
+			ai = yes
+			tag = CHP
+		}
+		FRA = {
+			random_subject_country = {
+				limit = {
+					is_subject_of_type = appanage
+					NOT = {
+						OR = {
+							tag = LOR
+							tag = CHP
+							tag = BRI
+						}
+					}
+					if = {
+						limit = {
+							FRA = {
+								OR = {
+									overlord_of = PIC
+									overlord_of = PTU
+								}
+							}
+						}
+						OR = {
+							tag = PIC
+							tag = PTU
+						}
+					}
+				}
+				country_event = {
+					id = DD_FRA.13
+					days = 3
+				}
+			}
+		}
+	}
+}
+#14 暗潮涌动
+country_event = {
+	id = DD_FRA.14
+	title = DD_FRA_14_t
+	desc = DD_FRA_14_d
+	picture = NOBLE_ESTATE_eventPicture
+
+	is_triggered_only = yes
+	after = {
+		country_event = {
+			id = DD_FRA.115
+			days = 1825
+			random = 1825
+		}
+	}
+	option = {
+		name = DD_FRA_14a
+		trigger = {
+			overlord_of = PIC
+		}
+		PIC = {
+			add_liberty_desire = 25
+			set_country_flag = DD_FRA_search_flag
+		}
+	}
+	option = {
+		name = DD_FRA_14b
+		trigger = {
+			overlord_of = PTU
+		}
+		PTU = {
+			add_liberty_desire = 25
+			set_country_flag = DD_FRA_search_flag
+		}
+	}
+	option = {
+		name = DD_FRA_14c
+		trigger = {
+			overlord_of = CHP
+			OR = {
+				has_country_flag = DD_FRA_nrm_path_flag
+				has_country_flag = DD_FRA_eng_path_flag
+			}
+		}
+		CHP = {
+			add_liberty_desire = 25
+			set_country_flag = DD_FRA_search_flag
+		}
+	}
+	option = {
+		name = DD_FRA_14d
+		trigger = {
+			overlord_of = BER
+		}
+		BER = {
+			add_liberty_desire = 25
+			set_country_flag = DD_FRA_search_flag
+		}
+	}
+
+	after = {
+		if = {
+			limit = {
+				any_subject_country = {
+					has_country_flag = DD_FRA_public_union_leader_flag
+					has_country_flag = DD_FRA_search_flag
+				}
+			}
+			country_event = {
+				id = DD_FRA.15
+				days = 7
+				random = 7
+			}
+		}
+		else = {
+			country_event = {
+				id = DD_FRA.16
+				days = 7
+				random = 7
+			}
+		}
+
+	}
+}
+#15 原形毕露
+country_event = {
+	id = DD_FRA.15
+	title = DD_FRA_15_t
+	desc = DD_FRA_15_d
+	picture = SPY_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			set_country_flag = DD_FRA_win_public_union_flag
+		}
+	}
+	option = {
+		name = DD_FRA_15a
+		custom_tooltip = DD_FRA_15a_tt
+		set_country_flag = DD_FRA_unlock_public_war_flag
+	}
+}
+#16 一无所获
+country_event = {
+	id = DD_FRA.16
+	title = DD_FRA_16_t
+	desc = DD_FRA_16_d
+	picture = BAD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		NOT = {
+			has_country_flag = DD_FRA_win_public_union_flag
+		}
+	}
+	option = {
+		name = DD_FRA_16a
+		add_legitimacy = -5
+		every_subject_country = {
+			add_liberty_desire = 10
+		}
+	}
+}
+#17 羊毛誓约
+country_event = {
+	id = DD_FRA.17
+	title = DD_FRA_17_t
+	desc = DD_FRA_17_d
+	picture = KNIGHTS_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		capital_scope = {
+			region = france_region
+		}
+	}
+	option = {
+		name = DD_FRA_17a
+		custom_tooltip = DD_FRA_17a_tt
+		set_country_flag = DD_FRA_wool_union_part_flag
+	}
+	after = {
+		set_global_flag = DD_FRA_form_wool_union_flag
+		every_country = {
+			limit = {
+				culture_group = french
+				is_subject = no
+				capital_scope = {
+					OR = {
+						area = guyenne_area
+						area = languedoc_area
+						area = provence_area
+						area = poitou_area
+						area = bourgogne_area
+						area = west_burgundy_area
+						area = massif_central_area
+						area = savoy_dauphine_area
+						area = pyrenees_area
+					}
+				}
+			}
+			country_event = {
+				id = DD_FRA.18
+				days = 1
+			}
+		}
+
+
+	}
+}
+#18 加入羊毛誓约？
+country_event = {
+	id = DD_FRA.18
+	title = DD_FRA_18_t
+	desc = DD_FRA_18_d
+	picture = CONQUEST_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		capital_scope = {
+			region = france_region
+		}
+	}
+
+	option = {
+		name = DD_FRA_18a
+		ai_chance = {
+			factor = 8
+			modifier = {
+				factor = 2
+				OR = {
+					is_rival = FRA
+					FRA = {
+						is_rival = ROOT
+					}
+				}
+			}
+		}
+		custom_tooltip = DD_FRA_17a_tt
+		set_country_flag = DD_FRA_wool_union_part_flag
+	}
+	option = {
+		name = DD_FRA_18b
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 2
+				army_size = FRA
+			}
+		}
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+	}
+}
+#19 国王的演讲
+country_event = {
+	id = DD_FRA.19
+	title = DD_FRA_19_t
+	desc = DD_FRA_19_d
+	picture = PARLIAMENT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_19a
+		add_country_modifier = {
+			name = DD_FRA_19a_modifier
+			duration = 9125
+		}
+		custom_tooltip = DD_FRA_19a_tt
+	}
+	after = {
+		if = {
+			limit = {
+				BUR = {
+					exists = yes
+					is_subject = no
+				}
+			}
+			BUR = {
+				country_event = {
+					id = DD_FRA.17
+					days = 1
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				GUY = {
+					exists = yes
+					is_subject = no
+				}
+			}
+			GUY = {
+				country_event = {
+					id = DD_FRA.17
+					days = 1
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				PRO = {
+					exists = yes
+					is_subject = no
+				}
+			}
+			PRO = {
+				country_event = {
+					id = DD_FRA.17
+					days = 1
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				any_country = {
+					culture_group = french
+					is_subject = no
+					capital_scope = {
+						OR = {
+							area = guyenne_area
+							area = languedoc_area
+							area = provence_area
+							area = poitou_area
+							area = bourgogne_area
+							area = west_burgundy_area
+							area = massif_central_area
+							area = savoy_dauphine_area
+							area = pyrenees_area
+						}
+					}
+				}
+			}
+			random_country = {
+				limit = {
+					culture_group = french
+					is_subject = no
+					capital_scope = {
+						OR = {
+							area = guyenne_area
+							area = languedoc_area
+							area = provence_area
+							area = poitou_area
+							area = bourgogne_area
+							area = west_burgundy_area
+							area = massif_central_area
+							area = savoy_dauphine_area
+							area = pyrenees_area
+						}
+					}
+				}
+				country_event = {
+					id = DD_FRA.17
+					days = 1
+				}
+			}
+		}
+	}
+}
+#199
+country_event = {
+	id = DD_FRA.199
+	title = DD_FRA_199_t
+	desc = DD_FRA_199_d
+	picture = PARLIAMENT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_199a
+		add_country_modifier = {
+			name = DD_FRA_19a_modifier
+			duration = 9125
+		}
+		custom_tooltip = DD_FRA_19a_tt
+	}
+}
+#20 巴黎协定
+country_event = {
+	id = DD_FRA.20
+	title = DD_FRA_20_t
+	desc = DD_FRA_20_d
+	picture = BAD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_20a
+		add_war_exhaustion = 5
+		custom_tooltip = " "
+		set_estate_privilege = DD_estate_noble_FRA_paris
+		set_estate_privilege = estate_nobles_french_strong_duchies
+		custom_tooltip = " "
+		country_event = {
+			id = DD_FRA.21
+			days = 3
+		}
+	}
+
+}
+#21 大宪章的余波
+country_event = {
+	id = DD_FRA.21
+	title = DD_FRA_21_t
+	desc = DD_FRA_21_d
+	picture = SIEGE_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			random_owned_province = {
+				limit = {
+					culture = anglois
+					region = british_isles_region
+				}
+				add_core = EN3
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_21a
+		wessex_area = {
+			limit = {
+				owned_by = ROOT
+			}
+			add_local_autonomy = 20
+		}
+		random_owned_province = {
+			limit = {
+				is_core = EN3
+			}
+			add_nationalism = 10
+			spawn_rebels = {
+				size = 2
+				type = nationalist_rebels
+				friend = EN3
+				separatists_target = EN3
+				win = yes
+			}
+		}
+		custom_tooltip = " "
+		country_event = {
+			id = DD_FRA.22
+			days = 30
+		}
+	}
+}
+#22 王子
+country_event = {
+	id = DD_FRA.22
+	title = DD_FRA_22_t
+	desc = DD_FRA_22_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_22a
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+		custom_tooltip = " "
+		country_event = {
+			id = DD_FRA.23
+			days = 3
+		}
+	}
+}
+#23 幽会
+country_event = {
+	id = DD_FRA.23
+	title = DD_FRA_23_t
+	desc = DD_FRA_23_d
+	picture = CONSORT_DOING_BADLY_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_23a
+		custom_tooltip = " "
+		country_event = {
+			id = DD_FRA.24
+			days = 3
+		}
+	}
+}
+#24	夜
+country_event = {
+	id = DD_FRA.24
+	title = DD_FRA_24_t
+	desc = DD_FRA_24_d
+	picture = KING_SICK_IN_BED_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_24a
+		kill_ruler = yes
+		country_event = {
+			id = DD_FRA.25
+			days = 1
+		}
+	}
+}
+#25 决斗
+country_event = {
+	id = DD_FRA.25
+	title = DD_FRA_25_t
+	desc = DD_FRA_25_d
+	picture = WAR_OF_THE_ROSES_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	after = {
+		country_event = {
+			id = DD_FRA.90
+			days = 180
+			random = 180
+		}
+		set_country_flag = DD_FRA_branch_mission_flag
+		swap_non_generic_missions = yes
+		country_event = {
+			id = DD_FRA.26
+			days = 3
+		}
+	}
+	option = {
+		name = DD_FRA_25a
+		ai_chance = {
+			factor = 3.5
+		}
+		set_country_flag = DD_FRA_nrm_path_flag
+		clr_country_flag = DD_FRA_eng_path_flag
+		clr_country_flag = DD_FRA_bro_path_flag
+		clr_country_flag = DD_FRA_mil_path_flag
+		custom_tooltip = DD_FRA_25a_tt
+		DD_FRA_25a = yes
+	}
+	option = {
+		name = DD_FRA_25b
+		ai_chance = {
+			factor = 3.5
+		}
+		set_country_flag = DD_FRA_eng_path_flag
+		clr_country_flag = DD_FRA_nrm_path_flag
+		clr_country_flag = DD_FRA_bro_path_flag
+		clr_country_flag = DD_FRA_mil_path_flag
+		custom_tooltip = DD_FRA_25b_tt
+		DD_FRA_25b = yes
+
+		hidden_effect = {
+			remove_heir = {
+				allow_new_heir = no
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_25c
+		ai_chance = {
+			factor = 2
+		}
+		set_country_flag = DD_FRA_bro_path_flag
+		clr_country_flag = DD_FRA_nrm_path_flag
+		clr_country_flag = DD_FRA_eng_path_flag
+		clr_country_flag = DD_FRA_mil_path_flag
+		custom_tooltip = DD_FRA_25c_tt
+		DD_FRA_25c = yes
+		hidden_effect = {
+			remove_heir = {
+				allow_new_heir = no
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_25d
+		ai_chance = {
+			factor = 1
+		}
+		custom_tooltip = DD_FRA_25d_tt
+		set_country_flag = DD_FRA_mil_path_flag
+		clr_country_flag = DD_FRA_nrm_path_flag
+		clr_country_flag = DD_FRA_bro_path_flag
+		clr_country_flag = DD_FRA_eng_path_flag
+		DD_FRA_25d = yes
+
+		hidden_effect = {
+			remove_heir = {
+				allow_new_heir = no
+			}
+		}
+	}
+
+}
+#26 不义之冠
+country_event = {
+	id = DD_FRA.26
+	title = DD_FRA_26_t
+	desc = {
+		trigger = {
+			has_country_flag = DD_FRA_eng_path_flag
+		}
+		desc = DD_FRA_26_d2
+	}
+	desc = {
+		trigger = {
+			has_country_flag = DD_FRA_bro_path_flag
+		}
+		desc = DD_FRA_26_d3
+	}
+	desc = {
+		trigger = {
+			has_country_flag = DD_FRA_mil_path_flag
+		}
+		desc = DD_FRA_26_d4
+	}
+	desc = DD_FRA_26_d
+	picture = {
+		trigger = {
+			has_country_flag = DD_FRA_eng_path_flag
+		}
+		picture = OVEREXTENSION_eventPicture
+	}
+	picture = {
+		trigger = {
+			has_country_flag = DD_FRA_bro_path_flag
+		}
+		picture = CONSORT_DOING_BADLY_eventPicture
+	}
+	picture = {
+		trigger = {
+			has_country_flag = DD_FRA_mil_path_flag
+		}
+		picture = QUEEN_AT_COUNCIL_TABLE_eventPicture
+	}
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_26a
+		trigger = {
+			has_country_flag = DD_FRA_nrm_path_flag
+		}
+		add_legitimacy = -15
+	}
+	option = {
+		name = DD_FRA_26b
+		trigger = {
+			has_country_flag = DD_FRA_eng_path_flag
+		}
+		add_legitimacy = -30
+	}
+	option = {
+		name = DD_FRA_26c
+		trigger = {
+			has_country_flag = DD_FRA_bro_path_flag
+		}
+		add_legitimacy = -10
+		DD_FRA_28a = yes
+	}
+	option = {
+		name = DD_FRA_26d
+		trigger = {
+			has_country_flag = DD_FRA_mil_path_flag
+		}
+		DD_FRA_29a = yes
+		custom_tooltip = " "
+		country_event = {
+			id = DD_FRA.30
+			days = 3
+		}
+	}
+	after = {
+		country_event = {
+			id = DD_FRA.27
+			days = 10
+			random = 10
+		}
+	}
+}
+#27 巴黎之夜
+country_event = {
+	id = DD_FRA.27
+	title = DD_FRA_27_t
+	desc = {
+		trigger = {
+			has_country_flag = DD_FRA_bro_path_flag
+		}
+		desc = DD_FRA_27_d2
+	}
+	desc = {
+		trigger = {
+			has_country_flag = DD_FRA_mil_path_flag
+		}
+		desc = DD_FRA_27_d3
+	}
+	desc = DD_FRA_27_d
+	picture = OVEREXTENSION_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		capital_scope = {
+			region = france_region
+		}
+	}
+	option = {
+		name = DD_FRA_27a
+		complete_mission = NYDD_FRA_chaos_rule
+		every_subject_country = {
+			add_liberty_desire = 25
+		}
+		set_global_flag = DD_FRA_pari_night_flag
+	}
+	after = {
+		if = {
+			limit = {
+				overlord_of = BRI
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_FRA_mil_path_flag
+					BRI = {
+						has_ruler_modifier = EDG_flavor_BRI_mission_0_modifier
+					}
+				}
+				country_event = {
+					id = DD_FRA.110
+					days = 30
+				}
+			}
+			else = {
+				BRI = {
+					country_event = {
+						id = DD_FRA.288
+						days = 1
+					}
+				}
+			}
+		}
+
+		if = {
+			limit = {
+				overlord_of = CHP
+				OR = {
+					has_country_flag = DD_FRA_nrm_path_flag
+					has_country_flag = DD_FRA_eng_path_flag
+				}
+			}
+			CHP = {
+				country_event = {
+					id = DD_FRA.13
+					days = 3
+				}
+
+				if = {
+					limit = {
+						has_country_flag = CHP_start_ruler_flag
+					}
+					DD_FRA_29a2 = yes
+				}
+				else = {
+					DD_FRA_29a = yes
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					has_country_flag = DD_FRA_bro_path_flag
+				}
+				NOT = {
+					has_country_flag = DD_FRA_mil_path_flag
+				}
+			}
+			random_subject_country = {
+				limit = {
+					is_subject_of_type = appanage
+					NOT = {
+						OR = {
+							tag = LOR
+							tag = CHP
+							tag = BRI
+						}
+					}
+					if = {
+						limit = {
+							ROOT = {
+								OR = {
+									overlord_of = PIC
+									overlord_of = PTU
+								}
+							}
+						}
+						OR = {
+							tag = PIC
+							tag = PTU
+						}
+					}
+				}
+
+				country_event = {
+					id = DD_FRA.13
+					days = 3
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				overlord_of = CHP
+				OR = {
+					has_country_flag = DD_FRA_bro_path_flag
+					has_country_flag = DD_FRA_mil_path_flag
+				}
+			}
+			country_event = {
+				id = DD_FRA.12
+				days = 30
+				random = 30
+			}
+		}
+		if = {
+			limit = {
+				has_country_flag = DD_FRA_mil_path_flag
+			}
+			country_event = {
+				id = DD_FRA.33
+				days = 60
+				random = 60
+			}
+		}
+	}
+}
+#28 布列塔尼独走
+country_event = {
+	id = DD_FRA.28
+	title = DD_FRA_28_t
+	desc = DD_FRA_28_d
+	picture = BAD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_28a
+		tooltip = {
+			BRI = {
+				grant_independence = yes
+			}
+		}
+	}
+}
+#288 布列塔尼独走（布列塔尼视角
+country_event = {
+	id = DD_FRA.288
+	title = DD_FRA_288_t
+	desc = DD_FRA_288_d
+	picture = BAD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_288a
+		add_truce_with = FROM
+		grant_independence = yes
+		remove_opinion = {
+			who = FROM
+			modifier = EDG_flavor_BRI_mission_0_a_opinion
+		}
+		FROM = {
+			remove_opinion = {
+				who = BRI
+				modifier = EDG_flavor_BRI_mission_0_b_opinion
+			}
+			custom_tooltip = " "
+			country_event = {
+				id = DD_FRA.28
+				days = 1
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_288b
+		trigger = {
+			ai = no
+			FROM = {
+				NOT = {
+					has_country_flag = DD_FRA_mil_path_flag
+				}
+			}
+		}
+		add_liberty_desire = -50
+		from = {
+			create_subject = {
+				subject_type = appanage
+				subject = ROOT
+			}
+		}
+	}
+}
+#29 巴黎的橄榄枝
+country_event = {
+	id = DD_FRA.29
+	title = DD_FRA_29_t
+	desc = DD_FRA_29_d
+	picture = QUEEN_AT_COUNCIL_TABLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_29a
+		set_country_flag = DD_FRA_south_join_flag
+	}
+	option = {
+		name = DD_FRA_29b
+		trigger = {
+			ai = no
+		}
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+	}
+}
+
+#30 日暮骑士
+country_event = {
+	id = DD_FRA.30
+	title = DD_FRA_30_t
+	desc = DD_FRA_30_d
+	picture = TOURNAMENT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_30a
+		add_army_tradition_or_mil_power = {
+			amount = 10
+		}
+		custom_tooltip = " "
+		country_event = {
+			id = DD_FRA.31
+			days = 3
+		}
+	}
+}
+#31 法兰西复兴协会
+country_event = {
+	id = DD_FRA.31
+	title = DD_FRA_31_t
+	desc = DD_FRA_31_d
+	picture = MILITARISTICALLY_TALENTED_RULER_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_31a
+		DD_FRA_31a = yes
+
+		#复兴协会
+		add_government_reform = NYDD_FRA_mil_reform
+		set_country_flag = DD_FRA_milai_flag
+		add_government_power = {
+			mechanic_type = DD_FRA_war_mechanic
+			power_type = DD_FRA_war_power
+			value = 25
+		}
+	}
+}
+#32 无名之辈
+country_event = {
+	id = DD_FRA.32
+	title = DD_FRA_32_t
+	desc = DD_FRA_32_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_32a
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+	}
+}
+#33 秋后算账
+country_event = {
+	id = DD_FRA.33
+	title = DD_FRA_33_t
+	desc = {
+		trigger = {
+			has_country_flag = DD_FRA_mil_path_flag
+		}
+		desc = DD_FRA_33_d1
+	}
+	desc = {
+		trigger = {
+			has_country_flag = DD_FRA_bro_path_flag
+		}
+		desc = DD_FRA_33_d2
+	}
+	desc = DD_FRA_33_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = DD_FRA_33a
+		change_estate_land_share = {
+			estate = all
+			share = -5
+		}
+		custom_tooltip = " "
+		if = {
+			limit = {
+				has_country_flag = DD_FRA_mil_path_flag
+			}
+
+			if = {
+				limit = {
+					has_estate_privilege = DD_estate_noble_FRA_paris
+				}
+				remove_estate_privilege = DD_estate_noble_FRA_paris
+			}
+			custom_tooltip = " "
+			if = {
+				limit = {
+					overlord_of = BRI
+				}
+				custom_tooltip = DD_FRA_33a_tt1
+				BRI = {
+					grant_independence = yes
+				}
+				custom_tooltip = " "
+			}
+			every_subject_country = {
+				limit = {
+					NOT = {
+						tag = LOR
+					}
+					NOT = {
+						tag = BRI
+					}
+					is_subject_of_type = appanage
+				}
+				hidden_effect = {
+					create_alliance = this
+				}
+				declare_war_with_cb = {
+					casus_belli = cb_civil_war_triggered_DD
+					who = ROOT
+				}
+				hidden_effect = {
+					NYDD_country_start_effect = yes
+					capital_scope = {
+						infantry = PREV
+						infantry = PREV
+					}
+				}
+			}
+			custom_tooltip = " "
+			if = {
+				limit = {
+					NOT = {
+						mission_completed = NYDD_FRA_deal_with_subject
+					}
+				}
+				complete_mission = NYDD_FRA_deal_with_subject
+			}
+		}
+		else_if = {
+			limit = {
+				has_country_flag = DD_FRA_bro_path_flag
+			}
+			custom_tooltip = DD_FRA_33a_tt3
+			set_estate_privilege = DD_estate_noble_super_strong
+			every_subject_country = {
+				add_liberty_desire = -10
+			}
+		}
+		else = {
+			# limit = {
+			# 	has_country_flag = DD_FRA_nrm_path_flag
+			# }
+			custom_tooltip = DD_FRA_33a_tt4
+			set_country_flag = DD_FRA_allow_annex_subject_down_10_crownland_flag
+			capital_scope = {
+				noble_rebels = 3
+			}
+			random_owned_province = {
+				noble_rebels = 2
+			}
+		}
+	}
+}
+#34 小不列颠的命运
+country_event = {
+	id = DD_FRA.34
+	title = DD_FRA_34_t
+	desc = DD_FRA_34_d
+	picture = CULTURE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_34a
+		brittany_area = {
+			limit = {
+				culture = briton
+			}
+			change_culture = breton
+			add_devastation = 25
+		}
+		custom_tooltip = " "
+		custom_tooltip = DD_FRA_34a_tt
+		DD_FRA_sprit_war = yes
+	}
+	option = {
+		name = DD_FRA_34b
+		brittany_area = {
+			limit = {
+				culture = briton
+			}
+			add_nationalism = -10
+			add_province_modifier = {
+				name = DD_FRA_34b_modifier
+				duration = 18250
+			}
+		}
+		custom_tooltip = DD_FRA_34b_tt
+		custom_tooltip = " "
+		custom_tooltip = DD_FRA_34a_tt
+		DD_FRA_sprit_peace = yes
+	}
+	after = {
+		country_event = {
+			id = DD_FRA.97
+			days = 1
+			random = 3
+		}
+	}
+}
+#35 审判叛党
+country_event = {
+	id = DD_FRA.35
+	title = DD_FRA_35_t
+	desc = {
+		trigger = {
+			has_country_flag = DD_FRA_mil_path_flag
+		}
+		desc = DD_FRA_35_d2
+	}
+	desc = DD_FRA_35_d
+	picture = CONQUEST_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_35a
+		trigger = {
+			has_country_flag = DD_FRA_mil_path_flag
+		}
+		DD_on_change_tag = {
+			tag = FR7
+		}
+
+		#override_country_name = GREAT_FRA
+		custom_tooltip = " "
+		custom_tooltip = DD_FRA_35a_tt
+		hidden_effect = {
+			swap_free_idea_group = yes
+		}
+		add_country_modifier = {
+			name = DD_FRA_35a_modifier
+			duration = 9125
+		}
+		hidden_effect = {
+			change_country_color = {
+				color = {
+					20 50 150
+				}
+			}
+		}
+		DD_FRA_35_reward = yes
+	}
+	option = {
+		name = DD_FRA_35b
+		trigger = {
+			has_country_flag = DD_FRA_bro_path_flag
+		}
+		#改去统一法兰西触发。
+		# DD_on_change_tag = {
+		# 	tag = FR6
+		# }
+		# custom_tooltip = " "
+		# #override_country_name = UNITED_FRANCE
+
+		# custom_tooltip = DD_FRA_35b_tt
+		change_government = monarchy
+		add_government_reform = NYDD_FRA_union_reform
+		# hidden_effect = {
+		# 	change_country_color = {
+		# 		color = {
+		# 			20 100 210
+		# 		}
+		# 	}
+		# }
+		custom_tooltip = " "
+		if = {
+			limit = {
+				OR = {
+					has_estate_privilege = DD_estate_noble_FRA_BUR_S
+					has_estate_privilege = DD_estate_noble_FRA_GUY_S
+					has_estate_privilege = DD_estate_noble_FRA_PRO_S
+					has_estate_privilege = DD_estate_noble_FRA_minor_S
+				}
+			}
+			custom_tooltip = DD_FRA_35b_tt2
+			set_country_flag = DD_FRA_35b_flag
+		}
+		else = {
+			DD_FRA_35_reward = yes
+		}
+		custom_tooltip = " "
+		country_event = {
+			id = DD_FRA.36
+		}
+	}
+	option = {
+		name = DD_FRA_35c
+		trigger = {
+			OR = {
+				has_country_flag = DD_FRA_eng_path_flag
+				has_country_flag = DD_FRA_nrm_path_flag
+			}
+		}
+		DD_FRA_35_reward = yes
+	}
+
+}
+#36 宫相内阁
+country_event = {
+	id = DD_FRA.36
+	title = DD_FRA_36_t
+	desc = DD_FRA_36_d
+	picture = ADVISOR_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_36a
+		add_ruler_modifier = {
+			name = DD_FRA_36a_modifier
+			duration = -1
+		}
+	}
+	option = {
+		name = DD_FRA_36b
+		add_ruler_modifier = {
+			name = DD_FRA_36b_modifier
+			duration = -1
+		}
+	}
+	option = {
+		name = DD_FRA_36c
+		add_ruler_modifier = {
+			name = DD_FRA_36c_modifier
+			duration = -1
+		}
+	}
+	option = {
+		name = DD_FRA_36d
+		add_ruler_modifier = {
+			name = DD_FRA_36d_modifier
+			duration = -1
+		}
+	}
+}
+#37 敕令
+country_event = {
+	id = DD_FRA.37
+	title = DD_FRA_37_t
+	desc = DD_FRA_37_d
+	picture = REFORM_eventPicture
+
+	is_triggered_only = yes
+	#和平
+	option = {
+		name = DD_FRA_37a1
+		trigger = {
+			check_variable = {
+				fra_sprit_peace = 1
+			}
+			NOT = { has_country_modifier = DD_FRA_37a_modifier1 }
+		}
+		add_country_modifier = {
+			name = DD_FRA_37a_modifier1
+			duration = -1
+		}
+		custom_tooltip = DD_FRA_37a1_tt
+		hidden_effect = {
+			every_country = {
+				add_aggressive_expansion = {
+					who = ROOT
+					value = -20
+					apply_calc = no
+				}
+			}
+		}
+		hidden_effect = {
+			change_variable = {
+				fra_sprit_peace = -1
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_37a2
+		trigger = {
+			check_variable = {
+				fra_sprit_peace = 1
+			}
+			NOT = { has_country_modifier = DD_FRA_37a_modifier2 }
+		}
+		add_country_modifier = {
+			name = DD_FRA_37a_modifier2
+			duration = -1
+		}
+		custom_tooltip = DD_FRA_37a2_tt
+		hidden_effect = {
+			change_variable = {
+				fra_sprit_peace = -1
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_37a3
+		trigger = {
+			check_variable = {
+				fra_sprit_peace = 1
+			}
+			NOT = { has_country_modifier = DD_FRA_37a_modifier3 }
+		}
+		add_country_modifier = {
+			name = DD_FRA_37a_modifier3
+			duration = -1
+		}
+		custom_tooltip = DD_FRA_37a3_tt
+		hidden_effect = {
+			every_owned_province = {
+				add_nationalism = -5
+			}
+		}
+		hidden_effect = {
+			change_variable = {
+				fra_sprit_peace = -1
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_37a4
+		trigger = {
+			check_variable = {
+				fra_sprit_peace = 1
+			}
+			NOT = { has_country_modifier = DD_FRA_37a_modifier4 }
+		}
+		add_country_modifier = {
+			name = DD_FRA_37a_modifier4
+			duration = -1
+		}
+		DD_add_ruler_personality = {
+			personality = just_personality
+		}
+		hidden_effect = {
+			change_variable = {
+				fra_sprit_peace = -1
+			}
+		}
+	}
+	#战争
+	option = {
+		name = DD_FRA_37b1
+		trigger = {
+			check_variable = {
+				fra_sprit_war = 1
+			}
+			NOT = { has_country_modifier = DD_FRA_37b_modifier1 }
+		}
+		add_country_modifier = {
+			name = DD_FRA_37b_modifier1
+			duration = -1
+		}
+		custom_tooltip = DD_FRA_37b1_tt
+		tooltip = {
+			add_country_modifier = {
+				name = DD_FRA_37b_modifier1_2
+				duration = 365
+			}
+		}
+		hidden_effect = {
+			change_variable = {
+				fra_sprit_war = -1
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_37b2
+		trigger = {
+			check_variable = {
+				fra_sprit_war = 1
+			}
+			NOT = { has_country_modifier = DD_FRA_37b_modifier2 }
+		}
+		add_country_modifier = {
+			name = DD_FRA_37b_modifier2
+			duration = -1
+		}
+		custom_tooltip = DD_FRA_37b2_tt
+		hidden_effect = {
+			change_variable = {
+				fra_sprit_war = -1
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_37b3
+		trigger = {
+			check_variable = {
+				fra_sprit_war = 1
+			}
+			NOT = { has_country_modifier = DD_FRA_37b_modifier3 }
+		}
+		add_country_modifier = {
+			name = DD_FRA_37b_modifier3
+			duration = -1
+		}
+		custom_tooltip = DD_FRA_37b3_tt
+		hidden_effect = {
+			change_variable = {
+				fra_sprit_war = -1
+			}
+		}
+
+	}
+	option = {
+		name = DD_FRA_37b4
+		trigger = {
+			check_variable = {
+				fra_sprit_war = 1
+			}
+			NOT = { has_country_modifier = DD_FRA_37b_modifier4 }
+		}
+		add_country_modifier = {
+			name = DD_FRA_37b_modifier4
+			duration = -1
+		}
+		custom_tooltip = DD_FRA_37b4_tt
+		tooltip = {
+			add_country_modifier = {
+				name = DD_FRA_37b_modifier4_2
+				duration = 365
+			}
+		}
+		hidden_effect = {
+			change_variable = {
+				fra_sprit_war = -1
+			}
+		}
+	}
+	#专属和平
+	option = {
+		name = DD_FRA_37c1
+		trigger = {
+			hidden_trigger = {
+				check_variable = {
+					fra_sprit_peace = 1
+				}
+				has_country_flag = DD_FRA_unlock_S_sprit_peace_flag
+				has_country_flag = DD_FRA_mil_path_flag
+				NOT = { has_country_modifier = DD_FRA_37c_modifier1 }
+			}
+		}
+		highlight = yes
+		add_country_modifier = {
+			name = DD_FRA_37c_modifier1
+			duration = -1
+		}
+		custom_tooltip = DD_FRA_37c1_tt
+		hidden_effect = {
+			change_variable = {
+				fra_sprit_peace = -1
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_37c2
+		trigger = {
+			hidden_trigger = {
+				check_variable = {
+					fra_sprit_peace = 1
+				}
+				has_country_flag = DD_FRA_unlock_S_sprit_peace_flag
+				has_country_flag = DD_FRA_nrm_path_flag
+				NOT = { has_country_modifier = DD_FRA_37c_modifier2 }
+			}
+		}
+		highlight = yes
+		add_country_modifier = {
+			name = DD_FRA_37c_modifier2
+			duration = -1
+		}
+		add_splendor = 400
+		hidden_effect = {
+			change_variable = {
+				fra_sprit_peace = -1
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_37c3
+		trigger = {
+			hidden_trigger = {
+				check_variable = {
+					fra_sprit_peace = 1
+				}
+				has_country_flag = DD_FRA_unlock_S_sprit_peace_flag
+				has_country_flag = DD_FRA_bro_path_flag
+				NOT = { has_country_modifier = DD_FRA_37c_modifier3 }
+			}
+		}
+		highlight = yes
+		add_country_modifier = {
+			name = DD_FRA_37c_modifier3
+			duration = -1
+		}
+		custom_tooltip = DD_FRA_37c3_tt
+		hidden_effect = {
+			change_variable = {
+				fra_sprit_peace = -1
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_37c4
+		trigger = {
+			hidden_trigger = {
+				check_variable = {
+					fra_sprit_peace = 1
+				}
+				has_country_flag = DD_FRA_unlock_S_sprit_peace_flag
+				has_country_flag = DD_FRA_eng_path_flag
+				NOT = { has_country_modifier = DD_FRA_37c_modifier4 }
+			}
+		}
+		highlight = yes
+		add_country_modifier = {
+			name = DD_FRA_37c_modifier4
+			duration = -1
+		}
+		custom_tooltip = DD_FRA_37c4_tt
+		hidden_effect = {
+			set_country_flag = wooden_wall
+		}
+		hidden_effect = {
+			change_variable = {
+				fra_sprit_peace = -1
+			}
+		}
+	}
+	#专属战争
+	option = {
+		name = DD_FRA_37d1
+		trigger = {
+			hidden_trigger = {
+				check_variable = {
+					fra_sprit_war = 1
+				}
+				has_country_flag = DD_FRA_unlock_S_sprit_war_flag
+				has_country_flag = DD_FRA_mil_path_flag
+				NOT = { has_country_modifier = DD_FRA_37d_modifier1 }
+			}
+		}
+		highlight = yes
+		add_country_modifier = {
+			name = DD_FRA_37d_modifier1
+			duration = -1
+		}
+		custom_tooltip = DD_FRA_37d1_tt
+		hidden_effect = {
+			change_variable = {
+				fra_sprit_war = -1
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_37d2
+		trigger = {
+			hidden_trigger = {
+				check_variable = {
+					fra_sprit_war = 1
+				}
+				has_country_flag = DD_FRA_unlock_S_sprit_war_flag
+				has_country_flag = DD_FRA_nrm_path_flag
+				NOT = { has_country_modifier = DD_FRA_37d_modifier2 }
+			}
+		}
+		highlight = yes
+		add_country_modifier = {
+			name = DD_FRA_37d_modifier2
+			duration = -1
+		}
+		custom_tooltip = DD_FRA_37d2_tt
+		hidden_effect = {
+			change_variable = {
+				fra_sprit_war = -1
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_37d3
+		trigger = {
+			hidden_trigger = {
+				check_variable = {
+					fra_sprit_war = 1
+				}
+				has_country_flag = DD_FRA_unlock_S_sprit_war_flag
+				has_country_flag = DD_FRA_bro_path_flag
+				NOT = { has_country_modifier = DD_FRA_37d_modifier3 }
+			}
+		}
+		highlight = yes
+		add_country_modifier = {
+			name = DD_FRA_37d_modifier3
+			duration = -1
+		}
+		custom_tooltip = DD_FRA_37d3_tt
+		hidden_effect = {
+			if = {
+				limit = {
+					num_of_subjects = 20
+				}
+				add_adm_power = 500
+				add_mil_power = 500
+				add_dip_power = 500
+			}
+			else = {
+				every_subject_country = {
+					ROOT = {
+						add_adm_power = 25
+						add_mil_power = 25
+						add_dip_power = 25
+					}
+				}
+			}
+		}
+		hidden_effect = {
+			change_variable = {
+				fra_sprit_war = -1
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_37d4
+		trigger = {
+			hidden_trigger = {
+				check_variable = {
+					fra_sprit_war = 1
+				}
+				has_country_flag = DD_FRA_unlock_S_sprit_war_flag
+				has_country_flag = DD_FRA_eng_path_flag
+				NOT = { has_country_modifier = DD_FRA_37d_modifier4 }
+			}
+		}
+		highlight = yes
+		add_country_modifier = {
+			name = DD_FRA_37d_modifier4
+			duration = -1
+		}
+		custom_tooltip = DD_FRA_37d4_tt
+		hidden_effect = {
+			change_variable = {
+				fra_sprit_war = -1
+			}
+		}
+	}
+}
+#38 法兰西国家宪法
+country_event = {
+	id = DD_FRA.38
+	title = DD_FRA_38_t
+	desc = DD_FRA_38_d
+	picture = REFORM_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_FRA_38a
+		change_ruler_stat = {
+			type = adm
+			amount = 1
+		}
+		DD_add_ruler_personality = {
+			personality = lawgiver_personality
+		}
+	}
+}
+#39 盎格鲁瓦再征服
+country_event = {
+	id = DD_FRA.39
+	title = DD_FRA_39_t
+	desc = DD_FRA_39_d
+	picture = CONQUEST_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_39a
+		trigger = {
+			NOT = {
+				has_country_flag = DD_FRA_eng_path_flag
+			}
+		}
+		custom_tooltip = DD_FRA_39a_tt2
+		tooltip = {
+			add_province_modifier = {
+				name = DD_FRA_39a_modifier
+				duration = -1
+			}
+		}
+		TT_NYDD_modifier_affect_future_province_tt = yes
+		set_country_flag = DD_FRA_39a
+		hidden_effect = {
+			british_isles_region = {
+				limit = {
+					owned_by = ROOT
+				}
+				add_province_modifier = {
+					name = DD_FRA_39a_modifier
+					duration = -1
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_39b
+		trigger = {
+			NOT = {
+				has_country_flag = DD_FRA_eng_path_flag
+			}
+			NOT = {
+				has_country_flag = DD_FRA_mil_path_flag
+			}
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					OR = {
+						area = home_counties_area
+						area = east_anglia_area
+						area = east_midlands_area
+						area = west_midlands_area
+						area = wales_area
+						area = scottish_marches_area
+						area = yorkshire_area
+					}
+				}
+				add_core = ENG
+				remove_core = ROOT
+			}
+		}
+
+		DD_FRA_set_ally_subject = {
+			tag = ENG
+		}
+		ENG = {
+			set_country_flag = DD_FRA_spread_anglois_flag
+			if = {
+				limit = {
+					NOT = {
+						has_idea_group = exploration_ideas
+					}
+				}
+				add_idea_group = exploration_ideas
+			}
+			DD_change_primary_culture = {
+				culture = anglois
+			}
+		}
+		custom_tooltip = DD_FRA_39b_tt
+	}
+	option = {
+		name = DD_FRA_39c
+		trigger = {
+			has_country_flag = DD_FRA_eng_path_flag
+		}
+		DD_change_primary_culture = {
+			culture = anglois
+		}
+		DD_on_change_tag = {
+			tag = FR1
+		}
+		hidden_effect = {
+			change_country_color = {
+				color = { 80 50 210 }
+			}
+			restore_country_name = yes
+		}
+		custom_tooltip = DD_FRA_39c_tt
+		swap_free_idea_group = yes
+	}
+	option = {
+		name = DD_FRA_39d
+		trigger = {
+			has_country_flag = DD_FRA_mil_path_flag
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					OR = {
+						area = home_counties_area
+						area = east_anglia_area
+						area = east_midlands_area
+						area = west_midlands_area
+						area = wales_area
+						area = scottish_marches_area
+						area = yorkshire_area
+					}
+				}
+				add_core = ENG
+				remove_core = ROOT
+			}
+		}
+		DD_FRA_set_mil_subject = {
+			tag = ENG
+		}
+		ENG = {
+			override_country_name = ENG_MIL
+			set_country_flag = DD_FRA_spread_anglois_flag
+			if = {
+				limit = {
+					NOT = {
+						has_idea_group = exploration_ideas
+					}
+				}
+				add_idea_group = exploration_ideas
+			}
+			DD_change_primary_culture = {
+				culture = anglois
+			}
+		}
+		custom_tooltip = DD_FRA_39b_tt
+	}
+}
+#40 爱尔兰的归属
+country_event = {
+	id = DD_FRA.40
+	title = DD_FRA_40_t
+	desc = DD_FRA_40_d
+	picture = FARMING_eventPicture
+
+	is_triggered_only = yes
+	#
+	option = {
+		name = DD_FRA_40a
+		custom_tooltip = DD_FRA_40a_tt
+		tooltip = {
+			add_province_modifier = {
+				name = DD_FRA_40a_modifier
+				duration = -1
+			}
+		}
+		set_country_flag = DD_FRA_40a
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					is_ireland_province_group = yes
+				}
+				add_province_modifier = {
+					name = DD_FRA_40a_modifier
+					duration = -1
+				}
+			}
+		}
+		TT_NYDD_modifier_affect_future_province_tt = yes
+		custom_tooltip = " "
+		country_event = {
+			id = DD_FRA.400
+			days = 1
+		}
+	}
+	option = {
+		name = DD_FRA_40b
+		trigger = {
+			any_owned_province = {
+				is_ireland_province_group = yes
+			}
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					is_ireland_province_group = yes
+				}
+				add_core = IRE
+				remove_core = ROOT
+			}
+		}
+		DD_FRA_set_subject = {
+			tag = IRE
+		}
+		if = {
+			limit = {
+				has_country_flag = DD_FRA_mil_path_flag
+			}
+			IRE = {
+				override_country_name = IRE_MIL
+			}
+		}
+		custom_tooltip = " "
+		country_event = {
+			id = DD_FRA.400
+			days = 1
+		}
+	}
+	option = {
+		name = DD_FRA_40c
+		trigger = {
+			overlord_of = ENG
+		}
+		ENG = {
+			add_liberty_desire = -25
+			set_country_flag = DD_FRA_ENG_own_ireland_flag
+		}
+		every_province = {
+			limit = {
+				is_ireland_province_group = yes
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			add_core = ENG
+			cede_province = ENG
+		}
+		custom_tooltip = " "
+		country_event = {
+			id = DD_FRA.400
+			days = 1
+		}
+	}
+	option = {
+		name = DD_FRA_40d
+		trigger = {
+			has_country_flag = DD_FRA_eng_path_flag
+		}
+		custom_tooltip = DD_FRA_40d_tt
+		set_country_flag = DD_FRA_spread_anglois_flag_ireland
+		custom_tooltip = " "
+		country_event = {
+			id = DD_FRA.400
+			days = 1
+		}
+	}
+	option = {
+		name = DD_FRA_40e
+		trigger = {
+			any_owned_province = {
+				OR = {
+					area = lowlands_area
+					area = highlands_area
+					area = kingdom_of_the_isles_area
+				}
+			}
+			any_owned_province = {
+				is_ireland_province_group = yes
+			}
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					OR = {
+						is_ireland_province_group = yes
+						area = lowlands_area
+						area = highlands_area
+						area = kingdom_of_the_isles_area
+					}
+				}
+				add_core = HSC
+				remove_core = ROOT
+			}
+		}
+		DD_FRA_set_subject = {
+			tag = HSC
+		}
+		if = {
+			limit = {
+				has_country_flag = DD_FRA_mil_path_flag
+			}
+			HSC = {
+				override_country_name = HSC_MIL
+			}
+		}
+
+	}
+}
+#400 苏格兰的归属
+country_event = {
+	id = DD_FRA.400
+	title = DD_FRA_400_t
+	desc = DD_FRA_400_d
+	picture = FARMING_eventPicture
+
+	is_triggered_only = yes
+	#
+	option = {
+		name = DD_FRA_400a
+		lowlands_area = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			add_province_modifier = {
+				name = DD_FRA_40a_modifier
+				duration = -1
+			}
+		}
+		highlands_area = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			add_province_modifier = {
+				name = DD_FRA_40a_modifier
+				duration = -1
+			}
+		}
+		kingdom_of_the_isles_area = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			add_province_modifier = {
+				name = DD_FRA_40a_modifier
+				duration = -1
+			}
+		}
+		set_country_flag = DD_FRA_400a
+		TT_NYDD_modifier_affect_future_province_tt = yes
+	}
+	option = {
+		name = DD_FRA_400b
+		trigger = {
+			any_owned_province = {
+				OR = {
+					area = lowlands_area
+					area = highlands_area
+					area = kingdom_of_the_isles_area
+				}
+			}
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					OR = {
+						area = lowlands_area
+						area = highlands_area
+						area = kingdom_of_the_isles_area
+					}
+				}
+				add_core = SCO
+				remove_core = ROOT
+			}
+		}
+		DD_FRA_set_subject = {
+			tag = SCO
+		}
+		if = {
+			limit = {
+				has_country_flag = DD_FRA_mil_path_flag
+			}
+			SCO = {
+				override_country_name = SCO_MIL
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_400c
+		trigger = {
+			has_country_flag = DD_FRA_eng_path_flag
+		}
+		custom_tooltip = DD_FRA_400c_tt
+		set_country_flag = DD_FRA_spread_anglois_flag_scotland
+	}
+	option = {
+		name = DD_FRA_400d
+		trigger = {
+			overlord_of = ENG
+		}
+		lowlands_area = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			cede_province = ENG
+			add_core = ENG
+		}
+		highlands_area = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			cede_province = ENG
+			add_core = ENG
+		}
+		kingdom_of_the_isles_area = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			cede_province = ENG
+			add_core = ENG
+		}
+		custom_tooltip = " "
+		ENG = {
+			add_liberty_desire = -25
+			if = {
+				limit = {
+					has_country_flag = DD_FRA_ENG_own_ireland_flag
+					NOT = {
+						exists = GBR
+					}
+				}
+				change_tag = GBR
+				hidden_effect = {
+					swap_free_idea_group = yes
+					swap_non_generic_missions = yes
+				}
+			}
+		}
+
+	}
+}
+#41 上升的军人群体
+country_event = {
+	id = DD_FRA.41
+	title = DD_FRA_41_t
+	desc = DD_FRA_41_d
+	picture = MILITARISTICALLY_TALENTED_RULER_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		NOT = {
+			has_country_flag = DD_FRA_mil_path_flag
+		}
+	}
+	option = {
+		name = DD_FRA_41a
+		create_general = {
+			tradition = 100
+		}
+		add_country_modifier = {
+			name = DD_FRA_41a_modifier
+			duration = -1
+		}
+		DD_FRA_sprit_war = yes
+	}
+}
+#42 为法兰西纳税
+country_event = {
+	id = DD_FRA.42
+	title = DD_FRA_42_t
+	desc = DD_FRA_42_d
+	picture = ANGRY_MOB_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		NOT = { has_country_flag = DD_FRA_no_more_war_tax_flag }
+		NOT = {
+			has_country_modifier = DD_FRA_42a_modifier
+		}
+		NOT = {
+			has_country_modifier = DD_FRA_42b_modifier
+		}
+	}
+	option = {
+		name = DD_FRA_42a
+		mil_power_cost = 50
+		add_ruler_modifier = {
+			name = DD_FRA_42a_modifier
+			duration = 7300
+		}
+	}
+	option = {
+		name = DD_FRA_42b
+		add_ruler_modifier = {
+			name = DD_FRA_42b_modifier
+			duration = 7300
+		}
+	}
+
+}
+#43 掌控军队
+country_event = {
+	id = DD_FRA.43
+	title = DD_FRA_43_t
+	desc = {
+		trigger = {
+			has_country_flag = DD_FRA_mil_path_flag
+		}
+		desc = DD_FRA_43_d2
+	}
+	desc = DD_FRA_43_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_43a
+		add_army_tradition_or_mil_power = {
+			amount = 20
+		}
+		add_army_professionalism = 0.05
+		add_country_modifier = {
+			name = DD_FRA_43a_modifier
+			duration = -1
+		}
+	}
+}
+#44 反法包围网
+country_event = {
+	id = DD_FRA.44
+	title = DD_FRA_44_t
+	desc = DD_FRA_44_d
+	picture = BAD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_44a
+		custom_tooltip = DD_FRA_44a_tt
+	}
+}
+#45 低地的秩序
+country_event = {
+	id = DD_FRA.45
+	title = DD_FRA_45_t
+	desc = DD_FRA_45_d
+	picture = CONQUEST_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_45a
+		custom_tooltip = DD_FRA_45a_tt
+		tooltip = {
+			add_province_modifier = {
+				name = DD_FRA_45a_modifier
+				duration = -1
+			}
+		}
+		set_country_flag = DD_FRA_45a
+		hidden_effect = {
+			low_countries_region = {
+				limit = {
+					owned_by = ROOT
+				}
+				add_province_modifier = {
+					name = DD_FRA_45a_modifier
+					duration = -1
+				}
+			}
+		}
+		TT_NYDD_modifier_affect_future_province_tt = yes
+	}
+	option = {
+		name = DD_FRA_45b
+		trigger = {
+			NOT = {
+				has_country_flag = DD_FRA_mil_path_flag
+			}
+			NOT = {
+				has_country_flag = DD_FRA_eng_path_flag
+			}
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					region = low_countries_region
+					NOT = {
+						culture = wallonian
+					}
+				}
+				add_core = NED
+				remove_core = ROOT
+			}
+		}
+		DD_FRA_set_ally_subject = {
+			tag = NED
+		}
+	}
+	option = {
+		name = DD_FRA_45c
+		trigger = {
+			has_country_flag = DD_FRA_mil_path_flag
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					region = low_countries_region
+					NOT = {
+						culture = wallonian
+					}
+				}
+				add_core = NED
+				remove_core = ROOT
+			}
+		}
+		DD_FRA_set_mil_subject = {
+			tag = NED
+		}
+		NED = {
+			override_country_name = NED_MIL
+		}
+	}
+	option = {
+		name = DD_FRA_45d
+		trigger = {
+			has_country_flag = DD_FRA_eng_path_flag
+		}
+		custom_tooltip = DD_FRA_45d_tt
+		set_country_flag = DD_FRA_allow_dutch_bouns_flag
+		236 = {
+			add_trade_modifier = {
+				who = ROOT
+				duration = -1
+				power = 100
+				key = DD_FRA_45d_KEY
+			}
+		}
+	}
+}
+#46 北境之王
+country_event = {
+	id = DD_FRA.46
+	title = DD_FRA_46_t
+	desc = {
+		trigger = {
+			has_country_flag = DD_FRA_subject_BRA_flag
+		}
+		desc = DD_FRA_46_d2
+	}
+	desc = DD_FRA_46_d
+
+	picture = CONQUEST_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_46a
+		if = {
+			limit = {
+				has_country_flag = DD_FRA_subject_BRA_flag
+			}
+			north_german_region = {
+				limit = {
+					country_or_subject_holds = event_target:north_fed_leader
+				}
+				add_core = SAX
+				cede_province = SAX
+			}
+			SAX = {
+				inherit = event_target:north_fed_leader
+			}
+			DD_FRA_set_subject = {
+				tag = SAX
+			}
+		}
+		else_if = {
+			limit = {
+				overlord_of = GER
+			}
+			north_german_region = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				cede_province = GER
+				add_core = GER
+			}
+			GER = {
+				add_country_modifier = {
+					name = DD_FRA_46a_modifier
+					duration = -1
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				overlord_of = RHL
+			}
+			north_german_region = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				cede_province = RHL
+				add_core = RHL
+			}
+			RHL = {
+				add_country_modifier = {
+					name = DD_FRA_46a_modifier
+					duration = -1
+				}
+			}
+		}
+		else = {
+			custom_tooltip = DD_FRA_46a_tt
+			set_country_flag = DD_FRA_46a_flag
+			add_country_modifier = {
+				name = DD_FRA_46a_modifier2
+				duration = 9125
+			}
+		}
+	}
+
+}
+#47 查理曼的遗产
+country_event = {
+	id = DD_FRA.47
+	title = DD_FRA_47_t
+	desc = DD_FRA_47_d
+	picture = CONQUEST_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_47c
+		add_country_modifier = {
+			name = DD_FRA_47c_modifier
+			duration = -1
+		}
+
+	}
+	option = {
+		name = DD_FRA_47a
+		trigger = {
+			has_country_flag = DD_FRA_nrm_path_flag
+		}
+		DD_on_change_tag = {
+			tag = FRC
+		}
+		swap_free_idea_group = yes
+		custom_tooltip = " "
+		if = {
+			limit = {
+				has_country_flag = DD_FRA_nrm_path_flag
+			}
+			custom_tooltip = DD_FRA_unlock_S_sprit_war_tt
+			set_country_flag = DD_FRA_unlock_S_sprit_war_flag
+		}
+		custom_tooltip = " "
+		if = {
+			limit = {
+				overlord_of = GER
+			}
+			GER = {
+				change_tag = FR4
+				hidden_effect = {
+					restore_country_name = yes
+					swap_free_idea_group = yes
+				}
+			}
+			custom_tooltip = " "
+		}
+		if = {
+			limit = {
+				overlord_of = NED
+			}
+			NED = {
+				change_tag = FR5
+				hidden_effect = {
+					restore_country_name = yes
+					swap_free_idea_group = yes
+				}
+			}
+			custom_tooltip = " "
+		}
+	}
+	option = {
+		name = DD_FRA_47b
+		trigger = {
+			has_country_flag = DD_FRA_nrm_path_flag
+		}
+		DD_on_change_tag = {
+			tag = FRC
+		}
+		swap_free_idea_group = yes
+		custom_tooltip = " "
+		if = {
+			limit = {
+				has_country_flag = DD_FRA_nrm_path_flag
+			}
+			custom_tooltip = DD_FRA_unlock_S_sprit_war_tt
+			set_country_flag = DD_FRA_unlock_S_sprit_war_flag
+		}
+		custom_tooltip = " "
+		custom_tooltip = DD_FRA_47b_tt
+		hidden_effect = {
+			every_subject_country = {
+				limit = {
+					OR = {
+						tag = NED
+						tag = BAV
+						tag = RHL
+						tag = GER
+						tag = IT1
+					}
+				}
+				ROOT = {
+					inherit = prev
+				}
+			}
+		}
+	}
+	after = {
+		if = {
+			limit = {
+				mission_completed = NYDD_FRA_berlin
+				mission_completed = NYDD_FRA_frank_strong
+				mission_completed = NYDD_FRA_italy
+			}
+			country_event = {
+				id = DD_FRA.105
+				days = 90
+				random = 90
+			}
+		}
+	}
+}
+#48 购买北美洲领地？
+country_event = {
+	id = DD_FRA.48
+	title = DD_FRA_48_t
+	desc = DD_FRA_48_d
+	picture = COLONIZATION_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_48a
+		custom_tooltip = DD_FRA_48a_tt
+		hidden_effect = {
+			every_province = {
+				limit = {
+					colonial_region = colonial_eastern_america
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				if = {
+					limit = {
+						is_core = owner
+					}
+					add_core = FROM
+					remove_core = ROOT
+				}
+				cede_province = FROM
+				ROOT = {
+					add_adm_power = 10
+					add_treasury = 50
+				}
+				FROM = {
+					add_adm_power = -10
+					add_treasury = -50
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_48b
+		custom_tooltip = DD_FRA_48b_tt
+		FROM = {
+			set_country_flag = DD_FRA_NW1_buy_land
+		}
+	}
+}
+#49 殖民手段
+country_event = {
+	id = DD_FRA.49
+	title = DD_FRA_49_t
+	desc = DD_FRA_49_d
+	picture = 15_Trade_Company_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_49a
+		custom_tooltip = DD_FRA_49a_tt
+		set_country_flag = DD_FRA_49a
+		tooltip = {
+			add_province_modifier = {
+				name = DD_FRA_49a_modifier
+				duration = -1
+			}
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					is_owned_by_trade_company = yes
+				}
+				add_province_modifier = {
+					name = DD_FRA_49a_modifier
+					duration = -1
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_49b
+		custom_tooltip = DD_FRA_49a_tt
+		set_country_flag = DD_FRA_49b
+		tooltip = {
+			add_province_modifier = {
+				name = DD_FRA_49b_modifier
+				duration = -1
+			}
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					is_owned_by_trade_company = yes
+				}
+				add_province_modifier = {
+					name = DD_FRA_49b_modifier
+					duration = -1
+				}
+			}
+		}
+	}
+}
+#50 红衣主教
+country_event = {
+	id = DD_FRA.50
+	title = DD_FRA_50_t
+	desc = DD_FRA_50_d
+	picture = ADVISOR_eventPicture
+
+	fire_only_once = yes
+
+	trigger = {
+		has_mission = NYDD_FRA_chaos_rule
+		is_year = 1600
+		NOT = { is_year = 1700 }
+		NOT = { advisor_exists = 429 }
+	}
+
+	mean_time_to_happen = {
+		months = 60
+	}
+	option = {
+		name = DD_FRA_50a
+		trigger = {
+			NOT = {
+				has_country_flag = DD_FRA_bro_path_flag
+			}
+			NOT = {
+				has_country_flag = DD_FRA_mil_path_flag
+			}
+		}
+		DD_FRA_50a = yes
+
+	}
+	option = {
+		name = DD_FRA_50b
+		trigger = {
+			has_country_flag = DD_FRA_bro_path_flag
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_country_modifier = DD_FRA_36a_modifier
+				}
+			}
+			remove_country_modifier = DD_FRA_36b_modifier
+			remove_country_modifier = DD_FRA_36c_modifier
+			remove_country_modifier = DD_FRA_36d_modifier
+			add_ruler_modifier = {
+				name = DD_FRA_36a_modifier
+				duration = -1
+			}
+		}
+		add_ruler_modifier = {
+			name = DD_FRA_50b_modifier
+			duration = -1
+		}
+	}
+	option = {
+		name = DD_FRA_50c
+		trigger = {
+			has_country_flag = DD_FRA_mil_path_flag
+		}
+		DD_FRA_50c = yes
+
+	}
+}
+#51 山巅哨所
+country_event = {
+	id = DD_FRA.51
+	title = DD_FRA_51_t
+	desc = DD_FRA_51_d
+	picture = FORT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_51a
+
+		switzerland_area = {
+			limit = {
+				culture = swiss
+			}
+			change_culture = swiss_french
+		}
+		romandie_area = {
+			limit = {
+				culture = swiss
+			}
+			change_culture = swiss_french
+		}
+		hidden_effect = {
+			every_subject_country = {
+				limit = {
+					culture = swiss
+				}
+				change_primary_culture = swiss_french
+				set_ruler_culture = swiss_french
+				set_heir_culture = swiss_french
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_51b
+		trigger = {
+			NOT = {
+				has_country_flag = DD_FRA_mil_path_flag
+			}
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					OR = {
+						area = switzerland_area
+						area = romandie_area
+					}
+				}
+				add_core = SWI
+				remove_core = ROOT
+			}
+		}
+		DD_FRA_set_ally_subject = {
+			tag = SWI
+		}
+	}
+	option = {
+		name = DD_FRA_51c
+		trigger = {
+			has_country_flag = DD_FRA_mil_path_flag
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					OR = {
+						area = switzerland_area
+						area = romandie_area
+					}
+				}
+				add_core = SWI
+			}
+		}
+		DD_FRA_set_mil_subject = {
+			tag = SWI
+		}
+		SWI = {
+			override_country_name = SWI_MIL
+		}
+	}
+}
+#52 以血偿血
+country_event = {
+	id = DD_FRA.52
+	title = DD_FRA_52_t
+	desc = DD_FRA_52_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_52a
+		custom_tooltip = DD_FRA_52a_tt
+		custom_tooltip = DD_FRA_52a_tt2
+		set_country_flag = DD_FRA_52a
+		tooltip = {
+			add_province_modifier = {
+				name = DD_FRA_52a_modifier
+				duration = 1825
+			}
+		}
+
+		hidden_effect = {
+			every_province = {
+				limit = {
+					is_part_of_hre = yes
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				set_in_empire = no
+			}
+			every_province = {
+				limit = {
+					region = south_german_region
+					NOT = {
+						owned_by = ROOT
+					}
+					controlled_by = ROOT
+				}
+				add_province_modifier = {
+					name = DD_FRA_52a_modifier
+					duration = 1825
+				}
+			}
+		}
+		add_country_modifier = {
+			name = DD_FRA_52a_modifier
+			duration = 9125
+		}
+
+	}
+
+}
+#53 统一伊比利亚
+country_event = {
+	id = DD_FRA.53
+	title = DD_FRA_53_t
+	desc = DD_FRA_53_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			SP8 = {
+				override_country_name = IBERIQUE
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_53a
+		trigger = {
+			NOT = {
+				has_country_flag = DD_FRA_iberia_friend_flag
+			}
+		}
+		set_country_flag = DD_FRA_53a
+		iberia_region = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			add_province_modifier = {
+				name = DD_FRA_53a_modifier
+				duration = -1
+			}
+		}
+		TT_NYDD_modifier_affect_future_province_tt = yes
+	}
+	option = {
+		name = DD_FRA_53b
+		trigger = {
+			NOT = {
+				has_country_flag = DD_FRA_mil_path_flag
+			}
+			NOT = {
+				has_country_flag = DD_FRA_iberia_friend_flag
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					overlord_of = CAT
+					has_country_flag = DD_FRA_restore_CAT
+				}
+				CAT = {
+					change_tag = SP8
+					override_country_name = IBERIQUE
+				}
+			}
+			else = {
+				random_owned_province = {
+					limit = {
+						region = iberia_region
+					}
+					add_core = SP8
+				}
+			}
+			iberia_region = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = {
+						owned_by = SP8
+					}
+				}
+				cede_province = ROOT
+				add_core = SP8
+				remove_core = ROOT
+			}
+		}
+		DD_FRA_set_ally_subject = {
+			tag = SP8
+		}
+		hidden_effect = {
+			# iberia_region = {
+			# 	limit = {
+			# 		country_or_non_sovereign_subject_holds = ROOT
+			# 		NOT = {
+			# 			owned_by = SP8
+			# 		}
+			# 	}
+			# 	add_core = SP8
+			# 	cede_province = SP8
+			# 	if = {
+			# 		limit = {
+			# 			is_core = ROOT
+			# 		}
+			# 		add_core = SP8
+			# 		remove_core = ROOT
+			# 	}
+			# }
+			SP8 = {
+				set_country_flag = NOT_use_FRA_idea_flag
+				set_country_flag = use_SP9_idea_flag
+				swap_free_idea_group = yes
+				change_country_color = {
+					country = ASU
+				}
+				if = {
+					limit = {
+						NOT = {
+							has_idea_group = exploration_ideas
+						}
+					}
+					add_idea_group = exploration_ideas
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_53c
+		trigger = {
+			has_country_flag = DD_FRA_mil_path_flag
+			NOT = {
+				has_country_flag = DD_FRA_iberia_friend_flag
+			}
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					overlord_of = CAT
+					has_country_flag = DD_FRA_restore_CAT
+				}
+				CAT = {
+					change_tag = SP8
+				}
+			}
+			else = {
+				random_owned_province = {
+					limit = {
+						region = iberia_region
+					}
+					add_core = SP8
+				}
+			}
+			iberia_region = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = {
+						owned_by = SP8
+					}
+				}
+				cede_province = ROOT
+				add_core = SP8
+				remove_core = ROOT
+			}
+		}
+		DD_FRA_set_mil_subject = {
+			tag = SP8
+		}
+		SP8 = {
+			override_country_name = SP8_MIL
+		}
+		hidden_effect = {
+			# iberia_region = {
+			# 	limit = {
+			# 		country_or_non_sovereign_subject_holds = ROOT
+			# 		NOT = {
+			# 			owned_by = SP8
+			# 		}
+			# 	}
+			# 	add_core = SP8
+			# 	cede_province = SP8
+			# 	if = {
+			# 		limit = {
+			# 			is_core = ROOT
+			# 		}
+			# 		add_core = SP8
+			# 		remove_core = ROOT
+			# 	}
+			# }
+			SP8 = {
+				set_country_flag = NOT_use_FRA_idea_flag
+				set_country_flag = use_SP9_idea_flag
+				swap_free_idea_group = yes
+				change_country_color = {
+					country = ASU
+				}
+				if = {
+					limit = {
+						NOT = {
+							has_idea_group = exploration_ideas
+						}
+					}
+					add_idea_group = exploration_ideas
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_53a2
+		trigger = {
+			has_country_flag = DD_FRA_iberia_friend_flag
+		}
+		custom_tooltip = DD_FRA_53a2_tt
+		set_country_flag = DD_FRA_iberia_gift_flag
+		iberia_region = {
+			limit = {
+				owner = {
+					OR = {
+						tag = ROOT
+						is_subject_of = ROOT
+						alliance_with = ROOT
+						overlord = {
+							alliance_with = ROOT
+						}
+					}
+				}
+			}
+			add_province_modifier = {
+				name = DD_FRA_53a2_modifier
+				duration = -1
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_53b2
+		trigger = {
+			has_country_flag = DD_FRA_iberia_friend_flag
+		}
+		custom_tooltip = DD_FRA_53b2_tt
+		set_country_flag = DD_FRA_iberia_control_flag
+	}
+}
+#54 重返英格兰
+country_event = {
+	id = DD_FRA.54
+	title = DD_FRA_54_t
+	desc = DD_FRA_54_d
+	picture = CULTURE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_54a
+		trigger = {
+			has_country_flag = DD_FRA_eng_path_flag
+			NOT = {
+				has_global_flag = unite_english_culture
+			}
+		}
+		custom_tooltip = DD_FRA_54a_tt
+		set_country_flag = unlock_DD_FRA_unite_english_flag
+		DD_FRA_sprit_peace = yes
+	}
+	option = {
+		name = DD_FRA_54b
+		custom_tooltip = DD_FRA_54b_tt2
+		custom_tooltip = DD_FRA_54b_tt3
+		set_country_flag = DD_FRA_faster_integrate_english_flag
+		custom_tooltip = DD_FRA_54b_tt
+		DD_FRA_sprit_peace = yes
+
+	}
+	option = {
+		name = DD_FRA_54c
+		custom_tooltip = DD_FRA_54c_tt
+		custom_tooltip = DD_FRA_54c_tt2
+		set_country_flag = DD_FRA_lower_integrate_english_flag
+		custom_tooltip = DD_FRA_54b_tt
+		DD_FRA_sprit_war = yes
+	}
+}
+#55 威廉·莎士比亚
+country_event = {
+	id = DD_FRA.55
+	title = DD_FRA_55_t
+	desc = DD_FRA_55_d
+	picture = ADVISOR_eventPicture
+
+	fire_only_once = yes
+	trigger = {
+		has_mission = NYDD_FRA_chaos_rule
+		is_year = 1550
+		NOT = {
+			is_year = 1650
+		}
+	}
+	mean_time_to_happen = {
+		days = 365
+	}
+	major = yes
+	option = {
+		name = DD_FRA_55a
+		DD_FRA_55a = yes
+		custom_tooltip = " "
+		add_innovativeness_or_monarch_power = {
+			amount = 5
+		}
+
+	}
+	after = {
+		country_event = {
+			id = DD_FRA.76
+			days = 365
+			random = 365
+		}
+	}
+}
+#56 徘徊旧日的彼岸
+country_event = {
+	id = DD_FRA.56
+	title = DD_FRA_56_t
+	desc = DD_FRA_56_d
+	picture = GREAT_FIRE_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = DD_FRA_faster_integrate_english_flag
+	}
+	option = {
+		name = DD_FRA_56a
+		custom_tooltip = DD_FRA_56a_tt
+		set_country_flag = DD_FRA_56a
+		236 = {
+			add_devastation = 25
+			destroy_great_project = {
+				type = tower_of_london
+			}
+		}
+		custom_tooltip = " "
+		if = {
+			limit = {
+				has_country_flag = DD_FRA_eng_path_flag
+			}
+			custom_tooltip = DD_FRA_unlock_S_sprit_war_tt
+			set_country_flag = DD_FRA_unlock_S_sprit_war_flag
+		}
+	}
+}
+#57 翱翔明日的翅膀
+country_event = {
+	id = DD_FRA.57
+	title = DD_FRA_57_t
+	desc = DD_FRA_57_d
+	picture = GREAT_BUILDING_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		OR = {
+			has_country_flag = DD_FRA_lower_integrate_english_flag
+			has_country_flag = DD_FRA_unite_english_flag
+		}
+	}
+	option = {
+		name = DD_FRA_57a
+		custom_tooltip = DD_FRA_57a_tt
+		set_country_flag = DD_FRA_57a
+		236 = {
+			add_prosperity = 100
+			DD_add_great_project = {
+				type = tower_of_london
+			}
+		}
+		custom_tooltip = " "
+		if = {
+			limit = {
+				has_country_flag = DD_FRA_eng_path_flag
+			}
+			custom_tooltip = DD_FRA_unlock_S_sprit_peace_tt
+			set_country_flag = DD_FRA_unlock_S_sprit_peace_flag
+		}
+	}
+}
+#58 盎格鲁瓦文化传播
+country_event = {
+	id = DD_FRA.58
+
+	is_triggered_only = yes
+	hidden = yes
+	trigger = {
+		has_country_flag = DD_FRA_spread_anglois_flag
+		OR = {
+			NOT = {
+				has_country_flag = unlock_DD_FRA_unite_english_flag
+			}
+			has_global_flag = unite_english_culture
+		}
+		any_owned_province = {
+			OR = {
+				culture_group = british
+				AND = {
+					culture = irish
+					owner = {
+						has_country_flag = DD_FRA_spread_anglois_flag_ireland
+					}
+				}
+				AND = {
+					culture = highland_scottish
+					owner = {
+						has_country_flag = DD_FRA_spread_anglois_flag_scotland
+					}
+				}
+			}
+			OR = {
+				NOT = {
+					nationalism = 1
+				}
+				owner = {
+					has_country_flag = DD_FRA_lower_integrate_english_flag
+				}
+			}
+			NOT = {
+				unrest = 0
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_58a
+		random_owned_province = {
+			limit = {
+				OR = {
+					culture_group = british
+					AND = {
+						culture = irish
+						owner = {
+							has_country_flag = DD_FRA_spread_anglois_flag_ireland
+						}
+					}
+					AND = {
+						culture = highland_scottish
+						owner = {
+							has_country_flag = DD_FRA_spread_anglois_flag_scotland
+						}
+					}
+				}
+				OR = {
+					NOT = {
+						nationalism = 1
+					}
+					owner = {
+						has_country_flag = DD_FRA_lower_integrate_english_flag
+					}
+				}
+				NOT = {
+					unrest = 0
+				}
+			}
+			change_culture = anglois
+			if = {
+				limit = {
+					ROOT = {
+						has_country_flag = DD_FRA_lower_integrate_english_flag
+					}
+				}
+				add_random_development = 1
+			}
+		}
+	}
+}
+#59 复仇协定
+country_event = {
+	id = DD_FRA.59
+	title = DD_FRA_59_t
+	desc = DD_FRA_59_d
+	picture = DIPLOMACY_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		DD_germaen_war_or_northfed_exist = yes
+	}
+	option = {
+		name = DD_FRA_59a
+		ai_chance = {
+			factor = 1
+		}
+		event_target:north_fed_leader = {
+			country_event = {
+				id = DD_FRA.599
+				days = 1
+			}
+		}
+		custom_tooltip = " "
+		custom_tooltip = DD_FRA_59a_tt
+
+	}
+	option = {
+		name = DD_FRA_59b
+		ai_chance = {
+			factor = 2
+		}
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+		add_dip_power = 100
+	}
+}
+#599 复仇协定，勃兰登堡视角
+country_event = {
+	id = DD_FRA.599
+	title = DD_FRA_599_t
+	desc = DD_FRA_599_d
+	picture = DIPLOMACY_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	trigger = {
+		DD_germaen_war_or_northfed_exist = yes
+	}
+	option = {
+		name = DD_FRA_599a
+		set_country_flag = DD_FRA_BRA_union_flag
+		add_opinion = {
+			who = FROM
+			modifier = DD_FRA_599a_op
+		}
+		FROM = {
+			set_country_flag = DD_FRA_BRA_union_flag
+			force_remove_rival = ROOT
+			add_opinion = {
+				who = ROOT
+				modifier = DD_FRA_599a_op
+			}
+		}
+		force_remove_rival = FROM
+		create_alliance = FROM
+
+		custom_tooltip = " "
+		custom_tooltip = DD_FRA_599a_tt
+	}
+	option = {
+		name = DD_FRA_599b
+		trigger = {
+			ai = no
+		}
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+	}
+}
+#601 斩断祸根
+country_event = {
+	id = DD_FRA.601
+	title = DD_FRA_601_t
+	desc = DD_FRA_601_d
+	picture = VILLAGE_BURNING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_601a
+		DD_add_ruler_personality = {
+			personality = legendary_conqueror_personality
+		}
+		DD_change_ruler_3_stat = {
+			amount = 1
+		}
+		if = {
+			limit = {
+				has_country_flag = DD_FRA_mil_path_flag
+			}
+			add_government_power = {
+				mechanic_type = DD_FRA_war_mechanic
+				power_type = DD_FRA_war_power
+				value = 10
+			}
+			custom_tooltip = " "
+			custom_tooltip = DD_FRA_unlock_S_sprit_peace_tt
+			set_country_flag = DD_FRA_unlock_S_sprit_peace_flag
+		}
+
+
+	}
+}
+#60 南方代表到达
+country_event = {
+	id = DD_FRA.60
+	title = DD_FRA_60_t
+	desc = {
+		trigger = {
+			calc_true_if = {
+				amount = 2
+				all_country = {
+					has_country_flag = DD_FRA_south_join_flag
+				}
+			}
+		}
+		desc = DD_FRA_60_d2
+	}
+	desc = DD_FRA_60_d
+	picture = PARLIAMENT_eventPicture
+
+	is_triggered_only = yes
+
+
+	option = {
+		name = DD_FRA_60a
+		trigger = {
+			calc_true_if = {
+				amount = 2
+				all_country = {
+					has_country_flag = DD_FRA_south_join_flag
+				}
+			}
+		}
+		every_country = {
+			limit = {
+				has_country_flag = DD_FRA_south_join_flag
+			}
+			add_prestige = 1
+			custom_tooltip = DD_FRA_60a_tt
+		}
+		if = {
+			limit = {
+				BUR = {
+					exists = yes
+					has_country_flag = DD_FRA_south_join_flag
+				}
+			}
+			country_event = {
+				id = DD_FRA.61
+				days = 1
+			}
+		}
+		else_if = {
+			limit = {
+				GAL = {
+					exists = yes
+					has_country_flag = DD_FRA_south_join_flag
+				}
+			}
+			country_event = {
+				id = DD_FRA.62
+				days = 1
+			}
+		}
+		else_if = {
+			limit = {
+				PRO = {
+					exists = yes
+					has_country_flag = DD_FRA_south_join_flag
+				}
+			}
+			country_event = {
+				id = DD_FRA.63
+				days = 1
+			}
+		}
+		else = {
+			country_event = {
+				id = DD_FRA.64
+				days = 1
+			}
+		}
+	}
+
+	option = {
+		name = DD_FRA_60b
+		trigger = {
+			NOT = {
+				calc_true_if = {
+					amount = 2
+					all_country = {
+						has_country_flag = DD_FRA_south_join_flag
+					}
+				}
+			}
+		}
+		custom_tooltip = DD_FRA_60b_tt
+		country_event = {
+			id = DD_FRA.19
+			days = 1
+		}
+	}
+}
+#61 勃艮第的要求
+country_event = {
+	id = DD_FRA.61
+	title = DD_FRA_61_t
+	desc = DD_FRA_61_d
+	picture = CONQUEST_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_61a
+		add_prestige = -25
+		create_subject = {
+			subject = BUR
+			subject_type = DD_FRA_appanage2
+		}
+		custom_tooltip = " "
+		custom_tooltip = DD_FRA_appanage2_long_desc
+		set_estate_privilege = DD_estate_noble_FRA_BUR_S
+	}
+	option = {
+		name = DD_FRA_61b
+		custom_tooltip = DD_FRA_61b_tt
+		BUR = {
+			clr_country_flag = DD_FRA_south_join_flag
+			add_opinion = {
+				who = ROOT
+				modifier = scornfully_insulted
+			}
+		}
+	}
+	after = {
+		if = {
+			limit = {
+				GUY = {
+					exists = yes
+					has_country_flag = DD_FRA_south_join_flag
+				}
+			}
+			country_event = {
+				id = DD_FRA.62
+				days = 1
+			}
+		}
+		else_if = {
+			limit = {
+				PRO = {
+					exists = yes
+					has_country_flag = DD_FRA_south_join_flag
+				}
+			}
+			country_event = {
+				id = DD_FRA.63
+				days = 1
+			}
+		}
+		else = {
+			country_event = {
+				id = DD_FRA.64
+				days = 1
+			}
+		}
+	}
+}
+#62 加斯科涅的要求
+country_event = {
+	id = DD_FRA.62
+	title = DD_FRA_62_t
+	desc = DD_FRA_62_d
+	picture = DIPLOMACY_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_61a
+		add_prestige = -25
+		create_subject = {
+			subject = GUY
+			subject_type = DD_FRA_appanage2
+		}
+		custom_tooltip = " "
+		custom_tooltip = DD_FRA_appanage2_long_desc
+		set_estate_privilege = DD_estate_noble_FRA_GUY_S
+	}
+	option = {
+		name = DD_FRA_61b
+		custom_tooltip = DD_FRA_61b_tt
+		GUY = {
+			clr_country_flag = DD_FRA_south_join_flag
+			add_opinion = {
+				who = ROOT
+				modifier = scornfully_insulted
+			}
+		}
+	}
+	after = {
+		if = {
+			limit = {
+				PRO = {
+					exists = yes
+					has_country_flag = DD_FRA_south_join_flag
+				}
+			}
+			country_event = {
+				id = DD_FRA.63
+				days = 1
+			}
+		}
+		else = {
+			country_event = {
+				id = DD_FRA.64
+				days = 1
+			}
+		}
+	}
+}
+#63 普罗旺斯的要求
+country_event = {
+	id = DD_FRA.63
+	title = DD_FRA_63_t
+	desc = DD_FRA_63_d
+	picture = TRADEGOODS_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_61a
+		add_prestige = -25
+		create_subject = {
+			subject = PRO
+			subject_type = DD_FRA_appanage2
+		}
+		custom_tooltip = " "
+		custom_tooltip = DD_FRA_appanage2_long_desc
+		set_estate_privilege = DD_estate_noble_FRA_PRO_S
+	}
+	option = {
+		name = DD_FRA_61b
+		custom_tooltip = DD_FRA_61b_tt
+		PRO = {
+			clr_country_flag = DD_FRA_south_join_flag
+			add_opinion = {
+				who = ROOT
+				modifier = scornfully_insulted
+			}
+		}
+	}
+	after = {
+		country_event = {
+			id = DD_FRA.64
+			days = 1
+		}
+	}
+}
+#64 小公国们的要求
+country_event = {
+	id = DD_FRA.64
+	title = DD_FRA_64_t
+	desc = DD_FRA_64_d
+	picture = ADVISOR_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_61a
+		add_prestige = -25
+		every_country = {
+			limit = {
+				is_subject = no
+				has_country_flag = DD_FRA_south_join_flag
+				NOT = {
+					OR = {
+						tag = PRO
+						tag = BUR
+						tag = GUY
+					}
+				}
+			}
+			ROOT = {
+				create_subject = {
+					subject = prev
+					subject_type = DD_FRA_appanage2
+				}
+			}
+		}
+		custom_tooltip = " "
+		custom_tooltip = DD_FRA_appanage2_long_desc
+		set_estate_privilege = DD_estate_noble_FRA_PRO_S
+	}
+	option = {
+		name = DD_FRA_61b
+		custom_tooltip = DD_FRA_61b_tt
+		every_country = {
+			limit = {
+				is_subject = no
+				has_country_flag = DD_FRA_south_join_flag
+				NOT = {
+					OR = {
+						tag = PRO
+						tag = BUR
+						tag = GUY
+					}
+				}
+			}
+			clr_country_flag = DD_FRA_south_join_flag
+			add_opinion = {
+				who = ROOT
+				modifier = scornfully_insulted
+			}
+		}
+	}
+	after = {
+		country_event = {
+			id = DD_FRA.65
+			days = 3
+		}
+	}
+}
+#65 苦涩的统一
+country_event = {
+	id = DD_FRA.65
+	title = DD_FRA_65_t
+	desc = DD_FRA_65_d
+	picture = CONQUEST_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_65a
+		if = {
+			limit = {
+				calc_true_if = {
+					amount = 2
+					all_subject_country = {
+						has_country_flag = DD_FRA_south_join_flag
+					}
+				}
+			}
+			custom_tooltip = DD_FRA_65a_tt1
+			add_legitimacy = -10
+			add_prestige = -10
+			every_subject_country = {
+				limit = {
+					is_subject_of_type = appanage
+				}
+				add_liberty_desire = 20
+			}
+			custom_tooltip = " "
+			if = {
+				limit = {
+					has_country_flag = DD_FRA_bro_path_flag
+				}
+				DD_on_change_tag = {
+					tag = FR6
+				}
+				custom_tooltip = " "
+				#override_country_name = UNITED_FRANCE
+
+				custom_tooltip = DD_FRA_35b_tt
+				hidden_effect = {
+					swap_free_idea_group = yes
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_country_flag = DD_FRA_mil_path_flag
+					}
+				}
+				custom_tooltip = DD_FRA_3a_tt
+				set_country_flag = DD_FRA_no_more_war_tax_flag
+			}
+			change_government = monarchy
+			add_government_reform = NYDD_FRA_union_reform
+			hidden_effect = {
+				change_country_color = {
+					color = {
+						20 100 210
+					}
+				}
+			}
+			custom_tooltip = " "
+			country_event = {
+				id = DD_FRA.36
+			}
+			custom_tooltip = " "
+			if = {
+				limit = {
+					has_country_flag = DD_FRA_bro_path_flag
+				}
+				custom_tooltip = DD_FRA_unlock_S_sprit_peace_tt
+				set_country_flag = DD_FRA_unlock_S_sprit_peace_flag
+			}
+			complete_mission = NYDD_FRA_crash_wool_union
+			complete_mission = NYDD_FRA_reunite
+		}
+		else = {
+			custom_tooltip = DD_FRA_65a_tt2
+			add_legitimacy = -25
+			add_prestige = -25
+			every_subject_country = {
+				limit = {
+					is_subject_of_type = appanage
+				}
+				add_liberty_desire = 25
+			}
+		}
+	}
+}
+#66 热浪
+country_event = {
+	id = DD_FRA.66
+	title = DD_FRA_66_t
+	desc = DD_FRA_66_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		NOT = {
+			has_country_modifier = DD_FRA_66a_modifier
+		}
+	}
+	option = {
+		name = DD_FRA_66a
+		if = {
+			limit = {
+				has_country_flag = DD_FRA_war_not_crash_1_flag
+			}
+			custom_tooltip = DD_FRA_68a_tt
+			clr_country_flag = DD_FRA_war_not_crash_1_flag
+			add_stability = -1
+		}
+		else = {
+			add_stability = -2
+			add_country_modifier = {
+				name = DD_FRA_66a_modifier
+				duration = 3650
+			}
+			custom_tooltip = DD_FRA_66a_tt
+			hidden_effect = {
+				country_event = {
+					id = DD_FRA.68
+					days = 3650
+				}
+			}
+		}
+	}
+
+}
+#67 低潮
+country_event = {
+	id = DD_FRA.67
+	title = DD_FRA_67_t
+	desc = DD_FRA_67_d
+	picture = OVEREXTENSION_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_67a
+		if = {
+			limit = {
+				has_country_flag = DD_FRA_war_not_crash_1_flag
+			}
+			custom_tooltip = DD_FRA_68a_tt
+			clr_country_flag = DD_FRA_war_not_crash_1_flag
+			add_stability = -1
+		}
+		else = {
+			add_stability = -2
+			add_country_modifier = {
+				name = DD_FRA_67a_modifier
+				duration = 3650
+			}
+			custom_tooltip = DD_FRA_67a_tt
+		}
+	}
+}
+#68 大崩溃
+country_event = {
+	id = DD_FRA.68
+	title = DD_FRA_68_t
+	desc = DD_FRA_68_d
+	picture = OVEREXTENSION_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		has_government_power = {
+			mechanic_type = DD_FRA_war_mechanic
+			power_type = DD_FRA_war_power
+			value = 75
+		}
+	}
+	option = {
+		name = DD_FRA_68a
+		if = {
+			limit = {
+				has_country_flag = DD_FRA_war_not_crash_1_flag
+			}
+			custom_tooltip = DD_FRA_68a_tt
+			clr_country_flag = DD_FRA_war_not_crash_1_flag
+			add_stability = -3
+		}
+		else = {
+			add_stability = -6
+			set_bankruptcy = ROOT
+			release_all_possible_countries = yes
+			custom_tooltip = " "
+			capital_scope = {
+				revolutionary_rebels = 5
+			}
+		}
+
+	}
+}
+#69 山外友谊
+country_event = {
+	id = DD_FRA.69
+	title = DD_FRA_69_t
+	desc = DD_FRA_69_d
+	picture = DIPLOMACY_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = DD_FRA_69a
+		ai_chance = {
+			factor = 9
+			modifier = {
+				factor = 0
+				DD_is_rival_or_enemy = {
+					tag = from
+				}
+			}
+		}
+		183 = {
+			owner = {
+				country_event = {
+					id = DD_FRA.70
+					days = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_69b
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 9
+				NOT = {
+					has_opinion = {
+						who = FROM
+						value = 0
+					}
+				}
+			}
+		}
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+	}
+}
+
+#70 再征服同盟
+country_event = {
+	id = DD_FRA.70
+	title = DD_FRA_70_t
+	desc = DD_FRA_70_d
+	picture = ITALIAN_wars_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_70a
+		ai_chance = {
+			factor = 9
+			modifier = {
+				factor = 0
+				DD_is_rival_or_enemy = {
+					tag = FROM
+				}
+			}
+		}
+		if = {
+			limit = {
+				DD_is_rival_or_enemy = {
+					tag = FROM
+				}
+			}
+			set_ai_attitude = {
+				attitude = attitude_friendly
+				who = FROM
+			}
+			force_remove_rival = FROM
+			FROM = {
+				force_remove_rival = ROOT
+				set_ai_attitude = {
+					attitude = attitude_friendly
+					who = ROOT
+				}
+			}
+		}
+		add_opinion = {
+			who = FROM
+			modifier = DD_FRA_CAS_ally
+		}
+		create_alliance = FROM
+		add_historical_friend = FROM
+		FROM = {
+			add_historical_friend = ROOT
+			add_opinion = {
+				who = FROM
+				modifier = DD_FRA_CAS_ally
+			}
+		}
+		custom_tooltip = DD_FRA_70a_tt
+		set_country_flag = DD_FRA_iberia_friend_flag
+	}
+	option = {
+		name = DD_FRA_70b
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 9
+				NOT = {
+					has_opinion = {
+						who = FROM
+						value = 0
+					}
+				}
+			}
+		}
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+	}
+}
+#71 信
+country_event = {
+	id = DD_FRA.71
+	title = DD_FRA_71_t
+	desc = {
+		trigger = {
+			has_country_flag = DD_FRA_mil_path_flag
+		}
+		desc = DD_FRA_71_d2
+	}
+	desc = {
+		trigger = {
+			has_country_flag = DD_FRA_bro_path_flag
+		}
+		desc = DD_FRA_71_d1
+	}
+	desc = {
+		trigger = {
+			has_country_flag = DD_FRA_eng_path_flag
+		}
+		desc = DD_FRA_71_d3
+	}
+	desc = DD_FRA_71_d1
+	picture = BIG_BOOK_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_71a
+		trigger = {
+			NOT = {
+				has_country_flag = DD_FRA_eng_path_flag
+			}
+		}
+		add_war_exhaustion = -4
+		add_splendor = 100
+
+	}
+	option = {
+		name = DD_FRA_71b
+		trigger = {
+			has_country_flag = DD_FRA_eng_path_flag
+		}
+		add_splendor = 200
+
+	}
+}
+#72 法兰西援助抵达
+country_event = {
+	id = DD_FRA.72
+	title = DD_FRA_72_t
+	desc = DD_FRA_72_d
+	picture = DIPLOMACY_SIGNING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_72a
+		if = {
+			limit = {
+				has_dlc = Domination
+			}
+			add_country_modifier = {
+				name = DD_FRA_72a_modifier
+				duration = 3650
+			}
+		}
+		else = {
+			add_country_modifier = {
+				name = DD_FRA_72a_modifier2
+				duration = 3650
+			}
+		}
+	}
+}
+#73 西班牙援助抵达
+country_event = {
+	id = DD_FRA.73
+	title = DD_FRA_73_t
+	desc = DD_FRA_73_d
+	picture = DIPLOMACY_SIGNING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_72a
+		if = {
+			limit = {
+				has_dlc = Domination
+			}
+			add_country_modifier = {
+				name = DD_FRA_73a_modifier
+				duration = 3650
+			}
+		}
+		else = {
+			add_country_modifier = {
+				name = DD_FRA_73a_modifier2
+				duration = 3650
+			}
+		}
+	}
+}
+#74 意大利战争
+country_event = {
+	id = DD_FRA.74
+	title = DD_FRA_74_t
+	desc = DD_FRA_74_d
+	picture = RELIGION_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_74a
+		custom_tooltip = DD_FRA_74a_tt2
+		custom_tooltip = DD_FRA_74a_tt
+		set_country_flag = DD_FRA_italy_war_flag
+		add_country_modifier = {
+			name = DD_FRA_74a_modifier
+			duration = 9125
+		}
+	}
+	option = {
+		name = DD_FRA_74b
+		trigger = {
+			PAP = {
+				is_subject = no
+				owns_core_province = 118
+			}
+			religion = catholic
+		}
+		highlight = yes
+		custom_tooltip = DD_FRA_74b_tt3
+		PAP = {
+			country_event = {
+				id = DD_FRA.75
+				days = 1
+			}
+		}
+		custom_tooltip = " "
+		custom_tooltip = DD_FRA_74b_tt
+		tooltip = {
+			custom_tooltip = DD_FRA_74b_tt2
+			set_country_flag = DD_FRA_italy_dip_flag
+			if = {
+				limit = {
+					hre_leagues_enabled = yes
+				}
+				join_league = catholic
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_74c
+		trigger = {
+			is_religion_enabled = protestant
+			owns_or_non_sovereign_subject_of = 202
+		}
+		highlight = yes
+		custom_tooltip = DD_FRA_74c_tt2
+		custom_tooltip = DD_FRA_74a_tt
+		#set_country_flag = DD_FRA_italy_war_flag
+		if = {
+			limit = {
+				NOT = {
+					religion = anglican
+				}
+			}
+			change_religion = anglican
+			custom_tooltip = DD_FRA_74c_tt
+			hidden_effect = {
+				every_subject_country = {
+					limit = {
+						religion = catholic
+					}
+					change_religion = anglican
+					capital_scope = {
+						change_religion = anglican
+					}
+				}
+				capital_scope = {
+					change_religion = anglican
+
+					area = {
+						limit = {
+							owned_by = ROOT
+						}
+						change_religion = anglican
+					}
+				}
+				random_owned_area = {
+					limit = {
+						region = france_region
+					}
+					change_religion = anglican
+				}
+			}
+		}
+		else = {
+			NYDD_add_church_power_or_power = {
+				amount = 100
+			}
+		}
+		custom_tooltip = " "
+		202 = {
+			cede_province = AVI
+			add_core = AVI
+			change_religion = anglican
+			add_reform_center = anglican
+		}
+		create_subject = {
+			subject_type = vassal
+			subject = AVI
+		}
+		hidden_effect = {
+			AVI = {
+				change_government = theocracy
+				add_government_reform = NYDD_FRA_AVI_subject_reform
+				kill_ruler = yes
+				NYDD_country_start_effect = yes
+				change_religion = anglican
+			}
+		}
+		set_country_flag = DD_FRA_italy_new_papal_flag
+	}
+}
+#75 法兰西的建议
+country_event = {
+	id = DD_FRA.75
+	title = DD_FRA_75_t
+	desc = DD_FRA_75_d
+	picture = PAY_POPE_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = DD_FRA_75a
+		from = {
+			custom_tooltip = DD_FRA_74b_tt2
+			set_country_flag = DD_FRA_italy_dip_flag
+			if = {
+				limit = {
+					hre_leagues_enabled = yes
+				}
+				join_league = catholic
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_75b
+		add_prestige_or_monarch_power = {
+			amount = 20
+		}
+		from = {
+			custom_tooltip = DD_FRA_74a_tt
+			set_country_flag = DD_FRA_italy_war_flag
+			add_country_modifier = {
+				name = DD_FRA_74a_modifier
+				duration = 9125
+			}
+		}
+	}
+}
+#76 环球剧场
+country_event = {
+	id = DD_FRA.76
+	title = DD_FRA_76_t
+	desc = DD_FRA_76_d
+	picture = THEATRE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_76a
+		set_country_flag = eng_globe_theatre
+		183 = {
+			add_province_triggered_modifier = eng_globe_theatre
+		}
+		if = {
+			limit = { has_dlc = "Rule Britannia" }
+			change_innovativeness = 2
+		}
+		else = { add_dip_power = 25 }
+	}
+}
+#77 罗马行政
+country_event = {
+	id = DD_FRA.77
+	title = DD_FRA_77_t
+	desc = DD_FRA_77_d
+	picture = POPE_PREACHING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_77a
+		trigger = {
+			has_country_flag = DD_FRA_italy_dip_flag
+			exists = PAP
+			PAP = {
+				owns_core_province = 118
+				ai = yes
+			}
+		}
+		create_subject = {
+			subject_type = DD_FRA_ally_subject
+			subject = PAP
+		}
+		custom_tooltip = " "
+		custom_tooltip = NYDD_FRA_holy_seat_tt
+		set_country_flag = general_flag_Rome_flag
+	}
+	option = {
+		name = DD_FRA_77b
+		trigger = {
+		}
+		remove_country_modifier = NYDD_FRA_holy_seat_modifier
+		if = {
+			limit = {
+				has_country_flag = DD_FRA_italy_dip_flag
+				exists = PAP
+				PAP = {
+					owns_core_province = 118
+					ai = yes
+				}
+			}
+			PAP = {
+				change_tag = R0M
+				hidden_effect = {
+					swap_free_idea_group = yes
+					swap_non_generic_missions = yes
+				}
+			}
+		}
+		else = {
+			118 = {
+				add_core = R0M
+				cede_province = ROOT
+			}
+			release = R0M
+		}
+		custom_tooltip = " "
+		DD_FRA_set_subject = {
+			tag = R0M
+		}
+		hidden_effect = {
+			lazio_area = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				cede_province = R0M
+				add_core = R0M
+			}
+			central_italy_area = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				cede_province = R0M
+				add_core = R0M
+			}
+			R0M = {
+				change_government = republic
+				add_government_reform = civic_republicanism_government
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_77c
+		trigger = {
+			has_country_flag = DD_FRA_italy_dip_flag
+			exists = PAP
+			PAP = {
+				owns_core_province = 118
+			}
+		}
+		add_papal_influence = 100
+		add_trust = {
+			who = PAP
+			value = 50
+			mutual = yes
+		}
+		add_historical_friend = PAP
+		PAP = {
+			add_historical_friend = ROOT
+		}
+	}
+	option = {
+		name = DD_FRA_77d
+		trigger = {
+			NOT = {
+				has_country_flag = DD_FRA_italy_dip_flag
+			}
+		}
+		118 = {
+			if = {
+				limit = {
+					NOT = {
+						owned_by = ROOT
+					}
+				}
+				cede_province = ROOT
+			}
+			add_core = ROOT
+			add_province_modifier = {
+				name = DD_FRA_77d_modifier
+				duration = -1
+			}
+		}
+		custom_tooltip = DD_FRA_77d_tt
+	}
+}
+#78 意大利
+country_event = {
+	id = DD_FRA.78
+	title = DD_FRA_78_t
+	desc = DD_FRA_78_d
+	picture = CONQUEST_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TTS = {
+				override_country_name = SIC_NAME2
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_78a
+		trigger = {
+			OR = {
+				NOT = { exists = IT1 }
+				overlord_of = IT1
+			}
+		}
+		custom_tooltip = DD_FRA_78a_tt
+		add_country_modifier = {
+			name = DD_FRA_78b_modifier
+			duration = -1
+		}
+		hidden_effect = {
+			random_province = {
+				limit = {
+					NOT = {
+						area = corsica_sardinia_area
+					}
+					region = italy_region
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = { country_or_non_sovereign_subject_holds = PAP }
+					NOT = { has_province_modifier = DD_FRA_77d_modifier }
+				}
+				cede_province = ROOT
+				area = {
+					add_core = IT1
+				}
+			}
+			italy_region = {
+				limit = {
+					NOT = {
+						area = corsica_sardinia_area
+					}
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = { country_or_non_sovereign_subject_holds = PAP }
+					NOT = { has_province_modifier = DD_FRA_77d_modifier }
+				}
+				if = {
+					limit = {
+						is_core = ROOT
+					}
+					add_core = IT1
+					remove_core = ROOT
+				}
+			}
+		}
+		# if = {
+		# 	limit = {
+		# 		#overlord_of = R0M
+		# 		NOT = { exists = IT1 }
+		# 	}
+		# 	release = IT1
+		# 	# R0M = {
+		# 	# 	change_tag = IT1
+		# 	# 	hidden_effect = {
+		# 	# 		swap_free_idea_group = yes
+		# 	# 		swap_non_generic_missions = yes
+		# 	# 	}
+		# 	# }
+		# }
+		# else = {
+
+		# }
+		DD_FRA_set_subject = {
+			tag = IT1
+		}
+		hidden_effect = {
+			italy_region = {
+				limit = {
+					NOT = {
+						area = corsica_sardinia_area
+					}
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = { country_or_non_sovereign_subject_holds = PAP }
+					NOT = { owned_by = IT1 }
+					NOT = { has_province_modifier = DD_FRA_77d_modifier }
+				}
+				cede_province = IT1
+				add_core = IT1
+			}
+		}
+
+	}
+	option = {
+		name = DD_FRA_78b
+		trigger = {
+			OR = {
+				NOT = { exists = IT1 }
+				overlord_of = IT1
+			}
+			OR = {
+				NOT = { exists = TTS }
+				overlord_of = TTS
+			}
+		}
+		custom_tooltip = DD_FRA_78b_tt
+		add_country_modifier = {
+			name = DD_FRA_78b_modifier
+			duration = -1
+		}
+		#北意大利
+		hidden_effect = {
+			random_province = {
+				limit = {
+					is_north_italy_prov = yes
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = { country_or_non_sovereign_subject_holds = PAP }
+					NOT = { has_province_modifier = DD_FRA_77d_modifier }
+				}
+				cede_province = ROOT
+				area = {
+					add_core = IT1
+				}
+			}
+			italy_region = {
+				limit = {
+					is_north_italy_prov = yes
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = { country_or_non_sovereign_subject_holds = PAP }
+					NOT = { has_province_modifier = DD_FRA_77d_modifier }
+				}
+				if = {
+					limit = {
+						is_core = ROOT
+					}
+					add_core = IT1
+					remove_core = ROOT
+				}
+			}
+		}
+		# if = {
+		# 	limit = {
+		# 		#overlord_of = R0M
+		# 		NOT = { exists = IT1 }
+		# 	}
+		# 	release = IT1
+		# 	# R0M = {
+		# 	# 	change_tag = IT1
+		# 	# 	hidden_effect = {
+		# 	# 		swap_free_idea_group = yes
+		# 	# 		swap_non_generic_missions = yes
+		# 	# 	}
+		# 	# }
+		# }
+		# else = {
+		# 	#release = IT1
+		# }
+		DD_FRA_set_subject = {
+			tag = IT1
+		}
+		hidden_effect = {
+			every_province = {
+				limit = {
+					is_north_italy_prov = yes
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = { country_or_non_sovereign_subject_holds = PAP }
+					NOT = { owned_by = IT1 }
+					NOT = { has_province_modifier = DD_FRA_77d_modifier }
+				}
+				cede_province = IT1
+				add_core = IT1
+			}
+		}
+		#西西里
+
+		hidden_effect = {
+			random_province = {
+				limit = {
+					is_south_italy_prov = yes
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = { country_or_non_sovereign_subject_holds = PAP }
+					NOT = { has_province_modifier = DD_FRA_77d_modifier }
+				}
+				cede_province = ROOT
+				area = {
+					add_core = TTS
+				}
+			}
+			every_province = {
+				limit = {
+					is_south_italy_prov = yes
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = { country_or_non_sovereign_subject_holds = PAP }
+					NOT = { has_province_modifier = DD_FRA_77d_modifier }
+				}
+				if = {
+					limit = {
+						is_core = ROOT
+					}
+					add_core = TTS
+					remove_core = ROOT
+				}
+			}
+		}
+		# if = {
+		# 	limit = {
+		# 		NOT = { exists = TTS }
+		# 		any_subject_country = {
+		# 			culture_group = latin
+		# 			capital_scope = {
+		# 				is_south_italy_prov = yes
+		# 			}
+		# 		}
+		# 	}
+		# 	random_subject_country = {
+		# 		limit = {
+		# 			culture_group = latin
+		# 			capital_scope = {
+		# 				is_south_italy_prov = yes
+		# 			}
+		# 		}
+		# 		change_tag = TTS
+		# 		hidden_effect = {
+		# 			swap_free_idea_group = yes
+		# 			swap_non_generic_missions = yes
+		# 		}
+		# 	}
+		# }
+		# else = {
+		# 	release = TTS
+		# }
+		DD_FRA_set_subject = {
+			tag = TTS
+		}
+		hidden_effect = {
+			every_province = {
+				limit = {
+					is_south_italy_prov = yes
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = { country_or_non_sovereign_subject_holds = PAP }
+					NOT = { owned_by = TTS }
+					NOT = { has_province_modifier = DD_FRA_77d_modifier }
+				}
+				cede_province = TTS
+				add_core = TTS
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_78c
+		trigger = {
+
+		}
+		add_country_modifier = {
+			name = DD_FRA_78c_modifier
+			duration = -1
+		}
+	}
+	after = {
+		if = {
+			limit = {
+				mission_completed = NYDD_FRA_berlin
+				mission_completed = NYDD_FRA_frank_strong
+				mission_completed = NYDD_FRA_italy
+			}
+			country_event = {
+				id = DD_FRA.105
+				days = 90
+				random = 90
+			}
+		}
+	}
+}
+#79 前仆后继，继往开来
+country_event = {
+	id = DD_FRA.79
+	title = DD_FRA_79_t
+	desc = DD_FRA_79_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_79a
+		custom_tooltip = DD_FRA_79a_tt
+		add_country_modifier = {
+			name = DD_FRA_79a_modifier
+			duration = 9125
+		}
+		if = {
+			limit = {
+				any_country = {
+					capital_scope = {
+						region = iberia_region
+					}
+					is_crusade_target = yes
+				}
+			}
+			custom_tooltip = DD_FRA_79a_ttyes
+			add_yearly_manpower = 2
+		}
+		else = {
+			custom_tooltip = DD_FRA_79a_ttno
+			tooltip = {
+				add_yearly_manpower = 2
+			}
+		}
+	}
+}
+
+
+#80 自德意志凯旋
+country_event = {
+	id = DD_FRA.80
+	title = DD_FRA_80_t
+	desc = DD_FRA_80_d
+	picture = KING_DOING_GREAT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_80a
+		if = {
+			limit = {
+				overlord_of = SAX
+				has_country_flag = DD_FRA_subject_BRA_flag
+				NOT = { exists = GER }
+			}
+			custom_tooltip = DD_FRA_80a_tt1
+			set_country_flag = DD_FRA_80a_flag1
+			SAX = {
+				change_tag = GER
+				add_liberty_desire = -100
+				hidden_effect = {
+					swap_free_idea_group = yes
+					swap_non_generic_missions = yes
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				overlord_of = BAV
+				has_country_flag = DD_FRA_release_BAV
+				NOT = { exists = GER }
+			}
+			custom_tooltip = DD_FRA_80a_tt1
+			set_country_flag = DD_FRA_80a_flag1
+			BAV = {
+				change_tag = GER
+				add_liberty_desire = -100
+				hidden_effect = {
+					swap_free_idea_group = yes
+					swap_non_generic_missions = yes
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				overlord_of = GER
+				has_country_flag = DD_FRA_expand_RHL
+			}
+			custom_tooltip = DD_FRA_80a_tt2
+			set_country_flag = DD_FRA_80a_flag2
+			GER = {
+				restore_country_name = yes
+			}
+			tooltip = {
+				add_country_modifier = {
+					name = DD_FRA_80a_modifier3
+					duration = -1
+					desc = until_not_subject
+				}
+				GER = {
+					add_country_modifier = {
+						name = DD_FRA_80a_modifier2
+						duration = -1
+						desc = until_not_subject
+					}
+				}
+			}
+		}
+		else = {
+			custom_tooltip = DD_FRA_80a_tt3
+			set_country_flag = DD_FRA_80a_flag3
+			north_german_region = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				add_province_modifier = {
+					name = DD_FRA_80a_modifier
+					duration = -1
+				}
+			}
+			south_german_region = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				add_province_modifier = {
+					name = DD_FRA_80a_modifier
+					duration = -1
+				}
+			}
+			TT_NYDD_modifier_affect_future_province_tt = yes
+		}
+	}
+	after = {
+		if = {
+			limit = {
+				mission_completed = NYDD_FRA_berlin
+				mission_completed = NYDD_FRA_frank_strong
+				mission_completed = NYDD_FRA_italy
+			}
+			country_event = {
+				id = DD_FRA.105
+				days = 90
+				random = 90
+			}
+		}
+	}
+}
+#81 莱茵兰事件移除
+country_event = {
+	id = DD_FRA.81
+	title = DD_FRA_81_t
+	desc = DD_FRA_81_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	hidden = yes
+	immediate = {
+		every_owned_province = {
+			limit = {
+				has_province_modifier = DD_FRA_integrate_RHL_modifier
+			}
+			remove_province_modifier = DD_FRA_integrate_RHL_modifier
+			clr_province_flag = province_can_not_make_core_flag
+			if = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+				}
+				add_territorial_core = ROOT
+			}
+			change_culture = rhinland_french
+			#理论上这个时候是直辖
+			# if = {
+			# 	limit = {
+			# 		owner = {
+			# 			is_subject_of = ROOT
+			# 			culture_group = germanic
+			# 		}
+			# 	}
+			# 	owner = {
+			# 		change_primary_culture = rhinland_french
+			# 		set_ruler_culture = rhinland_french
+			# 		set_heir_culture = rhinland_french
+			# 	}
+			# }
+		}
+	}
+	option = {
+		name = DD_FRA_81a
+
+	}
+}
+#82
+country_event = {
+	id = DD_FRA.82
+	title = DD_FRA_82_t
+	desc = DD_FRA_82_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_82a
+		france_region = {
+			cede_province = ROOT
+			add_core = ROOT
+		}
+		restore_country_name = yes
+		change_tag = FRC
+		hidden_effect = {
+			every_province = {
+				limit = {
+					OR = {
+						region = north_german_region
+						region = south_german_region
+					}
+					NOT = {
+						OR = {
+							area = switzerland_area
+							area = romandie_area
+						}
+					}
+				}
+				add_core = FR4
+				cede_province = FR4
+			}
+			every_province = {
+				limit = {
+					OR = {
+						region = low_countries_region
+					}
+				}
+				add_core = FR5
+				cede_province = FR5
+			}
+		}
+	}
+}
+#83 中央集权
+country_event = {
+	id = DD_FRA.83
+	title = DD_FRA_83_t
+	desc = DD_FRA_83_d
+	picture = BAD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_83a
+
+		change_estate_land_share = {
+			estate = estate_nobles
+			share = -20
+		}
+		custom_tooltip = " "
+		capital_scope = {
+			fra_noble_rebel = 4
+			fra_noble_rebel = 4
+		}
+		random_owned_province = {
+			limit = {
+				is_in_capital_area = yes
+				is_capital = no
+			}
+			fra_noble_rebel = 5
+			spawn_rebels = {
+				size = 3
+				type = fra_noble_rebel
+				should_take_capital = yes
+				win = yes
+			}
+		}
+		custom_tooltip = " "
+		every_subject_country = {
+			limit = {
+				capital_scope = {
+					region = france_region
+				}
+			}
+			add_liberty_desire = 100
+		}
+		if = {
+			limit = {
+				has_country_flag = DD_FRA_bro_path_flag
+			}
+			custom_tooltip = DD_FRA_unlock_S_sprit_war_tt
+			set_country_flag = DD_FRA_unlock_S_sprit_war_flag
+		}
+	}
+}
+#84 最后一课
+country_event = {
+	id = DD_FRA.84
+	title = DD_FRA_84_t
+	desc = DD_FRA_84_d
+	picture = BIG_BOOK_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_84a
+		add_yearly_manpower = -0.1
+		random_owned_area = {
+			limit = {
+				OR = {
+					culture = rhinland_french
+					has_province_modifier = DD_FRA_integrate_RHL_modifier
+				}
+			}
+			nationalist_rebels = 2
+		}
+	}
+	after = {
+		country_event = {
+			id = DD_FRA.89
+			days = 3650
+			random = 3650
+		}
+	}
+}
+#85 莱茵烛光
+country_event = {
+	id = DD_FRA.85
+	title = DD_FRA_85_t
+	desc = DD_FRA_85_d
+	picture = PRAYING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_85a
+		add_years_of_income = 0.1
+		change_innovativeness = 3
+	}
+	after = {
+		country_event = {
+			id = DD_FRA.88
+			days = 3650
+			random = 3650
+		}
+	}
+}
+#86 失乐园
+country_event = {
+	id = DD_FRA.86
+	title = DD_FRA_86_t
+	desc = DD_FRA_86_d
+	picture = BAD_POPE_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = DD_FRA_86a
+		if = {
+			limit = {
+				PAP = {
+					ai = yes
+				}
+			}
+			PAP = {
+				kill_ruler = yes
+			}
+			custom_tooltip = " "
+		}
+		if = {
+			limit = {
+				NOT = {
+					religion = anglican
+				}
+			}
+			change_religion = anglican
+			custom_tooltip = DD_FRA_74c_tt
+			hidden_effect = {
+				every_subject_country = {
+					limit = {
+						religion = catholic
+					}
+					change_religion = anglican
+					capital_scope = {
+						change_religion = anglican
+					}
+				}
+			}
+		}
+		else = {
+			NYDD_add_church_power_or_power = {
+				amount = 100
+			}
+		}
+		capital_scope = {
+			change_religion = anglican
+			add_reform_center = anglican
+		}
+	}
+}
+#87 平凡的世界
+country_event = {
+	id = DD_FRA.87
+	title = DD_FRA_87_t
+	desc = DD_FRA_87_d
+	picture = CITY_DEVELOPMENT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_87a
+
+	}
+}
+#88 不灭的日轮
+country_event = {
+	id = DD_FRA.88
+	title = DD_FRA_88_t
+	desc = DD_FRA_88_d
+	picture = CATHOLIC_RULERS_PRAYING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_88a
+		DD_FRA_88a = yes
+	}
+}
+#89 狂月的舞者
+country_event = {
+	id = DD_FRA.89
+	title = DD_FRA_89_t
+	desc = DD_FRA_89_d
+	picture = KING_ASSASSINATION_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_89a
+		add_stability = -1
+	}
+}
+
+#90 垂死之蝶
+country_event = {
+	id = DD_FRA.90
+	title = DD_FRA_90_t
+	desc = DD_FRA_90_d
+	picture = AULIC_COUNCIL_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_90a
+		add_manpower = -0.001
+	}
+	after = {
+		country_event = {
+			id = DD_FRA.91
+			days = 60
+			random = 120
+		}
+	}
+}
+#91 水坑里的月亮
+country_event = {
+	id = DD_FRA.91
+	title = DD_FRA_91_t
+	desc = DD_FRA_91_d
+	picture = NOBLE_ESTATE_TAKE_OVER_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_91a
+
+	}
+	after = {
+		country_event = {
+			id = DD_FRA.92
+			days = 60
+			random = 120
+		}
+	}
+}
+#92 无名之星
+country_event = {
+	id = DD_FRA.92
+	title = DD_FRA_92_t
+	desc = DD_FRA_92_d
+	picture = COMET_SIGHTED_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_92a
+
+	}
+	after = {
+		country_event = {
+			id = DD_FRA.93
+			days = 60
+			random = 120
+		}
+	}
+}
+#93 永夜的苍蓝星
+country_event = {
+	id = DD_FRA.93
+	title = DD_FRA_93_t
+	desc = DD_FRA_93_d
+	picture = wihgfx_FEMALE_RULER_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_93a
+
+	}
+	after = {
+		country_event = {
+			id = DD_FRA.94
+			days = 60
+			random = 120
+		}
+	}
+}
+#94 银色海岸
+country_event = {
+	id = DD_FRA.94
+	title = DD_FRA_94_t
+	desc = DD_FRA_94_d
+	picture = ROYAL_COUPLE_FUTURE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_94a
+
+	}
+	after = {
+		country_event = {
+			id = DD_FRA.95
+			days = 60
+			random = 120
+		}
+	}
+}
+#95 献身之日
+country_event = {
+	id = DD_FRA.95
+	title = DD_FRA_95_t
+	desc = DD_FRA_95_d
+	picture = COMET_SIGHTED_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_95a
+
+	}
+	after = {
+		country_event = {
+			id = DD_FRA.96
+			days = 30
+			random = 30
+		}
+	}
+}
+#96 狂驰之月
+country_event = {
+	id = DD_FRA.96
+	title = DD_FRA_96_t
+	desc = DD_FRA_96_d
+	picture = BYZ_BAD_WITH_MONARCH_eventPicture
+	#SWORD_OF_OSMAN_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_96a
+		custom_tooltip = DD_FRA_96a_tt
+		add_legitimacy_or_mil_power = {
+			amount = 10
+		}
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+	}
+
+}
+#97 迟到的正义
+country_event = {
+	id = DD_FRA.97
+	title = DD_FRA_97_t
+	desc = {
+		trigger = {
+			NOT = {
+				has_global_flag = DD_BRI_rangna_regency
+			}
+			NOT = {
+				has_global_flag = DD_BRI_celtic_flag
+			}
+		}
+		desc = DD_FRA_97_d1
+	}
+	desc = {
+		trigger = {
+			has_global_flag = DD_BRI_rangna_regency
+			has_global_flag = DD_BRI_celtic_flag
+		}
+		desc = DD_FRA_97_d3
+	}
+	desc = {
+		trigger = {
+			has_global_flag = DD_BRI_rangna_regency
+		}
+		desc = DD_FRA_97_d2
+	}
+
+	picture = VILLAGE_BURNING_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_FRA_97a
+		if = {
+			limit = {
+				NOT = {
+					has_global_flag = DD_BRI_rangna_regency
+				}
+				NOT = {
+					has_global_flag = DD_BRI_celtic_flag
+				}
+			}
+			DD_FRA_97a = yes
+		}
+		else = {
+			add_prestige_or_monarch_power = {
+				amount = 20
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_97b
+		trigger = {
+			has_global_flag = DD_BRI_rangna_regency
+			NOT = {
+				has_global_flag = DD_BRI_celtic_flag
+			}
+			has_consort = no
+			NOT = {
+				has_country_flag = DD_FRA_mil_path_flag
+			}
+		}
+		DD_FRA_97b = yes
+	}
+}
+#98 阿维尼翁成立教宗国
+country_event = {
+	id = DD_FRA.98
+	title = DD_FRA_98_t
+	desc = DD_FRA_98_d
+	picture = POPE_PREACHING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_98a
+		if = {
+			limit = {
+				overlord_of = AVI
+			}
+
+			set_religion_papacy_active = {
+				religion = catholic
+				active = no
+			}
+			lazio_area = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				cede_province = AVI
+				change_religion = ROOT
+			}
+			central_italy_area = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				cede_province = AVI
+				change_religion = ROOT
+			}
+			AVI = {
+				inherit = PAP
+				change_tag = PAP
+				hidden_effect = {
+					swap_free_idea_group = yes
+					set_capital = 118
+					118 = {
+						change_religion = ROOT
+						add_reform_center = anglican
+					}
+				}
+			}
+			202 = {
+				cede_province = ROOT
+				add_core = ROOT
+			}
+		}
+		every_country = {
+			limit = {
+				religion = catholic
+			}
+			country_event = {
+				id = DD_FRA.99
+				days = 1
+			}
+		}
+		custom_tooltip = " "
+		if = {
+			limit = {
+				hre_leagues_enabled = yes
+				hre_heretic_religion = catholic
+				hre_religion = empire_catholic
+			}
+			custom_tooltip = DD_FRA_98a_tt
+			hidden_effect = {
+				set_hre_religion_treaty = yes
+				enable_religion = anglican
+				set_hre_religion = empire_catholic
+				set_hre_heretic_religion = anglican
+				enable_hre_leagues = yes
+			}
+		}
+	}
+}
+#99 [From.GetName]要求合并教会
+country_event = {
+	id = DD_FRA.99
+	title = DD_FRA_99_t
+	desc = DD_FRA_99_d
+	picture = RELIGION_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_99a
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 5
+				OR = {
+					is_subject_of = FROM
+					alliance_with = FROM
+					marriage_with = FROM
+				}
+			}
+		}
+		change_religion = anglican
+		every_owned_province = {
+			limit = {
+				religion = catholic
+			}
+			change_religion = anglican
+		}
+	}
+	option = {
+		name = DD_FRA_99b
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 5
+				DD_is_rival_or_enemy = {
+					tag = FROM
+				}
+			}
+		}
+		add_stability_or_adm_power = yes
+		add_prestige = -10
+	}
+}
+#100 联合法案
+country_event = {
+	id = DD_FRA.100
+	title = DD_FRA_100_t
+	desc = DD_FRA_100_d
+	picture = PARLIAMENT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_100a
+
+		236 = {
+			add_province_modifier = {
+				name = DD_FRA_100a_modifier2
+				duration = -1
+			}
+		}
+		if = {
+			limit = {
+				has_country_flag = DD_FRA_unite_english_flag
+			}
+			custom_tooltip = DD_FRA_100a_tt
+		}
+		else = {
+			custom_tooltip = DD_FRA_100a_tt2
+		}
+
+		override_country_name = UNITED_KINDOM
+		hidden_effect = {
+			every_province = {
+				limit = {
+					OR = {
+						culture = cosmopolitan_french
+						culture = english
+					}
+				}
+				change_culture = anglois
+			}
+			every_country = {
+				limit = {
+					OR = {
+						culture = cosmopolitan_french
+						culture = english
+					}
+				}
+				DD_change_primary_culture = {
+					culture = anglois
+				}
+			}
+			remove_accepted_culture = cosmopolitan_french
+			remove_accepted_culture = english
+		}
+		custom_tooltip = " "
+		add_country_modifier = {
+			name = DD_FRA_100a_modifier
+			duration = -1
+		}
+		change_government = monarchy
+		add_government_reform = NYDD_FRA_ENG_union_reform
+	}
+}
+#101 反法同盟
+country_event = {
+	id = DD_FRA.101
+	title = DD_FRA_101_t
+	desc = DD_FRA_101_d
+	picture = OVEREXTENSION_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			every_country = {
+				limit = {
+					has_opinion_modifier = {
+						who = ROOT
+						modifier = aggressive_expansion
+					}
+					NOT = {
+						has_opinion = {
+							who = ROOT
+							value = 0
+						}
+					}
+					knows_country = ROOT
+					is_subject = no
+					NOT = {
+						war_with = ROOT
+					}
+					NOT = {
+						alliance_with = ROOT
+					}
+				}
+				form_coalition_against = ROOT
+			}
+			pick_best_tags = {
+				global_trigger = "
+				has_opinion_modifier = {
+					who = ROOT
+					modifier = aggressive_expansion
+				}
+				NOT = {
+					has_opinion = {
+						who = ROOT
+						value = 0
+					}
+				}
+				knows_country = ROOT
+				is_subject = no
+				NOT = {
+					war_with = ROOT
+				}
+				NOT = {
+					alliance_with = ROOT
+				}
+				"
+				scale = total_development
+				1 = yes
+				event_target_name = fra_strongest_enemy
+			}
+
+			custom_tooltip = " "
+			event_target:fra_strongest_enemy_1 = {
+				declare_war_with_cb = {
+					casus_belli = cb_super_badboy
+					who = ROOT
+				}
+				# hidden_effect = {
+				# 	every_country = {
+				# 		limit = {
+				# 			coalition_target = ROOT
+				# 		}
+				# 		join_all_offensive_wars_of = event_target:fra_strongest_enemy_1
+				# 	}
+				# }
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_101a
+		custom_tooltip = DD_FRA_101a_tt
+		tooltip = {
+			event_target:fra_strongest_enemy_1 = {
+				declare_war_with_cb = {
+					casus_belli = cb_super_badboy
+					who = ROOT
+				}
+			}
+		}
+		hidden_effect = {
+
+		}
+	}
+}
+#102 粉碎包围网
+country_event = {
+	id = DD_FRA.102
+	title = DD_FRA_102_t
+	desc = DD_FRA_102_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		NOT = {
+			has_country_modifier = just_lost_war_timer
+		}
+	}
+	option = {
+		name = DD_FRA_102a
+		custom_tooltip = DD_FRA_102a_tt
+		hidden_effect = {
+			every_country = {
+				remove_opinion = {
+					who = ROOT
+					modifier = aggressive_expansion
+				}
+			}
+		}
+	}
+}
+#103 平凡的战争
+country_event = {
+	id = DD_FRA.103
+	title = DD_FRA_103_t
+	desc = DD_FRA_103_d
+	picture = TRADE_GOODS_METALS_AND_MINING_EQUIPENT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_103a
+		add_war_exhaustion = 2
+		add_country_modifier = {
+			name = DD_FRA_103a_modifer
+			duration = 1825
+		}
+	}
+	option = {
+		name = DD_FRA_103b
+		add_war_exhaustion = -1
+		add_country_modifier = {
+			name = DD_FRA_103b_modifer
+			duration = 1825
+		}
+	}
+}
+#104 垂泪的挽歌
+country_event = {
+	id = DD_FRA.104
+	title = EVTNAME9453
+	desc = DD_FRA_104_d
+	picture = COURT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_104a
+		add_war_exhaustion = 2
+		add_yearly_manpower = 1
+	}
+	option = {
+		name = DD_FRA_104b
+		add_legitimacy = 10
+		add_yearly_manpower = -1
+	}
+}
+#105 不可企及
+country_event = {
+	id = DD_FRA.105
+	title = DD_FRA_105_t
+	desc = DD_FRA_105_d
+	picture = ANGRY_MOB_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_FRA_105a
+
+		hidden_effect = {
+			random_owned_area = {
+				limit = {
+					OR = {
+						region = north_german_region
+						region = south_german_region
+					}
+				}
+				set_likely_rebels_flag = yes
+				spawn_likely_rebels = {
+					size = 2
+				}
+			}
+			random_owned_area = {
+				limit = {
+					OR = {
+						region = france_region
+					}
+				}
+				set_likely_rebels_flag = yes
+				spawn_likely_rebels = {
+					size = 2
+				}
+			}
+			random_owned_area = {
+				limit = {
+					OR = {
+						region = british_isles_region
+					}
+				}
+				set_likely_rebels_flag = yes
+				spawn_likely_rebels = {
+					size = 2
+				}
+			}
+			capital_scope = {
+				area = {
+					limit = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+				}
+				set_likely_rebels_flag = yes
+				spawn_likely_rebels = {
+					size = 2
+				}
+			}
+		}
+		custom_tooltip = " "
+		add_disaster_progress = {
+			value = 100
+			disaster = DD_FRA_civil_war
+		}
+		# country_event = {
+		# 	id = DD_FRA.106
+		# 	days = 1
+		# }
+	}
+}
+#106 法兰西内战
+country_event = {
+	id = DD_FRA.106
+	title = DD_FRA_106_t
+	desc = {
+		trigger = {
+			has_country_flag = DD_FRA_nrm_path_flag
+		}
+		desc = DD_FRA_106_d1
+	}
+	desc = {
+		trigger = {
+			has_country_flag = DD_FRA_eng_path_flag
+		}
+		desc = DD_FRA_106_d2
+	}
+	desc = {
+		trigger = {
+			has_country_flag = DD_FRA_bro_path_flag
+		}
+		desc = DD_FRA_106_d3
+	}
+	desc = DD_FRA_106_d4
+	picture = REVOLUTION_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = {
+					any_owned_province = {
+						OR = {
+							region = north_german_region
+							region = south_german_region
+						}
+					}
+				}
+				random_owned_area = {
+					limit = {
+						OR = {
+							region = north_german_region
+							region = south_german_region
+						}
+					}
+					nationalist_rebels = 4
+				}
+				if = {
+					limit = {
+						has_country_flag = DD_FRA_integrate_RHL
+					}
+					random_owned_area = {
+						limit = {
+							OR = {
+								region = north_german_region
+								region = south_german_region
+							}
+						}
+						nationalist_rebels = 4
+					}
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_country_flag = DD_FRA_eng_path_flag
+					}
+					any_owned_province = {
+						OR = {
+							region = british_isles_region
+						}
+					}
+				}
+				random_owned_area = {
+					limit = {
+						OR = {
+							region = british_isles_region
+						}
+					}
+					nationalist_rebels = 4
+				}
+			}
+			else = {
+				random_owned_province = {
+					limit = {
+						region = france_region
+					}
+					revolutionary_rebels = 5
+				}
+			}
+			if = {
+				limit = {
+					any_owned_province = {
+						OR = {
+							region = iberia_region
+						}
+					}
+				}
+				random_owned_area = {
+					limit = {
+						OR = {
+							region = iberia_region
+						}
+					}
+					nationalist_rebels = 4
+				}
+			}
+			if = {
+				limit = {
+					any_owned_province = {
+						OR = {
+							region = italy_region
+						}
+					}
+				}
+				random_owned_area = {
+					limit = {
+						OR = {
+							region = italy_region
+						}
+					}
+					nationalist_rebels = 4
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_106a
+		custom_tooltip = DD_FRA_106a_tt
+		set_country_flag = DD_FRA_start_final_war_flag
+		if = {
+			limit = {
+				any_subject_country = {
+					OR = {
+						is_subject_of_type = DD_FRA_ally_subject
+						is_subject_of_type = EDG_BRI_march
+					}
+				}
+			}
+			every_subject_country = {
+				limit = {
+					OR = {
+						is_subject_of_type = DD_FRA_ally_subject
+						is_subject_of_type = EDG_BRI_march
+					}
+				}
+				grant_independence = yes
+				set_country_flag = DD_FRA_leave_subject_flag
+			}
+		}
+		custom_tooltip = " "
+		complete_mission = NYDD_FRA_unknow_rev_misison
+		swap_non_generic_missions = yes
+	}
+	after = {
+		country_event = {
+			id = DD_FRA.116
+			days = 60
+			random = 60
+		}
+		every_country = {
+			country_event = {
+				id = DD_FRA.126
+				days = 1
+			}
+		}
+	}
+}
+#107 新世界
+country_event = {
+	id = DD_FRA.107
+	title = DD_FRA_107_t
+	desc = DD_FRA_107_d
+	picture = COMET_SIGHTED_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		is_revolutionary = no
+	}
+	option = {
+		name = DD_FRA_107a
+		add_stability_or_adm_power = yes
+		add_splendor = 800
+		custom_tooltip = " "
+		add_country_modifier = {
+			name = DD_FRA_107a_modifier
+			duration = -1
+		}
+		if = {
+			limit = {
+				has_country_modifier = DD_FRA_125a_modifier
+			}
+			country_event = {
+				id = DD_FRA.108
+				days = 30
+			}
+		}
+		if = {
+			limit = {
+				has_country_flag = DD_FRA_2nd_civil_war_flag
+			}
+			country_event = {
+				id = DD_FRA.123
+				days = 30
+			}
+		}
+	}
+	after = {
+		if = {
+			limit = {
+				is_revolutionary = no
+			}
+			every_country = {
+				country_event = {
+					id = DD_FRA.127
+					days = 1
+				}
+			}
+		}
+		every_province = {
+			remove_province_modifier = DD_FRA_134a_modifier2
+		}
+	}
+}
+#108 归还权力？
+country_event = {
+	id = DD_FRA.108
+	title = DD_FRA_108_t
+	desc = DD_FRA_108_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_108a
+		DD_on_change_tag = {
+			tag = FR9
+		}
+		add_stability = -3
+		change_government = monarchy
+		add_government_reform = NYDD_FRA_napol_empire_reform
+		DD_FRA_108a = yes
+		restore_country_name = yes
+		hidden_effect = {
+			change_country_color = {
+				color = {
+					0 0 200
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_108b
+		define_exiled_ruler = {
+			exiled_as = DD_FRA_125a_ruler
+		}
+		set_heir = DD_FRA_125a_heir
+	}
+}
+#109 公益同盟战争
+country_event = {
+	id = DD_FRA.109
+	title = DD_FRA_109_t
+	desc = DD_FRA_109_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_109a
+		ai_chance = {
+			factor = 100
+		}
+		event_target:fra_public_union_leader = {
+			create_alliance = ROOT
+		}
+
+		join_all_defensive_wars_of = event_target:fra_public_union_leader
+		join_all_offensive_wars_of = event_target:fra_public_union_leader
+	}
+	option = {
+		name = DD_FRA_109b
+		trigger = {
+			ai = no
+		}
+		clr_country_flag = DD_FRA_part_of_public_union_flag
+	}
+}
+#110 布列塔尼的奇怪动向
+country_event = {
+	id = DD_FRA.110
+	title = DD_FRA_110_t
+	desc = DD_FRA_110_d
+	picture = BAD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_110a
+		trigger = {
+			manpower = 2
+		}
+		add_manpower = -2
+		set_country_flag = DD_FRA_help_BRI_flag_FRA
+		BRI = {
+			grant_independence = yes
+			remove_opinion = {
+				who = ROOT
+				modifier = EDG_flavor_BRI_mission_0_a_opinion
+			}
+			set_country_flag = DD_FRA_help_BRI_flag_BRI
+		}
+		remove_opinion = {
+			who = BRI
+			modifier = EDG_flavor_BRI_mission_0_b_opinion
+		}
+	}
+	option = {
+		name = DD_FRA_110b
+		add_prestige = -10
+		BRI = {
+			grant_independence = yes
+			remove_opinion = {
+				who = ROOT
+				modifier = EDG_flavor_BRI_mission_0_a_opinion
+			}
+		}
+		remove_opinion = {
+			who = BRI
+			modifier = EDG_flavor_BRI_mission_0_b_opinion
+		}
+	}
+}
+#111 吉勒归来
+country_event = {
+	id = DD_FRA.111
+	title = DD_FRA_111_t
+	desc = DD_FRA_111_d
+	picture = MILITARISTICALLY_TALENTED_RULER_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_111a
+		if = {
+			limit = {
+				BRI = {
+					ai = yes
+				}
+			}
+			inherit = BRI
+			DD_FRA_97a = yes
+		}
+		else = {
+			add_prestige_or_monarch_power = {
+				amount = 10
+			}
+		}
+		custom_tooltip = " "
+		complete_mission = NYDD_FRA_britany
+		custom_tooltip = " "
+		DD_FRA_sprit_war = yes
+	}
+}
+#112 选择国名
+country_event = {
+	id = DD_FRA.112
+	title = DD_FRA_112_t
+	desc = DD_FRA_112_d
+	picture = CULTURE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_112a
+		override_country_name = AVE
+	}
+	option = {
+		name = DD_FRA_112b
+		override_country_name = FRANCE_ENGLAND
+	}
+	option = {
+		name = DD_FRA_112c
+		override_country_name = UNITED_KINDOM
+	}
+	option = {
+		name = DD_FRA_112d
+		override_country_name = DULAL_MONACHY
+	}
+	option = {
+		name = DD_FRA_112e
+		restore_country_name = yes
+	}
+	option = {
+		name = DD_FRA_112f
+		custom_tooltip = DD_FRA_112f_tt
+		set_country_flag = DD_FRA_eng_path_change_country_name_never
+	}
+}
+#113 战争进化史
+country_event = {
+	id = DD_FRA.113
+	title = DD_FRA_113_t
+	desc = DD_FRA_113_d
+	picture = MILITARY_CAMP_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		mission_completed = NYDD_FRA_unite_army
+	}
+	option = {
+		name = DD_FRA_113a
+		if = {
+			limit = {
+				current_age = age_of_discovery
+			}
+			add_country_modifier_for_age = {
+				name = NYDD_FRA_unite_army_modifier
+				age = age_of_discovery
+			}
+		}
+		else_if = {
+			limit = {
+				current_age = age_of_reformation
+			}
+			add_country_modifier_for_age = {
+				name = NYDD_FRA_unite_army_modifier2
+				age = age_of_reformation
+			}
+		}
+		else_if = {
+			limit = {
+				current_age = age_of_absolutism
+			}
+			add_country_modifier_for_age = {
+				name = NYDD_FRA_unite_army_modifier3
+				age = age_of_absolutism
+			}
+		}
+		else_if = {
+			limit = {
+				current_age = age_of_revolutions
+			}
+			add_country_modifier_for_age = {
+				name = NYDD_FRA_unite_army_modifier4
+				age = age_of_revolutions
+			}
+		}
+		custom_tooltip = NYDD_FRA_unite_army_tt2
+	}
+}
+#114 再续大宪章
+country_event = {
+	id = DD_FRA.114
+	title = DD_FRA_114_t
+	desc = DD_FRA_114_d
+	picture = MERCHANTS_TALKING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_114a
+		custom_tooltip = " "
+		EN3 = {
+			every_subject_country = {
+				limit = {
+					OR = {
+						tag = EN1
+						tag = EN2
+						tag = EN4
+						tag = EN5
+					}
+				}
+				hidden_effect = {
+					grant_independence = yes
+				}
+				ROOT = {
+					create_subject = {
+						subject_type = appanage
+						subject = PREV
+					}
+				}
+			}
+		}
+		ROOT = {
+			create_subject = {
+				subject_type = appanage
+				subject = EN3
+			}
+		}
+		custom_tooltip = " "
+		set_estate_privilege = DD_estate_burgher_FRA_ENG_S
+
+	}
+	option = {
+		name = DD_FRA_114b
+		add_legitimacy_or_mil_power = {
+			amount = 10
+		}
+	}
+}
+#115 公益同盟叛乱
+country_event = {
+	id = DD_FRA.115
+	title = DD_FRA_115_t
+	desc = DD_FRA_115_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		any_subject_country = {
+			has_country_flag = DD_FRA_public_union_leader_flag
+		}
+	}
+	immediate = {
+		hidden_effect = {
+			declare_war_with_cb = {
+				casus_belli = cb_FRA_public_war_DD
+				who = event_target:fra_public_union_leader
+			}
+			every_country = {
+				limit = {
+					has_country_flag = DD_FRA_part_of_public_union_flag
+				}
+				country_event = {
+					id = DD_FRA.109
+					days = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_115a
+		custom_tooltip = DD_FRA_115a_tt
+		tooltip = {
+			declare_war_with_cb = {
+				casus_belli = cb_FRA_public_war_DD
+				who = event_target:fra_public_union_leader
+			}
+		}
+	}
+}
+#116 「真正重要的……
+country_event = {
+	id = DD_FRA.116
+	title = DD_FRA_116_t
+	desc = DD_FRA_116_d
+	picture = BAD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = DD_FRA_mil_path_flag
+	}
+	immediate = {
+		hidden_effect = {
+			set_country_flag = DD_FRA_116a
+		}
+		hidden_effect = {
+			play_sound = gunshot
+		}
+	}
+	after = {
+		clr_country_flag = DD_FRA_116a
+	}
+	option = {
+		name = DD_FRA_116a
+		if = {
+			limit = {
+				has_country_flag = DD_FRA_118a
+			}
+			country_event = {
+				id = DD_FRA.119
+				days = 1
+			}
+		}
+		else = {
+			country_event = {
+				id = DD_FRA.117
+				days = 1
+			}
+		}
+	}
+}
+#117 响彻世界的一枪
+country_event = {
+	id = DD_FRA.117
+	title = DD_FRA_117_t
+	desc = DD_FRA_117_d
+	picture = KING_SICK_IN_BED_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			DD_FRA_117a = yes
+		}
+	}
+	option = {
+		name = DD_FRA_117a
+		change_government = republic
+		add_government_reform = constitutional_republic
+		hidden_effect = {
+			DD_FRA_134a_FR8 = yes
+		}
+	}
+	option = {
+		name = DD_FRA_117b
+		change_government = monarchy
+		add_government_reform = feudal_france_reform
+	}
+	after = {
+		country_event = {
+			id = DD_FRA.134
+			days = 10
+			random = 10
+		}
+	}
+	#重制为第二次法兰西内战
+	# after = {
+	# 	country_event = {
+	# 		id = DD_FRA.121
+	# 		days = 100
+	# 	}
+	# 	country_event = {
+	# 		id = DD_FRA.122
+	# 		days = 100
+	# 	}
+	# }
+}
+#118 生而为人
+country_event = {
+	id = DD_FRA.118
+	title = DD_FRA_118_t
+	desc = DD_FRA_118_d
+	picture = COMET_SIGHTED_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_118a
+		add_manpower = -0.001
+		set_country_flag = DD_FRA_118a
+	}
+}
+#119 亡于悲剧
+country_event = {
+	id = DD_FRA.119
+	title = DD_FRA_119_t
+	desc = DD_FRA_119_d
+	picture = DEATH_OF_HEIR_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_119a
+		change_ruler_stat = {
+			type = adm
+			amount = 1
+		}
+		custom_tooltip = " "
+		country_event = {
+			id = DD_FRA.120
+			days = 1
+		}
+	}
+}
+#120 勇士
+country_event = {
+	id = DD_FRA.120
+	title = DD_FRA_120_t
+	desc = DD_FRA_120_d
+	picture = REFORM_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_120a
+		change_government = monarchy
+		add_government_reform = revolutionary_empire_reform
+	}
+	option = {
+		name = DD_FRA_120b
+		change_government = republic
+		add_government_reform = revolutionary_republic_reform
+		kill_ruler = yes
+	}
+	option = {
+		name = DD_FRA_120c
+		custom_tooltip = DD_FRA_120c_tt
+		add_stability_or_adm_power = yes
+	}
+	after = {
+		set_country_flag = DD_FRA_mil_good_end_flag
+	}
+}
+#121 百日王朝
+country_event = {
+	id = DD_FRA.121
+	title = DD_FRA_121_t
+	desc = DD_FRA_121_d
+	picture = REVOLUTION_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		government = monarchy
+	}
+	option = {
+		name = DD_FRA_121a
+		change_government = republic
+		add_government_reform = constitutional_republic
+	}
+	after = {
+		country_event = {
+			id = DD_FRA.123
+			days = 30
+		}
+	}
+}
+#122 百日共和
+country_event = {
+	id = DD_FRA.122
+	title = DD_FRA_122_t
+	desc = DD_FRA_122_d
+	picture = REVOLUTION_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		government = republic
+	}
+	option = {
+		name = DD_FRA_122a
+		change_government = monarchy
+		add_government_reform = feudal_france_reform
+	}
+	after = {
+		country_event = {
+			id = DD_FRA.123
+			days = 30
+		}
+	}
+}
+#123 折中方案
+country_event = {
+	id = DD_FRA.123
+	title = DD_FRA_123_t
+	desc = DD_FRA_123_d
+	picture = KINGS_CHOICE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_123a
+		DD_on_change_tag = {
+			tag = FR8
+		}
+		hidden_effect = {
+			change_country_color = {
+				color = {
+					50 120 255
+				}
+			}
+			swap_free_idea_group = yes
+			restore_country_name = yes
+		}
+		change_government = monarchy
+		add_government_reform = NYDD_FRA_constitutional_monarchy_reform
+		custom_tooltip = " "
+		DD_FRA_123a = yes
+
+	}
+}
+#124 革命浪潮
+country_event = {
+	id = DD_FRA.124
+	title = DD_FRA_124_t
+	desc = DD_FRA_124_d
+	picture = REVOLUTION_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		is_revolutionary = no
+		NOT = {
+			has_ruler_modifier = DD_FRA_125a_modifier
+		}
+	}
+	option = {
+		name = DD_FRA_124a
+		capital_scope = {
+			revolutionary_rebels = 5
+		}
+		set_country_flag = DD_FRA_rev_possible
+	}
+}
+#125 拿破仑·波拿巴
+country_event = {
+	id = DD_FRA.125
+	title = DD_FRA_125_t
+	desc = DD_FRA_125_d
+	picture = IMPORTANT_STATUE_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		NOT = {
+			has_country_flag = DD_FRA_mil_path_flag
+		}
+		is_revolutionary = no
+	}
+	option = {
+		name = DD_FRA_125a
+		custom_tooltip = DD_FRA_125a_tt
+		hidden_effect = {
+			exile_ruler_as = {
+				name = DD_FRA_125a_ruler
+			}
+			exile_heir_as = DD_FRA_125a_heir
+			remove_heir = {
+				allow_new_heir = no
+			}
+		}
+		DD_FRA_125a = yes
+		add_ruler_personality = tactical_genius_personality
+		add_ruler_personality = inspiring_leader_personality
+		add_ruler_personality = legendary_conqueror_personality
+		add_ruler_modifier = {
+			name = DD_FRA_125a_modifier
+			duration = -1
+		}
+		define_ruler_to_general = {
+			fire = 6
+			shock = 6
+			manuever = 6
+			siege = 4
+			trait = goal_oriented_personality
+		}
+	}
+	option = {
+		name = DD_FRA_125b
+		add_stability_or_adm_power = yes
+	}
+}
+#126 超事件法兰西内战
+country_event = {
+	id = DD_FRA.126
+	title = DD_FRA_126_t
+	desc = DD_FRA_126_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			play_sound = FNDRZ
+		}
+	}
+	option = {
+		name = DD_FRA_126a
+
+	}
+}
+#127 超事件美丽新世界
+country_event = {
+	id = DD_FRA.127
+	title = DD_FRA_127_t
+	desc = DD_FRA_127_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			play_sound = YW
+		}
+	}
+	option = {
+		name = DD_FRA_127a
+
+	}
+}
+#128 超事件法兰西大革命
+country_event = {
+	id = DD_FRA.128
+	title = DD_FRA_128_t
+	desc = DD_FRA_128_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			play_sound = DYHTPS
+		}
+	}
+
+	option = {
+		name = DD_FRA_128a
+
+	}
+}
+#129 自由之风永远吹拂
+country_event = {
+	id = DD_FRA.129
+	title = DD_FRA_129_t
+	desc = DD_FRA_129_d
+	picture = REVOLUTION_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_129a
+		custom_tooltip = DD_FRA_132a_tt
+		custom_tooltip = DD_FRA_129a_tt
+		remove_country_modifier = DD_FRA_131a_modifier
+		add_country_modifier = {
+			name = DD_FRA_129a_modifier
+			duration = -1
+		}
+	}
+}
+
+#130 野火燎燃巴士底
+country_event = {
+	id = DD_FRA.130
+	title = DD_FRA_130_t
+	desc = DD_FRA_130_d
+	picture = REVOLUTION_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_130a
+		if = {
+			limit = {
+				NOT = {
+					tag = FRA
+				}
+			}
+			change_tag = FRA
+			country_event = { id = ideagroups.1 }
+		}
+		set_country_flag = DD_FRA_rev_mission_flag
+		set_country_flag = revolution_disaster_revolutionary
+		183 = {
+			hidden_effect = {
+				save_global_event_target_as = revolution_center
+				save_global_event_target_as = first_revolution_center
+				set_province_flag = first_revolution_center
+				set_global_flag = first_revolution_center_spawned
+				set_revolution_in_province = yes
+				spawn_center_of_revolution = 183
+				spawn_center_of_revolution = this
+			}
+		}
+		add_stability = -3
+		restore_country_name = yes
+		enact_revolution_effect = yes
+		hidden_effect = {
+			add_republican_tradition = 100
+		}
+		custom_tooltip = " "
+		swap_non_generic_missions = yes
+		swap_free_idea_group = yes
+		custom_tooltip = " "
+		country_event = {
+			id = DD_FRA.131
+			days = 30
+		}
+		hidden_effect = {
+			set_revolution_target = ---
+			set_revolution_target = ROOT
+		}
+	}
+	after = {
+		set_revolution_target = ROOT
+		183 = {
+			hidden_effect = {
+				save_global_event_target_as = revolution_center
+				save_global_event_target_as = first_revolution_center
+				set_province_flag = first_revolution_center
+				set_global_flag = first_revolution_center_spawned
+				set_revolution_in_province = yes
+				spawn_center_of_revolution = 183
+				spawn_center_of_revolution = this
+			}
+		}
+		every_country = {
+			country_event = {
+				id = DD_FRA.128
+				days = 1
+			}
+		}
+		set_country_flag = fra_monarch_executed
+		if = {
+			limit = {
+				NOT = {
+					has_ruler_modifier = DD_FRA_125a_modifier
+				}
+			}
+			country_event = {
+				id = french_revolution.7
+				days = 365
+				random = 730
+			}
+		}
+		country_event = {
+			id = french_revolution.9
+			days = 1825
+			random = 1825
+		}
+	}
+}
+#131 秩序同盟
+country_event = {
+	id = DD_FRA.131
+	title = DD_FRA_131_t
+	desc = DD_FRA_131_d
+	picture = REVOLUTION_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_131a
+		add_country_modifier = {
+			name = DD_FRA_131a_modifier
+			duration = -1
+		}
+		every_country = {
+			limit = {
+				has_country_flag = DD_FRA_leave_subject_flag
+			}
+			hidden_effect = {
+				add_country_modifier = {
+					name = DD_FRA_131a_modifier2
+					duration = 3650
+				}
+				capital_scope = {
+					build_to_forcelimit = {
+						infantry = 1.5
+					}
+				}
+			}
+			declare_war_with_cb = {
+				casus_belli = cb_crush_the_revolution
+				who = ROOT
+			}
+		}
+		if = {
+			limit = {
+				overlord_of = PAP
+			}
+			PAP = {
+				grant_independence = yes
+			}
+		}
+	}
+}
+#132 皆归尘土
+country_event = {
+	id = DD_FRA.132
+	title = DD_FRA_132_t
+	desc = DD_FRA_132_d
+	picture = FAILED_REVOLUTION_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_132a
+		custom_tooltip = DD_FRA_132a_tt
+		if = {
+			limit = {
+				has_country_flag = DD_FRA_mil_good_end_flag
+			}
+			add_country_modifier = {
+				name = DD_FRA_132a_modifier1
+				duration = -1
+			}
+		}
+		else_if = {
+			limit = {
+				has_country_flag = DD_FRA_mil_path_flag
+			}
+			add_country_modifier = {
+				name = DD_FRA_132a_modifier2
+				duration = -1
+			}
+		}
+		else_if = {
+			limit = {
+				has_country_flag = DD_FRA_bro_path_flag
+				government = monarchy
+			}
+			if = {
+				limit = {
+					NOT = {
+						mission_completed = NYDD_FRA_centralize
+					}
+				}
+				custom_tooltip = fra_5_gov_cap_adm_adv_tt
+				set_country_flag = 5_gov_cap_bonus_flag
+				complete_mission = NYDD_FRA_centralize
+			}
+			if = {
+				limit = {
+					has_estate_privilege = DD_estate_noble_super_strong
+				}
+				remove_estate_privilege = DD_estate_noble_super_strong
+			}
+			add_government_reform = NYDD_FRA_parliament_kingdom_reform
+			custom_tooltip = " "
+			add_country_modifier = {
+				name = DD_FRA_132a_modifier3
+				duration = -1
+			}
+		}
+		else_if = {
+			limit = {
+				has_country_flag = DD_FRA_bro_path_flag
+				government = republic
+			}
+			add_government_reform = constitutional_republic
+			add_country_modifier = {
+				name = DD_FRA_132a_modifier4
+				duration = -1
+			}
+		}
+		else_if = {
+			limit = {
+				has_country_flag = DD_FRA_eng_path_flag
+			}
+			custom_tooltip = DD_FRA_132a_tt5
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						OR = {
+							culture_group = british
+							culture = normand
+							culture = cosmopolitan_french
+							culture = potiou_french
+							culture = picard_french
+						}
+					}
+					change_culture = anglois
+				}
+				remove_accepted_culture = normand
+				remove_accepted_culture = english
+				remove_accepted_culture = cosmopolitan_french
+				remove_accepted_culture = potiou_french
+				remove_accepted_culture = picard_french
+			}
+			add_country_modifier = {
+				name = DD_FRA_132a_modifier5
+				duration = -1
+			}
+		}
+		else_if = {
+			limit = {
+				has_country_flag = DD_FRA_nrm_path_flag
+			}
+			custom_tooltip = DD_FRA_132a_tt6
+			add_country_modifier = {
+				name = DD_FRA_132a_modifier6
+				duration = -1
+			}
+		}
+		DD_extend_golden_age_or_reset = YES
+	}
+}
+#133 法兰西希望重建势力范围
+country_event = {
+	id = DD_FRA.133
+	title = DD_FRA_133_t
+	desc = DD_FRA_133_d
+	picture = DIPLOMACY_SIGNING_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		capital_scope = {
+			continent = europe
+		}
+	}
+	option = {
+		name = DD_FRA_133a
+		ai_chance = {
+			factor = 9
+		}
+		clr_country_flag = DD_FRA_leave_subject_flag
+		if = {
+			limit = {
+				from = {
+					has_country_flag = DD_FRA_mil_path_flag
+				}
+			}
+			FROM = {
+				create_subject = {
+					subject_type = EDG_BRI_march
+					subject = ROOT
+				}
+			}
+		}
+		else = {
+			FROM = {
+				create_subject = {
+					subject_type = DD_FRA_ally_subject
+					subject = ROOT
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_133a
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 5
+				DD_is_rival_or_enemy = {
+					tag = FROM
+				}
+			}
+		}
+		reverse_add_casus_belli = {
+			type = cb_FRA_recouquet_subject
+			target = FROM
+			months = 120
+		}
+	}
+}
+#134 第二次法兰西内战
+country_event = {
+	id = DD_FRA.134
+	title = DD_FRA_134_t
+	desc = DD_FRA_134_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	hidden = yes
+
+	immediate = {
+		hidden_effect = {
+			FR3 = {
+				override_country_name = GAUL_MIL
+			}
+			DAU = {
+				override_country_name = HOLY_FRA
+			}
+			if = {
+				limit = {
+					government = monarchy
+				}
+				FR8 = {
+					override_country_name = REP_FRA
+				}
+			}
+			else = {
+				FR8 = {
+					override_country_name = UNTIE_FRA
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_134a
+
+		every_ally = {
+			break_alliance = ROOT
+		}
+		custom_tooltip = " "
+		hidden_effect = {
+			every_province = {
+				remove_core = DAU
+				remove_core = FR3
+				remove_core = FR8
+			}
+			if = {
+				limit = {
+					government = monarchy
+				}
+				poitou_area = {
+					add_core = FR3
+				}
+				languedoc_area = {
+					add_core = DAU
+				}
+				west_burgundy_area = {
+					add_core = FR8
+				}
+				bourgogne_area = {
+					add_core = FR8
+				}
+			}
+			else = {
+				poitou_area = {
+					add_core = FR8
+				}
+				west_burgundy_area = {
+					add_core = DAU
+				}
+				bourgogne_area = {
+					add_core = DAU
+				}
+				languedoc_area = {
+					add_core = FR8
+				}
+			}
+			every_owned_province = {
+				limit = {
+					region = france_region
+				}
+				if = {
+					limit = {
+						OR = {
+							area = brittany_area
+							area = loire_area
+							area = orleans_area
+						}
+					}
+					add_core = FR3
+				}
+				if = {
+					limit = {
+						OR = {
+							area = provence_area
+							area = savoy_dauphine_area
+							area = massif_central_area
+						}
+					}
+					add_core = DAU
+				}
+				if = {
+					limit = {
+						OR = {
+							area = guyenne_area
+							area = pyrenees_area
+						}
+					}
+					add_core = FR8
+				}
+			}
+			release = FR3
+			release = FR8
+			release = DAU
+			set_country_flag = DD_FRA_2nd_civil_war_flag
+			FR3 = {
+				set_country_flag = DD_FRA_2nd_civil_war_flag
+				change_government = monarchy
+				add_government_reform = NYDD_FRA_mil_reform
+				add_mil_tech = 1
+				add_country_modifier = {
+					name = DD_FRA_134a_modifier
+					duration = 3650
+				}
+				add_manpower = 100
+				add_treasury = 2000
+				NYDD_country_start_effect = yes
+				set_government_rank = 2
+				DD_FRA_134a_FR3 = yes
+
+				add_ruler_personality = inspiring_leader_personality
+				add_ruler_personality = strict_personality
+				add_ruler_personality = cruel_personality
+				define_ruler_to_general = {
+					fire = 6
+					shock = 6
+					manuever = 6
+					siege = 2
+				}
+				capital_scope = {
+					add_province_modifier = {
+						name = DD_FRA_134a_modifier3
+						duration = -1
+					}
+				}
+			}
+			FR8 = {
+				set_country_flag = DD_FRA_2nd_civil_war_flag
+				if = {
+					limit = {
+						ROOT = {
+							government = monarchy
+						}
+					}
+					change_government = republic
+					add_government_reform = constitutional_republic
+
+					DD_FRA_134a_FR8 = yes
+					add_republican_tradition = 100
+				}
+				else = {
+					change_government = monarchy
+					add_government_reform = absolutist_france_reform
+					DD_FRA_117a = yes
+				}
+				add_country_modifier = {
+					name = DD_FRA_134a_modifier
+					duration = 3650
+				}
+				add_manpower = 100
+				add_treasury = 2000
+				NYDD_country_start_effect = yes
+				set_government_rank = 2
+				capital_scope = {
+					add_province_modifier = {
+						name = DD_FRA_134a_modifier3
+						duration = -1
+					}
+				}
+				change_country_color = {
+					color = {
+						50 120 255
+					}
+				}
+			}
+			DAU = {
+				set_country_flag = DD_FRA_2nd_civil_war_flag
+				change_government = theocracy
+				add_government_reform = leading_clergy_reform
+				add_country_modifier = {
+					name = DD_FRA_134a_modifier
+					duration = 3650
+				}
+				add_manpower = 100
+				add_treasury = 2000
+				NYDD_country_start_effect = yes
+				set_government_rank = 2
+				capital_scope = {
+					add_province_modifier = {
+						name = DD_FRA_134a_modifier3
+						duration = -1
+					}
+				}
+				DD_FRA_134a_FR9 = yes
+
+			}
+		}
+		declare_war_with_cb = {
+			casus_belli = cb_civil_war_triggered_DD
+			who = FR3
+		}
+		declare_war_with_cb = {
+			casus_belli = cb_civil_war_triggered_DD
+			who = FR8
+		}
+		declare_war_with_cb = {
+			casus_belli = cb_civil_war_triggered_DD
+			who = DAU
+		}
+		france_region = {
+			limit = {
+				OR = {
+					owned_by = FR3
+					owned_by = ROOT
+					owned_by = FR8
+					owned_by = DAU
+				}
+			}
+			add_permanent_province_modifier = {
+				name = DD_FRA_134a_modifier2
+				duration = -1
+			}
+		}
+	}
+	after = {
+		every_country = {
+			country_event = {
+				id = DD_FRA.135
+			}
+		}
+		country_event = {
+			id = DD_FRA.136
+			days = 1
+		}
+		FR3 = {
+			declare_war_with_cb = {
+				casus_belli = cb_civil_war_triggered_DD
+				who = FR8
+			}
+			declare_war_with_cb = {
+				casus_belli = cb_civil_war_triggered_DD
+				who = DAU
+			}
+		}
+		FR8 = {
+			declare_war_with_cb = {
+				casus_belli = cb_civil_war_triggered_DD
+				who = DAU
+			}
+		}
+	}
+}
+#135 第二次法兰西内战
+country_event = {
+	id = DD_FRA.135
+	title = DD_FRA_135_t
+	desc = DD_FRA_135_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			play_sound = SNZR2
+		}
+	}
+	option = {
+		name = DD_FRA_135a
+
+	}
+}
+#136 以国王之名
+country_event = {
+	id = DD_FRA.136
+	title = DD_FRA_136_t
+	desc = DD_FRA_136_d
+	picture = OVEREXTENSION_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_136a
+		custom_tooltip = DD_FRA_136a_tt2
+		tooltip = {
+			add_province_modifier = {
+				name = DD_FRA_134a_modifier2
+				duration = -1
+			}
+		}
+		custom_tooltip = DD_FRA_136a_tt
+		country_event = {
+			id = DD_FRA.137
+			days = 1
+		}
+	}
+}
+#137 在黄昏迫近时
+country_event = {
+	id = DD_FRA.137
+	title = DD_FRA_137_t
+	desc = DD_FRA_137_d
+	picture = REVOLUTION_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_137a
+		country_event = {
+			id = DD_FRA.138
+			days = 1
+		}
+	}
+}
+#138 狂怒的救国者
+country_event = {
+	id = DD_FRA.138
+	title = DD_FRA_138_t
+	desc = DD_FRA_138_d
+	picture = MILITARISTICALLY_TALENTED_RULER_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_138a
+		country_event = {
+			id = DD_FRA.139
+			days = 1
+		}
+	}
+}
+#139 终结战争之日
+country_event = {
+	id = DD_FRA.139
+	title = DD_FRA_139_t
+	desc = DD_FRA_139_d
+	picture = POPE_PREACHING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_139a
+
+	}
+}
+#140 法兰西教会
+country_event = {
+	id = DD_FRA.140
+	title = DD_FRA_140_t
+	desc = DD_FRA_140_d
+	picture = POPE_PREACHING_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		NOT = {
+			has_country_flag = DD_FRA_140a
+		}
+	}
+
+	option = {
+		name = DD_FRA_140a
+		NYDD_add_church_power_or_power = {
+			amount = 100
+		}
+		set_country_flag = DD_FRA_140a
+	}
+}
+#141
+country_event = {
+	id = DD_FRA.141
+	title = DD_FRA_141_t
+	desc = DD_FRA_141_d
+	picture = POPE_PREACHING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_141a
+
+	}
+}
+#142
+country_event = {
+	id = DD_FRA.142
+	title = DD_FRA_142_t
+	desc = DD_FRA_142_d
+	picture = POPE_PREACHING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_142a
+
+	}
+}
+#143
+country_event = {
+	id = DD_FRA.143
+	title = DD_FRA_143_t
+	desc = DD_FRA_143_d
+	picture = POPE_PREACHING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_143a
+
+	}
+}
+#144
+country_event = {
+	id = DD_FRA.144
+	title = DD_FRA_144_t
+	desc = DD_FRA_144_d
+	picture = POPE_PREACHING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_144a
+
+	}
+}
+#145
+country_event = {
+	id = DD_FRA.145
+	title = DD_FRA_145_t
+	desc = DD_FRA_145_d
+	picture = POPE_PREACHING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_145a
+
+	}
+}
+#146
+country_event = {
+	id = DD_FRA.146
+	title = DD_FRA_146_t
+	desc = DD_FRA_146_d
+	picture = POPE_PREACHING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_146a
+
+	}
+}
+#147
+country_event = {
+	id = DD_FRA.147
+	title = DD_FRA_147_t
+	desc = DD_FRA_147_d
+	picture = POPE_PREACHING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_147a
+
+	}
+}
+#148
+country_event = {
+	id = DD_FRA.148
+	title = DD_FRA_148_t
+	desc = DD_FRA_148_d
+	picture = POPE_PREACHING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_148a
+
+	}
+}
+#149
+country_event = {
+	id = DD_FRA.149
+	title = DD_FRA_149_t
+	desc = DD_FRA_149_d
+	picture = POPE_PREACHING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_149a
+
+	}
+}
+#150
+country_event = {
+	id = DD_FRA.150
+	title = DD_FRA_150_t
+	desc = DD_FRA_150_d
+	picture = POPE_PREACHING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_150a
+
+	}
+}
+namespace = flavor_fra
+country_event = { #Catholicon
+	id = flavor_fra.104
+	title = flavor_fra.104.t
+	desc = flavor_fra.104.d
+	picture = BIG_BOOK_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = flavor_fra.104.a
+
+		flavor_fra_104a = yes
+		custom_tooltip = " "
+		if = {
+			limit = { is_lacking_institutions = yes }
+			add_country_modifier = {
+				name = fra_first_trilingual_dictionary_modifier
+				duration = 9125
+			}
+		}
+		else_if = {
+			limit = { has_dlc = "Rule Britannia" }
+			change_innovativeness = 3
+		}
+		else = {
+			add_adm_power = 50
+			add_dip_power = 50
+			add_mil_power = 50
+		}
+	}
+}
+country_event = { #The French Alliance Prevails!
+	id = flavor_fra.200
+	title = flavor_fra.200.t
+	desc = flavor_fra.200.d
+	picture = CONQUEST_eventPicture
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	major_trigger = {
+		capital_scope = { continent = europe }
+	}
+
+	option = {
+		name = flavor_fra.200.a
+
+		add_country_modifier = {
+			name = fra_french_supremacy2_modifier
+			duration = 9125
+		}
+	}
+}
+country_event = { #La Sorbonne
+	id = flavor_fra.204
+	title = flavor_fra.204.t
+	desc = flavor_fra.204.d
+	picture = GREAT_BUILDING_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = flavor_fra.204.a
+
+		183 = {
+			if = {
+				limit = {
+					NOT = {
+						has_building = university
+					}
+				}
+				add_building = university
+			}
+			DD_add_great_project = {
+				type = DD_paris_colloge
+			}
+			add_province_modifier = {
+				name = fra_university_of_paris_modifier
+				duration = -1
+			}
+		}
+
+		if = {
+			limit = { has_dlc = "Rule Britannia" }
+			custom_tooltip = fra_inno_mana_tt
+			hidden_effect = {
+				196 = {
+					if = {
+						limit = {
+							OR = {
+								num_of_times_improved = 5
+								has_building = university
+							}
+							num_of_buildings_in_province = 2
+						}
+						ROOT = { change_innovativeness = 1 add_adm_power = 10 add_dip_power = 10 add_mil_power = 10 }
+					}
+				}
+				184 = {
+					if = {
+						limit = {
+							OR = {
+								num_of_times_improved = 5
+								has_building = university
+							}
+							num_of_buildings_in_province = 2
+						}
+						ROOT = { change_innovativeness = 1 add_adm_power = 10 add_dip_power = 10 add_mil_power = 10 }
+					}
+				}
+				200 = {
+					if = {
+						limit = {
+							OR = {
+								num_of_times_improved = 5
+								has_building = university
+							}
+							num_of_buildings_in_province = 2
+						}
+						ROOT = { change_innovativeness = 1 add_adm_power = 10 add_dip_power = 10 add_mil_power = 10 }
+					}
+				}
+				204 = {
+					if = {
+						limit = {
+							OR = {
+								num_of_times_improved = 5
+								has_building = university
+							}
+							num_of_buildings_in_province = 2
+						}
+						ROOT = { change_innovativeness = 1 add_adm_power = 10 add_dip_power = 10 add_mil_power = 10 }
+					}
+				}
+				177 = {
+					if = {
+						limit = {
+							OR = {
+								num_of_times_improved = 5
+								has_building = university
+							}
+							num_of_buildings_in_province = 2
+						}
+						ROOT = { change_innovativeness = 1 add_adm_power = 10 add_dip_power = 10 add_mil_power = 10 }
+					}
+				}
+				201 = {
+					if = {
+						limit = {
+							OR = {
+								num_of_times_improved = 5
+								has_building = university
+							}
+							num_of_buildings_in_province = 2
+						}
+						ROOT = { change_innovativeness = 1 add_adm_power = 10 add_dip_power = 10 add_mil_power = 10 }
+					}
+				}
+				174 = {
+					if = {
+						limit = {
+							OR = {
+								num_of_times_improved = 5
+								has_building = university
+							}
+							num_of_buildings_in_province = 2
+						}
+						ROOT = { change_innovativeness = 1 add_adm_power = 10 add_dip_power = 10 add_mil_power = 10 }
+					}
+				}
+			}
+		}
+	}
+}

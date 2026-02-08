@@ -1,0 +1,2026 @@
+namespace = DD_MOR
+
+#1 开局的温馨提示
+country_event = {
+	id = DD_MOR.1
+	title = DD_MOR_1_t
+	desc = DD_MOR_1_d
+	picture = COMET_SIGHTED_eventPicture
+
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			tag = ALG
+			tag = FEZ
+		}
+		always = no
+	}
+	option = {
+		name = DD_MOR_1a
+		custom_tooltip = DD_MOR_1a_tt
+	}
+	after = {
+
+	}
+
+}
+#2 牢笼
+country_event = {
+	id = DD_MOR.2
+	title = DD_MOR_2_t
+	desc = DD_MOR_2_d
+	picture = SIEGE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_MOR_2a
+		country_event = {
+			id = DD_MOR.3
+			days = 3
+		}
+	}
+}
+#3 囚鸟
+country_event = {
+	id = DD_MOR.3
+	title = DD_MOR_3_t
+	desc = DD_MOR_3_d
+	picture = COMET_SIGHTED_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_MOR_3a
+		custom_tooltip = DD_MOR_3a_tt
+		add_country_modifier = {
+			name = DD_MOR_3a_modifier
+			duration = -1
+		}
+	}
+	after = {
+		if = {
+			limit = {
+				tag = FEZ
+			}
+			country_event = {
+				id = DD_MOR.32
+				days = 10
+				random = 20
+			}
+		}
+		else = {
+			country_event = {
+				id = DD_MOR.30
+				days = 10
+				random = 20
+			}
+		}
+	}
+}
+#4 他所向往的飞鸟
+country_event = {
+	id = DD_MOR.4
+	title = DD_MOR_4_t
+	desc = DD_MOR_4_d
+	picture = ANGRY_MOB_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			remove_country_modifier = DD_MOR_3a_modifier
+		}
+	}
+
+	option = {
+		name = DD_MOR_4a
+		trigger = {
+			ai = no
+		}
+		if = {
+			limit = {
+				ai = no
+			}
+			custom_tooltip = DD_MOR_4a_tt
+		}
+		if = {
+			limit = {
+				ai = no
+				tag = FEZ
+			}
+			switch_tag = MOR
+		}
+		if = {
+			limit = {
+				ai = no
+				tag = ALG
+			}
+			switch_tag = TLC
+		}
+		tooltip = {
+			MOR = {
+				DD_MOR_ruler = yes
+			}
+			TLC = {
+				DD_TLC_ruler = yes
+			}
+		}
+	}
+	option = {
+		name = DD_MOR_4b
+		add_legitimacy = -10
+		add_prestige = -10
+	}
+	after = {
+		MOR = {
+			complete_mission = NYDD_MOR_flee_to_freedom
+			set_country_flag = MOR
+			add_country_modifier = {
+				name = NYDD_MOR_flee_to_freedom_modifier
+				duration = 3650
+			}
+			set_variable = {
+				which = mor_unite_var
+				value = 0
+			}
+		}
+		TLC = {
+			complete_mission = NYDD_MOR_flee_to_freedom
+			set_country_flag = TLC
+			add_country_modifier = {
+				name = NYDD_MOR_flee_to_freedom_modifier
+				duration = 3650
+			}
+			set_variable = {
+				which = mor_unite_var
+				value = 0
+			}
+		}
+	}
+}
+#5 霎那光焰
+country_event = {
+	id = DD_MOR.5
+	title = DD_MOR_5_t
+	desc = DD_MOR_5_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			set_country_flag = DD_cant_not_sent_peace_flag
+		}
+	}
+	option = {
+		name = DD_MOR_5a
+		inherit = FEZ
+		add_country_modifier = {
+			name = DD_MOR_5a_modifier
+			duration = 7300
+		}
+	}
+	after = {
+		clr_country_flag = DD_cant_not_sent_peace_flag
+		country_event = {
+			id = DD_MOR.7
+			days = 7
+		}
+		country_event = {
+			id = DD_MOR.33
+			days = 30
+		}
+		AFR = {
+			country_event = {
+				id = DD_AFR.9
+			}
+		}
+	}
+}
+#6 斥罪之火
+country_event = {
+	id = DD_MOR.6
+	title = DD_MOR_6_t
+	desc = DD_MOR_6_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			set_country_flag = DD_cant_not_sent_peace_flag
+		}
+	}
+	option = {
+		name = DD_MOR_6a
+		inherit = ALG
+		add_country_modifier = {
+			name = DD_MOR_6a_modifier
+			duration = 7300
+		}
+		2458 = {
+			change_religion = ROOT
+		}
+	}
+	after = {
+		clr_country_flag = DD_cant_not_sent_peace_flag
+		country_event = {
+			id = DD_MOR.23
+			days = 7
+		}
+		country_event = {
+			id = DD_MOR.31
+			days = 30
+		}
+		AFR = {
+			country_event = {
+				id = DD_AFR.10
+			}
+		}
+
+	}
+}
+#7 寒夜
+country_event = {
+	id = DD_MOR.7
+	title = DD_MOR_7_t
+	desc = DD_MOR_7_d
+	picture = DEATH_OF_HEIR_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MOR_7a
+		if = {
+			limit = {
+				has_ruler_flag = DD_MOR_1_ruler_flag
+			}
+			kill_ruler = yes
+			custom_tooltip = " "
+		}
+		change_ruler_stat = {
+			type = mil
+			amount = 1
+		}
+	}
+}
+#8 沙漠会谈
+country_event = {
+	id = DD_MOR.8
+	title = DD_MOR_8_t
+	desc = {
+		trigger = {
+			NOT = {
+				exists = MOR
+			}
+		}
+		desc = DD_MOR_8_d2
+	}
+	desc = {
+		trigger = {
+			NOT = {
+				exists = TLC
+			}
+		}
+		desc = DD_MOR_8_d3
+	}
+	desc = DD_MOR_8_d
+	picture = COURT_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = DD_MOR_8a
+		trigger = {
+			hidden_trigger = {
+				NOT = {
+					tag = MOR
+				}
+				NOT = {
+					OR = {
+						is_rival = MOR
+						MOR = {
+							is_rival = ROOT
+						}
+					}
+				}
+			}
+		}
+		highlight = yes
+		add_country_modifier = {
+			name = DD_MOR_8a_modifier
+			duration = 7300
+		}
+		TLC = {
+			if = {
+				limit = {
+					is_subject = no
+					MOR = {
+						is_subject = no
+					}
+				}
+				create_alliance = MOR
+			}
+			add_historical_friend = MOR
+			add_casus_belli = {
+				type = cb_crusade_pheasants
+				target = AFR
+				months = 600
+			}
+		}
+		MOR = {
+			add_historical_friend = TLC
+			add_casus_belli = {
+				type = cb_crusade_pheasants
+				target = AFR
+				months = 600
+			}
+		}
+		custom_tooltip = " "
+		DD_MOR_add_unity_effect = yes
+	}
+	option = {
+		name = DD_MOR_8b
+		trigger = {
+			exists = TLC
+			tag = MOR
+		}
+		highlight = yes
+		add_country_modifier = {
+			name = DD_MOR_8b_modifier
+			duration = 7300
+		}
+		TLC = {
+			break_alliance = MOR
+			remove_historical_friend = MOR
+			add_historical_rival = MOR
+			add_casus_belli = {
+				type = cb_vassalize_mission
+				target = MOR
+				months = 600
+			}
+		}
+		MOR = {
+			remove_historical_friend = TLC
+			add_historical_rival = TLC
+			add_casus_belli = {
+				type = cb_vassalize_mission
+				target = TLC
+				months = 600
+			}
+		}
+		add_casus_belli = {
+			type = cb_vassalize_mission
+			target = SOS
+			months = 600
+		}
+		add_casus_belli = {
+			type = cb_vassalize_mission
+			target = MRK
+			months = 600
+		}
+		add_casus_belli = {
+			type = cb_vassalize_mission
+			target = TFL
+			months = 600
+		}
+	}
+	option = {
+		name = DD_MOR_8c
+		trigger = {
+			NOT = {
+				exists = TLC
+			}
+			tag = MOR
+		}
+		highlight = yes
+		add_country_modifier = {
+			name = DD_MOR_8b_modifier
+			duration = 7300
+		}
+		add_casus_belli = {
+			type = cb_vassalize_mission
+			target = SOS
+			months = 600
+		}
+		add_casus_belli = {
+			type = cb_vassalize_mission
+			target = MRK
+			months = 600
+		}
+		add_casus_belli = {
+			type = cb_vassalize_mission
+			target = TFL
+			months = 600
+		}
+	}
+	option = {
+		name = DD_MOR_8d
+		trigger = {
+			hidden_trigger = {
+				NOT = {
+					tag = MOR
+				}
+				OR = {
+					is_rival = MOR
+					MOR = {
+						is_rival = ROOT
+					}
+				}
+			}
+		}
+		highlight = yes
+		TLC = {
+			break_alliance = MOR
+			remove_historical_friend = MOR
+			add_historical_rival = MOR
+			add_casus_belli = {
+				type = cb_vassalize_mission
+				target = MOR
+				months = 600
+			}
+			add_casus_belli = {
+				type = cb_crusade_pheasants
+				target = AFR
+				months = 600
+			}
+		}
+		MOR = {
+			remove_historical_friend = TLC
+			add_historical_rival = TLC
+			add_casus_belli = {
+				type = cb_vassalize_mission
+				target = TLC
+				months = 600
+			}
+			add_casus_belli = {
+				type = cb_crusade_pheasants
+				target = AFR
+				months = 600
+			}
+		}
+		custom_tooltip = " "
+	}
+}
+#9 大维齐尔之乱
+country_event = {
+	id = DD_MOR.9
+	title = DD_MOR_9_t
+	desc = DD_MOR_9_d
+	picture = NOBLE_ESTATE_TAKE_OVER_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MOR_9a
+		DD_MOR_9a = yes
+
+	}
+	after = {
+		set_country_flag = DD_MOR_end_watasi_flag
+	}
+}
+#10 沙海中的救世主
+country_event = {
+	id = DD_MOR.10
+	title = DD_MOR_10_t
+	desc = DD_MOR_10_d
+	picture = COMET_SIGHTED_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MOR_10a
+		change_government = monarchy
+		add_government_reform = NYDD_MOR_mahedi_reform
+		#实行一级改革马赫迪政府，年度正统性+1，国家税收修正+10%，乌理玛忠诚度+10%，齐米忠诚度-10%。统治者被称作马赫迪，固定王朝，启用政府能力救世者热情，可用100军事点加10，最高时陆军士气+15%，训练度+10%，士气打击+10%，士气恢复速度+15%。
+	}
+	after = {
+		country_event = {
+			id = DD_MOR.37
+			days = 60
+			random = 60
+		}
+	}
+}
+#11 不安的联盟
+country_event = {
+	id = DD_MOR.11
+	title = DD_MOR_11_t
+	desc = DD_MOR_11_d
+	picture = PARLIAMENT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MOR_11a
+		capital_scope = {
+			spawn_rebels = {
+				size = 1
+				type = anti_tax_rebels
+			}
+		}
+		add_country_modifier = {
+			name = DD_MOR_11a_modifier
+			duration = -1
+		}
+	}
+}
+#12 哈卜鲁拉协定
+country_event = {
+	id = DD_MOR.12
+	title = DD_MOR_12_t
+	desc = DD_MOR_12_d
+	picture = PARLIAMENT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MOR_12a
+		if = {
+			limit = {
+				MOR = {
+					alliance_with = ROOT
+					ai = yes
+				}
+			}
+			create_subject = {
+				subject_type = vassal
+				subject = MOR
+			}
+			custom_tooltip = " "
+		}
+		change_government = monarchy
+		add_government_reform = NYDD_TLC_union_reform
+		add_government_power = {
+			mechanic_type = DD_TLC_union_mechanic
+			power_type = DD_TLC_union_power
+			value = 50
+		}
+		change_primary_culture = algerian
+		set_ruler_culture = algerian
+		if = {
+			limit = {
+				any_owned_province = {
+					culture = berber
+				}
+			}
+			add_accepted_culture_or_dip_power = {
+				culture = berber
+				free = yes
+			}
+			every_owned_province = {
+				limit = {
+					culture = berber
+				}
+				change_culture = algerian
+				hidden_effect = {
+					change_original_culture = algerian
+				}
+			}
+		}
+	}
+}
+#13 不再任人宰割
+country_event = {
+	id = DD_MOR.13
+	title = DD_MOR_13_t
+	desc = DD_MOR_13_d
+	picture = CONQUEST_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MOR_13a
+		upper_andalucia_area = {
+			add_permanent_claim = ROOT
+		}
+		lower_andalucia_area = {
+			add_permanent_claim = ROOT
+		}
+		delta_area = {
+			add_permanent_claim = ROOT
+		}
+		if = {
+			limit = {
+				tag = TLC
+			}
+			add_adm_power = 100
+			change_tag = MGB
+			country_event = {
+				id = ideagroups.1
+			}
+		}
+		else = {
+			add_country_modifier = {
+				name = DD_MOR_13a_modifier
+				duration = -1
+			}
+		}
+	}
+}
+#14 逐风者
+country_event = {
+	id = DD_MOR.14
+	title = DD_MOR_14_t
+	desc = DD_MOR_14_d
+	picture = SHIP_SAILING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MOR_14a
+		add_country_modifier = {
+			name = DD_MOR_14a_modifier
+			duration = 7300
+		}
+		custom_tooltip = DD_MOR_14a_tt
+	}
+}
+#15 收复故土
+country_event = {
+	id = DD_MOR.15
+	title = DD_MOR_15_t
+	desc = DD_MOR_15_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MOR_15a
+		if = {
+			limit = {
+				tag = MGB
+			}
+			add_country_modifier = {
+				name = DD_MOR_15a_modifier
+				duration = -1
+			}
+		}
+		add_accepted_culture_or_dip_power = {
+			culture = adalusi
+			free = yes
+		}
+		if = {
+			limit = {
+				NOT = {
+					any_province = {
+						culture = adalusi
+					}
+				}
+			}
+			custom_tooltip = DD_MOR_15a_tt
+			hidden_effect = {
+				every_province = {
+					limit = {
+						OR = {
+							culture_group = adulusian_cg
+							culture = andalucian
+						}
+					}
+					change_culture = adalusi
+				}
+				every_country = {
+					limit = {
+						OR = {
+							culture_group = adulusian_cg
+							primary_culture = andalucian
+						}
+					}
+					change_primary_culture = adalusi
+					set_ruler_culture = adalusi
+				}
+			}
+		}
+	}
+}
+#16 真主之影
+country_event = {
+	id = DD_MOR.16
+	title = DD_MOR_16_t
+	desc = DD_MOR_16_d
+	picture = RELIGION_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MOR_16a
+		tooltip = {
+			change_tag = IBM
+		}
+		country_event = {
+			id = ideagroups.1
+		}
+		change_government = monarchy
+		add_government_reform = NYDD_MOR_califa_reform
+		add_government_power = {
+			mechanic_type = DD_MOR_holy_war_mechanic
+			power_type = DD_MOR_holy_war_power
+			value = 50
+		}
+
+	}
+}
+#17 伊斯兰再征服
+country_event = {
+	id = DD_MOR.17
+	title = DD_MOR_17_t
+	desc = DD_MOR_17_d
+	picture = CONQUEST_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MOR_17a
+		iberia_region = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			add_province_modifier = {
+				name = DD_MOR_17a_modifier2
+				duration = -1
+			}
+		}
+		TT_NYDD_modifier_affect_future_province_tt = yes
+		add_country_modifier = {
+			name = DD_MOR_17a_modifier
+			duration = -1
+		}
+	}
+}
+#18 复仇图尔战役
+country_event = {
+	id = DD_MOR.18
+	title = DD_MOR_18_t
+	desc = DD_MOR_18_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MOR_18a
+		add_country_modifier = {
+			name = DD_MOR_18a_modifier
+			duration = -1
+		}
+	}
+}
+#19 涤罪冷雨
+country_event = {
+	id = DD_MOR.19
+	title = DD_MOR_19_t
+	desc = DD_MOR_19_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			set_country_flag = DD_cant_not_sent_peace_flag
+		}
+	}
+	after = {
+		clr_country_flag = DD_cant_not_sent_peace_flag
+	}
+	option = {
+		name = DD_MOR_19a
+		white_peace = HSN
+		egypt_region = {
+			limit = {
+				country_or_non_sovereign_subject_holds = HSN
+			}
+			cede_province = ROOT
+		}
+		custom_tooltip = " "
+		add_country_modifier = {
+			name = DD_MOR_19a_modifier
+			duration = 7300
+		}
+		add_accepted_culture_or_dip_power = {
+			culture = al_misr_arabic
+			value = 100
+		}
+	}
+	option = {
+		name = DD_MOR_19b
+		add_country_modifier = {
+			name = DD_MOR_19a_modifier
+			duration = 7300
+		}
+		add_accepted_culture_or_dip_power = {
+			culture = al_misr_arabic
+			value = 100
+		}
+	}
+}
+#20 曙光再临
+country_event = {
+	id = DD_MOR.20
+	title = DD_MOR_20_t
+	desc = DD_MOR_20_d
+	picture = RELIGION_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MOR_20a
+		custom_tooltip = DD_MOR_20a_tt
+
+		379 = {
+			change_religion = ROOT
+			if = {
+				limit = {
+					NOT = {
+						has_great_project = {
+							type = holy_city_jerusalem
+							tier = 3
+						}
+					}
+				}
+				add_great_project_tier = {
+					type = holy_city_jerusalem
+					tier = 1
+				}
+			}
+			else = {
+				add_base_tax = 5
+			}
+		}
+		add_country_modifier = {
+			name = DD_MOR_20a_modifier
+			duration = -1
+		}
+	}
+}
+#_21 神圣联盟
+country_event = {
+	id = DD_MOR.21
+	title = DD_MOR_21_t
+	desc = DD_MOR_21_d
+	picture = REFORM_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MOR_21a
+		custom_tooltip = DD_MOR_21a_tt2
+		DD_on_change_tag = {
+			tag = UMA
+		}
+		# country_event = {
+		# 	id = ideagroups.1
+		# }
+		custom_tooltip = " "
+		change_government = monarchy
+		add_government_reform = NYDD_TLC_union_reform2
+		add_government_power = {
+			mechanic_type = DD_TLC_union_mechanic
+			power_type = DD_TLC_union_power
+			value = 50
+		}
+		custom_tooltip = " "
+	}
+}
+#_22 日薄西山
+country_event = {
+	id = DD_MOR.22
+	title = DD_MOR_22_t
+	desc = DD_MOR_22_d
+	picture = RELIGION_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MOR_22a
+		custom_tooltip = DD_MOR_22a_tt
+		set_country_flag = allow_cb_MOR_holy_war
+		add_country_modifier = {
+			name = DD_MOR_22a_modifier
+			duration = -1
+		}
+	}
+}
+#_23 晦月
+country_event = {
+	id = DD_MOR.23
+	title = DD_MOR_23_t
+	desc = DD_MOR_23_d
+	picture = DEATH_OF_HEIR_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MOR_23a
+		change_ruler_stat = {
+			type = dip
+			amount = 1
+		}
+	}
+}
+#_24 军政府的覆灭
+country_event = {
+	id = DD_MOR.24
+	title = DD_MOR_24_t
+	desc = DD_MOR_24_d
+	picture = BIG_BOOK_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MOR_24a
+		custom_tooltip = NYDD_ASU_doom_of_badbad_tt
+		tooltip = {
+			add_nationalism = -10
+			add_local_autonomy = -25
+			add_province_modifier = {
+				name = DD_MOR_24a_modifier
+				duration = 9125
+			}
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					is_core = BDH
+				}
+				add_nationalism = -10
+				add_local_autonomy = -25
+				add_province_modifier = {
+					name = DD_MOR_24a_modifier
+					duration = 9125
+				}
+			}
+		}
+	}
+}
+#_25 塞维利亚的曙光
+country_event = {
+	id = DD_MOR.25
+	title = DD_MOR_25_t
+	desc = DD_MOR_25_d
+	picture = NOBLE_ESTATE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MOR_25a
+		custom_tooltip = NYDD_ASU_betral_loyaty_tt
+		tooltip = {
+			add_nationalism = -20
+			add_province_modifier = {
+				name = DD_MOR_25a_modifier
+				duration = 9125
+			}
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					is_core = SEW
+				}
+				add_nationalism = -20
+				add_province_modifier = {
+					name = DD_MOR_25a_modifier
+					duration = 9125
+				}
+			}
+		}
+	}
+}
+#_26 伪哈里发的末日
+country_event = {
+	id = DD_MOR.26
+	title = DD_MOR_26_t
+	desc = DD_MOR_26_d
+	picture = ANGRY_MOB_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MOR_26a
+		custom_tooltip = NYDD_ASU_believer_end_tt
+		tooltip = {
+			add_nationalism = -10
+			add_devastation = -25
+			add_province_modifier = {
+				name = DD_MOR_26a_modifier
+				duration = 9125
+			}
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					is_core = SEW
+				}
+				add_nationalism = -10
+				add_devastation = -25
+				add_province_modifier = {
+					name = DD_MOR_26a_modifier
+					duration = 9125
+				}
+			}
+		}
+	}
+}
+#_27 联盟选举
+country_event = {
+	id = DD_MOR.27
+	title = DD_MOR_27_t
+	desc = DD_MOR_27_d
+	picture = PARLIAMENT_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		OR = {
+			has_reform = NYDD_TLC_union_reform
+			has_reform = NYDD_TLC_union_reform2
+		}
+	}
+	after = {
+		if = {
+			limit = {
+				has_government_attribute = bonus_stats_for_elected_ruler
+			}
+			change_adm = 1
+			change_dip = 1
+			change_mil = 1
+		}
+		if = {
+			limit = {
+				NOT = {
+					ruler_culture = moroccan
+				}
+			}
+			random = {
+				chance = 25
+				country_event = {
+					id = DD_MOR.42
+					days = 1825
+					random = 1825
+				}
+			}
+		}
+		random = {
+			chance = 20
+			country_event = {
+				id = DD_MOR.41
+				days = 1825
+				random = 1825
+			}
+		}
+		random = {
+			chance = 20
+			country_event = {
+				id = DD_MOR.43
+				days = 1825
+				random = 1825
+			}
+		}
+		random = {
+			chance = 20
+			country_event = {
+				id = DD_MOR.44
+				days = 1825
+				random = 1825
+			}
+		}
+	}
+	option = {#连任
+		name = DD_MOR_27_rematin
+
+		trigger = {
+			NOT = {
+				has_government_attribute = election_on_death
+			}
+		}
+		add_legitimacy = -10
+		add_government_power = {
+			mechanic_type = DD_TLC_union_mechanic
+			power_type = DD_TLC_union_power
+			value = -25
+		}
+		random_list = {
+			1 = {
+				change_adm = 1
+			}
+			1 = {
+				change_dip = 1
+			}
+			1 = {
+				change_mil = 1
+			}
+		}
+	}
+	#基础哈夫斯
+	option = {
+		name = DD_MOR_27a
+		DD_TLC_union_xuanju = {
+			culture = algerian
+		}
+		DD_MOR_27a = yes
+	}
+	#摩洛哥——马林
+	option = {
+		name = DD_MOR_27b
+		trigger = {
+			OR = {
+				any_owned_province = {
+					culture = moroccan
+				}
+				accepted_culture = moroccan
+				any_subject_country = {
+					culture = moroccan
+				}
+			}
+		}
+		DD_TLC_union_xuanju = {
+			culture = moroccan
+		}
+		DD_MOR_27b = yes
+	}
+	#突尼斯——埃格莱普
+	option = {
+		name = DD_MOR_27c
+		trigger = {
+			OR = {
+				any_owned_province = {
+					culture = tunisian
+				}
+				accepted_culture = tunisian
+				any_subject_country = {
+					culture = tunisian
+				}
+			}
+		}
+		DD_TLC_union_xuanju = {
+			culture = tunisian
+		}
+		DD_MOR_27c = yes
+	}
+	#埃及——阿尤布
+	option = {
+		name = DD_MOR_27d
+		trigger = {
+			OR = {
+				any_owned_province = {
+					culture = al_misr_arabic
+				}
+				accepted_culture = al_misr_arabic
+				any_subject_country = {
+					culture = al_misr_arabic
+				}
+			}
+		}
+		DD_TLC_union_xuanju = {
+			culture = al_misr_arabic
+		}
+		DD_MOR_27d = yes
+	}
+	#阿拉伯——哈希姆
+	option = {
+		name = DD_MOR_27e
+		trigger = {
+			OR = {
+				any_owned_province = {
+					culture = arabic_culture
+				}
+				accepted_culture = arabic_culture
+				any_subject_country = {
+					culture = arabic_culture
+				}
+			}
+		}
+		DD_TLC_union_xuanju = {
+			culture = arabic_culture
+		}
+		DD_MOR_27e = yes
+	}
+	#叙利亚——雅各布
+	option = {
+		name = DD_MOR_27f
+		trigger = {
+			OR = {
+				any_owned_province = {
+					culture = al_suryah_arabic
+				}
+				accepted_culture = al_suryah_arabic
+				any_subject_country = {
+					culture = al_suryah_arabic
+				}
+			}
+		}
+		DD_TLC_union_xuanju = {
+			culture = al_suryah_arabic
+		}
+		DD_MOR_27f = yes
+	}
+	#马什里克——穆沙沙伊耶
+	option = {
+		name = DD_MOR_27g
+		trigger = {
+			OR = {
+				any_owned_province = {
+					culture = al_iraqiya_arabic
+				}
+				accepted_culture = al_iraqiya_arabic
+				any_subject_country = {
+					culture = al_iraqiya_arabic
+				}
+			}
+		}
+		DD_TLC_union_xuanju = {
+			culture = al_iraqiya_arabic
+		}
+		DD_MOR_27g = yes
+	}
+}
+#277 死亡时的选举
+country_event = {
+	id = DD_MOR.277
+	title = DD_MOR_27_t
+	desc = DD_MOR_27_d
+	picture = PARLIAMENT_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		OR = {
+			has_reform = NYDD_TLC_union_reform
+			has_reform = NYDD_TLC_union_reform2
+		}
+	}
+	after = {
+		if = {
+			limit = {
+				has_government_attribute = bonus_stats_for_elected_ruler
+			}
+			change_adm = 1
+			change_dip = 1
+			change_mil = 1
+		}
+		if = {
+			limit = {
+				NOT = {
+					ruler_culture = moroccan
+				}
+			}
+			random = {
+				chance = 25
+				country_event = {
+					id = DD_MOR.42
+					days = 1825
+					random = 1825
+				}
+			}
+		}
+		random = {
+			chance = 20
+			country_event = {
+				id = DD_MOR.41
+				days = 1825
+				random = 1825
+			}
+		}
+		random = {
+			chance = 20
+			country_event = {
+				id = DD_MOR.43
+				days = 1825
+				random = 1825
+			}
+		}
+		random = {
+			chance = 20
+			country_event = {
+				id = DD_MOR.44
+				days = 1825
+				random = 1825
+			}
+		}
+	}
+	# option = {#连任
+	# 	name = DD_MOR_27_rematin
+
+	# 	trigger = {
+	# 		NOT = {
+	# 			has_government_attribute = election_on_death
+	# 		}
+	# 	}
+	# 	add_legitimacy = -10
+	# 	add_government_power = {
+	# 		mechanic_type = DD_TLC_union_mechanic
+	# 		power_type = DD_TLC_union_power
+	# 		value = -25
+	# 	}
+	# 	random_list = {
+	# 		1 = {
+	# 			change_adm = 1
+	# 		}
+	# 		1 = {
+	# 			change_dip = 1
+	# 		}
+	# 		1 = {
+	# 			change_mil = 1
+	# 		}
+	# 	}
+	# }
+	#基础哈夫斯
+	option = {
+		name = DD_MOR_27a
+		DD_TLC_union_xuanju = {
+			culture = algerian
+		}
+		DD_MOR_27a = yes
+	}
+	#摩洛哥——马林
+	option = {
+		name = DD_MOR_27b
+		trigger = {
+			OR = {
+				any_owned_province = {
+					culture = moroccan
+				}
+				accepted_culture = moroccan
+				any_subject_country = {
+					culture = moroccan
+				}
+			}
+		}
+		DD_TLC_union_xuanju = {
+			culture = moroccan
+		}
+		DD_MOR_27b = yes
+	}
+	#突尼斯——埃格莱普
+	option = {
+		name = DD_MOR_27c
+		trigger = {
+			OR = {
+				any_owned_province = {
+					culture = tunisian
+				}
+				accepted_culture = tunisian
+				any_subject_country = {
+					culture = tunisian
+				}
+			}
+		}
+		DD_TLC_union_xuanju = {
+			culture = tunisian
+		}
+		DD_MOR_27c = yes
+	}
+	#埃及——阿尤布
+	option = {
+		name = DD_MOR_27d
+		trigger = {
+			OR = {
+				any_owned_province = {
+					culture = al_misr_arabic
+				}
+				accepted_culture = al_misr_arabic
+				any_subject_country = {
+					culture = al_misr_arabic
+				}
+			}
+		}
+		DD_TLC_union_xuanju = {
+			culture = al_misr_arabic
+		}
+		DD_MOR_27d = yes
+	}
+	#阿拉伯——哈希姆
+	option = {
+		name = DD_MOR_27e
+		trigger = {
+			OR = {
+				any_owned_province = {
+					culture = arabic_culture
+				}
+				accepted_culture = arabic_culture
+				any_subject_country = {
+					culture = arabic_culture
+				}
+			}
+		}
+		DD_TLC_union_xuanju = {
+			culture = arabic_culture
+		}
+		DD_MOR_27e = yes
+	}
+	#叙利亚——雅各布
+	option = {
+		name = DD_MOR_27f
+		trigger = {
+			OR = {
+				any_owned_province = {
+					culture = al_suryah_arabic
+				}
+				accepted_culture = al_suryah_arabic
+				any_subject_country = {
+					culture = al_suryah_arabic
+				}
+			}
+		}
+		DD_TLC_union_xuanju = {
+			culture = al_suryah_arabic
+		}
+		DD_MOR_27f = yes
+	}
+	#马什里克——穆沙沙伊耶
+	option = {
+		name = DD_MOR_27g
+		trigger = {
+			OR = {
+				any_owned_province = {
+					culture = al_iraqiya_arabic
+				}
+				accepted_culture = al_iraqiya_arabic
+				any_subject_country = {
+					culture = al_iraqiya_arabic
+				}
+			}
+		}
+		DD_TLC_union_xuanju = {
+			culture = al_iraqiya_arabic
+		}
+		DD_MOR_27g = yes
+	}
+}
+#_28 石心哈伦
+country_event = {
+	id = DD_MOR.28
+	title = DD_MOR_28_t
+	desc = DD_MOR_28_d
+	picture = NEW_HEIR_eventPicture
+
+	fire_only_once = yes
+	mean_time_to_happen = {
+		years = 20
+	}
+	trigger = {
+		has_country_flag = MOR
+		is_year = 1500
+	}
+	option = {
+		name = DD_MOR_28a
+		DD_MOR_28a = yes
+		add_heir_personality = conqueror_personality
+	}
+	option = {
+		name = DD_MOR_28b
+		DD_MOR_28b = yes
+
+	}
+}
+#_29 伊斯兰之剑
+country_event = {
+	id = DD_MOR.29
+	title = DD_MOR_29_t
+	desc = DD_MOR_29_d
+	picture = SWORD_OF_OSMAN_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MOR_29a
+		add_prestige_or_monarch_power = {
+			amount = 100
+		}
+		change_ruler_stat = {
+			type = adm
+			amount = 1
+		}
+		change_ruler_stat = {
+			type = dip
+			amount = 1
+		}
+		change_ruler_stat = {
+			type = mil
+			amount = 1
+		}
+	}
+}
+#30 白夜
+country_event = {
+	id = DD_MOR.30
+	title = DD_MOR_30_t
+	desc = DD_MOR_30_d
+	picture = FAMINE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MOR_30a
+		add_manpower = -0.001
+	}
+}
+#31 适者生存
+country_event = {
+	id = DD_MOR.31
+	title = DD_MOR_31_t
+	desc = DD_MOR_31_d
+	picture = PRINCE_BISHOP_RESIGN_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MOR_31a
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+	}
+}
+#32 对与错
+country_event = {
+	id = DD_MOR.32
+	title = DD_MOR_32_t
+	desc = DD_MOR_32_d
+	picture = PRAYING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MOR_32a
+		add_manpower = -0.001
+	}
+}
+#33 罪与罚
+country_event = {
+	id = DD_MOR.33
+	title = DD_MOR_33_t
+	desc = DD_MOR_33_d
+	picture = CORRUPTION_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MOR_33a
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+	}
+}
+#34 齐米
+country_event = {
+	id = DD_MOR.34
+	title = DD_MOR_34_t
+	desc = DD_MOR_34_d
+	picture = DHIMMI_ESTATE_UPSET_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MOR_34a
+		#custom_tooltip = DD_MOR_34a_tt
+		disable_estate_effect = {
+			estate = estate_dhimmi
+		}
+	}
+	option = {
+		name = DD_MOR_34b
+		add_country_modifier = {
+			name = DD_MOR_34b_modifier
+			duration = -1
+		}
+	}
+}
+#35 终得救赎
+country_event = {
+	id = DD_MOR.35
+	title = DD_MOR_35_t
+	desc = DD_MOR_35_d
+	picture = COMET_SIGHTED_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MOR_35a
+		custom_tooltip = DD_MOR_35a_tt2
+		custom_tooltip = DD_MOR_35a_tt
+		set_country_flag = DD_MOR_35a_flag
+	}
+}
+#36 自突尼斯驱逐十字军
+country_event = {
+	id = DD_MOR.36
+	title = DD_MOR_36_t
+	desc = DD_MOR_36_d
+	picture = SIEGE_PRAGUE_CASTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_MOR_36a
+		tunisia_area = {
+			add_territorial_core_effect = yes
+			add_local_autonomy = -50
+			change_religion = ROOT
+			change_culture = tunisian
+		}
+		kabylia_area = {
+			add_territorial_core_effect = yes
+			add_local_autonomy = -50
+			change_religion = ROOT
+		}
+	}
+	option = {
+		name = DD_MOR_36b
+		tunisia_area = {
+			add_nationalism = -10
+		}
+		kabylia_area = {
+			add_nationalism = -10
+		}
+		custom_tooltip = " "
+		DD_MOR_add_unity_effect = yes
+
+	}
+}
+#37 瓦塔斯大维齐尔
+country_event = {
+	id = DD_MOR.37
+	title = DD_MOR_37_t
+	desc = DD_MOR_37_d
+	picture = ADVISOR_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MOR_37a
+		custom_tooltip = DD_MOR_37a_tt
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+		hidden_effect = {
+			country_event = {
+				id = DD_MOR.9
+				days = 10
+				random = 20
+			}
+		}
+	}
+	option = {
+		name = DD_MOR_37b
+		custom_tooltip = DD_MOR_37b_tt
+		add_prestige = 1
+		hidden_effect = {
+			country_event = {
+				id = DD_MOR.38
+				days = 10
+				random = 20
+			}
+		}
+	}
+	option = {
+		name = DD_MOR_37c
+		custom_tooltip = DD_MOR_37c_tt
+		dip_power_cost = 100
+		mil_power_cost = 100
+		add_stability = -1
+		hidden_effect = {
+			country_event = {
+				id = DD_MOR.39
+				days = 10
+				random = 20
+			}
+		}
+	}
+}
+#38 黄袍加身
+country_event = {
+	id = DD_MOR.38
+	title = DD_MOR_38_t
+	desc = DD_MOR_38_d
+	picture = SPY_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_MOR_38a
+		tooltip = {
+			kill_ruler = yes
+		}
+		DD_MOR_38a = yes
+		add_ruler_personality = malevolent_personality
+		add_ruler_personality = well_advised_personality
+	}
+	after = {
+		set_country_flag = DD_MOR_end_watasi_flag
+	}
+}
+#39 大空缺
+country_event = {
+	id = DD_MOR.39
+	title = DD_MOR_39_t
+	desc = DD_MOR_39_d
+	picture = OVEREXTENSION_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_MOR_39a
+		add_stability_or_adm_power = yes
+		add_country_modifier = {
+			name = DD_MOR_39a_modifier
+			duration = 1825
+		}
+	}
+	after = {
+		set_country_flag = DD_MOR_end_watasi_flag
+	}
+}
+#40 埃及之鹰
+country_event = {
+	id = DD_MOR.40
+	title = DD_MOR_40_t
+	desc = DD_MOR_40_d
+	picture = SIEGE_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			set_country_flag = DD_cant_not_sent_peace_flag
+		}
+	}
+	after = {
+		clr_country_flag = DD_cant_not_sent_peace_flag
+	}
+
+	option = {
+		name = DD_MOR_40a
+		egypt_region = {
+			limit = {
+				owner = {
+					religion_group = christian
+					war_with = ROOT
+				}
+			}
+			cede_province = ROOT
+		}
+		custom_tooltip = " "
+		add_country_modifier = {
+			name = DD_MOR_19a_modifier
+			duration = 7300
+		}
+		add_accepted_culture_or_dip_power = {
+			culture = al_misr_arabic
+			value = 100
+		}
+	}
+}
+
+#41 埃米尔反对联盟的政策
+country_event = {
+	id = DD_MOR.41
+	title = DD_MOR_41_t
+	desc = DD_MOR_41_d
+	picture = PARLIAMENT_eventPicture
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			random_owned_province = {
+				limit = {
+					region = maghreb_region
+					NOT = {
+						culture = new_variable:ruler_culture
+					}
+				}
+				save_event_target_as = tlc_41a_prov
+			}
+			set_country_flag = DD_MOR_41a_flag
+		}
+	}
+	trigger = {
+		OR = {
+			NOT = {
+				has_country_flag = DD_MOR_41a_flag
+			}
+			had_country_flag = {
+				flag = DD_MOR_41a_flag
+				days = 3650
+			}
+		}
+	}
+
+	option = {
+		name = DD_MOR_41a
+		add_government_power = {
+			mechanic_type = DD_TLC_union_mechanic
+			power_type = DD_TLC_union_power
+			value = -10
+		}
+	}
+	option = {
+		name = DD_MOR_41b
+		adm_power_cost = 50
+		dip_power_cost = 50
+		mil_power_cost = 50
+	}
+
+}
+#42 摩洛哥的不满
+country_event = {
+	id = DD_MOR.42
+	title = DD_MOR_42_t
+	desc = DD_MOR_42_d
+	picture = NOBLE_ESTATE_DEMANDS_eventPicture
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		NOT = {
+			ruler_culture = moroccan
+		}
+	}
+	option = {
+		name = DD_MOR_42a
+		add_government_power = {
+			mechanic_type = DD_TLC_union_mechanic
+			power_type = DD_TLC_union_power
+			value = -10
+		}
+		custom_tooltip = " "
+		custom_tooltip = DD_MOR_42a_tt
+		tooltip = {
+			add_local_autonomy = -10
+			add_unrest = 2
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					culture = moroccan
+				}
+				add_local_autonomy = -10
+				add_unrest = 2
+			}
+		}
+	}
+	option = {
+		name = DD_MOR_42b
+		add_legitimacy_or_mil_power = {
+			amount = 10
+		}
+		add_estate_nobles_loyalty_effect = yes
+		custom_tooltip = " "
+		custom_tooltip = DD_MOR_42a_tt
+		tooltip = {
+			add_local_autonomy = 10
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					culture = moroccan
+				}
+				add_local_autonomy = 10
+			}
+		}
+	}
+
+}
+#43 沙漠牧民的回响
+country_event = {
+	id = DD_MOR.43
+	title = DD_MOR_43_t
+	desc = DD_MOR_43_d
+	picture = HORDE_ON_HORSEBACK_eventPicture
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		any_owned_province = {
+			culture = berber
+		}
+	}
+	option = {
+		name = DD_MOR_43a
+		add_country_modifier = {
+			name = DD_MOR_43a_modifier
+			duration = 3650
+		}
+		add_years_of_income = -0.2
+		add_yearly_manpower = 2
+		adm_power_cost = 25
+		dip_power_cost = 25
+		mil_power_cost = 25
+	}
+	option = {
+		name = DD_MOR_43b
+		add_government_power = {
+			mechanic_type = DD_TLC_union_mechanic
+			power_type = DD_TLC_union_power
+			value = -10
+		}
+		custom_tooltip = " "
+		add_country_modifier = {
+			name = DD_MOR_43b_modifier
+			duration = 3650
+		}
+		random_owned_area = {
+			limit = {
+				culture = algerian
+			}
+			add_prosperity = 50
+			add_base_tax = 1
+		}
+	}
+
+}
+
+
+#44 联盟的政策得到地方认同
+country_event = {
+	id = DD_MOR.44
+	title = DD_MOR_44_t
+	desc = DD_MOR_44_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		OR = {
+			adm = 5
+			dip = 5
+			mil = 5
+		}
+	}
+	option = {
+		name = DD_MOR_44a
+		add_stability_or_adm_power = yes
+		add_government_power = {
+			mechanic_type = DD_TLC_union_mechanic
+			power_type = DD_TLC_union_power
+			value = 25
+		}
+	}
+}
+#45 探险者
+country_event = {
+	id = DD_MOR.45
+	title = DD_MOR_45_t
+	desc = DD_MOR_45_d
+	picture = EXPLORERS_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = DD_MOR_45a
+		add_years_of_income = -0.25
+		define_explorer = {
+			name = "NAME_OSMAN"
+			shock = 3
+			fire = 3
+			manuever = 6
+			trait = great_explorer_personality
+		}
+	}
+
+	option = {
+		name = DD_MOR_45b
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+	}
+}
+#46
+country_event = {
+	id = DD_MOR.46
+	title = DD_MOR_46_t
+	desc = DD_MOR_46_d
+	picture = SIEGE_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = DD_MOR_46a
+		set_country_flag = DD_ASU_normal_test_flag1
+		clr_country_flag = DD_ASU_normal_test_flag2
+		clr_country_flag = DD_ASU_normal_test_flag3
+		swap_non_generic_missions = yes
+	}
+	option = {
+		name = DD_MOR_46b
+		clr_country_flag = DD_ASU_normal_test_flag1
+		set_country_flag = DD_ASU_normal_test_flag2
+		clr_country_flag = DD_ASU_normal_test_flag3
+		swap_non_generic_missions = yes
+	}
+	option = {
+		name = DD_MOR_46b
+		clr_country_flag = DD_ASU_normal_test_flag1
+		clr_country_flag = DD_ASU_normal_test_flag2
+		set_country_flag = DD_ASU_normal_test_flag3
+		swap_non_generic_missions = yes
+	}
+}
+#47 我们的新世界
+country_event = {
+	id = DD_MOR.47
+	title = DD_MOR_47_t
+	desc = DD_MOR_47_d
+	picture = COLONIZATION_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = DD_MOR_47a
+		add_country_modifier = {
+			name = gbr_new_world_dominance
+			duration = -1
+		}
+		custom_tooltip = gbr_dominiate_new_world_at
+	}
+}
+#48 功迈前朝
+country_event = {
+	id = DD_MOR.48
+	title = DD_MOR_48_t
+	desc = DD_MOR_48_d
+	picture = CONQUEST_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = DD_MOR_48a
+		add_country_modifier = {
+			name = DD_MOR_48a_modifier
+			duration = 9125
+		}
+		custom_tooltip = DD_MOR_48a_tt
+		hidden_effect = {
+			every_province = {
+				limit = {
+					is_core = ML9
+					owned_by = ML9
+				}
+				add_core = ROOT
+			}
+		}
+		1132 = {
+			DD_add_great_project = {
+				type = sankore_madrasah
+			}
+		}
+	}
+}

@@ -1,0 +1,1141 @@
+country_decisions = {
+	DD_SP7_ai_form = {
+		major = yes
+		potential = {
+			tag = ARA
+			ai = yes
+			NOT = {
+				has_country_flag = DD_SP7_ai_form
+			}
+		}
+		allow = {
+			tag = ARA
+			num_of_owned_provinces_with = {
+				value = 50
+				region = iberia_region
+			}
+		}
+		provinces_to_highlight = {
+			region = iberia_region
+			NOT = {
+				owned_by = ROOT
+			}
+		}
+		effect = {
+			set_country_flag = DD_SP7_ai_form
+			random_list = {
+				1 = {
+					country_event = {
+						id = DD_ARA.23
+					}
+				}
+				1 = {
+					country_event = {
+						id = DD_ARA.24
+					}
+				}
+			}
+			# hidden_effect = {
+			# 	change_country_color = {
+			# 		color = {
+			# 			236 177 172
+			# 		}
+			# 	}
+			# }
+			# DD_on_change_tag = {
+			# 	tag = SP7
+			# }
+			# swap_free_idea_group = yes
+			# swap_non_generic_missions = yes
+			# add_government_reform = DD_ARA_beautiful_reform
+		}
+	}
+	DD_SP7_lading_didi_decision = {
+		major = yes
+		potential = {
+			mission_completed = DD_SP7_lading_ex_3_8
+			NOT = {
+				holland_area = {
+					has_province_modifier = DD_SP7_lading_didi_decision_buff
+				}
+			}
+		}
+		allow = {
+			97 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			97 = { development = 40 }
+
+		}
+		effect = {
+			holland_area = {
+				add_province_modifier = {
+					name = DD_SP7_lading_didi_decision_buff
+					duration = -1
+				}
+			}
+			97 = {
+				add_great_project_tier = {
+					type = dutch_polders
+					tier = 1
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	DD_SP7_lading_lalong_1_decision = {
+		major = yes
+		color = { 192 192 192 }
+		potential = {
+			has_country_flag = DD_ARA.64.b.flag
+			NOT = {
+				mission_completed = DD_SP7_lading_ex_1_2
+			}
+		}
+		allow = {
+			years_of_income = 0.5
+			GUY = {
+				ai = yes
+			}
+		}
+		effect = {
+			add_years_of_income = -0.5
+			if = {
+				limit = {
+					GUY = {
+						is_rival = SP7
+					}
+					is_rival = GUY
+				}
+				GUY = {
+					remove_rival = SP7
+				}
+				remove_rival = GUY
+			}
+			if = {
+				limit = {
+					NOT = {
+						GUY = {
+							historical_friend_with = SP7
+						}
+						historical_friend_with = GUY
+					}
+				}
+				GUY = {
+					add_historical_friend = SP7
+				}
+				add_historical_friend = GUY
+			}
+			if = {
+				limit = {
+					NOT = {
+						GUY = {
+							alliance_with = SP7
+						}
+					}
+				}
+				GUY = {
+					create_alliance = SP7
+				}
+			}
+			if = {
+				limit = {
+					GUY = {
+						alliance_with = SP7
+					}
+				}
+				GUY = {
+					add_trust = {
+						who = SP7
+						value = 10
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	DD_SP7_lading_lalong_2_decision = {
+		major = yes
+		color = { 192 192 192 }
+		potential = {
+			has_country_flag = DD_ARA.64.b.flag
+			NOT = {
+				mission_completed = DD_SP7_lading_ex_2_2
+			}
+		}
+		allow = {
+			years_of_income = 0.5
+			PRO = {
+				ai = yes
+			}
+		}
+		effect = {
+			add_years_of_income = -0.5
+			if = {
+				limit = {
+					PRO = {
+						is_rival = SP7
+					}
+					is_rival = PRO
+				}
+				PRO = {
+					remove_rival = SP7
+				}
+				remove_rival = PRO
+			}
+			if = {
+				limit = {
+					NOT = {
+						PRO = {
+							historical_friend_with = SP7
+						}
+						historical_friend_with = PRO
+					}
+				}
+				PRO = {
+					add_historical_friend = SP7
+				}
+				add_historical_friend = PRO
+			}
+			if = {
+				limit = {
+					NOT = {
+						PRO = {
+							alliance_with = SP7
+						}
+					}
+				}
+				PRO = {
+					create_alliance = SP7
+				}
+			}
+			if = {
+				limit = {
+					PRO = {
+						alliance_with = SP7
+					}
+				}
+				PRO = {
+					add_trust = {
+						who = SP7
+						value = 10
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	DD_SP7_lading_lalong_3_decision = {
+		major = yes
+		color = { 192 192 192 }
+		potential = {
+			has_country_flag = DD_ARA.64.b.flag
+			NOT = {
+				mission_completed = DD_SP7_lading_ex_3_2
+			}
+		}
+		allow = {
+			years_of_income = 0.5
+			BUR = {
+				ai = yes
+			}
+		}
+		effect = {
+			add_years_of_income = -0.5
+			if = {
+				limit = {
+					BUR = {
+						is_rival = SP7
+					}
+					is_rival = BUR
+				}
+				BUR = {
+					remove_rival = SP7
+				}
+				remove_rival = BUR
+			}
+			if = {
+				limit = {
+					NOT = {
+						BUR = {
+							historical_friend_with = SP7
+						}
+						historical_friend_with = BUR
+					}
+				}
+				BUR = {
+					add_historical_friend = SP7
+				}
+				add_historical_friend = BUR
+			}
+			if = {
+				limit = {
+					NOT = {
+						BUR = {
+							alliance_with = SP7
+						}
+					}
+				}
+				BUR = {
+					create_alliance = SP7
+				}
+			}
+			if = {
+				limit = {
+					BUR = {
+						alliance_with = SP7
+					}
+				}
+				BUR = {
+					add_trust = {
+						who = SP7
+						value = 10
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	DD_SP7_lading_shengzuo_1_decision = {
+		major = yes
+		color = { 192 192 192 }
+		potential = {
+			has_country_flag = DD_SP7_lading_shengzuo_decision_open
+		}
+		allow = {
+			NOT = {
+				has_country_modifier = "papal_sanction_for_church_taxes"
+			}
+			legitimacy = 20
+		}
+		effect = {
+			add_legitimacy = -20
+			add_country_modifier = {
+				name = "papal_sanction_for_church_taxes"
+				duration = 7300
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	DD_SP7_lading_shengzuo_2_decision = {
+		major = yes
+		color = { 192 192 192 }
+		potential = {
+			has_country_flag = DD_SP7_lading_shengzuo_decision_open
+		}
+		allow = {
+			NOT = {
+				has_country_modifier = "papal_blessing"
+			}
+			legitimacy = 20
+		}
+		effect = {
+			add_legitimacy = -20
+			add_country_modifier = {
+				name = "papal_blessing"
+				duration = 7300
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	DD_SP7_lading_shengzuo_3_decision = {
+		major = yes
+		color = { 192 192 192 }
+		potential = {
+			has_country_flag = DD_SP7_lading_shengzuo_decision_open
+		}
+		allow = {
+			NOT = {
+				has_country_modifier = "papal_indulgence"
+			}
+			legitimacy = 20
+		}
+		effect = {
+			add_legitimacy = -20
+			add_country_modifier = {
+				name = "papal_indulgence"
+				duration = 7300
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	DD_SP7_lading_shengzuo_4_decision = {
+		major = yes
+		color = { 192 192 192 }
+		potential = {
+			has_country_flag = DD_SP7_lading_shengzuo_decision_open
+		}
+		allow = {
+			NOT = {
+				has_country_modifier = local_saint_buff
+			}
+			legitimacy = 20
+		}
+		effect = {
+			add_legitimacy = -20
+			add_country_modifier = {
+				name = local_saint_buff
+				duration = 7300
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	DD_SP7_lading_shengzuo_5_decision = {
+		major = yes
+		color = { 192 192 192 }
+		potential = {
+			has_country_flag = DD_SP7_lading_shengzuo_decision_open
+		}
+		allow = {
+			NOT = {
+				has_country_modifier = "usury_forgiven"
+			}
+			legitimacy = 20
+		}
+		effect = {
+			add_legitimacy = -20
+			add_country_modifier = {
+				name = "usury_forgiven"
+				duration = 7300
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	DD_SP7_lading_shengzuo_6_decision = {
+		major = yes
+		color = { 192 192 192 }
+		potential = {
+			has_country_flag = DD_SP7_lading_shengzuo_decision_open
+		}
+		allow = {
+			NOT = {
+				has_country_modifier = "papal_sanction_for_holy_war"
+			}
+			legitimacy = 20
+		}
+		effect = {
+			add_legitimacy = -20
+			add_country_modifier = {
+				name = "papal_sanction_for_holy_war"
+				duration = 7300
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	DD_SP7_lading_shengzuo_7_decision = {
+		major = yes
+		color = { 192 192 192 }
+		potential = {
+			has_country_flag = DD_SP7_lading_shengzuo_decision_open
+		}
+		allow = {
+			NOT = {
+				has_country_modifier = "papal_legate"
+			}
+			legitimacy = 20
+		}
+		effect = {
+			add_legitimacy = -20
+			add_country_modifier = {
+				name = "papal_legate"
+				duration = 7300
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	DD_SP7_lading_shengzuo_8_decision = {
+		major = yes
+		color = { 192 192 192 }
+		potential = {
+			has_country_flag = DD_SP7_lading_shengzuo_decision_open
+		}
+		allow = {
+			NOT = {
+				has_country_modifier = sanction_commercial_monopoly_buff
+			}
+			legitimacy = 20
+		}
+		effect = {
+			add_legitimacy = -20
+			add_country_modifier = {
+				name = sanction_commercial_monopoly_buff
+				duration = 7300
+			}
+			add_mercantilism = 1
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	DD_SP7_lading_shengzuo_open_decision = {
+		major = yes
+		color = { 192 192 192 }
+		potential = {
+			tag = SP7
+			has_reform = DD_ARA_shengzuo_reform
+			religion = catholic
+		}
+		allow = {
+			NOT = {
+				has_country_flag = DD_SP7_lading_shengzuo_decision_open
+			}
+		}
+		effect = {
+			set_country_flag = DD_SP7_lading_shengzuo_decision_open
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	DD_SP7_lading_shengzuo_close_decision = {
+		major = yes
+		color = { 192 192 192 }
+		potential = {
+			has_country_flag = DD_SP7_lading_shengzuo_decision_open
+		}
+		allow = {
+			has_country_flag = DD_SP7_lading_shengzuo_decision_open
+		}
+		effect = {
+			clr_country_flag = DD_SP7_lading_shengzuo_decision_open
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	DD_SP7_bandao_guoming_decision = {
+		major = yes
+		color = { 0 69 107 }
+		potential = {
+			tag = SP7
+			has_country_flag = DD_SP7_bandao_3_11.flag
+		}
+		allow = {
+			tag = SP7
+			has_government_power = {
+				mechanic_type = DD_ARA_beautiful_ability
+				power_type = DD_ARA_beautiful_power
+				value = 10
+			}
+		}
+		effect = {
+			add_government_power = {
+				mechanic_type = DD_ARA_beautiful_ability
+				power_type = DD_ARA_beautiful_power
+				value = -10
+			}
+			country_event = { id = DD_ARA.35 }
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	DD_SP7_heir_decision = {
+		major = yes
+		color = { 255 215 0 }
+		potential = {
+			tag = SP7
+			has_country_flag = DD_ARA.60.a.ex.flag
+		}
+		allow = {
+			tag = SP7
+			NOT = {
+				has_heir_flag = DD_SP7_heir_decision_flag
+			}
+		}
+		effect = {
+			change_heir_adm = 1
+			change_heir_dip = 1
+			change_heir_mil = 1
+			add_heir_personality = DD_ARA_qianxinzhe_personality
+			add_heir_claim = 100
+			set_heir_flag = DD_SP7_heir_decision_flag
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	DD_SP7_zhimin_decision = {
+		major = yes
+		potential = {
+			tag = SP7
+			has_country_flag = DD_SP7_bandao_2_1_flag
+			NOT = {
+				has_country_flag = DD_SP7_zhimin_decision_flag
+			}
+		}
+		allow = {
+			years_of_income = 1
+			has_discovered = 366
+			has_discovered = 367
+			has_discovered = 368
+			has_discovered = 4565
+			366 = {
+				range = ROOT
+			}
+			367 = {
+				range = ROOT
+			}
+			368 = {
+				range = ROOT
+			}
+			4565 = {
+				range = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 366
+				province_id = 367
+				province_id = 368
+				province_id = 4565
+			}
+			NOT = {
+				range = ROOT
+			}
+		}
+		effect = {
+			add_years_of_income = -1
+			366 = {
+				add_siberian_construction = 1
+			}
+			367 = {
+				add_siberian_construction = 1
+			}
+			368 = {
+				add_siberian_construction = 1
+			}
+			4565 = {
+				add_siberian_construction = 1
+			}
+			set_country_flag = DD_SP7_zhimin_decision_flag
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	DD_ARA.3.a_1_decision = {
+		major = yes
+		color = { 135 206 235 }
+		potential = {
+			tag = ARA
+			#has_global_flag = DD_ASU_civil_war_flag
+			has_country_flag = DD_ARA.3.a_flag
+			ASU = {
+				exists = yes
+			}
+			NOT = {
+				has_country_flag = DD_ARA.3.a_1_decision_flag
+				has_country_flag = DD_ARA.3.a_2_decision_flag
+			}
+			ASU = {
+				has_country_flag = DD_ASU_normal_path_flag
+			}
+
+		}
+		allow = {
+			adm_power = 100
+			treasury = 100
+		}
+		effect = {
+			add_adm_power = -100
+			add_treasury = -100
+			custom_tooltip = DD_ARA.3.a_1_decision.t
+			set_country_flag = DD_ARA.3.a_1_decision_flag
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	DD_ARA.3.a_2_decision = {
+		major = yes
+		color = { 135 206 235 }
+		potential = {
+			tag = ARA
+			has_country_flag = DD_ARA.3.a_flag
+			#has_global_flag = DD_ASU_civil_war_flag
+			NOT = {
+				has_country_flag = DD_ARA.3.a_1_decision_flag
+				has_country_flag = DD_ARA.3.a_2_decision_flag
+			}
+			NOT = {
+				ASU = {
+					has_country_flag = DD_ASU_normal_path_flag
+				}
+			}
+			ASU = {
+				OR = {
+					has_country_flag = DD_ASU_CAS_path_flag
+					has_country_flag = DD_ASU_LON_path_flag
+				}
+			}
+		}
+		allow = {
+			adm_power = 100
+			treasury = 100
+		}
+		effect = {
+			add_adm_power = -100
+			add_treasury = -100
+			custom_tooltip = DD_ARA.3.a_2_decision.t
+			set_country_flag = DD_ARA.3.a_2_decision_flag
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	DD_ARA.3.a_1_ex_decision = {
+		major = yes
+		color = { 135 206 235 }
+		potential = {
+			tag = ARA
+			has_global_flag = DD_ASU_civil_war_flag
+			has_country_flag = DD_ARA.3.a_1_decision_flag
+			NOT = {
+				has_country_flag = DD_ARA.3.a_1_ex_decision_flag
+			}
+		}
+		allow = {
+			ASU = {
+				is_at_war = yes
+			}
+			NOT = {
+				ASU = {
+					has_ruler_modifier = DD_ASU_timed_union_modifier
+				}
+			}
+		}
+		effect = {
+			ROOT = {
+				join_all_offensive_wars_of = ASU
+				join_all_defensive_wars_of = ASU
+			}
+			set_country_flag = DD_ARA.3.a_1_ex_decision_flag
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	DD_ARA.3.a_2_ex_decision = {
+		major = yes
+		color = { 135 206 235 }
+		potential = {
+			tag = ARA
+			has_country_flag = DD_ARA.3.a_2_decision_flag
+			has_global_flag = DD_ASU_civil_war_flag
+			NOT = {
+				has_country_flag = DD_ARA.3.a_2_ex_decision_flag
+			}
+		}
+		allow = {
+			hidden_trigger = {
+				has_country_flag = DD_ARA.3.a_2_decision_flag
+				NOT = {
+					has_country_flag = DD_ARA.3.a_2_ex_decision_flag
+				}
+			}
+			OR = {
+				CAS = {
+					is_at_war = yes
+				}
+				LON = {
+					is_at_war = yes
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = DD_ARA.3.a_2_ex_decision_ttt
+				any_province = {
+					controlled_by = ROOT
+					OR = {
+						is_core = CAS
+						is_core = LON
+					}
+				}
+			}
+			NOT = {
+				ASU = {
+					has_ruler_modifier = DD_ASU_timed_union_modifier
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = DD_ARA.3.a_2_ex_decision.tt
+			hidden_effect = {
+				every_province = {
+					limit = {
+						controlled_by = ROOT
+						OR = {
+							is_core = CAS
+							is_core = LON
+						}
+					}
+					add_core = ASU
+					cede_province = ROOT
+					ROOT = {
+						release = ASU
+					}
+				}
+				every_province = {
+					limit = {
+						OR = {
+							is_core = CAS
+							is_core = LON
+						}
+					}
+					add_core = ASU
+				}
+				ASU = {
+					NYDD_country_start_effect = yes
+					DD_ASU_normal_path_ruler = yes
+				}
+
+			}
+			create_subject = {
+				subject_type = vassal
+				subject = ASU
+			}
+			hidden_effect = {
+				CAS = {
+					white_peace = ROOT
+					declare_war_with_cb = {
+						who = ASU
+						casus_belli = cb_civil_war_triggered_DD
+					}
+				}
+				LON = {
+					white_peace = ROOT
+					declare_war_with_cb = {
+						who = ASU
+						casus_belli = cb_civil_war_triggered_DD
+					}
+				}
+				ASU = {
+					swap_non_generic_missions = yes
+					complete_mission = NYDD_ASU_noble_support
+					complete_mission = NYDD_ASU_gaelicia
+					complete_mission = NYDD_ASU_situation
+					complete_mission = NYDD_ASU_clery_support
+					complete_mission = NYDD_ASU_new_law
+					complete_mission = NYDD_ASU_brother_in_wall
+					complete_mission = NYDD_ASU_treat_enemy
+					swap_non_generic_missions = yes
+				}
+			}
+			set_country_flag = DD_ARA.3.a_2_ex_decision_flag
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	DD_ARA_luoma_ziji_1_decision = {
+		major = yes
+		color = { 102 2 60 }
+		potential = {
+
+			has_country_flag = DD_ARA.51.a.1.flag
+		}
+		allow = {
+			years_of_income = 0.5
+			government_reform_progress = 50
+			NOT = {
+				estate_influence = {
+					estate = estate_church
+					influence = 50
+				}
+			}
+		}
+		effect = {
+			clr_country_flag = DD_ARA.51.a.1.flag
+			add_years_of_income = -0.5
+			change_government_reform_progress = -50
+			add_country_modifier = {
+				name = DD_ARA_luoma_ziji_1_decision_buff
+				duration = 9125
+			}
+			set_country_flag = DD_SP7_bandao_2_9_flag1
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	DD_ARA_luoma_ziji_2_decision = {
+		major = yes
+		color = { 102 2 60 }
+		potential = {
+
+			has_country_flag = DD_ARA.51.a.2.flag
+		}
+		allow = {
+			years_of_income = 2
+			government_reform_progress = 50
+			NOT = {
+				estate_influence = {
+					estate = estate_burghers
+					influence = 50
+				}
+			}
+		}
+		effect = {
+			clr_country_flag = DD_ARA.51.a.2.flag
+			add_years_of_income = -2
+			change_government_reform_progress = -50
+			add_country_modifier = {
+				name = DD_ARA_luoma_ziji_2_decision_buff
+				duration = 9125
+			}
+			set_country_flag = DD_SP7_bandao_2_9_flag1
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	DD_ARA_luoma_ziji_3_decision = {
+		major = yes
+		color = { 102 2 60 }
+		potential = {
+
+			has_country_flag = DD_ARA.51.a.3.flag
+		}
+		allow = {
+			years_of_income = 1
+			government_reform_progress = 50
+			NOT = {
+				estate_influence = {
+					estate = estate_nobles
+					influence = 50
+				}
+			}
+		}
+		effect = {
+			clr_country_flag = DD_ARA.51.a.3.flag
+			add_years_of_income = -1
+			change_government_reform_progress = -50
+			add_country_modifier = {
+				name = DD_ARA_luoma_ziji_3_decision_buff
+				duration = 9125
+			}
+			set_country_flag = DD_SP7_bandao_2_9_flag1
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	DD_ARA_luoma_fuyong_1_decision = {
+		major = yes
+		color = { 102 2 60 }
+		potential = {
+
+			has_country_flag = DD_ARA.51.b.1.flag
+		}
+		allow = {
+			years_of_income = 0.5
+			government_reform_progress = 50
+			estate_loyalty = {
+				estate = estate_church
+				loyalty = 50
+			}
+		}
+		effect = {
+			clr_country_flag = DD_ARA.51.b.1.flag
+			add_years_of_income = -0.5
+			change_government_reform_progress = -50
+			add_country_modifier = {
+				name = DD_ARA_luoma_fuyong_1_decision_buff
+				duration = 9125
+			}
+			set_country_flag = DD_SP7_bandao_2_9_flag2
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	DD_ARA_luoma_fuyong_2_decision = {
+		major = yes
+		color = { 102 2 60 }
+		potential = {
+
+			has_country_flag = DD_ARA.51.b.2.flag
+		}
+		allow = {
+			years_of_income = 2
+			government_reform_progress = 50
+			estate_loyalty = {
+				estate = estate_burghers
+				loyalty = 50
+			}
+		}
+		effect = {
+			clr_country_flag = DD_ARA.51.b.2.flag
+			add_years_of_income = -2
+			change_government_reform_progress = -50
+			add_country_modifier = {
+				name = DD_ARA_luoma_fuyong_2_decision_buff
+				duration = 9125
+			}
+			set_country_flag = DD_SP7_bandao_2_9_flag2
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	DD_ARA_luoma_fuyong_3_decision = {
+		major = yes
+		color = { 102 2 60 }
+		potential = {
+
+			has_country_flag = DD_ARA.51.b.3.flag
+		}
+		allow = {
+			years_of_income = 1
+			government_reform_progress = 50
+			estate_loyalty = {
+				estate = estate_nobles
+				loyalty = 50
+			}
+		}
+		effect = {
+			clr_country_flag = DD_ARA.51.b.3.flag
+			add_years_of_income = -1
+			change_government_reform_progress = -50
+			add_country_modifier = {
+				name = DD_ARA_luoma_fuyong_3_decision_buff
+				duration = 9125
+			}
+			set_country_flag = DD_SP7_bandao_2_9_flag2
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	DD_ARA_farmer_1_decision = {
+		major = yes
+		color = { 255 0 0 }
+		potential = {
+			has_disaster = DD_ARA_farmer_disaster
+			NOT = {
+				has_country_flag = DD_ARA_farmer_1_decision_flag
+			}
+		}
+		allow = {
+			legitimacy = 50
+			estate_loyalty = {
+				estate = estate_nobles
+				loyalty = 30
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_ARA_farmer_disaster.7
+			}
+			set_country_flag = DD_ARA_farmer_1_decision_flag
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	DD_ARA_farmer_2_decision = {
+		major = yes
+		color = { 255 0 0 }
+		potential = {
+			has_disaster = DD_ARA_farmer_disaster
+			NOT = {
+				has_country_flag = DD_ARA_farmer_2_decision_flag
+			}
+		}
+		allow = {
+			stability = 1
+			estate_loyalty = {
+				estate = estate_church
+				loyalty = 30
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_ARA_farmer_disaster.8
+			}
+			set_country_flag = DD_ARA_farmer_2_decision_flag
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	DD_ARA_farmer_3_decision = {
+		major = yes
+		color = { 255 0 0 }
+		potential = {
+			has_disaster = DD_ARA_farmer_disaster
+			NOT = {
+				has_country_flag = DD_ARA_farmer_3_decision_flag
+			}
+		}
+		allow = {
+			diplomatic_reputation = 3
+			estate_loyalty = {
+				estate = estate_burghers
+				loyalty = 30
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_ARA_farmer_disaster.9
+			}
+			set_country_flag = DD_ARA_farmer_3_decision_flag
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+}

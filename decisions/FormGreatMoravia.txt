@@ -1,0 +1,189 @@
+country_decisions = {
+
+	great_moravia = {
+		major = yes
+		potential = {
+			NOT = { has_country_flag = formed_great_moravia_flag }
+			NOT = { exists = GMA }
+			NOT = { tag = PAP }
+			NOT = { tag = HLR }
+			has_country_flag = DD_allow_form_GMA_flag
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 1864
+				province_id = 153
+				province_id = 162
+				province_id = 262
+				province_id = 264
+				province_id = 1763
+				province_id = 60
+				province_id = 2967
+				province_id = 266
+				province_id = 154
+				province_id = 134
+				province_id = 4726
+
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		allow = {
+			hidden_trigger = {
+				has_country_flag = DD_allow_form_GMA_flag
+			}
+			adm_tech = 10
+			is_free_or_tributary_trigger = yes
+			is_at_war = no
+			1864 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			153 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			162 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			262 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			264 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			1763 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			60 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			2967 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			266 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			154 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			134 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			4726 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			add_prestige_or_monarch_power = {
+				amount = 25
+			}
+			DD_on_change_tag = {
+				tag = GMA
+			}
+			if = {
+				limit = {
+					NOT = {
+						government_rank = 2
+					}
+					OR = {
+						is_elector = yes
+						is_part_of_hre = no
+					}
+				}
+				set_government_rank = 2
+			}
+			set_country_flag = formed_great_moravia_flag
+			if = {
+				limit = { has_custom_ideas = no }
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			#没有这个奖励了哦~
+			# if = {
+			# 	limit = {
+			# 		has_dlc = "Winds of Change"
+			# 		OR = {
+			# 			tag = BOH
+			# 			was_tag = BOH
+			# 		}
+			# 	}
+			# 	if = {
+			# 		limit = {
+			# 			has_country_flag = boh_empowered_ni
+			# 		}
+			# 		custom_tooltip = boh_moravia_form_bonus_ni_yes
+			# 		add_country_modifier = {
+			# 			name = czech_nationalism
+			# 			duration = -1
+			# 		}
+			# 	}
+			# 	else = {
+			# 		custom_tooltip = boh_moravia_form_bonus_ni_no
+			# 		tooltip = {
+			# 			add_country_modifier = {
+			# 				name = czech_nationalism
+			# 				duration = -1
+			# 			}
+			# 		}
+			# 	}
+			# }
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	restore_veligrad = {
+		major = yes
+		potential = {
+			tag = GMA
+			NOT = { has_country_flag = restored_veligrad_flag }
+		}
+		allow = {
+			tag = GMA
+			is_core = 4726
+			owns = 4726
+			NOT = { capital = 4726 }
+			is_at_war = no
+			adm_power = 100
+			4726 = {
+				development = 20
+			}
+			4726 = {
+				has_tax_building_trigger = yes
+			}
+			4726 = {
+				has_trade_building_trigger = yes
+			}
+			4726 = {
+				has_production_building_trigger = yes
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 4726
+		}
+		effect = {
+			add_adm_power = -100
+			set_country_flag = restored_veligrad_flag
+			4726 = {
+				move_capital_effect = yes
+			}
+			4726 = {
+				DD_4726_veligrad_name = yes
+
+			}
+			4726 = {
+				add_province_modifier = {
+					name = boh_great_city_of_svatopluk
+					duration = 9125
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}

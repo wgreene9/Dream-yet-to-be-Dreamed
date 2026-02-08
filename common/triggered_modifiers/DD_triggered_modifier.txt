@@ -1,0 +1,40 @@
+DD_holy_war_for_eastern_religion_modifier = {
+	potential = {
+		has_country_flag = DD_holy_war_for_eastern_religion_flag
+	}
+	trigger = {
+		hidden_trigger = {
+			has_country_flag = DD_holy_war_for_eastern_religion_flag
+		}
+		is_at_war = yes
+		land_maintenance = 1
+		any_war_enemy_country = {
+			OR = {
+				religion_group = DD_confucianism_group
+				religion_group = eastern_religion_group
+			}
+		}
+	}
+	land_morale = 0.1
+	land_maintenance_modifier = -0.1
+	war_exhaustion = -0.1
+}
+
+DD_BOH_holy_war_for_eastern_religion_modifier = {
+	potential = {
+		has_country_flag = DD_BOH_holy_war_for_eastern_religion_modifier
+	}
+	trigger = {
+		hidden_trigger = {
+			has_country_flag = DD_BOH_holy_war_for_eastern_religion_modifier
+		}
+		is_at_war = yes
+		land_maintenance = 1
+		is_in_war = {
+			casus_belli = cb_DD_eastern_holy_war
+		}
+	}
+	land_morale = 0.1
+	land_maintenance_modifier = -0.1
+	war_exhaustion = -0.1
+}

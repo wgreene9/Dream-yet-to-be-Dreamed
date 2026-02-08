@@ -1,0 +1,162 @@
+namespace = DD_SWA
+
+#1 皇帝之死
+country_event = {
+	id = DD_SWA.1
+	title = DD_SWA_1_t
+	desc = DD_SWA_1_d
+	picture = DEATH_OF_HEIR_eventPicture
+	
+	major = yes
+	fire_only_once = yes
+	is_triggered_only = yes
+	trigger = {
+	}
+
+	option = {
+		name = DD_SWA_1a
+		if = {
+			limit = {
+				overlord_of = SIC
+			}
+			SIC = {
+				set_in_empire = no
+				grant_independence = yes
+				DD_SWA_1a = yes
+				
+			}
+		}
+		BRB = {
+			grant_independence = yes
+			DD_SWA_1a = yes
+		}
+		if = {
+			limit = {
+				overlord_of = HOL
+			}
+			HOL = {
+				grant_independence = yes
+			}
+			BRB = {
+				create_subject = {
+					subject_type = personal_union
+					subject = HOL
+				}
+			}
+			HOL = {
+				add_liberty_desire = -75
+			}
+		}
+		if = {
+			limit = {
+				overlord_of = FLA
+			}
+			FLA = {
+				grant_independence = yes
+			}
+			BRB = {
+				create_subject = {
+					subject_type = personal_union
+					subject = FLA
+				}
+			}
+			FLA = {
+				add_liberty_desire = -75
+			}
+		}
+		
+	}
+	
+}
+#2 施瓦本开局
+country_event = {
+	id = DD_SWA.2
+	title = DD_SWA_2_t
+	desc = DD_SWA_2_d
+	picture = HRE_eventPicture
+	
+	is_triggered_only = yes
+
+	option = {
+		name = DD_SWA_2a
+	
+	}
+}
+##3 两个国家，一位君主
+country_event = {
+	id = DD_SWA.3
+	title = DD_SWA_3_t
+	desc = DD_SWA_3_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+	
+	is_triggered_only = yes
+	fire_only_once = yes
+	major = yes
+	trigger = {
+		tag = SWA
+		SWA = {
+			has_ruler_flag = DD_SWA_BAV_heir_flag
+			is_subject = no
+		}
+		BAV = {
+			has_ruler_flag = DD_SWA_BAV_heir_flag
+			is_subject = no
+		}
+	}
+
+	option = {
+		name = DD_SWA_3a
+		create_subject = {
+			subject_type = personal_union
+			subject = BAV
+		}
+		BAV = {
+			add_liberty_desire = -50
+		}
+	}
+
+}
+
+country_event = {
+	id = DD_SWA.4
+	title = DD_SWA_4_t
+	desc = DD_SWA_4_d
+	picture = BATTLE_eventPicture
+	
+	is_triggered_only = yes
+	trigger = {
+	}
+
+	option = {
+		name = DD_SWA_4a
+		ai_chance = {
+			factor = 100
+		}
+		trigger = {
+			
+		}
+	}
+	option = {
+		name = DD_SWA_4b
+		
+	}
+}
+
+country_event = {
+	id = DD_SWA.5
+	title = DD_SWA_5_t
+	desc = DD_SWA_5_d
+	picture = BATTLE_eventPicture
+	
+	is_triggered_only = yes
+	trigger = {
+	}
+
+	option = {
+		name = DD_SWA_5a
+	}
+	option = {
+		name = DD_SWA_5b
+		
+	}
+}

@@ -1,0 +1,1550 @@
+
+#开局谜语人任务
+NYDD_LOM_mission_unlock_3_1 = {
+	slot = 3
+	generic = no
+	potential = {
+		tag = LOM
+		NOT = {
+			has_country_flag = DD_LOM_common_mission_flag_1
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_LOM_winter_is_coming = {
+		icon = mission_rb_colonise_canada
+		position = 1
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_LOM_winter_is_coming_ttt
+				always = no
+			}
+		}
+		required_missions = {
+		}
+		effect = {
+			custom_tooltip = NYDD_LOM_winter_is_coming_ttt
+		}
+	}
+}
+
+NYDD_LOM_mission_unknown_1_2 = {
+	slot = 1
+	generic = no
+	potential = {
+		tag = LOM
+		NOT = {
+			has_country_flag = NYDD_LOM_mission_unlock_1_2_flag
+		}
+		NOT = {
+			has_country_flag = DD_LOM_common_mission_flag_1
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_LOM_unknown_1_2 = {
+		icon = mission_unknown_mission
+		position = 2
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_LOM_winter_is_coming_ttt
+				always = no
+			}
+		}
+		required_missions = {
+			NYDD_LOM_winter_is_coming
+		}
+		effect = {
+			custom_tooltip = NYDD_LOM_winter_is_coming_ttt
+		}
+	}
+}
+NYDD_LOM_mission_unlock_1_2 = {
+	slot = 1
+	generic = no
+	potential = {
+		tag = LOM
+		has_country_flag = NYDD_LOM_mission_unlock_1_2_flag
+		NOT = {
+			has_country_flag = DD_LOM_common_mission_flag_1
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_LOM_empire_secret = {
+		icon = lead_the_empire
+		position = 2
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_LOM_empire_secret_ttt
+				has_country_flag = DD_LOM_empire_pai_path_flag
+			}
+		}
+		required_missions = {
+			NYDD_LOM_winter_is_coming
+
+		}
+		effect = {
+			country_event = {
+				id = DD_LOM.24
+			}
+		}
+	}
+}
+NYDD_LOM_mission_unknown_3_2 = {
+	slot = 3
+	generic = no
+	potential = {
+		tag = LOM
+		NOT = {
+			has_country_flag = NYDD_LOM_mission_unlock_3_2_flag
+		}
+		NOT = {
+			has_country_flag = DD_LOM_common_mission_flag_1
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_LOM_unknown_3_2 = {
+		icon = mission_unknown_mission
+		position = 2
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_LOM_winter_is_coming_ttt
+				always = no
+			}
+		}
+		required_missions = {
+			NYDD_LOM_winter_is_coming
+		}
+		effect = {
+			custom_tooltip = NYDD_LOM_winter_is_coming_ttt
+		}
+	}
+}
+NYDD_LOM_mission_unlock_3_2 = {
+	slot = 3
+	generic = no
+	potential = {
+		tag = LOM
+		has_country_flag = NYDD_LOM_mission_unlock_3_2_flag
+		NOT = {
+			has_country_flag = DD_LOM_common_mission_flag_1
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_LOM_ask_GEN_help = {
+		icon = mission_diplomatic_relation
+		position = 2
+		trigger = {
+			if = {
+				limit = {
+					exists = GEN
+				}
+				GEN = {
+					OR = {
+						has_opinion = {
+							who = ROOT
+							value = 50
+						}
+						custom_trigger_tooltip = {
+							tooltip = NYDD_LOM_ask_holy_help_ttt
+							has_opinion_modifier = {
+								who = ROOT
+								modifier = improved_relation
+								value = 25
+							}
+						}
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+			owned_by = GEN
+		}
+		required_missions = {
+			NYDD_LOM_winter_is_coming
+		}
+		effect = {
+			country_event = {
+				id = DD_LOM.12
+			}
+		}
+	}
+}
+NYDD_LOM_mission_unknown_5_2 = {
+	slot = 5
+	generic = no
+	potential = {
+		tag = LOM
+		NOT = {
+			has_country_flag = NYDD_LOM_mission_unlock_5_2_flag
+		}
+		NOT = {
+			has_country_flag = DD_LOM_common_mission_flag_1
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_LOM_unknown_5_2 = {
+		icon = mission_unknown_mission
+		position = 2
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_LOM_winter_is_coming_ttt
+				always = no
+			}
+		}
+		required_missions = {
+			NYDD_LOM_winter_is_coming
+		}
+		effect = {
+			custom_tooltip = NYDD_LOM_winter_is_coming_ttt
+		}
+	}
+}
+NYDD_LOM_mission_unlock_5_2 = {
+	slot = 5
+	generic = no
+	potential = {
+		tag = LOM
+		has_country_flag = NYDD_LOM_mission_unlock_5_2_flag
+		NOT = {
+			has_country_flag = DD_LOM_common_mission_flag_1
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_LOM_ask_holy_help = {
+		icon = personal_diplomacy
+		position = 2
+		trigger = {
+			if = {
+				limit = {
+					ai = no
+					exists = PAP
+				}
+				PAP = {
+					OR = {
+						has_opinion = {
+							who = ROOT
+							value = 50
+						}
+						custom_trigger_tooltip = {
+							tooltip = NYDD_LOM_ask_holy_help_ttt
+							has_opinion_modifier = {
+								who = ROOT
+								modifier = improved_relation
+								value = 25
+							}
+						}
+					}
+				}
+			}
+		}
+		required_missions = {
+			NYDD_LOM_winter_is_coming
+		}
+		provinces_to_highlight = {
+			owned_by = PAP
+		}
+		effect = {
+			country_event = {
+				id = DD_LOM.13
+			}
+		}
+	}
+}
+
+NYDD_LOM_mission_unknown_2_3 = {
+	slot = 2
+	generic = no
+	potential = {
+		tag = LOM
+		NOT = {
+			has_country_flag = NYDD_LOM_mission_unlock_2_3_flag
+		}
+		NOT = {
+			has_country_flag = DD_LOM_common_mission_flag_1
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_LOM_unknown_2_3 = {
+		icon = mission_unknown_mission
+		position = 3
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_LOM_winter_is_coming_ttt
+				always = no
+			}
+		}
+		required_missions = {
+			NYDD_LOM_unknown_3_2
+		}
+		effect = {
+			custom_tooltip = NYDD_LOM_winter_is_coming_ttt
+		}
+	}
+}
+NYDD_LOM_mission_unlock_2_3 = {
+	slot = 2
+	generic = no
+	potential = {
+		tag = LOM
+		has_country_flag = NYDD_LOM_mission_unlock_2_3_flag
+		NOT = {
+			has_country_flag = DD_LOM_common_mission_flag_1
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_LOM_wash_empire_pai = {
+		icon = secure_the_republic
+		position = 3
+		trigger = {
+			has_mil_advisor = yes
+			num_of_generals = 1
+			custom_trigger_tooltip = {
+				tooltip = NYDD_LOM_only_republic_ttt
+				NOT = {
+					has_country_flag = DD_LOM_empire_pai_path_flag
+				}
+			}
+		}
+		required_missions = {
+			NYDD_LOM_ask_GEN_help
+		}
+		effect = {
+			country_event = {
+				id = DD_LOM.14
+			}
+		}
+	}
+}
+NYDD_LOM_mission_unknown_3_3 = {
+	slot = 3
+	generic = no
+	potential = {
+		tag = LOM
+		NOT = {
+			has_country_flag = NYDD_LOM_mission_unlock_3_3_flag
+		}
+		NOT = {
+			has_country_flag = DD_LOM_common_mission_flag_1
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_LOM_unknown_3_3 = {
+		icon = mission_unknown_mission
+		position = 3
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_LOM_winter_is_coming_ttt
+				always = no
+			}
+		}
+		required_missions = {
+			NYDD_LOM_unknown_3_2
+		}
+		effect = {
+			custom_tooltip = NYDD_LOM_winter_is_coming_ttt
+		}
+	}
+}
+NYDD_LOM_mission_unlock_3_3 = {
+	slot = 3
+	generic = no
+	potential = {
+		tag = LOM
+		has_country_flag = NYDD_LOM_mission_unlock_3_3_flag
+		NOT = {
+			has_country_flag = DD_LOM_common_mission_flag_1
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_LOM_slove_finnacial_problem = {
+		icon = medici_bank_ledgers
+		position = 3
+		trigger = {
+			treasurer = 1
+			NOT = {
+				inflation = 1
+			}
+			custom_trigger_tooltip = {
+				tooltip = NYDD_LOM_only_republic_ttt
+				NOT = {
+					has_country_flag = DD_LOM_empire_pai_path_flag
+				}
+			}
+		}
+		required_missions = {
+			NYDD_LOM_ask_GEN_help
+		}
+		effect = {
+			country_event = {
+				id = DD_LOM.15
+			}
+			custom_tooltip = " "
+			add_disaster_progress = {
+				value = -12
+				disaster = DD_LOM_winter_disater
+			}
+		}
+	}
+}
+NYDD_LOM_mission_unknown_4_3 = {
+	slot = 4
+	generic = no
+	potential = {
+		tag = LOM
+		# has_country_flag = NYDD_LOM_mission_unlock_3_2_flag
+		# has_country_flag = NYDD_LOM_mission_unlock_5_2_flag
+		NOT = {
+			has_country_flag = NYDD_LOM_mission_unlock_4_3_flag
+		}
+		NOT = {
+			has_country_flag = DD_LOM_common_mission_flag_1
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_LOM_unknown_4_3 = {
+		icon = mission_unknown_mission
+		position = 3
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_LOM_winter_is_coming_ttt
+				always = no
+			}
+		}
+		required_missions = {
+			NYDD_LOM_unknown_3_2
+			NYDD_LOM_unknown_5_2
+		}
+		effect = {
+			custom_tooltip = NYDD_LOM_winter_is_coming_ttt
+		}
+	}
+}
+NYDD_LOM_mission_unlock_4_3 = {
+	slot = 4
+	generic = no
+	potential = {
+		tag = LOM
+		has_country_flag = NYDD_LOM_mission_unlock_4_3_flag
+		NOT = {
+			has_country_flag = DD_LOM_common_mission_flag_1
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_LOM_holy_republic_union = {
+		icon = immaculate_government
+		position = 3
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_LOM_holy_republic_union_ttt
+				check_variable = {
+					which = lom_devlop_holyp_prov
+					value = 2
+				}
+			}
+		}
+		required_missions = {
+			NYDD_LOM_ask_GEN_help
+			NYDD_LOM_ask_holy_help
+		}
+		provinces_to_highlight = {
+			DD_LOM_is_holyp_prov = yes
+		}
+		effect = {
+			DD_LOM_change_pai_relation_effect = {
+				pai = holy
+				value = 1
+			}
+		}
+	}
+}
+
+NYDD_LOM_mission_unknown_3_4 = {
+	slot = 3
+	generic = no
+	potential = {
+		tag = LOM
+		has_country_flag = NYDD_LOM_mission_unlock_3_3_flag
+		NOT = {
+			has_country_flag = NYDD_LOM_mission_unlock_3_4_flag
+		}
+		NOT = {
+			has_country_flag = DD_LOM_common_mission_flag_1
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_LOM_unknown_3_4 = {
+		icon = mission_unknown_mission
+		position = 4
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_LOM_winter_is_coming_ttt
+				always = no
+			}
+		}
+		required_missions = {
+			NYDD_LOM_wash_empire_pai
+			NYDD_LOM_slove_finnacial_problem
+		}
+		effect = {
+			custom_tooltip = NYDD_LOM_winter_is_coming_ttt
+		}
+	}
+}
+NYDD_LOM_mission_unlock_3_4 = {
+	slot = 3
+	generic = no
+	potential = {
+		tag = LOM
+		has_country_flag = NYDD_LOM_mission_unlock_3_4_flag
+		NOT = {
+			has_country_flag = DD_LOM_common_mission_flag_1
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_LOM_milan_rebel = {
+		icon = all_roads_lead_to_milan
+		position = 4
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_LOM_milan_rebel_ttt
+				has_country_flag = NYDD_LOM_mission_unlock_3_4_flag
+			}
+			land_maintenance = 1
+			104 = {
+				num_of_units_in_province = {
+					amount = 15
+					who = ROOT
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 104
+		}
+		required_missions = {
+			NYDD_LOM_wash_empire_pai
+			NYDD_LOM_slove_finnacial_problem
+		}
+		effect = {
+			country_event = {
+				id = DD_LOM.18
+			}
+		}
+	}
+}
+
+NYDD_LOM_mission_unknown_3_5 = {
+	slot = 3
+	generic = no
+	potential = {
+		tag = LOM
+		has_country_flag = NYDD_LOM_mission_unlock_3_4_flag
+		NOT = {
+			has_country_flag = NYDD_LOM_mission_unlock_3_5_flag
+		}
+		NOT = {
+			has_country_flag = DD_LOM_common_mission_flag_1
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_LOM_unknown_3_5 = {
+		icon = mission_unknown_mission
+		position = 4
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_LOM_winter_is_coming_ttt
+				always = no
+			}
+		}
+		required_missions = {
+			NYDD_LOM_milan_rebel
+		}
+		effect = {
+			custom_tooltip = NYDD_LOM_winter_is_coming_ttt
+		}
+	}
+}
+NYDD_LOM_mission_unlock_3_5 = {
+	slot = 3
+	generic = no
+	potential = {
+		tag = LOM
+		has_country_flag = NYDD_LOM_mission_unlock_3_5_flag
+		NOT = {
+			has_country_flag = DD_LOM_common_mission_flag_1
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_LOM_peace_and_love = {
+		icon = friends_in_high_places
+		position = 5
+		trigger = {
+			is_at_war = no
+			NOT = {
+				exists = MLO
+			}
+		}
+		provinces_to_highlight = {
+			owned_by = MLO
+		}
+		required_missions = {
+			NYDD_LOM_milan_rebel
+		}
+		effect = {
+			country_event = {
+				id = DD_LOM.29
+			}
+		}
+	}
+}
+
+NYDD_LOM_mission_empire_path_1 = {
+	slot = 1
+	generic = no
+	potential = {
+		tag = LOM
+		has_country_flag = DD_LOM_empire_pai_path_flag
+		NOT = {
+			has_country_flag = DD_LOM_common_mission_flag_1
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_LOM_loyaty_general = {
+		icon = mission_diplomatic_relation
+		position = 3
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_LOM_empire_secret_ttt
+				has_country_flag = DD_LOM_empire_pai_path_flag
+			}
+			num_of_generals = 2
+		}
+		required_missions = {
+			NYDD_LOM_empire_secret
+		}
+		effect = {
+			country_event = {
+				id = DD_LOM.26
+			}
+		}
+	}
+	NYDD_LOM_milan_march = {
+		icon = all_roads_lead_to_milan
+		position = 4
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_LOM_empire_secret_ttt
+				has_country_flag = DD_LOM_empire_pai_path_flag
+			}
+			land_maintenance = 1
+			104 = {
+				num_of_units_in_province = {
+					amount = 10
+					who = ROOT
+				}
+			}
+			NOT = {
+				mission_completed = NYDD_LOM_highest_order
+			}
+		}
+		required_missions = {
+			NYDD_LOM_loyaty_general
+		}
+		effect = {
+			country_event = {
+				id = DD_LOM.27
+			}
+		}
+	}
+}
+NYDD_LOM_mission_holy_path_5 = {
+	slot = 5
+	generic = no
+	potential = {
+		tag = LOM
+		has_country_flag = DD_LOM_empire_pai_path_flag
+		NOT = {
+			has_country_flag = DD_LOM_common_mission_flag_1
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_LOM_see_pap = {
+		icon = influence_the_church
+		position = 3
+		trigger = {
+			PAP = {
+				has_opinion_modifier = {
+					who = THIS
+					modifier = sent_gift
+				}
+			}
+		}
+		required_missions = {
+			NYDD_LOM_ask_holy_help
+		}
+		provinces_to_highlight = {
+			owned_by = PAP
+		}
+		effect = {
+			custom_tooltip = NYDD_LOM_see_pap_tt
+			set_country_flag = DD_LAN_more_buff_flag
+			tooltip = {
+				LAN = {
+					add_papal_influence = 50
+					add_country_modifier = {
+						name = NYDD_LOM_see_pap_modifier
+						duration = 1825
+					}
+				}
+			}
+		}
+	}
+	NYDD_LOM_highest_order = {
+		icon = reaffirm_civil_values
+		position = 4
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = NYDD_LOM_empire_secret_ttt
+				has_country_flag = DD_LOM_empire_pai_path_flag
+			}
+			#佛罗伦萨有10队兵，记得写
+			land_maintenance = 1
+			116 = {
+				num_of_units_in_province = {
+					amount = 10
+					who = ROOT
+				}
+			}
+			NOT = {
+				mission_completed = NYDD_LOM_milan_march
+			}
+		}
+		required_missions = {
+			NYDD_LOM_see_pap
+		}
+		effect = {
+			country_event = {
+				id = DD_LOM.28
+			}
+		}
+	}
+}
+
+#一阶段任务
+NYDD_LOM_mission_S_1 = {
+	slot = 1
+	generic = no
+	potential = {
+		OR = {
+			tag = LOM
+		}
+		has_country_flag = DD_LOM_common_mission_flag_1
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_LOM_build_order = {
+		icon = unite_the_realm
+		position = 2
+		trigger = {
+
+		}
+		required_missions = {
+			NYDD_LOM_stabilty
+		}
+		provinces_to_highlight = {
+
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+
+		}
+	}
+	NYDD_LOM_ease_tension = {
+		icon = unite_the_realm
+		position = 3
+		trigger = {
+
+		}
+		required_missions = {
+			NYDD_LOM_build_order
+			NYDD_LOM_control_army
+			NYDD_LOM_economy_fool
+		}
+		provinces_to_highlight = {
+
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+
+		}
+	}
+	NYDD_LOM_italy_freedom = {
+		icon = unite_the_realm
+		position = 5
+		trigger = {
+
+		}
+		required_missions = {
+			NYDD_LOM_ease_tension
+			NYDD_LOM_god_balance
+		}
+		provinces_to_highlight = {
+
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+
+		}
+	}
+}
+NYDD_LOM_mission_S_2 = {
+	slot = 2
+	generic = no
+	potential = {
+		OR = {
+			tag = LOM
+		}
+		has_country_flag = DD_LOM_common_mission_flag_1
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_LOM_stabilty = {
+		icon = unite_the_realm
+		position = 1
+		trigger = {
+
+		}
+		required_missions = {
+
+		}
+		provinces_to_highlight = {
+
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+
+		}
+	}
+	NYDD_LOM_control_army = {
+		icon = unite_the_realm
+		position = 2
+		trigger = {
+
+		}
+		required_missions = {
+			NYDD_LOM_stabilty
+		}
+		provinces_to_highlight = {
+
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+
+		}
+	}
+}
+NYDD_LOM_mission_S_3 = {
+	slot = 3
+	generic = no
+	potential = {
+		OR = {
+			tag = LOM
+		}
+		has_country_flag = DD_LOM_common_mission_flag_1
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_LOM_economy_fool = {
+		icon = unite_the_realm
+		position = 2
+		trigger = {
+
+		}
+		required_missions = {
+			NYDD_LOM_stabilty
+		}
+		provinces_to_highlight = {
+
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+
+		}
+	}
+}
+NYDD_LOM_mission_MLO_LAN_1 = {
+	slot = 1
+	generic = no
+	potential = {
+		OR = {
+			tag = MLO
+			tag = LAN
+		}
+		has_country_flag = DD_LOM_common_mission_flag_1
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_LOM_annex_war = {
+		icon = unite_the_realm
+		position = 2
+		trigger = {
+
+		}
+		required_missions = {
+
+		}
+		provinces_to_highlight = {
+
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+
+		}
+	}
+	NYDD_LOM_winner_take_all = {
+		icon = unite_the_realm
+		position = 3
+		trigger = {
+
+		}
+		required_missions = {
+
+		}
+		provinces_to_highlight = {
+
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+
+		}
+	}
+	NYDD_LOM_italy_ = {
+		icon = unite_the_realm
+		position = 5
+		trigger = {
+
+		}
+		required_missions = {
+			NYDD_LOM_winner_take_all
+			NYDD_LOM_god_balance
+		}
+		provinces_to_highlight = {
+
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+
+		}
+	}
+}
+NYDD_LOM_mission_MLO_LAN_2 = {
+	slot = 2
+	generic = no
+	potential = {
+		OR = {
+			tag = MLO
+			tag = LAN
+		}
+		has_country_flag = DD_LOM_common_mission_flag_1
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_LOM_civil_war = {
+		icon = unite_the_realm
+		position = 1
+		trigger = {
+
+		}
+		required_missions = {
+
+		}
+		provinces_to_highlight = {
+
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+
+		}
+	}
+	NYDD_LOM_romanga = {
+		icon = unite_the_realm
+		position = 2
+		trigger = {
+
+		}
+		required_missions = {
+			NYDD_LOM_civil_war
+		}
+		provinces_to_highlight = {
+
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+
+		}
+	}
+}
+NYDD_LOM_mission_MLO_LAN_3 = {
+	slot = 3
+	generic = no
+	potential = {
+		OR = {
+			tag = MLO
+			tag = LAN
+		}
+		has_country_flag = DD_LOM_common_mission_flag_1
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_LOM_ = {
+		icon = unite_the_realm
+		position = 2
+		trigger = {
+
+		}
+		required_missions = {
+			NYDD_LOM_civil_war
+		}
+		provinces_to_highlight = {
+
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+
+		}
+	}
+}
+NYDD_LOM_mission_common_1 = {
+	slot = 1
+	generic = no
+	potential = {
+		OR = {
+			tag = LOM
+			tag = MLO
+			tag = LAN
+		}
+		has_country_flag = DD_LOM_common_mission_flag_1
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_LOM_france = {
+		icon = unite_the_realm
+		position = 6
+		trigger = {
+
+		}
+		required_missions = {
+			NYDD_LOM_alps
+		}
+		provinces_to_highlight = {
+
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+
+		}
+	}
+}
+NYDD_LOM_mission_common_2 = {
+	slot = 2
+	generic = no
+	potential = {
+		OR = {
+			tag = LOM
+			tag = MLO
+			tag = LAN
+		}
+		has_country_flag = DD_LOM_common_mission_flag_1
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_LOM_papal = {
+		icon = unite_the_realm
+		position = 3
+		trigger = {
+
+		}
+		required_missions = {
+			NYDD_LOM_italy_unite
+		}
+		provinces_to_highlight = {
+
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+
+		}
+	}
+	NYDD_LOM_god_balance = {
+		icon = unite_the_realm
+		position = 4
+		trigger = {
+
+		}
+		required_missions = {
+			NYDD_LOM_papal
+		}
+		provinces_to_highlight = {
+
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+
+		}
+	}
+	NYDD_LOM_britain = {
+		icon = unite_the_realm
+		position = 6
+		trigger = {
+
+		}
+		required_missions = {
+			NYDD_LOM_alps
+		}
+		provinces_to_highlight = {
+
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+
+		}
+	}
+	NYDD_LOM_western_roma = {
+		icon = unite_the_realm
+		position = 7
+		trigger = {
+
+		}
+		required_missions = {
+			NYDD_LOM_france
+			NYDD_LOM_britain
+			NYDD_LOM_iberia
+		}
+		provinces_to_highlight = {
+
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+
+		}
+	}
+}
+NYDD_LOM_mission_common_3 = {
+	slot = 3
+	generic = no
+	potential = {
+		OR = {
+			tag = LOM
+			tag = MLO
+			tag = LAN
+		}
+		has_country_flag = DD_LOM_common_mission_flag_1
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_LOM_sicily = {
+		icon = unite_the_realm
+		position = 3
+		trigger = {
+
+		}
+		required_missions = {
+			NYDD_LOM_italy_unite
+		}
+		provinces_to_highlight = {
+
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+
+		}
+	}
+	NYDD_LOM_alps = {
+		icon = unite_the_realm
+		position = 5
+		trigger = {
+			if = {
+				limit = {
+					tag = LOM
+				}
+				mission_completed = NYDD_LOM_italy_freedom
+			}
+		}
+		required_missions = {
+			NYDD_LOM_viva_italy
+		}
+		provinces_to_highlight = {
+
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+
+		}
+	}
+	NYDD_LOM_iberia = {
+		icon = unite_the_realm
+		position = 6
+		trigger = {
+
+		}
+		required_missions = {
+			NYDD_LOM_alps
+		}
+		provinces_to_highlight = {
+
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+
+		}
+	}
+	NYDD_LOM_immortal = {
+		icon = unite_the_realm
+		position = 8
+		trigger = {
+
+		}
+		required_missions = {
+			NYDD_LOM_western_roma
+			NYDD_LOM_neareast
+			NYDD_LOM_save_the_light
+		}
+		provinces_to_highlight = {
+
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+
+		}
+	}
+}
+NYDD_LOM_mission_common_4 = {
+	slot = 4
+	generic = no
+	potential = {
+		OR = {
+			tag = LOM
+			tag = MLO
+			tag = LAN
+		}
+		has_country_flag = DD_LOM_common_mission_flag_1
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_LOM_italy_unite = {
+		icon = unite_the_realm
+		position = 2
+		trigger = {
+
+		}
+		required_missions = {
+			NYDD_LOM_army
+		}
+		provinces_to_highlight = {
+
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+
+		}
+	}
+	NYDD_LOM_old_friend = {
+		icon = unite_the_realm
+		position = 3
+		trigger = {
+
+		}
+		required_missions = {
+			NYDD_LOM_italy_unite
+		}
+		provinces_to_highlight = {
+
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+
+		}
+	}
+	NYDD_LOM_viva_italy = {
+		icon = unite_the_realm
+		position = 4
+		trigger = {
+
+		}
+		required_missions = {
+			NYDD_LOM_sicily
+			NYDD_LOM_old_friend
+			NYDD_LOM_doge
+		}
+		provinces_to_highlight = {
+
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+
+		}
+	}
+	NYDD_LOM_old_shore = {
+		icon = unite_the_realm
+		position = 5
+		trigger = {
+
+		}
+		required_missions = {
+			NYDD_LOM_viva_italy
+		}
+		provinces_to_highlight = {
+
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+
+		}
+	}
+	NYDD_LOM_glory_march = {
+		icon = unite_the_realm
+		position = 6
+		trigger = {
+
+		}
+		required_missions = {
+			NYDD_LOM_old_shore
+		}
+		provinces_to_highlight = {
+
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+
+		}
+	}
+	NYDD_LOM_neareast = {
+		icon = unite_the_realm
+		position = 7
+		trigger = {
+
+		}
+		required_missions = {
+			NYDD_LOM_glory_march
+		}
+		provinces_to_highlight = {
+
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+
+		}
+	}
+
+}
+NYDD_LOM_mission_common_5 = {
+	slot = 5
+	generic = no
+	potential = {
+		OR = {
+			tag = LOM
+			tag = MLO
+			tag = LAN
+		}
+		has_country_flag = DD_LOM_common_mission_flag_1
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_LOM_army = {
+		icon = unite_the_realm
+		position = 1
+		trigger = {
+
+		}
+		required_missions = {
+		}
+		provinces_to_highlight = {
+
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+
+		}
+	}
+	NYDD_LOM_doge = {
+		icon = unite_the_realm
+		position = 3
+		trigger = {
+
+		}
+		required_missions = {
+			NYDD_LOM_italy_unite
+		}
+		provinces_to_highlight = {
+
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+
+		}
+	}
+	NYDD_LOM_africa_ambition = {
+		icon = unite_the_realm
+		position = 5
+		trigger = {
+
+		}
+		required_missions = {
+			NYDD_LOM_viva_italy
+		}
+		provinces_to_highlight = {
+
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+
+		}
+	}
+	NYDD_LOM_burn_the_sand = {
+		icon = unite_the_realm
+		position = 6
+		trigger = {
+
+		}
+		required_missions = {
+			NYDD_LOM_africa_ambition
+		}
+		provinces_to_highlight = {
+
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+
+		}
+	}
+	NYDD_LOM_save_the_light = {
+		icon = unite_the_realm
+		position = 7
+		trigger = {
+
+		}
+		required_missions = {
+			NYDD_LOM_burn_the_sand
+		}
+		provinces_to_highlight = {
+
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+
+		}
+	}
+}
+
+#隐藏任务

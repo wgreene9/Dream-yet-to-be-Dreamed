@@ -1,0 +1,122 @@
+#解体
+DD_NSE_crash = {
+	potential = {
+		NOT = {
+			has_country_flag = DD_NSE_had_disater
+		}
+		tag = NSE
+	}
+
+	can_start = {
+		always = yes
+	}
+
+	can_stop = {
+		always = no
+	}
+
+	progress = {
+		modifier = {
+			factor = 25
+			always = yes
+		}
+	}
+
+	can_end = {
+		NOT = {
+			num_of_rebel_armies = 1
+		}
+		NOT = {
+			num_of_rebel_controlled_provinces = 1
+		}
+		stability = 1
+	}
+
+	modifier = {
+		stability_cost_modifier = 0.25
+		global_unrest = 10
+	}
+	on_monthly = {
+		events = {
+			DD_NSE.5
+		}
+	}
+
+	on_start = DD_NSE.1
+
+}
+
+DD_NSE_vinland = {
+	potential = {
+		NOT = {
+			has_country_flag = DD_NSE_10a
+		}
+		tag = NSE
+	}
+
+	can_start = {
+		always = yes
+	}
+
+	can_stop = {
+		always = no
+	}
+
+	progress = {
+		modifier = {
+			factor = 100
+			always = yes
+		}
+	}
+
+	can_end = {
+		OR = {
+			is_bankrupt = yes
+			if = {
+				limit = {
+					ai = yes
+				}
+				is_year = 1450
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = DD_NSE_vinland_ttt
+					has_country_flag = DD_NSE_give_up_vinland
+				}
+			}
+			NOT = {
+				num_of_cities = 20
+			}
+			NOT = {
+				any_subject_country = {
+					OR = {
+						tag = VL1
+						tag = VL2
+						tag = VL3
+					}
+				}
+			}
+			AND = {
+				NOT = {
+					owns_or_non_sovereign_subject_of = 370
+				}
+				NOT = {
+					owns_or_non_sovereign_subject_of = 371
+				}
+			}
+		}
+	}
+
+	modifier = {
+		global_tax_income = -60
+		global_ship_recruit_speed = 0.1
+		global_ship_cost = 0.1
+		colonists = -2
+	}
+	on_monthly = {
+
+	}
+
+	on_start = DD_NSE.10
+	on_end = DD_NSE.11
+}

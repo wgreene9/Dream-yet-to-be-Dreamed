@@ -1,0 +1,130 @@
+country_decisions = {
+
+	DD_NSE_give_up_vinland = {
+		major = yes
+		potential = {
+			tag = NSE
+			ai = no
+			has_disaster = DD_NSE_vinland
+			NOT = {
+				has_country_flag = DD_NSE_give_up_vinland
+			}
+		}
+		allow = {
+			hidden_trigger = {
+				tag = NSE
+			}
+			is_at_war = no
+		}
+		effect = {
+			set_country_flag = DD_NSE_give_up_vinland
+			custom_tooltip = DD_NSE_give_up_vinland_tt
+			add_stability = -1
+
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	DD_NW3_to_MOR = {
+		major = yes
+		potential = {
+			tag = NW3
+			is_subject = no
+			has_country_flag = allow_DD_NW3_to_MOR
+			NOT = {
+				has_country_flag = DD_NW3_to_MOR
+			}
+		}
+		allow = {
+			hidden_trigger = {
+				tag = NW3
+			}
+			is_at_war = no
+			num_of_cities = 10
+		}
+		effect = {
+			set_country_flag = DD_NW3_to_MOR
+			remove_country_modifier = DD_new_world_country_modifier
+			remove_country_modifier = DD_colony_invation_modifier
+			random_country = {
+				limit = {
+					has_country_flag = DD_NW3_become_colony_flag
+				}
+				create_subject = {
+					subject_type = self_governing_colony
+					subject = ROOT
+				}
+			}
+			change_government = republic
+			add_government_reform = self_governing_colony_government
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	DD_NW_back_to_overlord = {
+		major = yes
+		potential = {
+			OR = {
+				tag = NW4
+				tag = NW5
+			}
+			is_subject_of = SPA
+			NOT = {
+				has_country_flag = DD_NW_back_to_overlord
+			}
+		}
+		allow = {
+			hidden_trigger = {
+				OR = {
+					tag = NW4
+					tag = NW5
+				}
+			}
+			is_at_war = no
+			num_of_cities = 10
+		}
+		effect = {
+			set_country_flag = DD_NW_back_to_overlord
+			remove_country_modifier = DD_new_world_country_modifier
+			remove_country_modifier = DD_colony_invation_modifier
+			if = {
+				limit = {
+					tag = NW4
+				}
+				override_country_name = COLONIAL_MEXICO_New_Spain
+				SPA = {
+					create_subject = {
+						subject_type = crown_colony
+						subject = ROOT
+					}
+				}
+			}
+			if = {
+				limit = {
+					tag = NW5
+				}
+				override_country_name = NW5_PERU
+				SPA = {
+					create_subject = {
+						subject_type = crown_colony
+						subject = ROOT
+					}
+				}
+			}
+			change_government = republic
+			add_government_reform = crown_colony_government
+			if = {
+				limit = {
+					ruler_has_personality = conqueror_personality
+				}
+				remove_ruler_personality = conqueror_personality
+				add_ruler_personality = legendary_conqueror_personality
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}

@@ -1,0 +1,522 @@
+DD_ARA_farmer_disaster = {
+	potential = {
+		NOT = {
+			has_country_flag = DD_ARA_farmer_disaster_over_flag
+		}
+		tag = ARA
+	}
+	can_start = {
+		NOT = {
+			has_country_flag = DD_ARA_farmer_disaster_over_flag
+		}
+		OR = {
+			mission_completed = DD_ARA_3_6
+			is_year = 1465
+		}
+	}
+	can_stop = {
+        OR = {
+			has_country_flag = DD_ARA_farmer_disaster_over_flag
+			AND = {
+				custom_trigger_tooltip = {
+					tooltip = DD_ARA_1_7_ttt
+					iberia_region = {
+						type = all
+						OR = {
+							NOT = {
+								devastation = 1
+							}
+							NOT = {
+								owned_by = ROOT
+							}
+						}
+					}
+				}
+				catalonia_area = {
+					type = all
+					owned_by = ROOT
+					num_of_times_improved_by_owner = 5
+				}
+				NOT = {
+					inflation = 2
+				}
+			}
+		}
+	}
+	progress = {
+		modifier = {
+			factor = 1
+			tax_income_percentage = 0.25
+		}
+		modifier = {
+			factor = 1
+			tax_income_percentage = 0.5
+		}
+		modifier = {
+			factor = 1
+			tax_income_percentage = 0.75
+		}
+		modifier = {
+			factor = 1
+			tax_income_percentage = 1
+		}
+		modifier = {
+			factor = 1
+			total_base_tax = 25
+		}
+		modifier = {
+			factor = 1
+			total_base_tax = 50
+		}
+		modifier = {
+			factor = 1
+			total_base_tax = 75
+		}
+		modifier = {
+			factor = 1
+			total_base_tax = 100
+		}
+		modifier = {
+			factor = 1
+			inflation = 2.5
+		}
+		modifier = {
+			factor = 1
+			inflation = 5
+		}
+		modifier = {
+			factor = 1
+			inflation = 7.5
+		}
+		modifier = {
+			factor = 1
+			inflation = 10
+		}
+		modifier = {
+			factor = 2
+			is_in_deficit = yes
+		}
+		modifier = {
+			factor = 5
+			has_country_modifier = DD_ARA.27.b_buff
+		}
+	}
+	can_end = {
+		OR = {
+			has_country_flag = DD_ARA_farmer_disaster_over_flag
+			AND = {
+				custom_trigger_tooltip = {
+					tooltip = DD_ARA_1_7_ttt
+					iberia_region = {
+						type = all
+						OR = {
+							NOT = {
+								devastation = 1
+							}
+							NOT = {
+								owned_by = ROOT
+							}
+						}
+					}
+				}
+				catalonia_area = {
+					type = all
+					owned_by = ROOT
+					num_of_times_improved_by_owner = 5
+				}
+				NOT = {
+					inflation = 2
+				}
+			}
+		}
+	}
+	modifier = {
+		global_tax_modifier = -0.2
+		production_efficiency = -0.2
+		global_autonomy = 0.05
+	}
+	on_start = DD_ARA_farmer_disaster.1
+	
+	on_end = DD_ARA_farmer_disaster.2
+	
+	on_monthly = {
+        events = {
+
+        }
+        random_events = { 
+			1700 = 0
+			100 = DD_ARA_farmer_disaster.3
+			100 = DD_ARA_farmer_disaster.4
+			100 = DD_ARA_farmer_disaster.5
+			100 = DD_ARA_farmer_disaster.6
+			#100 = DD_ARA_farmer_disaster.7
+        }
+	}
+}
+DD_ARA_knight_disaster = {
+	potential = {
+		NOT = {
+			has_country_flag = DD_ARA_knight_disaster_over_flag
+		}
+		tag = ARA
+	}
+	can_start = {
+		NOT = {
+			has_country_flag = DD_ARA_knight_disaster_over_flag
+		}
+		OR = {
+			mission_completed = DD_ARA_3_6
+			is_year = 1465
+		}
+	}
+	can_stop = {
+        OR = {
+			has_country_flag = DD_ARA_knight_disaster_over_flag
+			AND = {
+				NOT = {
+					num_of_mercenaries = 1
+				}
+				OR = {
+					army_size_percentage = 0.5
+					army_size = 30
+				}
+				army_professionalism = 0.1
+				monthly_mil = 9
+			}
+	  	}
+	}
+	progress = {
+		modifier = {
+			factor = 1
+			NOT = {
+				land_maintenance = 1
+			}
+		}
+		modifier = {
+			factor = 1
+			NOT = {
+				land_maintenance = 0.8
+			}
+		}
+		modifier = {
+			factor = 1
+			NOT = {
+				land_maintenance = 0.6
+			}
+		}
+		modifier = {
+			factor = 1
+			NOT = {
+				land_maintenance = 0.4
+			}
+		}
+		modifier = {
+			factor = 1
+			NOT = {
+				land_maintenance = 0.2
+			}
+		}
+		modifier = {
+			factor = 1
+			NOT = {
+				army_size_percentage = 1
+			}
+		}
+		modifier = {
+			factor = 1
+			NOT = {
+				army_size_percentage = 0.8
+			}
+		}
+		modifier = {
+			factor = 1
+			NOT = {
+				army_size_percentage = 0.6
+			}
+		}
+		modifier = {
+			factor = 1
+			NOT = {
+				army_size_percentage = 0.4
+			}
+		}
+		modifier = {
+			factor = 1
+			NOT = {
+				army_size_percentage = 0.2
+			}
+		}
+		modifier = {
+			factor = 1
+			NOT = {
+				army_tradition = 100
+			}
+		}
+		modifier = {
+			factor = 1
+			NOT = {
+				army_tradition = 80
+			}
+		}
+		modifier = {
+			factor = 1
+			NOT = {
+				army_tradition = 60
+			}
+		}
+		modifier = {
+			factor = 1
+			NOT = {
+				army_tradition = 40
+			}
+		}
+		modifier = {
+			factor = 1
+			NOT = {
+				army_tradition = 20
+			}
+		}
+		modifier = {
+			factor = 5
+			has_country_modifier = DD_ARA.29.a_buff
+		}
+		modifier = {
+			factor = 5
+			is_at_war = no
+		}
+	}
+	can_end = {
+		OR = {
+			has_country_flag = DD_ARA_knight_disaster_over_flag
+			AND = {
+				NOT = {
+					num_of_mercenaries = 1
+				}
+				OR = {
+					army_size_percentage = 0.5
+					army_size = 30
+				}
+				army_professionalism = 0.1
+				monthly_mil = 9
+			}
+	  	}
+	}
+	modifier = {
+		land_morale = -0.1
+		land_maintenance_modifier = 0.1
+		manpower_recovery_speed = -0.1
+	}
+	on_start = DD_ARA_knight_disaster.1
+	
+	on_end = DD_ARA_knight_disaster.2
+	
+	on_monthly = {
+        events = {
+
+        }
+        random_events = { 
+			1700 = 0
+			100 = DD_ARA_knight_disaster.3
+			100 = DD_ARA_knight_disaster.4
+			100 = DD_ARA_knight_disaster.5
+			100 = DD_ARA_knight_disaster.6
+			#100 = DD_ARA_knight_disaster.7	
+        }
+	}
+}
+DD_ARA_muslim_disaster = {
+	potential = {
+		NOT = {
+			has_country_flag = DD_ARA_muslim_disaster_over_flag
+		}
+		tag = ARA
+	}
+	can_start = {
+		religion = catholic
+		NOT = {
+			has_country_flag = DD_ARA_muslim_disaster_over_flag
+		}
+		OR = {
+			mission_completed = DD_ARA_3_6
+			is_year = 1465
+		}
+	}
+	can_stop = {
+		OR = {
+			has_country_flag = DD_ARA_muslim_disaster_over_flag
+			AND = {
+				religious_unity = 0.7
+				
+				custom_trigger_tooltip = {
+					tooltip = DD_ARA_2_7.tooltip
+					all_subject_country = {
+						OR = {
+							religion = catholic
+							NOT = {
+								capital_scope = {
+									region = iberia_region
+								}
+							}
+							NOT = {
+								liberty_desire = 10
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	progress = {
+		modifier = {
+			factor = 1
+			any_country = {
+				capital_scope = {
+					region = iberia_region
+				}
+				vassal_of = ROOT
+				NOT = { 
+					religion = catholic }
+				NOT = {
+					liberty_desire = 25
+				}
+			}
+		}
+		modifier = {
+			factor = 1
+			any_country = {
+				capital_scope = {
+					region = iberia_region
+				}
+				vassal_of = ROOT
+				NOT = { 
+					religion = catholic }
+				NOT = {
+					liberty_desire = 50
+				}
+			}
+		}
+		modifier = {
+			factor = 1
+			any_country = {
+				capital_scope = {
+					region = iberia_region
+				}
+				vassal_of = ROOT
+				NOT = { 
+					religion = catholic }
+				NOT = {
+					liberty_desire = 75
+				}
+			}
+		}
+		modifier = {
+			factor = 1
+			any_country = {
+				capital_scope = {
+					region = iberia_region
+				}
+				vassal_of = ROOT
+				NOT = { 
+					religion = catholic }
+				NOT = {
+					liberty_desire = 100
+				}
+			}
+		}
+		modifier = {
+			factor = 1
+			NOT = {
+				religious_unity = 1
+			}
+		}modifier = {
+			factor = 1
+			NOT = {
+				religious_unity = 0.90
+			}
+		}
+		modifier = {
+			factor = 1
+			NOT = {
+				religious_unity = 0.80
+			}
+		}
+		modifier = {
+			factor = 1
+			NOT = {
+				religious_unity = 0.70
+			}
+		}
+		modifier = {
+			factor = 1
+			NOT = {
+				religious_unity = 0.60
+			}
+		}
+		modifier = {
+			factor = 5
+			NOT = {
+				religious_unity = 0.50
+			}
+		}
+		modifier = {
+			factor = 5
+			any_province = {
+				is_state_core = ROOT
+				region = iberia_region
+				has_missionary = yes
+			}
+		}
+		modifier = {
+			factor = 5
+			has_country_modifier = DD_ARA.28.b_buff
+		}
+	}
+	can_end = {
+		OR = {
+			has_country_flag = DD_ARA_muslim_disaster_over_flag
+			AND = {
+				religious_unity = 0.7
+				
+				custom_trigger_tooltip = {
+					tooltip = DD_ARA_2_7.tooltip
+					all_subject_country = {
+						OR = {
+							religion = catholic
+							NOT = {
+								capital_scope = {
+									region = iberia_region
+								}
+							}
+							NOT = {
+								liberty_desire = 10
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	modifier = {
+		stability_cost_modifier = 0.5
+		tolerance_heathen = -5
+		missionary_maintenance_cost = 0.5
+	}
+	
+	on_start = DD_ARA_muslim_disaster.1
+
+	on_end = DD_ARA_muslim_disaster.2
+
+	on_monthly = {
+        events = {
+			DD_ARA_muslim_disaster.6
+        }
+        random_events = { 
+			1700 = 0
+			100 = DD_ARA_muslim_disaster.3
+			100 = DD_ARA_muslim_disaster.4
+			100 = DD_ARA_muslim_disaster.5
+			#100 = DD_ARA_muslim_disaster.6
+			#100 = DD_ARA_muslim_disaster.7   	
+        }
+	}
+}

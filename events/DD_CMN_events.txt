@@ -1,0 +1,320 @@
+namespace = DD_CMN
+
+#1 马上雷霆
+country_event = {
+	id = DD_CMN.1
+	title = DD_CMN_1_t
+	desc = DD_CMN_1_d
+	picture = HORDE_ON_HORSEBACK_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	fire_only_once = yes
+	trigger = {
+		exists = WAL
+		NOT = {
+			war_with = WAL
+		}
+	}
+
+	option = {
+		name = DD_CMN_1a
+		WAL = {
+			set_country_flag = DD_CMN_1a
+		}
+		declare_war_with_cb = {
+			casus_belli = cb_horde_vs_civ
+			who = WAL
+		}
+		custom_tooltip = " "
+		custom_tooltip = DD_CMN_1a_tt
+
+		add_country_modifier = {
+			name = DD_CMN_1a_modifier
+			duration = 3650
+		}
+		DD_add_ruler_personality = {
+			personality = reaver_personality
+		}
+		capital_scope = {
+			cavalry = ROOT
+			cavalry = ROOT
+			cavalry = ROOT
+		}
+	}
+	after = {
+		TEU = {
+			country_event = {
+				id = DD_CMN.2
+				days = 30
+			}
+		}
+	}
+}
+#2 以骑士之名
+country_event = {
+	id = DD_CMN.2
+	title = DD_CMN_2_t
+	desc = DD_CMN_2_d
+	picture = SIEGE_PRAGUE_CASTLE_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		NOT = {
+			war_with = WAL
+		}
+	}
+	fire_only_once = yes
+
+	option = {
+		name = DD_CMN_2a
+		join_all_defensive_wars_of = WAL
+		add_country_modifier = {
+			name = DD_CMN_2a_modifier
+			duration = 3650
+		}
+		capital_scope = {
+			create_units_of_type_in_province = {
+				amount = 2
+				unit_type = hussars_cavalry
+				who = ROOT
+			}
+		}
+	}
+}
+#3
+country_event = {
+	id = DD_CMN.3
+	title = DD_CMN_3_t
+	desc = DD_CMN_3_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_CMN_3a
+
+	}
+}
+#4
+country_event = {
+	id = DD_CMN.4
+	title = DD_CMN_4_t
+	desc = DD_CMN_4_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_CMN_4a
+
+	}
+}
+#5
+country_event = {
+	id = DD_CMN.5
+	title = DD_CMN_5_t
+	desc = DD_CMN_5_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CMN_5a
+
+	}
+}
+#6
+country_event = {
+	id = DD_CMN.6
+	title = DD_CMN_6_t
+	desc = DD_CMN_6_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CMN_6a
+
+	}
+}
+#7
+country_event = {
+	id = DD_CMN.7
+	title = DD_CMN_7_t
+	desc = DD_CMN_7_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CMN_7a
+
+	}
+}
+#8
+country_event = {
+	id = DD_CMN.8
+	title = DD_CMN_8_t
+	desc = DD_CMN_8_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CMN_8a
+
+	}
+}
+#9
+country_event = {
+	id = DD_CMN.9
+	title = DD_CMN_9_t
+	desc = DD_CMN_9_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CMN_9a
+
+	}
+}
+#10
+country_event = {
+	id = DD_CMN.10
+	title = DD_CMN_10_t
+	desc = DD_CMN_10_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CMN_10a
+
+	}
+}
+#11
+country_event = {
+	id = DD_CMN.11
+	title = DD_CMN_11_t
+	desc = DD_CMN_11_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CMN_11a
+
+	}
+}
+#12
+country_event = {
+	id = DD_CMN.12
+	title = DD_CMN_12_t
+	desc = DD_CMN_12_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CMN_12a
+
+	}
+}
+#13
+country_event = {
+	id = DD_CMN.13
+	title = DD_CMN_13_t
+	desc = DD_CMN_13_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CMN_13a
+
+	}
+}
+#14
+country_event = {
+	id = DD_CMN.14
+	title = DD_CMN_14_t
+	desc = DD_CMN_14_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CMN_14a
+
+	}
+}
+#15
+country_event = {
+	id = DD_CMN.15
+	title = DD_CMN_15_t
+	desc = DD_CMN_15_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CMN_15a
+
+	}
+}
+#16
+country_event = {
+	id = DD_CMN.16
+	title = DD_CMN_16_t
+	desc = DD_CMN_16_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CMN_16a
+
+	}
+}
+#17
+country_event = {
+	id = DD_CMN.17
+	title = DD_CMN_17_t
+	desc = DD_CMN_17_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CMN_17a
+
+	}
+}
+#18
+country_event = {
+	id = DD_CMN.18
+	title = DD_CMN_18_t
+	desc = DD_CMN_18_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CMN_18a
+
+	}
+}
+#19
+country_event = {
+	id = DD_CMN.19
+	title = DD_CMN_19_t
+	desc = DD_CMN_19_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CMN_19a
+
+	}
+}
+#20
+country_event = {
+	id = DD_CMN.20
+	title = DD_CMN_20_t
+	desc = DD_CMN_20_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CMN_20a
+
+	}
+}
