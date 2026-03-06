@@ -204,6 +204,7 @@ default = {
 	modifier_subject = clear # Use this to clear after copy_from.
 
 	#subject
+
 	modifier_subject = { # Otherwise, this only adds modifiers, and doesn't remove previously added.
 		trigger = {
 			hidden_trigger = {
@@ -275,7 +276,10 @@ default = {
 	}
 	modifier_overlord = {
 		trigger = {
-			tag = NED
+			OR = {
+				tag = NED
+				was_tag = NED
+			}
 			overlord = {
 				mission_completed = NYDD_FRA_netherland_develop
 			}
@@ -462,6 +466,258 @@ default = {
 			}
 		}
 	}
+
+	modifier_subject = {
+		modifier = NYDD_LAN_paper_house_modifier1
+		trigger = {
+			government = republic
+			overlord = {
+				mission_completed = NYDD_LAN_paper_house
+				has_government_power = {
+					mechanic_type = DD_LAN_fake_republic_mechanic
+					power_type = DD_LAN_fake_republic_power
+					value = 20
+				}
+				NOT = {
+					has_government_power = {
+						mechanic_type = DD_LAN_fake_republic_mechanic
+						power_type = DD_LAN_fake_republic_power
+						value = 40
+					}
+				}
+			}
+		}
+	}
+	modifier_subject = {
+		modifier = NYDD_LAN_paper_house_modifier2
+		trigger = {
+			government = republic
+			overlord = {
+				mission_completed = NYDD_LAN_paper_house
+				has_government_power = {
+					mechanic_type = DD_LAN_fake_republic_mechanic
+					power_type = DD_LAN_fake_republic_power
+					value = 40
+				}
+				NOT = {
+					has_government_power = {
+						mechanic_type = DD_LAN_fake_republic_mechanic
+						power_type = DD_LAN_fake_republic_power
+						value = 60
+					}
+				}
+			}
+		}
+	}
+	modifier_subject = {
+		modifier = NYDD_LAN_paper_house_modifier3
+		trigger = {
+			government = republic
+			overlord = {
+				mission_completed = NYDD_LAN_paper_house
+				has_government_power = {
+					mechanic_type = DD_LAN_fake_republic_mechanic
+					power_type = DD_LAN_fake_republic_power
+					value = 60
+				}
+				NOT = {
+					has_government_power = {
+						mechanic_type = DD_LAN_fake_republic_mechanic
+						power_type = DD_LAN_fake_republic_power
+						value = 80
+					}
+				}
+			}
+		}
+	}
+	modifier_subject = {
+		modifier = NYDD_LAN_paper_house_modifier4
+		trigger = {
+			government = republic
+			overlord = {
+				mission_completed = NYDD_LAN_paper_house
+				has_government_power = {
+					mechanic_type = DD_LAN_fake_republic_mechanic
+					power_type = DD_LAN_fake_republic_power
+					value = 80
+				}
+				NOT = {
+					has_government_power = {
+						mechanic_type = DD_LAN_fake_republic_mechanic
+						power_type = DD_LAN_fake_republic_power
+						value = 100
+					}
+				}
+			}
+		}
+	}
+	modifier_subject = {
+		modifier = NYDD_LAN_paper_house_modifier5
+		trigger = {
+			government = republic
+			overlord = {
+				mission_completed = NYDD_LAN_paper_house
+				has_government_power = {
+					mechanic_type = DD_LAN_fake_republic_mechanic
+					power_type = DD_LAN_fake_republic_power
+					value = 100
+				}
+			}
+		}
+	}
+	modifier_subject = {
+		modifier = DD_LOM_43a_LAN_modifier
+		trigger = {
+			government = republic
+			capital_scope = {
+				region = france_region
+			}
+			overlord = {
+				has_country_flag = DD_LOM_43a_LAN
+			}
+		}
+	}
+	modifier_subject = {
+		modifier = DD_LOM_44a_LAN_modifier
+		trigger = {
+			government = republic
+			capital_scope = {
+				region = british_isles_region
+			}
+			overlord = {
+				has_country_flag = DD_LOM_44a_LAN
+			}
+		}
+	}
+
+	modifier_subject = {
+		modifier = DD_LOM_45a_LAN_modifier
+		trigger = {
+			government = republic
+			capital_scope = {
+				region = iberia_region
+			}
+			overlord = {
+				has_country_flag = DD_LOM_45a_LAN
+			}
+		}
+	}
+
+	modifier_subject = {
+		modifier = DD_LOM_46a_LAN_modifier
+		trigger = {
+			government = republic
+			capital_scope = {
+				region = balkan_region
+			}
+			overlord = {
+				has_country_flag = DD_LOM_46a_LAN
+			}
+		}
+	}
+
+	modifier_subject = {
+		modifier = DD_LOM_47a_LAN_modifier
+		trigger = {
+			government = republic
+			capital_scope = {
+				region = anatolia_region
+			}
+			overlord = {
+				has_country_flag = DD_LOM_47a_LAN
+			}
+		}
+	}
+
+	modifier_subject = {
+		modifier = DD_LOM_48a_LAN_modifier
+		trigger = {
+			government = republic
+			capital_scope = {
+				region = maghreb_region
+			}
+			overlord = {
+				has_country_flag = DD_LOM_48a_LAN
+			}
+		}
+	}
+
+	modifier_subject = {
+		modifier = DD_LOM_49a_LAN_modifier
+		trigger = {
+			government = republic
+			capital_scope = {
+				region = egypt_region
+			}
+			overlord = {
+				has_country_flag = DD_LOM_49a_LAN
+			}
+		}
+	}
+
+	modifier_subject = {
+		modifier = DD_LOM_43a_LAN_modifier
+		trigger = {
+			government = republic
+			capital_scope = {
+				region = france_region
+			}
+			overlord = {
+				has_country_flag = DD_LOM_43a_LAN
+			}
+		}
+	}
+
+	modifier_subject = {
+		modifier = DD_LOM_43a_LAN_modifier
+		trigger = {
+			government = republic
+			capital_scope = {
+				region = france_region
+			}
+			overlord = {
+				has_country_flag = DD_LOM_43a_LAN
+			}
+		}
+	}
+	modifier_subject = {
+		modifier = DD_LOM_43a_LAN_modifier
+		trigger = {
+			government = republic
+			capital_scope = {
+				region = france_region
+			}
+			overlord = {
+				has_country_flag = DD_LOM_43a_LAN
+			}
+		}
+	}
+
+	modifier_subject = {
+		modifier = DD_LOM_43a_LAN_modifier
+		trigger = {
+			government = republic
+			capital_scope = {
+				region = france_region
+			}
+			overlord = {
+				has_country_flag = DD_LOM_43a_LAN
+			}
+		}
+	}
+	modifier_subject = {
+		modifier = DD_LOM_43a_LAN_modifier
+		trigger = {
+			government = republic
+			capital_scope = {
+				region = france_region
+			}
+			overlord = {
+				has_country_flag = DD_LOM_43a_LAN
+			}
+		}
+	}
+
 
 
 	overlord_opinion_modifier = null # If not "null" it will look for a modifier with that name in 00_opinion_modifiers.txt and other files in that directory.

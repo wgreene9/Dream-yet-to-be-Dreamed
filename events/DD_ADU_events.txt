@@ -1343,7 +1343,7 @@ country_event = {
 				set_country_flag = DD_ADU_22a_2_flag
 				iberia_region = {
 					limit = {
-						owned_by = ROOT
+						country_or_non_sovereign_subject_holds = ROOT
 						religion = ROOT
 					}
 					change_culture = muzhalaipu
@@ -1358,7 +1358,7 @@ country_event = {
 				hidden_effect = {
 					iberia_region = {
 						limit = {
-							owned_by = ROOT
+							country_or_non_sovereign_subject_holds = ROOT
 							religion = ROOT
 						}
 						change_culture = adalusi
@@ -1376,7 +1376,7 @@ country_event = {
 			hidden_effect = {
 				iberia_region = {
 					limit = {
-						owned_by = ROOT
+						country_or_non_sovereign_subject_holds = ROOT
 						religion = ROOT
 					}
 					DD_andulusi_culture_change_effect = yes
@@ -2949,17 +2949,27 @@ country_event = {
 	}
 }
 
-#_60
-country_event = {
+#_60 征服省份5年后，洗文化
+province_event = {
 	id = DD_ADU.60
 	title = DD_ADU_60_t
 	desc = DD_ADU_60_d
 	picture = BATTLE_eventPicture
-
+	hidden = yes
 	is_triggered_only = yes
+	trigger = {
+		owner = {
+			culture_group = adulusian_cg
+			has_country_flag = DD_ADU_22a_4_flag
+		}
+		NOT = {
+			culture_group = adulusian_cg
+		}
+		religion_group = muslim
+	}
 	option = {
 		name = DD_ADU_60a
-
+		DD_andulusi_culture_change_effect = yes
 	}
 }
 #_61

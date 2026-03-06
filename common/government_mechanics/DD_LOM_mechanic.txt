@@ -1,0 +1,2593 @@
+DD_LOM_faction_mechanic = {
+    alert_icon_gfx = GFX_alerticons_government_mechanics
+    alert_icon_index = 13
+
+    interactions = {
+		DD_LOM_faction_interaction_1 = {
+			icon = GFX_council_of_ten_adm_interaction_button
+			cooldown_years = 0
+			trigger = {
+				NOT = {
+					has_country_modifier = DD_LOM_faction_interaction_1_modifier
+				}
+			}
+			effect = {
+				custom_tooltip = DD_LOM_faction_interaction_1_tt
+				adm_power_cost = 50
+				add_country_modifier = {
+					name = DD_LOM_faction_interaction_1_modifier
+					duration = 3650
+				}
+				add_disaster_progress = {
+					value = -10
+					disaster = DD_LOM_holy_pai_angry_disater
+				}
+				custom_tooltip = " "
+				custom_tooltip = DD_LOM_faction_interaction_1_tt2
+				if = {
+					limit = {
+						has_ruler_modifier = DD_LOM_gov_holy_modifier
+					}
+					custom_tooltip = DD_LOM_has_holy_pai_ruler_tt
+					add_papal_influence = 10
+					NYDD_add_church_power_or_power = {
+						amount = 50
+					}
+					NYDD_add_fervor_or_power = {
+						amount = 25
+					}
+					add_disaster_progress = {
+						value = 5
+						disaster = DD_LOM_republic_pai_angry_disater
+					}
+					add_disaster_progress = {
+						value = 5
+						disaster = DD_LOM_empire_pai_angry_disater
+					}
+				}
+				hidden_effect = {
+					change_variable = {
+						lom_holy_pai_favor = 1
+					}
+					if = {
+						limit = {
+							check_variable = {
+								lom_holy_pai_favor = 5
+							}
+						}
+						change_variable = {
+							lom_holy_pai_favor = -5
+						}
+						change_variable = {
+							lom_holy_pai_favor_total = 1
+						}
+					}
+				}
+			}
+		}
+		DD_LOM_faction_interaction_2 = {
+			icon = GFX_council_of_ten_dip_interaction_button
+			cooldown_years = 0
+			trigger = {
+				NOT = {
+					has_country_modifier = DD_LOM_faction_interaction_2_modifier
+				}
+			}
+			effect = {
+				custom_tooltip = DD_LOM_faction_interaction_2_tt
+				dip_power_cost = 50
+				add_country_modifier = {
+					name = DD_LOM_faction_interaction_2_modifier
+					duration = 3650
+				}
+				add_disaster_progress = {
+					value = -10
+					disaster = DD_LOM_republic_pai_angry_disater
+				}
+				custom_tooltip = " "
+				custom_tooltip = DD_LOM_faction_interaction_2_tt2
+				if = {
+					limit = {
+						has_ruler_modifier = DD_LOM_gov_republic_modifier
+					}
+					custom_tooltip = DD_LOM_has_republic_pai_ruler_tt
+					add_republican_tradition = 10
+					add_disaster_progress = {
+						value = 5
+						disaster = DD_LOM_holy_pai_angry_disater
+					}
+					add_disaster_progress = {
+						value = 5
+						disaster = DD_LOM_empire_pai_angry_disater
+					}
+				}
+				hidden_effect = {
+					change_variable = {
+						lom_republic_pai_favor = 1
+					}
+					if = {
+						limit = {
+							check_variable = {
+								lom_republic_pai_favor = 5
+							}
+						}
+						change_variable = {
+							lom_republic_pai_favor = -5
+						}
+						change_variable = {
+							lom_republic_pai_favor_total = 1
+						}
+					}
+				}
+			}
+		}
+		DD_LOM_faction_interaction_3 = {
+			icon = GFX_council_of_ten_mil_interaction_button
+			cooldown_years = 0
+			trigger = {
+				NOT = {
+					has_country_modifier = DD_LOM_faction_interaction_3_modifier
+				}
+			}
+			effect = {
+				custom_tooltip = DD_LOM_faction_interaction_3_tt
+				dip_power_cost = 50
+				add_country_modifier = {
+					name = DD_LOM_faction_interaction_3_modifier
+					duration = 3650
+				}
+				add_disaster_progress = {
+					value = -10
+					disaster = DD_LOM_empire_pai_angry_disater
+				}
+				custom_tooltip = " "
+				custom_tooltip = DD_LOM_faction_interaction_3_tt2
+				if = {
+					limit = {
+						has_ruler_modifier = DD_LOM_gov_empire_modifier
+					}
+					custom_tooltip = DD_LOM_has_empire_pai_ruler_tt
+					DD_create_general_20 = yes
+					add_disaster_progress = {
+						value = 5
+						disaster = DD_LOM_holy_pai_angry_disater
+					}
+					add_disaster_progress = {
+						value = 5
+						disaster = DD_LOM_republic_pai_angry_disater
+					}
+				}
+				hidden_effect = {
+					change_variable = {
+						lom_empire_pai_favor = 1
+					}
+					if = {
+						limit = {
+							check_variable = {
+								lom_empire_pai_favor = 5
+							}
+						}
+						change_variable = {
+							lom_empire_pai_favor = -5
+						}
+						change_variable = {
+							lom_empire_pai_favor_total = 1
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+DD_LAN_fake_republic_mechanic = {
+    alert_icon_gfx = GFX_alerticons_government_mechanics
+    alert_icon_index = 13
+
+	powers = {
+		DD_LAN_fake_republic_power = {
+			gui = DD_LAN_fake_republic_gui
+			#show_before_interactions = yes
+			max = 100
+			base_monthly_growth = 0
+			reset_on_new_ruler = yes
+			scaled_modifier = {
+				modifier = {
+					vassal_income = 0.25
+					vassal_manpower_bonus = 0.25
+					vassal_naval_forcelimit_bonus = 0.25
+					vassal_forcelimit_bonus = 0.25
+					vassal_sailors_bonus = 0.25
+				}
+				start_value = 0
+				end_value = 100
+			}
+
+			range_modifier = {
+				trigger = {
+					NOT = {
+						has_government_power = {
+							mechanic_type = DD_LAN_fake_republic_mechanic
+							power_type = DD_LAN_fake_republic_power
+							value = 0.1
+						}
+					}
+				}
+				modifier = {
+					legitimacy = -2
+					republican_tradition = -1
+					global_unrest = 2
+				}
+				start_value = 0
+				end_value = 0
+			}
+			range_modifier = {
+				trigger = {
+					has_estate = estate_church
+					NOT = {
+						estate_loyalty = {
+							estate = estate_church
+							loyalty = 30
+						}
+					}
+				}
+				modifier = {
+					monthly_DD_LAN_fake_republic_power = -0.1
+				}
+			}
+			range_modifier = {
+				trigger = {
+					has_estate = estate_burghers
+					NOT = {
+						estate_loyalty = {
+							estate = estate_burghers
+							loyalty = 30
+						}
+					}
+				}
+				modifier = {
+					monthly_DD_LAN_fake_republic_power = -0.1
+				}
+			}
+			range_modifier = {
+				trigger = {
+					has_estate = estate_nobles
+					NOT = {
+						estate_loyalty = {
+							estate = estate_nobles
+							loyalty = 30
+						}
+					}
+				}
+				modifier = {
+					monthly_DD_LAN_fake_republic_power = -0.1
+				}
+			}
+			range_modifier = {
+				trigger = {
+					calc_true_if = {
+						amount = 1
+						all_subject_country = {
+							government = republic
+						}
+					}
+				}
+				modifier = {
+					monthly_DD_LAN_fake_republic_power = 0.05
+				}
+			}
+			range_modifier = {
+				trigger = {
+					calc_true_if = {
+						amount = 2
+						all_subject_country = {
+							government = republic
+						}
+					}
+				}
+				modifier = {
+					monthly_DD_LAN_fake_republic_power = 0.05
+				}
+			}
+			range_modifier = {
+				trigger = {
+					calc_true_if = {
+						amount = 3
+						all_subject_country = {
+							government = republic
+						}
+					}
+				}
+				modifier = {
+					monthly_DD_LAN_fake_republic_power = 0.05
+				}
+			}
+			range_modifier = {
+				trigger = {
+					calc_true_if = {
+						amount = 4
+						all_subject_country = {
+							government = republic
+						}
+					}
+				}
+				modifier = {
+					monthly_DD_LAN_fake_republic_power = 0.05
+				}
+			}
+			range_modifier = {
+				trigger = {
+					calc_true_if = {
+						amount = 5
+						all_subject_country = {
+							government = republic
+						}
+					}
+				}
+				modifier = {
+					monthly_DD_LAN_fake_republic_power = 0.05
+				}
+			}
+			range_modifier = {
+				trigger = {
+					calc_true_if = {
+						amount = 6
+						all_subject_country = {
+							government = republic
+						}
+					}
+				}
+				modifier = {
+					monthly_DD_LAN_fake_republic_power = 0.05
+				}
+			}
+			range_modifier = {
+				trigger = {
+					calc_true_if = {
+						amount = 7
+						all_subject_country = {
+							government = republic
+						}
+					}
+				}
+				modifier = {
+					monthly_DD_LAN_fake_republic_power = 0.05
+				}
+			}
+			range_modifier = {
+				trigger = {
+					calc_true_if = {
+						amount = 8
+						all_subject_country = {
+							government = republic
+						}
+					}
+				}
+				modifier = {
+					monthly_DD_LAN_fake_republic_power = 0.05
+				}
+			}
+			range_modifier = {
+				trigger = {
+					calc_true_if = {
+						amount = 9
+						all_subject_country = {
+							government = republic
+						}
+					}
+				}
+				modifier = {
+					monthly_DD_LAN_fake_republic_power = 0.05
+				}
+			}
+			range_modifier = {
+				trigger = {
+					calc_true_if = {
+						amount = 10
+						all_subject_country = {
+							government = republic
+						}
+					}
+				}
+				modifier = {
+					monthly_DD_LAN_fake_republic_power = 0.05
+				}
+			}
+			range_modifier = {
+				trigger = {
+					mission_completed = NYDD_LAN_paper_house
+					calc_true_if = {
+						amount = 1
+						all_subject_country = {
+							government = republic
+						}
+					}
+				}
+				modifier = {
+					monthly_DD_LAN_fake_republic_power = 0.05
+				}
+			}
+			range_modifier = {
+				trigger = {
+					mission_completed = NYDD_LAN_paper_house
+					calc_true_if = {
+						amount = 2
+						all_subject_country = {
+							government = republic
+						}
+					}
+				}
+				modifier = {
+					monthly_DD_LAN_fake_republic_power = 0.05
+				}
+			}
+			range_modifier = {
+				trigger = {
+					mission_completed = NYDD_LAN_paper_house
+					calc_true_if = {
+						amount = 3
+						all_subject_country = {
+							government = republic
+						}
+					}
+				}
+				modifier = {
+					monthly_DD_LAN_fake_republic_power = 0.05
+				}
+			}
+			range_modifier = {
+				trigger = {
+					mission_completed = NYDD_LAN_paper_house
+					calc_true_if = {
+						amount = 4
+						all_subject_country = {
+							government = republic
+						}
+					}
+				}
+				modifier = {
+					monthly_DD_LAN_fake_republic_power = 0.05
+				}
+			}
+			range_modifier = {
+				trigger = {
+					mission_completed = NYDD_LAN_paper_house
+					calc_true_if = {
+						amount = 5
+						all_subject_country = {
+							government = republic
+						}
+					}
+				}
+				modifier = {
+					monthly_DD_LAN_fake_republic_power = 0.05
+				}
+			}
+			range_modifier = {
+				trigger = {
+					mission_completed = NYDD_LAN_paper_house
+					calc_true_if = {
+						amount = 6
+						all_subject_country = {
+							government = republic
+						}
+					}
+				}
+				modifier = {
+					monthly_DD_LAN_fake_republic_power = 0.05
+				}
+			}
+			range_modifier = {
+				trigger = {
+					mission_completed = NYDD_LAN_paper_house
+					calc_true_if = {
+						amount = 7
+						all_subject_country = {
+							government = republic
+						}
+					}
+				}
+				modifier = {
+					monthly_DD_LAN_fake_republic_power = 0.05
+				}
+			}
+			range_modifier = {
+				trigger = {
+					mission_completed = NYDD_LAN_paper_house
+					calc_true_if = {
+						amount = 8
+						all_subject_country = {
+							government = republic
+						}
+					}
+				}
+				modifier = {
+					monthly_DD_LAN_fake_republic_power = 0.05
+				}
+			}
+			range_modifier = {
+				trigger = {
+					mission_completed = NYDD_LAN_paper_house
+					calc_true_if = {
+						amount = 9
+						all_subject_country = {
+							government = republic
+						}
+					}
+				}
+				modifier = {
+					monthly_DD_LAN_fake_republic_power = 0.05
+				}
+			}
+			range_modifier = {
+				trigger = {
+					mission_completed = NYDD_LAN_paper_house
+					calc_true_if = {
+						amount = 10
+						all_subject_country = {
+							government = republic
+						}
+					}
+				}
+				modifier = {
+					monthly_DD_LAN_fake_republic_power = 0.05
+				}
+			}
+
+			range_modifier = {
+				trigger = {
+					government = monarchy
+				}
+				modifier = {
+					monthly_DD_LAN_fake_republic_power = -0.1
+				}
+			}
+			#法兰西，陆军士气5%
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_43a_LAN
+					calc_true_if = {
+						amount = 1
+						has_country_flag = DD_LOM_LAN_gov_reduce_1_subject_require_flag
+						has_country_modifier = NYDD_LAN_caeser_modifier
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = france_region
+							}
+						}
+					}
+				}
+				modifier = {
+					land_morale = 0.03
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_43a_LAN
+					calc_true_if = {
+						amount = 2
+						has_country_flag = DD_LOM_LAN_gov_reduce_1_subject_require_flag
+						has_country_modifier = NYDD_LAN_caeser_modifier
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = france_region
+							}
+						}
+					}
+				}
+				modifier = {
+					land_morale = 0.03
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_43a_LAN
+					calc_true_if = {
+						amount = 3
+						has_country_flag = DD_LOM_LAN_gov_reduce_1_subject_require_flag
+						has_country_modifier = NYDD_LAN_caeser_modifier
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = france_region
+							}
+						}
+					}
+				}
+				modifier = {
+					land_morale = 0.03
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_43a_LAN
+					calc_true_if = {
+						amount = 4
+						has_country_flag = DD_LOM_LAN_gov_reduce_1_subject_require_flag
+						has_country_modifier = NYDD_LAN_caeser_modifier
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = france_region
+							}
+						}
+					}
+				}
+				modifier = {
+					land_morale = 0.03
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_43a_LAN
+					calc_true_if = {
+						amount = 5
+						has_country_flag = DD_LOM_LAN_gov_reduce_1_subject_require_flag
+						has_country_modifier = NYDD_LAN_caeser_modifier
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = france_region
+							}
+						}
+					}
+				}
+				modifier = {
+					land_morale = 0.03
+				}
+				start_value = 0
+				end_value = 100
+			}
+			#不列颠，海军士气5%
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_44a_LAN
+					calc_true_if = {
+						amount = 1
+						has_country_flag = DD_LOM_LAN_gov_reduce_1_subject_require_flag
+						has_country_modifier = NYDD_LAN_caeser_modifier
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = british_isles_region
+							}
+						}
+					}
+				}
+				modifier = {
+					naval_morale = 0.05
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_44a_LAN
+					calc_true_if = {
+						amount = 2
+						has_country_flag = DD_LOM_LAN_gov_reduce_1_subject_require_flag
+						has_country_modifier = NYDD_LAN_caeser_modifier
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = british_isles_region
+							}
+						}
+					}
+				}
+				modifier = {
+					naval_morale = 0.05
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_44a_LAN
+					calc_true_if = {
+						amount = 3
+						has_country_flag = DD_LOM_LAN_gov_reduce_1_subject_require_flag
+						has_country_modifier = NYDD_LAN_caeser_modifier
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = british_isles_region
+							}
+						}
+					}
+				}
+				modifier = {
+					naval_morale = 0.05
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_44a_LAN
+					calc_true_if = {
+						amount = 4
+						has_country_flag = DD_LOM_LAN_gov_reduce_1_subject_require_flag
+						has_country_modifier = NYDD_LAN_caeser_modifier
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = british_isles_region
+							}
+						}
+					}
+				}
+				modifier = {
+					naval_morale = 0.05
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_44a_LAN
+					calc_true_if = {
+						amount = 5
+						has_country_flag = DD_LOM_LAN_gov_reduce_1_subject_require_flag
+						has_country_modifier = NYDD_LAN_caeser_modifier
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = british_isles_region
+							}
+						}
+					}
+				}
+				modifier = {
+					naval_morale = 0.05
+				}
+				start_value = 0
+				end_value = 100
+			}
+			#伊比利亚，1%传教力量
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_45a_LAN
+					calc_true_if = {
+						amount = 1
+						has_country_flag = DD_LOM_LAN_gov_reduce_1_subject_require_flag
+						has_country_modifier = NYDD_LAN_caeser_modifier
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = iberia_region
+							}
+						}
+					}
+				}
+				modifier = {
+					global_missionary_strength = 0.01
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_45a_LAN
+					calc_true_if = {
+						amount = 2
+						has_country_flag = DD_LOM_LAN_gov_reduce_1_subject_require_flag
+						has_country_modifier = NYDD_LAN_caeser_modifier
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = iberia_region
+							}
+						}
+					}
+				}
+				modifier = {
+					global_missionary_strength = 0.01
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_45a_LAN
+					calc_true_if = {
+						amount = 3
+						has_country_flag = DD_LOM_LAN_gov_reduce_1_subject_require_flag
+						has_country_modifier = NYDD_LAN_caeser_modifier
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = iberia_region
+							}
+						}
+					}
+				}
+				modifier = {
+					global_missionary_strength = 0.01
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_45a_LAN
+					calc_true_if = {
+						amount = 4
+						has_country_flag = DD_LOM_LAN_gov_reduce_1_subject_require_flag
+						has_country_modifier = NYDD_LAN_caeser_modifier
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = iberia_region
+							}
+						}
+					}
+				}
+				modifier = {
+					global_missionary_strength = 0.01
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_45a_LAN
+					calc_true_if = {
+						amount = 5
+						has_country_flag = DD_LOM_LAN_gov_reduce_1_subject_require_flag
+						has_country_modifier = NYDD_LAN_caeser_modifier
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = iberia_region
+							}
+						}
+					}
+				}
+				modifier = {
+					global_missionary_strength = 0.01
+				}
+				start_value = 0
+				end_value = 100
+			}
+			#巴尔干，+1正信
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_46a_LAN
+					calc_true_if = {
+						amount = 1
+						has_country_flag = DD_LOM_LAN_gov_reduce_1_subject_require_flag
+						has_country_modifier = NYDD_LAN_caeser_modifier
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = balkan_region
+							}
+						}
+					}
+				}
+				modifier = {
+					tolerance_own = 1
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_46a_LAN
+					calc_true_if = {
+						amount = 2
+						has_country_flag = DD_LOM_LAN_gov_reduce_1_subject_require_flag
+						has_country_modifier = NYDD_LAN_caeser_modifier
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = balkan_region
+							}
+						}
+					}
+				}
+				modifier = {
+					tolerance_own = 1
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_46a_LAN
+					calc_true_if = {
+						amount = 3
+						has_country_flag = DD_LOM_LAN_gov_reduce_1_subject_require_flag
+						has_country_modifier = NYDD_LAN_caeser_modifier
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = balkan_region
+							}
+						}
+					}
+				}
+				modifier = {
+					tolerance_own = 1
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_46a_LAN
+					calc_true_if = {
+						amount = 4
+						has_country_flag = DD_LOM_LAN_gov_reduce_1_subject_require_flag
+						has_country_modifier = NYDD_LAN_caeser_modifier
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = balkan_region
+							}
+						}
+					}
+				}
+				modifier = {
+					tolerance_own = 1
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_46a_LAN
+					calc_true_if = {
+						amount = 5
+						has_country_flag = DD_LOM_LAN_gov_reduce_1_subject_require_flag
+						has_country_modifier = NYDD_LAN_caeser_modifier
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = balkan_region
+							}
+						}
+					}
+				}
+				modifier = {
+					tolerance_own = 1
+				}
+				start_value = 0
+				end_value = 100
+			}
+			#安纳托利亚，+5%骑战和骑比
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_47a_LAN
+					calc_true_if = {
+						amount = 1
+						has_country_flag = DD_LOM_LAN_gov_reduce_1_subject_require_flag
+						has_country_modifier = NYDD_LAN_caeser_modifier
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = anatolia_region
+							}
+						}
+					}
+				}
+				modifier = {
+					cavalry_power = 0.05
+					cav_to_inf_ratio = 0.05
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_47a_LAN
+					calc_true_if = {
+						amount = 2
+						has_country_flag = DD_LOM_LAN_gov_reduce_1_subject_require_flag
+						has_country_modifier = NYDD_LAN_caeser_modifier
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = anatolia_region
+							}
+						}
+					}
+				}
+				modifier = {
+					cavalry_power = 0.05
+					cav_to_inf_ratio = 0.05
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_47a_LAN
+					calc_true_if = {
+						amount = 3
+						has_country_flag = DD_LOM_LAN_gov_reduce_1_subject_require_flag
+						has_country_modifier = NYDD_LAN_caeser_modifier
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = anatolia_region
+							}
+						}
+					}
+				}
+				modifier = {
+					cavalry_power = 0.05
+					cav_to_inf_ratio = 0.05
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_47a_LAN
+					calc_true_if = {
+						amount = 4
+						has_country_flag = DD_LOM_LAN_gov_reduce_1_subject_require_flag
+						has_country_modifier = NYDD_LAN_caeser_modifier
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = anatolia_region
+							}
+						}
+					}
+				}
+				modifier = {
+					cavalry_power = 0.05
+					cav_to_inf_ratio = 0.05
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_47a_LAN
+					calc_true_if = {
+						amount = 5
+						has_country_flag = DD_LOM_LAN_gov_reduce_1_subject_require_flag
+						has_country_modifier = NYDD_LAN_caeser_modifier
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = anatolia_region
+							}
+						}
+					}
+				}
+				modifier = {
+					cavalry_power = 0.05
+					cav_to_inf_ratio = 0.05
+				}
+				start_value = 0
+				end_value = 100
+			}
+			#马格里布，-5%建筑话费
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_48a_LAN
+					calc_true_if = {
+						amount = 1
+						has_country_flag = DD_LOM_LAN_gov_reduce_1_subject_require_flag
+						has_country_modifier = NYDD_LAN_caeser_modifier
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = maghreb_region
+							}
+						}
+					}
+				}
+				modifier = {
+					build_cost = -0.05
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_48a_LAN
+					calc_true_if = {
+						amount = 2
+						has_country_flag = DD_LOM_LAN_gov_reduce_1_subject_require_flag
+						has_country_modifier = NYDD_LAN_caeser_modifier
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = maghreb_region
+							}
+						}
+					}
+				}
+				modifier = {
+					build_cost = -0.05
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_48a_LAN
+					calc_true_if = {
+						amount = 3
+						has_country_flag = DD_LOM_LAN_gov_reduce_1_subject_require_flag
+						has_country_modifier = NYDD_LAN_caeser_modifier
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = maghreb_region
+							}
+						}
+					}
+				}
+				modifier = {
+					build_cost = -0.05
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_48a_LAN
+					calc_true_if = {
+						amount = 4
+						has_country_flag = DD_LOM_LAN_gov_reduce_1_subject_require_flag
+						has_country_modifier = NYDD_LAN_caeser_modifier
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = maghreb_region
+							}
+						}
+					}
+				}
+				modifier = {
+					build_cost = -0.05
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_48a_LAN
+					calc_true_if = {
+						amount = 5
+						has_country_flag = DD_LOM_LAN_gov_reduce_1_subject_require_flag
+						has_country_modifier = NYDD_LAN_caeser_modifier
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = maghreb_region
+							}
+						}
+					}
+				}
+				modifier = {
+					build_cost = -0.05
+				}
+				start_value = 0
+				end_value = 100
+			}
+			#埃及，+5%贸易效率
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_48a_LAN
+					calc_true_if = {
+						amount = 1
+						has_country_flag = DD_LOM_LAN_gov_reduce_1_subject_require_flag
+						has_country_modifier = NYDD_LAN_caeser_modifier
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = egypt_region
+							}
+						}
+					}
+				}
+				modifier = {
+					trade_efficiency = 0.05
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_48a_LAN
+					calc_true_if = {
+						amount = 2
+						has_country_flag = DD_LOM_LAN_gov_reduce_1_subject_require_flag
+						has_country_modifier = NYDD_LAN_caeser_modifier
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = egypt_region
+							}
+						}
+					}
+				}
+				modifier = {
+					trade_efficiency = 0.05
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_48a_LAN
+					calc_true_if = {
+						amount = 3
+						has_country_flag = DD_LOM_LAN_gov_reduce_1_subject_require_flag
+						has_country_modifier = NYDD_LAN_caeser_modifier
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = egypt_region
+							}
+						}
+					}
+				}
+				modifier = {
+					trade_efficiency = 0.05
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_48a_LAN
+					calc_true_if = {
+						amount = 4
+						has_country_flag = DD_LOM_LAN_gov_reduce_1_subject_require_flag
+						has_country_modifier = NYDD_LAN_caeser_modifier
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = egypt_region
+							}
+						}
+					}
+				}
+				modifier = {
+					trade_efficiency = 0.05
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_48a_LAN
+					calc_true_if = {
+						amount = 5
+						has_country_flag = DD_LOM_LAN_gov_reduce_1_subject_require_flag
+						has_country_modifier = NYDD_LAN_caeser_modifier
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = egypt_region
+							}
+						}
+					}
+				}
+				modifier = {
+					trade_efficiency = 0.05
+				}
+				start_value = 0
+				end_value = 100
+			}
+			#任务奖励2个属国+1关系
+			range_modifier = {
+				trigger = {
+					mission_completed = NYDD_LAN_fake_republic
+					calc_true_if = {
+						amount = 1
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = france_region
+							}
+						}
+					}
+				}
+				modifier = {
+					diplomatic_upkeep = 1
+				}
+			}
+			range_modifier = {
+				trigger = {
+					mission_completed = NYDD_LAN_fake_republic
+					calc_true_if = {
+						amount = 2
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = france_region
+							}
+						}
+					}
+				}
+				modifier = {
+					diplomatic_upkeep = 1
+				}
+			}
+			range_modifier = {
+				trigger = {
+					mission_completed = NYDD_LAN_fake_republic
+					calc_true_if = {
+						amount = 1
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = british_isles_region
+							}
+						}
+					}
+				}
+				modifier = {
+					diplomatic_upkeep = 1
+				}
+			}
+			range_modifier = {
+				trigger = {
+					mission_completed = NYDD_LAN_fake_republic
+					calc_true_if = {
+						amount = 2
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = british_isles_region
+							}
+						}
+					}
+				}
+				modifier = {
+					diplomatic_upkeep = 1
+				}
+			}
+			range_modifier = {
+				trigger = {
+					mission_completed = NYDD_LAN_fake_republic
+					calc_true_if = {
+						amount = 1
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = iberia_region
+							}
+						}
+					}
+				}
+				modifier = {
+					diplomatic_upkeep = 1
+				}
+			}
+			range_modifier = {
+				trigger = {
+					mission_completed = NYDD_LAN_fake_republic
+					calc_true_if = {
+						amount = 2
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = iberia_region
+							}
+						}
+					}
+				}
+				modifier = {
+					diplomatic_upkeep = 1
+				}
+			}
+			range_modifier = {
+				trigger = {
+					mission_completed = NYDD_LAN_fake_republic
+					calc_true_if = {
+						amount = 1
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = balkan_region
+							}
+						}
+					}
+				}
+				modifier = {
+					diplomatic_upkeep = 1
+				}
+			}
+			range_modifier = {
+				trigger = {
+					mission_completed = NYDD_LAN_fake_republic
+					calc_true_if = {
+						amount = 2
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = balkan_region
+							}
+						}
+					}
+				}
+				modifier = {
+					diplomatic_upkeep = 1
+				}
+			}
+			range_modifier = {
+				trigger = {
+					mission_completed = NYDD_LAN_fake_republic
+					calc_true_if = {
+						amount = 1
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = anatolia_region
+							}
+						}
+					}
+				}
+				modifier = {
+					diplomatic_upkeep = 1
+				}
+			}
+			range_modifier = {
+				trigger = {
+					mission_completed = NYDD_LAN_fake_republic
+					calc_true_if = {
+						amount = 2
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = anatolia_region
+							}
+						}
+					}
+				}
+				modifier = {
+					diplomatic_upkeep = 1
+				}
+			}
+			range_modifier = {
+				trigger = {
+					mission_completed = NYDD_LAN_fake_republic
+					calc_true_if = {
+						amount = 1
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = egypt_region
+							}
+						}
+					}
+				}
+				modifier = {
+					diplomatic_upkeep = 1
+				}
+			}
+			range_modifier = {
+				trigger = {
+					mission_completed = NYDD_LAN_fake_republic
+					calc_true_if = {
+						amount = 2
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = egypt_region
+							}
+						}
+					}
+				}
+				modifier = {
+					diplomatic_upkeep = 1
+				}
+			}
+			range_modifier = {
+				trigger = {
+					mission_completed = NYDD_LAN_fake_republic
+					calc_true_if = {
+						amount = 1
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = maghreb_region
+							}
+						}
+					}
+				}
+				modifier = {
+					diplomatic_upkeep = 1
+				}
+			}
+			range_modifier = {
+				trigger = {
+					mission_completed = NYDD_LAN_fake_republic
+					calc_true_if = {
+						amount = 2
+						all_subject_country = {
+							government = republic
+							capital_scope = {
+								region = maghreb_region
+							}
+						}
+					}
+				}
+				modifier = {
+					diplomatic_upkeep = 1
+				}
+			}
+		}
+	}
+
+}
+
+
+DD_MLO_parliament_mechanic = {
+    alert_icon_gfx = GFX_alerticons_government_mechanics
+    alert_icon_index = 13
+
+	powers = {
+		DD_MLO_parliament_power = {
+			gui = DD_MLO_parliament_power_gui
+			#show_before_interactions = yes
+			max = 5
+			min = -5
+			base_monthly_growth = 0
+			reset_on_new_ruler = no
+			scaled_modifier = {
+				trigger = {
+					NOT = {
+						has_country_modifier = DD_MLO_parliament_stop_modifier
+					}
+				}
+				modifier = {
+					governing_capacity_modifier = 1.5
+					min_autonomy = 25
+				}
+				start_value = 0
+				end_value = 5
+			}
+			reverse_scaled_modifier = {
+				trigger = {
+					NOT = {
+						has_country_modifier = DD_MLO_parliament_stop_modifier
+					}
+				}
+				modifier = {
+					governing_capacity_modifier = -0.5
+					min_autonomy_in_territories = -0.25
+					core_creation = -0.25
+				}
+				start_value = -5
+				end_value = 0
+			}
+			scaled_modifier = {
+				trigger = {
+					NOT = {
+						has_country_modifier = DD_MLO_parliament_stop_modifier
+					}
+					has_country_flag = NYDD_MLO_what_will_be_will_be_flag2
+				}
+				modifier = {
+					min_autonomy = -12.5
+				}
+				start_value = 0
+				end_value = 5
+			}
+			reverse_scaled_modifier = {
+				trigger = {
+					NOT = {
+						has_country_modifier = DD_MLO_parliament_stop_modifier
+					}
+					has_country_flag = NYDD_MLO_what_will_be_will_be_flag2
+				}
+				modifier = {
+					governing_capacity_modifier = 0.25
+				}
+				start_value = -5
+				end_value = 0
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_modifier = DD_MLO_parliament_stop_modifier
+					has_country_flag = NYDD_MLO_what_will_be_will_be_flag1
+				}
+				modifier = {
+					governing_capacity_modifier = 0.75
+				}
+				start_value = 0
+				end_value = 5
+			}
+			reverse_scaled_modifier = {
+				trigger = {
+					has_country_modifier = DD_MLO_parliament_stop_modifier
+					has_country_flag = NYDD_MLO_what_will_be_will_be_flag1
+				}
+				modifier = {
+					min_autonomy_in_territories = -0.125
+				}
+				start_value = -5
+				end_value = 0
+			}
+
+			#任务奖励
+			#法兰西，7.5%国家人力修正
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_43a_MLO
+					calc_true_if = {
+						amount = 5
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						all_owned_province = {
+							culture_group = french
+							has_seat_in_parliament = yes
+						}
+					}
+				}
+				modifier = {
+					global_manpower_modifier = 0.075
+				}
+				start_value = -5
+				end_value = 5
+			}
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_43a_MLO
+					calc_true_if = {
+						amount = 10
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						all_owned_province = {
+							culture_group = french
+							has_seat_in_parliament = yes
+						}
+					}
+				}
+				modifier = {
+					global_manpower_modifier = 0.075
+				}
+				start_value = -5
+				end_value = 5
+			}
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_43a_MLO
+					calc_true_if = {
+						amount = 15
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						all_owned_province = {
+							culture_group = french
+							has_seat_in_parliament = yes
+						}
+					}
+				}
+				modifier = {
+					global_manpower_modifier = 0.075
+				}
+				start_value = -5
+				end_value = 5
+			}
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_43a_MLO
+					calc_true_if = {
+						amount = 20
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						all_owned_province = {
+							culture_group = french
+							has_seat_in_parliament = yes
+						}
+					}
+				}
+				modifier = {
+					global_manpower_modifier = 0.075
+				}
+				start_value = -5
+				end_value = 5
+			}
+			#不列颠，2%船只耐久
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_44a_MLO
+					calc_true_if = {
+						amount = 5
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						all_owned_province = {
+							OR = {
+								culture_group = british
+								culture_group = gaelic
+							}
+							has_seat_in_parliament = yes
+						}
+					}
+				}
+				modifier = {
+					ship_durability = 0.04
+				}
+				start_value = -5
+				end_value = 5
+			}
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_44a_MLO
+					calc_true_if = {
+						amount = 10
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						all_owned_province = {
+							OR = {
+								culture_group = british
+								culture_group = gaelic
+							}
+							has_seat_in_parliament = yes
+						}
+					}
+				}
+				modifier = {
+					ship_durability = 0.04
+				}
+				start_value = -5
+				end_value = 5
+			}
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_44a_MLO
+					calc_true_if = {
+						amount = 15
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						all_owned_province = {
+							OR = {
+								culture_group = british
+								culture_group = gaelic
+							}
+							has_seat_in_parliament = yes
+						}
+					}
+				}
+				modifier = {
+					ship_durability = 0.04
+				}
+				start_value = -5
+				end_value = 5
+			}
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_44a_MLO
+					calc_true_if = {
+						amount = 20
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						all_owned_province = {
+							OR = {
+								culture_group = british
+								culture_group = gaelic
+							}
+							has_seat_in_parliament = yes
+						}
+					}
+				}
+				modifier = {
+					ship_durability = 0.04
+				}
+				start_value = -5
+				end_value = 5
+			}
+			#伊比利亚，4%陆军士气
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_45a_MLO
+					calc_true_if = {
+						amount = 5
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						all_owned_province = {
+							culture_group = iberian
+							has_seat_in_parliament = yes
+						}
+					}
+				}
+				modifier = {
+					land_morale = 0.04
+				}
+				start_value = -5
+				end_value = 5
+			}
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_45a_MLO
+					calc_true_if = {
+						amount = 10
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						all_owned_province = {
+							culture_group = iberian
+							has_seat_in_parliament = yes
+						}
+					}
+				}
+				modifier = {
+					land_morale = 0.04
+				}
+				start_value = -5
+				end_value = 5
+			}
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_45a_MLO
+					calc_true_if = {
+						amount = 15
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						all_owned_province = {
+							culture_group = iberian
+							has_seat_in_parliament = yes
+						}
+					}
+				}
+				modifier = {
+					land_morale = 0.04
+				}
+				start_value = -5
+				end_value = 5
+			}
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_45a_MLO
+					calc_true_if = {
+						amount = 20
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						all_owned_province = {
+							culture_group = iberian
+							has_seat_in_parliament = yes
+						}
+					}
+				}
+				modifier = {
+					land_morale = 0.04
+				}
+				start_value = -5
+				end_value = 5
+			}
+			#希腊，-5%顾问花费
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_46a_MLO
+					calc_true_if = {
+						amount = 5
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						all_owned_province = {
+							culture_group = byzantine
+							has_seat_in_parliament = yes
+						}
+					}
+				}
+				modifier = {
+					advisor_cost = -0.05
+				}
+				start_value = -5
+				end_value = 5
+			}
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_46a_MLO
+					calc_true_if = {
+						amount = 10
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						all_owned_province = {
+							culture_group = byzantine
+							has_seat_in_parliament = yes
+						}
+					}
+				}
+				modifier = {
+					advisor_cost = -0.05
+				}
+				start_value = -5
+				end_value = 5
+			}
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_46a_MLO
+					calc_true_if = {
+						amount = 15
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						all_owned_province = {
+							culture_group = byzantine
+							has_seat_in_parliament = yes
+						}
+					}
+				}
+				modifier = {
+					advisor_cost = -0.05
+				}
+				start_value = -5
+				end_value = 5
+			}
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_46a_MLO
+					calc_true_if = {
+						amount = 20
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						all_owned_province = {
+							culture_group = byzantine
+							has_seat_in_parliament = yes
+						}
+					}
+				}
+				modifier = {
+					advisor_cost = -0.05
+				}
+				start_value = -5
+				end_value = 5
+			}
+			#南斯拉夫，要塞防御
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_46a_MLO
+					calc_true_if = {
+						amount = 5
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						all_owned_province = {
+							culture_group = south_slavic
+							has_seat_in_parliament = yes
+						}
+					}
+				}
+				modifier = {
+					defensiveness = 0.05
+				}
+				start_value = -5
+				end_value = 5
+			}
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_46a_MLO
+					calc_true_if = {
+						amount = 10
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						all_owned_province = {
+							culture_group = south_slavic
+							has_seat_in_parliament = yes
+						}
+					}
+				}
+				modifier = {
+					defensiveness = 0.05
+				}
+				start_value = -5
+				end_value = 5
+			}
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_46a_MLO
+					calc_true_if = {
+						amount = 15
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						all_owned_province = {
+							culture_group = south_slavic
+							has_seat_in_parliament = yes
+						}
+					}
+				}
+				modifier = {
+					defensiveness = 0.05
+				}
+				start_value = -5
+				end_value = 5
+			}
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_46a_MLO
+					calc_true_if = {
+						amount = 20
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						all_owned_province = {
+							culture_group = south_slavic
+							has_seat_in_parliament = yes
+						}
+					}
+				}
+				modifier = {
+					defensiveness = 0.05
+				}
+				start_value = -5
+				end_value = 5
+			}
+			#突厥，步兵作战能力
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_47a_MLO
+					calc_true_if = {
+						amount = 5
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						all_owned_province = {
+							culture = turkish
+							has_seat_in_parliament = yes
+						}
+					}
+				}
+				modifier = {
+					infantry_power = 0.05
+				}
+				start_value = -5
+				end_value = 5
+			}
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_47a_MLO
+					calc_true_if = {
+						amount = 10
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						all_owned_province = {
+							culture = turkish
+							has_seat_in_parliament = yes
+						}
+					}
+				}
+				modifier = {
+					infantry_power = 0.05
+				}
+				start_value = -5
+				end_value = 5
+			}
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_47a_MLO
+					calc_true_if = {
+						amount = 15
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						all_owned_province = {
+							culture = turkish
+							has_seat_in_parliament = yes
+						}
+					}
+				}
+				modifier = {
+					infantry_power = 0.05
+				}
+				start_value = -5
+				end_value = 5
+			}
+			#马格里布，6%贸易效率
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_48a_MLO
+					calc_true_if = {
+						amount = 5
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						all_owned_province = {
+							OR = {
+								culture = africa_culture
+								culture_group = maghrebi
+							}
+							has_seat_in_parliament = yes
+						}
+					}
+				}
+				modifier = {
+					trade_efficiency = 0.06
+				}
+				start_value = -5
+				end_value = 5
+			}
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_48a_MLO
+					calc_true_if = {
+						amount = 10
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						all_owned_province = {
+							OR = {
+								culture = africa_culture
+								culture_group = maghrebi
+							}
+							has_seat_in_parliament = yes
+						}
+					}
+				}
+				modifier = {
+					trade_efficiency = 0.06
+				}
+				start_value = -5
+				end_value = 5
+			}
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_48a_MLO
+					calc_true_if = {
+						amount = 15
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						all_owned_province = {
+							OR = {
+								culture = africa_culture
+								culture_group = maghrebi
+							}
+							has_seat_in_parliament = yes
+						}
+					}
+				}
+				modifier = {
+					trade_efficiency = 0.06
+				}
+				start_value = -5
+				end_value = 5
+			}
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_48a_MLO
+					calc_true_if = {
+						amount = 20
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						all_owned_province = {
+							OR = {
+								culture = africa_culture
+								culture_group = maghrebi
+							}
+							has_seat_in_parliament = yes
+						}
+					}
+				}
+				modifier = {
+					trade_efficiency = 0.06
+				}
+				start_value = -5
+				end_value = 5
+			}
+			#黎凡特，4%产出
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_49a_MLO
+					calc_true_if = {
+						amount = 5
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						all_owned_province = {
+							culture_group = turko_semitic
+							NOT = {
+								culture = turkish
+							}
+							has_seat_in_parliament = yes
+						}
+					}
+				}
+				modifier = {
+					global_trade_goods_size_modifier = 0.1
+				}
+				start_value = -5
+				end_value = 5
+			}
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_49a_MLO
+					calc_true_if = {
+						amount = 10
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						all_owned_province = {
+							culture_group = turko_semitic
+							NOT = {
+								culture = turkish
+							}
+							has_seat_in_parliament = yes
+						}
+					}
+				}
+				modifier = {
+					global_trade_goods_size_modifier = 0.1
+				}
+				start_value = -5
+				end_value = 5
+			}
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_49a_MLO
+					calc_true_if = {
+						amount = 15
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						all_owned_province = {
+							culture_group = turko_semitic
+							NOT = {
+								culture = turkish
+							}
+							has_seat_in_parliament = yes
+						}
+					}
+				}
+				modifier = {
+					global_trade_goods_size_modifier = 0.1
+				}
+				start_value = -5
+				end_value = 5
+			}
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_49a_MLO
+					calc_true_if = {
+						amount = 20
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						all_owned_province = {
+							culture_group = turko_semitic
+							NOT = {
+								culture = turkish
+							}
+							has_seat_in_parliament = yes
+						}
+					}
+				}
+				modifier = {
+					global_trade_goods_size_modifier = 0.1
+				}
+				start_value = -5
+				end_value = 5
+			}
+			#海外，1.5正信
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_49a_MLO
+					calc_true_if = {
+						amount = 5
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						all_owned_province = {
+							culture_group = DD_haiwai_cg
+							has_seat_in_parliament = yes
+						}
+					}
+				}
+				modifier = {
+					tolerance_own = 1.5
+				}
+				start_value = -5
+				end_value = 5
+			}
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_49a_MLO
+					calc_true_if = {
+						amount = 10
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						all_owned_province = {
+							culture_group = DD_haiwai_cg
+							has_seat_in_parliament = yes
+						}
+					}
+				}
+				modifier = {
+					tolerance_own = 1.5
+				}
+				start_value = -5
+				end_value = 5
+			}
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_49a_MLO
+					calc_true_if = {
+						amount = 15
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						all_owned_province = {
+							culture_group = DD_haiwai_cg
+							has_seat_in_parliament = yes
+						}
+					}
+				}
+				modifier = {
+					tolerance_own = 1.5
+				}
+				start_value = -5
+				end_value = 5
+			}
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_LOM_49a_MLO
+					calc_true_if = {
+						amount = 20
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						has_country_flag = DD_LOM_MLO_gov_reduce_1_seats_require_flag
+						all_owned_province = {
+							culture_group = DD_haiwai_cg
+							has_seat_in_parliament = yes
+						}
+					}
+				}
+				modifier = {
+					tolerance_own = 1.5
+				}
+				start_value = -5
+				end_value = 5
+			}
+		}
+	}
+
+    interactions = {
+		DD_MLO_parliament_reduce = {
+			gui = DD_MLO_parliament_interaction_gui
+			icon = GFX_DD_MLO_parliament_reduce
+			cooldown_years = 0
+			center = no
+			trigger = {
+				NOT = {
+					has_country_modifier = DD_MLO_parliament_reduce_modifier
+				}
+				NOT = {
+					has_country_modifier = DD_MLO_parliament_add_modifier
+				}
+				NOT = {
+					has_country_modifier = DD_MLO_parliament_stop_modifier
+				}
+				has_government_power = {
+					mechanic_type = DD_MLO_parliament_mechanic
+					power_type = DD_MLO_parliament_power
+					value = -5
+				}
+				if = {
+					limit = {
+						has_idea = DD_MLO_ideas_7_2
+					}
+					adm_power_cost = 25
+				}
+				else = {
+					adm_power_cost = 50
+				}
+			}
+			effect = {
+				custom_tooltip = DD_MLO_parliament_reduce_tt
+				if = {
+					limit = {
+						has_idea = DD_MLO_ideas_7_2
+					}
+					adm_power_cost = 25
+				}
+				else = {
+					adm_power_cost = 50
+				}
+				custom_tooltip = " "
+				add_government_power = {
+					mechanic_type = DD_MLO_parliament_mechanic
+					power_type = DD_MLO_parliament_power
+					value = -1
+				}
+				custom_tooltip = " "
+				if = {
+					limit = {
+						has_country_modifier = NYDD_MLO_stay_for_now_modifier
+					}
+					add_country_modifier = {
+						name = DD_MLO_parliament_reduce_modifier2
+						duration = 3650
+					}
+					add_years_of_tax_scaled_to_seats = 2
+				}
+				else = {
+					add_country_modifier = {
+						name = DD_MLO_parliament_reduce_modifier
+						duration = 3650
+					}
+					add_years_of_tax_scaled_to_seats = 1
+				}
+
+			}
+		}
+		DD_MLO_parliament_stop = {
+			gui = DD_MLO_parliament_interaction_gui
+			icon = GFX_prussian_militarization_rewrite_military_manual
+			cooldown_years = 0
+			center = no
+			trigger = {
+				NOT = {
+					has_country_modifier = DD_MLO_parliament_stop_modifier
+				}
+				NOT = {
+					has_country_modifier = NYDD_MLO_stay_for_now_modifier
+				}
+				if = {
+					limit = {
+						mission_completed = NYDD_MLO_change_law
+					}
+					adm_power_cost = 25
+				}
+				else = {
+					adm_power_cost = 50
+				}
+				NOT = {
+					mission_completed = NYDD_MLO_new_law
+				}
+				NOT = {
+					mission_completed = NYDD_MLO_not_again
+				}
+			}
+			effect = {
+				custom_tooltip = DD_MLO_parliament_stop_tt
+				if = {
+					limit = {
+						mission_completed = NYDD_MLO_change_law
+					}
+					adm_power_cost = 25
+				}
+				else = {
+					adm_power_cost = 50
+				}
+				custom_tooltip = " "
+				add_country_modifier = {
+					name = DD_MLO_parliament_stop_modifier
+					duration = 3650
+				}
+				if = {
+					limit = {
+						has_country_modifier = NYDD_MLO_change_law_modifier
+					}
+					add_country_modifier = {
+						name = NYDD_MLO_change_law_modifier2
+						duration = 3650
+					}
+				}
+				if = {
+					limit = {
+						has_country_modifier = NYDD_MLO_change_law_modifier3
+					}
+					add_country_modifier = {
+						name = NYDD_MLO_change_law_modifier4
+						duration = 3650
+					}
+				}
+				custom_tooltip = DD_MLO_parliament_stop_tt2
+				add_prestige_scaled_to_seats = -1
+				hidden_effect = {
+					if = {
+						limit = {
+							has_country_flag = DD_MLO_parliament_stop_used_1_flag
+						}
+						set_country_flag = DD_MLO_parliament_stop_used_2_flag
+					}
+					else = {
+						set_country_flag = DD_MLO_parliament_stop_used_1_flag
+					}
+					if = {
+						limit = {
+							has_country_modifier = NYDD_MLO_change_law_modifier
+						}
+						change_variable = {
+							which = mlo_stop_parliament_var
+							value = 1
+						}
+					}
+					if = {
+						limit = {
+							has_country_modifier = NYDD_MLO_change_law_modifier
+							check_variable = {
+								mlo_stop_parliament_var = 5
+							}
+						}
+						country_event = {
+							id = DD_LOM.84
+							days = 1
+						}
+					}
+				}
+			}
+		}
+		DD_MLO_parliament_add = {
+			gui = DD_MLO_parliament_interaction_gui
+			icon = GFX_DD_MLO_parliament_add
+			cooldown_years = 0
+			center = no
+			trigger = {
+				NOT = {
+					has_country_modifier = DD_MLO_parliament_add_modifier
+				}
+				NOT = {
+					has_country_modifier = DD_MLO_parliament_reduce_modifier
+				}
+				NOT = {
+					has_country_modifier = DD_MLO_parliament_stop_modifier
+				}
+				NOT = {
+					has_government_power = {
+						mechanic_type = DD_MLO_parliament_mechanic
+						power_type = DD_MLO_parliament_power
+						value = 5
+					}
+				}
+				if = {
+					limit = {
+						has_idea = DD_MLO_ideas_7_2
+					}
+					adm_power_cost = 25
+				}
+				else = {
+					adm_power_cost = 50
+				}
+			}
+			effect = {
+				custom_tooltip = DD_MLO_parliament_add_tt
+				if = {
+					limit = {
+						has_idea = DD_MLO_ideas_7_2
+					}
+					adm_power_cost = 25
+				}
+				else = {
+					adm_power_cost = 50
+				}
+				custom_tooltip = " "
+				add_government_power = {
+					mechanic_type = DD_MLO_parliament_mechanic
+					power_type = DD_MLO_parliament_power
+					value = 1
+				}
+				custom_tooltip = " "
+				if = {
+					limit = {
+						has_country_modifier = NYDD_MLO_stay_for_now_modifier
+					}
+					add_country_modifier = {
+						name = DD_MLO_parliament_add_modifier2
+						duration = 3650
+					}
+					add_years_of_manpower_scaled_to_seats = 2
+				}
+				else = {
+					add_country_modifier = {
+						name = DD_MLO_parliament_add_modifier
+						duration = 3650
+					}
+					add_years_of_manpower_scaled_to_seats = 1
+				}
+
+			}
+		}
+	}
+}

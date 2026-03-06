@@ -1,4 +1,30 @@
 
+is_largest_army = {
+	custom_trigger_tooltip = {
+		tooltip = is_largest_army_tt
+		NOT = {
+			any_country = {
+				army_size = ROOT
+			}
+		}
+	}
+}
+is_largest_navy = {
+	custom_trigger_tooltip = {
+		tooltip = is_largest_navy_tt
+		NOT = {
+			any_country = {
+				navy_size = ROOT
+			}
+		}
+	}
+}
+is_owner_core = {
+	custom_trigger_tooltip = {
+		tooltip = is_owner_core_ttt
+		is_core = owner
+	}
+}
 DD_LOM_is_holyp_prov = {
 	custom_trigger_tooltip = {
 		tooltip = DD_LOM_is_holyp_prov_ttt
@@ -715,6 +741,8 @@ has_adm_advisor_4 = {
 			master_of_mint = 4
 			inquisitor = 4
 			natural_scientist = 4
+
+			fu_city_planner = 4
 		}
 	}
 }
@@ -729,6 +757,8 @@ has_adm_advisor_5 = {
 			master_of_mint = 5
 			inquisitor = 5
 			natural_scientist = 5
+
+			fu_city_planner = 5
 		}
 	}
 }
@@ -743,6 +773,7 @@ has_dip_advisor_4 = {
 			colonial_governor = 4
 			navigator = 4
 			spymaster = 4
+
 		}
 	}
 }

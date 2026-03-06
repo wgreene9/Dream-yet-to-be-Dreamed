@@ -10461,6 +10461,21 @@ holy_city_jerusalem = {
 		conditional_modifier = {
 			tooltip_potential = {
 				owner = {
+					has_mission = NYDD_LOM_save_the_light
+				}
+			}
+			trigger = {
+				owner = {
+					mission_completed = NYDD_LOM_save_the_light
+				}
+			}
+			modifier = {
+				tolerance_own = 1
+			}
+		}
+		conditional_modifier = {
+			tooltip_potential = {
+				owner = {
 					has_mission = NYDD_CAS_protect_holyland
 				}
 			}
@@ -10540,6 +10555,21 @@ holy_city_jerusalem = {
 		conditional_modifier = {
 			tooltip_potential = {
 				owner = {
+					has_mission = NYDD_LOM_save_the_light
+				}
+			}
+			trigger = {
+				owner = {
+					mission_completed = NYDD_LOM_save_the_light
+				}
+			}
+			modifier = {
+				tolerance_own = 2
+			}
+		}
+		conditional_modifier = {
+			tooltip_potential = {
+				owner = {
 					has_mission = NYDD_CAS_protect_holyland
 				}
 			}
@@ -10610,6 +10640,21 @@ holy_city_jerusalem = {
 			trigger = {
 				owner = {
 					mission_completed = NYDD_MOR_holy_city
+				}
+			}
+			modifier = {
+				tolerance_own = 3
+			}
+		}
+		conditional_modifier = {
+			tooltip_potential = {
+				owner = {
+					has_mission = NYDD_LOM_save_the_light
+				}
+			}
+			trigger = {
+				owner = {
+					mission_completed = NYDD_LOM_save_the_light
 				}
 			}
 			modifier = {
@@ -14700,6 +14745,21 @@ malta_forts = {
 		}
 		on_upgraded = {
 		}
+		conditional_modifier = {
+			tooltip_potential = {
+				owner = {
+					has_mission = NYDD_LOM_malta
+				}
+			}
+			trigger = {
+				owner = {
+					mission_completed = NYDD_LOM_malta
+				}
+			}
+			modifier = {
+				hostile_fleet_attrition = 1
+			}
+		}
 	}
 
 	tier_2 = {
@@ -14721,6 +14781,21 @@ malta_forts = {
 		}
 		on_upgraded = {
 		}
+		conditional_modifier = {
+			tooltip_potential = {
+				owner = {
+					has_mission = NYDD_LOM_malta
+				}
+			}
+			trigger = {
+				owner = {
+					mission_completed = NYDD_LOM_malta
+				}
+			}
+			modifier = {
+				hostile_fleet_attrition = 2
+			}
+		}
 	}
 
 	tier_3 = {
@@ -14741,6 +14816,21 @@ malta_forts = {
 			warscore_cost_vs_other_religion = -0.15
 		}
 		on_upgraded = {
+		}
+		conditional_modifier = {
+			tooltip_potential = {
+				owner = {
+					has_mission = NYDD_LOM_malta
+				}
+			}
+			trigger = {
+				owner = {
+					mission_completed = NYDD_LOM_malta
+				}
+			}
+			modifier = {
+				hostile_fleet_attrition = 3
+			}
 		}
 	}
 }

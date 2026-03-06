@@ -2534,6 +2534,32 @@ country_event = {
 			}
 		}
 		hidden_effect = {
+			every_province = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					OR = {
+						area = home_counties_area
+						area = east_anglia_area
+						area = east_midlands_area
+						area = west_midlands_area
+						area = wales_area
+						area = scottish_marches_area
+						area = yorkshire_area
+					}
+					NOT = {
+						owned_by = ENG
+					}
+				}
+				cede_province = ROOT
+				add_core = ENG
+				remove_core = ROOT
+			}
+		}
+
+		DD_FRA_set_ally_subject = {
+			tag = ENG
+		}
+		hidden_effect = {
 			every_owned_province = {
 				limit = {
 					OR = {
@@ -2546,13 +2572,8 @@ country_event = {
 						area = yorkshire_area
 					}
 				}
-				add_core = ENG
-				remove_core = ROOT
+				cede_province = ENG
 			}
-		}
-
-		DD_FRA_set_ally_subject = {
-			tag = ENG
 		}
 		ENG = {
 			set_country_flag = DD_FRA_spread_anglois_flag
@@ -2596,8 +2617,9 @@ country_event = {
 			has_country_flag = DD_FRA_mil_path_flag
 		}
 		hidden_effect = {
-			every_owned_province = {
+			every_province = {
 				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
 					OR = {
 						area = home_counties_area
 						area = east_anglia_area
@@ -2614,6 +2636,22 @@ country_event = {
 		}
 		DD_FRA_set_mil_subject = {
 			tag = ENG
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					OR = {
+						area = home_counties_area
+						area = east_anglia_area
+						area = east_midlands_area
+						area = west_midlands_area
+						area = wales_area
+						area = scottish_marches_area
+						area = yorkshire_area
+					}
+				}
+				cede_province = ENG
+			}
 		}
 		ENG = {
 			override_country_name = ENG_MIL
@@ -3052,19 +3090,33 @@ country_event = {
 			}
 		}
 		hidden_effect = {
-			every_owned_province = {
+			every_province = {
 				limit = {
 					region = low_countries_region
 					NOT = {
 						culture = wallonian
 					}
+					country_or_non_sovereign_subject_holds = ROOT
 				}
+				cede_province = ROOT
 				add_core = NED
 				remove_core = ROOT
 			}
 		}
 		DD_FRA_set_ally_subject = {
 			tag = NED
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					region = low_countries_region
+					NOT = {
+						culture = wallonian
+					}
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				cede_province = NED
+			}
 		}
 	}
 	option = {
@@ -3073,8 +3125,9 @@ country_event = {
 			has_country_flag = DD_FRA_mil_path_flag
 		}
 		hidden_effect = {
-			every_owned_province = {
+			every_province = {
 				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
 					region = low_countries_region
 					NOT = {
 						culture = wallonian
@@ -3086,6 +3139,18 @@ country_event = {
 		}
 		DD_FRA_set_mil_subject = {
 			tag = NED
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					region = low_countries_region
+					NOT = {
+						culture = wallonian
+					}
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				cede_province = NED
+			}
 		}
 		NED = {
 			override_country_name = NED_MIL
@@ -3506,6 +3571,26 @@ country_event = {
 			}
 		}
 		hidden_effect = {
+			every_province = {
+				limit = {
+					OR = {
+						area = switzerland_area
+						area = romandie_area
+					}
+					NOT = {
+						owned_by = SWI
+					}
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				cede_province = ROOT
+				add_core = SWI
+				remove_core = ROOT
+			}
+		}
+		DD_FRA_set_ally_subject = {
+			tag = SWI
+		}
+		hidden_effect = {
 			every_owned_province = {
 				limit = {
 					OR = {
@@ -3513,12 +3598,8 @@ country_event = {
 						area = romandie_area
 					}
 				}
-				add_core = SWI
-				remove_core = ROOT
+				cede_province = SWI
 			}
-		}
-		DD_FRA_set_ally_subject = {
-			tag = SWI
 		}
 	}
 	option = {
@@ -3674,23 +3755,16 @@ country_event = {
 			tag = SP8
 		}
 		hidden_effect = {
-			# iberia_region = {
-			# 	limit = {
-			# 		country_or_non_sovereign_subject_holds = ROOT
-			# 		NOT = {
-			# 			owned_by = SP8
-			# 		}
-			# 	}
-			# 	add_core = SP8
-			# 	cede_province = SP8
-			# 	if = {
-			# 		limit = {
-			# 			is_core = ROOT
-			# 		}
-			# 		add_core = SP8
-			# 		remove_core = ROOT
-			# 	}
-			# }
+			iberia_region = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = {
+						owned_by = SP8
+					}
+				}
+				add_core = SP8
+				cede_province = SP8
+			}
 			SP8 = {
 				set_country_flag = NOT_use_FRA_idea_flag
 				set_country_flag = use_SP9_idea_flag
@@ -3754,23 +3828,16 @@ country_event = {
 			override_country_name = SP8_MIL
 		}
 		hidden_effect = {
-			# iberia_region = {
-			# 	limit = {
-			# 		country_or_non_sovereign_subject_holds = ROOT
-			# 		NOT = {
-			# 			owned_by = SP8
-			# 		}
-			# 	}
-			# 	add_core = SP8
-			# 	cede_province = SP8
-			# 	if = {
-			# 		limit = {
-			# 			is_core = ROOT
-			# 		}
-			# 		add_core = SP8
-			# 		remove_core = ROOT
-			# 	}
-			# }
+			iberia_region = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = {
+						owned_by = SP8
+					}
+				}
+				add_core = SP8
+				cede_province = SP8
+			}
 			SP8 = {
 				set_country_flag = NOT_use_FRA_idea_flag
 				set_country_flag = use_SP9_idea_flag
@@ -5495,11 +5562,10 @@ country_event = {
 		}
 		if = {
 			limit = {
-				any_country = {
+				crusade_target = {
 					capital_scope = {
 						region = iberia_region
 					}
-					is_crusade_target = yes
 				}
 			}
 			custom_tooltip = DD_FRA_79a_ttyes
@@ -7451,7 +7517,6 @@ country_event = {
 				}
 			}
 			change_tag = FRA
-			country_event = { id = ideagroups.1 }
 		}
 		set_country_flag = DD_FRA_rev_mission_flag
 		set_country_flag = revolution_disaster_revolutionary
@@ -7466,6 +7531,25 @@ country_event = {
 				spawn_center_of_revolution = this
 			}
 		}
+		tooltip = {
+			add_stability = -3
+			restore_country_name = yes
+			enact_revolution_effect = yes
+			hidden_effect = {
+				add_republican_tradition = 100
+			}
+			custom_tooltip = " "
+			swap_non_generic_missions = yes
+			swap_free_idea_group = yes
+			custom_tooltip = " "
+			country_event = {
+				id = DD_FRA.131
+				days = 30
+			}
+		}
+
+	}
+	after = {
 		add_stability = -3
 		restore_country_name = yes
 		enact_revolution_effect = yes
@@ -7484,9 +7568,6 @@ country_event = {
 			set_revolution_target = ---
 			set_revolution_target = ROOT
 		}
-	}
-	after = {
-		set_revolution_target = ROOT
 		183 = {
 			hidden_effect = {
 				save_global_event_target_as = revolution_center

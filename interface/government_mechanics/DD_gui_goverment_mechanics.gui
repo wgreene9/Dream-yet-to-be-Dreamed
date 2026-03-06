@@ -349,6 +349,68 @@ guiTypes = {
 		}
 	}
 }
+#米兰
+guiTypes = {
+	windowType = {
+		name = "DD_MLO_parliament_power_gui"
+		size = { x = 300 y = 72 }
+		moveable = 0
+
+		# background / the eagle
+		iconType = {
+			name = "government_power_bar"
+			spriteType = "GFX_DD_MLO_parliament_power_bar"
+			position = { x = 16 y = 30 }
+		}
+
+		# Frame
+		iconType = {
+			name = "government_power_bar_frame"
+			spriteType = "GFX_DD_MLO_parliament_power_frame"
+			position = { x = 0 y = 0 }
+			alwaystransparent = yes
+		}
+	}
+
+	windowType = {
+		name = "DD_MLO_parliament_interaction_gui"
+		size = { x = 120 y = 50 }
+		moveable = 0
+
+		# Interaction button, graphics replaced from the interaction icon specification
+		guiButtonType = {
+			name = "government_interaction_button"
+			quadTextureSprite = "GFX_russian_ability_ADM"
+			buttonFont = "vic_18"
+			clicksound = back_click
+		}
+	}
+}
+#佛罗伦萨
+guiTypes = {
+	windowType = { # Copied and adjusted from government_interaction_type
+		name = "DD_LAN_fake_republic_gui"
+		size = { x = 300 y = 20 }
+		moveable = 0
+
+		# bar and frame for the power type associated with this interaction (if it's unique to the interaction - if not, these will be hidden)
+		iconType = {
+			name = "government_power_bar"
+			spriteType = "GFX_parliament_vs_monarchy_progressbar"
+			position = { x = 24 y = 8 }
+		}
+
+		# Frame
+		iconType = {
+			name = "government_power_bar_frame"
+			spriteType = "GFX_DD_LAN_fake_repulic_frame"
+			position = { x = 0 y = 0 }
+			alwaystransparent = yes
+		}
+	}
+}
+
+
 #瓦伦西亚
 guiTypes = {
 	windowType = { # Copied and adjusted from government_interaction_type

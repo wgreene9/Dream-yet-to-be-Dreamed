@@ -1,0 +1,101 @@
+custom_button = {
+	name = DD_conquer_mission_branch
+	tooltip = DD_conquer_mission_branch_tooltip
+	potential = {
+		ai = no
+		has_country_flag = DD_using_mul_mission_gui_flag
+		NOT = { has_country_flag = DD_using_conquer_mission_flag }
+	}
+	trigger = {
+	}
+	effect = {
+		DD_mul_mission_clear_flag = yes
+		set_country_flag = DD_using_conquer_mission_flag
+		hidden_effect = {
+			swap_non_generic_missions = yes
+		}
+	}
+}
+custom_button = {
+	name = DD_conquer_mission_branch_highlighted
+	tooltip = DD_conquer_mission_branch_highlighted_tooltip
+	potential = {
+		ai = no
+		has_country_flag = DD_using_mul_mission_gui_flag
+		has_country_flag = DD_using_conquer_mission_flag
+	}
+	trigger = {
+	}
+	effect = {
+
+	}
+}
+
+custom_button = {
+	name = DD_inside_mission_branch
+	tooltip = DD_inside_mission_branch_tooltip
+	potential = {
+		ai = no
+		has_country_flag = DD_using_mul_mission_gui_flag
+		NOT = { has_country_flag = DD_using_inside_mission_flag }
+	}
+	trigger = {
+	}
+	effect = {
+		DD_mul_mission_clear_flag = yes
+		set_country_flag = DD_using_inside_mission_flag
+		hidden_effect = {
+			swap_non_generic_missions = yes
+		}
+	}
+}
+custom_button = {
+	name = DD_inside_mission_branch_highlighted
+	tooltip = DD_inside_mission_branch_highlighted_tooltip
+	potential = {
+		ai = no
+		has_country_flag = DD_using_mul_mission_gui_flag
+		has_country_flag = DD_using_inside_mission_flag
+	}
+	trigger = {
+	}
+	effect = {
+
+	}
+}
+
+
+custom_button = {
+	name = DD_colony_mission_branch
+	tooltip = DD_colony_mission_branch_tooltip
+	potential = {
+		ai = no
+		has_country_flag = DD_using_mul_mission_gui_flag
+		has_country_flag = DD_mul_mission_gui_colony_flag
+		NOT = { has_country_flag = DD_using_colony_mission_flag }
+	}
+	trigger = {
+	}
+	effect = {
+		DD_mul_mission_clear_flag = yes
+		set_country_flag = DD_using_colony_mission_flag
+		hidden_effect = {
+			swap_non_generic_missions = yes
+		}
+	}
+}
+custom_button = {
+	name = DD_colony_mission_branch_highlighted
+	tooltip = DD_colony_mission_branch_highlighted_tooltip
+	potential = {
+		ai = no
+		has_country_flag = DD_using_mul_mission_gui_flag
+		has_country_flag = DD_mul_mission_gui_colony_flag
+		has_country_flag = DD_using_colony_mission_flag
+	}
+	trigger = {
+	}
+	effect = {
+
+	}
+}

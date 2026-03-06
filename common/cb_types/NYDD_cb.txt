@@ -1,5 +1,69 @@
 
 
+cb_LOM_spread_republic_DD = {
+	valid_for_subject = no
+
+	prerequisites = {
+		has_country_flag = cb_LOM_spread_republic_DD_allow
+		from = {
+			NOT = {
+				government = republic
+			}
+			is_neighbor_of = ROOT
+		}
+	}
+	war_goal = cb_LOM_spread_republic_DD_wg
+}
+cb_italy_war_common_DD = {
+	valid_for_subject = no
+
+	prerequisites = {
+		has_global_flag = italian_wars_global_flag
+		OR = {
+			has_country_flag = DD_italian_wars_interfere_flag
+			AND = {
+				culture_group = latin
+				capital_scope = {
+					region = italy_region
+				}
+			}
+		}
+		NOT = {
+			has_country_flag = DD_italy_war_competitor_flag
+		}
+		#法兰西的cb更好，无需这个
+		NOT = {
+			OR = {
+				has_country_flag = cb_FRA_italy_war1_DD_allow
+				has_country_flag = DD_FRA_italy_war_flag
+				has_country_flag = DD_FRA_italy_new_papal_flag
+			}
+		}
+		NOT = { has_country_flag = DD_FRA_allow_cb_FRA_hre_war3_DD }
+		NOT = { has_country_flag = DD_FRA_allow_cb_FRA_hre_war4_DD }
+		NOT = { has_country_flag = DD_FRA_allow_cb_FRA_hre_war5_DD }
+		FROM = {
+			any_owned_province = {
+				region = italy_region
+			}
+		}
+	}
+	war_goal = cb_italy_war_common_DD_wg
+}
+cb_italy_war_powerful_DD = {
+	valid_for_subject = no
+
+	prerequisites = {
+		has_global_flag = italian_wars_global_flag
+		has_country_flag = DD_italy_war_competitor_flag
+		FROM = {
+			any_owned_province = {
+				region = italy_region
+			}
+		}
+	}
+	war_goal = cb_italy_war_powerful_DD_wg
+}
 cb_DD_eastern_holy_war = {
 	valid_for_subject = no
 	holy_war = yes
@@ -20,7 +84,6 @@ cb_DD_eastern_holy_war = {
 	}
 
 	war_goal = cb_DD_eastern_holy_war_wg
-	ai_peace_desire = -25
 }
 cb_DD_brother_war = {
 	valid_for_subject = no

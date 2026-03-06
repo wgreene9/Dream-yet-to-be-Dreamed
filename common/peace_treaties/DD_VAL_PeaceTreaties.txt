@@ -1,14 +1,14 @@
 po_VAL_vassalize_iberia = {#附庸伊比利亚国家，并将目标转变为贸易保护国
     category = 6
     power_projection = humiliated_rival
-    power_cost_base = 0.4
-    prestige_base = 0.5
-    ae_base = 0.2
+    power_cost_base = 1
+    prestige_base = 1
+    ae_base = 0.5
     warscore_cost = {
 		# Which of the giver's provinces' war score costs are included and by how much. All entries default to 0. Any combination of entries can be used. Try negative values at your own risk.
-		all_provinces = 0.0 # All the giver's provinces
-		no_provinces = 0.0 # This is just a constant. Equivalent to a single province with with war score cost 1
-		owner_keeps = 0.5 # The provinces that are not of any of the types below
+		all_provinces = 1.0 # All the giver's provinces
+		no_provinces = 10.0 # This is just a constant. Equivalent to a single province with with war score cost 1
+		owner_keeps = 0 # The provinces that are not of any of the types below
 		conquered = 0.0 # Provinces that are selected by a Demand Province treaty
 		returned_core = 0.0 # Provinces that are selected by a Return Core treaty
 		released_nation = 0.0 # Provinces that will become a part of a selected released-to-be nation

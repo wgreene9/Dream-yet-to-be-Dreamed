@@ -1,3 +1,314 @@
+
+#米兰
+DD_MLO_britain_acts = {
+	category = 1
+
+	allow = {
+		has_parliament = yes
+		has_country_flag = MLO
+		has_country_flag = DD_LOM_44a_MLO
+		NOT = {
+			has_country_flag = DD_MLO_britain_acts
+		}
+		NOT = {
+			has_global_flag = unite_english_culture
+		}
+		british_isles_region = {
+			owned_by = ROOT
+		}
+	}
+
+	effect = {
+		set_country_flag = DD_MLO_britain_acts
+		dip_power_cost = 100
+		custom_tooltip = " "
+		if = {
+			limit = {
+				NOT = {
+					has_global_flag = unite_english_culture
+				}
+			}
+			custom_tooltip = DD_FRA_unite_english_tt
+		}
+		add_accepted_culture_or_dip_power = {
+			culture = english
+			free = yes
+		}
+		custom_tooltip = " "
+		custom_tooltip = DD_MLO_britain_acts_tt
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					region = british_isles_region
+					culture_group = french
+				}
+				change_culture = english
+			}
+			custom_tooltip = DD_FRA_unite_english_tt
+			set_global_flag = unite_english_culture
+			hidden_effect = {
+				remove_accepted_culture = northumbria_british
+				remove_accepted_culture = anglish_british
+				remove_accepted_culture = mercia_british
+				every_province = {
+					limit = {
+						region = british_isles_region
+						OR = {
+							culture = northumbria_british
+							culture = anglish_british
+							culture = mercia_british
+						}
+					}
+					change_culture = english
+					change_original_culture = english
+				}
+				every_country = {
+					limit = {
+						NOT = {
+							OR = {
+								tag = MJO
+								was_tag = MJO
+							}
+						}
+						OR = {
+							primary_culture = northumbria_british
+							primary_culture = anglish_british
+							primary_culture = mercia_british
+						}
+					}
+					change_primary_culture = english
+					set_ruler_culture = english
+				}
+			}
+		}
+	}
+
+	modifier = {
+		merchants = 1
+	}
+	effect_duration = 10
+
+	chance = {
+		factor = 1
+	}
+
+	ai_will_do = {
+		factor = 1
+	}
+}
+DD_MLO_iberian_acts = {
+	category = 2
+
+	allow = {
+		has_parliament = yes
+		has_country_flag = MLO
+		has_country_flag = DD_LOM_45a_MLO
+		NOT = {
+			has_country_flag = DD_MLO_iberian_acts
+		}
+		iberia_region = {
+			owned_by = ROOT
+			OR = {
+				culture_group = adulusian_cg
+				culture = adalusi
+			}
+		}
+	}
+
+	effect = {
+		set_country_flag = DD_MLO_iberian_acts
+		dip_power_cost = 100
+		custom_tooltip = " "
+		custom_tooltip = DD_MLO_iberian_acts_tt
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					region = iberia_region
+					OR = {
+						culture_group = adulusian_cg
+						culture = adalusi
+					}
+				}
+				if = {
+					limit = {
+						religion_group = christian
+					}
+					change_culture = morrisco_iberian
+				}
+				else = {
+					change_culture = andalucian
+				}
+			}
+		}
+	}
+
+	modifier = {
+		missionaries = 1
+	}
+	effect_duration = 10
+
+	chance = {
+		factor = 1
+	}
+
+	ai_will_do = {
+		factor = 1
+	}
+}
+DD_MLO_greek_acts = {
+	category = 3
+
+	allow = {
+		has_parliament = yes
+		has_country_flag = MLO
+		has_country_flag = DD_LOM_46a_MLO
+		NOT = {
+			has_country_flag = DD_MLO_greek_acts
+		}
+		NOT = {
+			has_global_flag = DD_unite_greek_culture
+		}
+		balkan_region = {
+			owned_by = ROOT
+			OR = {
+				culture_group = byzantine
+			}
+		}
+		owns_all_provinces = {
+			OR = {
+				culture = BYZ_thrace
+				culture = BYZ_macadon
+				culture = BYZ_sesali
+				culture = BYZ_yibilusi
+				culture = BYZ_yagaiya
+			}
+		}
+	}
+
+	effect = {
+		set_country_flag = DD_MLO_greek_acts
+		dip_power_cost = 100
+		custom_tooltip = " "
+		custom_tooltip = DD_BYZ_nation_tt
+		set_global_flag = DD_unite_greek_culture
+		hidden_effect = {
+			every_province = {
+				limit = {
+					OR = {
+						culture = BYZ_thrace
+						culture = BYZ_macadon
+						culture = BYZ_sesali
+						culture = BYZ_yibilusi
+						culture = BYZ_yagaiya
+					}
+				}
+				change_culture = greek
+				change_original_culture = greek
+			}
+			every_country = {
+				limit = {
+					OR = {
+						culture = BYZ_thrace
+						culture = BYZ_macadon
+						culture = BYZ_sesali
+						culture = BYZ_yibilusi
+						culture = BYZ_yagaiya
+					}
+				}
+				change_primary_culture = greek
+				set_ruler_culture = greek
+				set_heir_culture = greek
+				set_consort_culture = greek
+			}
+		}
+	}
+
+	modifier = {
+		production_efficiency = 0.1
+	}
+	effect_duration = 10
+
+	chance = {
+		factor = 1
+	}
+
+	ai_will_do = {
+		factor = 1
+	}
+}
+DD_MLO_haiwai_acts = {
+	category = 5
+
+	allow = {
+		has_parliament = yes
+		has_country_flag = MLO
+		has_country_flag = DD_LOM_49a_MLO
+		NOT = {
+			has_country_flag = DD_MLO_haiwai_acts
+		}
+		NOT = {
+			has_global_flag = DD_unite_greek_culture
+		}
+		mashriq_region = {
+			owned_by = ROOT
+			culture_group = DD_haiwai_cg
+		}
+		owns_all_provinces = {
+			culture_group = DD_haiwai_cg
+		}
+	}
+
+	effect = {
+		set_country_flag = DD_MLO_haiwai_acts
+		dip_power_cost = 100
+		custom_tooltip = " "
+		custom_tooltip = DD_MLO_haiwai_acts_tt
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					OR = {
+						area = aleppo_area
+						area = syria_area
+						area = palestine_area
+						area = trans_jordan_area
+					}
+					culture = al_suryah_arabic
+				}
+				change_culture = haiwai_culture
+			}
+			every_province = {
+				limit = {
+					culture_group = DD_haiwai_cg
+				}
+				change_culture = haiwai_culture
+				change_original_culture = haiwai_culture
+			}
+			every_country = {
+				limit = {
+					culture_group = DD_haiwai_cg
+				}
+				change_primary_culture = haiwai_culture
+				set_ruler_culture = haiwai_culture
+				set_heir_culture = haiwai_culture
+				set_consort_culture = haiwai_culture
+			}
+		}
+	}
+
+	modifier = {
+		manpower_in_true_faith_provinces = 0.1
+	}
+	effect_duration = 10
+
+	chance = {
+		factor = 1
+	}
+
+	ai_will_do = {
+		factor = 1
+	}
+}
+#德意志
 DD_GER_bank_acts = {
 	category = 4
 

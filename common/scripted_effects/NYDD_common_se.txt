@@ -20,6 +20,13 @@ DD_LOM_spawn_rebel = {
 			}
 			nationalist_rebels = 5
 		}
+		random_province = {
+			limit = {
+				region = $region$
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			nationalist_rebels = 5
+		}
 	}
 }
 DD_LOM_rebel_win = {
@@ -67,7 +74,7 @@ DD_LOM_rebel_release = {
 		}
 		region = {
 			limit = {
-				country_or_non_sovereign_subject_holds = IL2
+				country_or_non_sovereign_subject_holds = IT2
 			}
 			if = {
 				limit = {
@@ -108,7 +115,7 @@ DD_LOM_rebel_release = {
 			}
 			else = {
 				declare_war_with_cb = {
-					casus_belli = cb_independence_war
+					casus_belli = cb_civil_war_triggered_DD
 					who = ROOT
 				}
 			}
@@ -658,19 +665,32 @@ DD_LOM_boom_empire_path = {
 			set_country_flag = DD_LOM_MLO_path_flag
 			set_country_flag = MLO
 			set_country_flag = DD_LOM_common_mission_flag_1
+			set_country_flag = DD_using_conquer_mission_flag
 			swap_non_generic_missions = yes
-			set_capital = 2979
+			set_capital = 104
+			set_government_rank = 1
+			country_event = {
+				id = DD_LOM.38
+				days = 30
+				random = 30
+			}
 		}
 		LAN = {
-			change_government = republic
-			add_government_reform = signoria_reform
+			change_government = monarchy
+			add_government_reform = feudalism_reform
 			DD_LOM_28a = yes
 			set_country_flag = DD_LOM_LAN_path_flag
 			set_country_flag = LAN
 			set_country_flag = DD_LOM_common_mission_flag_1
+			set_country_flag = DD_using_conquer_mission_flag
 			swap_non_generic_missions = yes
 			set_capital = 116
+			set_government_rank = 1
+			DD_change_primary_culture = {
+				culture = tuscan
+			}
 		}
+		DD_LOM_21a = yes
 		every_province = {
 			limit = {
 				is_core = ROOT
@@ -1159,12 +1179,12 @@ DD_LOM_change_pai_relation_effect = {
 	}
 	hidden_effect = {
 		change_variable = {
-			which = $pai$
+			which = lom_relation_$pai$p_var
 			value = $value$
 		}
 		every_owned_province = {
 			limit = {
-				DD_LOM_is_empirep_prov = yes
+				DD_LOM_is_$pai$p_prov = yes
 			}
 			DD_LOM_remove_pai_modifier = {
 				pai = $pai$

@@ -904,38 +904,35 @@ great_peasants_war_concessions_triggered_modifier = {
 # The Italian Wars
 ######################################
 
-# italian_wars_triggered_modifier = {
-# 	potential = {
-# 		has_global_flag = italian_wars_global_flag
-# 		capital_scope = {
-# 			continent = europe
-# 		}
-# 		religion_group = christian
-# 	}
-# 	trigger = {
-# 		OR = {
-# 			AND = {
-# 				capital_scope = { region = italy_region }
-# 				any_country = {
-# 					war_with = ROOT
-# 					religion_group = christian
-# 					capital_scope = { continent = europe }
-# 					total_development = 150
-# 				}
-# 			}
-# 			AND = {
-# 				NOT = { capital_scope = { region = italy_region } }
-# 				total_development = 150
-# 				any_country = {
-# 					war_with = ROOT
-# 					capital_scope = { region = italy_region }
-# 				}
-# 			}
-# 		}
-# 	}
-# 	mercenary_cost = -0.10
-# 	mercenary_discipline = 0.05
-# }
+italian_wars_triggered_modifier = {
+	potential = {
+		has_global_flag = italian_wars_global_flag
+		OR = {
+			culture_group = latin
+			has_country_flag = DD_italian_wars_interfere_flag
+		}
+		religion_group = christian
+	}
+	trigger = {
+		hidden_trigger = {
+			has_global_flag = italian_wars_global_flag
+		}
+		is_at_war = yes
+		any_war_enemy_country = {
+			OR = {
+				capital_scope = {
+					region = italy_region
+				}
+				custom_trigger_tooltip = {
+					tooltip = DD_italian_wars_interfere_flag_ttt
+					has_country_flag = DD_italian_wars_interfere_flag
+				}
+			}
+		}
+	}
+	mercenary_cost = -0.10
+	mercenary_discipline = 0.05
+}
 
 ######################################
 # Defense of the Empire

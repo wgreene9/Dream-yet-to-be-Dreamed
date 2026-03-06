@@ -1,0 +1,19 @@
+DD_mul_mission_clear_flag = {
+	clr_country_flag = DD_using_conquer_mission_flag
+	clr_country_flag = DD_using_inside_mission_flag
+	clr_country_flag = DD_using_colony_mission_flag
+}
+DD_use_mul_mission_gui = {
+	set_country_flag = DD_using_mul_mission_gui_flag
+	set_country_flag = DD_using_conquer_mission_flag
+	swap_non_generic_missions = yes
+	hidden_effect = {
+		country_event = {
+			id = DD_common.1
+			days = 1
+		}
+		[[3]
+		set_country_flag = DD_mul_mission_gui_colony_flag
+		]
+	}
+}

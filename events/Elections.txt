@@ -81,6 +81,75 @@ country_event = {
 		post_ruler_focus_clearance = yes
 	}
 
+	#NYDD
+	#伦巴第特殊候选人
+
+	option = {
+		name = DD_LOM_andrea
+		trigger = {
+			hidden_trigger = {
+				has_country_flag = DD_LOM_52a
+				NOT = {
+					is_year = 1550
+				}
+			}
+		}
+		highlight = yes
+		clr_country_flag = DD_LOM_52a
+		DD_LOM_52a = yes
+		add_ruler_personality = navigator_personality
+		custom_tooltip = " "
+		hidden_effect = {
+			set_country_flag = DD_LOM_andrea
+			swap_non_generic_missions = yes
+		}
+		DD_election_adm_ruler_effect = yes
+	}
+	option = {
+		name = DD_LOM_lorenz
+		trigger = {
+			hidden_trigger = {
+				has_country_flag = DD_LOM_53a
+				NOT = {
+					is_year = 1500
+				}
+			}
+		}
+		highlight = yes
+		clr_country_flag = DD_LOM_53a
+		DD_LOM_53a = yes
+		add_ruler_personality = patron_of_arts_personality
+		custom_tooltip = " "
+		hidden_effect = {
+			set_country_flag = DD_LOM_lorenz
+			swap_non_generic_missions = yes
+		}
+		DD_election_dip_ruler_effect = yes
+	}
+	option = {
+		name = DD_LOM_pier
+		trigger = {
+			hidden_trigger = {
+				has_country_flag = DD_LOM_54a
+				NOT = {
+					is_year = 1580
+				}
+			}
+		}
+		highlight = yes
+		clr_country_flag = DD_LOM_54a
+		DD_LOM_54a = yes
+		add_ruler_personality = strict_personality
+		custom_tooltip = " "
+		hidden_effect = {
+			set_country_flag = DD_LOM_pier
+			swap_non_generic_missions = yes
+		}
+		DD_election_mil_ruler_effect = yes
+	}
+
+	#NYDD
+
 	option = {
 		name = "EVTOPTA700"	# Current ruler stays
 		trigger = {
@@ -529,6 +598,73 @@ country_event = {
 		post_ruler_focus_clearance = yes
 	}
 
+	#NYDD
+	#伦巴第特殊候选人
+	option = {
+		name = DD_LOM_andrea
+		trigger = {
+			hidden_trigger = {
+				has_country_flag = DD_LOM_52a
+				NOT = {
+					is_year = 1550
+				}
+			}
+		}
+		highlight = yes
+		clr_country_flag = DD_LOM_52a
+		DD_LOM_52a = yes
+		add_ruler_personality = navigator_personality
+		custom_tooltip = " "
+		hidden_effect = {
+			set_country_flag = DD_LOM_andrea
+			swap_non_generic_missions = yes
+		}
+		DD_election_adm_ruler_effect = yes
+	}
+	option = {
+		name = DD_LOM_lorenz
+		trigger = {
+			hidden_trigger = {
+				has_country_flag = DD_LOM_53a
+				NOT = {
+					is_year = 1500
+				}
+			}
+		}
+		highlight = yes
+		clr_country_flag = DD_LOM_53a
+		DD_LOM_53a = yes
+		add_ruler_personality = patron_of_arts_personality
+		custom_tooltip = " "
+		hidden_effect = {
+			set_country_flag = DD_LOM_lorenz
+			swap_non_generic_missions = yes
+		}
+		DD_election_dip_ruler_effect = yes
+	}
+	option = {
+		name = DD_LOM_pier
+		trigger = {
+			hidden_trigger = {
+				has_country_flag = DD_LOM_54a
+				NOT = {
+					is_year = 1580
+				}
+			}
+		}
+		highlight = yes
+		clr_country_flag = DD_LOM_54a
+		DD_LOM_54a = yes
+		add_ruler_personality = strict_personality
+		custom_tooltip = " "
+		hidden_effect = {
+			set_country_flag = DD_LOM_pier
+			swap_non_generic_missions = yes
+		}
+		DD_election_mil_ruler_effect = yes
+	}
+
+	#NYDD
 	option = {
 		name = "EVTOPTB700"	# An administrator type
 		ai_chance = { factor = 40 }

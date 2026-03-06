@@ -882,7 +882,10 @@ offer_protectorate = {
 	alert_tooltip = offer_protectorate_alert_tooltip
 
 	is_visible = {
-		has_government_attribute = can_establish_trade_protectorates
+		OR = {
+			has_government_attribute = can_establish_trade_protectorates
+			has_country_flag = DD_allow_establish_trade_protectorate_flag
+		}
 		is_subject = no
 		FROM = { is_subject = no }
 	}
@@ -1296,7 +1299,12 @@ request_protectorate = {
 	alert_tooltip = request_protectorate_alert_tooltip
 
 	is_visible = {
-		FROM = { has_government_attribute = can_establish_trade_protectorates }
+		FROM = {
+			OR = {
+				has_government_attribute = can_establish_trade_protectorates
+				has_country_flag = DD_allow_establish_trade_protectorate_flag
+			}
+		}
 		is_subject = no
 		FROM = { is_subject = no }
 		NOT = { has_reform = steppe_horde }
@@ -4650,10 +4658,6 @@ mam_export_grain = {
 
 	is_visible = {
 		has_country_flag = enable_export_grain_dip_action_flag
-		owns = 362
-		owns = 363
-		owns = 2316
-		owns = 4316
 	}
 	is_allowed = {
 		if = {

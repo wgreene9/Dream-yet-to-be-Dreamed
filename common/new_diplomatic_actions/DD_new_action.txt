@@ -1,3 +1,47 @@
+DD_LAN_spread_republic = {
+	category = influence
+
+	require_acceptance = no
+
+	is_visible = {
+		hidden_trigger = {
+			mission_completed = NYDD_LAN_fake_republic
+		}
+		from = {
+			NOT = {
+				government = republic
+			}
+			is_subject_of = ROOT
+			NOT = {
+				tag = PAP
+			}
+			NOT = {
+				OR = {
+					is_subject_of_type = personal_union
+					is_subject_of_type = integrated_personal_union
+				}
+			}
+		}
+	}
+	is_allowed = {
+		hidden_trigger = {
+			mission_completed = NYDD_LAN_fake_republic
+		}
+		dip_power_cost = 50
+	}
+	on_accept = {
+		dip_power_cost = 50
+		FROM = {
+			change_government = republic
+		}
+	}
+	ai_will_do = {
+		always = no
+	}
+}
+
+
+
 DD_north_fed_break_ally = {
 	category = events
 

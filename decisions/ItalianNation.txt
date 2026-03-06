@@ -5,13 +5,8 @@ country_decisions = {
 		potential = {
 			culture_group = latin
 			NOT = { has_country_flag = formed_italy_flag }
-			OR = {
-				ai = no
-				is_playing_custom_nation = no
-			}
-			OR = {
-				is_free_or_tributary_trigger = yes
-				ai = no
+			NOT = {
+				has_country_flag = DD_no_form_ITA_flag
 			}
 			NOT = { exists = ITA }
 			NOT = { tag = PAP }
@@ -37,10 +32,10 @@ country_decisions = {
 								is_core = root
 							}
 						}
-						owns_core_province = 101	
-						owns_core_province = 104	
-						owns_core_province = 116	
-						owns_core_province = 118	
+						owns_core_province = 101
+						owns_core_province = 104
+						owns_core_province = 116
+						owns_core_province = 118
 					}
 				}
 				province_id = 101	# Genoa

@@ -667,6 +667,17 @@ callaction = {
 			}
 		}
 	}
+	condition = {
+		potential = {
+			FROM = {
+				is_subject_of = ROOT
+			}
+			has_country_modifier = DD_LOM_94a_modifier2
+		}
+		allow = {
+			always = no
+		}
+	}
 }
 
 #贸易联盟
@@ -833,6 +844,21 @@ support_independence_action = {
 					tag = NSE
 				}
 				tag = NSE
+			}
+		}
+		allow = {
+			always = no
+		}
+	}
+}
+#索要非法领土
+demand_unlawful_territory_action = {
+
+	condition = {
+		tooltip = DD_LOM_38a_modifier_ttt
+		potential = {
+			FROM = {
+				has_country_modifier = DD_LOM_38a_modifier
 			}
 		}
 		allow = {

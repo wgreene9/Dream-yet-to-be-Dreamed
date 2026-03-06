@@ -1,13 +1,14 @@
 #1
 NYDD_LOM_shaking_reform = {
-	icon = "FRA_1"
+	icon = "rioting_burning"
 	allow_normal_conversion = yes
 	lock_level_when_selected = yes
 	potential = {
 		has_reform = NYDD_LOM_shaking_reform
 	}
 	modifiers = {
-		min_autonomy = 25
+		min_autonomy = 33
+		land_forcelimit_modifier = -0.5
 		can_not_declare_war = yes
 		capped_by_forcelimit = yes
 		stability_cost_modifier = 0.25
@@ -18,6 +19,7 @@ NYDD_LOM_shaking_reform = {
 	custom_attributes = {
 		can_not_lottery_reform = yes
 		can_not_nepotism_reform = yes
+		has_LOM_faction = yes
 	}
 	fixed_rank = 2
 	ai = {
@@ -25,7 +27,7 @@ NYDD_LOM_shaking_reform = {
 	}
 }
 NYDD_LOM_reformed_gov_reform = {
-	icon = "FRA_1"
+	icon = "united_cantons_reform"
 	allow_normal_conversion = yes
 	lock_level_when_selected = yes
 	potential = {
@@ -42,6 +44,360 @@ NYDD_LOM_reformed_gov_reform = {
 		can_not_lottery_reform = yes
 		can_not_nepotism_reform = yes
 		diff_pai_get_bouns = yes
+		has_LOM_faction = yes
+	}
+	government_abilities = {
+		DD_LOM_faction_mechanic
+
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+NYDD_LAN_medici_reform = {
+	icon = "lan_reform"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_LAN_medici_reform
+	}
+	modifiers = {
+		global_tax_modifier = 0.15
+		diplomatic_upkeep = 2
+		diplomats = 1
+		allow_client_states = yes
+	}
+	maintain_dynasty = yes
+	custom_attributes = {
+		#new_ruler_random_1_bonus = yes
+		release_subject_as_republic = yes
+	}
+	government_abilities = {
+		DD_LAN_fake_republic_mechanic
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+NYDD_MLO_praliament_reform = {
+	icon = "MLO_reform"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_MLO_praliament_reform
+	}
+	modifiers = {
+		global_tax_modifier = 0.15
+		max_possible_parliament_seats = 30
+		global_unrest = -1
+		all_estate_loyalty_equilibrium = 0.05
+	}
+	maintain_dynasty = yes
+	conditional = {
+		allow = { }
+		has_parliament = yes
+	}
+	custom_attributes = {
+
+	}
+	government_abilities = {
+		DD_MLO_parliament_mechanic
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+NYDD_LOM_free_italy_reform = {
+	icon = "united_cantons_reform"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_LOM_free_italy_reform
+	}
+	modifiers = {
+		land_forcelimit_modifier = 0.25
+		global_manpower_modifier = 0.25
+		land_morale = 0.1
+	}
+	has_term_election = yes
+	duration = 4
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+
+#2
+NYDD_LAN_family_reform = {
+	icon = "man_and_children"
+	allow_normal_conversion = yes
+	potential = {
+		has_country_flag = LAN
+	}
+	modifiers = {
+		same_culture_advisor_cost = -0.1
+		same_religion_advisor_cost = -0.1
+		all_estate_loyalty_equilibrium = 0.1
+	}
+	custom_attributes = {
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+NYDD_LOM_praliament_reform = {
+	icon = "parliament_hall"
+	allow_normal_conversion = yes
+	potential = {
+		OR = {
+			has_reform = NYDD_LOM_shaking_reform
+			has_reform = NYDD_LOM_reformed_gov_reform
+		}
+	}
+	modifiers = {
+		num_of_parliament_issues = 5
+		max_possible_parliament_seats = 30
+		parliament_effect_duration = 5
+	}
+	conditional = {
+		allow = { }
+		has_parliament = yes
+	}
+	custom_attributes = {
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+NYDD_MLO_renaissance_reform = {
+	icon = "signoria_reform"
+	allow_normal_conversion = yes
+	potential = {
+		culture_group = latin
+		capital_scope = {
+			region = italy_region
+		}
+	}
+	trigger = {
+		culture_group = latin
+		capital_scope = {
+			region = italy_region
+		}
+	}
+	modifiers = {
+		global_institution_spread = 0.5
+		embracement_cost = -0.5
+		idea_cost = -0.1
+	}
+	custom_attributes = {
+		monarch_power_on_institutions = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+NYDD_MLO_praliament_rev_reform = {
+	icon = "MLO_reform"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_MLO_praliament_rev_reform
+	}
+	trigger = {
+		is_revolutionary = yes
+	}
+	modifiers = {
+		max_possible_parliament_seats = 30
+		global_unrest = -1
+		all_estate_loyalty_equilibrium = 0.05
+		max_revolutionary_zeal = 50
+	}
+	conditional = {
+		allow = { }
+		has_parliament = yes
+	}
+	custom_attributes = {
+		unlock_desicion_all_prov_seat = yes
+	}
+	government_abilities = {
+		DD_MLO_parliament_mechanic
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#3
+NYDD_LAN_paint_it_reform = {
+	icon = "consolidate_power_in_cities_reform"
+	allow_normal_conversion = yes
+	potential = {
+		has_country_flag = LAN
+	}
+	modifiers = {
+		liberty_desire_from_subject_development = -0.2
+		diplomatic_upkeep = 2
+	}
+	custom_attributes = {
+		fake_republic_reset_on_40 = yes
+		subject_tax_modifier_25 = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+NYDD_MLO_expand_parliament_reform = {
+	icon = "parliament"
+	allow_normal_conversion = yes
+	potential = {
+		has_country_flag = MLO
+	}
+	trigger = {
+		has_parliament = yes
+	}
+	modifiers = {
+		territories_governing_cost = -0.1
+		num_accepted_cultures = 2
+		years_of_nationalism = -5
+	}
+	custom_attributes = {
+		unlock_desicion_all_prov_seat = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#6
+NYDD_LOM_law_reform = {
+	icon = "constitution"
+	allow_normal_conversion = yes
+	potential = {
+		OR = {
+			has_reform = NYDD_LOM_shaking_reform
+			has_reform = NYDD_LOM_reformed_gov_reform
+		}
+	}
+	modifiers = {
+		national_focus_years = -10
+		min_autonomy = -10
+		estate_interaction_cooldown_modifier = -0.25
+	}
+	custom_attributes = {
+		can_force_election = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+NYDD_MLO_yuqian_reform = {
+	icon = "crown"
+	allow_normal_conversion = yes
+	potential = {
+		has_country_flag = MLO
+	}
+	modifiers = {
+		max_absolutism_effect = 0.1
+		yearly_absolutism = 1
+		governing_capacity = 100
+	}
+	custom_attributes = {
+		can_force_issue_through = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+NYDD_LAN_13_persons_reform = {
+	icon = "lan_13"
+	allow_normal_conversion = yes
+	potential = {
+		has_country_flag = LAN
+	}
+	modifiers = {
+		max_possible_parliament_seats = 13
+		parliament_backing_chance = 0.5
+		parliament_chance_of_decision = 0.5
+	}
+	conditional = {
+		allow = { }
+		has_parliament = yes
+	}
+	custom_attributes = {
+		can_force_issue_through = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#7
+#改组自由邦
+NYDD_LOM_reformed_freestate_reform = {
+	icon = "liberte_reform"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_mission = NYDD_LOM_restore_freestate
+	}
+	trigger = {
+		mission_completed = NYDD_LOM_restore_freestate
+	}
+	modifiers = {
+		min_autonomy = -10
+		yearly_corruption = -0.1
+		global_prosperity_growth = 1
+	}
+	custom_attributes = {
+		italy_prov_25_governing_cost = yes
+	}
+	effect = {
+		hidden_effect = {
+			italy_region = {
+				limit = {
+					owned_by = ROOT
+				}
+				add_province_modifier = {
+					name = NYDD_LOM_reformed_freestate_reform_modifier
+					duration = -1
+				}
+			}
+		}
+	}
+	removed_effect = {
+		hidden_effect = {
+			every_owned_province = {
+				remove_province_modifier = NYDD_LOM_reformed_freestate_reform_modifier
+			}
+		}
+	}
+	post_removed_effect = {
+		hidden_effect = {
+			every_owned_province = {
+				remove_province_modifier = NYDD_LOM_reformed_freestate_reform_modifier
+			}
+		}
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#9
+#罗马雄心
+NYDD_LOM_roman_reform = {
+	icon = "DD_roman_am"
+	allow_normal_conversion = yes
+	potential = {
+		OR = {
+			has_reform = NYDD_LOM_shaking_reform
+			has_reform = NYDD_LOM_reformed_gov_reform
+			has_country_flag = MLO
+			has_country_flag = LAN
+		}
+	}
+	modifiers = {
+		ignore_coring_distance = yes
+		years_of_nationalism = -10
+		administrative_efficiency = 0.05
+	}
+	custom_attributes = {
+		reelection_increases_absolutism = yes
 	}
 	ai = {
 		factor = 0.5 #generic

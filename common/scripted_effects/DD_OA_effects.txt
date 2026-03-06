@@ -200,6 +200,48 @@ DD_on_province_culture_converted_effect = {
 }
 #省份拥有者改变时 高亮
 DD_on_province_owner_change_effect = {
+	DD_LOM_freedom_payback_effect = yes
+	DD_LOM_owner_change_pai_set = yes
+	if = {
+		limit = {
+			owner = {
+				culture_group = adulusian_cg
+				has_country_flag = DD_ADU_22a_4_flag
+			}
+			NOT = {
+				culture_group = adulusian_cg
+			}
+			religion_group = muslim
+		}
+		province_event = {
+			id = DD_ADU.60
+			days = 1825
+		}
+	}
+	if = {
+		limit = {
+			region = italy_region
+			owner = {
+				has_country_modifier = DD_LOM_64a_modifier
+			}
+		}
+		add_province_modifier = {
+			name = DD_LOM_64a_modifier2
+			duration = -1
+		}
+	}
+	if = {
+		limit = {
+			area = venetia_area
+			owner = {
+				has_country_flag = DD_LOM_42b
+			}
+		}
+		add_province_modifier = {
+			name = DD_LOM_41a_modifier
+			duration = -1
+		}
+	}
 	if = {
 		limit = {
 			owner = {
@@ -1405,6 +1447,47 @@ DD_on_monarch_death_effect = {
 DD_on_new_monarch_effect = {
 	if = {
 		limit = {
+			has_government_mechanic = DD_LAN_fake_republic_mechanic
+		}
+		add_government_power = {
+			mechanic_type = DD_LAN_fake_republic_mechanic
+			power_type = DD_LAN_fake_republic_power
+			value = 20
+		}
+		if = {
+			limit = {
+				has_government_attribute = fake_republic_reset_on_40
+			}
+			add_government_power = {
+				mechanic_type = DD_LAN_fake_republic_mechanic
+				power_type = DD_LAN_fake_republic_power
+				value = 20
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = DD_LOM_andrea
+		}
+		clr_country_flag = DD_LOM_andrea
+		swap_non_generic_missions = yes
+	}
+	if = {
+		limit = {
+			has_country_flag = DD_LOM_lorenz
+		}
+		clr_country_flag = DD_LOM_lorenz
+		swap_non_generic_missions = yes
+	}
+	if = {
+		limit = {
+			has_country_flag = DD_LOM_pier
+		}
+		clr_country_flag = DD_LOM_pier
+		swap_non_generic_missions = yes
+	}
+	if = {
+		limit = {
 			has_country_flag = NYDD_BOH_back_to_live_flag
 		}
 		change_ruler_stat = {
@@ -1732,6 +1815,7 @@ DD_on_startup_effect_once = {
 	DD_change_history = yes
 	LOM = {
 		set_estate_privilege = estate_nobles_supremacy_over_crown
+		set_country_flag = DD_no_form_ITA_flag
 	}
 	LUX = {
 		define_ruler = {
@@ -1880,7 +1964,7 @@ DD_on_startup_effect_once = {
 	}
 	LOM = {
 		country_event = {
-			id = DD_LOM.10
+			id = DD_LOM.6
 		}
 	}
 	KOJ = {
@@ -2665,6 +2749,60 @@ DD_on_flagship_captured_effect = {
 DD_on_siege_won_province_effect = {
 	if = {
 		limit = {
+			owner = {
+				OR = {
+					has_country_modifier = DD_LOM_76a_modifier
+					has_country_modifier = DD_LOM_76a_modifier2
+				}
+			}
+			controller = {
+				OR = {
+					has_country_modifier = DD_LOM_76a_modifier
+					has_country_modifier = DD_LOM_76a_modifier2
+				}
+				NOT = {
+					owns = ROOT
+				}
+			}
+		}
+		cede_province = controller
+		add_core = controller
+	}
+	if = {
+		limit = {
+			owner = {
+				OR = {
+					has_country_modifier = DD_LOM_76a_modifier2
+					overlord = {
+						has_country_modifier = DD_LOM_76a_modifier2
+					}
+				}
+			}
+			controller = {
+				tag = REB
+			}
+			OR = {
+				province_id = 236
+				province_id = 217
+				province_id = 341
+				province_id = 361
+				province_id = 377
+				province_id = 382
+				province_id = 151
+				province_id = 219
+				owner = {
+					num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+						value = 10
+						region = ROOT
+						controlled_by = REB
+					}
+				}
+			}
+		}
+		DD_LOM_rebel_win = yes
+	}
+	if = {
+		limit = {
 			culture_group = byzantine
 			OR = {
 				region = balkan_region
@@ -2948,6 +3086,7 @@ DD_on_monthly_pulse_effect = {
 }
 #一年脉冲，用来触发趣味事件。
 DD_on_yearly_pulse_effect = {
+
 	#阿拉贡拉丁派洗文化
 	country_event = {
 		id = DD_ARA.67
@@ -3005,6 +3144,14 @@ DD_on_yearly_pulse_5_effect = {
 }
 #二年脉冲
 DD_on_bi_yearly_pulse_effect = {
+	if = {
+		limit = {
+			has_country_flag = DD_LOM_african_spread_culture_flag
+		}
+		country_event = {
+			id = DD_LOM.87
+		}
+	}
 	if = {
 		limit = {
 			is_emperor = yes
@@ -3350,8 +3497,41 @@ DD_on_alliance_broken_effect = {
 		}
 	}
 }
+#释放国家
+DD_on_country_released_effect = {
+	if = {
+		limit = {
+			NOT = {
+				tag = PAP
+			}
+			is_subject_of = FROM
+			FROM = {
+				has_government_attribute = release_subject_as_republic
+			}
+		}
+		change_government = republic
+	}
+}
 #附属关系，附庸，获得附庸
 DD_on_dependency_gained_effect = {
+	FROM = {
+		clr_country_flag = DD_italy_war_competitor_flag
+	}
+	if = {
+		limit = {
+			mission_completed = NYDD_LAN_fake_republic
+			FROM = {
+				OR = {
+					is_subject_of_type = vassal
+					is_subject_of_type = client_vassal
+					is_subject_of_type = incorporated_vassal
+				}
+			}
+		}
+		FROM = {
+			change_government = republic
+		}
+	}
 	if = {
 		limit = {
 			FROM = {
@@ -3532,7 +3712,9 @@ DD_on_dependency_gained_effect = {
 		swap_non_generic_missions = yes
 	}
 }
+#失去附属国
 DD_on_dependency_lost_effect = {
+
 	if = {
 		limit = {
 			NOT = {
@@ -3603,6 +3785,22 @@ DD_on_dependency_lost_effect = {
 		}
 		FROM = {
 			DD_german_fed_subject_lost_effect = yes
+		}
+	}
+}
+#外交吞并属国
+DD_on_diplomatic_annex_effect = {
+	if = {
+		limit = {
+			has_government_mechanic = DD_LAN_fake_republic_mechanic
+			NOT = {
+				has_idea = DD_LAN_ideas_7_2
+			}
+		}
+		add_government_power = {
+			mechanic_type = DD_LAN_fake_republic_mechanic
+			power_type = DD_LAN_fake_republic_power
+			value = -5
 		}
 	}
 }
@@ -3811,6 +4009,113 @@ DD_on_mil_exploited_effect = {
 #当发展度提升时
 #总集
 DD_on_each_development_effect = {
+	if = {
+		limit = {
+			owner = {
+				is_subject = yes
+				government = republic
+				overlord = {
+					has_government_mechanic = DD_LAN_fake_republic_mechanic
+				}
+			}
+		}
+		owner = {
+			overlord = {
+				add_government_power = {
+					mechanic_type = DD_LAN_fake_republic_mechanic
+					power_type = DD_LAN_fake_republic_power
+					value = 1
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			owner = {
+				has_government_attribute = has_LOM_faction
+			}
+		}
+		if = {
+			limit = {
+				DD_LOM_is_republicp_prov = yes
+			}
+			owner = {
+				change_variable = {
+					lom_republic_investment = 1
+				}
+			}
+		}
+		if = {
+			limit = {
+				DD_LOM_is_holyp_prov = yes
+			}
+			owner = {
+				change_variable = {
+					lom_holy_investment = 1
+				}
+			}
+		}
+		if = {
+			limit = {
+				DD_LOM_is_empirep_prov = yes
+			}
+			owner = {
+				change_variable = {
+					lom_empire_investment = 1
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_province_modifier = DD_LOM_65a_modifier
+		}
+		random = {
+			chance = 20
+			add_base_$type$ = 1
+		}
+	}
+	if = {
+		limit = {
+			owner = {
+				has_government_attribute = has_LOM_faction
+			}
+			region = italy_region
+		}
+		if = {
+			limit = {
+				DD_LOM_is_republicp_prov = yes
+			}
+			owner = {
+				add_disaster_progress = {
+					value = -1
+					disaster = DD_LOM_republic_pai_angry_disater
+				}
+			}
+		}
+		if = {
+			limit = {
+				DD_LOM_is_holyp_prov = yes
+			}
+			owner = {
+				add_disaster_progress = {
+					value = -1
+					disaster = DD_LOM_holy_pai_angry_disater
+				}
+			}
+		}
+		if = {
+			limit = {
+				DD_LOM_is_empirep_prov = yes
+			}
+			owner = {
+				add_disaster_progress = {
+					value = -1
+					disaster = DD_LOM_empire_pai_angry_disater
+				}
+			}
+		}
+	}
 	if = {
 		limit = {
 			DD_LOM_is_holyp_prov = yes
@@ -4059,6 +4364,27 @@ DD_on_mil_development_effect = {
 }
 #当宣战时
 DD_on_war_declaration_effect = {
+	#假如施瓦本不能如期触发意大利战争
+	if = {
+		limit = {
+			NOT = {
+				has_global_flag = DD_italy_war_start_flag
+			}
+			OR = {
+				capital_scope = {
+					region = italy_region
+				}
+				FROM = {
+					capital_scope = {
+						region = italy_region
+					}
+				}
+			}
+		}
+		country_event = {
+			id = DD_LOM.30
+		}
+	}
 	if = {
 		limit = {
 			has_country_flag = DD_call_favor_subject_into_war_flag
@@ -4742,6 +5068,85 @@ DD_on_barrage_effect = {
 		}
 	}
 }
+#任意建筑建造或者摧毁
+DD_on_any_built_effect = {
+	if = {
+		limit = {
+			owner = {
+				has_government_attribute = has_LOM_faction
+			}
+		}
+		if = {
+			limit = {
+				DD_LOM_is_republicp_prov = yes
+			}
+			owner = {
+				change_variable = {
+					lom_republic_investment = 1
+				}
+			}
+		}
+		if = {
+			limit = {
+				DD_LOM_is_holyp_prov = yes
+			}
+			owner = {
+				change_variable = {
+					lom_holy_investment = 1
+				}
+			}
+		}
+		if = {
+			limit = {
+				DD_LOM_is_empirep_prov = yes
+			}
+			owner = {
+				change_variable = {
+					lom_empire_investment = 1
+				}
+			}
+		}
+	}
+}
+DD_on_any_destoryed_effect = {
+	if = {
+		limit = {
+			owner = {
+				has_government_attribute = has_LOM_faction
+			}
+		}
+		if = {
+			limit = {
+				DD_LOM_is_republicp_prov = yes
+			}
+			owner = {
+				change_variable = {
+					lom_republic_investment = -1
+				}
+			}
+		}
+		if = {
+			limit = {
+				DD_LOM_is_holyp_prov = yes
+			}
+			owner = {
+				change_variable = {
+					lom_holy_investment = -1
+				}
+			}
+		}
+		if = {
+			limit = {
+				DD_LOM_is_empirep_prov = yes
+			}
+			owner = {
+				change_variable = {
+					lom_empire_investment = -1
+				}
+			}
+		}
+	}
+}
 #法院建造和摧毁
 DD_on_courthouse_built = {
 	if = {
@@ -4763,7 +5168,7 @@ DD_on_courthouse_destroyed = {
 		add_nationalism = 5
 	}
 }
-#建教堂
+#建造教堂
 DD_temple_built_effect = {
 	if = {
 		limit = {
@@ -5076,12 +5481,22 @@ DD_on_mandate_of_heaven_gained_effect = {
 DD_election_reelect_effect = {
 	if = {
 		limit = {
-		  has_government_mechanic = NYAB_HMU_absulute_mechanic
+			has_government_mechanic = DD_LAN_fake_republic_mechanic
 		}
 		add_government_power = {
-		  mechanic_type = NYAB_HMU_absulute_mechanic
-		  power_type = NYAB_HMU_absulute_mechanic_power
-		  value = 10
+			mechanic_type = DD_LAN_fake_republic_mechanic
+			power_type = DD_LAN_fake_republic_power
+			value = -5
+		}
+	}
+	if = {
+		limit = {
+			has_government_mechanic = NYAB_HMU_absulute_mechanic
+		}
+		add_government_power = {
+			mechanic_type = NYAB_HMU_absulute_mechanic
+			power_type = NYAB_HMU_absulute_mechanic_power
+			value = 10
 		}
 	}
 }
@@ -5098,6 +5513,7 @@ DD_election_every_new_ruler_effect = {
 		}
 	}
 }
+#选举
 DD_election_adm_ruler_effect = {
 	DD_election_every_new_ruler_effect = yes
 	if = {
@@ -5111,6 +5527,25 @@ DD_election_adm_ruler_effect = {
 		add_disaster_progress = {
 			value = -10
 			disaster = DD_LOM_republic_pai_angry_disater
+		}
+	}
+	if = {
+		limit = {
+			mission_completed = NYDD_LOM_holy_agent
+		}
+		random_list = {
+			1 = {
+				change_ruler_stat = {
+					type = dip
+					amount = 1
+				}
+			}
+			1 = {
+				change_ruler_stat = {
+					type = mil
+					amount = 1
+				}
+			}
 		}
 	}
 }
@@ -5129,6 +5564,25 @@ DD_election_dip_ruler_effect = {
 			disaster = DD_LOM_holy_pai_angry_disater
 		}
 	}
+	if = {
+		limit = {
+			mission_completed = NYDD_LOM_republic_agent
+		}
+		random_list = {
+			1 = {
+				change_ruler_stat = {
+					type = adm
+					amount = 1
+				}
+			}
+			1 = {
+				change_ruler_stat = {
+					type = mil
+					amount = 1
+				}
+			}
+		}
+	}
 }
 DD_election_mil_ruler_effect = {
 	DD_election_every_new_ruler_effect = yes
@@ -5143,6 +5597,25 @@ DD_election_mil_ruler_effect = {
 		add_disaster_progress = {
 			value = -10
 			disaster = DD_LOM_empire_pai_angry_disater
+		}
+	}
+	if = {
+		limit = {
+			mission_completed = NYDD_LOM_empire_agent
+		}
+		random_list = {
+			1 = {
+				change_ruler_stat = {
+					type = adm
+					amount = 1
+				}
+			}
+			1 = {
+				change_ruler_stat = {
+					type = dip
+					amount = 1
+				}
+			}
 		}
 	}
 }

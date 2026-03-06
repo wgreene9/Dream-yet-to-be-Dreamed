@@ -740,18 +740,29 @@ VAL_rome_missions_slot_1 = {
 		icon = mission_galleys_in_port
 		position = 7
 		required_missions = { VAL_expansion_missions_4 }
-		provinces_to_highlight = { province_id = 2315 }
+		provinces_to_highlight = {
+			OR = {
+				province_id = 2315
+				province_id = 4316
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
 
 		trigger = {
 			OR = {
-				owns_or_non_sovereign_subject_of = 2315
 				2315 = {
 					owner = {
 						has_opinion = {
 							who = root
-							value = 100
+							value = 125
 						}
 					}
+				}
+				AND = {
+					owns_or_non_sovereign_subject_of = 2315
+					owns_or_non_sovereign_subject_of = 4316
 				}
 			}
 		}
@@ -885,7 +896,7 @@ VAL_rome_missions_slot_1 = {
 					}
 				}
 				custom_tooltip = DD_VAL_unlock_decisions_5_desc
-				set_country_flag = DD_VAL_unlock_decisions_5
+				set_country_flag = DD_allow_suyishi_flag
 			}
 		}
 	}

@@ -18,8 +18,19 @@ fleet_in_being = {
 				duration = 5475
 			}
 		}
+		if = {
+			limit = {
+				has_country_flag = DD_improve_normal_naval_doctrines_flag
+			}
+			add_country_modifier = {
+				name = fleet_in_being_DD_improve
+				duration = -1
+			}
+		}
 	}
-	removed_effect = {}
+	removed_effect = {
+		remove_country_modifier = fleet_in_being_DD_improve
+	}
 
 	button_gfx = 1
 }
@@ -44,8 +55,19 @@ free_oarsmen = {
 				duration = 5475
 			}
 		}
+		if = {
+			limit = {
+				has_country_flag = DD_improve_normal_naval_doctrines_flag
+			}
+			add_country_modifier = {
+				name = free_oarsmen_DD_improve
+				duration = -1
+			}
+		}
 	}
-	removed_effect = {}
+	removed_effect = {
+		remove_country_modifier = free_oarsmen_DD_improve
+	}
 
 	button_gfx = 2
 }
@@ -70,8 +92,19 @@ merchant_navy = {
 				duration = 5475
 			}
 		}
+		if = {
+			limit = {
+				has_country_flag = DD_improve_normal_naval_doctrines_flag
+			}
+			add_country_modifier = {
+				name = merchant_navy_DD_improve
+				duration = -1
+			}
+		}
 	}
-	removed_effect = {}
+	removed_effect = {
+		remove_country_modifier = merchant_navy_DD_improve
+	}
 
 	button_gfx = 3
 }
@@ -96,6 +129,18 @@ ship_boarding = {
 				duration = 5475
 			}
 		}
+		if = {
+			limit = {
+				has_country_flag = DD_improve_normal_naval_doctrines_flag
+			}
+			add_country_modifier = {
+				name = ship_boarding_DD_improve
+				duration = -1
+			}
+		}
+	}
+	removed_effect = {
+		remove_country_modifier = ship_boarding_DD_improve
 	}
 
 	button_gfx = 4
@@ -112,8 +157,20 @@ DD_marines_doctrines = {
 		global_naval_barrage_cost = -0.5
 		allowed_marine_fraction = 0.25
 	}
-	effect = {}
-	removed_effect = {}
+	effect = {
+		if = {
+			limit = {
+				has_country_flag = DD_improve_normal_naval_doctrines_flag
+			}
+			add_country_modifier = {
+				name = marines_doctrines_DD_improve
+				duration = -1
+			}
+		}
+	}
+	removed_effect = {
+		remove_country_modifier = marines_doctrines_DD_improve
+	}
 
 	button_gfx = 7
 }

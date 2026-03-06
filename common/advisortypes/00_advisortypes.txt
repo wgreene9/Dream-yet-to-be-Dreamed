@@ -40,7 +40,7 @@ philosopher = {
 		trigger = { owner = {  has_country_modifier = mam_adm_advisors_generate_idea_cost_modifier  } }
 		modifier = { idea_cost = -0.01 }
 	}
-	
+
 	# Bonus
 	prestige = 1
 	skill_scaled_modifier = {
@@ -48,48 +48,51 @@ philosopher = {
 		modifier = { reform_progress_growth = 0.03 }
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				has_country_flag = 5_gov_cap_bonus_flag 
+		trigger = {
+			owner = {
+				has_country_flag = 5_gov_cap_bonus_flag
 			}
 		}
 		modifier = {
 			governing_capacity_modifier = 0.03
 		}
-	}	
+	}
 
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				has_country_flag = fin_fine_finances_flag 
+		trigger = {
+			owner = {
+				has_country_flag = fin_fine_finances_flag
 			}
 		}
 		modifier = {
 			global_tax_modifier = 0.05
 		}
-	}	
+	}
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = republican_tradition_from_advisors 
+			owner = {
+				OR = {
+					has_government_attribute = republican_tradition_from_advisors
+					has_country_flag = DD_republican_tradition_from_advisors
+				}
 			}
 		}
 		modifier = {
-			republican_tradition = 0.02 
+			republican_tradition = 0.02
 		}
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = {  
-				is_emperor_of_china = yes 
+		trigger = {
+			owner = {
+				is_emperor_of_china = yes
 			}
 		}
 		modifier = { meritocracy = 0.25 }
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				has_country_flag = mng_dev_per_adm_advisor_level_flag 
+		trigger = {
+			owner = {
+				has_country_flag = mng_dev_per_adm_advisor_level_flag
 			}
 		}
 		modifier = {
@@ -104,12 +107,12 @@ philosopher = {
 	}
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = advisors_generate_innovativeness 
+			owner = {
+				has_government_attribute = advisors_generate_innovativeness
 			}
 		}
 		modifier = {
-			yearly_innovativeness = 0.02 
+			yearly_innovativeness = 0.02
 		}
 	}
 
@@ -127,7 +130,7 @@ philosopher = {
 	chance = {
 		factor = 1
 	}
-	
+
 	ai_will_do = {
 		factor = 1
 	}
@@ -165,15 +168,15 @@ natural_scientist = {
 
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = advisors_generate_innovativeness 
+			owner = {
+				has_government_attribute = advisors_generate_innovativeness
 			}
 		}
 		modifier = {
-			yearly_innovativeness = 0.02 
+			yearly_innovativeness = 0.02
 		}
 	}
-	
+
 	# Bonus
 	production_efficiency = 0.10
 	skill_scaled_modifier = {
@@ -181,9 +184,9 @@ natural_scientist = {
 		modifier = { reform_progress_growth = 0.03 }
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				has_country_flag = 5_gov_cap_bonus_flag 
+		trigger = {
+			owner = {
+				has_country_flag = 5_gov_cap_bonus_flag
 			}
 		}
 		modifier = {
@@ -192,37 +195,40 @@ natural_scientist = {
 	}
 
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				has_country_flag = fin_fine_finances_flag 
+		trigger = {
+			owner = {
+				has_country_flag = fin_fine_finances_flag
 			}
 		}
 		modifier = {
 			global_tax_modifier = 0.05
 		}
-	}	
+	}
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = republican_tradition_from_advisors 
+			owner = {
+				OR = {
+					has_government_attribute = republican_tradition_from_advisors
+					has_country_flag = DD_republican_tradition_from_advisors
+				}
 			}
 		}
 		modifier = {
-			republican_tradition = 0.02 
+			republican_tradition = 0.02
 		}
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = {  
-				is_emperor_of_china = yes 
+		trigger = {
+			owner = {
+				is_emperor_of_china = yes
 			}
 		}
 		modifier = { meritocracy = 0.25 }
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				has_country_flag = mng_dev_per_adm_advisor_level_flag 
+		trigger = {
+			owner = {
+				has_country_flag = mng_dev_per_adm_advisor_level_flag
 			}
 		}
 		modifier = {
@@ -250,7 +256,7 @@ natural_scientist = {
 	chance = {
 		factor = 1
 	}
-	
+
 	ai_will_do = {
 		factor = 1.2
 	}
@@ -288,15 +294,15 @@ artist = {
 
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = advisors_generate_innovativeness 
+			owner = {
+				has_government_attribute = advisors_generate_innovativeness
 			}
 		}
 		modifier = {
-			yearly_innovativeness = 0.02 
+			yearly_innovativeness = 0.02
 		}
 	}
-	
+
 	# Bonus
 	stability_cost_modifier = -0.10
 	skill_scaled_modifier = {
@@ -304,9 +310,9 @@ artist = {
 		modifier = { reform_progress_growth = 0.03 }
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				has_country_flag = 5_gov_cap_bonus_flag 
+		trigger = {
+			owner = {
+				has_country_flag = 5_gov_cap_bonus_flag
 			}
 		}
 		modifier = {
@@ -315,37 +321,40 @@ artist = {
 	}
 
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				has_country_flag = fin_fine_finances_flag 
+		trigger = {
+			owner = {
+				has_country_flag = fin_fine_finances_flag
 			}
 		}
 		modifier = {
 			global_tax_modifier = 0.05
 		}
-	}	
+	}
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = republican_tradition_from_advisors 
+			owner = {
+				OR = {
+					has_government_attribute = republican_tradition_from_advisors
+					has_country_flag = DD_republican_tradition_from_advisors
+				}
 			}
 		}
 		modifier = {
-			republican_tradition = 0.02 
+			republican_tradition = 0.02
 		}
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = {  
-				is_emperor_of_china = yes 
+		trigger = {
+			owner = {
+				is_emperor_of_china = yes
 			}
 		}
 		modifier = { meritocracy = 0.25 }
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				has_country_flag = mng_dev_per_adm_advisor_level_flag 
+		trigger = {
+			owner = {
+				has_country_flag = mng_dev_per_adm_advisor_level_flag
 			}
 		}
 		modifier = {
@@ -369,10 +378,10 @@ artist = {
 			monthly_persian_influence = 0.1
 		}
 	}
-	
+
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
+			owner = {
 				has_country_flag = ned_artist_is_architect_flag
 			}
 		}
@@ -384,7 +393,7 @@ artist = {
 	chance = {
 		factor = 1
 	}
-	
+
 	ai_will_do = {
 		factor = 1
 		modifier = {
@@ -430,15 +439,15 @@ treasurer = {
 
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = advisors_generate_innovativeness 
+			owner = {
+				has_government_attribute = advisors_generate_innovativeness
 			}
 		}
 		modifier = {
-			yearly_innovativeness = 0.02 
+			yearly_innovativeness = 0.02
 		}
 	}
-	
+
 	# Bonus
 	global_tax_modifier = 0.1
 	skill_scaled_modifier = {
@@ -446,9 +455,9 @@ treasurer = {
 		modifier = { reform_progress_growth = 0.03 }
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				has_country_flag = 5_gov_cap_bonus_flag 
+		trigger = {
+			owner = {
+				has_country_flag = 5_gov_cap_bonus_flag
 			}
 		}
 		modifier = {
@@ -457,44 +466,47 @@ treasurer = {
 	}
 
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				has_country_flag = fin_fine_finances_flag 
+		trigger = {
+			owner = {
+				has_country_flag = fin_fine_finances_flag
 			}
 		}
 		modifier = {
 			global_tax_modifier = 0.05
 		}
-	}	
+	}
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = republican_tradition_from_advisors 
+			owner = {
+				OR = {
+					has_government_attribute = republican_tradition_from_advisors
+					has_country_flag = DD_republican_tradition_from_advisors
+				}
 			}
 		}
 		modifier = {
-			republican_tradition = 0.02 
+			republican_tradition = 0.02
 		}
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = {  
-				is_emperor_of_china = yes 
+		trigger = {
+			owner = {
+				is_emperor_of_china = yes
 			}
 		}
 		modifier = { meritocracy = 0.25 }
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				has_country_flag = mng_dev_per_adm_advisor_level_flag 
+		trigger = {
+			owner = {
+				has_country_flag = mng_dev_per_adm_advisor_level_flag
 			}
 		}
 		modifier = {
 			development_cost = -0.02
 		}
 	}
-	
+
 	skill_scaled_modifier = {
 		trigger = {
 			owner = {
@@ -522,11 +534,11 @@ treasurer = {
 			monthly_persian_influence = 0.03
 		}
 	}
-	
+
 	chance = {
 		factor = 1
 	}
-	
+
 	ai_will_do = {
 		factor = 1.5
 	}
@@ -564,15 +576,15 @@ theologian = {
 
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = advisors_generate_innovativeness 
+			owner = {
+				has_government_attribute = advisors_generate_innovativeness
 			}
 		}
 		modifier = {
-			yearly_innovativeness = 0.02 
+			yearly_innovativeness = 0.02
 		}
 	}
-	
+
 	# Bonus
 	global_unrest = -2
 	skill_scaled_modifier = {
@@ -580,9 +592,9 @@ theologian = {
 		modifier = { reform_progress_growth = 0.03 }
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				has_country_flag = 5_gov_cap_bonus_flag 
+		trigger = {
+			owner = {
+				has_country_flag = 5_gov_cap_bonus_flag
 			}
 		}
 		modifier = {
@@ -591,9 +603,9 @@ theologian = {
 	}
 
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				has_country_flag = geo_advisor_scaling_flag 
+		trigger = {
+			owner = {
+				has_country_flag = geo_advisor_scaling_flag
 			}
 		}
 		modifier = {
@@ -601,37 +613,40 @@ theologian = {
 		}
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				has_country_flag = fin_fine_finances_flag 
+		trigger = {
+			owner = {
+				has_country_flag = fin_fine_finances_flag
 			}
 		}
 		modifier = {
 			global_tax_modifier = 0.05
 		}
-	}	
+	}
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = republican_tradition_from_advisors 
+			owner = {
+				OR = {
+					has_government_attribute = republican_tradition_from_advisors
+					has_country_flag = DD_republican_tradition_from_advisors
+				}
 			}
 		}
 		modifier = {
-			republican_tradition = 0.02 
+			republican_tradition = 0.02
 		}
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = {  
-				is_emperor_of_china = yes 
+		trigger = {
+			owner = {
+				is_emperor_of_china = yes
 			}
 		}
 		modifier = { meritocracy = 0.25 }
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				has_country_flag = mng_dev_per_adm_advisor_level_flag 
+		trigger = {
+			owner = {
+				has_country_flag = mng_dev_per_adm_advisor_level_flag
 			}
 		}
 		modifier = {
@@ -655,7 +670,7 @@ theologian = {
 			monthly_persian_influence = 0.03
 		}
 	}
-	
+
 	skill_scaled_modifier = {
 		trigger = {
 			owner = {
@@ -667,12 +682,12 @@ theologian = {
 			tolerance_heathen = 0.25
 		}
 	}
-	
+
 	chance = {
 		factor = 1
 
 	}
-	
+
 	ai_will_do = {
 		factor = 1
 		modifier = {
@@ -718,15 +733,15 @@ master_of_mint = {
 
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = advisors_generate_innovativeness 
+			owner = {
+				has_government_attribute = advisors_generate_innovativeness
 			}
 		}
 		modifier = {
-			yearly_innovativeness = 0.02 
+			yearly_innovativeness = 0.02
 		}
 	}
-	
+
 	# Bonus
 	inflation_reduction = 0.10
 	skill_scaled_modifier = {
@@ -734,9 +749,9 @@ master_of_mint = {
 		modifier = { reform_progress_growth = 0.03 }
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				has_country_flag = 5_gov_cap_bonus_flag 
+		trigger = {
+			owner = {
+				has_country_flag = 5_gov_cap_bonus_flag
 			}
 		}
 		modifier = {
@@ -744,8 +759,8 @@ master_of_mint = {
 		}
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
+		trigger = {
+			owner = {
 				mission_completed = YEM_eastern_hub
 			}
 		}
@@ -755,37 +770,40 @@ master_of_mint = {
 	}
 
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				has_country_flag = fin_fine_finances_flag 
+		trigger = {
+			owner = {
+				has_country_flag = fin_fine_finances_flag
 			}
 		}
 		modifier = {
 			global_tax_modifier = 0.05
 		}
-	}	
+	}
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = republican_tradition_from_advisors 
+			owner = {
+				OR = {
+					has_government_attribute = republican_tradition_from_advisors
+					has_country_flag = DD_republican_tradition_from_advisors
+				}
 			}
 		}
 		modifier = {
-			republican_tradition = 0.02 
+			republican_tradition = 0.02
 		}
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = {  
-				is_emperor_of_china = yes 
+		trigger = {
+			owner = {
+				is_emperor_of_china = yes
 			}
 		}
 		modifier = { meritocracy = 0.25 }
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				has_country_flag = mng_dev_per_adm_advisor_level_flag 
+		trigger = {
+			owner = {
+				has_country_flag = mng_dev_per_adm_advisor_level_flag
 			}
 		}
 		modifier = {
@@ -809,11 +827,11 @@ master_of_mint = {
 			monthly_persian_influence = 0.03
 		}
 	}
-	
+
 	chance = {
 		factor = 1
 	}
-	
+
 	ai_will_do = {
 		factor = 1.2
 		modifier = {
@@ -853,7 +871,7 @@ inquisitor = {
 		trigger = { owner = {  has_country_modifier = mam_adm_advisors_generate_idea_cost_modifier  } }
 		modifier = { idea_cost = -0.01 }
 	}
-	
+
 	skill_scaled_modifier = {
 		trigger = { owner = {  has_country_flag = azt_inquisitor_buff_flag  } }
 		modifier = { monthly_blood = 0.02 }
@@ -861,15 +879,15 @@ inquisitor = {
 
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = advisors_generate_innovativeness 
+			owner = {
+				has_government_attribute = advisors_generate_innovativeness
 			}
 		}
 		modifier = {
-			yearly_innovativeness = 0.02 
+			yearly_innovativeness = 0.02
 		}
 	}
-	
+
 	# Bonus
 	global_missionary_strength = 0.02
 	skill_scaled_modifier = {
@@ -877,9 +895,9 @@ inquisitor = {
 		modifier = { reform_progress_growth = 0.03 }
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				has_country_flag = 5_gov_cap_bonus_flag 
+		trigger = {
+			owner = {
+				has_country_flag = 5_gov_cap_bonus_flag
 			}
 		}
 		modifier = {
@@ -888,9 +906,9 @@ inquisitor = {
 	}
 
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				has_country_flag = geo_advisor_scaling_flag 
+		trigger = {
+			owner = {
+				has_country_flag = geo_advisor_scaling_flag
 			}
 		}
 		modifier = {
@@ -898,37 +916,40 @@ inquisitor = {
 		}
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				has_country_flag = fin_fine_finances_flag 
+		trigger = {
+			owner = {
+				has_country_flag = fin_fine_finances_flag
 			}
 		}
 		modifier = {
 			global_tax_modifier = 0.05
 		}
-	}	
+	}
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = republican_tradition_from_advisors 
+			owner = {
+				OR = {
+					has_government_attribute = republican_tradition_from_advisors
+					has_country_flag = DD_republican_tradition_from_advisors
+				}
 			}
 		}
 		modifier = {
-			republican_tradition = 0.02 
+			republican_tradition = 0.02
 		}
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = {  
-				is_emperor_of_china = yes 
+		trigger = {
+			owner = {
+				is_emperor_of_china = yes
 			}
 		}
 		modifier = { meritocracy = 0.25 }
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				has_country_flag = mng_dev_per_adm_advisor_level_flag 
+		trigger = {
+			owner = {
+				has_country_flag = mng_dev_per_adm_advisor_level_flag
 			}
 		}
 		modifier = {
@@ -941,11 +962,11 @@ inquisitor = {
 		}
 		modifier = { global_heretic_missionary_strength = 0.01 }
 	}
-	
+
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				has_country_flag = empower_inquisitors_flag 
+		trigger = {
+			owner = {
+				has_country_flag = empower_inquisitors_flag
 			}
 		}
 		modifier = {
@@ -963,7 +984,7 @@ inquisitor = {
 			monthly_persian_influence = 0.03
 		}
 	}
-	
+
 	chance = {
 		factor = 1
 		modifier = {
@@ -971,7 +992,7 @@ inquisitor = {
 			has_owner_religion = no
 		}
 	}
-	
+
 	ai_will_do = {
 		factor = 1.2
 		modifier = {
@@ -993,6 +1014,17 @@ inquisitor = {
 ######################################################
 statesman = {
 	monarch_power = DIP
+
+	skill_scaled_modifier = {
+		trigger = {
+			owner = {
+				has_country_flag = DD_statesman_give_2_min_autonomy_in_territories
+			}
+		}
+		modifier = {
+			min_autonomy_in_territories = -0.02
+		}
+	}
 	skill_scaled_modifier = {
 		trigger = {
 			owner = {
@@ -1007,21 +1039,21 @@ statesman = {
 
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = advisors_generate_innovativeness 
+			owner = {
+				has_government_attribute = advisors_generate_innovativeness
 			}
 		}
 		modifier = {
-			yearly_innovativeness = 0.02 
+			yearly_innovativeness = 0.02
 		}
 	}
-	
+
 	# Bonus
 	diplomatic_reputation = 1
 
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
+			owner = {
 				has_country_flag = jap_dip_advisor_culture_conversion_cost_flag
 			}
 		}
@@ -1029,28 +1061,31 @@ statesman = {
 			culture_conversion_cost = -0.05
 		}
 	}
-	
-	
+
+
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = republican_tradition_from_advisors 
+			owner = {
+				OR = {
+					has_government_attribute = republican_tradition_from_advisors
+					has_country_flag = DD_republican_tradition_from_advisors
+				}
 			}
 		}
 		modifier = {
-			republican_tradition = 0.02 
+			republican_tradition = 0.02
 		}
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				is_emperor_of_china = yes 
+		trigger = {
+			owner = {
+				is_emperor_of_china = yes
 			}
 		}
 		modifier = { meritocracy = 0.25 }
 	}
 	skill_scaled_modifier = {
-		trigger = { 
+		trigger = {
 			owner = { has_country_flag = mng_trade_eff_per_dip_advisor_level_flag }
 		}
 		modifier = {
@@ -1111,7 +1146,7 @@ statesman = {
 	chance = {
 		factor = 1
 	}
-	
+
 	ai_will_do = {
 		factor = 1
 	}
@@ -1134,22 +1169,22 @@ naval_reformer = {
 
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = advisors_generate_innovativeness 
+			owner = {
+				has_government_attribute = advisors_generate_innovativeness
 			}
 		}
 		modifier = {
-			yearly_innovativeness = 0.02 
+			yearly_innovativeness = 0.02
 		}
 	}
-	
+
 	# Bonus
-	
-	naval_morale = 0.1 
-	
+
+	naval_morale = 0.1
+
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
+			owner = {
 				has_reform = DD_ARA_haijunzhimindi_reform
 			}
 		}
@@ -1160,7 +1195,7 @@ naval_reformer = {
 
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
+			owner = {
 				has_country_flag = jap_dip_advisor_culture_conversion_cost_flag
 			}
 		}
@@ -1168,10 +1203,10 @@ naval_reformer = {
 			culture_conversion_cost = -0.05
 		}
 	}
-	
+
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
+			owner = {
 				mission_completed = BYZ_warehouse_of_the_east
 			}
 		}
@@ -1179,34 +1214,37 @@ naval_reformer = {
 			global_trade_power = 0.03
 		}
 	}
-	
+
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = republican_tradition_from_advisors 
+			owner = {
+				OR = {
+					has_government_attribute = republican_tradition_from_advisors
+					has_country_flag = DD_republican_tradition_from_advisors
+				}
 			}
 		}
 		modifier = {
-			republican_tradition = 0.02 
+			republican_tradition = 0.02
 		}
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				is_emperor_of_china = yes 
+		trigger = {
+			owner = {
+				is_emperor_of_china = yes
 			}
 		}
 		modifier = { meritocracy = 0.25 }
 	}
 	skill_scaled_modifier = {
-		trigger = { 
+		trigger = {
 			owner = { has_country_flag = mng_trade_eff_per_dip_advisor_level_flag }
 		}
 		modifier = {
 			trade_efficiency = 0.02
 		}
 	}
-	
+
 	chance = {
 		factor = 1
 		modifier = {
@@ -1218,7 +1256,7 @@ naval_reformer = {
 			owner = { primitives = yes }
 		}
 	}
-	
+
 	ai_will_do = {
 		factor = 1
 	}
@@ -1241,18 +1279,18 @@ trader = {
 
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = advisors_generate_innovativeness 
+			owner = {
+				has_government_attribute = advisors_generate_innovativeness
 			}
 		}
 		modifier = {
-			yearly_innovativeness = 0.02 
+			yearly_innovativeness = 0.02
 		}
 	}
 
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
+			owner = {
 				has_country_flag = hun_trader_scaling_bonus_flag
 			}
 		}
@@ -1260,13 +1298,13 @@ trader = {
 			reduced_trade_penalty_on_non_main_tradenode = 0.05
 		}
 	}
-	
+
 	# Bonus
 	trade_efficiency = 0.10
-	
+
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
+			owner = {
 				has_reform = DD_ARA_haijunzhimindi_reform
 			}
 		}
@@ -1277,7 +1315,7 @@ trader = {
 
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
+			owner = {
 				has_country_flag = jap_dip_advisor_culture_conversion_cost_flag
 			}
 		}
@@ -1285,10 +1323,10 @@ trader = {
 			culture_conversion_cost = -0.05
 		}
 	}
-	
+
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
+			owner = {
 				has_country_flag = oma_trader_advisor_trade_influence_buff_flag
 			}
 		}
@@ -1296,10 +1334,10 @@ trader = {
 			monthly_arabic_trade_influence_power = 0.02
 		}
 	}
-	
+
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
+			owner = {
 				has_country_flag = feo_merchant_loyalty_per_trader_level
 			}
 		}
@@ -1307,58 +1345,61 @@ trader = {
 			burghers_loyalty_modifier = 0.02
 		}
 	}
-	
+
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_country_flag = enable_special_trader_flag 
-			}
-		}
-		modifier = { 
-			mercantilism_cost = -0.05 
-		}
-	}
-	skill_scaled_modifier = {
-		trigger = {
-			owner = { 
-				has_government_attribute = republican_tradition_from_advisors 
+			owner = {
+				has_country_flag = enable_special_trader_flag
 			}
 		}
 		modifier = {
-			republican_tradition = 0.02 
+			mercantilism_cost = -0.05
 		}
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				is_emperor_of_china = yes 
+		trigger = {
+			owner = {
+				OR = {
+					has_government_attribute = republican_tradition_from_advisors
+					has_country_flag = DD_republican_tradition_from_advisors
+				}
+			}
+		}
+		modifier = {
+			republican_tradition = 0.02
+		}
+	}
+	skill_scaled_modifier = {
+		trigger = {
+			owner = {
+				is_emperor_of_china = yes
 			}
 		}
 		modifier = { meritocracy = 0.25 }
 	}
 	skill_scaled_modifier = {
-		trigger = { 
+		trigger = {
 			owner = { has_country_flag = mng_trade_eff_per_dip_advisor_level_flag }
 		}
-		modifier = { 
-			meritocracy = 0.25 
+		modifier = {
+			meritocracy = 0.25
 			trade_efficiency = 0.02
 		}
 	}
-	
+
 	skill_scaled_modifier = {
-		trigger = { 
+		trigger = {
 			owner = { has_country_flag = GER_upgrade_traders_flag }
 		}
-		modifier = { 
+		modifier = {
 			global_own_trade_power = 0.05
 		}
 	}
-	
+
 	chance = {
 		factor = 1
 	}
-	
+
 	ai_will_do = {
 		factor = 1
 		modifier = {
@@ -1385,21 +1426,21 @@ spymaster = {
 
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = advisors_generate_innovativeness 
+			owner = {
+				has_government_attribute = advisors_generate_innovativeness
 			}
 		}
 		modifier = {
-			yearly_innovativeness = 0.02 
+			yearly_innovativeness = 0.02
 		}
 	}
-	
+
 	# Bonus
 	spy_offence = 0.25
-	
+
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
+			owner = {
 				has_country_flag = jap_dip_advisor_culture_conversion_cost_flag
 			}
 		}
@@ -1407,39 +1448,42 @@ spymaster = {
 			culture_conversion_cost = -0.05
 		}
 	}
-	
+
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = republican_tradition_from_advisors 
+			owner = {
+				OR = {
+					has_government_attribute = republican_tradition_from_advisors
+					has_country_flag = DD_republican_tradition_from_advisors
+				}
 			}
 		}
 		modifier = {
-			republican_tradition = 0.02 
+			republican_tradition = 0.02
 		}
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				is_emperor_of_china = yes 
+		trigger = {
+			owner = {
+				is_emperor_of_china = yes
 			}
 		}
 		modifier = { meritocracy = 0.25 }
 	}
 	skill_scaled_modifier = {
-		trigger = { 
+		trigger = {
 			owner = { has_country_flag = mng_trade_eff_per_dip_advisor_level_flag }
 		}
-		modifier = { 
-			meritocracy = 0.25 
+		modifier = {
+			meritocracy = 0.25
 			trade_efficiency = 0.02
 		}
 	}
-	
+
 	chance = {
 		factor = 1
 	}
-	
+
 	ai_will_do = {
 		factor = 0.8
 	}
@@ -1462,21 +1506,21 @@ colonial_governor = {
 
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = advisors_generate_innovativeness 
+			owner = {
+				has_government_attribute = advisors_generate_innovativeness
 			}
 		}
 		modifier = {
-			yearly_innovativeness = 0.02 
+			yearly_innovativeness = 0.02
 		}
 	}
-	
+
 	# Bonus
 	global_tariffs = 0.10
-	
+
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
+			owner = {
 				has_country_flag = jap_dip_advisor_culture_conversion_cost_flag
 			}
 		}
@@ -1484,35 +1528,38 @@ colonial_governor = {
 			culture_conversion_cost = -0.05
 		}
 	}
-	
+
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = republican_tradition_from_advisors 
+			owner = {
+				OR = {
+					has_government_attribute = republican_tradition_from_advisors
+					has_country_flag = DD_republican_tradition_from_advisors
+				}
 			}
 		}
 		modifier = {
-			republican_tradition = 0.02 
+			republican_tradition = 0.02
 		}
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				is_emperor_of_china = yes 
+		trigger = {
+			owner = {
+				is_emperor_of_china = yes
 			}
 		}
 		modifier = { meritocracy = 0.25 }
 	}
 	skill_scaled_modifier = {
-		trigger = { 
+		trigger = {
 			owner = { has_country_flag = mng_trade_eff_per_dip_advisor_level_flag }
 		}
-		modifier = { 
-			meritocracy = 0.25 
+		modifier = {
+			meritocracy = 0.25
 			trade_efficiency = 0.02
 		}
 	}
-	
+
 	chance = {
 		factor = 1
 		modifier = {
@@ -1524,7 +1571,7 @@ colonial_governor = {
 			owner = { is_colonial_nation = yes }
 		}
 	}
-	
+
 	ai_will_do = {
 		factor = 1
 	}
@@ -1547,21 +1594,21 @@ diplomat = {
 
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = advisors_generate_innovativeness 
+			owner = {
+				has_government_attribute = advisors_generate_innovativeness
 			}
 		}
 		modifier = {
-			yearly_innovativeness = 0.02 
+			yearly_innovativeness = 0.02
 		}
 	}
-	
+
 	# Bonus
 	improve_relation_modifier = 0.2
-	
+
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
+			owner = {
 				has_country_flag = jap_dip_advisor_culture_conversion_cost_flag
 			}
 		}
@@ -1569,39 +1616,42 @@ diplomat = {
 			culture_conversion_cost = -0.05
 		}
 	}
-	
+
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = republican_tradition_from_advisors 
+			owner = {
+				OR = {
+					has_government_attribute = republican_tradition_from_advisors
+					has_country_flag = DD_republican_tradition_from_advisors
+				}
 			}
 		}
 		modifier = {
-			republican_tradition = 0.02 
+			republican_tradition = 0.02
 		}
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				is_emperor_of_china = yes 
+		trigger = {
+			owner = {
+				is_emperor_of_china = yes
 			}
 		}
 		modifier = { meritocracy = 0.25 }
 	}
 	skill_scaled_modifier = {
-		trigger = { 
+		trigger = {
 			owner = { has_country_flag = mng_trade_eff_per_dip_advisor_level_flag }
 		}
-		modifier = { 
-			meritocracy = 0.25 
+		modifier = {
+			meritocracy = 0.25
 			trade_efficiency = 0.02
 		}
 	}
 	skill_scaled_modifier = {
-		trigger = { 
+		trigger = {
 			owner = { has_government_attribute = GER_buff_diplomat_advisor_for_rhenish }
 		}
-		modifier = { 
+		modifier = {
 			accept_vassalization_reasons = 3
 		}
 	}
@@ -1621,11 +1671,11 @@ diplomat = {
 			ae_impact = -0.02
 		}
 	}
-	
+
 	chance = {
 		factor = 1
 	}
-	
+
 	ai_will_do = {
 		factor = 1
 	}
@@ -1648,21 +1698,21 @@ navigator = {
 
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = advisors_generate_innovativeness 
+			owner = {
+				has_government_attribute = advisors_generate_innovativeness
 			}
 		}
 		modifier = {
-			yearly_innovativeness = 0.02 
+			yearly_innovativeness = 0.02
 		}
 	}
-	
+
 	# Bonus
 	range = 0.20
-	
+
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
+			owner = {
 				has_reform = DD_ARA_haijunzhimindi_reform
 			}
 		}
@@ -1673,7 +1723,7 @@ navigator = {
 
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
+			owner = {
 				has_country_flag = jap_dip_advisor_culture_conversion_cost_flag
 			}
 		}
@@ -1681,31 +1731,34 @@ navigator = {
 			culture_conversion_cost = -0.05
 		}
 	}
-	
+
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = republican_tradition_from_advisors 
+			owner = {
+				OR = {
+					has_government_attribute = republican_tradition_from_advisors
+					has_country_flag = DD_republican_tradition_from_advisors
+				}
 			}
 		}
 		modifier = {
-			republican_tradition = 0.02 
+			republican_tradition = 0.02
 		}
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				is_emperor_of_china = yes 
+		trigger = {
+			owner = {
+				is_emperor_of_china = yes
 			}
 		}
 		modifier = { meritocracy = 0.25 }
 	}
 	skill_scaled_modifier = {
-		trigger = { 
+		trigger = {
 			owner = { has_country_flag = mng_trade_eff_per_dip_advisor_level_flag }
 		}
-		modifier = { 
-			meritocracy = 0.25 
+		modifier = {
+			meritocracy = 0.25
 			trade_efficiency = 0.02
 		}
 	}
@@ -1717,7 +1770,7 @@ navigator = {
 			owner = { NOT = { num_of_colonists = 1 } }
 		}
 	}
-	
+
 	ai_will_do = {
 		factor = 1.2
 	}
@@ -1745,40 +1798,43 @@ army_reformer = {
 
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = advisors_generate_innovativeness 
+			owner = {
+				has_government_attribute = advisors_generate_innovativeness
 			}
 		}
 		modifier = {
-			yearly_innovativeness = 0.02 
+			yearly_innovativeness = 0.02
 		}
 	}
-	
+
 	# Bonus
 	land_morale = 0.10
 
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = republican_tradition_from_advisors 
+			owner = {
+				OR = {
+					has_government_attribute = republican_tradition_from_advisors
+					has_country_flag = DD_republican_tradition_from_advisors
+				}
 			}
 		}
-		modifier = { 
+		modifier = {
 			meritocracy = 0.25
-			republican_tradition = 0.02 
+			republican_tradition = 0.02
 		}
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				is_emperor_of_china = yes 
+		trigger = {
+			owner = {
+				is_emperor_of_china = yes
 			}
 		}
 		modifier = { meritocracy = 0.25 }
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
+		trigger = {
+			owner = {
 				has_country_flag = hsn_has_scaling_advisors
 			}
 		}
@@ -1787,8 +1843,8 @@ army_reformer = {
 
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_country_flag = ven_offensive_reward_flag 
+			owner = {
+				has_country_flag = ven_offensive_reward_flag
 			}
 		}
 		modifier = {
@@ -1799,7 +1855,7 @@ army_reformer = {
 	chance = {
 		factor = 1
 	}
-	
+
 	ai_will_do = {
 		factor = 1.8
 	}
@@ -1822,62 +1878,65 @@ army_organiser = {
 
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = advisors_generate_innovativeness 
+			owner = {
+				has_government_attribute = advisors_generate_innovativeness
 			}
 		}
 		modifier = {
-			yearly_innovativeness = 0.02 
+			yearly_innovativeness = 0.02
 		}
 	}
-	
+
 	# Bonus
 	land_forcelimit_modifier = 0.10
 
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
+			owner = {
 				mission_completed = BYZ_foreign_officers
 			}
 		}
-		modifier = { 
+		modifier = {
 			mercenary_cost = -0.03
 		}
 	}
-	
+
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
+			owner = {
 				has_country_flag = moghulistan_organizer_flag
 			}
 		}
-		modifier = { 
+		modifier = {
 			available_province_loot = 0.05
 		}
 	}
-	
+
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = republican_tradition_from_advisors 
+			owner = {
+				OR = {
+					has_government_attribute = republican_tradition_from_advisors
+					has_country_flag = DD_republican_tradition_from_advisors
+				}
 			}
 		}
-		modifier = { 
+		modifier = {
 			meritocracy = 0.25
-			republican_tradition = 0.02 
+			republican_tradition = 0.02
 		}
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				is_emperor_of_china = yes 
+		trigger = {
+			owner = {
+				is_emperor_of_china = yes
 			}
 		}
 		modifier = { meritocracy = 0.25 }
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
+		trigger = {
+			owner = {
 				has_country_flag = hsn_has_scaling_advisors
 			}
 		}
@@ -1885,8 +1944,8 @@ army_organiser = {
 	}
 
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
+		trigger = {
+			owner = {
 				has_country_flag = ven_quantity_reward_flag
 			}
 		}
@@ -1896,7 +1955,7 @@ army_organiser = {
 	chance = {
 		factor = 1
 	}
-	
+
 	ai_will_do = {
 		factor = 1.3
 	}
@@ -1919,51 +1978,54 @@ commandant = {
 
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = advisors_generate_innovativeness 
+			owner = {
+				has_government_attribute = advisors_generate_innovativeness
 			}
 		}
 		modifier = {
-			yearly_innovativeness = 0.02 
+			yearly_innovativeness = 0.02
 		}
 	}
 
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_country_flag = ven_offensive_reward_flag 
+			owner = {
+				has_country_flag = ven_offensive_reward_flag
 			}
 		}
 		modifier = {
 			siege_ability = 0.03
 		}
 	}
-	
+
 	# Bonus
 	discipline = 0.05
 
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = republican_tradition_from_advisors 
+			owner = {
+				OR = {
+					has_government_attribute = republican_tradition_from_advisors
+					has_country_flag = DD_republican_tradition_from_advisors
+				}
 			}
 		}
-		modifier = { 
+		modifier = {
 			meritocracy = 0.25
-			republican_tradition = 0.02 
+			republican_tradition = 0.02
 		}
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				is_emperor_of_china = yes 
+		trigger = {
+			owner = {
+				is_emperor_of_china = yes
 			}
 		}
 		modifier = { meritocracy = 0.25 }
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
+		trigger = {
+			owner = {
 				has_country_flag = hsn_has_scaling_advisors
 			}
 		}
@@ -1973,7 +2035,7 @@ commandant = {
 	chance = {
 		factor = 1
 	}
-	
+
 	ai_will_do = {
 		factor = 1.8
 	}
@@ -1996,40 +2058,43 @@ quartermaster = {
 
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = advisors_generate_innovativeness 
+			owner = {
+				has_government_attribute = advisors_generate_innovativeness
 			}
 		}
 		modifier = {
-			yearly_innovativeness = 0.02 
+			yearly_innovativeness = 0.02
 		}
 	}
-	
+
 	# Bonus
 	reinforce_speed = 0.33
 
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = republican_tradition_from_advisors 
+			owner = {
+				OR = {
+					has_government_attribute = republican_tradition_from_advisors
+					has_country_flag = DD_republican_tradition_from_advisors
+				}
 			}
 		}
-		modifier = { 
+		modifier = {
 			meritocracy = 0.25
-			republican_tradition = 0.02 
+			republican_tradition = 0.02
 		}
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				is_emperor_of_china = yes 
+		trigger = {
+			owner = {
+				is_emperor_of_china = yes
 			}
 		}
 		modifier = { meritocracy = 0.25 }
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
+		trigger = {
+			owner = {
 				has_country_flag = hsn_has_scaling_advisors
 			}
 		}
@@ -2037,8 +2102,8 @@ quartermaster = {
 	}
 
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
+		trigger = {
+			owner = {
 				has_country_flag = ven_quantity_reward_flag
 			}
 		}
@@ -2048,7 +2113,7 @@ quartermaster = {
 	chance = {
 		factor = 1
 	}
-	
+
 	ai_will_do = {
 		factor = 1
 		modifier = {
@@ -2075,40 +2140,43 @@ recruitmaster = {
 
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = advisors_generate_innovativeness 
+			owner = {
+				has_government_attribute = advisors_generate_innovativeness
 			}
 		}
 		modifier = {
-			yearly_innovativeness = 0.02 
+			yearly_innovativeness = 0.02
 		}
 	}
-	
+
 	# Bonus
 	global_manpower_modifier = 0.10
 
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = republican_tradition_from_advisors 
+			owner = {
+				OR = {
+					has_government_attribute = republican_tradition_from_advisors
+					has_country_flag = DD_republican_tradition_from_advisors
+				}
 			}
 		}
-		modifier = { 
+		modifier = {
 			meritocracy = 0.25
-			republican_tradition = 0.02 
+			republican_tradition = 0.02
 		}
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				is_emperor_of_china = yes 
+		trigger = {
+			owner = {
+				is_emperor_of_china = yes
 			}
 		}
 		modifier = { meritocracy = 0.25 }
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
+		trigger = {
+			owner = {
 				has_country_flag = hsn_has_scaling_advisors
 			}
 		}
@@ -2116,19 +2184,19 @@ recruitmaster = {
 	}
 
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
+		trigger = {
+			owner = {
 				has_country_flag = ven_quantity_reward_flag
 			}
 		}
 		modifier = { no_cost_for_reinforcing = yes }
 	}
-	
+
 
 	chance = {
 		factor = 1
 	}
-	
+
 	ai_will_do = {
 		factor = 1.1
 		modifier = {
@@ -2155,40 +2223,43 @@ fortification_expert = {
 
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = advisors_generate_innovativeness 
+			owner = {
+				has_government_attribute = advisors_generate_innovativeness
 			}
 		}
 		modifier = {
-			yearly_innovativeness = 0.02 
+			yearly_innovativeness = 0.02
 		}
 	}
-	
+
 	# Bonus
 	defensiveness = 0.2
 
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = republican_tradition_from_advisors 
+			owner = {
+				OR = {
+					has_government_attribute = republican_tradition_from_advisors
+					has_country_flag = DD_republican_tradition_from_advisors
+				}
 			}
 		}
-		modifier = { 
+		modifier = {
 			meritocracy = 0.25
-			republican_tradition = 0.02 
+			republican_tradition = 0.02
 		}
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				is_emperor_of_china = yes 
+		trigger = {
+			owner = {
+				is_emperor_of_china = yes
 			}
 		}
 		modifier = { meritocracy = 0.25 }
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
+		trigger = {
+			owner = {
 				has_country_flag = hsn_has_scaling_advisors
 			}
 		}
@@ -2196,8 +2267,8 @@ fortification_expert = {
 	}
 
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
+		trigger = {
+			owner = {
 				has_country_flag = ned_military_engineer_siege_ability_scaled_modifier_flag
 			}
 		}
@@ -2206,9 +2277,9 @@ fortification_expert = {
 
 	chance = {
 		factor = 1
-		
+
 	}
-	
+
 	ai_will_do = {
 		factor = 1
 	}
@@ -2228,43 +2299,46 @@ grand_captain = {
 			monthly_russian_modernization = 0.02
 		}
 	}
-	
+
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = advisors_generate_innovativeness 
+			owner = {
+				has_government_attribute = advisors_generate_innovativeness
 			}
 		}
 		modifier = {
-			yearly_innovativeness = 0.02 
+			yearly_innovativeness = 0.02
 		}
 	}
-	
+
 	# Bonus
 	land_maintenance_modifier = -0.10
 
 	skill_scaled_modifier = {
 		trigger = {
-			owner = { 
-				has_government_attribute = republican_tradition_from_advisors 
+			owner = {
+				OR = {
+					has_government_attribute = republican_tradition_from_advisors
+					has_country_flag = DD_republican_tradition_from_advisors
+				}
 			}
 		}
-		modifier = { 
+		modifier = {
 			meritocracy = 0.25
-			republican_tradition = 0.02 
+			republican_tradition = 0.02
 		}
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
-				is_emperor_of_china = yes 
+		trigger = {
+			owner = {
+				is_emperor_of_china = yes
 			}
 		}
 		modifier = { meritocracy = 0.25 }
 	}
 	skill_scaled_modifier = {
-		trigger = { 
-			owner = { 
+		trigger = {
+			owner = {
 				has_country_flag = hsn_has_scaling_advisors
 			}
 		}
@@ -2274,7 +2348,7 @@ grand_captain = {
 	chance = {
 		factor = 1
 	}
-	
+
 	ai_will_do = {
 		factor = 1.1
 		modifier = {

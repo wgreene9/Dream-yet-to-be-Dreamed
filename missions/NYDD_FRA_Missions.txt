@@ -885,21 +885,48 @@ NYDD_FRA_mission_1_2 = {
 			}
 			if = {
 				limit = {
-					overlord_of = NED
+					OR = {
+						overlord_of = NED
+						overlord_of = FR5
+					}
 				}
 				custom_tooltip = NYDD_FRA_netherland_develop_ttyes
-				NED = {
-					DD_change_primary_culture = {
-						culture = dutch_french
+				if = {
+					limit = {
+						overlord_of = FR5
+					}
+					FR5 = {
+						DD_change_primary_culture = {
+							culture = dutch_french
+						}
+					}
+				}
+				else = {
+					NED = {
+						DD_change_primary_culture = {
+							culture = dutch_french
+						}
 					}
 				}
 			}
 			else = {
 				custom_tooltip = NYDD_FRA_netherland_develop_ttno
 				tooltip = {
-					NED = {
-						DD_change_primary_culture = {
-							culture = dutch_french
+					if = {
+						limit = {
+							overlord_of = FR5
+						}
+						FR5 = {
+							DD_change_primary_culture = {
+								culture = dutch_french
+							}
+						}
+					}
+					else = {
+						NED = {
+							DD_change_primary_culture = {
+								culture = dutch_french
+							}
 						}
 					}
 				}
@@ -4586,11 +4613,10 @@ NYDD_FRA_mission_4 = {
 				custom_tooltip = " "
 				if = {
 					limit = {
-						any_country = {
+						crusade_target = {
 							capital_scope = {
 								region = iberia_region
 							}
-							is_crusade_target = yes
 						}
 					}
 					custom_tooltip = DD_FRA_79a_ttyes
@@ -5203,11 +5229,21 @@ NYDD_FRA_mission_4_2 = {
 		trigger = {
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 				value = 100
-				is_overseas = yes
+				OR = {
+					continent = north_america
+					continent = south_america
+					continent = asia
+					continent = africa
+				}
 			}
 		}
 		provinces_to_highlight = {
-			is_overseas = yes
+			OR = {
+				continent = north_america
+				continent = south_america
+				continent = asia
+				continent = africa
+			}
 			NOT = {
 				country_or_non_sovereign_subject_holds = ROOT
 			}

@@ -2477,9 +2477,8 @@ country_event = { # 僭主统治的终结
 	option = {
 		name = val_events.45.aa
 
-		set_bankruptcy = root
+		add_stability = -2
 		change_government = republic
-		remove_government_reform = DD_VAL_valencia_monarch
 		add_government_reform = merchants_reform
 		kill_heir = { allow_new_heir = no }
 		kill_ruler = yes
@@ -2690,6 +2689,9 @@ country_event = { # 意大利领土
 	option = {
 		name = val_events.48.bb
 		italy_region = {
+			limit = {
+				owned_by = ROOT
+			}
 			add_province_modifier = {
 				name = DD_VAL_self_govern_prov_modifier
 				duration = -1
@@ -2714,6 +2716,9 @@ country_event = { # 历史顾问 马基雅维利 摘自原版flavor_mlo.6事件
 		NOT = { exists = LAN }
 		is_year = 1490
 		NOT = { is_year = 1515 }
+		116 = {
+			country_or_non_sovereign_subject_holds = ROOT
+		}
 	}
 
 	mean_time_to_happen = {
@@ -2730,7 +2735,9 @@ country_event = { # 历史顾问 马基雅维利 摘自原版flavor_mlo.6事件
 			add_reform_progress_small_effect = yes
 		}
 		DD_VAL_Machiavelli_adm = yes
-		add_prestige = 20
+		add_prestige_or_monarch_power = {
+			amount = 20
+		}
 	}
 	option = {
 		name = val_events.49.bb

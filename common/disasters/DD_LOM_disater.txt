@@ -10,8 +10,11 @@ DD_LOM_winter_disater = {
 	}
 
 	can_stop = {
-		NOT = {
-			has_country_modifier = DD_LOM_10a_modifier
+		OR = {
+			NOT = {
+				has_country_modifier = DD_LOM_10a_modifier
+			}
+			has_country_modifier = DD_LOM_17a_modiifer
 		}
 	}
 
@@ -31,7 +34,8 @@ DD_LOM_winter_disater = {
 	}
 
 	modifier = {
-
+		global_unrest = 10
+		stability_cost_modifier = 0.25
 	}
 
 	on_start = DD_LOM.1
@@ -42,7 +46,7 @@ DD_LOM_winter_disater = {
 DD_LOM_empire_pai_angry_disater = {
 	potential = {
 		tag = LOM
-
+		has_government_attribute = has_LOM_faction
 	}
 	can_start = {
 		always = yes
@@ -51,6 +55,152 @@ DD_LOM_empire_pai_angry_disater = {
 		always = no
 	}
 	progress = {
+		#加
+		modifier = {
+			factor = 0.1
+			if = {
+				limit = {
+					has_country_flag = DD_LOM_common_mission_flag_1
+				}
+				NOT = {
+					estate_loyalty = {
+						estate = estate_nobles
+						loyalty = 30
+					}
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = NYDD_LOM_unknown_1_2_title
+					always = no
+				}
+			}
+		}
+		modifier = {
+			factor = 0.1
+			if = {
+				limit = {
+					has_country_flag = DD_LOM_common_mission_flag_1
+				}
+				NOT = {
+					estate_loyalty = {
+						estate = estate_nobles
+						loyalty = 50
+					}
+				}
+				estate_loyalty = {
+					estate = estate_nobles
+					higher_than_influence = no
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = NYDD_LOM_unknown_1_2_title
+					always = no
+				}
+			}
+		}
+		modifier = {
+			factor = 0.1
+			if = {
+				limit = {
+					has_country_flag = DD_LOM_common_mission_flag_1
+				}
+				NOT = {
+					army_size_percentage = 0.5
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = NYDD_LOM_unknown_1_2_title
+					always = no
+				}
+			}
+		}
+		modifier = {
+			factor = 0.1
+			if = {
+				limit = {
+					has_country_flag = DD_LOM_common_mission_flag_1
+				}
+				NOT = {
+					num_of_estate_privileges = {
+						estate = estate_nobles
+						value = 2
+					}
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = NYDD_LOM_unknown_1_2_title
+					always = no
+				}
+			}
+		}
+		#减
+		modifier = {
+			factor = -0.1
+			if = {
+				limit = {
+					has_country_flag = DD_LOM_common_mission_flag_1
+				}
+				estate_loyalty = {
+					estate = estate_nobles
+					loyalty = 60
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = NYDD_LOM_unknown_1_2_title
+					always = no
+				}
+			}
+		}
+		modifier = {
+			factor = -0.1
+			if = {
+				limit = {
+					has_country_flag = DD_LOM_common_mission_flag_1
+				}
+				army_size_percentage = 0.75
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = NYDD_LOM_unknown_1_2_title
+					always = no
+				}
+			}
+		}
+		modifier = {
+			factor = -0.1
+			if = {
+				limit = {
+					has_country_flag = DD_LOM_common_mission_flag_1
+				}
+				alliance_with = emperor
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = NYDD_LOM_unknown_1_2_title
+					always = no
+				}
+			}
+		}
+		modifier = {
+			factor = -0.1
+			if = {
+				limit = {
+					has_country_flag = DD_LOM_common_mission_flag_1
+				}
+				mission_completed = NYDD_LOM_ease_tension
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = NYDD_LOM_unknown_1_2_title
+					always = no
+				}
+			}
+		}
 	}
 	can_end = {
 		always = yes
@@ -64,6 +214,7 @@ DD_LOM_empire_pai_angry_disater = {
 DD_LOM_republic_pai_angry_disater = {
 	potential = {
 		tag = LOM
+		has_government_attribute = has_LOM_faction
 	}
 	can_start = {
 		always = yes
@@ -72,6 +223,157 @@ DD_LOM_republic_pai_angry_disater = {
 		always = no
 	}
 	progress = {
+		#加
+		modifier = {
+			factor = 0.1
+			if = {
+				limit = {
+					has_country_flag = DD_LOM_common_mission_flag_1
+				}
+				NOT = {
+					estate_loyalty = {
+						estate = estate_church
+						loyalty = 30
+					}
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = NYDD_LOM_unknown_1_2_title
+					always = no
+				}
+			}
+		}
+		modifier = {
+			factor = 0.1
+			if = {
+				limit = {
+					has_country_flag = DD_LOM_common_mission_flag_1
+				}
+				NOT = {
+					estate_loyalty = {
+						estate = estate_church
+						loyalty = 50
+					}
+				}
+				estate_loyalty = {
+					estate = estate_church
+					higher_than_influence = no
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = NYDD_LOM_unknown_1_2_title
+					always = no
+				}
+			}
+		}
+		modifier = {
+			factor = 0.1
+			if = {
+				limit = {
+					has_country_flag = DD_LOM_common_mission_flag_1
+				}
+				NOT = {
+					army_size_percentage = 0.5
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = NYDD_LOM_unknown_1_2_title
+					always = no
+				}
+			}
+		}
+		modifier = {
+			factor = 0.1
+			if = {
+				limit = {
+					has_country_flag = DD_LOM_common_mission_flag_1
+				}
+				NOT = {
+					num_of_estate_privileges = {
+						estate = estate_church
+						value = 2
+					}
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = NYDD_LOM_unknown_1_2_title
+					always = no
+				}
+			}
+		}
+		#减
+		modifier = {
+			factor = -0.1
+			if = {
+				limit = {
+					has_country_flag = DD_LOM_common_mission_flag_1
+				}
+				estate_loyalty = {
+					estate = estate_church
+					loyalty = 60
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = NYDD_LOM_unknown_1_2_title
+					always = no
+				}
+			}
+		}
+		modifier = {
+			factor = -0.1
+			if = {
+				limit = {
+					has_country_flag = DD_LOM_common_mission_flag_1
+				}
+				army_size_percentage = 0.75
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = NYDD_LOM_unknown_1_2_title
+					always = no
+				}
+			}
+		}
+		modifier = {
+			factor = -0.1
+			if = {
+				limit = {
+					has_country_flag = DD_LOM_common_mission_flag_1
+				}
+				NOT = {
+					alliance_with = emperor
+				}
+				NOT = {
+					alliance_with = PAP
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = NYDD_LOM_unknown_1_2_title
+					always = no
+				}
+			}
+		}
+		modifier = {
+			factor = -0.1
+			if = {
+				limit = {
+					has_country_flag = DD_LOM_common_mission_flag_1
+				}
+				mission_completed = NYDD_LOM_ease_tension
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = NYDD_LOM_unknown_1_2_title
+					always = no
+				}
+			}
+		}
 	}
 	can_end = {
 		always = yes
@@ -85,6 +387,7 @@ DD_LOM_republic_pai_angry_disater = {
 DD_LOM_holy_pai_angry_disater = {
 	potential = {
 		tag = LOM
+		has_government_attribute = has_LOM_faction
 	}
 	can_start = {
 		always = yes
@@ -93,6 +396,152 @@ DD_LOM_holy_pai_angry_disater = {
 		always = no
 	}
 	progress = {
+		#加
+		modifier = {
+			factor = 0.1
+			if = {
+				limit = {
+					has_country_flag = DD_LOM_common_mission_flag_1
+				}
+				NOT = {
+					estate_loyalty = {
+						estate = estate_burghers
+						loyalty = 30
+					}
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = NYDD_LOM_unknown_1_2_title
+					always = no
+				}
+			}
+		}
+		modifier = {
+			factor = 0.1
+			if = {
+				limit = {
+					has_country_flag = DD_LOM_common_mission_flag_1
+				}
+				NOT = {
+					estate_loyalty = {
+						estate = estate_burghers
+						loyalty = 50
+					}
+				}
+				estate_loyalty = {
+					estate = estate_burghers
+					higher_than_influence = no
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = NYDD_LOM_unknown_1_2_title
+					always = no
+				}
+			}
+		}
+		modifier = {
+			factor = 0.1
+			if = {
+				limit = {
+					has_country_flag = DD_LOM_common_mission_flag_1
+				}
+				NOT = {
+					army_size_percentage = 0.5
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = NYDD_LOM_unknown_1_2_title
+					always = no
+				}
+			}
+		}
+		modifier = {
+			factor = 0.1
+			if = {
+				limit = {
+					has_country_flag = DD_LOM_common_mission_flag_1
+				}
+				NOT = {
+					num_of_estate_privileges = {
+						estate = estate_burghers
+						value = 2
+					}
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = NYDD_LOM_unknown_1_2_title
+					always = no
+				}
+			}
+		}
+		#减
+		modifier = {
+			factor = -0.1
+			if = {
+				limit = {
+					has_country_flag = DD_LOM_common_mission_flag_1
+				}
+				estate_loyalty = {
+					estate = estate_burghers
+					loyalty = 60
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = NYDD_LOM_unknown_1_2_title
+					always = no
+				}
+			}
+		}
+		modifier = {
+			factor = -0.1
+			if = {
+				limit = {
+					has_country_flag = DD_LOM_common_mission_flag_1
+				}
+				army_size_percentage = 0.75
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = NYDD_LOM_unknown_1_2_title
+					always = no
+				}
+			}
+		}
+		modifier = {
+			factor = -0.1
+			if = {
+				limit = {
+					has_country_flag = DD_LOM_common_mission_flag_1
+				}
+				alliance_with = PAP
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = NYDD_LOM_unknown_1_2_title
+					always = no
+				}
+			}
+		}
+		modifier = {
+			factor = -0.1
+			if = {
+				limit = {
+					has_country_flag = DD_LOM_common_mission_flag_1
+				}
+				mission_completed = NYDD_LOM_ease_tension
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = NYDD_LOM_unknown_1_2_title
+					always = no
+				}
+			}
+		}
 	}
 	can_end = {
 		always = yes
@@ -102,4 +551,206 @@ DD_LOM_holy_pai_angry_disater = {
 
 	on_start = DD_LOM.7
 	#on_end = DD_ADU.51
+}
+
+#伦巴第灾难
+DD_LOM_blood_moon_disater = {
+	potential = {
+		tag = IT2
+		mission_completed = NYDD_LOM_france
+		NOT = {
+			has_country_flag = DD_LOM_bagaoda_start_flag
+		}
+	}
+
+	can_start = {
+		num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+			value = 200
+		}
+	}
+
+	can_stop = {
+		always = no
+	}
+
+	progress = {
+		modifier = {
+			factor = 1
+			has_country_modifier = DD_LOM_64a_modifier
+		}
+		modifier = {
+			factor = 1
+			mission_completed = NYDD_LOM_iberia
+		}
+		modifier = {
+			factor = 1
+			mission_completed = NYDD_LOM_britain
+		}
+		modifier = {
+			factor = 5
+			mission_completed = NYDD_LOM_western_roma
+		}
+	}
+
+	can_end = {
+		NOT = {
+			exists = FR2
+		}
+		NOT = {
+			num_of_rebel_armies = 1
+		}
+		NOT = {
+			num_of_rebel_controlled_provinces = 2
+		}
+		is_at_war = no
+		custom_trigger_tooltip = {
+			tooltip = DD_LOM_blood_moon_disater_ttt
+			has_country_modifier = DD_LOM_76a_modifier2
+		}
+	}
+
+	modifier = {
+		global_unrest = 10
+		stability_cost_modifier = 0.25
+	}
+
+	on_start = DD_LOM.70
+	on_end = DD_LOM.76
+}
+DD_MLO_rev_disater = {
+	potential = {
+		tag = ITA
+		mission_completed = NYDD_LOM_france
+		NOT = {
+			has_country_flag = DD_MLO_rev_disater_start_flag
+		}
+	}
+
+	can_start = {
+		num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+			value = 200
+		}
+	}
+
+	can_stop = {
+		always = no
+	}
+
+	progress = {
+		modifier = {
+			factor = 1
+			always = yes
+		}
+		modifier = {
+			factor = -1
+			has_country_modifier = NYDD_MLO_stay_for_now_modifier
+		}
+		modifier = {
+			factor = 1
+			has_country_modifier = DD_MLO_parliament_stop_modifier
+		}
+		modifier = {
+			factor = 1
+			mission_completed = NYDD_LOM_iberia
+		}
+		modifier = {
+			factor = 1
+			mission_completed = NYDD_LOM_britain
+		}
+		modifier = {
+			factor = 5
+			mission_completed = NYDD_LOM_western_roma
+		}
+	}
+
+	can_end = {
+		stability = 0
+		NOT = {
+			num_of_rebel_armies = 1
+		}
+		NOT = {
+			num_of_rebel_controlled_provinces = 2
+		}
+		is_at_war = no
+		has_country_modifier = DD_LOM_103a_modifier
+	}
+
+	modifier = {
+		global_unrest = 10
+		stability_cost_modifier = 0.25
+	}
+
+	on_monthly = {
+		events = {
+			DD_LOM.105
+		}
+	}
+	on_start = DD_LOM.100
+	on_end = DD_LOM.104
+}
+DD_LAN_shadow_disater = {
+	potential = {
+		tag = IT3
+		mission_completed = NYDD_LOM_france
+		NOT = {
+			has_country_flag = DD_LAN_shadow_disater_start_flag
+		}
+	}
+
+	can_start = {
+		num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+			value = 200
+		}
+	}
+
+	can_stop = {
+		always = no
+	}
+
+	progress = {
+		modifier = {
+			factor = 1
+			always = yes
+		}
+		modifier = {
+			factor = -1
+			has_government_power = {
+				mechanic_type = DD_LAN_fake_republic_mechanic
+				power_type = DD_LAN_fake_republic_power
+				value = 90
+			}
+		}
+		modifier = {
+			factor = 1
+			mission_completed = NYDD_LOM_iberia
+		}
+		modifier = {
+			factor = 1
+			mission_completed = NYDD_LOM_britain
+		}
+		modifier = {
+			factor = 5
+			mission_completed = NYDD_LOM_western_roma
+		}
+	}
+
+	can_end = {
+		stability = 0
+		NOT = {
+			num_of_rebel_armies = 1
+		}
+		NOT = {
+			num_of_rebel_controlled_provinces = 2
+		}
+		is_at_war = no
+		has_country_modifier = DD_LOM_94a_modifier2
+	}
+
+	modifier = {
+		global_unrest = 10
+		stability_cost_modifier = 0.25
+	}
+
+	on_start = DD_LOM.90
+	on_end = DD_LOM.95
 }

@@ -1,3 +1,117 @@
+cb_LOM_spread_republic_DD_wg = {
+	type = superiority
+
+	attacker = {
+		badboy_factor = 0.75
+		prestige_factor = 1.0
+		peace_cost_factor = 0.75
+
+		allowed_provinces = {
+			always = yes
+		}
+		peace_options = {
+			po_demand_provinces
+			po_change_religion
+			po_change_government
+		}
+		country_desc = ALL_COUNTRIES
+		prov_desc = ALL_PROVS
+	}
+
+	defender = {
+		badboy_factor = 0.75
+		prestige_factor = 1.0
+		peace_cost_factor = 0.75
+
+		allowed_provinces = {
+			always = yes
+		}
+
+		peace_options = {
+			po_demand_provinces
+		}
+
+		country_desc = ALL_COUNTRIES
+		prov_desc = ALL_PROVS
+	}
+	war_name = CRUSADE_WAR_NAME
+}
+
+cb_italy_war_common_DD_wg = {
+	type = take_province
+
+	attacker = {
+		badboy_factor = 0.9
+		prestige_factor = 1.0
+		peace_cost_factor = 0.9
+
+		allowed_provinces = {
+			region = italy_region
+		}
+		peace_options = {
+			po_demand_provinces
+		}
+		country_desc = ALL_COUNTRIES_ITALY
+		prov_desc = italy_region_PROV
+	}
+
+	defender = {
+		badboy_factor = 0.9
+		prestige_factor = 1.0
+		peace_cost_factor = 0.9
+
+		allowed_provinces = {
+			region = italy_region
+		}
+
+		peace_options = {
+			po_demand_provinces
+		}
+
+		country_desc = ALL_COUNTRIES
+		prov_desc = ALL_PROVS
+	}
+
+	war_name = CONQUEST_WAR_NAME
+}
+cb_italy_war_powerful_DD_wg = {
+	type = take_capital
+
+	attacker = {
+		badboy_factor = 0.75
+		prestige_factor = 1.0
+		peace_cost_factor = 0.75
+
+		allowed_provinces = {
+			region = italy_region
+		}
+		peace_options = {
+			po_demand_provinces
+		}
+		country_desc = ALL_COUNTRIES_ITALY
+		prov_desc = italy_region_PROV
+	}
+
+	defender = {
+		badboy_factor = 0.75
+		prestige_factor = 1.0
+		peace_cost_factor = 0.75
+
+		allowed_provinces = {
+			region = italy_region
+		}
+
+		peace_options = {
+			po_demand_provinces
+		}
+
+		country_desc = ALL_COUNTRIES
+		prov_desc = italy_region_PROV
+	}
+
+	war_name = ITALY_WAR_NAME
+}
+
 cb_DD_eastern_holy_war_wg = {
 	type = superiority
 
@@ -7,7 +121,7 @@ cb_DD_eastern_holy_war_wg = {
 		peace_cost_factor = 0.75
 
 		allowed_provinces = {
-			always = no
+			always = yes
 		}
 		peace_options = {
 			po_demand_provinces

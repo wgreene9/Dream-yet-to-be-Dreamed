@@ -1,3 +1,75 @@
+#伦巴第
+
+# DD_LOM_estate_noble_ = {
+# 	icon = privilege_empty_throne
+# 	land_share = 0
+# 	max_absolutism = -20
+# 	loyalty = 0
+# 	influence = 0.3
+# 	check_valid_when_tag_switching = no
+# 	is_valid = {
+# 		has_estate_privilege = DD_estate_noble_super_strong
+# 	}
+# 	can_revoke = {
+# 		always = no
+# 	}
+# 	can_select = {
+# 	}
+# 	on_granted = {
+# 		custom_tooltip = DD_estate_noble_super_strong_tt
+# 	}
+# 	penalties = {
+# 		nobles_privilege_slots = 1
+# 		loyalty_change_on_revoked = -0.25
+# 		church_loyalty_modifier = -0.1
+# 		burghers_loyalty_modifier = -0.1
+# 	}
+
+# 	conditional_modifier = {
+# 		trigger = {
+# 			has_country_flag = DD_FRA_bro_path_flag
+# 			mission_completed = NYDD_FRA_chambin
+# 			estate_loyalty = {
+# 				estate = estate_nobles
+# 				loyalty = 60
+# 			}
+# 		}
+# 		modifier = {
+# 			manpower_recovery_speed = 0.1
+# 			land_maintenance_modifier = -0.05
+# 			monthly_support_heir_gain = 0.06
+# 			rr_royalists_influence = 0.1
+# 		}
+# 	}
+# 	conditional_modifier = {
+# 		trigger = {
+# 			has_country_flag = DD_FRA_bro_path_flag
+# 			mission_completed = NYDD_FRA_chambin
+# 			NOT = {
+# 				estate_loyalty = {
+# 					estate = estate_nobles
+# 					loyalty = 30
+# 				}
+# 			}
+# 		}
+# 		modifier = {
+# 			manpower_recovery_speed = -0.1
+# 			land_maintenance_modifier = 0.1
+# 			monthly_support_heir_gain = -0.2
+# 			global_unrest = 2
+# 			rr_royalists_influence = -0.1
+# 		}
+# 	}
+# 	mechanics = {
+# 		can_give_agendas_without_interaction
+# 		exempt_from_seize_land
+# 		no_estate_crownland_loss_from_developing
+# 	}
+# 	ai_will_do = {
+# 		factor = 0
+# 	}
+# }
+
 #法兰西
 DD_estate_noble_FRA_paris = {
 	icon = privilege_royal_authority

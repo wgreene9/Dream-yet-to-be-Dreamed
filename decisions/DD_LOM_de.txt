@@ -1,0 +1,398 @@
+country_decisions = {
+	DD_MLO_grant_seats = {
+		potential = {
+			has_government_attribute = unlock_desicion_all_prov_seat
+		}
+		major = yes
+		allow = {
+			hidden_trigger = {
+				has_government_attribute = unlock_desicion_all_prov_seat
+			}
+			ai = no
+			has_parliament = yes
+		}
+		effect = {
+			if = {
+				limit = {
+					all_owned_province = {
+						OR = {
+							has_seat_in_parliament = yes
+							is_state = no
+							NOT = {
+								is_state_core = ROOT
+							}
+						}
+					}
+				}
+				custom_tooltip = DD_MLO_grant_seats_tt
+			}
+			else = {
+				every_owned_province = {
+					limit = {
+						has_seat_in_parliament = no
+						is_state = yes
+						is_state_core = ROOT
+					}
+					set_seat_in_parliament = yes
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	DD_LOM_faction_ask_for_favor = {
+		potential = {
+			has_government_mechanic = DD_LOM_faction_mechanic
+		}
+		major = yes
+		allow = {
+			hidden_trigger = {
+				has_government_mechanic = DD_LOM_faction_mechanic
+			}
+			custom_trigger_tooltip = {
+				tooltip = DD_LOM_faction_ask_for_favor_ttt
+				OR = {
+					check_variable = {
+						lom_holy_pai_favor_total = 1
+					}
+					check_variable = {
+						lom_republic_pai_favor_total = 1
+					}
+					check_variable = {
+						lom_empire_pai_favor_total = 1
+					}
+				}
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_LOM.66
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	DD_LOM_italy_war_end = {
+		potential = {
+			has_global_flag = italian_wars_global_flag
+			capital_scope = {
+				region = italy_region
+			}
+			is_subject = no
+			culture_group = latin
+			NOT = {
+				has_global_flag = DD_italy_war_end_flag
+			}
+		}
+		major = yes
+		provinces_to_highlight = {
+			owner = {
+				NOT = {
+					tag = ROOT
+				}
+				has_country_flag = DD_italy_war_competitor_flag
+				capital_scope = {
+					region = italy_region
+				}
+			}
+		}
+		allow = {
+			hidden_trigger = {
+				has_global_flag = italian_wars_global_flag
+			}
+			custom_trigger_tooltip = {
+				tooltip = DD_LOM_italy_war_end_ttt3
+				has_country_flag = DD_italy_war_competitor_flag
+			}
+			custom_trigger_tooltip = {
+				tooltip = DD_LOM_italy_war_end_ttt2
+				NOT = {
+					any_country = {
+						exists = yes
+						has_country_flag = DD_italy_war_competitor_flag
+						is_subject = no
+						capital_scope = {
+							region = italy_region
+						}
+					}
+				}
+			}
+			num_of_owned_provinces_with = {
+				value = 40
+				region = italy_region
+			}
+			# OR = {
+			# 	custom_trigger_tooltip = {
+			# 		tooltip = DD_LOM_italy_war_end_ttt1
+			# 		had_global_flag = {
+			# 			flag = italian_wars_global_flag
+			# 			days = 10950
+			# 		}
+			# 	}
+			# 	custom_trigger_tooltip = {
+			# 		tooltip = DD_LOM_italy_war_end_ttt2
+			# 		NOT = {
+			# 			any_country = {
+			# 				exists = yes
+			# 				has_country_flag = DD_italy_war_competitor_flag
+			# 			}
+			# 		}
+			# 	}
+			# }
+		}
+		effect = {
+			country_event = {
+				id = DD_LOM.31
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	DD_LOM_italy_war_join = {
+		potential = {
+			has_global_flag = italian_wars_global_flag
+			capital_scope = {
+				region = italy_region
+			}
+			is_subject = no
+			culture_group = latin
+			NOT = {
+				has_country_flag = DD_italy_war_competitor_flag
+			}
+			NOT = {
+				has_global_flag = DD_italy_war_end_flag
+			}
+		}
+		major = yes
+		allow = {
+			hidden_trigger = {
+				has_global_flag = italian_wars_global_flag
+			}
+			capital_scope = {
+				region = italy_region
+			}
+			total_development = 200
+			dip_power_cost = 100
+			is_subject = no
+		}
+		effect = {
+			custom_tooltip = DD_LOM_italy_war_join_tt
+			set_country_flag = DD_italy_war_competitor_flag
+			dip_power_cost = 100
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	DD_LOM_italy_war_interfere = {
+		potential = {
+			has_global_flag = italian_wars_global_flag
+			NOT = {
+				has_country_flag = DD_italian_wars_interfere_flag
+			}
+			NOT = {
+				has_global_flag = DD_italy_war_end_flag
+			}
+			NOT = {
+				has_country_flag = DD_LOM_33a
+			}
+			OR = {
+				capital_scope = {
+					region = france_region
+				}
+				capital_scope = {
+					region = iberia_region
+				}
+				capital_scope = {
+					region = south_german_region
+				}
+				capital_scope = {
+					region = balkan_region
+				}
+			}
+		}
+		major = yes
+		provinces_to_highlight = {
+			owner = {
+				has_country_flag = DD_italian_wars_interfere_flag
+				OR = {
+					AND = {
+						ROOT = {
+							capital_scope = {
+								region = france_region
+							}
+						}
+						capital_scope = {
+							region = france_region
+						}
+					}
+					AND = {
+						ROOT = {
+							capital_scope = {
+								region = south_german_region
+							}
+						}
+						capital_scope = {
+							region = south_german_region
+						}
+					}
+					AND = {
+						ROOT = {
+							capital_scope = {
+								region = iberia_region
+							}
+						}
+						capital_scope = {
+							region = iberia_region
+						}
+					}
+					AND = {
+						ROOT = {
+							capital_scope = {
+								region = balkan_region
+							}
+						}
+						capital_scope = {
+							region = balkan_region
+						}
+					}
+				}
+			}
+		}
+		allow = {
+			hidden_trigger = {
+				has_global_flag = italian_wars_global_flag
+			}
+			total_own_and_non_tributary_subject_development = 400
+			OR = {
+				capital_scope = {
+					region = france_region
+				}
+				capital_scope = {
+					region = iberia_region
+				}
+				capital_scope = {
+					region = south_german_region
+				}
+				capital_scope = {
+					region = balkan_region
+				}
+			}
+			any_neighbor_country = {
+				capital_scope = {
+					region = italy_region
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = DD_LOM_italy_war_interfere_ttt
+				OR = {
+					AND = {
+						capital_scope = {
+							region = france_region
+						}
+						france_region = {
+							owner = {
+								NOT = {
+									tag = ROOT
+								}
+								OR = {
+									NOT = {
+										has_country_flag = DD_italian_wars_interfere_flag
+									}
+									NOT = {
+										total_development = ROOT
+									}
+								}
+							}
+						}
+					}
+					AND = {
+						capital_scope = {
+							region = iberia_region
+						}
+						iberia_region = {
+							owner = {
+								NOT = {
+									tag = ROOT
+								}
+								OR = {
+									NOT = {
+										has_country_flag = DD_italian_wars_interfere_flag
+									}
+									NOT = {
+										total_development = ROOT
+									}
+								}
+							}
+						}
+					}
+					AND = {
+						capital_scope = {
+							region = south_german_region
+						}
+						south_german_region = {
+							owner = {
+								NOT = {
+									tag = ROOT
+								}
+								OR = {
+									NOT = {
+										has_country_flag = DD_italian_wars_interfere_flag
+									}
+									NOT = {
+										total_development = ROOT
+									}
+								}
+							}
+						}
+					}
+					AND = {
+						capital_scope = {
+							region = balkan_region
+						}
+						balkan_region = {
+							owner = {
+								NOT = {
+									tag = ROOT
+								}
+								OR = {
+									NOT = {
+										has_country_flag = DD_italian_wars_interfere_flag
+									}
+									NOT = {
+										total_development = ROOT
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+			dip_power_cost = 100
+		}
+		effect = {
+			custom_tooltip = DD_LOM_33a_tt
+			set_country_flag = DD_italian_wars_interfere_flag
+
+			every_country = {
+				limit = {
+					capital_scope = {
+						region = italy_region
+					}
+				}
+				add_opinion = {
+					who = ROOT
+					modifier = DD_interfere_italy_wars
+				}
+			}
+			custom_tooltip = " "
+			dip_power_cost = 100
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}
