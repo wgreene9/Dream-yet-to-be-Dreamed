@@ -15,6 +15,9 @@ DD_LOM_winter_disater = {
 				has_country_modifier = DD_LOM_10a_modifier
 			}
 			has_country_modifier = DD_LOM_17a_modiifer
+			hidden_trigger = {
+				exists = MLO
+			}
 		}
 	}
 
@@ -672,7 +675,10 @@ DD_MLO_rev_disater = {
 			num_of_rebel_controlled_provinces = 2
 		}
 		is_at_war = no
-		has_country_modifier = DD_LOM_103a_modifier
+		OR = {
+			has_country_modifier = DD_LOM_103a_modifier
+			is_revolutionary = yes
+		}
 	}
 
 	modifier = {
@@ -735,6 +741,9 @@ DD_LAN_shadow_disater = {
 	}
 
 	can_end = {
+		NOT = {
+			exists = IT2
+		}
 		stability = 0
 		NOT = {
 			num_of_rebel_armies = 1

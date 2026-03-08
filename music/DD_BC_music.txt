@@ -1,0 +1,42 @@
+#1 东罗马 - 拜占庭帝国
+song = {
+	name = DD_Hero_Rhythm
+	chance = {
+		modifier = {
+			factor = 1
+			OR = {
+				tag = ERO
+				was_tag = ERO
+			}
+		}
+		modifier = {
+			factor = 0
+			NOT = {
+				OR = {
+					tag = ERO
+					was_tag = ERO
+				}
+			}
+		}
+	}
+}
+#2 狂潮 - 英雄起源
+song = {
+	name = DD_The_Byzantine_Empire
+	chance = {
+		modifier = {
+			factor = 1
+			OR = {
+				tag = SAN
+			}
+		}
+		modifier = {
+			factor = 0
+			NOT = {
+				OR = {
+					tag = SAN
+				}
+			}
+		}
+	}
+}

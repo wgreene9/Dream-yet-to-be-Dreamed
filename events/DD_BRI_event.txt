@@ -218,9 +218,12 @@ country_event = {#法兰西人的新王
 			}
 			183 = {
 				owner = {
-					every_subject_country = {
-						grant_independence = yes
-						add_truce_with = ROOT
+					custom_tooltip = DD_BRI_2a_tt
+					hidden_effect = {
+						every_subject_country = {
+							grant_independence = yes
+							add_truce_with = ROOT
+						}
 					}
 					custom_tooltip = " "
 					ROOT = {
@@ -287,20 +290,20 @@ country_event = {#布列塔尼的未来
 		trigger = {
 			FRA = {
 				exists = yes
-				NOT = {
-					OR = {
-						is_rival = ROOT
-						is_enemy = ROOT
-						has_opinion_modifier = {
-							who = ROOT
-							modifier = insulted
-						}
-						has_opinion_modifier = {
-							who = ROOT
-							modifier = scornfully_insulted
-						}
-					}
-				}
+				# NOT = {
+				# 	OR = {
+				# 		is_rival = ROOT
+				# 		is_enemy = ROOT
+				# 		has_opinion_modifier = {
+				# 			who = ROOT
+				# 			modifier = insulted
+				# 		}
+				# 		has_opinion_modifier = {
+				# 			who = ROOT
+				# 			modifier = scornfully_insulted
+				# 		}
+				# 	}
+				# }
 			}
 		}
 		FRA = {
@@ -1234,7 +1237,7 @@ country_event = {#贞德的回信
 	id = EDG_flavor_BRI_mission.26
 	title = "EDG_flavor_BRI_mission.26.title"
 	desc = "EDG_flavor_BRI_mission.26.desc"
-	picture = CIVIL_WAR_eventPicture
+	picture = BIG_BOOK_eventPicture
 	is_triggered_only = yes
 	fire_only_once = yes
 	trigger = {

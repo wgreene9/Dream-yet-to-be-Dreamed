@@ -220,11 +220,14 @@ monarchy = {
 
 
 
-				#SAN ADD
-				DD_SAN_Thessaloniki_Despotate_reform
+			#SAN ADD
+				DD_SAN_Thessaloniki_Despotate_reform 
 				DD_LSK_Latin_Empire_reform
-				DD_Thessaloniki_Latin_reform
-				#SAN END
+				DD_Thessaloniki_Latin_reform 
+				DD_ERO_Tribunal_of_Apocalypse_reform
+				DD_ERO_Patriarch_Tutor_reform
+				DD_ERO_Princeps_Oecumene_reform
+				#SAN END 
 			}
 		}
 		hereditary_vs_nobility = {
@@ -378,6 +381,7 @@ monarchy = {
 				timurid_diwan_reform
 				#SAN ADD
 				LSK_lation_empire_bureaucracy_reform
+				DD_ERO_bureaucracy_reform
 				#SAN END
 			}
 		}
@@ -386,6 +390,7 @@ monarchy = {
 
 				#SAN ADD
 				LSK_lation_empire_council_reform
+				ERO_Universal_jurisdiction_reform
 				#SAN END
 
 				#NYDD
@@ -539,6 +544,7 @@ monarchy = {
 				russian_mercenary_guard_reform
 				#SAN ADD
 				LSK_lation_empire_military_doctrines_reform
+				ERO_theme_system_reform
 				#SAN END
 			}
 		}
@@ -586,6 +592,8 @@ monarchy = {
 				great_council_of_mechelen_reform
 				parliament_vs_monarchy_reform
 				restoration_of_the_senate_reform
+
+				ERO_the_senate_reform # SAN added
 			}
 		}
 		growth_of_administration = {
@@ -655,6 +663,8 @@ monarchy = {
 				modern_economics_reform
 				chinampa_farms_reform
 				bergordnung_reforms_reform
+
+				ERO_laesio_enormis_reform #SAN added
 			}
 		}
 		legitimation_of_power = {
@@ -880,6 +890,8 @@ republic = {
 				NYDD_aerting_reform
 
 				#1.1
+				NYDD_ENG_union_reform
+				
 				NYDD_LOM_shaking_reform
 				NYDD_LOM_reformed_gov_reform
 				NYDD_LOM_free_italy_reform
@@ -956,6 +968,9 @@ republic = {
 				egyptian_government_reform
 				city_alliance_reform
 				turkoman_ottoman_institutions
+
+				# San related 
+				ERO_Exarchate_vassal_reform
 			}
 		}
 		republican_virtues = {
@@ -1889,6 +1904,11 @@ theocracy = {
 }
 
 pre_dharma_mapping = {
+
+	ERO_Exarchate_vassal_reform = { #mod
+		government = republic 
+		legacy_government = ERO_Exarchate_vassal_reform
+	}
 	despotic_monarchy = {
 		government = monarchy
 		legacy_government = despotic_monarchy

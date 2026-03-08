@@ -223,7 +223,7 @@ country_event = {  #希腊火奖励
             duration = 9125
         }
 
-        
+
         ai_chance = {
             factor = 5
         }
@@ -1345,6 +1345,9 @@ country_event = {
     option = {
         name = DD_LSK.101.a
 		override_country_name = LAE
+		trigger = {
+			has_country_flag = DD_is_crusader_tag
+		}
     }
 	option = {
         name = DD_LSK.101.b
@@ -1357,10 +1360,14 @@ country_event = {
     }
 	option = {
         name = DD_LSK.101.c
-		override_country_name = BYZ
+		override_country_name = BYZ_NAME
     }
 	option = {
         name = DD_LSK.101.d
+		override_country_name = BYZ_EAST_ROMA
+    }
+	option = {
+        name = DD_LSK.101.e
 		restore_country_name = yes
     }
 }

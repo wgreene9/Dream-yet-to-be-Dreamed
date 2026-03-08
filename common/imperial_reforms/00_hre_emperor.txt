@@ -234,7 +234,7 @@ emperor_reichskrieg = {
 		if = {
 			limit = {
 				NOT = {
-					has_country_flag = DD_HRE_free_election_flag
+					has_global_flag = DD_HRE_free_election_flag
 				}
 				NOT = {
 					has_country_flag = DD_HRE_lock_election_flag
@@ -274,8 +274,11 @@ emperor_hofgericht = {
 	empire = hre
 	potential = {
 		has_dlc = "Emperor"
+		# NOT = {
+		# 	has_global_flag = DD_HRE_free_election_flag
+		# }
 		NOT = {
-			has_global_flag = DD_HRE_free_election_flag
+			has_global_flag = DD_HRE_religious_edict_pass_modify
 		}
 	}
 	disables_hre_badboy_points = yes
@@ -298,8 +301,11 @@ emperor_imperial_estates = {
 	ai_acceptance_centralize = yes
 	potential = {
 		has_dlc = "Emperor"
+		# NOT = {
+		# 	has_global_flag = DD_HRE_free_election_flag
+		# }
 		NOT = {
-			has_global_flag = DD_HRE_free_election_flag
+			has_global_flag = DD_HRE_religious_edict_pass_modify
 		}
 	}
 	emperor_per_prince = {
@@ -317,8 +323,11 @@ emperor_erbkaisertum = {
 	empire = hre
 	potential = {
 		has_dlc = "Emperor"
+		# NOT = {
+		# 	has_global_flag = DD_HRE_free_election_flag
+		# }
 		NOT = {
-			has_global_flag = DD_HRE_free_election_flag
+			has_global_flag = DD_HRE_religious_edict_pass_modify
 		}
 	}
 	emperor = {
@@ -348,8 +357,11 @@ emperor_privilegia_de_non_appelando = {
 	#discounted_from_foreign_overlord_check = yes
 	potential = {
 		has_dlc = "Emperor"
+		# NOT = {
+		# 	has_global_flag = DD_HRE_free_election_flag
+		# }
 		NOT = {
-			has_global_flag = DD_HRE_free_election_flag
+			has_global_flag = DD_HRE_religious_edict_pass_modify
 		}
 	}
 	emperor = {
@@ -388,8 +400,11 @@ emperor_landfriede = {
 	empire = hre
 	potential = {
 		has_dlc = "Emperor"
+		# NOT = {
+		# 	has_global_flag = DD_HRE_free_election_flag
+		# }
 		NOT = {
-			has_global_flag = DD_HRE_free_election_flag
+			has_global_flag = DD_HRE_religious_edict_pass_modify
 		}
 	}
 	all = {
@@ -402,10 +417,12 @@ emperor_landfriede = {
 		local_institution_spread = 0.1
 	}
 	on_effect = {
-		internal_hre_cb = no
+		#internal_hre_cb = no
+		custom_tooltip = DD_emperor_landfriede_tt
+		set_global_flag = DD_emperor_landfriede_flag
 	}
 	off_effect = {
-		internal_hre_cb = yes
+		clr_global_flag = DD_emperor_landfriede_flag
 	}
 	required_reform = emperor_privilegia_de_non_appelando
 	gui_container = right_branch

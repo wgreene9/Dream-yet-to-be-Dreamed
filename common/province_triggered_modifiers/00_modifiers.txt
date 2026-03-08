@@ -34,7 +34,6 @@ test_modifier = {
 
 catholic_rome = {
 	potential = {
-		normal_or_historical_nations = yes
 		owner = {
 			OR = {
 				religion = catholic
@@ -46,7 +45,8 @@ catholic_rome = {
 	trigger = {
 		owner = {
 			NOT = { overlord_of = PAP }
-			NOT = { tag = ITA }
+			#NOT = { tag = ITA }
+			#?????????
 			NOT = { tag = HLR }
 			NOT = { tag = ROM }
 			NOT = { tag = R1M }
@@ -65,7 +65,6 @@ catholic_rome = {
 
 non_catholic_rome = {
 	potential = {
-		normal_or_historical_nations = yes
 	}
 
 	#viewer = {

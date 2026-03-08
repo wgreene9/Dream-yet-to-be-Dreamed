@@ -4,6 +4,7 @@ DD_ARA_farmer_disaster = {
 			has_country_flag = DD_ARA_farmer_disaster_over_flag
 		}
 		tag = ARA
+		ai = no
 	}
 	can_start = {
 		NOT = {
@@ -136,14 +137,14 @@ DD_ARA_farmer_disaster = {
 		global_autonomy = 0.05
 	}
 	on_start = DD_ARA_farmer_disaster.1
-	
+
 	on_end = DD_ARA_farmer_disaster.2
-	
+
 	on_monthly = {
         events = {
 
         }
-        random_events = { 
+        random_events = {
 			1700 = 0
 			100 = DD_ARA_farmer_disaster.3
 			100 = DD_ARA_farmer_disaster.4
@@ -159,6 +160,7 @@ DD_ARA_knight_disaster = {
 			has_country_flag = DD_ARA_knight_disaster_over_flag
 		}
 		tag = ARA
+		ai = no
 	}
 	can_start = {
 		NOT = {
@@ -307,20 +309,20 @@ DD_ARA_knight_disaster = {
 		manpower_recovery_speed = -0.1
 	}
 	on_start = DD_ARA_knight_disaster.1
-	
+
 	on_end = DD_ARA_knight_disaster.2
-	
+
 	on_monthly = {
         events = {
 
         }
-        random_events = { 
+        random_events = {
 			1700 = 0
 			100 = DD_ARA_knight_disaster.3
 			100 = DD_ARA_knight_disaster.4
 			100 = DD_ARA_knight_disaster.5
 			100 = DD_ARA_knight_disaster.6
-			#100 = DD_ARA_knight_disaster.7	
+			#100 = DD_ARA_knight_disaster.7
         }
 	}
 }
@@ -330,6 +332,7 @@ DD_ARA_muslim_disaster = {
 			has_country_flag = DD_ARA_muslim_disaster_over_flag
 		}
 		tag = ARA
+		ai = no
 	}
 	can_start = {
 		religion = catholic
@@ -346,7 +349,7 @@ DD_ARA_muslim_disaster = {
 			has_country_flag = DD_ARA_muslim_disaster_over_flag
 			AND = {
 				religious_unity = 0.7
-				
+
 				custom_trigger_tooltip = {
 					tooltip = DD_ARA_2_7.tooltip
 					all_subject_country = {
@@ -374,7 +377,7 @@ DD_ARA_muslim_disaster = {
 					region = iberia_region
 				}
 				vassal_of = ROOT
-				NOT = { 
+				NOT = {
 					religion = catholic }
 				NOT = {
 					liberty_desire = 25
@@ -388,7 +391,7 @@ DD_ARA_muslim_disaster = {
 					region = iberia_region
 				}
 				vassal_of = ROOT
-				NOT = { 
+				NOT = {
 					religion = catholic }
 				NOT = {
 					liberty_desire = 50
@@ -402,7 +405,7 @@ DD_ARA_muslim_disaster = {
 					region = iberia_region
 				}
 				vassal_of = ROOT
-				NOT = { 
+				NOT = {
 					religion = catholic }
 				NOT = {
 					liberty_desire = 75
@@ -416,7 +419,7 @@ DD_ARA_muslim_disaster = {
 					region = iberia_region
 				}
 				vassal_of = ROOT
-				NOT = { 
+				NOT = {
 					religion = catholic }
 				NOT = {
 					liberty_desire = 100
@@ -476,7 +479,7 @@ DD_ARA_muslim_disaster = {
 			has_country_flag = DD_ARA_muslim_disaster_over_flag
 			AND = {
 				religious_unity = 0.7
-				
+
 				custom_trigger_tooltip = {
 					tooltip = DD_ARA_2_7.tooltip
 					all_subject_country = {
@@ -501,7 +504,7 @@ DD_ARA_muslim_disaster = {
 		tolerance_heathen = -5
 		missionary_maintenance_cost = 0.5
 	}
-	
+
 	on_start = DD_ARA_muslim_disaster.1
 
 	on_end = DD_ARA_muslim_disaster.2
@@ -510,13 +513,13 @@ DD_ARA_muslim_disaster = {
         events = {
 			DD_ARA_muslim_disaster.6
         }
-        random_events = { 
+        random_events = {
 			1700 = 0
 			100 = DD_ARA_muslim_disaster.3
 			100 = DD_ARA_muslim_disaster.4
 			100 = DD_ARA_muslim_disaster.5
 			#100 = DD_ARA_muslim_disaster.6
-			#100 = DD_ARA_muslim_disaster.7   	
+			#100 = DD_ARA_muslim_disaster.7
         }
 	}
 }

@@ -5,6 +5,7 @@ cb_LOM_spread_republic_DD = {
 
 	prerequisites = {
 		has_country_flag = cb_LOM_spread_republic_DD_allow
+		government = republic
 		from = {
 			NOT = {
 				government = republic
@@ -47,6 +48,9 @@ cb_italy_war_common_DD = {
 				region = italy_region
 			}
 		}
+		NOT = {
+			has_global_flag = DD_italy_war_end_flag
+		}
 	}
 	war_goal = cb_italy_war_common_DD_wg
 }
@@ -60,6 +64,9 @@ cb_italy_war_powerful_DD = {
 			any_owned_province = {
 				region = italy_region
 			}
+		}
+		NOT = {
+			has_global_flag = DD_italy_war_end_flag
 		}
 	}
 	war_goal = cb_italy_war_powerful_DD_wg

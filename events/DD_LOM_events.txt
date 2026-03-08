@@ -71,25 +71,20 @@ country_event = {
 	}
 }
 
-#3
+#3 转变释放的属国为共和国
 country_event = {
 	id = DD_LOM.3
-	title = DD_LOM_3_t
-	desc = DD_LOM_3_d
-	picture = ELECTION_REPUBLICAN_eventPicture
-
 	is_triggered_only = yes
-
+	hidden = yes
 	trigger = {
+		is_subject = yes
+		overlord = {
+			has_government_attribute = release_subject_as_republic
+		}
 	}
-
 	option = {
 		name = DD_LOM_3a
-
-	}
-	option = {
-		name = DD_LOM_3b
-
+		change_government = republic
 	}
 }
 #4 共和派在行动，大清洗
@@ -134,18 +129,40 @@ country_event = {
 	trigger = {
 		tag = LOM
 		has_country_flag = DD_LOM_empire_pai_path_flag
+		OR = {
+			NOT = {
+				mission_completed = NYDD_LOM_slove_finnacial_problem
+			}
+			NOT = {
+				mission_completed = NYDD_LOM_ask_GEN_help
+			}
+		}
 	}
 
 	option = {
 		name = DD_LOM_5a
-		complete_mission = NYDD_LOM_slove_finnacial_problem
+		if = {
+			limit = {
+				NOT = {
+					mission_completed = NYDD_LOM_ask_GEN_help
+				}
+			}
+			complete_mission = NYDD_LOM_ask_GEN_help
+		}
+		if = {
+			limit = {
+				NOT = {
+					mission_completed = NYDD_LOM_slove_finnacial_problem
+				}
+			}
+			complete_mission = NYDD_LOM_slove_finnacial_problem
+		}
 		add_inflation = -2
 		add_disaster_progress = {
 			value = -12
 			disaster = DD_LOM_winter_disater
 		}
 	}
-
 }
 
 #6 困于昨日的梦想家
@@ -159,6 +176,8 @@ country_event = {
 
 	immediate = {
 		hidden_effect = {
+			add_accepted_culture = ligurian
+			add_accepted_culture = romagnan
 			set_ruler_flag = DD_not_election_flag
 			DD_LOM_start_pai_set = yes
 			set_variable = {
@@ -360,7 +379,12 @@ country_event = {
 			id = DD_LOM.16
 			days = 365
 		}
+		country_event = {
+			id = DD_LOM.25
+			days = 100
+		}
 	}
+
 }
 #11 圣堂之下
 country_event = {
@@ -379,7 +403,16 @@ country_event = {
 		set_country_flag = NYDD_LOM_mission_unlock_1_2_flag
 		set_country_flag = NYDD_LOM_mission_unlock_3_2_flag
 		set_country_flag = NYDD_LOM_mission_unlock_5_2_flag
-		set_estate_privilege = estate_church_religious_state
+		custom_tooltip = " "
+		if = {
+			limit = {
+				NOT = {
+					has_estate_privilege = estate_church_religious_state
+				}
+			}
+			set_estate_privilege = estate_church_religious_state
+			custom_tooltip = " "
+		}
 		swap_non_generic_missions = yes
 		custom_tooltip = " "
 		# country_event = {
@@ -404,7 +437,7 @@ country_event = {
 		}
 		define_advisor = {
 			type = treasurer
-			skill = 1
+			skill = 2
 			cost_multiplier = 0.5
 			culture = ligurian
 		}
@@ -460,6 +493,9 @@ country_event = {
 	picture = GENERALS_DISCUSSING_eventPicture
 
 	is_triggered_only = yes
+	trigger = {
+		has_country_modifier = DD_LOM_10a_modifier
+	}
 
 	option = {
 		name = DD_LOM_14a
@@ -652,6 +688,7 @@ country_event = {
 
 	is_triggered_only = yes
 	trigger = {
+		ai = no
 		NOT = {
 			has_country_flag = DD_LOM_empire_pai_path_flag
 		}
@@ -767,7 +804,7 @@ country_event = {
 		custom_tooltip = " "
 		country_event = {
 			id = DD_LOM.22
-			days = 90
+			days = 60
 		}
 	}
 	option = {
@@ -797,7 +834,7 @@ country_event = {
 		custom_tooltip = " "
 		country_event = {
 			id = DD_LOM.22
-			days = 90
+			days = 60
 		}
 	}
 	option = {
@@ -822,7 +859,7 @@ country_event = {
 		custom_tooltip = " "
 		country_event = {
 			id = DD_LOM.22
-			days = 90
+			days = 60
 		}
 	}
 	option = {
@@ -1111,6 +1148,7 @@ country_event = {
 	picture = PRAYING_eventPicture
 
 	is_triggered_only = yes
+	fire_only_once = yes
 
 	option = {
 		name = DD_LOM_25a
@@ -1141,6 +1179,14 @@ country_event = {
 				id = DD_LOM.5
 				days = 180
 			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					mission_completed = NYDD_LOM_ask_holy_help
+				}
+			}
+			complete_mission = NYDD_LOM_ask_holy_help
 		}
 
 	}
@@ -1354,6 +1400,7 @@ country_event = {
 		}
 		SIC = {
 			OR = {
+				exists = no
 				is_subject = no
 				overlord = {
 					is_part_of_hre = no
@@ -1554,6 +1601,12 @@ country_event = {
 			amount = 1
 			type = mil
 		}
+		hidden_effect = {
+			every_country = {
+				clr_country_flag = DD_italian_wars_interfere_flag
+				clr_country_flag = DD_italy_war_competitor_flag
+			}
+		}
 	}
 }
 #32 举剑者
@@ -1602,6 +1655,11 @@ country_event = {
 	}
 	option = {
 		name = DD_LOM_33b
+		trigger = {
+			NOT = {
+				war_with = event_target:italy_strongest_enemy_1
+			}
+		}
 		ai_chance = {
 			factor = 1
 			modifier = {
@@ -1614,7 +1672,9 @@ country_event = {
 			}
 		}
 		event_target:italy_strongest_enemy_1 = {
-			DD_support_italy_war = yes
+			tooltip = {
+				DD_support_italy_war = yes
+			}
 			hidden_effect = {
 				country_event = {
 					id = DD_LOM.34
@@ -1631,6 +1691,11 @@ country_event = {
 	}
 	option = {
 		name = DD_LOM_33c
+		trigger = {
+			NOT = {
+				war_with = event_target:italy_strongest_enemy_2
+			}
+		}
 		ai_chance = {
 			factor = 1
 			modifier = {
@@ -1643,7 +1708,9 @@ country_event = {
 			}
 		}
 		event_target:italy_strongest_enemy_2 = {
-			DD_support_italy_war = yes
+			tooltip = {
+				DD_support_italy_war = yes
+			}
 			hidden_effect = {
 				country_event = {
 					id = DD_LOM.34
@@ -1681,9 +1748,8 @@ country_event = {
 
 	option = {
 		name = DD_LOM_34a
-
+		DD_support_italy_war = yes
 		tooltip = {
-			DD_support_italy_war = yes
 			add_opinion = {
 				who = FROM
 				modifier = DD_support_us_in_italy_wars
@@ -1719,42 +1785,79 @@ province_event = {
 				duration = 3650
 			}
 		}
+		hidden_effect = {
+			every_country = {
+				clr_country_flag = DD_italian_wars_interfere_flag
+				clr_country_flag = DD_italy_war_competitor_flag
+			}
+		}
 	}
 }
-#36
+#36 意大利战争，外国结束
 country_event = {
 	id = DD_LOM.36
 	title = DD_LOM_36_t
 	desc = DD_LOM_36_d
-	picture = BATTLE_eventPicture
+	picture = ITALIAN_wars_eventPicture
 
 	is_triggered_only = yes
 
 	option = {
 		name = DD_LOM_36a
-
-	}
-	option = {
-		name = DD_LOM_36b
-
+		custom_tooltip = DD_LOM_31a_tt
+		add_splendor = 800
+		add_country_modifier = {
+			name = DD_LOM_31a_modifier
+			duration = 9125
+		}
+		set_global_flag = DD_italy_war_end_flag
+		change_ruler_stat = {
+			amount = 1
+			type = mil
+		}
+		hidden_effect = {
+			every_country = {
+				clr_country_flag = DD_italian_wars_interfere_flag
+				clr_country_flag = DD_italy_war_competitor_flag
+			}
+		}
 	}
 }
-#37
+#37 圣许万物
 country_event = {
 	id = DD_LOM.37
 	title = DD_LOM_37_t
 	desc = DD_LOM_37_d
-	picture = BATTLE_eventPicture
+	picture = RELIGION_eventPicture
 
 	is_triggered_only = yes
 
 	option = {
 		name = DD_LOM_37a
-
-	}
-	option = {
-		name = DD_LOM_37b
-
+		custom_tooltip = DD_LOM_37a_tt
+		set_country_flag = DD_LOM_37a
+		add_historical_friend = PAP
+		PAP = {
+			add_historical_friend = ROOT
+		}
+		custom_tooltip = " "
+		add_country_modifier = {
+			name = DD_LOM_37a_modifier
+			duration = 9125
+		}
+		if = {
+			limit = {
+				capital_scope = {
+					has_cardinal = no
+				}
+			}
+			capital_scope = {
+				add_cardinal = yes
+			}
+		}
+		else = {
+			add_adm_power = 100
+		}
 	}
 }
 #38 米兰条约
@@ -2260,7 +2363,7 @@ country_event = {
 				has_country_flag = DD_LOM_LOM_path_flag
 			}
 			set_country_flag = DD_LOM_47a
-			balkan_region = {
+			anatolia_region = {
 				limit = {
 					country_or_non_sovereign_subject_holds = ROOT
 				}
@@ -2538,6 +2641,10 @@ country_event = {
 					cede_province = ROOT
 				}
 			}
+			API = {
+				NYDD_country_start_effect = yes
+				change_religion = ROOT
+			}
 		}
 		white_peace = SIC
 		SIC = {
@@ -2697,6 +2804,7 @@ country_event = {
 			inherit = PAP
 			set_global_flag = DD_disabel_papal_state_flag
 			set_country_flag = no_support
+			DD_no_roma_debuff = yes
 		}
 		if = {
 			limit = {
@@ -2752,6 +2860,7 @@ country_event = {
 			inherit = PAP
 			set_global_flag = DD_disabel_papal_state_flag
 			set_country_flag = no_support
+			DD_no_roma_debuff = yes
 		}
 		add_country_modifier = {
 			name = DD_LOM_56a_modifier
@@ -2929,6 +3038,12 @@ country_event = {
 	picture = ADVISOR_eventPicture
 
 	is_triggered_only = yes
+	trigger = {
+		OR = {
+			has_government_attribute = has_LOM_faction
+			has_country_flag = MLO
+		}
+	}
 
 	option = {
 		name = DD_LOM_63a
@@ -4180,14 +4295,15 @@ country_event = {
 				}
 				capital_scope = {
 					build_to_forcelimit = {
-						infantry = 2
-						artillery = 1
-						cavalry = 1
+						infantry = 5
+						artillery = 2.5
+						cavalry = 2.5
 					}
 				}
 				DD_change_primary_culture = {
 					culture = sicilian
 				}
+				add_manpower = 50
 			}
 			add_country_modifier = {
 				name = DD_LOM_94a_modifier2
@@ -4425,8 +4541,11 @@ country_event = {
 				random_owned_province = {
 					limit = {
 						region = italy_region
+						NOT = {
+							has_province_flag = temp_lom
+						}
 					}
-					revolutionary_rebels = 5
+					revolutionary_rebels = 8
 					area = {
 						set_province_flag = temp_lom
 					}
@@ -4458,6 +4577,8 @@ country_event = {
 	option = {
 		name = DD_LOM_104a
 		add_stability = -1
+		remove_country_modifier = DD_LOM_103a_modifier
+		custom_tooltip = " "
 		add_country_modifier = {
 			name = DD_LOM_104a_modifier
 			duration = -1
@@ -4487,8 +4608,10 @@ country_event = {
 
 	option = {
 		name = DD_LOM_105a
-		custom_tooltip = DD_LOM_59a_tt_MLO
-		set_country_flag = DD_FRA_rev_mission_flag
+		set_country_flag = DD_MLO_rev_mission_flag
+		remove_country_modifier = DD_LOM_100a_modifier
+		remove_country_modifier = DD_LOM_101a_modifier
+		remove_country_modifier = DD_LOM_103a_modifier
 		set_country_flag = revolution_disaster_revolutionary
 		capital_scope = {
 			hidden_effect = {
@@ -4509,6 +4632,7 @@ country_event = {
 		}
 		custom_tooltip = " "
 		swap_non_generic_missions = yes
+		add_government_reform = NYDD_MLO_praliament_rev_reform
 	}
 	after = {
 		country_event = {
@@ -4554,18 +4678,22 @@ country_event = {
 
 	}
 }
-#108
+#108 革命线结局
 country_event = {
 	id = DD_LOM.108
 	title = DD_LOM_108_t
 	desc = DD_LOM_108_d
-	picture = BATTLE_eventPicture
+	picture = REVOLUTION_eventPicture
 
 	is_triggered_only = yes
 
 	option = {
 		name = DD_LOM_108a
-
+		custom_tooltip = DD_LOM_108a_tt
+		add_country_modifier = {
+			name = DD_LOM_108a_modifier
+			duration = -1
+		}
 	}
 }
 #109

@@ -1,0 +1,5644 @@
+namespace = DD_SAN
+
+country_event = { #破碎帝国
+    id = DD_SAN.0
+    title = DD_SAN.0.t
+    desc = DD_SAN.0.d
+    picture = SAN_event_picture1
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_SAN.0.a
+
+        add_government_power = {
+            mechanic_type = ERO_restoring_enthusiasm_mechanic
+            power_type = DD_ERO_restoring_enthusiasm_power
+            value = 50
+        }
+        add_treasury = 200
+		custom_tooltip = " "
+        add_country_modifier = {
+            name = SAN_on_start_modifier
+            duration = -1
+        }
+
+        add_country_modifier = { #特殊兵种基础修正
+            name = ERO_basic_Hellenion
+            duration = -1
+            hidden = yes
+        }
+        hidden_effect = {
+            set_ruler_flag = ERO_Michel_ruler_flag #米海尔 君主标志
+        }
+
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	after = {
+		country_event = {
+			id = DD_SAN_Personal_event.21
+			days = 120
+		}
+		country_event = {
+			id = DD_SAN_Personal_event.31
+			days = 240
+		}
+
+	}
+	# option = { name = DD_SAN.0.b }
+}
+
+country_event = { #众城之女皇（保护）
+    id = DD_SAN.1
+    title = DD_SAN.1.t
+    desc = {
+		trigger = {
+            is_at_war = yes
+		}
+		desc = DD_SAN.1.d_war
+	}
+    desc = {
+		trigger = {
+            is_at_war = no
+		}
+		desc = DD_SAN.1.d_peace
+	}
+    picture = SAN_Constantinople_eventPicture
+    is_triggered_only = yes
+    major = yes
+    option = {
+        name = DD_SAN.1.a
+        add_country_modifier = {
+            name = SAN_Take_advantage
+            duration = 5475
+        }
+        if = {
+            limit = {
+                ROOT = {
+                    war_with = LAT
+                }
+            }
+            LAT = {
+                add_country_modifier = {
+                    name = LAT_Undergo_surprise_attack
+                    duration = 730
+                }
+            }
+        }
+        if = {
+            limit = {
+                exists = CST
+				CST = {
+					ai = yes
+				}
+            }
+            vassalize = CST
+            CST = {
+                add_country_modifier = {
+                    name = CST_not_fighting_alone
+                    duration = 730
+                }
+            }
+        }
+		custom_tooltip = ERO_Enthusiasm_double_tooltip
+		set_country_flag = ERO_Enthusiasm_cap_flag #复国热诚 翻倍
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+
+}
+
+country_event = { # 正仪的加冕礼
+    id = DD_SAN.2
+    title = DD_SAN.2.t
+    desc = DD_SAN.2.d
+    picture = ERO_gifts_eventpicture
+    is_triggered_only = yes
+    major = yes
+    option = {
+        name = DD_SAN.2.a
+		DD_on_change_tag = {
+			tag = ERO
+		}
+        swap_non_generic_missions = yes # 拓展任务树
+        hidden_effect = {  ##割让省份的相关事件
+            save_global_event_target_as = ERO_greek_province_Target
+        }
+        swap_free_idea_group = yes
+        set_government_rank = 3
+        hidden_effect = {
+			set_country_flag = KRO_color_select1_flag #初始颜色
+			country_event =  { id = DD_SAN.110 }
+		}
+		custom_tooltip = DD_SAN_2_event_effect_tooltip
+        hidden_effect = {
+            remove_country_modifier = SAN_on_start_modifier
+            add_country_modifier = {
+                name = "SAN_on_start_modifier_half"
+                duration = -1
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+    after = {
+		country_event = {
+			id = DD_LSK.101
+			days = 1
+		}
+		country_event = {
+			id = DD_SAN.3
+			days = 10
+		}
+		country_event = {
+			id = DD_SAN_Personal_event.17
+			days = 30
+		}
+	}
+
+}
+
+country_event = { #  恨火无垠 （排外初始）
+    id = DD_SAN.3
+    title = DD_SAN.3.t
+    desc = DD_SAN.3.d
+    picture = SAN_event_picture2
+    is_triggered_only = yes
+    option = {
+        name = DD_SAN.3.a
+        hidden_effect = {
+            unlock_government_reform = { government_reform = DD_ERO_Tribunal_of_Apocalypse_reform }
+        }
+        add_government_reform = DD_ERO_Tribunal_of_Apocalypse_reform
+		custom_tooltip = " "
+        set_country_flag = enable_estate_Paroikoi
+        custom_tooltip = enable_estate_Paroikoi_effect
+        country_event =  {
+            id = DD_SAN.11
+            days = 3
+        }
+        country_event =  {
+            id = DD_SAN.4
+            days = 10
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+    # option = {  name = DD_SAN.3.b   ai_chance = {   factor = 5  }   }
+}
+
+country_event = { # 纯血军团
+    id = DD_SAN.4
+    title = DD_SAN.4.t
+    desc = DD_SAN.4.d
+    picture = ERO_Roman_triumph_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = DD_SAN.4.a
+
+        add_country_modifier = {
+            name = ERO_Pure_Legion
+            duration = -1
+        }
+        set_estate_privilege = estate_Paroikoi_ban_on_minority_enlistment # 少数裔禁募
+        custom_tooltip = " "
+		custom_tooltip = DD_SAN_4_event_effect_tt
+        ai_chance = {
+            factor = 5
+        }
+    }
+}
+
+country_event = { # 凯旋式
+    id = DD_SAN.5
+    title = DD_SAN.5.t
+    desc = DD_SAN.5.d
+    picture = ERO_Rome_Triumph_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = DD_SAN.5.a
+        mil_power_cost = 100
+        custom_tooltip = DD_SAN_5_event_effect_tt
+        hidden_effect = {
+            151 = {
+                while = {
+					limit = {
+						151 = {
+							num_of_units_in_province = {
+								who = root
+								type = infantry
+								amount = 1
+							}
+						}
+						NOT = {
+							check_variable = {
+								which = DD_ERO_changed_infantry_var
+								value = 30
+							}
+						}
+					}
+					change_variable = {
+						which = DD_ERO_changed_infantry_var
+						value = 1
+					}
+					kill_units = {
+						type = infantry
+						who = root
+						amount = 1
+					}
+				}
+                while = {
+                    limit = {
+                        151 = {
+                            num_of_units_in_province = {
+                                type = cavalry
+                                amount = 1
+                            }
+                        }
+						NOT = {
+							check_variable = {
+								which = DD_ERO_changed_cavalry_var
+								value = 30
+							}
+						}
+                    }
+                    change_variable = {
+                        which = DD_ERO_changed_cavalry_var
+                        value = 1
+                    }
+                    kill_units = {
+                        type = cavalry
+                        who = root
+                        amount = 1
+                    }
+                }
+                while = {
+                    limit = {
+                        check_variable = {
+                            which = DD_ERO_changed_infantry_var
+                            value = 1
+                        }
+                    }
+                    subtract_variable = {
+                        which = DD_ERO_changed_infantry_var
+                        value = 1
+                    }
+					ROOT = {
+						add_manpower = 0.9
+					}
+                    banner_infantry = root
+                    # banner_infantry = root
+                    # banner_infantry = root
+                    # banner_infantry = root
+                    # banner_infantry = root
+                    # banner_infantry = root
+                    # banner_infantry = root
+                    # banner_infantry = root
+                    # banner_infantry = root
+                    # banner_infantry = root
+                }
+                while = {
+                    limit = {
+                        check_variable = {
+                            which = DD_ERO_changed_cavalry_var
+                            value = 1
+                        }
+                    }
+                    subtract_variable = {
+                        which = DD_ERO_changed_cavalry_var
+                        value = 1
+                    }
+					ROOT = {
+						add_manpower = 0.9
+					}
+                    banner_cavalry = root
+                    # banner_cavalry = root
+                    # banner_cavalry = root
+                    # banner_cavalry = root
+                    # banner_cavalry = root
+                    # banner_cavalry = root
+                    # banner_cavalry = root
+                    # banner_cavalry = root
+                    # banner_cavalry = root
+                    # banner_cavalry = root
+                }
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+}
+
+country_event = { #重归圣所 君士坦丁堡巡游
+    id = DD_SAN.6
+    title = DD_SAN.6.t
+    desc = DD_SAN.6.d
+    picture = SAN_Constantinople_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = DD_SAN.6.a
+        add_prestige_or_monarch_power = { amount = 25 }
+		custom_tooltip = " "
+        151 = {
+            move_capital_effect = yes
+            add_base_tax = 2
+			add_base_production = 2
+			add_base_manpower = 2
+            add_devastation = -10
+			add_core = ROOT
+        }
+		if = {
+			limit = {
+				151 = {
+					NOT = {
+						culture_group = byzantine
+					}
+				}
+			}
+			151 = {
+				change_culture = BYZ_thrace
+			}
+		}
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+
+}
+
+
+country_event = { #风暴之眼
+    id = DD_SAN.7
+    title = DD_SAN.7.t
+    desc = DD_SAN.7.d
+    picture = STREET_SPEECH_eventPicture
+    is_triggered_only = yes
+    major = yes
+
+    option = {
+        name = DD_SAN.7.a
+
+        add_country_modifier = {
+            name = SAN_Eye_of_Storm_mod
+			duration = 7300
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+}
+
+country_event = { #狂潮
+    id = DD_SAN.8
+    title = DD_SAN.8.t
+    desc = DD_SAN.8.d
+    picture = SAN_event_picture1
+    is_triggered_only = yes
+    major = yes
+    option = {
+        name = DD_SAN.8.a
+
+        custom_tooltip = SAN_greek_core_tooltip
+        hidden_effect = {
+            save_global_event_target_as = ERO_greek_province_Target
+            every_province = {
+                limit = {
+                    OR = {
+                        culture = BYZ_thrace
+                        culture = BYZ_macadon
+                        culture = BYZ_sesali
+                        culture = BYZ_yibilusi
+                        culture = BYZ_yagaiya
+                        culture = BYZ_agean
+						culture = BYZ_krete
+                    }
+                    NOT = {
+                        is_core = ROOT
+                    }
+                }
+                add_territorial_core = ROOT
+            }
+        }
+        add_country_modifier = {
+            name = SAN_Rising_Tide_modifier
+			duration = 7300
+        }
+        custom_tooltip = SAN_SAN_Revival_Mania_tooltip
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+
+}
+
+
+country_event = { #永夜终明
+    id = DD_SAN.9
+    title = DD_SAN.9.t
+    desc = DD_SAN.9.d
+    picture = ERO_Rome_Triumph_eventPicture
+    is_triggered_only = yes
+    major = yes
+    option = {
+        name = DD_SAN.9.a
+
+        151 = {
+            add_permanent_province_modifier = {
+                name = SAN_Constantinople_modifier1
+                duration = -1
+            }
+        }
+
+        custom_tooltip = SAN_Coronation_effect_tooltip
+        hidden_effect = {
+            for = {
+                amount = 5
+                effect = "
+                    random_owned_province = {
+                        limit = {
+                            culture_group = ROOT
+                        }
+                        add_base_tax = 1
+                        add_base_production = 1
+                        add_base_manpower = 1
+                    }
+                "
+            }
+        }
+		custom_tooltip = DD_SAN_9_event_effect_tooltip
+        hidden_effect = {
+            remove_country_modifier = SAN_on_start_modifier_half
+        }
+        #统一文化组
+        DD_change_primary_culture = {
+            culture = greek
+        }
+        set_country_flag = United_greek_effect
+        custom_tooltip = DD_SAN_nation_tt
+        hidden_effect = {
+            every_province = {
+                limit = {
+                    OR = {
+                        culture = BYZ_thrace
+                        culture = BYZ_macadon
+                        culture = BYZ_sesali
+                        culture = BYZ_yibilusi
+                        culture = BYZ_yagaiya
+                        culture = BYZ_agean
+						culture = BYZ_krete
+                    }
+                }
+                change_culture = greek
+                change_original_culture = greek
+            }
+            every_country = {
+                limit = {
+                    OR = {
+                        culture = BYZ_thrace
+                        culture = BYZ_macadon
+                        culture = BYZ_sesali
+                        culture = BYZ_yibilusi
+                        culture = BYZ_yagaiya
+                        culture = BYZ_agean
+						culture = BYZ_krete
+                    }
+                }
+                change_primary_culture = greek
+                set_ruler_culture = greek
+                set_heir_culture = greek
+                set_consort_culture = greek
+            }
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	after = {
+		country_event = {
+			id = DD_SAN_Personal_event.60
+			days = 1
+		}
+	}
+}
+
+country_event = { #万象维新
+    id = DD_SAN.10
+    title = DD_SAN.10.t
+    desc = DD_SAN.10.d
+    picture = LSK_Constantinople_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_SAN.10.a
+        hidden_effect = {
+            unlock_government_reform = { government_reform = DD_ERO_bureaucracy_reform  }
+        }
+        add_country_modifier = {
+            name = BYZ_centralize_all_wealth
+            duration = -1
+        }
+        151 = {
+            add_permanent_province_modifier = {
+                name = SAN_Constantinople_modifier2
+                duration = -1
+            }
+        }
+        if = {
+			limit = {
+				reform_level = 3
+			}
+			add_government_reform = DD_ERO_bureaucracy_reform
+		}
+		else = {
+			custom_tooltip = DD_ERO_enable_bureaucracy_reform_effect
+			tooltip = {
+				add_government_reform = DD_ERO_bureaucracy_reform
+			}
+		}
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_SAN.0.b }
+}
+
+country_event = { # 七重清算   复仇 对象
+    id = DD_SAN.11
+    title = DD_SAN.11.t
+    desc = DD_SAN.11.d
+    picture = REFORM_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_SAN.11.a
+		add_country_modifier = {
+			name = DD_SAN_11a_modifier
+			duration = 9125
+		}
+        add_country_modifier = {
+            name = SAN_revenge_Corpse_Feater
+			duration = -1
+        }
+        add_country_modifier = {
+            name = SAN_revenge_Pretender_Crown
+			duration = -1
+        }
+        add_country_modifier = {
+            name = SAN_revenge_Northern_Usurper
+			duration = -1
+        }
+        add_country_modifier = {
+            name = SAN_revenge_Border_Wolves
+			duration = -1
+        }
+        add_country_modifier = {
+            name = SAN_revenge_Eternal_Rival
+			duration = -1
+        }
+        add_country_modifier = {
+            name = SAN_revenge_Plunder_of_Zealots
+			duration = -1
+        }
+        add_country_modifier = {
+            name = SAN_revenge_Shadow_of_Backstabber
+			duration = -1
+        }
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+}
+
+#——————————————————# 潜在灾难
+
+country_event = { #威尼斯的黄金锁链（贸易禁运与海权封锁） （安娜·诺塔拉斯 / 海伦娜·巴列奥略）
+    id = DD_SAN.12
+    title = DD_SAN.12.t
+    desc = DD_SAN.12.d
+    picture = BARBARY_PIRATES_eventPicture
+    fire_only_once = yes
+    trigger = {
+        owns = 151
+        OR = {
+            tag = SAN
+			was_tag = SAN
+		}
+        VEN = {
+            NOT = {
+                has_opinion = {
+                    who = ROOT
+                    value = -20
+                }
+            }
+            navy_size = ROOT
+        }
+		NOT = {
+			is_year = 1480
+		}
+    }
+    mean_time_to_happen = {
+		days = 1
+	}
+    option = {
+        name = DD_SAN.12.a
+
+        add_country_modifier = {
+            name = SAN_Golden_chains
+            duration = -1
+        }
+
+        add_inflation = 5
+
+        if = {
+            limit = {
+                has_consort_flag = SAN_consort_case_1_flag
+            }
+            country_event =  {
+                id = DD_SAN_Personal_event.22
+                days = 30
+            }
+        }
+        else_if = {
+            limit = {
+                has_consort_flag = SAN_consort_case_2_flag
+            }
+            country_event =  {
+                id = DD_SAN_Personal_event.32
+                days = 30
+            }
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+    }
+
+	# option = { name = DD_SAN.0.b }
+}
+
+country_event = { #博格米勒派的低语 （伊莲娜·斯特拉提戈普洛斯  ） 保加利亚
+    id = DD_SAN.13
+    title = DD_SAN.13.t
+    desc = {
+	    trigger = {
+			NOT = {
+				has_consort_flag = SAN_consort_case_3_flag
+			}
+	    }
+	    desc = DD_SAN.13.d
+	}
+	desc = {
+	    trigger = {
+			has_consort_flag = SAN_consort_case_3_flag
+        }
+	    desc = DD_SAN.13.d2
+	}
+    picture = RELIGIOUS_TURMOIL_eventPicture
+    fire_only_once = yes
+    trigger = {
+        OR = {
+            tag = SAN
+			was_tag = SAN
+		}
+        # has_country_modifier = SAN_revenge_Shadow_of_Backstabber
+        exists = BU1
+		any_owned_province = {
+			culture = bulgarian
+		}
+    }
+    mean_time_to_happen = {
+		days = 1
+	}
+    option = {
+        name = DD_SAN.13.a
+        trigger = {
+            NOT = {
+                has_consort_flag = SAN_consort_case_3_flag
+            }
+		}
+        BU1 = {
+            add_country_modifier = {
+                name = DD_BUL_support_of_Bogomilists
+                duration = 7300
+            }
+        }
+        every_owned_province = {
+            limit = {
+                culture = bulgarian
+            }
+            cede_province = BU1
+        }
+        declare_war_with_cb = {
+			casus_belli = cb_annex
+			who = BU1
+		}
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+
+    option = {
+        name = DD_SAN.13.b
+
+        trigger = {
+            has_consort_flag = SAN_consort_case_3_flag
+		}
+
+        every_owned_province = {
+            limit = {
+                culture = bulgarian
+            }
+            add_unrest = -10
+            add_local_autonomy = 10
+        }
+        set_country_flag = ERO_Accept_bulgarian_flag
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_SAN.0.b }
+}
+
+country_event = { #佩拉公约的裂痕 伊庇鲁斯的再叛离 （狄奥多拉·加布里埃洛普洛斯 ）
+    id = DD_SAN.14
+    title = DD_SAN.14.t
+    desc = {
+	    trigger = {
+			NOT = {
+				has_consort_flag = SAN_consort_case_4_flag
+			}
+	    }
+	    desc = DD_SAN.14.d
+	}
+	desc = {
+	    trigger = {
+			has_consort_flag = SAN_consort_case_4_flag
+        }
+	    desc = DD_SAN.14.d2
+	}
+    picture = ASSASSINATION_eventPicture
+    fire_only_once = yes
+    trigger = {
+        OR = {
+            tag = SAN
+			was_tag = SAN
+		}
+        owns = 4699
+        had_country_flag = {
+            flag = SAN_conquer_Epirus_flag
+            days = 1825
+        }
+        VEN = {
+            NOT = {
+                has_opinion = {
+                    who = ROOT
+                    value = -20
+                }
+            }
+        }
+		NOT = {
+			is_year = 1480
+		}
+    }
+    mean_time_to_happen = {
+		days = 1
+	}
+    option = {
+        name = DD_SAN.14.a
+        trigger = {
+            Not = {
+                has_consort_flag = SAN_consort_case_4_flag
+            }
+		}
+
+        hidden_effect = {
+            4699 = {
+                add_core = EPV
+            }
+            every_province = {
+                limit = {
+                    is_core = EPI
+                    NOT = {
+                        owned_by = EPI
+                    }
+                }
+                add_core = EPV
+            }
+        }
+        release = EPV
+        EPV = {
+            create_alliance = VEN
+            capital_scope = {
+                build_to_forcelimit = {
+                    infantry = 1
+                }
+            }
+            add_country_modifier = {
+                name = EPV_modifier
+                duration = 7300
+            }
+        }
+        declare_war_with_cb = {
+			casus_belli = cb_core
+			who = EPV
+			war_goal_province = 4699
+		}
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+    option = {
+        name = DD_SAN.14.b
+        trigger = {
+            has_consort_flag = SAN_consort_case_4_flag
+		}
+
+        every_owned_province = {
+            limit = {
+                is_core = EPI
+            }
+            remove_core = EPI
+            spawn_rebels = {
+                size = 1
+                type = noble_rebels
+            }
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_SAN.0.b }
+}
+
+#——————————————————# 潜在灾难（结束）
+
+country_event = { # 东正教统一 （斯拉夫 希腊）
+    id = DD_SAN.15
+    title = DD_SAN.15.t
+    desc = DD_SAN.15.d
+    picture = RELIGION_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_SAN.15.a
+        add_country_modifier = {
+            name = ERO_uniform_Orthodox_Church
+			duration = -1
+        }
+        custom_tooltip = United_Orthodox_effect
+        hidden_effect = {
+            set_ruler_religion = orthodox
+            if = {
+                limit = {
+                    has_heir = yes
+                    heir_religion = this
+                }
+                set_heir_religion = orthodox
+            }
+            if = {
+                limit = {
+                    has_consort = yes
+                    consort_religion = this
+                }
+                set_consort_religion = orthodox
+            }
+        }
+        change_religion = orthodox
+        custom_tooltip = " "
+        hidden_effect = {
+            every_province = {
+                limit = {
+                    OR = {
+                        religion = rus_orthodox
+                        religion = greek_orthodox
+                    }
+                }
+                change_religion = orthodox
+            }
+            every_country = {
+                limit = {
+                    OR = {
+                        religion = rus_orthodox
+                        religion = greek_orthodox
+                    }
+                }
+                change_religion = orthodox
+                set_ruler_religion = orthodox
+                set_heir_religion = orthodox
+                set_consort_religion = orthodox
+            }
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_SAN.0.b }
+}
+country_event = { #正教会权威
+	id = DD_SAN.16
+	title = DD_SAN.16.t
+	desc = DD_SAN.16.d
+	picture = RELIGION_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		religion = orthodox
+	}
+
+	option = {
+		name = DD_SAN.16.a
+
+		ai_chance = {
+			factor = 1
+		}
+
+		set_global_flag = BYZ_buff_clerical_ministers_for_orthodox
+		set_country_flag = BYZ_buff_clerical_ministers_for_byz
+		custom_tooltip = BYZ_every_orthodox_country_clerical_buff
+
+		custom_tooltip = " "
+
+		add_patriarch_authority = 0.25
+
+		custom_tooltip = " "
+
+		custom_tooltip = BYZ_countries_will_like_us_more
+		hidden_effect = {
+			every_country = {
+				limit = {
+					religion = ROOT
+				}
+				add_opinion = {
+					who = ROOT
+					modifier = BYZ_orthodox_confraternity
+				}
+			}
+		}
+
+		custom_tooltip = " "
+
+		custom_tooltip = BYZ_diplo_annexing_orthodox_countries
+		set_country_flag = BYZ_diplo_annexing_orthodox_countries
+	}
+}
+country_event = { #骑兵
+    id = DD_SAN.17
+    title = DD_SAN.17.t
+    desc = DD_SAN.17.d
+    picture = ERO_cavalvy_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_SAN.17.a
+
+		add_country_modifier = {
+			name = ERO_enable_Klibanophoroi
+			duration = -1
+		}
+		add_country_modifier = {
+			name = ERO_Klibanophoroi
+			duration = -1
+			hidden = yes
+		}
+
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_SAN.0.b }
+}
+country_event = { # 万王之王
+    id = DD_SAN.18
+    title = DD_SAN.18.t
+    desc = DD_SAN.18.d
+    picture = ERO_king_of_kings_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_SAN.18.a
+        custom_tooltip = ERO_king_of_kings_effect
+        hidden_effect = {
+            remove_country_modifier = ERO_Rule_Mesopotamia
+            remove_country_modifier = ERO_uniform_Orthodox_Church
+            remove_country_modifier = ERO_Crown_of_Egypt
+            add_country_modifier = {
+                name = ERO_king_of_kings
+                duration = -1
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+}
+country_event = { # 奥古斯都
+    id = DD_SAN.19
+    title = DD_SAN.19.t
+    desc = DD_SAN.19.d
+    picture = ERO_augustus_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_SAN.19.a
+
+        custom_tooltip = SAN_western_Emperor_effect
+        hidden_effect = {
+            remove_country_modifier = ERO_Rule_Hispania
+            remove_country_modifier = ERO_Crown_of_Italy
+            remove_country_modifier = ERO_Conquer_Britain
+            add_country_modifier = {
+                name = ERO_Augustus_Majesty
+                duration = -1
+            }
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+
+}
+#——————————————————# “七大恨”复仇（开始）
+country_event = { #保加尔的末路
+    id = DD_SAN.20
+    title = DD_SAN.20.t
+    desc = DD_SAN.20.d
+    picture = SAN_Ravage_eventpicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_SAN.20.a
+
+        set_country_flag = ERO_punish_Bulgaria_flag
+        custom_tooltip = ERO_punish_Bulgaria_effect
+        #焚掠会-10分离主义
+        custom_tooltip = SAN_Bulgaria_gt
+        tooltip = {
+            add_nationalism = -20
+            add_province_modifier = {
+                name = ERO_Forced_evictions_BUL
+                duration = -1
+            }
+        }
+        custom_tooltip = SAN_convery_extra_effect
+        hidden_effect = {
+            every_owned_province = {
+                limit = {
+                    culture = bulgarian
+                }
+                add_nationalism = -20
+                add_province_modifier = {
+                    name = ERO_Forced_evictions_BUL
+                    duration = -1
+                }
+            }
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_SAN.0.b }
+}
+country_event = { #威尼斯的审判
+	id = DD_SAN.21
+	title = DD_SAN.21.t
+	desc = DD_SAN.21.d
+	picture = SAN_Ravage_eventpicture
+	is_triggered_only = yes
+	major = yes
+	goto = 112
+	immediate = {
+	}
+	option = {   #让火焰净化一切
+		name = DD_SAN.21.a
+        add_power_projection = {
+            type = SAN_power_projection_Venetia
+            amount = 25
+        }
+		custom_tooltip = " "
+		112 = {
+			custom_tooltip = KRO_this_province_will_lose_development
+
+			custom_tooltip = " "
+
+			hidden_effect = {
+				export_to_variable = {
+					which = BYZ_amount_of_dev
+					value = trigger_value:development
+				}
+				multiply_variable = {
+					which = BYZ_amount_of_dev
+					value = 0.75
+				}
+				while = {
+					limit = {
+						check_variable = {
+							which = BYZ_amount_of_dev
+							value = 1
+						}
+						OR = {
+							base_tax = 2
+							base_production = 2
+							base_manpower = 2
+						}
+					}
+					random_list = {
+						1 = {
+							trigger = {
+								base_tax = 2
+							}
+							add_base_tax = -1
+							ROOT = {
+								add_treasury = 30
+								add_adm_power = 25
+								add_dip_power = 25
+								add_mil_power = 25
+							}
+						}
+						1 = {
+							trigger = {
+								base_production = 2
+							}
+							add_base_production = -1
+							ROOT = {
+								add_treasury = 30
+								add_adm_power = 25
+								add_dip_power = 25
+								add_mil_power = 25
+							}
+						}
+						1 = {
+							trigger = {
+								base_manpower = 2
+							}
+							add_base_manpower = -1
+							ROOT = {
+								add_treasury = 30
+								add_adm_power = 25
+								add_dip_power = 25
+								add_mil_power = 25
+							}
+						}
+					}
+					change_variable = {
+						which = BYZ_amount_of_dev
+						value = -1
+					}
+				}
+				set_variable = {
+					which = BYZ_amount_of_dev
+					value = 0
+				}
+			}
+
+			add_permanent_province_modifier = {
+				name = BYZ_chastening_of_venice
+				duration = -1
+			}
+		}
+		capital_scope = {
+			add_permanent_province_modifier = {
+				name = "byzantine_treasures_returned"
+				duration = 7300
+			}
+		}
+		add_country_modifier = {
+			name = ERO_Avenging_Angel
+			duration = 10950
+		}
+		custom_tooltip =  KRO_mission_30_event_effect_tooltip
+		hidden_effect = {
+			every_known_country = {
+				limit = {
+					OR = {
+						capital_scope = { region = italy_region }
+						capital_scope = { region = south_german_region }
+					}
+				}
+				add_aggressive_expansion = { who = ROOT value = 25 apply_calc = no }
+			}
+		}
+		ai_chance = {
+			factor = 5
+		}
+	}
+
+}
+country_event = { # 法兰克
+    id = DD_SAN.22
+    title = DD_SAN.22.t
+    desc = DD_SAN.22.d
+    picture = LSK_eventpicture4
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_SAN.22.a
+        add_power_projection = {
+            type = SAN_permanent_power_projection_Francia
+            amount = 15
+        }
+        custom_tooltip = chi_permanent_pp # 提示 永久力量投射
+		custom_tooltip = " "
+        add_prestige_or_monarch_power = {
+            amount = 50
+        }
+		custom_tooltip = " "
+        set_country_flag = revanchism_power_update_effect_fra_flag
+        custom_tooltip = revanchism_power_update_effect_fra
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_SAN.0.b }
+}
+
+country_event = { # 神罗
+    id = DD_SAN.23
+    title = DD_SAN.23.t
+    desc = DD_SAN.23.d
+    picture = LSK_eventpicture4
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_SAN.23.a
+        add_war_exhaustion = -10
+        add_stability_or_adm_power = yes
+		custom_tooltip = " "
+        set_country_flag = revanchism_power_update_effect_hre_flag # 强化神罚之焰（神罗）
+        custom_tooltip = revanchism_power_update_effect_hre
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_SAN.0.b }
+}
+
+country_event = { # 小亚细亚
+    id = DD_SAN.24
+    title = DD_SAN.24.t
+    desc = DD_SAN.24.d
+    picture = LSK_eventPicture6
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_SAN.24.a
+
+        custom_tooltip = SAN_anatolia_gt
+        tooltip = {
+            add_nationalism = -10
+            add_province_modifier = {
+                name = ERO_Forced_evictions_TUR
+                duration = -1
+            }
+        }
+        custom_tooltip = SAN_convery_extra_effect
+        hidden_effect = {
+            every_owned_province = {
+                limit = {
+                    region = anatolia_region
+                    NOT = {
+                        culture_group = ROOT
+                    }
+                }
+                add_nationalism = -10
+                add_province_modifier = {
+                    name = ERO_Forced_evictions_TUR
+                    duration = -1
+                }
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_SAN.0.b }
+}
+
+country_event = { # 阿拉伯
+    id = DD_SAN.25
+    title = DD_SAN.25.t
+    desc = DD_SAN.25.d
+    picture = SAN_Ravage_eventpicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_SAN.25.a
+			add_country_modifier = {
+				name = ERO_Sorrow_of_Islam
+				duration = -1
+			}
+			add_power_projection = {
+				type = SAN_permanent_power_projection_Arab
+				amount = 15
+			}
+			custom_tooltip = chi_permanent_pp # 提示 永久力量投射
+			custom_tooltip = " "
+            385 = {
+                add_devastation = 50
+                add_province_modifier = {
+                    name = LSK_modifier_84a
+                    duration = 18250
+                }
+            }
+            384 = {
+                add_province_modifier = {
+                    name = LSK_modifier_84a
+                    duration = 18250
+                }
+            }
+			385 = {
+				destroy_great_project = {
+					type = kaaba
+				}
+			}
+            custom_tooltip = " "
+            custom_tooltip = DD_AFR_30a_tt
+            hidden_effect = {
+                every_country = {
+                    limit = {
+                        religion_group = muslim
+                    }
+                    add_opinion = {
+                        who = ROOT
+                        modifier = opinion_modifier_destroy_kaaba
+                    }
+                }
+            }
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_SAN.0.b }
+}
+
+country_event = { # 波斯
+    id = DD_SAN.26
+    title = DD_SAN.26.t
+    desc = DD_SAN.26.d
+    picture = SAN_event_picture2
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_SAN.26.a
+        add_country_modifier = {
+            name = ERO_Crush_Persia
+            duration = -1
+        }
+		add_power_projection = {
+            type = SAN_power_projection_Persia
+            amount = 25
+        }
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_SAN.0.b }
+}
+
+country_event = { #保加尔的融合
+    id = DD_SAN.27
+    title = DD_SAN.27.t
+    desc = DD_SAN.27.d
+    picture = FARMING_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_SAN.27.a
+
+        hidden_effect = {
+			ERO_integrate_culture = {
+				selected_culture = bulgarian
+				changed_culture = BYZ_moxiya
+			}
+		}
+		custom_tooltip = ERO_bulgarian_integrate_tooltip
+        add_country_modifier = {
+            name = ERO_bulgarian_mod
+            duration = -1
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_SAN.0.b }
+}
+
+country_event = { #  格鲁吉亚 融合
+    id = DD_SAN.29
+    title = DD_SAN.29.t
+    desc = DD_SAN.29.d
+    picture = ERO_mountain_eventPicture
+    fire_only_once = yes
+    is_triggered_only = yes
+
+    option = {
+        name = DD_SAN.29.a
+		hidden_effect = {
+			ERO_integrate_culture = {
+				selected_culture = georgian
+				changed_culture = georgian_new
+			}
+		}
+		custom_tooltip = ERO_georgian_integrate_tooltip
+		add_yearly_manpower = 2
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_SAN.29.b }
+}
+
+
+country_event = {   #MEE_Byzantine_Events.2
+	id = DD_SAN.30
+	title = DD_SAN.30.t
+	desc = DD_SAN.30.d
+    picture = SAN_Constantinople_eventPicture
+
+	is_triggered_only = yes
+
+	major = yes
+	major_trigger = {
+		OR = {
+			culture_group = byzantine
+			capital_scope = {
+				region = italy_region
+			}
+		}
+	}
+
+	goto = 123
+
+	immediate = {
+		hidden_effect = {
+			pick_best_provinces = {
+				3 = yes
+				scale = higher_development_than
+				global_trigger = "
+					country_or_non_sovereign_subject_holds = ROOT
+					OR = {
+						area = apulia_area
+						area = calabria_area
+						area = sicily_area
+						area = western_sicily_area
+					}
+					NOT = { province_id = 123 }
+					NOT = { province_id = 122 }
+				"
+				scope = every_province
+				event_target_name = "Byz_griko_target"
+			}
+		}
+	}
+
+	option = {
+		name = DD_SAN.30.a
+
+		ai_chance = {
+			factor = 1
+		}
+
+		123 = {
+			change_culture = griko
+			add_base_tax = 1
+			add_base_production = 1
+		}
+		122 = {
+			change_culture = griko
+			add_base_tax = 1
+			add_base_production = 1
+		}
+
+		event_target:Byz_griko_target_1 = {
+			change_culture = griko
+		}
+
+		event_target:Byz_griko_target_2 = {
+			change_culture = griko
+		}
+
+		event_target:Byz_griko_target_3 = {
+			change_culture = griko
+		}
+		custom_tooltip = " "
+		add_years_of_trade_income = {
+			years = 1
+			custom_tooltip = BYZ_add_1_years_of_trade_income
+		}
+	}
+}
+
+
+province_event = { # MEE_Byzantine_Events.7  #文化转变 1
+	id = DD_SAN.31
+	title = DD_SAN.31.t
+	desc = DD_SAN.31.d
+	picture = FARMING_eventPicture
+
+	trigger = {
+		region = anatolia_region
+		owner = {
+			culture_group = byzantine
+			has_country_flag = ERO_conversions
+		}
+        # OR = {
+        #     owner = {
+        #         culture_group = byzantine
+        #         has_country_flag = ERO_conversions
+        #     }
+        #     owner = {
+        #         overlord = {
+        #             culture_group = byzantine
+        #             has_country_flag = ERO_conversions
+        #         }
+        #     }
+        # }
+        NOT = {
+            culture_group = byzantine
+        }
+		has_owner_religion = yes
+		NOT = {
+			nationalism = 1
+		}
+	}
+	goto = ROOT
+
+	is_triggered_only = yes
+
+	# mean_time_to_happen = {
+	# 	months = 300
+	# 	modifier = {
+	# 		factor = 0.33
+	# 		owner = {
+	# 			has_country_flag = ERO_culture_conversion_faster_flag
+	# 		}
+	# 	}
+	# }
+
+	option = {
+		name = DD_SAN.31.a
+
+		ai_chance = {
+			factor = 1
+		}
+        hidden_effect = {
+            ero_flame_counter_effect = yes # 淬炼度+1 效果
+        }
+        if = {
+            limit = {
+                OR = {
+                    area = erzurum_area
+                    area = kastamonu_area
+                }
+            }
+            change_culture = pontic_greek
+        }
+        else_if = {
+            limit = {
+                area = karaman_area
+            }
+            change_culture = cappadocian_greek
+        }
+        else = {
+            change_culture = greek
+        }
+	}
+}
+
+province_event = { # MEE_Byzantine_Events.  #文化转变2 意大利希腊
+	id = DD_SAN.32
+	title = DD_SAN.32.t
+	desc = DD_SAN.32.d
+	picture = FARMING_eventPicture
+
+	trigger = {
+		region = italy_region
+		owner = {
+			culture_group = byzantine
+			has_country_flag = ERO_conversions2
+		}
+        # OR = {
+        #     owner = {
+        #         culture_group = byzantine
+        #         has_country_flag = ERO_conversions2
+        #     }
+        #     owner = {
+        #         overlord = {
+        #             culture_group = byzantine
+        #             has_country_flag = ERO_conversions2
+        #         }
+        #     }
+        # }
+		OR = {
+            area = naples_area
+            area = sicily_area
+            area = western_sicily_area
+            area = calabria_area
+            area = apulia_area
+            area = corsica_sardinia_area
+        }
+        NOT = {
+            culture_group = byzantine
+        }
+		has_owner_religion = yes
+		NOT = {
+			nationalism = 1
+		}
+	}
+
+	goto = ROOT
+
+	# mean_time_to_happen = {
+	# 	months = 360
+	# }
+
+	option = {
+		name = DD_SAN.32.a
+        hidden_effect = {
+            ero_flame_counter_effect = yes # 淬炼度+1 效果
+        }
+        change_culture = griko
+	}
+}
+
+#————————————————————————仲裁庭 政府改革 相关升级事件(开始)————————————————————————
+
+
+country_event = { #低 神罚之焰 事件
+    id = DD_SAN.70
+    title = DD_SAN.70.t
+    desc = DD_SAN.70.d
+    picture = PLAGUE_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_SAN.70.a
+
+        add_government_power = {
+			mechanic_type = ERO_revanchism_power_mechanic
+			power_type = DD_ERO_Flame_of_Divine
+			value = 25
+		}
+		custom_tooltip = " "
+        add_stability = -1
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+
+}
+
+country_event = { #
+    id = DD_SAN.90
+    title = DD_SAN.90.t
+    desc = DD_SAN.90.d
+    picture = LSK_eventpicture1
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_SAN.90.a
+
+        set_country_flag = revanchism_power_update_level1_flag # 强化神罚之焰1
+        custom_tooltip = revanchism_power_update_effect_1
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+
+}
+country_event = { #
+    id = DD_SAN.91
+    title = DD_SAN.91.t
+    desc = DD_SAN.91.d
+    picture = LSK_eventpicture1
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_SAN.91.a
+
+        set_country_flag = revanchism_power_update_level2_flag # 强化神罚之焰2
+        custom_tooltip = revanchism_power_update_effect_2
+        ai_chance = {
+            factor = 5
+        }
+    }
+
+}
+
+country_event = { #
+    id = DD_SAN.92
+    title = DD_SAN.92.t
+    desc = DD_SAN.92.d
+    picture = LSK_eventpicture1
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_SAN.92.a
+
+        set_country_flag = revanchism_power_update_level3_flag # 强化神罚之焰3  政府互动效果 翻倍
+        custom_tooltip = revanchism_power_update_effect_3
+        ai_chance = {
+            factor = 5
+        }
+    }
+
+}
+
+country_event = { #
+    id = DD_SAN.93
+    title = DD_SAN.93.t
+    desc = DD_SAN.93.d
+    picture = LSK_eventpicture1
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_SAN.93.a
+
+        set_country_flag = revanchism_power_update_level4_flag # 强化神罚之焰4
+        custom_tooltip = revanchism_power_update_effect_4
+        tooltip = {
+            add_years_of_owned_provinces_manpower = {
+                years = 1
+                trigger = {
+                    religion = ROOT
+                    culture_group = ROOT
+                }
+                custom_tooltip = DD_SAN_94_tt
+            }
+            add_country_modifier = {
+				name = SAN_Divine_Order
+				duration = 3650
+			}
+        }
+
+        hidden_effect = {
+			set_variable = {
+				which = ero_flame_level4_battle_counter
+				value = 0
+			}
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+    }
+}
+
+country_event = { # 额外奖励
+    id = DD_SAN.94
+    title = DD_SAN.94.t
+    desc = DD_SAN.94.d
+    picture = ERO_Roman_triumph_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_SAN.94.a
+        add_years_of_owned_provinces_manpower = {
+            years = 1
+            trigger = {
+                religion = ROOT
+                culture_group = ROOT
+            }
+            custom_tooltip = DD_SAN_94_tt
+        }
+		if = {
+			limit = {
+				has_country_modifier = SAN_Divine_Order
+			}
+			remove_country_modifier = SAN_Divine_Order
+			add_country_modifier = {
+				name = SAN_Divine_Order
+				duration = 3650
+			}
+		}
+		else = {
+			add_country_modifier = {
+				name = SAN_Divine_Order
+				duration = 3650
+			}
+		}
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+}
+#————————————————————————仲裁庭 政府改革 相关升级事件(结束)————————————————————————
+
+country_event = { # 至尊之国
+    id = DD_SAN.95
+    title = DD_SAN.95.t
+    desc = DD_SAN.95.d
+    picture = ERO_dream_of_Rome_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_SAN.95.a
+
+        custom_tooltip = SAN_the_only_country_effect
+        hidden_effect = {
+            remove_country_modifier = ERO_king_of_kings
+            remove_country_modifier = ERO_Augustus_Majesty
+            add_country_modifier = {
+                name = ERO_Supreme_country
+                duration = -1
+            }
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+
+}
+country_event = { # 安宁之国
+    id = DD_SAN.96
+    title = DD_SAN.96.t
+    desc = DD_SAN.96.d
+    picture = FEAST_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_SAN.96.a
+        custom_tooltip = SAN_peaceful_country_gt
+        clr_country_flag = SAN_greek_province_level1_flag
+        set_country_flag = SAN_greek_province_level2_flag
+        tooltip = {
+            add_province_modifier = {
+                name = SAN_greek_province_modifier_level2
+                duration = -1
+            }
+        }
+        hidden_effect = {
+            every_owned_province = {
+                limit = {
+                    culture_group = root
+                }
+                remove_province_modifier = SAN_greek_province_modifier_level1
+                add_province_modifier = {
+                    name = SAN_greek_province_modifier_level2
+                    duration = -1
+                }
+            }
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+
+}
+country_event = { # 兴盛之国
+    id = DD_SAN.97
+    title = DD_SAN.97.t
+    desc = DD_SAN.97.d
+    picture = IMPORTANT_STATUE_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_SAN.97.a
+
+        custom_tooltip = ERO_all_highlighted_province_gt
+        tooltip = {
+            add_permanent_province_modifier = {
+                name = SAN_modifier10
+                duration = -1
+            }
+        }
+        hidden_effect = {
+            151 = {
+                add_permanent_province_modifier = {
+                    name = SAN_modifier10
+                    duration = -1
+                }
+            }
+            285 = {
+                add_permanent_province_modifier = {
+                    name = SAN_modifier10
+                    duration = -1
+                }
+            }
+            328 = {
+                add_permanent_province_modifier = {
+                    name = SAN_modifier10
+                    duration = -1
+                }
+            }
+            317 = {
+                add_permanent_province_modifier = {
+                    name = SAN_modifier10
+                    duration = -1
+                }
+            }
+            318 = {
+                add_permanent_province_modifier = {
+                    name = SAN_modifier10
+                    duration = -1
+                }
+            }
+            146 = {
+                add_permanent_province_modifier = {
+                    name = SAN_modifier10
+                    duration = -1
+                }
+            }
+            148 = {
+                add_permanent_province_modifier = {
+                    name = SAN_modifier10
+                    duration = -1
+                }
+            }
+            327 = {
+                add_permanent_province_modifier = {
+                    name = SAN_modifier10
+                    duration = -1
+                }
+            }
+            4174 = {
+                add_permanent_province_modifier = {
+                    name = SAN_modifier10
+                    duration = -1
+                }
+            }
+            358 = {
+                add_permanent_province_modifier = {
+                    name = SAN_modifier10
+                    duration = -1
+                }
+            }
+            378 = {
+                add_permanent_province_modifier = {
+                    name = SAN_modifier10
+                    duration = -1
+                }
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+
+}
+country_event = { # 凯旋之国
+    id = DD_SAN.98
+    title = DD_SAN.98.t
+    desc = DD_SAN.98.d
+    picture = ERO_Rome_Triumph_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_SAN.98.a
+        hidden_effect = {
+            unlock_government_reform = { government_reform = ERO_theme_system_reform }
+        }
+        if = {
+            limit = {
+                reform_level = 5
+            }
+            add_government_reform = ERO_theme_system_reform
+        }
+        else = {
+            custom_tooltip = ERO_theme_system_reform_tooltip_effect
+            tooltip = {
+                add_government_reform = ERO_theme_system_reform
+            }
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+
+}
+
+country_event = { # 天选之国
+    id = DD_SAN.99
+    title = DD_SAN.99.t
+    desc = DD_SAN.99.d
+    picture = ST_PETERS_CHURCH_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_SAN.99.a
+        set_country_flag = ERO_enhence_Ecumenical_council_holder_flag #允许使用圣战cb和吞并牧首区
+        custom_tooltip = SAN_religion_vectory_effect
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+
+}
+
+country_event = { # 永昼帝国
+    id = DD_SAN.100
+    title = DD_SAN.100.t
+    desc = DD_SAN.100.d
+    picture = SAN_pax_romana_eventpicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_SAN.100.a
+        custom_tooltip = SAN_Eternal_Empire_effect
+        hidden_effect = {
+            remove_country_modifier = ERO_Supreme_country
+            add_country_modifier = {
+                name = ERO_Eternal_Realm
+                duration = -1
+            }
+        }
+        custom_tooltip = DD_SAN_100_tt
+        ai_chance = {
+            factor = 5
+        }
+    }
+
+}
+
+province_event = { #省份割让效果 拉丁视角
+	id = DD_SAN.101
+	title = DD_SAN.101.t
+	desc = DD_SAN.101.d
+	picture = SAN_Ravage_eventpicture
+
+    trigger = {
+        OR = {
+            culture = BYZ_thrace
+            culture = BYZ_macadon
+            culture = BYZ_sesali
+            culture = BYZ_yibilusi
+            culture = BYZ_yagaiya
+            culture = BYZ_agean
+			culture = BYZ_krete
+        }
+        owner = {
+            NOT = { has_country_modifier = SAN_Rising_Tide_modifier }
+        }
+        controller = {
+            has_country_modifier = SAN_Rising_Tide_modifier
+        }
+	}
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+            add_permanent_province_modifier = {
+                name = SAN_recent_owned_province_modi
+                duration = 365
+            }
+			cede_province = event_target:ERO_greek_province_Target
+		}
+	}
+	option = {
+		name = "DD_SAN.101.a"
+		tooltip = {
+			cede_province = event_target:ERO_greek_province_Target
+		}
+        ai_chance = {
+            factor = 5
+        }
+	}
+}
+
+province_event = { #省份割让效果 塞萨洛尼基视角
+	id = DD_SAN.102
+	title = DD_SAN.102.t
+	desc = DD_SAN.102.d
+	picture = BORDER_TENSION_eventPicture
+    trigger = {
+        #has_province_modifier = SAN_recent_owned_province_modi
+        owner = {
+            has_country_modifier = SAN_Rising_Tide_modifier
+        }
+		NOT = {
+			has_province_flag = SAN_102_happened_flag
+		}
+	}
+	is_triggered_only = yes
+	immediate = {
+        hidden_effect = {
+            remove_province_modifier = SAN_recent_owned_province_modi
+        }
+	}
+	after = {
+		set_permanent_province_flag = SAN_102_happened_flag
+	}
+	option = {
+		name = "DD_SAN.102.a"
+
+        infantry = ROOT
+        ai_chance = {
+            factor = 5
+        }
+
+	}
+    option = {
+		name = "DD_SAN.102.b"
+
+        owner = {
+            add_manpower = 1
+            add_treasury = 10
+		}
+
+        ai_chance = {
+            factor = 5
+        }
+
+	}
+    option = {
+		name = "DD_SAN.102.c"
+        owner = {
+            add_manpower = -1
+            add_treasury = -15
+		}
+		custom_tooltip = " "
+        add_devastation = -10
+        random_list = {
+            1 = {
+                add_base_tax = 1
+            }
+            1 = {
+                add_base_production = 1
+            }
+            1 = {
+                add_base_manpower = 1
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+
+	}
+}
+
+country_event = { #统计官僚化程度
+	id = DD_SAN.104
+	title = DD_SAN.104.t
+	desc = DD_SAN.104.d
+	picture = ADVISOR_eventPicture
+    is_triggered_only = yes
+    hidden = yes
+	immediate = {
+		set_variable = {
+			which = ero_bur_increase_total
+			value = 0
+		}
+        set_variable = {
+            which = ero_bur_increase
+            value = 0
+        }
+        every_province = {
+            limit = {
+                country_or_non_sovereign_subject_holds = ROOT
+                holy_order = ERO_holy_order1
+            }
+            export_to_variable = {
+                which = ERO_local_bureaucratization_monthly_increase
+                value = development
+            }
+			if = {
+				limit = {
+					NOT = {
+						owner = {
+							check_variable = {
+								which = ero_bur_increase_total
+								value = 5
+							}
+						}
+					}
+				}
+				while = {
+					limit = {
+						check_variable = {
+							which = ERO_local_bureaucratization_monthly_increase
+							value = 1
+						}
+					}
+					subtract_variable = {
+						which = ERO_local_bureaucratization_monthly_increase
+						value = 1
+					}
+					owner = {
+						change_variable = {
+							which = ero_bur_increase
+							value = 0.005
+						}
+						change_variable = {
+							which = ero_bur_increase_total
+							value = 0.005
+						}
+						add_government_power = {
+							mechanic_type = ERO_bureaucratization_mechanic
+							power_type = ERO_bureaucratization
+							value = 0.005
+						}
+					}
+				}
+			}
+        }
+	}
+	option = {
+		name = "DD_SAN.104.a"
+        ROOT = {
+            save_global_event_target_as = DD_ERO_bur_Target
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+	}
+}
+
+country_event = { # 测试用
+    id = DD_SAN.1000
+    title = DD_SAN.1000.t
+    desc = DD_SAN.1000.dec
+    picture = LSK_crusade_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_SAN.1000.a
+        add_stability = 3
+		every_province = {
+			limit = {
+				OR = {
+					region = balkan_region
+				}
+			}
+			add_core = ROOT
+			cede_province = ROOT
+			change_religion = ROOT
+            add_building = temple
+            add_base_tax = 3
+            add_base_production = 1
+		}
+        151 = {
+            add_or_upgrade_trade_building = yes
+            add_or_upgrade_tax_building = yes
+            add_or_upgrade_production_building = yes
+            add_or_upgrade_dock_building = yes
+            add_or_upgrade_shipyard_building = yes
+            add_or_upgrade_manpower_building = yes
+            add_or_upgrade_forcelimit_building = yes
+            add_or_upgrade_university_building = yes
+            add_or_upgrade_courthouse_building = yes
+            add_or_upgrade_fort_building = yes
+            add_or_upgrade_naval_defense_building = yes
+        }
+        149 = {
+            add_building = temple
+            add_building = fort_15th
+            add_base_manpower = 10
+        }
+        148 = {
+            add_building = temple
+            add_building = shipyard
+            add_base_manpower = 10
+        }
+        2750 = {
+            add_building = fort_15th
+            add_base_manpower = 10
+        }
+        capital_scope = {
+			build_to_forcelimit = {
+				infantry = 0.5
+				cavalry = 0.2
+			}
+		}
+        add_navy_tradition = 100
+		capital_scope = {
+			light_ship = ROOT
+			light_ship = ROOT
+			light_ship = ROOT
+			light_ship = ROOT
+			light_ship = ROOT
+			light_ship = ROOT
+			light_ship = ROOT
+			light_ship = ROOT
+			light_ship = ROOT
+			light_ship = ROOT
+			light_ship = ROOT
+			light_ship = ROOT
+			light_ship = ROOT
+			light_ship = ROOT
+			light_ship = ROOT
+			light_ship = ROOT
+			light_ship = ROOT
+			light_ship = ROOT
+			light_ship = ROOT
+			light_ship = ROOT
+			transport = ROOT
+			transport = ROOT
+			transport = ROOT
+			transport = ROOT
+			transport = ROOT
+			transport = ROOT
+			transport = ROOT
+			transport = ROOT
+			transport = ROOT
+			transport = ROOT
+			transport = ROOT
+			transport = ROOT
+			transport = ROOT
+			transport = ROOT
+			transport = ROOT
+			transport = ROOT
+			transport = ROOT
+			transport = ROOT
+			transport = ROOT
+			transport = ROOT
+			transport = ROOT
+			transport = ROOT
+			transport = ROOT
+			transport = ROOT
+			transport = ROOT
+			galley = ROOT
+			galley = ROOT
+			galley = ROOT
+			galley = ROOT
+			galley = ROOT
+			galley = ROOT
+			galley = ROOT
+			galley = ROOT
+			galley = ROOT
+			galley = ROOT
+			galley = ROOT
+			galley = ROOT
+			galley = ROOT
+			galley = ROOT
+			galley = ROOT
+			galley = ROOT
+			galley = ROOT
+			galley = ROOT
+			galley = ROOT
+			galley = ROOT
+			galley = ROOT
+			galley = ROOT
+			galley = ROOT
+			galley = ROOT
+			galley = ROOT
+			galley = ROOT
+			galley = ROOT
+			galley = ROOT
+			galley = ROOT
+			galley = ROOT
+			heavy_ship = ROOT
+			heavy_ship = ROOT
+			heavy_ship = ROOT
+			heavy_ship = ROOT
+			heavy_ship = ROOT
+			heavy_ship = ROOT
+			heavy_ship = ROOT
+			heavy_ship = ROOT
+			heavy_ship = ROOT
+			heavy_ship = ROOT
+			heavy_ship = ROOT
+			heavy_ship = ROOT
+			heavy_ship = ROOT
+			heavy_ship = ROOT
+			heavy_ship = ROOT
+		}
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+     option = {
+        name = DD_SAN.1000.b
+        316 = {
+            add_building = fort_15th
+            add_base_manpower = 10
+        }
+        317 = {
+            add_or_upgrade_manpower_building = yes
+            add_or_upgrade_forcelimit_building = yes
+            add_base_manpower = 5
+        }
+        318 = {
+            add_or_upgrade_dock_building = yes
+            add_or_upgrade_shipyard_building = yes
+            add_base_manpower = 5
+        }
+
+		every_province = {
+			limit = {
+				OR = {
+					region = crimea_region
+                    region = mashriq_region
+                    region = anatolia_region
+				}
+			}
+			add_core = ROOT
+			cede_province = ROOT
+            change_religion = root
+		}
+
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+    option = {
+        name = DD_SAN.1000.c
+
+		every_province = {
+			limit = {
+				OR = {
+					region = anatolia_region
+					region = balkan_region
+                    region = carpathia_region
+                    region = italy_region
+                    region = crimea_region
+                    region = ruthenia_region
+                    region = russia_region
+                    region = ural_region
+                    region = horn_of_africa_region
+                    region = caucasia_region
+                    region = egypt_region
+                    region = persia_region
+                    region = mashriq_region
+                    region = arabia_region
+
+				}
+			}
+			add_core = ROOT
+			cede_province = ROOT
+			change_religion = ROOT
+		}
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+    option = {
+        name = DD_SAN.1000.e
+
+		set_variable = {  #淬炼度 重置
+			which = ero_flame_counter
+			value = 29
+		}
+        set_variable = {
+            which = ero_battle_win_counter
+            value = 150
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+    option = {
+        name = DD_SAN.1000.f
+
+		every_province = {
+			limit = {
+				OR = {
+					region = france_region
+					region = iberia_region
+                    region = british_isles_region
+				}
+			}
+			add_core = ROOT
+			cede_province = ROOT
+			change_religion = ROOT
+		}
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+
+    option = {
+        name = DD_SAN.1000.g
+
+        every_known_country = {
+            limit = {
+                NOT = {
+                    religion = root
+                }
+            }
+            add_opinion = { who = ROOT modifier = opinion_demote_pope }
+        }
+
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+    option = {
+        name = DD_SAN.1000.h
+
+		every_province = {
+			limit = {
+				OR = {
+					region = maghreb_region
+					region = north_german_region
+					region = south_german_region
+				}
+			}
+			add_core = ROOT
+			cede_province = ROOT
+			change_religion = ROOT
+		}
+
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_LSK.1.b }
+}
+
+country_event = {  #选颜色1
+	id = DD_SAN.110
+	title = DD_SAN.110.t
+	desc = DD_SAN.110.dec
+	picture = ERO_book_eventPicture
+
+	is_triggered_only = yes
+
+	option = {   #传统紫
+		name = DD_SAN.110.a1
+		trigger = {
+            Not = {
+                has_country_flag = KRO_color_select1_flag
+            }
+		}
+		clr_country_flag = KRO_color_select2_flag
+		clr_country_flag = KRO_color_select3_flag
+		clr_country_flag = KRO_color_select4_flag
+		change_country_color = {
+			color = { 110 60 130 }
+		}
+		set_country_flag = KRO_color_select1_flag
+		ROOT = {
+			country_event =  { id = DD_SAN.111 }
+		}
+		ai_chance = {
+			factor = 20
+        }
+	}
+	option = {   #传统紫(确定)
+		name = DD_SAN.110.a2
+		highlight = yes
+		trigger = {
+			has_country_flag = KRO_color_select1_flag
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+	option = {   #紫罗兰
+		name = DD_SAN.110.b1
+		trigger = {
+            Not = {
+                has_country_flag = KRO_color_select2_flag
+            }
+		}
+		clr_country_flag = KRO_color_select1_flag
+		clr_country_flag = KRO_color_select3_flag
+		clr_country_flag = KRO_color_select4_flag
+		change_country_color = {
+			color = { 66 0 189 }
+		}
+		set_country_flag = KRO_color_select2_flag
+		ROOT = {
+			country_event =  { id = DD_SAN.111 }
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+	option = {   #紫罗兰(确定)
+		name = DD_SAN.110.b2
+		highlight = yes
+		trigger = {
+			has_country_flag = KRO_color_select2_flag
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+	option = {   #暗紫色
+		name = DD_SAN.110.c1
+		trigger = {
+            Not = {
+                has_country_flag = KRO_color_select3_flag
+            }
+		}
+		clr_country_flag = KRO_color_select1_flag
+		clr_country_flag = KRO_color_select2_flag
+		clr_country_flag = KRO_color_select4_flag
+		change_country_color = {
+			color = { 100 60 150 }
+		}
+		set_country_flag = KRO_color_select3_flag
+		ROOT = {
+			country_event =  { id = DD_SAN.111 }
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+	option = {   #暗紫色(确定)
+		name = DD_SAN.110.c2
+		highlight = yes
+		trigger = {
+			has_country_flag = KRO_color_select3_flag
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+	option = {   #亮红色
+		name = DD_SAN.110.d1
+		trigger = {
+            Not = {
+                has_country_flag = KRO_color_select4_flag
+            }
+		}
+		clr_country_flag = KRO_color_select1_flag
+		clr_country_flag = KRO_color_select2_flag
+		clr_country_flag = KRO_color_select3_flag
+		change_country_color = {
+			color = { 160 30 85 }
+		}
+		set_country_flag = KRO_color_select4_flag
+
+		ROOT = {
+			country_event =  { id = DD_SAN.111 }
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+	option = {   #亮红色(确定)
+		name = DD_SAN.110.d2
+		highlight = yes
+		trigger = {
+			has_country_flag = KRO_color_select4_flag
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+country_event = {  #选颜色2
+	id = DD_SAN.111
+	title = DD_SAN.111.t
+	desc = DD_SAN.111.dec
+	picture = ERO_book_eventPicture
+	is_triggered_only = yes
+
+	option = {   #传统紫
+		name = DD_SAN.111.a1
+		trigger = {
+            Not = {
+                has_country_flag = KRO_color_select1_flag
+            }
+		}
+		clr_country_flag = KRO_color_select2_flag
+		clr_country_flag = KRO_color_select3_flag
+		clr_country_flag = KRO_color_select4_flag
+		change_country_color = {
+			color = { 119  18  160 }
+		}
+		set_country_flag = KRO_color_select1_flag
+		ROOT = {
+			country_event =  { id = DD_SAN.110 }
+		}
+		ai_chance = {
+			factor = 20
+        }
+	}
+	option = {   #传统紫(确定)
+		name = DD_SAN.111.a2
+		highlight = yes
+		trigger = {
+			has_country_flag = KRO_color_select1_flag
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+	option = {   #紫罗兰
+		name = DD_SAN.111.b1
+		trigger = {
+            Not = {
+                has_country_flag = KRO_color_select2_flag
+            }
+		}
+		clr_country_flag = KRO_color_select1_flag
+		clr_country_flag = KRO_color_select3_flag
+		clr_country_flag = KRO_color_select4_flag
+		change_country_color = {
+			color = { 66 0 189 }
+		}
+		set_country_flag = KRO_color_select2_flag
+		ROOT = {
+			country_event =  { id = DD_SAN.110 }
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+	option = {   #紫罗兰(确定)
+		name = DD_SAN.111.b2
+		highlight = yes
+		trigger = {
+			has_country_flag = KRO_color_select2_flag
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+	option = {   #暗紫色
+		name = DD_SAN.111.c1
+		trigger = {
+            Not = {
+                has_country_flag = KRO_color_select3_flag
+            }
+		}
+		clr_country_flag = KRO_color_select1_flag
+		clr_country_flag = KRO_color_select2_flag
+		clr_country_flag = KRO_color_select4_flag
+		change_country_color = {
+			color = { 100 60 150 }
+		}
+		set_country_flag = KRO_color_select3_flag
+		ROOT = {
+			country_event =  { id = DD_SAN.110 }
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+	option = {   #暗紫色(确定)
+		name = DD_SAN.111.c2
+		highlight = yes
+		trigger = {
+			has_country_flag = KRO_color_select3_flag
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+	option = {   #亮红色
+		name = DD_SAN.111.d1
+		trigger = {
+            Not = {
+                has_country_flag = KRO_color_select4_flag
+            }
+		}
+		clr_country_flag = KRO_color_select1_flag
+		clr_country_flag = KRO_color_select2_flag
+		clr_country_flag = KRO_color_select3_flag
+		change_country_color = {
+			color = { 160 30 85 }
+		}
+		set_country_flag = KRO_color_select4_flag
+
+		ROOT = {
+			country_event =  { id = DD_SAN.110 }
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+	option = {   #亮红色(确定)
+		name = DD_SAN.111.d2
+		highlight = yes
+		trigger = {
+			has_country_flag = KRO_color_select4_flag
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+#威尼斯很生气，后果很严重
+country_event = {
+	id = DD_SAN.200
+	title = DD_SAN.200.t
+	desc = DD_SAN.200.d
+	picture = SHIP_SAILING_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		any_owned_province = {
+			region = balkan_region
+		}
+	}
+
+
+	option = {
+		name = DD_SAN_200a
+		FROM = {
+			country_event = {
+				id = DD_SAN.201
+				days = 1
+			}
+		}
+		custom_tooltip = " "
+		custom_tooltip = DD_SAN_200a_tt
+		tooltip = {
+			145 = {
+				add_core = ROOT
+			}
+			1773 = {
+				add_core = ROOT
+			}
+			4701 = {
+				add_core = ROOT
+			}
+			custom_tooltip = " "
+			ROOT = {
+				declare_war_with_cb = {
+					casus_belli = cb_core
+					who = MOE
+					war_goal_province = 145
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_SAN_200b
+		trigger = {
+			ai = no
+		}
+		add_prestige = -10
+	}
+	option = {
+		name = DD_SAN_200c
+		trigger = {
+			ai = no
+		}
+		145 = {
+			add_core = ROOT
+		}
+		1773 = {
+			add_core = ROOT
+		}
+		4701 = {
+			add_core = ROOT
+		}
+		custom_tooltip = " "
+		ROOT = {
+			declare_war_with_cb = {
+				casus_belli = cb_core
+				who = MOE
+				war_goal_province = 145
+			}
+		}
+	}
+}
+#威尼斯的后果
+country_event = {
+	id = DD_SAN.201
+	title = DD_SAN.201.t
+	desc = DD_SAN.201.d
+	picture = SHIP_SAILING_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		any_owned_province = {
+			region = balkan_region
+		}
+	}
+
+	option = {
+		name = DD_SAN_201a
+		145 = {
+			add_core = FROM
+		}
+		1773 = {
+			add_core = FROM
+		}
+		4701 = {
+			add_core = FROM
+		}
+		custom_tooltip = " "
+		FROM = {
+			declare_war_with_cb = {
+				casus_belli = cb_core
+				who = MOE
+				war_goal_province = 145
+			}
+		}
+		custom_tooltip = " "
+		FROM = {
+			add_opinion = {
+				who = ROOT
+				modifier = insulted_tribe
+			}
+		}
+		add_opinion = {
+			who = FROM
+			modifier = insulted_tribe
+		}
+	}
+	option = {
+		name = DD_SAN_201b
+		add_treasury = -250
+		FROM = {
+			add_treasury = 250
+		}
+		custom_tooltip = " "
+		add_government_power = {
+            mechanic_type = ERO_restoring_enthusiasm_mechanic
+            power_type = DD_ERO_restoring_enthusiasm_power
+            value = -10
+        }
+	}
+}
+
+namespace = DD_SAN_Personal_event
+
+country_event = { #拉里萨的围攻 （色萨利视角）
+    id = DD_SAN_Personal_event.1
+    title = DD_SAN_Personal_event.1.t
+    desc = DD_SAN_Personal_event.1.d
+    picture = SPY_eventPicture
+    major = yes
+	fire_only_once = yes
+	trigger = {
+        tag = SSL
+		ai = yes
+        OR = {
+            is_in_war = {
+                attackers = SSL
+                defenders = SAN
+                duration = 180
+            }
+            is_in_war = {
+                attackers = SAN
+                defenders = SSL
+                duration = 180
+            }
+        }
+        147 = { #色萨利 被 本国 围城中
+            owned_by = SSL
+            OR = {
+                AND = {
+                    unit_in_siege = yes
+                    units_in_province = SAN
+                }
+                controlled_by = SAN
+            }
+        }
+        SSL = {
+            has_consort_regency = no
+            NOT = {
+                army_size = SAN
+            }
+            has_heir_flag = SSL_Dmitry_flag  #色萨利 继承人flag判断
+        }
+	}
+	mean_time_to_happen = {
+		days = 1
+	}
+    option = {  #投降
+        name = DD_SAN_Personal_event.1.a
+        SAN = {
+            country_event =  {
+                id = DD_SAN_Personal_event.2
+                days = 1
+            }
+        }
+        ai_chance = {
+            factor = 8
+        }
+
+    }
+     option = {  #不愿下跪
+        name = DD_SAN_Personal_event.1.b
+        SSL = {
+            country_event =  {
+                id = DD_SAN_Personal_event.4
+                days = 1
+            }
+        }
+        ai_chance = {
+            factor = 2
+        }
+
+    }
+}
+
+country_event = { #拉里萨的围攻
+    id = DD_SAN_Personal_event.2
+    title = DD_SAN_Personal_event.2.t
+    desc = DD_SAN_Personal_event.2.d
+    picture = MILITARY_CAMP_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    major = yes
+    option = {  #答应条件
+        name = DD_SAN_Personal_event.2.a
+        country_event =  {
+            id = DD_SAN_Personal_event.3
+            days = 1
+        }
+        white_peace = SSL
+        hidden_effect = {
+            every_province = {
+                kill_units = {
+                    who = SSL
+                }
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+     option = {  #继续围攻
+        name = DD_SAN_Personal_event.2.b
+        add_government_power = {
+            mechanic_type = ERO_restoring_enthusiasm_mechanic
+            power_type = DD_ERO_restoring_enthusiasm_power
+            value = 10
+        }
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+}
+
+country_event = { #殉国
+    id = DD_SAN_Personal_event.3
+    title = DD_SAN_Personal_event.3.t
+    desc = DD_SAN_Personal_event.3.d
+    picture = SIEGE_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    major = yes
+    option = {  #放他们走
+        name = DD_SAN_Personal_event.3.a
+        SSL = {
+            kill_ruler = yes
+        }
+		SSL = {
+			every_owned_province = {
+				cede_province = ROOT
+			}
+		}
+        custom_tooltip = " "
+        add_government_power = {
+            mechanic_type = ERO_restoring_enthusiasm_mechanic
+            power_type = DD_ERO_restoring_enthusiasm_power
+            value = -10
+        }
+		add_prestige_or_monarch_power = {
+			amount = 25
+		}
+        ai_chance = {
+            factor = 8
+        }
+
+    }
+     option = {  #反悔
+        name = DD_SAN_Personal_event.3.b
+        SSL = {
+            kill_ruler = yes
+        }
+        SSL = {
+			every_owned_province = {
+				cede_province = ROOT
+			}
+		}
+		custom_tooltip = " "
+        add_government_power = {
+            mechanic_type = ERO_restoring_enthusiasm_mechanic
+            power_type = DD_ERO_restoring_enthusiasm_power
+            value = 20
+        }
+        add_prestige = -50
+        147 = {
+            add_unrest = 20
+        }
+        ai_chance = {
+            factor = 2
+        }
+
+    }
+}
+
+country_event = { #萨洛尼卡的骑士
+    id = DD_SAN_Personal_event.4
+    title = DD_SAN_Personal_event.4.t
+    desc = DD_SAN_Personal_event.4.d
+    picture = MILITARY_CAMP_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    major = yes
+    option = {  #自刎归天
+        name = DD_SAN_Personal_event.4.a
+        custom_tooltip = DD_SAN_Personal_event_4_tooltip
+        add_ruler_modifier = {
+            name = SSL_Epilogue_of_Glory
+            duration = -1
+        }
+        add_estate_loyalty = {
+            estate = all
+            loyalty = 10
+        }
+        ai_chance = {
+            factor = 5
+        }
+        hidden_effect = {
+            random_list = {
+                9 = {
+                    country_event = {
+                        id = DD_SAN_Personal_event.5
+                        days = 10
+                    }
+                }
+                1 = {
+                    country_event = {
+                        id = DD_SAN_Personal_event.6
+                        days = 10
+                    }
+                }
+            }
+        }
+
+    }
+
+}
+
+country_event = { #萨洛尼卡的骑士 荒诞结局
+    id = DD_SAN_Personal_event.5
+    title = DD_SAN_Personal_event.5.t
+    desc = DD_SAN_Personal_event.5.d
+    picture = TOURNAMENT_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    major = yes
+    option = {  #
+        name = DD_SAN_Personal_event.5.a
+        SSL = {
+            kill_ruler = yes
+        }
+        add_country_modifier = {
+            name = SSL_Absurd_martyrdom
+            duration = 365
+        }
+        add_estate_loyalty = {
+            estate = all
+            loyalty = -20
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+
+}
+
+country_event = { #萨洛尼卡的骑士 荣耀结局
+    id = DD_SAN_Personal_event.6
+    title = DD_SAN_Personal_event.6.t
+    desc = DD_SAN_Personal_event.6.d
+    picture = TOURNAMENT_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    major = yes
+    option = {  #
+        name = DD_SAN_Personal_event.6.a
+        SSL = {
+            kill_ruler = yes
+        }
+        add_country_modifier = {
+            name = SSL_curtain_fall_of_Glory
+            duration = 730
+        }
+        add_estate_loyalty = {
+            estate = all
+            loyalty = 5
+        }
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+
+}
+
+#————————————————————————————————————————————————————————# 米海尔的日记
+
+country_event = { #往日幽影
+    id = DD_SAN_Personal_event.11
+    title = DD_SAN_Personal_event.11.t
+    desc = DD_SAN_Personal_event.11.d
+    picture = SAN_event_picture3
+    is_triggered_only = yes
+    fire_only_once = yes
+    trigger = {
+		has_ruler_flag = ERO_Michel_ruler_flag #米海尔 君主标志
+    }
+
+    option = {  #
+        name = DD_SAN_Personal_event.11.a
+
+        hidden_effect = {
+            remove_all_ruler_personality = yes
+        }
+        add_ruler_personality = secretive_personality
+
+        ai_chance = {
+            factor = 5
+        }
+    }
+    after = {
+		country_event = {
+			id = DD_SAN_Personal_event.12
+			days = 180
+		}
+	}
+}
+
+country_event = { #光复前夜
+    id = DD_SAN_Personal_event.12
+    title = DD_SAN_Personal_event.12.t
+    desc = DD_SAN_Personal_event.12.d
+    picture = ENCOMIENDA_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    trigger = {
+		has_ruler_flag = ERO_Michel_ruler_flag #米海尔 君主标志
+    }
+
+    option = {  #
+        name = DD_SAN_Personal_event.12.a
+
+        add_ruler_personality = naive_personality
+        ai_chance = {
+            factor = 5
+        }
+    }
+    after = {
+		country_event = {
+			id = DD_SAN_Personal_event.13
+			days = 180
+		}
+	}
+}
+
+country_event = { #伊庇鲁斯之殇
+    id = DD_SAN_Personal_event.13
+    title = DD_SAN_Personal_event.13.t
+    desc = DD_SAN_Personal_event.13.d
+    picture = PLAGUE_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    trigger = {
+		has_ruler_flag = ERO_Michel_ruler_flag #米海尔 君主标志
+    }
+
+    option = {  #
+        name = DD_SAN_Personal_event.13.a
+
+        add_ruler_personality = careful_personality
+
+        set_ruler_flag = Known_death_of_Ioannis_flag
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+    after = {
+		country_event = {
+			id = DD_SAN_Personal_event.14
+			days = 180
+		}
+	}
+}
+
+country_event = { #绝对统治
+    id = DD_SAN_Personal_event.14
+    title = DD_SAN_Personal_event.14.t
+    desc = DD_SAN_Personal_event.14.d
+    picture = ERO_resubject_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    trigger = {
+		has_ruler_flag = ERO_Michel_ruler_flag #米海尔 君主标志
+    }
+    option = {  #
+        name = DD_SAN_Personal_event.14.a
+
+        if = {
+            limit = {
+                ruler_has_personality = secretive_personality
+            }
+            remove_ruler_personality = secretive_personality
+        }
+        add_ruler_personality = cruel_personality
+
+        ai_chance = {
+            factor = 5
+        }
+    }
+}
+
+country_event = { #悼念之夜 I
+    id = DD_SAN_Personal_event.15
+    title = DD_SAN_Personal_event.15.t
+    desc = DD_SAN_Personal_event.15.d
+    picture = DEATH_OF_HEIR_eventPicture
+    fire_only_once = yes
+    trigger = {
+		has_ruler_flag = ERO_Michel_ruler_flag #米海尔 君主标志
+        has_ruler_flag = Known_death_of_Ioannis_flag
+        4699 = {
+            owned_by = ROOT #阿尔塔
+        }
+    }
+    option = {  #
+        name = DD_SAN_Personal_event.15.a
+
+        add_splendor = 100
+
+        if = {
+            limit = {
+                ruler_has_personality = naive_personality
+            }
+            remove_ruler_personality = naive_personality
+        }
+        add_ruler_personality = inspiring_leader_personality
+
+        ai_chance = {
+            factor = 5
+        }
+    }
+    after = {
+		country_event = {
+			id = DD_SAN_Personal_event.16
+			days = 1
+		}
+	}
+}
+
+country_event = { #悼念之夜 II
+    id = DD_SAN_Personal_event.16
+    title = DD_SAN_Personal_event.16.t
+    desc = DD_SAN_Personal_event.16.d
+    picture = ERO_sword_flower_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    trigger = {
+		has_ruler_flag = ERO_Michel_ruler_flag #米海尔 君主标志
+        4699 = {
+            owned_by = ROOT #阿尔塔
+        }
+    }
+    option = {  #
+        name = DD_SAN_Personal_event.16.a
+
+        add_prestige = 1
+        change_ruler_stat = {
+            type = adm
+            amount = 1
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+        hidden_effect = {
+            if = {
+                limit = {
+                    NOT = {
+                        has_ruler_flag = Finish_SAN_consort_flag
+                    }
+                    has_consort = no
+                }
+                country_event = {
+                    id = DD_SAN_Personal_event.51
+                    days = 1
+                }
+            }
+        }
+    }
+}
+
+country_event = { #遁入永夜 (加冕礼后)
+    id = DD_SAN_Personal_event.17
+    title = DD_SAN_Personal_event.17.t
+    desc = DD_SAN_Personal_event.17.d
+    picture = ERO_Throne_eventPicture
+    fire_only_once = yes
+    trigger = {
+        has_ruler_flag = ERO_Michel_ruler_flag #米海尔 君主标志
+        has_ruler_flag = Known_death_of_Ioannis_flag
+        # 151 = {
+        #     owned_by = ROOT #君士坦丁堡
+        # }
+        # OR = {
+        #     tag = ERO
+        #     was_tag = ERO
+        # }
+    }
+    is_triggered_only = yes
+    option = {  #
+        name = DD_SAN_Personal_event.17.a
+
+        if = {
+            limit = {
+                ruler_has_personality = careful_personality
+            }
+            remove_ruler_personality = careful_personality
+        }
+        add_ruler_personality = ERO_rome_crowned_personality
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	after = {
+		country_event = {
+			id = DD_SAN_Personal_event.18
+			days = 90
+			random = 90
+		}
+	}
+}
+
+country_event = { #日记残篇
+    id = DD_SAN_Personal_event.18
+    title = DD_SAN_Personal_event.18.t
+    desc = DD_SAN_Personal_event.18.d
+    picture = ERO_book_eventPicture
+    fire_only_once = yes
+    trigger = {
+        has_ruler_flag = ERO_Michel_ruler_flag #米海尔 君主标志
+        has_ruler_flag = Known_death_of_Ioannis_flag
+        # ruler_age = 45
+        # 151 = {
+        #     owned_by = ROOT #君士坦丁堡
+        # }
+        # 4699 = {
+        #     owned_by = ROOT #阿尔塔
+        # }
+        # OR = {
+        #     tag = ERO
+        #     was_tag = ERO
+        # }
+    }
+	is_triggered_only = yes
+    option = {  #
+        name = DD_SAN_Personal_event.18.a
+
+        if = {
+            limit = {
+                ruler_has_personality = cruel_personality
+            }
+            remove_ruler_personality = cruel_personality
+        }
+        add_ruler_personality = just_personality
+		custom_tooltip = " "
+        4699 = {
+            add_base_manpower = 1
+        }
+        custom_tooltip = DD_SAN_Personal_event_18_tooltip
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+}
+
+#配偶相关1
+country_event = { # 安娜·诺塔拉斯（摩里亚） 莫奈姆瓦夏
+    id = DD_SAN_Personal_event.21
+    title = DD_SAN_Personal_event.21.t
+    desc = DD_SAN_Personal_event.21.d
+    picture = SAN_event_picture5
+    fire_only_once = yes
+    trigger = {
+        has_ruler_flag = ERO_Michel_ruler_flag #米海尔 君主标志
+        NOT = {
+            has_ruler_flag = Finish_SAN_consort_flag
+        }
+        #has_consort = no
+        is_year = 1445
+        exists = MOE
+    }
+    is_triggered_only = yes
+    option = {  #
+        name = DD_SAN_Personal_event.21.a
+
+        set_ruler_flag = Finish_SAN_consort_flag
+
+        set_country_flag = enable_SAN_subject_MOE_dec_flag #允许煽动摩利亚
+        custom_tooltip = enable_SAN_subject_MOE_dec_tooltip
+
+        add_ruler_modifier = { #
+            name = SAN_support_of_Monemvasia
+            duration = 7300
+        }
+        hidden_effect = {
+            country_event = {
+                id = DD_SAN_Personal_event.25
+                days = 30
+            }
+        }
+		custom_tooltip = DD_SAN_if_we_choose_this_consort_tt
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+    option = {  #
+        name = DD_SAN_Personal_event.21.b
+        set_ruler_flag = Refuse_SAN_consort_1_flag
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+}
+
+country_event = { #
+    id = DD_SAN_Personal_event.22
+    title = DD_SAN_Personal_event.22.t
+    desc = DD_SAN_Personal_event.22.d
+    picture = DEBATE_REPUBLICAN_eventPicture
+    fire_only_once = yes
+    is_triggered_only = yes  #黄金锁链时特殊选项触发
+
+    option = {  #
+        name = DD_SAN_Personal_event.22.a
+
+		if = {
+			limit = {
+				VEN = {
+					ai = yes
+				}
+			}
+			VEN = {
+				add_years_of_income = -1
+				add_country_modifier = {
+					name = SAN_Credit_default
+					duration = 7300
+				}
+			}
+		}
+        add_country_modifier = {
+            name = SAN_network_of_Notaras
+            duration = 7300
+        }
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+}
+
+country_event = { #
+    id = DD_SAN_Personal_event.23
+    title = DD_SAN_Personal_event.23.t
+    desc = DD_SAN_Personal_event.23.d
+    picture = ERO_married_eventPicture
+    fire_only_once = yes
+    trigger = {
+        has_ruler_flag = ERO_Michel_ruler_flag #米海尔 君主标志
+		has_consort_flag = SAN_consort_case_1_flag
+        # had_consort_flag = {
+        #     flag = SAN_consort_case_1_flag #配偶标志
+        #     days = 3650
+        # }
+        # ruler_age = 30
+        # navy_size = 40
+        # OR = {
+        #     tag = ERO
+        #     was_tag = ERO
+        # }
+		#简易触发。
+    }
+    is_triggered_only = yes
+    option = {  #
+        name = DD_SAN_Personal_event.23.a
+
+        add_ruler_modifier = { #
+            name = SAN_consort_mod1
+            duration = -1
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+	after = {
+		country_event = {
+			id = DD_SAN_Personal_event.24
+			days = 3650
+		}
+	}
+}
+
+country_event = { #
+    id = DD_SAN_Personal_event.24
+    title = DD_SAN_Personal_event.24.t
+    desc = DD_SAN_Personal_event.24.d
+    picture = GOOD_WITH_MONARCH_eventPicture
+    fire_only_once = yes
+    trigger = {
+        has_ruler_flag = ERO_Michel_ruler_flag #米海尔 君主标志
+		has_consort_flag = SAN_consort_case_1_flag
+        # had_consort_flag = {
+        #     flag = SAN_consort_case_1_flag #配偶标志
+        #     days = 7300
+        # }
+        # ruler_age = 50
+        # total_development = 400
+        # OR = {
+        #     tag = ERO
+        #     was_tag = ERO
+        # }
+        # has_heir = yes
+        # owns = 145
+    }
+    is_triggered_only = yes
+    option = {  #
+        name = DD_SAN_Personal_event.24.a
+		if = {
+			limit = {
+				has_heir = yes
+			}
+			change_heir_adm = 1
+			change_heir_dip = 1
+			change_heir_mil = 1
+		}
+		else = {
+			define_heir = {
+				dynasty = ROOT
+				age = 16
+				change_adm = 2
+				change_dip = 2
+				change_mil = 2
+			}
+		}
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+}
+
+country_event = { #
+    id = DD_SAN_Personal_event.25
+    title = DD_SAN_Personal_event.25.t
+    desc = DD_SAN_Personal_event.25.d
+    picture = SAN_event_picture4
+    fire_only_once = yes
+    is_triggered_only = yes
+    option = {  #
+        name = DD_SAN_Personal_event.25.a
+
+        SAN_consort_case_1 = yes
+        add_years_of_income = 2
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	after = {
+		country_event = {
+			id = DD_SAN_Personal_event.23
+			days = 3650
+		}
+	}
+}
+
+#配偶相关2
+country_event = { #海伦娜·巴列奥略（爱琴海）
+    id = DD_SAN_Personal_event.31
+    title = DD_SAN_Personal_event.31.t
+    desc = DD_SAN_Personal_event.31.d
+    picture = wihgfx_FEMALE_RULER_eventPicture
+    fire_only_once = yes
+    trigger = {
+        has_ruler_flag = ERO_Michel_ruler_flag #米海尔 君主标志
+        NOT = {
+            has_ruler_flag = Finish_SAN_consort_flag
+        }
+        # has_consort = no
+        # OR = {
+        #     alliance_with = LSW # 与巴列奥略同盟
+        #     LSW = {
+        #         has_opinion = {
+        #             who = ROOT
+        #             value = 100
+        #         }
+        #     }
+        # }
+		exists = LSW
+    }
+    is_triggered_only = yes
+    option = {  #
+        name = DD_SAN_Personal_event.31.a
+
+        vassalize = LSW
+
+        set_ruler_flag = Finish_SAN_consort_flag
+		set_country_flag = DD_SAN_LSW_consort_flag
+
+        add_ruler_modifier = { #特许劫掠
+            name = SAN_Raiding_License
+            duration = 7300
+        }
+        hidden_effect = {
+            country_event = {
+                id = DD_SAN_Personal_event.35
+                days = 30
+            }
+        }
+		custom_tooltip = DD_SAN_if_we_choose_this_consort_tt
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+    option = {  #
+        name = DD_SAN_Personal_event.31.b
+
+        set_ruler_flag = Refuse_SAN_consort_2_flag
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+}
+
+country_event = { #
+    id = DD_SAN_Personal_event.32
+    title = DD_SAN_Personal_event.32.t
+    desc = DD_SAN_Personal_event.32.d
+    picture = FLAGSHIP_SUNK_eventPicture
+    fire_only_once = yes
+    is_triggered_only = yes  #黄金锁链时特殊选项触发
+
+    option = {  #
+        name = DD_SAN_Personal_event.32.a
+		if = {
+			limit = {
+				VEN = {
+					ai = yes
+				}
+			}
+			VEN = {
+				add_years_of_income = -1
+				add_country_modifier = {
+					name = SAN_burning_warehouse
+					duration = 7300
+				}
+			}
+		}
+        add_country_modifier = {
+            name = SAN_Bloodthirsty_intimidation
+            duration = 7300
+        }
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+}
+
+country_event = { #
+    id = DD_SAN_Personal_event.33
+    title = DD_SAN_Personal_event.33.t
+    desc = DD_SAN_Personal_event.33.d
+    picture = ERO_married_eventPicture
+    fire_only_once = yes
+    trigger = {
+        has_ruler_flag = ERO_Michel_ruler_flag #米海尔 君主标志
+		has_consort_flag = SAN_consort_case_2_flag
+        # had_consort_flag = {
+        #     flag = SAN_consort_case_2_flag #配偶标志
+        #     days = 3650
+        # }
+        # ruler_age = 30
+        # OR = {
+        #     tag = ERO
+        #     was_tag = ERO
+        # }
+    }
+    is_triggered_only = yes
+    option = {  #
+        name = DD_SAN_Personal_event.33.a
+
+        add_ruler_modifier = { #
+            name = SAN_consort_mod2
+            duration = -1
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+	after = {
+		country_event = {
+			id = DD_SAN_Personal_event.34
+			days = 3650
+		}
+	}
+}
+
+country_event = { #
+    id = DD_SAN_Personal_event.34
+    title = DD_SAN_Personal_event.34.t
+    desc = DD_SAN_Personal_event.34.d
+    picture = GOOD_WITH_MONARCH_eventPicture
+    fire_only_once = yes
+    trigger = {
+        has_ruler_flag = ERO_Michel_ruler_flag #米海尔 君主标志
+		has_consort_flag = SAN_consort_case_2_flag
+        # had_consort_flag = {
+        #     flag = SAN_consort_case_2_flag #配偶标志
+        #     days = 7300
+        # }
+        # ruler_age = 50
+        # total_development = 400
+        # OR = {
+        #     tag = ERO
+        #     was_tag = ERO
+        # }
+        # has_heir = yes
+        # owns = 4700
+    }
+    is_triggered_only = yes
+    option = {  #
+        name = DD_SAN_Personal_event.34.a
+
+		if = {
+			limit = {
+				has_heir = yes
+			}
+			change_heir_adm = 1
+			change_heir_dip = 1
+			change_heir_mil = 1
+		}
+		else = {
+			define_heir = {
+				dynasty = ROOT
+				age = 16
+				change_adm = 2
+				change_dip = 2
+				change_mil = 2
+			}
+		}
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+}
+
+country_event = { #
+    id = DD_SAN_Personal_event.35
+    title = DD_SAN_Personal_event.35.t
+    desc = DD_SAN_Personal_event.35.d
+    picture = SAN_event_picture4
+    fire_only_once = yes
+    is_triggered_only = yes
+
+    option = {  #
+        name = DD_SAN_Personal_event.35.a
+        SAN_consort_case_2 = yes
+		custom_tooltip = " "
+        create_admiral = { tradition = 75 }
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	after = {
+		country_event = {
+			id = DD_SAN_Personal_event.33
+			days = 3650
+		}
+	}
+}
+
+#配偶相关3
+country_event = { #伊莲娜·斯特拉提戈普洛斯（色雷斯）
+    id = DD_SAN_Personal_event.41
+    title = DD_SAN_Personal_event.41.t
+    desc = DD_SAN_Personal_event.41.d
+    picture = SAN_event_picture6
+    fire_only_once = yes
+    trigger = {
+        has_ruler_flag = ERO_Michel_ruler_flag #米海尔 君主标志
+        NOT = {
+            has_ruler_flag = Finish_SAN_consort_flag
+        }
+        #has_consort = no
+        owns = 4705
+    }
+	is_triggered_only = yes
+    option = {  #
+        name = DD_SAN_Personal_event.41.a
+
+        set_ruler_flag = Finish_SAN_consort_flag
+
+        add_ruler_modifier = { #
+            name = SAN_Thracian_militia
+            duration = 7300
+        }
+        hidden_effect = {
+            country_event = {
+                id = DD_SAN_Personal_event.44
+                days = 30
+            }
+        }
+		custom_tooltip = DD_SAN_if_we_choose_this_consort_tt
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+    option = {  #
+        name = DD_SAN_Personal_event.41.b
+
+        set_ruler_flag = Refuse_SAN_consort_3_flag
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+}
+
+country_event = { #开垦色雷斯
+    id = DD_SAN_Personal_event.42
+    title = DD_SAN_Personal_event.42.t
+    desc = DD_SAN_Personal_event.42.d
+    picture = ERO_married_eventPicture
+    fire_only_once = yes
+    trigger = {
+        has_ruler_flag = ERO_Michel_ruler_flag #米海尔 君主标志
+		has_consort_flag = SAN_consort_case_3_flag
+        # had_consort_flag = {
+        #     flag = SAN_consort_case_3_flag #配偶标志
+        #     days = 3650
+        # }
+        # ruler_age = 30
+        # OR = {
+        #     tag = ERO
+        #     was_tag = ERO
+        # }
+    }
+    is_triggered_only = yes
+    option = {  #
+        name = DD_SAN_Personal_event.42.a
+        add_ruler_modifier = { #
+            name = SAN_consort_mod3
+            duration = -1
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+	after = {
+		country_event = {
+			id = DD_SAN_Personal_event.43
+			days = 3650
+		}
+	}
+}
+
+country_event = { #
+    id = DD_SAN_Personal_event.43
+    title = DD_SAN_Personal_event.43.t
+    desc = DD_SAN_Personal_event.43.d
+    picture = GOOD_WITH_MONARCH_eventPicture
+    fire_only_once = yes
+    trigger = {
+        has_ruler_flag = ERO_Michel_ruler_flag #米海尔 君主标志
+		has_consort_flag = SAN_consort_case_3_flag
+        # had_consort_flag = {
+        #     flag = SAN_consort_case_3_flag #配偶标志
+        #     days = 7300
+        # }
+        # ruler_age = 50
+        # total_development = 400
+        # OR = {
+        #     tag = ERO
+        #     was_tag = ERO
+        # }
+        # has_heir = yes
+        # owns = 149
+    }
+    is_triggered_only = yes
+
+    option = {  #
+        name = DD_SAN_Personal_event.43.a
+		if = {
+			limit = {
+				has_heir = yes
+			}
+			change_heir_adm = 1
+			change_heir_dip = 1
+			change_heir_mil = 1
+		}
+		else = {
+			define_heir = {
+				dynasty = ROOT
+				age = 16
+				change_adm = 2
+				change_dip = 2
+				change_mil = 2
+			}
+		}
+
+        ai_chance = {
+            factor = 5
+        }
+    }
+}
+
+country_event = { #
+    id = DD_SAN_Personal_event.44
+    title = DD_SAN_Personal_event.44.t
+    desc = DD_SAN_Personal_event.44.d
+    picture = SAN_event_picture4
+    fire_only_once = yes
+    is_triggered_only = yes
+
+    option = {  #
+        name = DD_SAN_Personal_event.44.a
+        SAN_consort_case_3 = yes
+		custom_tooltip = " "
+        create_general = { tradition = 75 }
+        ai_chance = {
+            factor = 5
+        }
+    }
+	after = {
+		country_event = {
+			id = DD_SAN_Personal_event.42
+			days = 3650
+		}
+	}
+}
+
+#配偶相关4
+country_event = { #狄奥多拉·加布里埃洛普洛斯（伊庇鲁斯）
+    id = DD_SAN_Personal_event.51
+    title = DD_SAN_Personal_event.51.t
+    desc = DD_SAN_Personal_event.51.d
+    picture = SAN_event_picture7
+    fire_only_once = yes
+    is_triggered_only = yes  #悼念后在修道院偶遇
+
+    option = {  #
+        name = DD_SAN_Personal_event.51.a
+
+        set_ruler_flag = Finish_SAN_consort_flag
+        add_ruler_modifier = { #
+            name = SAN_support_of_Pindus
+            duration = 7300
+        }
+        hidden_effect = {
+            country_event = {
+                id = DD_SAN_Personal_event.54
+                days = 90
+            }
+        }
+		custom_tooltip = DD_SAN_if_we_choose_this_consort_tt
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+    option = {  #
+        name = DD_SAN_Personal_event.51.b
+        set_ruler_flag = Refuse_SAN_consort_4_flag
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+}
+
+country_event = { # 鸡蛋王冠
+    id = DD_SAN_Personal_event.52
+    title = DD_SAN_Personal_event.52.t
+    desc = DD_SAN_Personal_event.52.d
+    picture = ERO_married_eventPicture
+    fire_only_once = yes
+    trigger = {
+        has_ruler_flag = ERO_Michel_ruler_flag #米海尔 君主标志
+		has_consort_flag = SAN_consort_case_4_flag
+        # had_consort_flag = {
+        #     flag = SAN_consort_case_4_flag #配偶标志
+        #     days = 3650
+        # }
+        # ruler_age = 30
+        # OR = {
+        #     tag = ERO
+        #     was_tag = ERO
+        # }
+    }
+    is_triggered_only = yes
+    option = {  #
+        name = DD_SAN_Personal_event.52.a
+
+        add_ruler_modifier = { #
+            name = SAN_consort_mod4
+            duration = -1
+        }
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	after = {
+		country_event = {
+			id = DD_SAN_Personal_event.53
+			days = 3650
+		}
+	}
+}
+
+country_event = { #
+    id = DD_SAN_Personal_event.53
+    title = DD_SAN_Personal_event.53.t
+    desc = DD_SAN_Personal_event.53.d
+    picture = GOOD_WITH_MONARCH_eventPicture
+    fire_only_once = yes
+    trigger = {
+        has_ruler_flag = ERO_Michel_ruler_flag #米海尔 君主标志
+		has_consort_flag = SAN_consort_case_4_flag
+        # had_consort_flag = {
+        #     flag = SAN_consort_case_4_flag #配偶标志
+        #     days = 7300
+        # }
+        # ruler_age = 50
+        # total_development = 400
+        # OR = {
+        #     tag = ERO
+        #     was_tag = ERO
+        # }
+        # has_heir = yes
+        # owns = 4699
+    }
+    is_triggered_only = yes
+    option = {  #
+        name = DD_SAN_Personal_event.53.a
+    	if = {
+			limit = {
+				has_heir = yes
+			}
+			change_heir_adm = 1
+			change_heir_dip = 1
+			change_heir_mil = 1
+		}
+		else = {
+			define_heir = {
+				dynasty = ROOT
+				age = 16
+				change_adm = 2
+				change_dip = 2
+				change_mil = 2
+			}
+		}
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+}
+
+country_event = { #
+    id = DD_SAN_Personal_event.54
+    title = DD_SAN_Personal_event.54.t
+    desc = DD_SAN_Personal_event.54.d
+    picture = SAN_event_picture4
+    fire_only_once = yes
+    is_triggered_only = yes
+    option = {  #
+        name = DD_SAN_Personal_event.54.a
+
+        SAN_consort_case_4 = yes
+		custom_tooltip = " "
+        add_yearly_manpower = 1
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	after = {
+		country_event = {
+			id = DD_SAN_Personal_event.52
+			days = 3650
+		}
+	}
+}
+
+#配偶相关5 拒绝所有4位配偶
+
+country_event = { #
+    id = DD_SAN_Personal_event.60
+    title = DD_SAN_Personal_event.60.t
+    desc = DD_SAN_Personal_event.60.d
+    picture = PRAYING_eventPicture
+    fire_only_once = yes
+    trigger = {
+        has_ruler_flag = ERO_Michel_ruler_flag #米海尔 君主标志
+        has_ruler_flag = Refuse_SAN_consort_1_flag
+        has_ruler_flag = Refuse_SAN_consort_2_flag
+        has_ruler_flag = Refuse_SAN_consort_3_flag
+        has_ruler_flag = Refuse_SAN_consort_4_flag
+        owns = 151
+    }
+    is_triggered_only = yes
+    option = {  #
+        name = DD_SAN_Personal_event.60.a
+
+        add_ruler_modifier = { #
+            name = SAN_Sigma_Man
+            duration = -1
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+}
+
+namespace = DD_ERO_Feast_of_Wolve_Pack_event
+
+country_event = { #
+    id = DD_ERO_Feast_of_Wolve_Pack_event.0
+    title = DD_ERO_Feast_of_Wolve_Pack_event.0.t
+    desc = {
+	    trigger = {
+			NOT = {
+				has_country_flag = end_ERO_Feast_of_Wolve_war
+			}
+	    }
+	    desc = DD_ERO_Feast_of_Wolve_Pack_event.0.d1
+	}
+	desc = {
+	    trigger = {
+			had_country_flag = {
+				flag = end_ERO_Feast_of_Wolve_war
+				days = 5475
+			}
+        }
+	    desc = DD_ERO_Feast_of_Wolve_Pack_event.0.d2
+	}
+
+    picture = HRE_eventPicture
+    trigger = {
+        tag = ERO
+        total_development = 1000
+        has_government_mechanic = ERO_revanchism_power_mechanic # 图图线
+        NOT = {
+            has_disaster = ERO_Feast_of_Wolve_Pack_dis #未处在此灾难中
+        }
+        NOT = {
+            has_country_flag = finish_ERO_Feast_of_Wolve_Pack_dis_flag  #不再爆发此灾难
+            has_country_flag = ERO_Feast_of_Wolve_Pack_dis_ongoing_flag #灾难进行中 标准
+        }
+        OR = { #距离上次群狼之宴结束至少15年
+			NOT = {
+				has_country_flag = end_ERO_Feast_of_Wolve_war
+			}
+			had_country_flag = {
+				flag = end_ERO_Feast_of_Wolve_war
+				days = 5475
+			}
+		}
+		any_country = {
+			ai = yes
+            NOT = { tag = ERO }
+            NOT = {
+                has_opinion = {
+                    who = ERO
+                    value = -120
+                }
+            }
+            NOT = { war_with = ERO }
+            NOT = { alliance_with = ERO }
+            is_subject = no
+            NOT = {
+                truce_with = ERO
+            }
+            OR = {
+                total_development = 500
+                is_rival = ERO
+                is_great_power = yes
+                is_enemy = ERO
+            }
+            is_at_war = no
+		}
+    }
+	is_triggered_only = yes
+    major = yes
+    option = {
+        name = DD_ERO_Feast_of_Wolve_Pack_event.0.a
+
+        custom_tooltip = DD_ERO_Feast_of_Wolve_Pack_event_0_effect
+
+        random_country = { #随机国家被设置为领袖
+            limit = {
+                NOT = { tag = root }
+                NOT = {
+                    has_opinion = {
+                        who = root
+                        value = -120
+                    }
+                }
+                NOT = { war_with = root }
+                NOT = { alliance_with = root }
+                is_subject = no
+                NOT = {
+                    truce_with = root
+                }
+                OR = {
+                    total_development = 500
+                    is_rival = root
+                    is_great_power = yes
+                    is_enemy = ERO
+                }
+                is_at_war = no
+            }
+            hidden_effect = {
+                save_global_event_target_as = ero_wolve_pack_leader_target
+            }
+
+        }
+
+        event_target:ero_wolve_pack_leader_target = {
+            country_event = {
+                id = DD_ERO_Feast_of_Wolve_Pack_event.1
+            }
+        }
+
+
+        if = {
+            limit = {
+                NOT = {
+                    has_country_flag = enable_ERO_Feast_of_Wolve_Pack_dis_flag
+                }
+            }
+            set_country_flag = enable_ERO_Feast_of_Wolve_Pack_dis_flag
+        }
+        set_country_flag = ERO_Feast_of_Wolve_Pack_dis_ongoing_flag #灾难进行中 标准
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_ERO_Feast_of_Wolve_Pack_event.0.b }
+}
+
+country_event = { #包围网领袖事件
+    id = DD_ERO_Feast_of_Wolve_Pack_event.1
+    title = DD_ERO_Feast_of_Wolve_Pack_event.1.t
+    desc = DD_ERO_Feast_of_Wolve_Pack_event.1.d
+    picture = BATTLE_eventPicture
+    is_triggered_only = yes
+    major = yes
+    option = {
+        name = DD_ERO_Feast_of_Wolve_Pack_event.1.a
+
+        add_prestige = 10
+        add_country_modifier = {
+            name = ERO_enermy_ERO_Feast_of_Wolve_Pack
+            duration = -1
+        }
+        every_known_country = {
+            limit = {
+                OR = {
+                    NOT = {
+                        has_opinion = {
+                            who = ERO
+                            value = -75
+                        }
+                    }
+                    is_rival = ERO
+                    is_enemy = ERO
+                }
+
+                NOT = { war_with = ERO }
+				NOT = { alliance_with = ERO }
+	            is_subject = no
+                NOT = {
+                    truce_with = ERO
+                }
+                is_at_war = no
+            }
+            country_event = {
+                id = DD_ERO_Feast_of_Wolve_Pack_event.2
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_ERO_Feast_of_Wolve_Pack_event.1.b }
+}
+
+country_event = { #包围网潜在对象响应
+    id = DD_ERO_Feast_of_Wolve_Pack_event.2
+    title = DD_ERO_Feast_of_Wolve_Pack_event.2.t
+    desc = DD_ERO_Feast_of_Wolve_Pack_event.2.d
+    picture = CORRUPTION_eventPicture
+    is_triggered_only = yes
+    major = yes
+    option = {
+        name = DD_ERO_Feast_of_Wolve_Pack_event.2.a #参与
+
+        add_prestige = 10
+
+        set_country_flag = potential_ERO_Wolve_Pack_member
+        custom_tooltip = DD_ERO_Feast_of_Wolve_Pack_event_2_effect
+
+        add_country_modifier = {
+            name = ERO_enermy_ERO_Feast_of_Wolve_Pack
+            duration = -1
+        }
+        ai_chance = {
+            factor = 5
+			modifier = {  ########额外权重
+				factor = 2
+				army_size_percentage = 0.75
+			}
+            modifier = {  ########额外权重
+				factor = 2
+				manpower_percentage = 0.75
+			}
+            modifier = {  ########额外权重
+				factor = 5
+                NOT = {
+                    has_opinion = {
+                        who = ERO
+                        value = -25
+                    }
+                }
+			}
+            modifier = {  ########额外权重
+				factor = 10
+                NOT = {
+                    has_opinion = {
+                        who = ERO
+                        value = -100
+                    }
+                }
+			}
+        }
+    }
+
+    option = {
+        name = DD_ERO_Feast_of_Wolve_Pack_event.2.b #拒绝
+
+        add_prestige = -10
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_ERO_Feast_of_Wolve_Pack_event.2.b }
+}
+
+country_event = { #开战
+    id = DD_ERO_Feast_of_Wolve_Pack_event.3
+    title = DD_ERO_Feast_of_Wolve_Pack_event.3.t
+    desc = DD_ERO_Feast_of_Wolve_Pack_event.3.d
+    picture = HORDE_ON_HORSEBACK_eventPicture
+    is_triggered_only = yes
+    major = yes
+
+	immediate = {
+        hidden_effect = {
+            event_target:ero_wolve_pack_leader_target = {
+                declare_war_with_cb = {
+                    who = ROOT
+                    casus_belli = cb_Anti_ERO_Roman_Hegemony_War
+                }
+            }
+
+            every_country = {
+                limit = {
+                    has_country_flag = potential_ERO_Wolve_Pack_member
+                }
+                join_all_offensive_wars_of = event_target:ero_wolve_pack_leader_target
+            }
+            clr_country_flag = ERO_Feast_of_Wolve_Pack_dis_ongoing_flag #灾难进程中（标志清除）
+        }
+	}
+    option = {
+        name = DD_ERO_Feast_of_Wolve_Pack_event.3.a
+
+
+        tooltip = {
+            event_target:ero_wolve_pack_leader_target = {
+                declare_war_with_cb = {
+                    who = ROOT
+                    casus_belli = cb_Anti_ERO_Roman_Hegemony_War
+                }
+            }
+        }
+
+        custom_tooltip = ERO_end_Feast_of_Wolve_Pack_dis_tip
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_ERO_Feast_of_Wolve_Pack_event.3.b }
+}
+
+country_event = { #胜利
+    id = DD_ERO_Feast_of_Wolve_Pack_event.4
+    title = DD_ERO_Feast_of_Wolve_Pack_event.4.t
+    desc = DD_ERO_Feast_of_Wolve_Pack_event.4.d
+    picture = ERO_dream_of_Rome_eventPicture
+    is_triggered_only = yes
+    major = yes
+    option = {
+        name = DD_ERO_Feast_of_Wolve_Pack_event.4.a
+
+        add_prestige_or_monarch_power = {
+            amount = 100
+        }
+        add_power_projection = {
+            type = SAN_ERO_Roman_Hegemony
+            amount = 10
+        }
+        custom_tooltip = chi_permanent_pp # 提示 永久力量投射
+        end_disaster = ERO_Feast_of_Wolve_Pack_dis
+        clr_country_flag = enable_ERO_Feast_of_Wolve_Pack_dis_flag  #结束此次灾难
+        set_country_flag = finish_ERO_Feast_of_Wolve_Pack_dis_flag  #不再爆发此灾难
+
+        custom_tooltip = DD_ERO_Feast_of_Wolve_Pack_event_4_effect
+        custom_tooltip = DD_ERO_Feast_of_Wolve_Pack_event_tooltip
+
+		hidden_effect = {
+			every_known_country = {
+				add_aggressive_expansion = { who = ROOT value = -75 apply_calc = no }
+			}
+		}
+        hidden_effect = {
+            every_country = {
+                limit = {
+                    has_country_flag = potential_ERO_Wolve_Pack_member
+                }
+                clr_country_flag = potential_ERO_Wolve_Pack_member
+            }
+            random_country = {
+                limit = {
+                    has_saved_global_event_target = ero_wolve_pack_leader_target
+                }
+                clear_global_event_target = ero_wolve_pack_leader_target
+            }
+            every_country = {
+                limit = {
+                    has_country_modifier = ERO_enermy_ERO_Feast_of_Wolve_Pack
+                }
+                remove_country_modifier = ERO_enermy_ERO_Feast_of_Wolve_Pack
+            }
+        }
+        add_country_modifier = {
+            name = ERO_Roman_hegemony_mod
+            duration = 18250
+        }
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_ERO_Feast_of_Wolve_Pack_event.4.b }
+}
+
+country_event = { #失败
+    id = DD_ERO_Feast_of_Wolve_Pack_event.5
+    title = DD_ERO_Feast_of_Wolve_Pack_event.5.t
+    desc = DD_ERO_Feast_of_Wolve_Pack_event.5.d
+    picture = COUNTRY_COLLAPSE_eventPicture
+    is_triggered_only = yes
+    major = yes
+    option = {
+        name = DD_ERO_Feast_of_Wolve_Pack_event.5.a
+
+        add_prestige = -100
+
+        end_disaster = ERO_Feast_of_Wolve_Pack_dis
+        clr_country_flag = enable_ERO_Feast_of_Wolve_Pack_dis_flag  #结束此次灾难
+        set_country_flag = finish_ERO_Feast_of_Wolve_Pack_dis_flag  #不再爆发此灾难
+
+        release_all_possible_countries = yes #肢解我国
+		release_all_subjects = yes
+
+        custom_tooltip = DD_ERO_Feast_of_Wolve_Pack_event_4_effect
+        custom_tooltip = DD_ERO_Feast_of_Wolve_Pack_event_tooltip
+		hidden_effect = {
+			every_known_country = {
+				add_aggressive_expansion = { who = ROOT value = -75 apply_calc = no }
+			}
+		}
+        hidden_effect = {
+            every_country = {
+                limit = {
+                    has_country_flag = potential_ERO_Wolve_Pack_member
+                }
+                clr_country_flag = potential_ERO_Wolve_Pack_member
+            }
+            random_country = {
+                limit = {
+                    has_saved_global_event_target = ero_wolve_pack_leader_target
+                }
+                clear_global_event_target = ero_wolve_pack_leader_target
+            }
+            every_country = {
+                limit = {
+                    has_country_modifier = ERO_enermy_ERO_Feast_of_Wolve_Pack
+                }
+                remove_country_modifier = ERO_enermy_ERO_Feast_of_Wolve_Pack
+            }
+        }
+        add_country_modifier = {
+            name = ERO_Roman_dream_shattered_mod
+            duration = 18250
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_ERO_Feast_of_Wolve_Pack_event.5.b }
+}
+
+country_event = {
+    id = DD_ERO_Feast_of_Wolve_Pack_event.7
+    title = DD_ERO_Feast_of_Wolve_Pack_event.7.t
+    desc = DD_ERO_Feast_of_Wolve_Pack_event.7.d
+    picture = BATTLE_eventPicture
+    is_triggered_only = yes
+    immediate = {
+        set_country_flag = end_ERO_Feast_of_Wolve_war  #战争结束计数标志
+        clr_country_flag = enable_ERO_Feast_of_Wolve_Pack_dis_flag  #结束此次灾难
+    }
+    major = yes
+    option = {
+        name = DD_ERO_Feast_of_Wolve_Pack_event.7.a
+
+        add_war_exhaustion = -10
+        custom_tooltip = DD_ERO_Feast_of_Wolve_Pack_event_7_effect
+        hidden_effect = {
+            every_country = {
+                limit = {
+                    has_country_flag = potential_ERO_Wolve_Pack_member
+                }
+                clr_country_flag = potential_ERO_Wolve_Pack_member
+            }
+            random_country = {
+                limit = {
+                    has_saved_global_event_target = ero_wolve_pack_leader_target
+                }
+                clear_global_event_target = ero_wolve_pack_leader_target
+            }
+            every_country = {
+                limit = {
+                    has_country_modifier = ERO_enermy_ERO_Feast_of_Wolve_Pack
+                }
+                remove_country_modifier = ERO_enermy_ERO_Feast_of_Wolve_Pack
+            }
+        }
+
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_ERO_Feast_of_Wolve_Pack_event.5.b }
+}
+
+namespace = DD_ERO_recover_events
+
+country_event = { #伊庇鲁斯（城市 阿塔尔）
+    id = DD_ERO_recover_events.0
+    title = DD_ERO_recover_events.0.t
+    desc = DD_ERO_recover_events.0.d
+    picture = CITY_VIEW_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ERO_recover_events.0.a
+        add_manpower = 4
+		custom_tooltip = " "
+        144 = {
+            add_local_autonomy = -50
+            add_permanent_province_modifier = {
+                name = SAN_native_land_of_Epirus
+                duration = 9125
+            }
+        }
+        4699 = {
+            add_local_autonomy = -50
+            add_permanent_province_modifier = {
+                name = SAN_native_land_of_Epirus
+                duration = 9125
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_ERO_recover_events.0.b }
+}
+
+country_event = { #色雷斯（地区）
+    id = DD_ERO_recover_events.1
+    title = DD_ERO_recover_events.1.t
+    desc = DD_ERO_recover_events.1.d
+    picture = CITY_DEVELOPMENT_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ERO_recover_events.1.a
+        add_manpower = 8
+		custom_tooltip = " "
+        thrace_area = {
+            add_local_autonomy = -25
+            add_devastation = -5
+            add_permanent_province_modifier = {
+                name = SAN_thrace_modifier
+                duration = 9125
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_ERO_recover_events.1.b }
+}
+
+country_event = { #色萨利（城市 eu4中）
+    id = DD_ERO_recover_events.2
+    title = DD_ERO_recover_events.2.t
+    desc = DD_ERO_recover_events.2.d
+    picture = CARIBBEAN_PIRATE_FORT_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ERO_recover_events.2.a
+        1853 = {
+            add_local_autonomy = -50
+        }
+        147 = {
+            add_local_autonomy = -50
+            add_permanent_province_modifier = {
+                name = SAN_fertile_land_of_Thessaly
+                duration = 9125
+            }
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_ERO_recover_events.2.b }
+}
+
+country_event = { #雅典
+    id = DD_ERO_recover_events.3
+    title = DD_ERO_recover_events.3.t
+    desc = DD_ERO_recover_events.3.d
+    picture = UNIVERSITY_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ERO_recover_events.3.a
+
+        146 = {
+            add_permanent_province_modifier = {
+                name = SAN_Athens_modifier
+                duration = -1
+            }
+        }
+        if = {
+			limit = {NOT = {has_institution = renaissance } }
+			146 = {
+				add_institution_embracement = {
+					which = renaissance
+					value = 100
+				}
+			}
+		}
+		else = {
+			add_adm_power = 150
+			add_mil_power = 150
+			add_dip_power = 150
+		}
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_ERO_recover_events.3.b }
+}
+
+country_event = { #摩里亚（伯罗奔尼撒地区）
+    id = DD_ERO_recover_events.4
+    title = DD_ERO_recover_events.4.t
+    desc = DD_ERO_recover_events.4.d
+    picture = FORT_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ERO_recover_events.4.a
+        145 = {
+            add_local_autonomy = -25
+        }
+        1773 = {
+            add_local_autonomy = -25
+        }
+        4701 = {
+            add_local_autonomy = -25
+        }
+        146 = {
+            add_local_autonomy = -25
+        }
+        add_country_modifier = {
+            name = SAN_Faint_Light_of_Moria
+            duration = 7300
+        }
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_ERO_recover_events.4.b }
+}
+
+country_event = { #尼西亚（城市）
+    id = DD_ERO_recover_events.5
+    title = DD_ERO_recover_events.5.t
+    desc = DD_ERO_recover_events.5.d
+    picture = BUCCANEERS_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ERO_recover_events.5.a
+        317 = {
+            add_permanent_province_modifier = {
+                name = SAN_Nicaea_modifier
+                duration = -1
+            }
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_ERO_recover_events.5.b }
+}
+
+country_event = { # 爱琴海群岛（地区）
+    id = DD_ERO_recover_events.6
+    title = DD_ERO_recover_events.6.t
+    desc = DD_ERO_recover_events.6.d
+    picture = ERO_Recover_eastern
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ERO_recover_events.6.a
+        aegean_archipelago_area = {
+            add_permanent_province_modifier = {
+                name = SAN_aegean_modifier
+                duration = -1
+            }
+        }
+
+
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_ERO_recover_events.6.b }
+}
+
+country_event = { # 士麦那（城市）
+    id = DD_ERO_recover_events.7
+    title = DD_ERO_recover_events.7.t
+    desc = DD_ERO_recover_events.7.d
+    picture = ERO_Recover_eastern
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ERO_recover_events.7.a
+
+        318 = {
+            add_permanent_province_modifier = {
+                name = SAN_Smyrna_modifier
+                duration = -1
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_ERO_recover_events.7.b }
+}
+
+country_event = { # 都拉其翁（城市）
+    id = DD_ERO_recover_events.8
+    title = DD_ERO_recover_events.8.t
+    desc = DD_ERO_recover_events.8.d
+    picture = ERO_mountain_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ERO_recover_events.8.a
+        4174 = {
+            add_permanent_province_modifier = {
+                name = SAN_Dyrrhachium_modifier
+                duration = -1
+            }
+        }
+        custom_tooltip = ERO_Arvanites_warrior_enable_effect_tooltip
+        set_country_flag = enable_ERO_Arvanites_warrior_flag
+        custom_tooltip = DD_ERO_recover_events_8_tooltip
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_ERO_recover_events.8.b }
+}
+
+country_event = { #  阿尔巴尼亚 融合 [都拉其翁 后续]
+    id = DD_ERO_recover_events.9
+    title = DD_ERO_recover_events.9.t
+    desc = DD_ERO_recover_events.9.d
+    picture = ERO_mountain_eventPicture
+    fire_only_once = yes
+	is_triggered_only = yes
+    trigger = {
+		has_country_flag = enable_ERO_Arvanites_warrior_flag
+		# NOT = {
+		# 	any_province = {
+		# 		culture = albanian
+		# 		NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		# 	}
+		# }
+		owns_all_provinces = {
+			culture = albanian
+		}
+		NOT = {
+			any_owned_province = {
+				culture = albanian
+				nationalism = 1
+			}
+		}
+		NOT = {
+			any_owned_province = {
+				culture = albanian
+				NOT = { religion = ROOT }
+			}
+		}
+		# owns_all_provinces = {
+		# 	culture = albanian
+		# }
+		# owns_all_provinces = {
+		# 	culture = albanian
+		# 	NOT = {
+		# 		nationalism = 1
+		# 	}
+		# 	religion = ROOT
+		# 	country_or_non_sovereign_subject_holds = ROOT
+		# }
+	}
+
+    option = {
+        name = DD_ERO_recover_events.9.a
+		hidden_effect = {
+			ERO_integrate_culture = {
+				selected_culture = albanian
+				changed_culture = Arvanites
+			}
+		}
+		custom_tooltip = ERO_Arvanites_integrate_tooltip
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_ERO_recover_events.9.b }
+}
+
+country_event = { #  阿德里安堡
+    id = DD_ERO_recover_events.10
+    title = DD_ERO_recover_events.10.t
+    desc = DD_ERO_recover_events.10.d
+    picture = FORT_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ERO_recover_events.10.a
+
+        149 = {
+            add_local_autonomy = -25
+            add_permanent_province_modifier = {
+                name = SAN_Hadrianopolis_modifier
+                duration = -1
+            }
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+
+}
+
+country_event = { #  塞萨洛尼基
+    id = DD_ERO_recover_events.11
+    title = DD_ERO_recover_events.11.t
+    desc = DD_ERO_recover_events.11.d
+    picture = CITY_VIEW_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ERO_recover_events.11.a
+
+        148 = {
+            add_or_upgrade_trade_building = yes
+            add_prosperity = 50
+            add_permanent_province_modifier = {
+                name = SAN_Thessaloniki_modifier
+                duration = -1
+            }
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+
+}
+
+country_event = { #  尼科米底亚
+    id = DD_ERO_recover_events.12
+    title = DD_ERO_recover_events.12.t
+    desc = DD_ERO_recover_events.12.d
+    picture = FORT_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ERO_recover_events.12.a
+
+        316 = {
+            add_local_autonomy = -25
+            add_devastation = -10
+            add_permanent_province_modifier = {
+                name = SAN_Nicomedia_modifier
+                duration = -1
+            }
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+
+}
+
+country_event = { #  特拉比松
+    id = DD_ERO_recover_events.13
+    title = DD_ERO_recover_events.13.t
+    desc = DD_ERO_recover_events.13.d
+    picture = ERO_mountain_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ERO_recover_events.13.a
+
+        330 = {
+            add_local_autonomy = -25
+            add_devastation = -5
+            add_permanent_province_modifier = {
+                name = SAN_trebizond_modifier
+                duration = -1
+            }
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+
+}
+
+
+country_event = { #  安条克
+    id = DD_ERO_recover_events.14
+    title = DD_ERO_recover_events.14.t
+    desc = DD_ERO_recover_events.14.d
+    picture = MILITARY_CAMP_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ERO_recover_events.14.a
+
+        2313 = {
+            add_local_autonomy = -25
+            add_devastation = -5
+            add_permanent_province_modifier = {
+                name = SAN_Antioch_modifier
+                duration = -1
+            }
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+
+}
+
+country_event = { #  耶路撒冷
+    id = DD_ERO_recover_events.15
+    title = DD_ERO_recover_events.15.t
+    desc = DD_ERO_recover_events.15.d
+    picture = RELIGIOUS_WARS_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ERO_recover_events.15.a
+        379 = {
+            add_local_autonomy = -25
+            add_permanent_province_modifier = {
+                name = SAN_jerusalem_modifier
+                duration = -1
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+
+}
+
+country_event = { #  亚历山大
+    id = DD_ERO_recover_events.16
+    title = DD_ERO_recover_events.16.t
+    desc = DD_ERO_recover_events.16.d
+    picture = ENCOMIENDA_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ERO_recover_events.16.a
+
+        358 = {
+            add_permanent_province_modifier = {
+                name = SAN_Alexander_modifier
+                duration = -1
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+
+}
+
+
+
+country_event = { #  罗马
+    id = DD_ERO_recover_events.17
+    title = DD_ERO_recover_events.17.t
+    desc = DD_ERO_recover_events.17.d
+    picture = ERO_Rome_Triumph_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ERO_recover_events.17.a
+        118 = {
+            add_permanent_province_modifier = {
+                name = SAN_Rome_city_modifier
+                duration = -1
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+
+}
+
+
+country_event = { #  拉文纳
+    id = DD_ERO_recover_events.18
+    title = DD_ERO_recover_events.18.t
+    desc = DD_ERO_recover_events.18.d
+    picture = HOUSE_OF_TRADE_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_ERO_recover_events.18.a
+
+        114 = {
+            add_local_autonomy = -50
+            add_permanent_province_modifier = {
+                name = SAN_Ravenna_modifier
+                duration = -1
+            }
+        }
+
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+
+}
+
+country_event = { #  克里特
+    id = DD_ERO_recover_events.19
+    title = DD_ERO_recover_events.19.t
+    desc = DD_ERO_recover_events.19.d
+    picture = ERO_Recover_eastern
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = DD_ERO_recover_events.19.a
+		add_prestige_or_monarch_power = {
+			amount = 5
+		}
+		custom_tooltip = " "
+		163 = {
+			add_permanent_province_modifier = {
+				name = SAN_Pearl_of_Aegean
+				duration = -1
+			}
+		}
+
+        if = {
+            limit = {
+                has_country_flag = United_greek_effect
+                163 = {
+                    culture = BYZ_krete
+                }
+            }
+            163 = {
+                change_culture = greek
+            }
+        }
+	}
+
+}
+
+country_event = { #  Cyprus 塞浦路斯
+    id = DD_ERO_recover_events.20
+    title = DD_ERO_recover_events.20.t
+    desc = DD_ERO_recover_events.20.d
+    picture = ERO_Recover_eastern
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = DD_ERO_recover_events.20.a
+		add_prestige_or_monarch_power = {
+			amount = 5
+		}
+		custom_tooltip = " "
+		321 = {
+			add_permanent_province_modifier = {
+				name = SAN_aegean_modifier
+				duration = -1
+			}
+		}
+
+        if = {
+            limit = {
+                has_country_flag = United_greek_effect
+                321 = {
+                    culture = BYZ_cyp
+                }
+            }
+            321 = {
+                change_culture = greek
+            }
+        }
+	}
+
+}
+
+namespace = DD_ERO_western_recover_events
+
+country_event = {  ##塞维利亚
+	id = DD_ERO_western_recover_events.1
+	title = DD_ERO_western_recover_events.1.t
+	desc = DD_ERO_western_recover_events.1.d
+	picture = ERO_Recover_western
+
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	option = {
+		name = DD_ERO_western_recover_events.1.a
+		add_adm_power = 25
+		add_dip_power = 25
+		custom_tooltip = " "
+		224 = {
+			ERO_province_rename_effect_Hispalis = yes
+			add_or_upgrade_forcelimit_building = yes
+		}
+	}
+}
+
+# 伦敦
+country_event = {
+	id = DD_ERO_western_recover_events.2
+	title = DD_ERO_western_recover_events.2.t
+	desc = DD_ERO_western_recover_events.2.d
+	picture = ERO_Recover_western
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = DD_ERO_western_recover_events.2.a
+		add_adm_power = 25
+		add_dip_power = 25
+		custom_tooltip = " "
+		236 = {
+			ERO_province_rename_effect_Londinium = yes
+			add_or_upgrade_courthouse_building = yes
+		}
+	}
+}
+
+# 里昂
+country_event = {
+	id = DD_ERO_western_recover_events.3
+	title = DD_ERO_western_recover_events.3.t
+	desc = DD_ERO_western_recover_events.3.d
+	picture = ERO_Recover_western
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = DD_ERO_western_recover_events.3.a
+		add_adm_power = 50
+		custom_tooltip = " "
+		203 = {
+			ERO_province_rename_effect_Lugdunum = yes
+			add_or_upgrade_courthouse_building = yes
+		}
+	}
+}
+
+#阿尔勒
+country_event = {
+	id = DD_ERO_western_recover_events.4
+	title = DD_ERO_western_recover_events.4.t
+	desc = DD_ERO_western_recover_events.4.d
+	picture = ERO_Recover_western
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = DD_ERO_western_recover_events.4.a
+		add_dip_power = 50
+		custom_tooltip = " "
+		201 = {
+			ERO_province_rename_effect_Arelate = yes
+			add_or_upgrade_shipyard_building = yes
+		}
+	}
+}
+
+#奥尔良
+country_event = {
+	id = DD_ERO_western_recover_events.5
+	title = DD_ERO_western_recover_events.5.t
+	desc = DD_ERO_western_recover_events.5.d
+	picture = ERO_Recover_western
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = DD_ERO_western_recover_events.5.a
+		add_adm_power = 25
+		add_dip_power = 25
+		custom_tooltip = " "
+		184 = {
+			ERO_province_rename_effect_Aurelianum = yes
+			add_or_upgrade_forcelimit_building = yes
+		}
+	}
+}
+
+#萨拉戈萨
+country_event = {
+	id = DD_ERO_western_recover_events.6
+	title = DD_ERO_western_recover_events.6.t
+	desc = DD_ERO_western_recover_events.6.d
+	picture = ERO_Recover_western
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = DD_ERO_western_recover_events.6.a
+		add_adm_power = 25
+		add_dip_power = 25
+		custom_tooltip = " "
+		# add_government_power = {
+		# 	mechanic_type = ERO_Emperor_Authority_mechanic1
+		# 	power_type = ERO_Emperor_Authority_power
+		# 	value = 10
+		# }
+		214 = {
+			ERO_province_rename_effect_Caesaraugusta = yes
+			add_or_upgrade_forcelimit_building = yes
+		}
+	}
+}
+
+#巴黎
+country_event = {
+	id = DD_ERO_western_recover_events.7
+	title = DD_ERO_western_recover_events.7.t
+	desc = DD_ERO_western_recover_events.7.d
+	picture = ERO_Recover_western
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = DD_ERO_western_recover_events.7.a
+		add_adm_power = 30
+		add_dip_power = 25
+		custom_tooltip = " "
+		183 = {
+			ERO_province_rename_effect_Lutetia = yes
+			add_or_upgrade_courthouse_building = yes
+		}
+	}
+}
+
+#特里尔
+country_event = {
+	id = DD_ERO_western_recover_events.8
+	title = DD_ERO_western_recover_events.8.t
+	desc = DD_ERO_western_recover_events.8.d
+	picture = ERO_Recover_western
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = DD_ERO_western_recover_events.8.a
+		add_adm_power = 25
+		add_dip_power = 25
+		custom_tooltip = " "
+		80 = {
+			ERO_province_rename_effect_Treverorum = yes
+			add_or_upgrade_forcelimit_building = yes
+		}
+	}
+}
+
+#维也纳
+country_event = {
+	id = DD_ERO_western_recover_events.9
+	title = DD_ERO_western_recover_events.9.t
+	desc = DD_ERO_western_recover_events.9.d
+	picture = ERO_Recover_western
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = DD_ERO_western_recover_events.9.a
+		add_mil_power = 50
+		custom_tooltip = " "
+		134 = {
+			ERO_province_rename_effect_Vindobona = yes
+			add_or_upgrade_manpower_building = yes
+		}
+	}
+}
+
+#科隆
+country_event = {
+	id = DD_ERO_western_recover_events.10
+	title = DD_ERO_western_recover_events.10.t
+	desc = DD_ERO_western_recover_events.10.d
+	picture = ERO_Recover_western
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = DD_ERO_western_recover_events.10.a
+		add_dip_power = 50
+		custom_tooltip = " "
+		85 = {
+			ERO_province_rename_effect_Colonia = yes
+			add_or_upgrade_trade_building = yes
+		}
+	}
+}

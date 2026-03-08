@@ -208,13 +208,16 @@ default = {
 	modifier_subject = { # Otherwise, this only adds modifiers, and doesn't remove previously added.
 		trigger = {
 			hidden_trigger = {
-				overlord = {
-					NOT = {
-						has_government_attribute = DD_remove_subject_debuff_ca
+				OR = {
+					overlord = {
+						NOT = {
+							has_government_attribute = DD_remove_subject_debuff_ca
+						}
+						NOT = {
+							has_country_flag = DD_no_subject_debuff_flag
+						}
 					}
-					NOT = {
-						has_country_flag = DD_no_subject_debuff_flag
-					}
+					has_country_flag = DD_no_subject_debuff_flag_subject
 				}
 			}
 		}
@@ -654,70 +657,15 @@ default = {
 			}
 		}
 	}
-
 	modifier_subject = {
-		modifier = DD_LOM_43a_LAN_modifier
+		modifier = republican_subject_gain_republican_modifier
 		trigger = {
 			government = republic
-			capital_scope = {
-				region = france_region
-			}
 			overlord = {
-				has_country_flag = DD_LOM_43a_LAN
+				has_government_attribute = republican_subject_gain_republican
 			}
 		}
 	}
-
-	modifier_subject = {
-		modifier = DD_LOM_43a_LAN_modifier
-		trigger = {
-			government = republic
-			capital_scope = {
-				region = france_region
-			}
-			overlord = {
-				has_country_flag = DD_LOM_43a_LAN
-			}
-		}
-	}
-	modifier_subject = {
-		modifier = DD_LOM_43a_LAN_modifier
-		trigger = {
-			government = republic
-			capital_scope = {
-				region = france_region
-			}
-			overlord = {
-				has_country_flag = DD_LOM_43a_LAN
-			}
-		}
-	}
-
-	modifier_subject = {
-		modifier = DD_LOM_43a_LAN_modifier
-		trigger = {
-			government = republic
-			capital_scope = {
-				region = france_region
-			}
-			overlord = {
-				has_country_flag = DD_LOM_43a_LAN
-			}
-		}
-	}
-	modifier_subject = {
-		modifier = DD_LOM_43a_LAN_modifier
-		trigger = {
-			government = republic
-			capital_scope = {
-				region = france_region
-			}
-			overlord = {
-				has_country_flag = DD_LOM_43a_LAN
-			}
-		}
-	}
-
 
 
 	overlord_opinion_modifier = null # If not "null" it will look for a modifier with that name in 00_opinion_modifiers.txt and other files in that directory.
@@ -1183,6 +1131,7 @@ personal_union = {
 	enforce_culture = yes
 	siphon_income = yes
 	support_loyalists = yes
+	seize_territory = yes
 
 	#DD
 	divert_trade = yes
@@ -1271,6 +1220,15 @@ client_vassal = {
 
 	# Subject Interactions:
 	customize_subject = yes
+
+	modifier_overlord = {
+		trigger = {
+			overlord = {
+				has_country_modifier = NYDD_LAN_still_republic_modifier
+			}
+		}
+		modifier = NYDD_LAN_still_republic_modifier2
+	}
 }
 
 client_march = {
@@ -2429,14 +2387,23 @@ incorporated_vassal = {
 	sprite = GFX_icon_incorporated_vassal_subject_type
 	diplomacy_overlord_sprite = GFX_icon_diplomacy_lead_incorporated_vassal_subject_type
 	diplomacy_subject_sprite = GFX_icon_diplomacy_am_incorporated_vassal_subject_type
-	# modifier_overlord = {
-	# 	trigger = {
-	# 		NOT = {
-	# 			has_country_flag = free_incorporated_vassal
-	# 		}
-	# 	}
-	# 	modifier = base_incorporated_vassal_cost
-	# }
+	modifier_overlord = {
+		trigger = {
+			NOT = {
+				has_country_flag = free_incorporated_vassal
+			}
+			overlord = {
+				mission_completed = NYDD_LAN_subject
+			}
+		}
+		modifier = DD_base_incorporated_vassal_cost
+	}
+	modifier_overlord = {
+		trigger = {
+			has_country_flag = DD_incorporated_vassal_cost_25_cap
+		}
+		modifier = DD_base_incorporated_vassal_cost
+	}
 }
 
 nahuatl_tributary = {

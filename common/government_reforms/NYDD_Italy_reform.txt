@@ -8,7 +8,7 @@ NYDD_LOM_shaking_reform = {
 	}
 	modifiers = {
 		min_autonomy = 33
-		land_forcelimit_modifier = -0.5
+		land_forcelimit_modifier = -0.33
 		can_not_declare_war = yes
 		capped_by_forcelimit = yes
 		stability_cost_modifier = 0.25
@@ -20,6 +20,9 @@ NYDD_LOM_shaking_reform = {
 		can_not_lottery_reform = yes
 		can_not_nepotism_reform = yes
 		has_LOM_faction = yes
+		cannot_become_dictatorship = yes
+		locked_government_type = yes
+		enables_plutocratic_idea_group = yes
 	}
 	fixed_rank = 2
 	ai = {
@@ -45,6 +48,9 @@ NYDD_LOM_reformed_gov_reform = {
 		can_not_nepotism_reform = yes
 		diff_pai_get_bouns = yes
 		has_LOM_faction = yes
+		cannot_become_dictatorship = yes
+		locked_government_type = yes
+		enables_plutocratic_idea_group = yes
 	}
 	government_abilities = {
 		DD_LOM_faction_mechanic
@@ -71,7 +77,10 @@ NYDD_LAN_medici_reform = {
 	custom_attributes = {
 		#new_ruler_random_1_bonus = yes
 		release_subject_as_republic = yes
+		republican_subject_gain_republican = yes
+		enables_plutocratic_idea_group = yes
 	}
+	is_eligible_for_hre_emperor = no
 	government_abilities = {
 		DD_LAN_fake_republic_mechanic
 	}
@@ -334,7 +343,7 @@ NYDD_LOM_reformed_freestate_reform = {
 	allow_normal_conversion = yes
 	lock_level_when_selected = yes
 	potential = {
-		has_mission = NYDD_LOM_restore_freestate
+		has_country_flag = DD_LOM_mission_2_flag
 	}
 	trigger = {
 		mission_completed = NYDD_LOM_restore_freestate

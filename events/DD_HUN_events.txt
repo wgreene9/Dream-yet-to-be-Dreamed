@@ -58,18 +58,110 @@ country_event = {
 	}
 
 }
-#2
+#2 匈牙利继承危机
 country_event = {
 	id = DD_HUN.2
 	title = DD_HUN_2_t
 	desc = DD_HUN_2_d
-	picture = CONSTANTINOPLE_eventPicture
+	picture = KING_SICK_IN_BED_eventPicture
 
 	is_triggered_only = yes
+	trigger = {
+		has_global_flag = DD_BOH_LUX_path_flag_global
+		is_subject = no
+		always = no
+	}
+	major = yes
 
 	option = {
 		name = DD_HUN_2a
+		add_legitimacy_or_mil_power = {
+			amount = 10
+		}
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+		custom_tooltip = " "
+		every_country = {
+			limit = {
+				exists = yes
+				OR = {
+					tag = TRA
+					tag = BOH
+				}
+			}
+			add_casus_belli = {
+				type = cb_claim_personal_union
+				target = ROOT
+				months = 240
+			}
+		}
+	}
+	option = {
+		name = DD_HUN_2b
+		trigger = {
+			exists = BOH
+			BOH = {
+				has_country_flag = DD_BOH_LUX_path_flag
+			}
+		}
+		if = {
+			limit = {
+				ai = no
+				BOH = {
+					ai = yes
+				}
+			}
+			create_subject = {
+				subject_type = personal_union
+				subject = BOH
+			}
+		}
+		else = {
+			BOH = {
+				create_subject = {
+					subject_type = personal_union
+					subject = ROOT
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_HUN_2c
+		trigger = {
+			exists = TRA
+		}
+		DD_HUN_2c = yes
 
+		custom_tooltip = " "
+		create_subject = {
+			subject_type = personal_union
+			subject = TRA
+		}
+	}
+	option = {
+		name = DD_HUN_2d
+		trigger = {
+			TEU = {
+				has_ruler_flag = DD_start_ruler
+				exists = yes
+				is_subject = no
+			}
+		}
+		DD_HUN_2d = yes
+
+		custom_tooltip = " "
+		create_subject = {
+			subject_type = march
+			subject = TEU
+		}
+		hidden_effect = {
+			add_ruler_personality = careful_personality
+			add_ruler_personality = inspiring_leader_personality
+			TEU = {
+				kill_ruler = yes
+			}
+		}
 	}
 }
 #3

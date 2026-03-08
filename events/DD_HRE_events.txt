@@ -351,7 +351,7 @@ country_event = {
 			if = {
 				limit = {
 					NOT = {
-						hre_reform_passed = emperor_privilegia_de_non_appelando
+						hre_reform_passed = emperor_hofgericht
 					}
 				}
 				if = {
@@ -568,12 +568,11 @@ country_event = {
 	fire_only_once = yes
 
 	trigger = {
-
 	}
 
 	option = {
 		name = DD_HRE_12a
-		custom_tooltip = DD_HRE_12a_tt
+		#custom_tooltip = DD_HRE_12a_tt
 		set_global_flag = DD_HRE_free_election_flag
 		emperor = {
 			hre_inheritable = no
@@ -594,6 +593,7 @@ country_event = {
 			event_target:hre_strongest_country_1 = {
 				set_emperor = yes
 			}
+
 		}
 	}
 }
@@ -797,6 +797,12 @@ country_event = {
 	}
 	immediate = {
 		hidden_effect = {
+			every_country = {
+				limit = {
+					in_league = empire_catholic
+				}
+				set_country_flag = religious_league_war_on_winning_side
+			}
 			set_hre_religion_locked = yes
 		}
 	}
@@ -838,6 +844,16 @@ country_event = {
 		OR = {
 			NOT = { has_country_flag = hre_religion_changed }
 			had_country_flag = { flag = hre_religion_changed days = 30 }
+		}
+	}
+	immediate = {
+		hidden_effect = {
+			every_country = {
+				limit = {
+					in_league = catholic
+				}
+				set_country_flag = religious_league_war_on_winning_side
+			}
 		}
 	}
 	option = {
@@ -1391,6 +1407,12 @@ country_event = {
 
 	immediate = {
 		hidden_effect = {
+			every_country = {
+				limit = {
+					in_league = empire_catholic
+				}
+				set_country_flag = religious_league_war_on_winning_side
+			}
 			set_hre_religion_locked = yes
 			enable_hre_leagues = no
 		}

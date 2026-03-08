@@ -750,7 +750,7 @@ country_event = {
 
 	is_triggered_only = yes
 	option = {
-		name = DD_BRA_13a
+		name = DD_BRA_14a
 		ai_chance = {
 			factor = 1
 			modifier = {
@@ -772,7 +772,7 @@ country_event = {
 		}
 	}
 	option = {
-		name = DD_BRA_13b
+		name = DD_BRA_14b
 		ai_chance = {
 			factor = 1
 			modifier = {
@@ -997,6 +997,16 @@ country_event = {
 	fire_only_once = yes
 	option = {
 		name = DD_BRA_16a
+		if = {
+			limit = {
+				has_global_flag = DD_HRE_enable_german_nervous_flag
+
+				hre_size = 1
+				DD_germaen_war_or_northfed_exist = yes
+			}
+			custom_tooltip = DD_BRA_16a_tt
+			set_country_flag = DD_german_nervous_time_up
+		}
 		DD_change_german_nervous = {
 			amount = 20
 		}

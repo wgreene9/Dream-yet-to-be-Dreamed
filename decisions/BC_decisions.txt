@@ -1,0 +1,210 @@
+country_decisions = {
+	ERO_Parade_of_Return_dec1 = {  #举办凯旋式
+		color = { 130 90 170 }
+		potential = {
+            has_country_modifier = ERO_Pure_Legion
+			NOT = {
+				has_country_flag = ERO_NOT_held_Parade_of_Return_flag
+			}
+		}
+		allow = {
+			hidden_trigger = {
+				has_country_modifier = ERO_Pure_Legion
+			}
+			capital = 151
+			owns = 151
+			151 = {
+				OR = {
+					infantry_in_province = ROOT
+					cavalry_in_province = ROOT
+				}
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 151
+		}
+		effect = {
+
+			country_event_with_effect_insight = {
+				id = DD_SAN.5
+				effect = "
+					mil_power_cost = 100
+					custom_tooltip = DD_SAN_5_event_effect_tt
+				"
+			}
+			set_country_flag = ERO_NOT_held_Parade_of_Return_flag
+			custom_tooltip = ERO_Parade_of_Return_dec1_tt
+		}
+		ai_will_do = {
+			factor = 2
+		}
+	}
+
+	ERO_bosphorus_toll_decision = {  #博斯普鲁斯通行税
+		color = { 130 90 170 }
+		major = yes
+		potential = {
+			has_country_flag = ERO_unlocked_bosphorus_toll
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 151
+				province_id = 316
+			}
+		}
+		allow = {
+			151 = {
+				owned_by = ROOT
+				has_shipyard_building_trigger = yes
+				development = 50
+				has_coast_defense_building_trigger = yes
+			}
+			316 = {
+				owned_by = ROOT
+				has_shipyard_building_trigger = yes
+				development = 20
+				has_coast_defense_building_trigger = yes
+			}
+			navy_size = 80
+		}
+		effect = {
+			clr_country_flag = ERO_unlocked_bosphorus_toll
+			151 = {
+				add_permanent_province_modifier = {
+					name = SAN_Bosphorus_passage_modifier_a
+					duration = -1
+				}
+			}
+			316 = {
+				add_permanent_province_modifier = {
+					name = SAN_Bosphorus_passage_modifier_b
+					duration = -1
+				}
+			}
+
+			add_years_of_trade_income = {
+				years = 1
+				custom_tooltip = BYZ_add_1_years_of_trade_income
+			}
+		}
+		ai_will_do = {
+			factor = 100
+		}
+	}
+
+	ERO_remove_SAN_Golden_chains_decision = {
+		color = { 130 90 170 }
+		major = yes
+		potential = {
+			has_country_modifier = SAN_Golden_chains
+		}
+		provinces_to_highlight = {
+			owned_by = VEN
+		}
+		allow = {
+			has_country_modifier = SAN_Golden_chains
+			OR = {
+				NOT = {
+					exists = VEN
+				}
+				VEN = {
+					is_subject_of = ROOT
+				}
+				AND = {
+					exists = VEN
+					has_won_war_against = { who = VEN max_years_since = 30 }
+					navy_size = VEN
+				}
+			}
+		}
+		effect = {
+			remove_country_modifier = SAN_Golden_chains
+			add_prestige_or_monarch_power = {
+				amount = 10
+			}
+			custom_tooltip = ERO_remove_SAN_Golden_chains_decision_tt
+		}
+		ai_will_do = {
+			factor = 100
+		}
+	}
+
+	SAN_subject_MOE_decision = {
+		color = { 130 90 170 }
+		major = yes
+		potential = {
+			has_country_flag = enable_SAN_subject_MOE_dec_flag
+			exists = MOE
+		}
+		provinces_to_highlight = {
+			owned_by = MOE
+		}
+		allow = {
+			hidden_trigger = {
+				has_country_flag = enable_SAN_subject_MOE_dec_flag
+			}
+			custom_trigger_tooltip = {
+				tooltip = SAN_subject_MOE_decision_trigger_tooltip
+				OR = {
+					MOE = {
+						is_subject = no
+						has_spy_network_from = {
+							who = ROOT
+							value = 20
+						}
+					}
+					MOE = {
+						is_subject = yes
+						overlord = {
+							has_spy_network_from = {
+								who = ROOT
+								value = 20
+							}
+						}
+					}
+				}
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					MOE = {
+						is_subject = yes
+					}
+				}
+				MOE = {
+					overlord = {
+						country_event = {
+							id = DD_SAN.200
+						}
+					}
+				}
+				custom_tooltip = SAN_subject_MOE_decision_tt
+			}
+			add_prestige_or_monarch_power = {
+				amount = 10
+			}
+			add_treasury = -50
+			MOE = {
+				kill_ruler = yes
+				if = {
+					limit = {
+						has_heir = yes
+					}
+					kill_heir = {}
+				}
+				change_religion = root
+				SAN_MOE_ruler_effect = yes
+			}
+			custom_tooltip = " "
+			vassalize = MOE
+			clr_country_flag = enable_SAN_subject_MOE_dec_flag
+			set_country_flag = ERO_Obtain_MOE_flag
+		}
+		ai_will_do = {
+			factor = 100
+		}
+	}
+}
+
+

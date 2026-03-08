@@ -2075,6 +2075,9 @@ nepotism_reform = {
 	}
 	trigger = {
 		NOT = {
+			has_government_attribute = can_not_nepotism_reform
+		}
+		NOT = {
 			OR = {
 				has_reform = venice_merchants_reform
 				has_government_attribute = has_dutch_election

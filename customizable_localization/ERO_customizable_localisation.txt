@@ -1,0 +1,350 @@
+########是否拥有的本地化
+defined_text = {
+	name = KRO_GetOwnershipStatus_Roma
+	random = no
+
+	text = {
+		localisation_key = KRO_yes
+		trigger = {
+			owns_or_non_sovereign_subject_of = 118
+		}
+	}
+	text = {
+		localisation_key = KRO_no
+		trigger = {
+			always = yes
+		}
+	}
+}
+defined_text = {
+	name = KRO_GetOwnershipStatus_Constantinople
+	random = no
+
+	text = {
+		localisation_key = KRO_yes
+		trigger = {
+			owns_or_non_sovereign_subject_of = 151
+		}
+	}
+	text = {
+		localisation_key = KRO_no
+		trigger = {
+			always = yes
+		}
+	}
+}
+defined_text = {
+	name = KRO_GetOwnershipStatus_Alexandria
+	random = no
+
+	text = {
+		localisation_key = KRO_yes
+		trigger = {
+			owns_or_non_sovereign_subject_of = 358
+		}
+	}
+	text = {
+		localisation_key = KRO_no
+		trigger = {
+			always = yes
+		}
+	}
+}
+defined_text = {
+	name = KRO_GetOwnershipStatus_Jerusalem
+	random = no
+
+	text = {
+		localisation_key = KRO_yes
+		trigger = {
+			owns_or_non_sovereign_subject_of = 379
+		}
+	}
+	text = {
+		localisation_key = KRO_no
+		trigger = {
+			always = yes
+		}
+	}
+}
+defined_text = {
+	name = KRO_GetOwnershipStatus_Antioch
+	random = no
+
+	text = {
+		localisation_key = KRO_yes
+		trigger = {
+			owns_or_non_sovereign_subject_of = 2313
+		}
+	}
+	text = {
+		localisation_key = KRO_no
+		trigger = {
+			always = yes
+		}
+	}
+}
+#####是否国教的本地化
+defined_text = {
+	name = KRO_GetReligionshipStatus_Roma
+	random = no
+
+	text = {
+		localisation_key = KRO_ROOT_religion_key
+		trigger = {
+			118 = {
+				religion = ROOT
+			}
+		}
+	}
+	text = {
+		localisation_key = KRO_ROOT_religion_group_key
+		trigger = {
+			118 = {
+				religion_group = christian
+				NOT = {
+					religion = ROOT
+				}
+			}
+		}
+	}
+	text = {
+		localisation_key = KRO_ROOT_NOT_religion_group_key
+		trigger = {
+			118 = {
+				NOT = {
+					religion_group = christian
+				}
+			}
+		}
+	}
+}
+defined_text = {
+	name = KRO_GetReligionshipStatus_Constantinople
+	random = no
+
+	text = {
+		localisation_key = KRO_ROOT_religion_key
+		trigger = {
+			151 = {
+				religion = ROOT
+			}
+		}
+	}
+	text = {
+		localisation_key = KRO_ROOT_religion_group_key
+		trigger = {
+			151 = {
+				religion_group = christian
+				NOT = {
+					religion = ROOT
+				}
+			}
+		}
+	}
+	text = {
+		localisation_key = KRO_ROOT_NOT_religion_group_key
+		trigger = {
+			151 = {
+				NOT = {
+					religion_group = christian
+				}
+			}
+		}
+	}
+}
+defined_text = {
+	name = KRO_GetReligionshipStatus_Alexandria
+	random = no
+
+	text = {
+		localisation_key = KRO_ROOT_religion_key
+		trigger = {
+			358 = {
+				religion = ROOT
+			}
+		}
+	}
+	text = {
+		localisation_key = KRO_ROOT_religion_group_key
+		trigger = {
+			358 = {
+				religion_group = christian
+				NOT = {
+					religion = ROOT
+				}
+			}
+		}
+	}
+	text = {
+		localisation_key = KRO_ROOT_NOT_religion_group_key
+		trigger = {
+			358 = {
+				NOT = {
+					religion_group = christian
+				}
+			}
+		}
+	}
+}
+defined_text = {
+	name = KRO_GetReligionshipStatus_Jerusalem
+	random = no
+
+	text = {
+		localisation_key = KRO_ROOT_religion_key
+		trigger = {
+			379= {
+				religion = ROOT
+			}
+		}
+	}
+	text = {
+		localisation_key = KRO_ROOT_religion_group_key
+		trigger = {
+			379= {
+				religion_group = christian
+				NOT = {
+					religion = ROOT
+				}
+			}
+		}
+	}
+	text = {
+		localisation_key = KRO_ROOT_NOT_religion_group_key
+		trigger = {
+			379= {
+				NOT = {
+					religion_group = christian
+				}
+			}
+		}
+	}
+}
+defined_text = {
+	name = KRO_GetReligionshipStatus_Antioch
+	random = no
+
+	text = {
+		localisation_key = KRO_ROOT_religion_key
+		trigger = {
+			2313= {
+				religion = ROOT
+			}
+		}
+	}
+	text = {
+		localisation_key = KRO_ROOT_religion_group_key
+		trigger = {
+			2313= {
+				religion_group = christian
+				NOT = {
+					religion = ROOT
+				}
+			}
+		}
+	}
+	text = {
+		localisation_key = KRO_ROOT_NOT_religion_group_key
+		trigger = {
+			2313= {
+				NOT = {
+					religion_group = christian
+				}
+			}
+		}
+	}
+}
+
+
+
+defined_text = {
+	name = GetMaxRestoring_Enthusiasm
+	text = {
+		localisation_key = GetMaxRestoring_Enthusiasm30
+		trigger = {
+			has_country_flag = ERO_Enthusiasm_cap_flag
+		}
+	}
+	text = {
+		localisation_key = GetMaxRestoring_Enthusiasm15
+		trigger = {
+			NOT = { has_country_flag = ERO_Enthusiasm_cap_flag }
+		}
+	}
+}
+
+defined_text = {
+	name = GetdoubleRestoring_Enthusiasm
+	text = {
+		localisation_key = GetdoubleRestoring_Enthusiasm030
+		trigger = {
+			has_country_flag = ERO_Enthusiasm_cap_flag
+		}
+	}
+	text = {
+		localisation_key = GetdoubleRestoring_Enthusiasm015
+		trigger = {
+			NOT = { has_country_flag = ERO_Enthusiasm_cap_flag }
+		}
+	}
+}
+
+
+defined_text = {
+	name = Get_ERO_flame_stage
+	text = {
+		localisation_key = Get_ERO_flame_stage0
+		trigger = {
+			NOT = {
+				has_country_flag = revanchism_power_update_level1_flag 
+				has_country_flag = revanchism_power_update_level2_flag 
+				has_country_flag = revanchism_power_update_level3_flag 
+				has_country_flag = revanchism_power_update_level4_flag 
+			}
+			has_country_flag = ERO_Enthusiasm_cap_flag
+		}
+	}
+	text = {
+		localisation_key = Get_ERO_flame_stage1
+		trigger = {
+			has_country_flag = revanchism_power_update_level1_flag 
+			NOT = {
+				has_country_flag = revanchism_power_update_level2_flag 
+				has_country_flag = revanchism_power_update_level3_flag 
+				has_country_flag = revanchism_power_update_level4_flag 
+			}
+		}
+	}
+	text = {
+		localisation_key = Get_ERO_flame_stage2
+		trigger = {
+			has_country_flag = revanchism_power_update_level1_flag 
+			has_country_flag = revanchism_power_update_level2_flag 
+			NOT = {
+				has_country_flag = revanchism_power_update_level3_flag 
+				has_country_flag = revanchism_power_update_level4_flag 
+			}
+		}
+	}
+	text = {
+		localisation_key = Get_ERO_flame_stage3
+		trigger = {
+			has_country_flag = revanchism_power_update_level1_flag 
+			has_country_flag = revanchism_power_update_level2_flag 
+			has_country_flag = revanchism_power_update_level3_flag 
+			NOT = {
+				has_country_flag = revanchism_power_update_level4_flag 
+			}
+		}
+	}
+	text = {
+		localisation_key = Get_ERO_flame_stage4
+		trigger = {
+			has_country_flag = revanchism_power_update_level1_flag 
+			has_country_flag = revanchism_power_update_level2_flag 
+			has_country_flag = revanchism_power_update_level3_flag 
+			has_country_flag = revanchism_power_update_level4_flag 
+		}
+	}
+}

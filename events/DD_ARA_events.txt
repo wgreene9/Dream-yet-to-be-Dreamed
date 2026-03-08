@@ -3859,9 +3859,9 @@ country_event = { #神子
             }
         }
 		else = {
-            change_heir_adm = 1
-            change_heir_dip = 1
-            change_heir_mil = 1
+            change_heir_adm = 2
+            change_heir_dip = 2
+            change_heir_mil = 2
         }
     }
 }
@@ -3908,10 +3908,13 @@ country_event = { #科技
     fire_only_once = yes
     option = {
         name = DD_ARA_ex.4.a
-		random_list = {
-			1 = {add_adm_tech = 1}
-			1 = {add_dip_tech = 1}
-			1 = {add_mil_tech = 1}
+		# random_list = {
+		# 	1 = {add_adm_tech = 1}
+		# 	1 = {add_dip_tech = 1}
+		# 	1 = {add_mil_tech = 1}
+		# }
+		DD_change_ruler_3_stat = {
+			amount = 1
 		}
     }
 }
@@ -3925,10 +3928,13 @@ country_event = { #宗教
     fire_only_once = yes
     option = {
         name = DD_ARA_ex.5.a
-		set_defender_of_the_faith = {
-			who = ROOT  #指定国家
-			religion = ROOT  #指定宗教
-		}
+		# set_defender_of_the_faith = {
+		# 	who = ROOT  #指定国家
+		# 	religion = ROOT  #指定宗教
+		# }
+		add_papal_influence = 100
+		add_church_power = 100
+		add_fervor = 50
     }
 }
 
@@ -4126,9 +4132,9 @@ country_event = { #
             }
         }
 		else = {
-            change_heir_adm = 6
-            change_heir_dip = 6
-            change_heir_mil = 6
+            change_heir_adm = 2
+            change_heir_dip = 2
+            change_heir_mil = 2
         }
     }
     option = {
@@ -4145,19 +4151,25 @@ country_event = { #
     # }
     option = {
         name = DD_ARA_ex.4.a
-		random_list = {
-			1 = {add_adm_tech = 1}
-			1 = {add_dip_tech = 1}
-			1 = {add_mil_tech = 1}
+		# random_list = {
+		# 	1 = {add_adm_tech = 1}
+		# 	1 = {add_dip_tech = 1}
+		# 	1 = {add_mil_tech = 1}
+		# }
+		DD_change_ruler_3_stat = {
+			amount = 1
 		}
     }
     option = {
         name = DD_ARA_ex.5.a
-		transfer_papal_controller = ROOT
-		set_defender_of_the_faith = {
-			who = ROOT  #指定国家
-			religion = ROOT  #指定宗教
-		}
+		# transfer_papal_controller = ROOT
+		# set_defender_of_the_faith = {
+		# 	who = ROOT  #指定国家
+		# 	religion = ROOT  #指定宗教
+		# }
+		add_papal_influence = 100
+		add_church_power = 100
+		add_fervor = 50
     }
     option = {
         name = DD_ARA_ex.6.a
@@ -4199,10 +4211,10 @@ country_event = { #
         name = DD_ARA_ex.11.a
 		add_stability = 1
     }
-    option = {
-        name = DD_ARA_ex.12.a
-		add_papal_influence = 10
-    }
+    # option = {
+    #     name = DD_ARA_ex.12.a
+	# 	add_papal_influence = 10
+    # }
     option = {
         name = DD_ARA_ex.13.a
 		add_splendor = 100

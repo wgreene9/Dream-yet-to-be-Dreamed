@@ -547,18 +547,347 @@ guiTypes = {
 		}
 	#######################################
 
+	windowType = { ## DD Orthodox bubble
+		name = "Orthodox_bubble_entry"
+		scripted = yes
+		backGround=""
+		position = { x=0 y=-50 }	
+		size = { x=50 y=50 }
+		moveable = 0
+		dontRender = ""
+		horizontalBorder= ""
+		verticalBorder= ""
+		fullScreen = no
+		orientation = "LOWER_RIGHT"
+	
+		iconType = {
+			name ="Orthodox_frontend_open_bg"
+			spriteType = "GFX_Orthodox_bg_sideways"
+			position = { x= -320 y = -61 }
+			scripted = yes
+		}
+				
+		guiButtonType = {
+			name = "Orthodox_frontend_open_button"
+			scripted = yes
+			position = { x = -344 y = -57 }
+			quadTextureSprite = "GFX_Orthodox"
+			shortcut = "Shift+F1"
+			scale = 0.85
+		}
+	}
 
+	windowType = { ## DD Orthodox Window
+		name = "Orthodox_custom_window"
+		scripted = yes
+		backGround=""
+		position = { x=-292 y=-309 }	
+		size = { x=584 y=620 }
+		moveable = 1
+		dontRender = ""
+		horizontalBorder= ""
+		verticalBorder= ""
+		fullScreen = no
+		Orientation = "CENTER"
+		#upsound = religion_sunni
+		
 
+		iconType = {
+		name ="KRO_Ecumenical_council_GUI_bg"
+		spriteType = "GFX_KRO_Ecumenical_council_GUI_bg"
+		position = { x= 0 y = 0 } # 原始: (560, -40) -> 变换: (0, 0)
+		scripted = yes
+		scale = 1.1
+    }
 
+    iconType = { #牧首权威图标
+		name ="KRO_patriarch_authority_frame"
+		spriteType = "GFX_KRO_patriarch_authority_frame"
+		position = { x= 45 y = 70 } # 原始: (605, 30) -> 变换: (45, 70)
+		scripted = yes
+		scale = 0.8
+    }
 
+    guiButtonType = { #国旗
+		name = "KRO_Ecumenical_council_GUI_big_shield"
+		position = { x = 225 y = 81 } # 原始: (785, 41) -> 变换: (225, 81)
+		quadTextureSprite ="GFX_shield_fancy"
+		scripted = yes
+    }
+    instantTextBoxType = { #大公会议 标题字符
+		name = "KRO_Ecumenical_council_GUI_NAME"
+		scripted = yes
+		position = { x = 202 y = 52 } # 原始: (762, 12) -> 变换: (202, 52)
+		format = centre
+		font = "vic_29s"
+		borderSize = {x = 0 y = 0 }
+		maxWidth = 200
+		maxHeight = 50   
+    }
 
+    guiButtonType = { ##大公教会互动1
+		name ="Ecumenical_council_button1"
+		scripted = yes
+		spriteType = "GFX_Ecumenical_council_button1"
+		position = { x = 375 y = 115 } # 原始: (935, 75) -> 变换: (375, 115)
+		scale = 1.0
+    }
 
+    guiButtonType = { ##大公教会互动2
+		name ="Ecumenical_council_button2"
+		scripted = yes
+		spriteType = "GFX_Ecumenical_council_button2"
+		position = { x = 375 y = 170 } # 原始: (935, 130) -> 变换: (375, 170)
+		scale = 1.0
+    }
 
-
+    guiButtonType = { ##大公教会互动3
+		name ="Ecumenical_council_button3"
+		scripted = yes
+		spriteType = "GFX_Ecumenical_council_button3"
+		position = { x = 425 y = 115 } # 原始: (985, 75) -> 变换: (425, 115)
+		scale = 1.0
+    }
+    guiButtonType = { ##大公教会互动4
+		name ="Ecumenical_council_button4"
+		scripted = yes
+		spriteType = "GFX_Ecumenical_council_button4"
+		position = { x = 425 y = 170 } # 原始: (985, 75) -> 变换: (425, 115)
+		scale = 1.0
+    }
 	############### Power mechanics for a country ################
 
+    guiButtonType = { ##大公教会互动5
+    name ="Ecumenical_council_button5"
+    scripted = yes
+    spriteType = "GFX_Ecumenical_council_button5"
+    position = { x = 475 y = 115 } # 原始: (1035, 75) -> 变换: (475, 115)
+    scale = 1.0
+    }
 
+    guiButtonType = { ##大公教会互动6
+    name ="Ecumenical_council_button6"
+    scripted = yes
+    spriteType = "GFX_Ecumenical_council_button6"
+    position = { x = 475 y = 170 } # 原始: (1035, 130) -> 变换: (475, 170)
+    scale = 1.0
+    }
 
+    guiButtonType = { ##大公教会互动7
+    name ="Ecumenical_council_button7"
+    scripted = yes
+    spriteType = "GFX_Ecumenical_council_button7"
+    position = { x = 525 y = 115 } # 原始: (1085, 75) -> 变换: (525, 115)
+    scale = 1.0
+    }
+
+    guiButtonType = { ##大公教会互动8
+    name ="Ecumenical_council_button8"
+    scripted = yes
+    spriteType = "GFX_Ecumenical_council_button8"
+    position = { x = 525 y = 170 } # 原始: (1085, 130) -> 变换: (525, 170)
+    scale = 1.0
+    }
+
+    iconType = { # ##牧首区顶部绿色横幅1
+		name ="GFX_green_banner1"
+		scripted = yes
+		spriteType = "GFX_green_banner"
+		position = { x = 30 y = 235 } # 原始: (590, 195) -> 变换: (30, 235)
+		scale = 1.2
+    }
+    instantTextBoxType = { #牧首区 罗马 字符
+		name = "Pentarchy_Roma_text"
+		scripted = yes
+		position = { x = 15 y = 238 } # 原始: (575, 198) -> 变换: (15, 238)
+		format = centre
+		font = "vic_18"
+		borderSize = {x = 0 y = 0 }
+		maxWidth = 200
+		maxHeight = 50   
+    }
+    guiButtonType = { ##牧首区图片1-罗马
+		name ="Pentarchy_Roma_button"
+		scripted = yes
+		spriteType = "Pentarchy_Roma"
+		position = { x = 43 y = 255 } # 原始: (603, 215) -> 变换: (43, 255)
+		scale = 0.8
+    }
+    iconType = { # ##牧首区顶部绿色横幅2
+		name ="GFX_green_banner2"
+		scripted = yes
+		spriteType = "GFX_green_banner"
+		position = { x = 218 y = 235 } # 原始: (778, 195) -> 变换: (218, 235)
+		scale = 1.2
+    }
+    instantTextBoxType = { #牧首区 君士坦丁堡 字符
+		name = "Pentarchy_Constantinople_text"
+		scripted = yes
+		position = { x = 202 y = 238 } # 原始: (762, 198) -> 变换: (202, 238)
+		format = centre
+		font = "vic_18"
+		borderSize = {x = 0 y = 0 }
+		maxWidth = 200
+		maxHeight = 50   
+    }
+    guiButtonType = { ##牧首区图片2-君士坦丁堡
+		name ="Pentarchy_Constantinople_button"
+		scripted = yes
+		spriteType = "Pentarchy_Constantinople"
+		position = { x = 231 y = 255 } # 原始: (791, 215) -> 变换: (231, 255)
+		scale = 0.8
+    }
+    iconType = { # ##牧首区顶部绿色横幅3
+		name ="GFX_green_banner3"
+		scripted = yes
+		spriteType = "GFX_green_banner"
+		position = { x = 406 y = 235 } # 原始: (966, 195) -> 变换: (406, 235)
+		scale = 1.2
+    }
+    instantTextBoxType = { #牧首区 亚历山大 字符
+		name = "Pentarchy_Alexandria_text"
+		scripted = yes
+		position = { x = 391 y = 238 } # 原始: (951, 198) -> 变换: (391, 238)
+		format = centre
+		font = "vic_18"
+		borderSize = {x = 0 y = 0 }
+		maxWidth = 200
+		maxHeight = 50   
+    }
+    guiButtonType = { ##牧首区图片3
+    name ="Pentarchy_Alexandria_button"
+    scripted = yes
+    spriteType = "Pentarchy_Alexandria"
+    position = { x = 419 y = 255 } # 原始: (979, 215) -> 变换: (419, 255)
+    scale = 0.8
+    }
+    iconType = { # ##牧首区顶部绿色横幅4
+		name ="GFX_green_banner4"
+		scripted = yes
+		spriteType = "GFX_green_banner"
+		position = { x = 30 y = 405 } # 原始: (590, 365) -> 变换: (30, 405)
+		scale = 1.2
+    }
+    instantTextBoxType = { #牧首区 耶路撒冷 字符
+		name = "Pentarchy_Jerusalem_text"
+		scripted = yes
+		position = { x = 15 y = 408 } # 原始: (575, 368) -> 变换: (15, 408)
+		format = centre
+		font = "vic_18"
+		borderSize = {x = 0 y = 0 }
+		maxWidth = 200
+		maxHeight = 50   
+    }
+    guiButtonType = { ##牧首区图片4
+    name ="Pentarchy_Jerusalem_button"
+    scripted = yes
+    spriteType = "Pentarchy_Jerusalem"
+    position = { x = 43 y = 425 } # 原始: (603, 385) -> 变换: (43, 425)
+    scale = 0.8
+    }
+    iconType = { # ##牧首区顶部绿色横幅5
+		name ="GFX_green_banner5"
+		scripted = yes
+		spriteType = "GFX_green_banner"
+		position = { x = 406 y = 405 } # 原始: (966, 365) -> 变换: (406, 405)
+		scale = 1.2
+    }
+    instantTextBoxType = { #牧首区 安条克 字符
+    name = "Pentarchy_Antioch_text"
+    scripted = yes
+    position = { x = 391 y = 408 } # 原始: (951, 368) -> 变换: (391, 408)
+    format = centre
+    font = "vic_18"
+    borderSize = {x = 0 y = 0 }
+    maxWidth = 200
+    maxHeight = 50   
+    }
+    guiButtonType = { ##牧首区图片5
+    name ="Pentarchy_Antioch_button"
+    scripted = yes
+    spriteType = "Pentarchy_Antioch"
+    position = { x = 419 y = 425 } # 原始: (979, 385) -> 变换: (419, 425)
+    scale = 0.8
+    }
+    iconType = { ##牧首区是否为基督教1
+		name ="KRO_Religion_status1"
+		scripted = yes
+		spriteType = "GFX_Religion_status"
+		position = { x= 77 y = 360 } # 原始: (637, 320) -> 变换: (77, 360)
+		scale = 0.6
+    }
+    iconType = { ##牧首区是否为基督教2
+		name ="KRO_Religion_status2"
+		scripted = yes
+		spriteType = "GFX_Religion_status"
+		position = { x= 260 y = 360 } # 原始: (820, 320) -> 变换: (260, 360)
+		scale = 0.6
+    }
+    iconType = { ##牧首区是否为基督教3
+		name ="KRO_Religion_status3"
+		scripted = yes
+		spriteType = "GFX_Religion_status"
+		position = { x= 453 y = 360 } # 原始: (1013, 320) -> 变换: (453, 360)
+		scale = 0.6
+    }
+    iconType = { ##牧首区是否为基督教4
+		name ="KRO_Religion_status4"
+		scripted = yes
+		spriteType = "GFX_Religion_status"
+		position = { x= 77 y = 530 } # 原始: (637, 490) -> 变换: (77, 530)
+		scale = 0.6
+    }
+    iconType = { ##牧首区是否为基督教5
+		name ="KRO_Religion_status5"
+		scripted = yes
+		spriteType = "GFX_Religion_status"
+		position = { x= 453 y = 530 } # 原始: (1013, 490) -> 变换: (453, 530)
+		scale = 0.6
+    }
+    iconType = { ##是否拥有1
+		name ="KRO_Owner_status1"
+		scripted = yes
+		spriteType = "GFX_Owner_status"
+		position = { x= 112 y = 355 } # 原始: (672, 315) -> 变换: (112, 355)
+		scale = 0.8
+    }
+    iconType = { ##是否拥有2
+		name ="KRO_Owner_status2"
+		scripted = yes
+		spriteType = "GFX_Owner_status"
+		position = { x= 300 y = 355 } # 原始: (860, 315) -> 变换: (300, 355)
+		scale = 0.8
+    }
+    iconType = { ##是否拥有3
+		name ="KRO_Owner_status3"
+		scripted = yes
+		spriteType = "GFX_Owner_status"
+		position = { x= 488 y = 355 } # 原始: (1048, 315) -> 变换: (488, 355)
+		scale = 0.8
+    }
+    iconType = { ##是否拥有4
+		name ="KRO_Owner_status4"
+		scripted = yes
+		spriteType = "GFX_Owner_status"
+		position = { x= 112 y = 525 } # 原始: (672, 485) -> 变换: (112, 525)
+		scale = 0.8
+    }
+    iconType = { ##是否拥有5
+		name ="KRO_Owner_status5"
+		scripted = yes
+		spriteType = "GFX_Owner_status"
+		position = { x= 488 y = 525 } # 原始: (1048, 485) -> 变换: (488, 525)
+		scale = 0.8
+    }
+	guiButtonType = { ##双头鹰按钮
+		name ="KRO_Ecumenical_council_BUTTON"
+		scripted = yes
+		spriteType = "GFX_KRO_Ecumenical_council_BUTTON"
+		position = { x= 212 y = 425 } # 原始: (772, 365) -> 变换: (212, 405)
+		scale = 0.8
+	}
+
+	}
 
 		iconType =
 		{

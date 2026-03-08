@@ -1,0 +1,126 @@
+ERO_Rome_Pax_mechanic = { #罗马秩序 机制
+	alert_icon_gfx = GFX_BC_alerticons_government_mechanics
+ 	alert_icon_index = 3
+	available = {
+	}
+	powers = {
+		DD_ERO_Rome_Pax_power = { #罗马秩序
+			gui = DD_ERO_Rome_Pax_gui
+			show_before_interactions = yes ####
+			min = 0
+			max = 100
+			default = 0
+			reset_on_new_ruler = no #统治者死后不重置
+			base_monthly_growth = 0
+			development_scaled_capped_monthly_growth = -0.1
+			development_scale_cap = 1
+            scaled_modifier = {
+				modifier = {
+					
+				}
+			}
+		}
+	}
+	interactions = {
+		ERO_restoring_enthusiasm_interactions_1 = {
+			gui = DD_ERO_revanchism_gov_mech
+			icon = GFX_ERO_restoring_enthusiasm_button3
+			cost_type = DD_ERO_restoring_enthusiasm_power
+			cost = 25
+			trigger = {
+
+			}
+			effect = {
+				add_adm_power = 50
+				add_estate_loyalty = {
+					estate = all
+					loyalty = 10
+				}
+				add_stability_or_adm_power = yes
+				# change_government_reform_progress = 25
+			}
+			cooldown_years = 5
+			cooldown_token = ERO_restoring_enthusiasm_mechanic
+			ai_chance = {
+				factor = 20
+			}
+		}
+		ERO_restoring_enthusiasm_interactions_2 = {
+			gui = DD_ERO_revanchism_gov_mech
+			icon = GFX_ERO_restoring_enthusiasm_button3
+			cost_type = DD_ERO_restoring_enthusiasm_power
+			cost = 25
+			trigger = {
+
+			}
+			effect = {
+				add_adm_power = 50
+				add_estate_loyalty = {
+					estate = all
+					loyalty = 10
+				}
+				add_stability_or_adm_power = yes
+				# change_government_reform_progress = 25
+			}
+			cooldown_years = 5
+			cooldown_token = ERO_restoring_enthusiasm_mechanic
+			ai_chance = {
+				factor = 20
+			}
+		}
+		ERO_restoring_enthusiasm_interactions_3 = {
+			gui = DD_ERO_revanchism_gov_mech
+			icon = GFX_ERO_restoring_enthusiasm_button3
+			cost_type = DD_ERO_restoring_enthusiasm_power
+			cost = 25
+			trigger = {
+
+			}
+			effect = {
+				add_adm_power = 50
+				add_estate_loyalty = {
+					estate = all
+					loyalty = 10
+				}
+				add_stability_or_adm_power = yes
+				# change_government_reform_progress = 25
+			}
+			cooldown_years = 5
+			cooldown_token = ERO_restoring_enthusiasm_mechanic
+			ai_chance = {
+				factor = 20
+			}
+		}
+	}
+}
+
+ERO_Rome_cultural_unity_mechanic = {  #罗马文化融合
+	alert_icon_gfx = GFX_alerticons_government_mechanics
+	alert_icon_index = 21
+	available = {
+		has_dlc = "Winds of Change"
+	}
+
+	powers = {
+		ERO_Rome_cultural_unity = {
+			gui = ERO_cultural_unity_gov_mech
+			max = 100
+			min = 0
+			base_monthly_growth = 0.83
+			scaled_modifier = {
+				trigger = {
+					always = yes
+				}
+				modifier = {
+					
+				}
+				start_value = 0
+				end_value = 100			
+			}
+
+			on_max_reached = {
+				#country_event = { id = flavor_ger.10 }
+			}
+		}
+	}
+}

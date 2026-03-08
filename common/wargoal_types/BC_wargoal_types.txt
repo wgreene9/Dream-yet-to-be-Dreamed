@@ -1,0 +1,113 @@
+ERO_forced_Autocephaly_goal = { #强迫臣服（牧首区）
+	type = take_capital
+
+	attacker = {
+		badboy_factor = 0.8
+		prestige_factor = 2
+		peace_cost_factor = 1
+
+		peace_options = {
+			po_become_ERO_Autocephaly_vassal
+			po_change_religion
+			po_demand_provinces
+			po_gold
+		}
+	}
+
+	defender = {
+		badboy_factor = 1.0
+		prestige_factor = 1.0
+		peace_cost_factor = 1.0
+		allowed_provinces = {
+			always = yes
+		}
+
+		peace_options = {
+			po_demand_provinces
+			po_become_vassal
+			po_gold
+		}
+
+		prov_desc = ALL_PROVS
+	}
+
+	war_name = ERO_forced_Autocephaly_goal_WAR_NAME
+}
+
+
+Orthodox_Great_War_goal = { #大公教会圣战 正义之战 dikaios polemos (just war)
+	type = superiority
+
+	attacker = {
+		badboy_factor = 0.75
+		prestige_factor = 1.25
+		peace_cost_factor = 0.9
+
+		allowed_provinces = {
+			always = yes
+		}
+
+		peace_options = {
+			po_demand_provinces
+			po_change_religion
+		}
+
+		country_desc = ALL_INFIDELS
+		prov_desc = ALL_PROVS
+	}
+
+	defender = {
+		badboy_factor = 0.75
+		prestige_factor = 1.25
+		peace_cost_factor = 0.9
+
+		allowed_provinces = {
+			always = yes
+		}
+
+		peace_options = {
+			po_demand_provinces
+			po_change_religion
+		}
+
+		country_desc = ALL_INFIDELS
+		prov_desc = ALL_PROVS
+	}
+
+	war_name = cb_Orthodox_Great_War_goal_WAR_NAME
+}
+
+
+
+Anti_ERO_Roman_Hegemony_War_goal = { #肢解罗马
+	type = take_capital
+
+	attacker = {
+		badboy_factor = 0.1
+		prestige_factor = 2
+		peace_cost_factor = 1
+
+		peace_options = {
+			po_ERO_Roman_Hegemony_War_be
+			po_gold
+		}
+	}
+
+	defender = {
+		badboy_factor = 0.5
+		prestige_factor = 2
+		peace_cost_factor = 1
+		allowed_provinces = {
+			always = yes
+		}
+
+		peace_options = {
+			po_ERO_Roman_Hegemony_War_ge
+			po_gold
+		}
+
+		prov_desc = ALL_PROVS
+	}
+
+	war_name = Anti_ERO_Roman_Hegemony_WAR_NAME
+}

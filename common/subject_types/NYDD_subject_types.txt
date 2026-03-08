@@ -277,10 +277,17 @@ EDG_BRI_march = {
 	modifier_subject = {
 		modifier = EDG_mission_BRI_3_19_modifier
 		trigger = {
+			total_development = 100
 			overlord = { has_country_flag = EDG_mission_BRI_3_19_flag }
 		}
 	}
-
+	modifier_overlord = {
+		modifier = not_cost_dip_slot_modifier
+		trigger = {
+			total_development = 100
+			overlord = { has_country_flag = EDG_mission_BRI_3_19_flag }
+		}
+	}
 }
 DD_FRA_ally_subject = {
 	copy_from = vassal

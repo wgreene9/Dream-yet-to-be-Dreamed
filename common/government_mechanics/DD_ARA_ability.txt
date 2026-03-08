@@ -12,7 +12,7 @@ DD_ARA_fight_ability = { #阿拉贡派系斗争
             reset_on_new_ruler = no
             scaled_modifier = {
 				trigger = {
-					has_government_power = { 
+					has_government_power = {
 						mechanic_type = DD_ARA_fight_ability
 						power_type = DD_ARA_fight_power
 						value = 0
@@ -29,7 +29,7 @@ DD_ARA_fight_ability = { #阿拉贡派系斗争
             reverse_scaled_modifier = {
 				trigger = {
 					NOT = {
-						has_government_power = { 
+						has_government_power = {
 							mechanic_type = DD_ARA_fight_ability
 							power_type = DD_ARA_fight_power
 							value = 0
@@ -73,6 +73,9 @@ DD_ARA_fight_ability = { #阿拉贡派系斗争
 			icon = GFX_DD_ARA_6
 			cooldown_years = 10
 			trigger = {
+				hidden_trigger = {
+					ai = no
+				}
 				NOT = { has_country_modifier = DD_ARA_fight_interaction_2 }
 			}
 			effect = {
@@ -162,8 +165,8 @@ DD_ARA_fight_ability = { #阿拉贡派系斗争
 							}
 						}
 						10 = {
-							country_event = { 
-								id = DD_ARA_ex.17 
+							country_event = {
+								id = DD_ARA_ex.17
 							}
 						}
 					}
@@ -477,6 +480,9 @@ DD_ARA_beautiful_ability = { #璀璨世纪
 			icon = GFX_DD_ARA_6
 			cooldown_years = 10
 			trigger = {
+				hidden_trigger = {
+					ai = no
+				}
 				has_government_power = {
 					mechanic_type = DD_ARA_beautiful_ability
 					power_type = DD_ARA_beautiful_power
@@ -583,8 +589,8 @@ DD_ARA_beautiful_ability = { #璀璨世纪
 								}
 							}
 							10 = {
-								country_event = { 
-									id = DD_ARA_ex.17 
+								country_event = {
+									id = DD_ARA_ex.17
 								}
 							}
 						}

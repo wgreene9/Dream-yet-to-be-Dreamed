@@ -522,34 +522,34 @@ estate_church_clerical_ministers = {
 	conditional_modifier = {
 		trigger = {
 			has_dlc = "Common Sense"
-			religion = protestant
+			uses_church_aspects = yes
 		}
 		modifier = {
 			church_power_modifier = 0.1
 		}
 	}
-	conditional_modifier = {
-		trigger = {
-			has_dlc = "Emperor"
-			religion = hussite
-		}
-		modifier = {
-			church_power_modifier = 0.1
-		}
-	}
-	conditional_modifier = {
-		trigger = {
-			has_dlc = "Origins"
-			religion = jewish
-		}
-		modifier = {
-			church_power_modifier = 0.1
-		}
-	}
+	# conditional_modifier = {
+	# 	trigger = {
+	# 		has_dlc = "Emperor"
+	# 		religion = hussite
+	# 	}
+	# 	modifier = {
+	# 		church_power_modifier = 0.1
+	# 	}
+	# }
+	# conditional_modifier = {
+	# 	trigger = {
+	# 		has_dlc = "Origins"
+	# 		religion = jewish
+	# 	}
+	# 	modifier = {
+	# 		church_power_modifier = 0.1
+	# 	}
+	# }
 	conditional_modifier = {
 		trigger = {
 			has_dlc = "Wealth of Nations"
-			religion = reformed
+			uses_fervor = yes
 		}
 		modifier = {
 			monthly_fervor_increase = 0.5
@@ -558,7 +558,7 @@ estate_church_clerical_ministers = {
 	conditional_modifier = {
 		trigger = {
 			has_dlc = "Cradle of Civilization"
-			religion_group = muslim
+			uses_piety = yes
 			NOT = { has_country_flag = MUG_upgrade_clerical_ministers_flag }
 		}
 		modifier = {
@@ -568,7 +568,7 @@ estate_church_clerical_ministers = {
 	conditional_modifier = {
 		trigger = {
 			has_dlc = "Cradle of Civilization"
-			religion_group = muslim
+			uses_piety = yes
 			has_country_flag = MUG_upgrade_clerical_ministers_flag
 		}
 		modifier = {
@@ -577,8 +577,7 @@ estate_church_clerical_ministers = {
 	}
 	conditional_modifier = {
 		trigger = {
-			has_dlc = "Mandate of Heaven"
-			religion = confucianism
+			harmony = 1
 		}
 		modifier = {
 			yearly_harmony = 0.25
@@ -586,7 +585,7 @@ estate_church_clerical_ministers = {
 	}
 	conditional_modifier = {
 		trigger = {
-			religion = orthodox
+			uses_religious_icons = yes
 			NOT = { has_country_flag = BYZ_buff_clerical_ministers_for_byz }
 		}
 		modifier = {
@@ -595,7 +594,7 @@ estate_church_clerical_ministers = {
 	}
 	conditional_modifier = {
 		trigger = {
-			religion = orthodox
+			uses_religious_icons = yes
 			has_country_flag = BYZ_buff_clerical_ministers_for_byz
 		}
 		modifier = {
@@ -604,21 +603,21 @@ estate_church_clerical_ministers = {
 	}
 	conditional_modifier = {
 		trigger = {
-			religion = orthodox
+			uses_religious_icons = yes
 			has_global_flag = BYZ_buff_clerical_ministers_for_orthodox
 		}
 		modifier = {
 			tolerance_own = 1
 		}
 	}
-	conditional_modifier = {
-		trigger = {
-			religion = anglican
-		}
-		modifier = {
-			church_power_modifier = 0.1
-		}
-	}
+	# conditional_modifier = {
+	# 	trigger = {
+	# 		religion = anglican
+	# 	}
+	# 	modifier = {
+	# 		church_power_modifier = 0.1
+	# 	}
+	# }
 	conditional_modifier = {
 		trigger = {
 			has_government_attribute = clerical_ministers_tech_buff

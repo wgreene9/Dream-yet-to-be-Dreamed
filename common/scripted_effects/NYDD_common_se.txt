@@ -592,7 +592,7 @@ DD_LOM_boom_empire_path = {
 		if = {
 			limit = {
 				102 = {
-					DD_LOM_is_republicp_prov = yes
+					owned_by = ROOT
 				}
 				exists = GEN
 			}
@@ -614,8 +614,10 @@ DD_LOM_boom_empire_path = {
 				}
 				add_core = MLO
 			}
+			elector = no
 			release = MLO
 			MLO = {
+				elector = yes
 				NYDD_country_start_effect = yes
 			}
 		}
@@ -632,6 +634,16 @@ DD_LOM_boom_empire_path = {
 			release = LAN
 			LAN = {
 				NYDD_country_start_effect = yes
+			}
+		}
+		114 = {
+			if = {
+				limit = {
+					owned_by = ROOT
+					exists = LAN
+				}
+				cede_province = LAN
+				add_core = LAN
 			}
 		}
 
@@ -654,8 +666,9 @@ DD_LOM_boom_empire_path = {
 				}
 			}
 			NYDD_country_start_effect = yes
-			add_truce_with = LAN
-			add_truce_with = MLO
+			# add_truce_with = LAN
+			# add_truce_with = MLO
+			# 群友普遍提议别加了
 		}
 
 		MLO = {
@@ -674,6 +687,7 @@ DD_LOM_boom_empire_path = {
 				days = 30
 				random = 30
 			}
+			remove_historical_friend = GEN
 		}
 		LAN = {
 			change_government = monarchy
@@ -689,6 +703,12 @@ DD_LOM_boom_empire_path = {
 			DD_change_primary_culture = {
 				culture = tuscan
 			}
+			country_event = {
+				id = DD_LOM.37
+				days = 30
+				random = 30
+			}
+			remove_historical_friend = GEN
 		}
 		DD_LOM_21a = yes
 		every_province = {
@@ -699,7 +719,7 @@ DD_LOM_boom_empire_path = {
 				}
 			}
 			remove_core = ROOT
-			add_permanent_claim = ROOT
+			add_permanent_claim = MLO
 			add_permanent_claim = LAN
 		}
 		every_province = {
@@ -712,6 +732,10 @@ DD_LOM_boom_empire_path = {
 			DD_LOM_remove_pai_modifier = {
 				pai = republic
 			}
+		}
+		GEN = {
+			remove_historical_friend = MLO
+			remove_historical_friend = LAN
 		}
 	}
 }
@@ -2279,6 +2303,22 @@ DD_german_nervous_calc_effect = {
 		}
 		DD_change_german_nervous = {
 			amount = 0.1
+		}
+	}
+	if = {
+		limit = {
+			1 = {
+				NOT = {
+					check_variable = {
+						german_nervous_var = 0
+					}
+				}
+			}
+		}
+		1 = {
+			set_variable = {
+				german_nervous_var = 0
+			}
 		}
 	}
 

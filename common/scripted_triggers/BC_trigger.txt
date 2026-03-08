@@ -1,0 +1,32 @@
+ERO_can_integrate_culture = {
+	NOT = { has_country_flag = GER_integrated_$culture$ }
+	NOT = { has_country_flag = GER_integrating_$culture$ }
+	any_owned_province = {
+		culture = $culture$ 
+	}
+	NOT = { primary_culture = $culture$ }
+}
+
+
+ERO_has_orthodox_religious_icon_trigger = {
+	custom_trigger_tooltip = {
+		tooltip = BYZ_has_religious_icon
+		OR = {
+			current_icon = icon_michael
+			current_icon = icon_eleusa
+			current_icon = icon_pancreator
+			current_icon = icon_nicholas
+			current_icon = icon_climacus
+			current_icon = icon_greek_constantine_the_great
+			current_icon = icon_greek_helena
+			current_icon = icon_greek_theodora
+			current_icon = icon_greek_theodosius 
+			current_icon = icon_greek_justinian
+			current_icon = icon_rus_olga 
+			current_icon = icon_rus_vladimir 
+			current_icon = icon_rus_boris 
+			current_icon = icon_rus_nevsky
+			current_icon = icon_rus_dmitry 
+		}
+	}
+}

@@ -70,7 +70,7 @@ country_decisions = {
 				tag = NW4
 				tag = NW5
 			}
-			is_subject_of = SPA
+			is_subject_of_type = DD_conquer_subject
 			NOT = {
 				has_country_flag = DD_NW_back_to_overlord
 			}
@@ -121,6 +121,9 @@ country_decisions = {
 				}
 				remove_ruler_personality = conqueror_personality
 				add_ruler_personality = legendary_conqueror_personality
+			}
+			else = {
+				add_ruler_personality = conqueror_personality
 			}
 		}
 		ai_will_do = {

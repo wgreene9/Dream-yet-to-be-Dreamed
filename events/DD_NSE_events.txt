@@ -201,7 +201,7 @@ country_event = {
 				separatists_target = ENG
 			}
 		}
-		WLS = {
+		WL1 = {
 			declare_war_with_cb = {
 				casus_belli = cb_independence_war
 				who = ROOT
@@ -214,6 +214,24 @@ country_event = {
 				}
 			}
 		}
+		WL2 = {
+			declare_war_with_cb = {
+				casus_belli = cb_independence_war
+				who = ROOT
+			}
+			hidden_effect = {
+				capital_scope = {
+					build_to_forcelimit = {
+						infantry = 1
+					}
+				}
+				declare_war_with_cb = {
+					casus_belli = cb_civil_war_triggered_DD
+					who = WL1
+				}
+			}
+		}
+
 		SCO = {
 			declare_war_with_cb = {
 				casus_belli = cb_independence_war

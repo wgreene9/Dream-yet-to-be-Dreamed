@@ -1,0 +1,538 @@
+ERO_bureaucratization_mechanic = {
+	alert_icon_gfx = GFX_BC_alerticons_government_mechanics
+ 	alert_icon_index = 4
+	available = {
+	}
+	powers = {
+		ERO_bureaucratization = {
+			gui = russian_modernization_gov_mech
+			show_before_interactions = yes ####
+			max = 100
+			reset_on_new_ruler = no
+			base_monthly_growth = -0.5
+			development_scaled_capped_monthly_growth = -0.5
+			development_scale_cap = 4
+			monarch_power = adm
+			range_modifier = { #雇佣行政顾问5
+				trigger = {
+					has_adm_advisor_5 = yes
+				}
+				modifier = {
+					monthly_ERO_bureaucratization = 0.1
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = { #雇佣行政顾问4
+				trigger = {
+					has_adm_advisor_4 = yes
+				}
+				modifier = {
+					monthly_ERO_bureaucratization = 0.1
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = { #雇佣行政顾问3
+				trigger = {
+					has_adm_advisor_3 = yes
+				}
+				modifier = {
+					monthly_ERO_bureaucratization = 0.1
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = { #雇佣行政顾问2
+				trigger = {
+					has_adm_advisor_2 = yes
+				}
+				modifier = {
+					monthly_ERO_bureaucratization = 0.1
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = { #雇佣行政顾问1
+				trigger = {
+					has_adm_advisor = yes
+				}
+				modifier = {
+					monthly_ERO_bureaucratization = 0.1
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = {
+				modifier = {
+					embracement_cost = -0.33
+					governing_capacity_modifier = 0.25
+					yearly_corruption = 0.5
+				}
+			}
+			scaled_modifier = { #核心化花费 level 1
+				trigger = {
+					check_variable = {
+						which = ERO_bur_update_var1
+						value = 1
+					}
+					NOT = {
+						check_variable = {
+							which = ERO_bur_update_var1
+							value = 2
+						}
+					}
+				}
+				modifier = {
+					core_creation = -0.05
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = { #核心化花费 level 2
+				trigger = {
+					check_variable = {
+						which = ERO_bur_update_var1
+						value = 2
+					}
+					NOT = {
+						check_variable = {
+							which = ERO_bur_update_var1
+							value = 3
+						}
+					}
+				}
+				modifier = {
+					core_creation = -0.10
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = { #核心化花费 level 3
+				trigger = {
+					check_variable = {
+						which = ERO_bur_update_var1
+						value = 3
+					}
+				}
+				modifier = {
+					core_creation = -0.15
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = { #行政效率 level 1
+				trigger = {
+					check_variable = {
+						which = ERO_bur_update_var2
+						value = 1
+					}
+					NOT = {
+						check_variable = {
+							which = ERO_bur_update_var2
+							value = 2
+						}
+					}
+				}
+				modifier = {
+					administrative_efficiency = 0.025
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = { #行政效率 level 2
+				trigger = {
+					check_variable = {
+						which = ERO_bur_update_var2
+						value = 2
+					}
+					NOT = {
+						check_variable = {
+							which = ERO_bur_update_var2
+							value = 3
+						}
+					}
+				}
+				modifier = {
+					administrative_efficiency = 0.05
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = { #行政效率 level 3
+				trigger = {
+					check_variable = {
+						which = ERO_bur_update_var2
+						value = 3
+					}
+				}
+				modifier = {
+					administrative_efficiency = 0.075
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = { #行政容量 level 1
+				trigger = {
+					check_variable = {
+						which = ERO_bur_update_var3
+						value = 1
+					}
+					NOT = {
+						check_variable = {
+							which = ERO_bur_update_var3
+							value = 2
+						}
+					}
+				}
+				modifier = {
+					governing_capacity_modifier = 0.05
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = { #行政容量 level 2
+				trigger = {
+					check_variable = {
+						which = ERO_bur_update_var3
+						value = 2
+					}
+					NOT = {
+						check_variable = {
+							which = ERO_bur_update_var3
+							value = 3
+						}
+					}
+				}
+				modifier = {
+					governing_capacity_modifier = 0.1
+				}
+				start_value = 0
+				end_value = 100
+			}
+			scaled_modifier = { #行政容量 level 3
+				trigger = {
+					check_variable = {
+						which = ERO_bur_update_var3
+						value = 3
+					}
+				}
+				modifier = {
+					governing_capacity_modifier = 0.15
+				}
+				start_value = 0
+				end_value = 100
+			}
+			is_good = yes
+		}
+	}
+
+	interactions = {
+		ERO_bureaucratization_update_1 = { #筛选精英官僚 核心化花费
+			gui = DD_ERO_revanchism_gov_mech
+			icon = GFX_ERO_bureaucratization_button1
+
+			trigger = {
+				has_government_power = {
+					mechanic_type = ERO_bureaucratization_mechanic
+					power_type = ERO_bureaucratization
+					value = 70
+				}
+			}
+			effect = {
+				add_government_power = {
+					mechanic_type = ERO_bureaucratization_mechanic
+					power_type = ERO_bureaucratization
+					value = -70
+				}
+				if = {
+					limit = {
+						NOT = {
+							check_variable = {
+								which = ERO_bur_update_var1
+								value = 1
+							}
+						}
+					}
+					hidden_effect = {
+						set_variable = {
+							which = ERO_bur_update_var1
+							value = 1
+						}
+					}
+					custom_tooltip = ERO_bur_update_var1_tt1
+					change_government_reform_progress = 25
+				}
+				else_if = {
+					limit = {
+						check_variable = {
+							which = ERO_bur_update_var1
+							value = 1
+						}
+						NOT = {
+							check_variable = {
+								which = ERO_bur_update_var1
+								value = 2
+							}
+						}
+					}
+					hidden_effect = {
+						set_variable = {
+							which = ERO_bur_update_var1
+							value = 2
+						}
+					}
+					custom_tooltip = ERO_bur_update_var1_tt2
+					change_government_reform_progress = 25
+				}
+				else_if = {
+					limit = {
+						check_variable = {
+							which = ERO_bur_update_var1
+							value = 2
+						}
+						NOT = {
+							check_variable = {
+								which = ERO_bur_update_var1
+								value = 3
+							}
+						}
+					}
+					hidden_effect = {
+						set_variable = {
+							which = ERO_bur_update_var1
+							value = 3
+						}
+					}
+					custom_tooltip = ERO_bur_update_var1_tt3
+					change_government_reform_progress = 25
+				}
+				else_if = {
+					limit = {
+						check_variable = {
+							which = ERO_bur_update_var1
+							value = 3
+						}
+					}
+					custom_tooltip = ERO_bur_update_var1_tt4
+					change_government_reform_progress = 50
+				}
+
+
+			}
+			cooldown_years = 0
+			ai_chance = {
+				factor = 20
+			}
+		}
+		ERO_bureaucratization_update_2 = {  #整肃政府机构 行政效率
+			gui = DD_ERO_revanchism_gov_mech
+			icon = GFX_ERO_bureaucratization_button2
+
+			trigger = {
+				has_government_power = {
+					mechanic_type = ERO_bureaucratization_mechanic
+					power_type = ERO_bureaucratization
+					value = 70
+				}
+			}
+			effect = {
+				add_government_power = {
+					mechanic_type = ERO_bureaucratization_mechanic
+					power_type = ERO_bureaucratization
+					value = -70
+				}
+				if = {
+					limit = {
+						NOT = {
+							check_variable = {
+								which = ERO_bur_update_var2
+								value = 1
+							}
+						}
+					}
+					hidden_effect = {
+						set_variable = {
+							which = ERO_bur_update_var2
+							value = 1
+						}
+					}
+					custom_tooltip = ERO_bur_update_var2_tt1
+					add_corruption = -1
+				}
+				else_if = {
+					limit = {
+						check_variable = {
+							which = ERO_bur_update_var2
+							value = 1
+						}
+						NOT = {
+							check_variable = {
+								which = ERO_bur_update_var2
+								value = 2
+							}
+						}
+					}
+					hidden_effect = {
+						set_variable = {
+							which = ERO_bur_update_var2
+							value = 2
+						}
+					}
+					custom_tooltip = ERO_bur_update_var2_tt2
+					add_corruption = -1
+				}
+				else_if = {
+					limit = {
+						check_variable = {
+							which = ERO_bur_update_var2
+							value = 2
+						}
+						NOT = {
+							check_variable = {
+								which = ERO_bur_update_var2
+								value = 3
+							}
+						}
+					}
+					hidden_effect = {
+						set_variable = {
+							which = ERO_bur_update_var2
+							value = 3
+						}
+					}
+					custom_tooltip = ERO_bur_update_var2_tt3
+					add_corruption = -1
+				}
+				else_if = {
+					limit = {
+						check_variable = {
+							which = ERO_bur_update_var2
+							value = 3
+						}
+					}
+					custom_tooltip = ERO_bur_update_var2_tt4
+					add_corruption = -2
+				}
+
+
+			}
+			cooldown_years = 0
+			ai_chance = {
+				factor = 20
+			}
+		}
+		ERO_bureaucratization_update_3 = {  #扩张行政体系 行政容量
+			gui = DD_ERO_revanchism_gov_mech
+			icon = GFX_ERO_bureaucratization_button3
+
+			trigger = {
+				has_government_power = {
+					mechanic_type = ERO_bureaucratization_mechanic
+					power_type = ERO_bureaucratization
+					value = 70
+				}
+			}
+			effect = {
+				add_government_power = {
+					mechanic_type = ERO_bureaucratization_mechanic
+					power_type = ERO_bureaucratization
+					value = -70
+				}
+				if = {
+					limit = {
+						NOT = {
+							check_variable = {
+								which = ERO_bur_update_var3
+								value = 1
+							}
+						}
+					}
+					hidden_effect = {
+						set_variable = {
+							which = ERO_bur_update_var3
+							value = 1
+						}
+					}
+					custom_tooltip = ERO_bur_update_var3_tt1
+					capital_scope = {
+						add_scaled_local_adm_power = 3
+						add_scaled_local_dip_power = 3
+						add_scaled_local_mil_power = 3
+					}
+				}
+				else_if = {
+					limit = {
+						check_variable = {
+							which = ERO_bur_update_var3
+							value = 1
+						}
+						NOT = {
+							check_variable = {
+								which = ERO_bur_update_var3
+								value = 2
+							}
+						}
+					}
+					hidden_effect = {
+						set_variable = {
+							which = ERO_bur_update_var3
+							value = 2
+						}
+					}
+					custom_tooltip = ERO_bur_update_var3_tt2
+					capital_scope = {
+						add_scaled_local_adm_power = 3
+						add_scaled_local_dip_power = 3
+						add_scaled_local_mil_power = 3
+					}
+				}
+				else_if = {
+					limit = {
+						check_variable = {
+							which = ERO_bur_update_var3
+							value = 2
+						}
+						NOT = {
+							check_variable = {
+								which = ERO_bur_update_var3
+								value = 3
+							}
+						}
+					}
+					hidden_effect = {
+						set_variable = {
+							which = ERO_bur_update_var3
+							value = 3
+						}
+					}
+					custom_tooltip = ERO_bur_update_var3_tt3
+					capital_scope = {
+						add_scaled_local_adm_power = 3
+						add_scaled_local_dip_power = 3
+						add_scaled_local_mil_power = 3
+					}
+				}
+				else_if = {
+					limit = {
+						check_variable = {
+							which = ERO_bur_update_var3
+							value = 3
+						}
+					}
+					custom_tooltip = ERO_bur_update_var3_tt4
+					capital_scope = {
+						add_scaled_local_adm_power = 6
+						add_scaled_local_dip_power = 6
+						add_scaled_local_mil_power = 6
+					}
+				}
+				custom_tooltip = ERO_bur_powerpoints_reward_tt
+			}
+			cooldown_years = 0
+			ai_chance = {
+				factor = 20
+			}
+		}
+	}
+}

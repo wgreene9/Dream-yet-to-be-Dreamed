@@ -10,8 +10,6 @@ country_event = {
 	major = yes
 	fire_only_once = yes
 	is_triggered_only = yes
-	trigger = {
-	}
 
 	option = {
 		name = DD_SWA_1a
@@ -105,7 +103,11 @@ country_event = {
 
 	option = {
 		name = DD_SWA_2a
-
+		custom_tooltip = DD_SWA_2a_tt
+		add_country_modifier = {
+			name = DD_SWA_2a_modifier
+			duration = -1
+		}
 	}
 }
 ##3 两个国家，一位君主

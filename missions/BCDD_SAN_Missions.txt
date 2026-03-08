@@ -1,0 +1,5058 @@
+SAN_conquer_mission_branch1 = {
+	slot = 1
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+		OR = {
+			tag = SAN
+			tag = ERO
+		}
+	}
+
+	SAN_conquer_mission_on_start = { #隐时待变
+		icon = jageillonian_union
+		position = 1
+		provinces_to_highlight = {  }
+
+		trigger = {
+			OR = {
+				stability = 1
+				treasury = 300
+				manpower = 12
+			}
+			OR = {
+				is_monarch_leader = yes
+				num_of_generals = 1
+				num_of_admirals = 1
+			}
+		}
+
+		effect = {
+			northern_greece_area = { add_permanent_claim = ROOT }
+			macedonia_area = { add_permanent_claim = ROOT }
+			custom_tooltip = " "
+			if = {
+				limit = {
+					stability = 1
+				}
+				custom_tooltip = SAN_conquer_mission_on_start_buff_adm_upenable_a_tooltip
+				add_country_modifier = {
+					name = SAN_conquer_mission_on_start_buff_adm
+					duration = 7300
+				}
+			}
+			else = {
+				custom_tooltip = SAN_conquer_mission_on_start_buff_adm_updisable_a_tooltip
+				tooltip = {
+					add_country_modifier = {
+						name = SAN_conquer_mission_on_start_buff_adm
+						duration = 7300
+					}
+				}
+			}
+			if = {
+				limit = {
+					treasury = 300
+				}
+				custom_tooltip = SAN_conquer_mission_on_start_buff_dip_upenable_a_tooltip
+				add_country_modifier = {
+					name = SAN_conquer_mission_on_start_buff_dip
+					duration = 7300
+				}
+			}
+			else = {
+				custom_tooltip = SAN_conquer_mission_on_start_buff_dip_updisable_a_tooltip
+				tooltip = {
+					add_country_modifier = {
+						name = SAN_conquer_mission_on_start_buff_dip
+						duration = 7300
+					}
+				}
+			}
+			if = {
+				limit = {
+					manpower = 12
+				}
+				custom_tooltip = SAN_conquer_mission_on_start_buff_mil_upenable_a_tooltip
+				add_country_modifier = {
+					name = SAN_conquer_mission_on_start_buff_mil
+					duration = 7300
+				}
+			}
+			else = {
+				custom_tooltip = SAN_conquer_mission_on_start_buff_mil_updisable_a_tooltip
+				tooltip = {
+					add_country_modifier = {
+						name = SAN_conquer_mission_on_start_buff_mil
+						duration = 7300
+					}
+				}
+			}
+			if = {
+				limit = {
+					is_monarch_leader = yes
+				}
+				custom_tooltip = SAN_conquer_mission_on_start_buff_ruler_upenable_a_tooltip
+				add_army_tradition_or_mil_power = { amount = 25 }
+			}
+			else = {
+				custom_tooltip = SAN_conquer_mission_on_start_buff_ruler_updisable_a_tooltip
+				tooltip = {
+					add_army_tradition_or_mil_power = { amount = 25 }
+				}
+			}
+		}
+	}
+
+	SAN_conquer_thessalia = { #重返色萨利
+		icon = mission_demand_garjat_fealty
+		position = 3
+		required_missions = { SAN_conquer_mission_on_start }
+		provinces_to_highlight = {
+			OR = {
+				province_id = 1853
+				province_id = 147
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = {
+					is_state_core = ROOT
+				}
+				is_state = no
+			}
+		}
+		trigger = {
+			1853 = {
+				owned_by = ROOT
+				is_state = yes
+				is_state_core = ROOT
+			}
+			147 = {
+				owned_by = ROOT
+				is_state = yes
+				is_state_core = ROOT
+			}
+		}
+		effect = {
+			morea_area = { add_permanent_claim = ROOT }
+			aegean_archipelago_area = { add_permanent_claim = ROOT }
+			custom_tooltip = " "
+			country_event_with_effect_insight = {
+				id = DD_ERO_recover_events.2
+				effect = "
+					1853 = {
+						add_local_autonomy = -50
+					}
+					147 = {
+						add_local_autonomy = -50
+						add_province_modifier = {
+							name = SAN_fertile_land_of_Thessaly
+							duration = 9125
+						}
+					}
+				"
+			}
+		}
+	}
+
+	SAN_conquer_Epirus = { #伊庇鲁斯
+		icon = mission_beyond_the_urals
+		position = 5
+		required_missions = { SAN_conquer_thessalia }
+		provinces_to_highlight = {
+			OR = {
+				province_id = 144
+				province_id = 4699
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = {
+					is_state_core = ROOT
+				}
+				is_state = no
+			}
+		}
+		trigger = {
+			144 = {
+				owned_by = ROOT
+				is_state = yes
+				is_state_core = ROOT
+			}
+			4699 = {
+				owned_by = ROOT
+				is_state = yes
+				is_state_core = ROOT
+			}
+		}
+		effect = {
+			albania_area = { add_permanent_claim = ROOT }
+			custom_tooltip = " "
+			set_country_flag = SAN_conquer_Epirus_flag
+			country_event_with_effect_insight = {
+				id = DD_ERO_recover_events.0
+				effect = "
+					add_manpower = 4
+					144 = {
+						add_local_autonomy = -50
+						add_province_modifier = {
+							name = SAN_native_land_of_Epirus
+							duration = 9125
+						}
+					}
+					4699 = {
+						add_local_autonomy = -50
+						add_province_modifier = {
+							name = SAN_native_land_of_Epirus
+							duration = 9125
+						}
+					}
+				"
+			}
+		}
+	}
+}
+SAN_conquer_mission_branch_ex1 = {
+	slot = 1
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+		tag = ERO
+	}
+	SAN_Dyrrhachium = { #都拉其翁的光复
+		icon = mission_galleys_in_port
+		position = 7
+		required_missions = { SAN_conquer_Epirus }
+		provinces_to_highlight = {
+			OR = {
+				area = albania_area
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			albania_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			country_event_with_effect_insight = {
+				id = DD_ERO_recover_events.8
+				effect = "
+					4174 = {
+						add_province_modifier = {
+							name = SAN_Dyrrhachium_modifier
+							duration = -1
+						}
+					}
+					custom_tooltip = ERO_Arvanites_warrior_enable_effect_tooltip
+				"
+			}
+		}
+	}
+	SAN_pingtuosi = { #开拓品都斯
+		icon = mission_portuguese_interference
+		position = 8
+		required_missions = { SAN_Dyrrhachium }
+		provinces_to_highlight = {
+			OR = {
+				area = albania_area
+				area = northern_greece_area
+				province_id = 1853
+			}
+		}
+
+		trigger = {
+			142 = {
+				owned_by = ROOT
+				num_of_times_improved = 3
+			}
+			147 = {
+				owned_by = ROOT
+				num_of_times_improved = 3
+			}
+			4699 = {
+				owned_by = ROOT
+				num_of_times_improved = 3
+			}
+			development_in_provinces = {
+				value = 80
+				OR = {
+					area = albania_area
+					area = northern_greece_area
+					province_id = 1853
+				}
+			}
+		}
+		effect = {
+			apulia_area = { add_permanent_claim = ROOT }
+			calabria_area = { add_permanent_claim = ROOT }
+			naples_area = { add_permanent_claim = ROOT }
+			sicily_area = { add_permanent_claim = ROOT }
+			western_sicily_area = { add_permanent_claim = ROOT }
+			custom_tooltip = " "
+			142 = {
+				add_permanent_province_modifier = {
+					name = SAN_Corfu_modifier
+					duration = -1
+				}
+			}
+			147 = {
+				add_permanent_province_modifier = {
+					name = SAN_thessalia_modifier
+					duration = -1
+				}
+			}
+			4699 = {
+				add_permanent_province_modifier = {
+					name = SAN_Arta_modifier
+					duration = -1
+				}
+			}
+		}
+	}
+	SAN_Bari = { #巴里
+		icon = mission_pol_tend_east
+		position = 9
+		required_missions = { SAN_pingtuosi }
+		provinces_to_highlight = {
+			province_id = 1933
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			1933 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			create_admiral = { tradition = 60 }
+			italy_region = {
+				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
+			1933 = {
+				add_permanent_province_modifier = {
+					name = SAN_Bari_modifier
+					duration = -1
+				}
+			}
+		}
+	}
+
+	SAN_great_greek = { #大希腊
+		icon = mam_highway_empire
+		position = 10
+		required_missions = { SAN_Bari }
+		provinces_to_highlight = {
+			OR = {
+				area = apulia_area
+				area = calabria_area
+				area = sicily_area
+				area = western_sicily_area
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				OR = {
+					area = apulia_area
+					area = calabria_area
+					area = sicily_area
+					area = western_sicily_area
+				}
+				value = 10
+			}
+			owns = 123 #Calabria
+			owns = 122 #Salento
+		}
+
+		effect = {
+			add_navy_tradition = 20
+			custom_tooltip = " "
+			country_event_with_effect_insight = {
+				id = DD_SAN.30
+				effect = "
+					123 = {
+						change_culture = griko
+						add_base_tax = 1
+						add_base_production = 1
+					}
+					122 = {
+						change_culture = griko
+						add_base_tax = 1
+						add_base_production = 1
+					}
+
+					custom_tooltip = BYZ_3_other_provs
+
+					add_years_of_trade_income = {
+						years = 1
+						custom_tooltip = BYZ_add_1_years_of_trade_income
+					}
+				"
+			}
+
+		}
+	}
+
+	SAN_sardinia = {
+		icon = mission_beyond_the_urals
+		position = 11
+		required_missions = { SAN_great_greek }
+		provinces_to_highlight = {
+			OR = {
+				area = naples_area
+				area = sicily_area
+				area = western_sicily_area
+				area = calabria_area
+				area = apulia_area
+				area = corsica_sardinia_area
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			naples_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			sicily_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			western_sicily_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			calabria_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			apulia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			corsica_sardinia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			set_country_flag = ERO_conversions2
+			custom_tooltip = ERO_provinces_will_convert_to_greek_south_Italy
+
+			add_country_modifier_for_age = {
+				name = ERO_Triumph_of_Sardinia
+				age = age_of_reformation
+				else = "
+					add_dip_power = 100
+					add_years_of_income = 1
+				"
+			}
+		}
+	}
+
+	SAN_Sicily = { #繁荣的西西里
+		icon = kingdom_of_lombardy
+		position = 12
+		required_missions = { SAN_sardinia }
+		provinces_to_highlight = {
+			OR = {
+				area = sicily_area
+            	area = western_sicily_area
+			}
+			OR = {
+				NOT = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				is_prosperous = no
+			}
+		}
+
+		trigger = {
+			sicily_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+				is_prosperous = yes
+			}
+			western_sicily_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+				is_prosperous = yes
+			}
+		}
+
+		effect = {
+			change_ruler_stat = {
+				type = adm
+				amount = 1
+			}
+			custom_tooltip = " "
+			sicily_area = {
+				add_permanent_province_modifier = {
+					name = SAN_Sicily_modifier
+					duration = -1
+				}
+			}
+			western_sicily_area = {
+				add_permanent_province_modifier = {
+					name = SAN_Sicily_modifier
+					duration = -1
+				}
+			}
+		}
+	}
+
+	SAN_italiae = {#罗马城
+		icon = patronize_the_scuole_grandi
+		position = 13
+		required_missions = { }
+		provinces_to_highlight = {
+			OR = {
+				area = lazio_area
+				area = central_italy_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			lazio_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			central_italy_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			country_event_with_effect_insight = {
+				id = DD_ERO_recover_events.17
+				effect = "
+					118 = {
+						add_permanent_province_modifier = {
+							name = SAN_Rome_city_modifier
+							duration = -1
+						}
+					}
+				"
+			}
+
+		}
+	}
+
+	SAN_rome = {  #意大利
+		icon = mission_monarch_in_throne_room
+		position = 15
+		required_missions = { SAN_italiae }
+		provinces_to_highlight = {
+			region = italy_region
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				region = italy_region
+				value = 45
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = ERO_Crown_of_Italy
+				duration = -1
+			}
+		}
+	}
+
+	SAN_the_only_empire = { #神圣罗马
+		icon = KRO_Byzantine_Parade
+		position = 16
+		required_missions = {
+			SAN_Britanniae
+			SAN_rome
+		}
+		provinces_to_highlight = {
+			is_capital = yes
+			owner = {
+				OR = {
+					is_emperor = yes
+					is_elector = yes
+				}
+			}
+			NOT = { controlled_by = ROOT }
+		}
+
+		trigger = {
+			NOT = { hre_size = 1 }
+		}
+
+		effect = {
+
+			if = {
+				limit = {
+					has_government_mechanic = ERO_revanchism_power_mechanic
+				}
+				remove_country_modifier = SAN_revenge_Northern_Usurper
+				#惩戒神罗
+				country_event_with_effect_insight = {
+					id = DD_SAN.23
+					effect = "
+						add_war_exhaustion = -10
+						add_stability_or_adm_power = yes
+						custom_tooltip = revanchism_power_update_effect_hre
+					"
+				}
+			}
+			else = {
+				add_adm_power = 100
+				add_dip_power = 100
+				add_mil_power = 100
+			}
+		}
+	}
+
+	SAN_western_Emperor = { #西方的奥古斯都
+		icon = KRO_conquer
+		position = 18
+		required_missions = {
+			SAN_the_only_empire
+			SAN_iberia
+		}
+		provinces_to_highlight = {
+			OR = {
+				region = italy_region
+				region = france_region
+				region = british_isles_region
+				region = iberia_region
+				region = north_german_region
+				region = south_german_region
+				region = maghreb_region
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				OR = {
+					region = italy_region
+					region = france_region
+					region = british_isles_region
+					region = iberia_region
+					region = north_german_region
+					region = south_german_region
+					region = maghreb_region
+				}
+				value = 300
+			}
+		}
+
+		effect = {
+			country_event_with_effect_insight = {
+				id = DD_SAN.19
+				effect = "
+					custom_tooltip = SAN_western_Emperor_effect
+				"
+			}
+		}
+	}
+
+	SAN_gate_of_new_world = { #新世界之门
+		icon = spa_spanish_road
+		position = 19
+		required_missions = {
+			SAN_western_Emperor
+			SAN_Africa
+		}
+		provinces_to_highlight = {
+			OR = {
+				AND = {
+					is_random_new_world = no
+					OR = {
+						continent = north_america
+						continent = south_america
+					}
+				}
+				AND = {
+					is_random_new_world = yes
+					continent = new_world
+				}
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			if = {
+				limit = { is_random_new_world = no }
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					OR = {
+						continent = north_america
+						continent = south_america
+					}
+					value = 40
+				}
+			}
+			else = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					continent = new_world
+					value = 40
+				}
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = ERO_Looking_Westward
+				duration = -1
+			}
+		}
+	}
+
+	SAN_iron_cavalry = { #帝国的铁骑
+		icon = mission_marwari_horses
+		position = 20
+		provinces_to_highlight = {
+			OR = {
+				has_terrain = grasslands
+				has_terrain = steppe
+				has_terrain = savannah
+				has_terrain = hills
+				has_terrain = drylands
+			}
+		}
+		trigger = {
+			development_in_provinces = {
+				value = 200
+				OR = {
+					has_terrain = grasslands
+					has_terrain = steppe
+					has_terrain = savannah
+					has_terrain = hills
+					has_terrain = drylands
+				}
+			}
+			army_size = 25
+			OR = {
+				manpower = 20
+				manpower_percentage = 0.8
+			}
+			has_mil_advisor_2 = yes
+		}
+
+		effect = {
+			country_event_with_effect_insight = {
+				id = DD_SAN.17
+				effect = "
+					add_country_modifier = {
+						name = ERO_enable_Klibanophoroi
+						duration = -1
+					}
+				"
+			}
+		}
+	}
+
+	SAN_Unconquered_Tagma = {  #不败者军团
+		icon = swiss_mercenaries
+		position = 21
+		required_missions = { SAN_military_system }
+		provinces_to_highlight = {  }
+
+		trigger = {
+			OR = {
+				army_tradition = 30
+				army_professionalism = 0.2
+			}
+			if = {
+				limit = {
+					has_country_flag = enable_ERO_Exarchate_flag
+				}
+				custom_trigger_tooltip = {
+					tooltip = SAN_Unconquered_Tagma_trigger_at
+					check_variable = { which = ero_battle_win_counter value = 50 }
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = SAN_Unconquered_Tagma_trigger_bf
+					always = no
+				}
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = ERO_Hellenion_update1
+				duration = -1
+			}
+			if = {
+				limit = {
+					has_country_flag = enable_ERO_Exarchate_flag
+				}
+				custom_tooltip = SAN_Unconquered_Tagma_effect_at
+			}
+			else = {
+				custom_tooltip = SAN_Unconquered_Tagma_effect_bf
+			}
+		}
+	}
+
+	SAN_authority_of_orthodox = { #恢复权威  大公教会
+		icon = protectors_of_christendom
+		position = 22
+		provinces_to_highlight = {
+			OR = {
+				province_id = 151
+				province_id = 4779
+				province_id = 149
+				province_id = 1764
+				province_id = 316
+			}
+			OR = {
+				NOT = { country_or_non_sovereign_subject_holds = ROOT }
+				NOT = { religion = ROOT }
+			}
+
+		}
+
+		trigger = {
+			151 = {
+				owned_by = ROOT
+				religion = ROOT
+				all_neighbor_province = {
+					country_or_non_sovereign_subject_holds = ROOT
+					religion = ROOT
+				}
+				NOT = { devastation = 1 }
+				has_tax_building_trigger = yes
+				base_tax = 12
+			}
+		}
+
+		effect = {
+			capital_scope = {
+				add_or_upgrade_tax_building = yes
+			}
+			custom_tooltip = " "
+			country_event_with_effect_insight = {
+				id = ERO_Ecumenical_council_event.0
+				effect = "
+					add_adm_power = 50
+					add_dip_power = 50
+					add_mil_power = 50
+					custom_tooltip = Restore_greek_Ecumenical_councill_tooltip
+
+					if = {
+						limit = {
+							reform_level = 4
+						}
+						add_government_reform = ERO_Universal_jurisdiction_reform
+					}
+					else = {
+						custom_tooltip = ERO_Universal_jurisdiction_reform_tooltip_effect
+						tooltip = {
+							add_government_reform = ERO_Universal_jurisdiction_reform
+						}
+					}
+				"
+			}
+		}
+	}
+
+	SAN_Pedum_Unicum = {
+		icon = law_of_the_pious
+		position = 23
+		required_missions = { SAN_authority_of_orthodox }
+		provinces_to_highlight = {
+			OR = {
+				AND = {
+					development = 25
+					has_tax_building_trigger = no
+				}
+				AND = {
+					NOT = {
+						development = 25
+					}
+					has_tax_building_trigger = yes
+				}
+			}
+			country_or_non_sovereign_subject_holds = ROOT
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = KRO_restore_five_Pentarchy_global_tip
+				has_global_flag = KRO_restore_five_Pentarchy_global_flag
+			}
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				religion = ROOT
+				development = 25
+				has_tax_building_trigger = yes
+				value = 15
+			}
+		}
+
+		effect = {
+			custom_tooltip = BYZ_enable_privilege_support_of_dynasty
+			set_country_flag = BYZ_privilege_for_support_of_dynasty
+
+			custom_tooltip = " "
+			if = {
+				limit = {
+					has_estate = estate_church
+				}
+				add_estate_loyalty = {
+					estate = estate_church
+					loyalty = 20
+				}
+				custom_tooltip = " "
+			}
+			unlock_diplomatic_action = {
+				type = fabricate_spread_the_true_faith_cb
+				custom_tooltip = fabricate_spread_the_true_faith_cb_tt
+			}
+		}
+	}
+
+	SAN_religion_vectory = { #天选之国
+		icon = KRO_Christianity_savior
+		position = 24
+		required_missions = {
+			SAN_Pedum_Unicum
+			SAN_Sword_of_Divine
+		}
+		provinces_to_highlight = {  }
+
+		trigger = {
+			mission_completed = SAN_Moscow
+			development_in_provinces = {
+				value = 1000
+				religion = ROOT
+			}
+			OR = {
+				monthly_adm = 12
+				theologian = 5
+				inquisitor = 5
+				adm = 6
+			}
+		}
+
+		effect = {
+			change_ruler_stat = {
+				type = adm
+				amount = 1
+			}
+			custom_tooltip = " "
+			country_event_with_effect_insight = {
+				id = DD_SAN.99
+				effect = "
+					custom_tooltip = SAN_religion_vectory_effect
+				"
+			}
+
+		}
+	}
+}
+SAN_conquer_mission_branch2 = {
+	slot = 2
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+		OR = {
+			tag = SAN
+			tag = ERO
+		}
+	}
+	SAN_Eye_of_Storm = { #风暴之眼
+		icon = SAN_Eye_of_strom
+		position = 2
+		required_missions = {
+			SAN_conquer_mission_on_start
+		}
+		provinces_to_highlight = {  }
+
+		trigger = {
+			OR = {
+				ruler_total_stats = {
+					amount = 12
+				}
+				monthly_adm = 9
+				monthly_dip = 9
+				monthly_mil = 9
+			}
+			if = {
+				limit = {
+					has_government_mechanic = ERO_restoring_enthusiasm_mechanic
+				}
+				has_government_power = {
+					mechanic_type = ERO_restoring_enthusiasm_mechanic
+					power_type = DD_ERO_restoring_enthusiasm_power
+					value = 50
+				}
+			}
+			else_if = {
+				limit = {
+					has_government_mechanic = ERO_revanchism_power_mechanic
+				}
+				has_government_power = {
+					mechanic_type = ERO_revanchism_power_mechanic
+					power_type = DD_ERO_Flame_of_Divine
+					value = 50
+				}
+			}
+			else = {
+				stability = 2
+			}
+		 }
+
+		effect = {
+			country_event_with_effect_insight = {
+				id = DD_SAN.7
+				effect = "
+					add_country_modifier = {
+						name = SAN_Eye_of_Storm_mod
+						duration = 7300
+					}
+				"
+			}
+			add_ruler_modifier = {
+				name = SAN_on_start_ruler_modifier
+				duration = -1
+			}
+		}
+	}
+
+	SAN_Revival_Mania = { #狂潮
+		icon = mission_abolish_mestnichestvo
+		position = 3
+		required_missions = {
+			SAN_Eye_of_Storm
+		}
+		provinces_to_highlight = {
+			culture_group = byzantine
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			OR = {
+				has_government_power = {
+					mechanic_type = ERO_restoring_enthusiasm_mechanic
+					power_type = DD_ERO_restoring_enthusiasm_power
+					value = 80
+				}
+				has_government_power = {
+					mechanic_type = ERO_revanchism_power_mechanic
+					power_type = DD_ERO_Flame_of_Divine
+					value = 80
+				}
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					value = 7
+					culture_group = byzantine
+				}
+				total_development = 75
+			}
+
+		}
+
+		effect = {
+			country_event_with_effect_insight = {
+				id = DD_SAN.8
+				effect = "
+					custom_tooltip = SAN_greek_core_tooltip
+					add_country_modifier = {
+						name = SAN_Rising_Tide_modifier
+						duration = 7300
+					}
+					custom_tooltip = SAN_SAN_Revival_Mania_tooltip
+
+				"
+			}
+		}
+	}
+
+	SAN_Morea = { #摩里亚
+		icon = mng_expand_bogue
+		position = 4
+		required_missions = { SAN_conquer_thessalia }
+		provinces_to_highlight = {
+			OR = {
+				province_id = 145
+				province_id = 1773
+				province_id = 4701
+				province_id = 146
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			145 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			1773 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			4701 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			146 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			country_event_with_effect_insight = {
+				id = DD_ERO_recover_events.4
+				effect = "
+					145 = {
+						add_local_autonomy = -25
+					}
+					1773 = {
+						add_local_autonomy = -25
+					}
+					4701 = {
+						add_local_autonomy = -25
+					}
+					146 = {
+						add_local_autonomy = -25
+					}
+					add_country_modifier = {
+						name = SAN_Faint_Light_of_Moria
+						duration = 7300
+					}
+				"
+			}
+			if = {
+				limit = {
+					has_country_flag = enable_SAN_subject_MOE_dec_flag
+				}
+				if = {
+					limit = {
+						MOE = {
+							vassal_of = ROOT
+							NOT = {
+								liberty_desire = 40
+							}
+							has_opinion = {
+								who = ROOT
+								value = 180
+							}
+						}
+					}
+					custom_tooltip = SAN_integrate_MOE_enable_tooltip
+					add_country_modifier = {
+						name = SAN_Morea_modifier
+						duration = 7300
+					}
+				}
+				else = {
+					custom_tooltip = SAN_integrate_MOE_disable_tooltip
+					tooltip = {
+						add_country_modifier = {
+							name = SAN_Morea_modifier
+							duration = 7300
+						}
+					}
+				}
+			}
+		}
+	}
+
+	SAN_dev_Athens = {  # 雅典 辉光之城
+		icon = mission_parthenon
+		position = 5
+		required_missions = { SAN_Morea }
+		provinces_to_highlight = {
+			province_id = 146
+		}
+
+		trigger = {
+			146 = {
+				country_or_subject_holds = ROOT
+				development = 20
+				OR = {
+					has_tax_building_trigger = yes
+					num_of_buildings_in_province = 3
+				}
+			}
+		}
+
+		effect = {
+			country_event_with_effect_insight = {
+				id = DD_ERO_recover_events.3
+				effect = "
+					146 = {
+						add_province_modifier = {
+							name = SAN_Athens_modifier
+							duration = -1
+						}
+					}
+				"
+			}
+		}
+	}
+
+	SAN_Aegean = { #爱琴海诸岛
+		icon = mission_ne_great_lakes_conquest
+		position = 6
+		required_missions = { SAN_dev_Athens }
+		provinces_to_highlight = {
+			OR = {
+				area = aegean_archipelago_area
+			}
+			OR = {
+				NOT = { country_or_non_sovereign_subject_holds = ROOT }
+				NOT = {
+					num_of_times_improved = 2
+				}
+			}
+
+		}
+
+		trigger = {
+			aegean_archipelago_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+				num_of_times_improved = 2
+			}
+		}
+
+		effect = {
+			add_yearly_sailors = 0.5
+			custom_tooltip = " "
+			country_event_with_effect_insight = {
+				id = DD_ERO_recover_events.6
+				effect = "
+					aegean_archipelago_area = {
+						add_province_modifier = {
+							name = SAN_aegean_modifier
+							duration = -1
+						}
+					}
+				"
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_SAN_LSW_consort_flag
+				}
+				if = {
+					limit = {
+						LSW = {
+							vassal_of = ROOT
+							NOT = {
+								liberty_desire = 40
+							}
+							has_opinion = {
+								who = ROOT
+								value = 180
+							}
+						}
+
+					}
+					custom_tooltip = SAN_integrate_LSW_enable_tooltip
+					add_country_modifier = {
+						name = SAN_Aegean_modifier2
+						duration = 7300
+					}
+				}
+				else = {
+					custom_tooltip = SAN_integrate_LSW_disable_tooltip
+					tooltip = {
+						add_country_modifier = {
+							name = SAN_Aegean_modifier2
+							duration = 7300
+						}
+					}
+				}
+			}
+		}
+	}
+}
+SAN_conquer_mission_branch_ex2 = {
+	slot = 2
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+		tag = ERO
+	}
+	SAN_Dardania = { #达尔达尼亚
+		icon = prosper_in_piedmont
+		position = 7
+		required_missions = { SAN_Evros_river }
+		provinces_to_highlight = {
+			OR = {
+				area = serbia_area
+				area = rascia_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			serbia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			rascia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			define_advisor = {
+				type = inquisitor
+				skill = 2
+				culture = ROOT
+				religion = ROOT
+				cost_multiplier = 0.5
+			}
+			custom_tooltip = " "
+			rascia_area = {
+				add_local_autonomy = -25
+			}
+			serbia_area = {
+				add_local_autonomy = -25
+			}
+			custom_tooltip = " "
+			hidden_effect = {
+				add_years_of_owned_provinces_production_income = {
+					years = 2
+					trigger = {
+						OR = {
+							area = rascia_area
+							area = serbia_area
+						}
+					}
+				}
+			}
+			custom_tooltip = SAN_Dardania_effect
+		}
+	}
+	SAN_DaImatia = { #达尔马提亚
+		icon = mission_northumberland_coast
+		position = 8
+		required_missions = { SAN_Dardania }
+		provinces_to_highlight = {
+			OR = {
+				area = croatia_area
+				area = slavonia_area
+				area = bosnia_area
+				area = east_adriatic_coast_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 10
+				OR = {
+					area = croatia_area
+					area = slavonia_area
+					area = bosnia_area
+					area = east_adriatic_coast_area
+				}
+			}
+			137 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			add_navy_tradition = 15
+			add_yearly_sailors = 1
+			custom_tooltip = " "
+			137 = {
+				add_permanent_province_modifier = {
+					name = SAN_Ragusa_modifier
+					duration = -1
+				}
+			}
+			carinthia_area = { add_permanent_claim = ROOT }
+			venetia_area = { add_permanent_claim = ROOT }
+			emilia_romagna_area = { add_permanent_claim = ROOT }
+			central_italy_area = { add_permanent_claim = ROOT }
+		}
+	}
+
+	SAN_venetia = {  #威尼提亚
+		icon = byz_aegean_islands
+		position = 10
+		required_missions = { SAN_DaImatia }
+		provinces_to_highlight = {
+			OR = {
+				area = carinthia_area
+				area = venetia_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 6
+				OR = {
+					area = carinthia_area
+					area = venetia_area
+				}
+			}
+			112 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			italy_region = {
+				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
+			if = {
+				limit = {
+					has_government_mechanic = ERO_revanchism_power_mechanic
+				}
+				remove_country_modifier = SAN_revenge_Corpse_Feater
+				#惩戒威尼斯
+				country_event_with_effect_insight = {
+					id = DD_SAN.21
+					effect = "
+						add_power_projection = {
+							type = SAN_power_projection_Venetia
+							amount = 25
+						}
+						112 = {
+							custom_tooltip = KRO_this_province_will_lose_development
+
+							add_permanent_province_modifier = {
+								name = BYZ_chastening_of_venice
+								duration = -1
+							}
+						}
+						add_country_modifier = {
+							name = ERO_Avenging_Angel
+							duration = 10950
+						}
+						custom_tooltip =  KRO_mission_30_event_effect_tooltip
+					"
+				}
+			}
+			else = {
+				add_adm_power = 100
+				add_dip_power = 100
+				add_mil_power = 100
+			}
+
+		}
+	}
+
+	SAN_Mediolanum = { #米兰 拉文纳
+		icon = mission_early_modern_university
+		position = 11
+		required_missions = { SAN_venetia }
+		provinces_to_highlight = {
+			OR = {
+				area = po_valley_area
+				area = emilia_romagna_area
+				area = lombardy_area
+				area = tuscany_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 15
+				OR = {
+					area = po_valley_area
+					area = emilia_romagna_area
+					area = lombardy_area
+					area = tuscany_area
+				}
+			}
+			114 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			country_event_with_effect_insight = {
+				id = DD_ERO_recover_events.18
+				effect = "
+					114 = {
+						add_local_autonomy = -50
+						add_permanent_province_modifier = {
+							name = SAN_Ravenna_modifier
+							duration = -1
+						}
+					}
+				"
+			}
+		}
+	}
+
+	SAN_Alps = { #阿尔卑斯
+		icon = mission_hanseatic_city
+		position = 12
+		required_missions = { SAN_Mediolanum }
+		provinces_to_highlight = {
+			OR = {
+				area = piedmont_area
+				area = liguria_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			piedmont_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			liguria_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = ERO_Alpine_Trek
+				duration = 9125
+			}
+			france_region = { add_permanent_claim = ROOT }
+			iberia_region = { add_permanent_claim = ROOT }
+		}
+	}
+
+	SAN_Vienne = { #维埃那
+		icon = mission_the_french_menace
+		position = 13
+		required_missions = { SAN_Alps }
+		provinces_to_highlight = {
+			OR = {
+				area = provence_area
+				area = savoy_dauphine_area
+				area = languedoc_area
+				area = pyrenees_area
+				area = guyenne_area
+				area = massif_central_area
+				area = poitou_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 20
+				OR = {
+					area = provence_area
+					area = savoy_dauphine_area
+					area = languedoc_area
+					area = pyrenees_area
+					area = guyenne_area
+					area = massif_central_area
+					area = poitou_area
+				}
+			}
+		}
+		effect = {
+			add_country_modifier_for_age = {
+				name = ERO_Gaulish_Wars_Chronicle
+				age = age_of_absolutism
+				else = "
+					add_army_tradition_or_mil_power = { amount = 25 }
+
+					custom_tooltip = \" \"
+
+					add_mil_power = 100
+				"
+			}
+		}
+	}
+
+	SAN_Francia = { #粉碎法兰克
+		icon = develop_the_po_valley
+		position = 14
+		required_missions = { SAN_Vienne }
+		provinces_to_highlight = {
+			OR = {
+				region = france_region
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 50
+				region = france_region
+			}
+		}
+
+		effect = {
+
+			if = {
+				limit = {
+					has_government_mechanic = ERO_revanchism_power_mechanic
+				}
+				remove_country_modifier = SAN_revenge_Pretender_Crown
+				#惩戒法兰克
+				country_event_with_effect_insight = {
+					id = DD_SAN.22
+					effect = "
+						add_power_projection = {
+							type = SAN_permanent_power_projection_Francia
+							amount = 15
+						}
+						custom_tooltip = chi_permanent_pp # 提示 永久力量投射
+						add_prestige_or_monarch_power = {
+							amount = 50
+						}
+						custom_tooltip = revanchism_power_update_effect_fra
+					"
+				}
+			}
+			else = {
+				add_adm_power = 100
+				add_dip_power = 100
+				add_mil_power = 100
+			}
+			custom_tooltip = " "
+			british_isles_region = { add_permanent_claim = ROOT }
+		}
+	}
+
+	SAN_Britanniae = { #不列颠
+		icon = mission_rb_rein_in_the_highland_clans
+		position = 15
+		required_missions = {
+			SAN_Francia
+			SAN_Germania
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = scottish_marches_area
+				area = yorkshire_area
+				area = east_midlands_area
+				area = west_midlands_area
+				area = wales_area
+				area = east_anglia_area
+				area = home_counties_area
+				area = wessex_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				OR = {
+					area = scottish_marches_area
+					area = yorkshire_area
+					area = east_midlands_area
+					area = west_midlands_area
+					area = wales_area
+					area = east_anglia_area
+					area = home_counties_area
+					area = wessex_area
+				}
+				value = 24
+			}
+		}
+
+		effect = {
+			define_advisor = {
+				type = colonial_governor
+				skill = 3
+				culture = ROOT
+				religion = ROOT
+				cost_multiplier = 0.5
+			}
+			custom_tooltip = " "
+			add_country_modifier = {
+				name = ERO_Conquer_Britain
+				duration = -1
+			}
+		}
+	}
+
+	SAN_iberia0 = { #伊比利亚 1 一路向西
+		icon = mission_conquer_tunisia
+		position = 16
+		provinces_to_highlight = {
+			OR = {
+				region = iberia_region
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				region = iberia_region
+				value = 15
+			}
+		}
+
+		effect = {
+			change_ruler_stat = {
+				type = dip
+				amount = 1
+			}
+			custom_tooltip = " "
+			create_explorer = { tradition = 75 }
+			custom_tooltip = " "
+			maghreb_region = {
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+
+	SAN_iberia = { #伊比利亚 2 希斯帕尼亚
+		icon = mission_plus_ultra
+		position = 17
+		required_missions = {
+			SAN_iberia0
+		}
+		provinces_to_highlight = {
+			OR = {
+				region = iberia_region
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				region = iberia_region
+				value = 40
+			}
+			1749 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			1749 = {
+				add_permanent_province_modifier = {
+					name = KRO_Pillar_of_Hercules
+					duration = -1
+				}
+			}
+			add_country_modifier = {
+				name = ERO_Rule_Hispania
+				duration = -1
+			}
+		}
+	}
+
+	SAN_Africa = { #迦太基
+		icon = mission_control_the_barbary_coast
+		position = 18
+		required_missions = { }
+		provinces_to_highlight = {
+			OR = {
+				area = tunisia_area
+				area = kabylia_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			tunisia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			kabylia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = ERO_Africanus
+				duration = -1
+			}
+		}
+	}
+
+	SAN_military_system = { #巩固军事体系
+		icon = per_establish_western_defenses
+		position = 20
+		provinces_to_highlight = {
+			owned_by = ROOT
+			OR = {
+				AND = {
+					has_manpower_building_trigger = yes
+					NOT = {
+						has_forcelimit_building_trigger = yes
+					}
+					NOT = {
+						base_manpower = 6
+					}
+				}
+				AND = {
+					NOT = {
+						has_manpower_building_trigger = yes
+					}
+					has_forcelimit_building_trigger = yes
+					NOT = {
+						base_manpower = 6
+					}
+				}
+				AND = {
+					NOT = {
+						has_manpower_building_trigger = yes
+					}
+					NOT = {
+						has_forcelimit_building_trigger = yes
+					}
+					base_manpower = 6
+				}
+				AND = {
+					has_manpower_building_trigger = yes
+					has_forcelimit_building_trigger = yes
+					NOT = {
+						base_manpower = 6
+					}
+				}
+				AND = {
+					NOT = {
+						has_manpower_building_trigger = yes
+					}
+					has_forcelimit_building_trigger = yes
+					base_manpower = 6
+				}
+				AND = {
+					has_manpower_building_trigger = yes
+					NOT = {
+						has_forcelimit_building_trigger = yes
+					}
+					base_manpower = 6
+				}
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 10
+				has_manpower_building_trigger = yes
+				has_forcelimit_building_trigger = yes
+				base_manpower = 6
+			}
+		}
+
+		effect = {
+			define_advisor = {
+				type = army_reformer
+				skill = 2
+				culture = ROOT
+				religion = ROOT
+				cost_multiplier = 0.5
+			}
+			custom_tooltip = " "
+			set_country_flag = enable_ERO_Exarchate_flag
+			custom_tooltip = enable_ERO_Exarchate_effect
+			custom_tooltip = " "
+			add_country_modifier_for_age = {
+				name = ERO_Military_reorganization_modifier
+				age = age_of_absolutism
+				else = "
+					add_mil_power = 100
+					add_dip_power = 100
+
+				"
+			}
+
+			hidden_effect = {
+				set_variable = {
+					which = ero_battle_win_counter
+					value = 0
+				}
+			}
+		}
+	}
+
+	SAN_Modernize_armament = { #革新军械
+		icon = mission_conquer_timbuktu
+		position = 21
+		required_missions = { SAN_military_system }
+		provinces_to_highlight = {  }
+
+		trigger = {
+			has_mil_advisor_3 = yes
+			num_of_completed_idea_groups_mil = {
+				amount = 1
+			}
+			OR = {
+				army_professionalism = 0.25
+				army_tradition = 30
+			}
+			OR = {
+				monthly_mil = 12
+				innovativeness = 40
+			}
+		}
+
+		effect = {
+			tooltip = {
+				add_country_modifier = {
+					name = ERO_Modernize_armaments
+					duration = -1
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						full_idea_group = offensive_ideas
+						full_idea_group = quality_ideas
+						full_idea_group = innovativeness_ideas
+					}
+				}
+				custom_tooltip = SAN_Modernize_armament_upenable_a_tooltip
+				hidden_effect = {
+					add_country_modifier = {
+						name = ERO_Modernize_armaments_update
+						duration = -1
+					}
+				}
+			}
+			else = {
+				custom_tooltip = SAN_Modernize_armament_updisable_a_tooltip
+				hidden_effect = {
+					add_country_modifier = {
+						name = ERO_Modernize_armaments
+						duration = -1
+					}
+				}
+			}
+
+		}
+	}
+
+	SAN_Sword_of_Divine = { #神罚之剑
+		icon = moravian_arms
+		position = 23
+		required_missions = { SAN_Modernize_armament }
+		provinces_to_highlight = {  }
+
+		trigger = {
+			OR = {
+				has_global_modifier_value = {
+					which = infantry_power
+					value = 0.2
+				}
+				has_global_modifier_value = {
+					which = cavalry_power
+					value = 0.2
+				}
+				has_global_modifier_value = {
+					which = artillery_power
+					value = 0.2
+				}
+				has_global_modifier_value = {
+					which = discipline
+					value = 0.1
+				}
+			}
+			OR = {
+				army_professionalism = 0.5
+				army_tradition = 55
+			}
+		}
+
+		effect = {
+			change_ruler_stat = {
+				type = mil
+				amount = 1
+			}
+			custom_tooltip = " "
+			custom_tooltip = SAN_Sword_of_Divine_effect
+			hidden_effect = {
+				if = {
+					limit = {
+						has_country_modifier = ERO_Modernize_armaments
+					}
+					remove_country_modifier = ERO_Modernize_armaments
+					add_country_modifier = {
+						name = ERO_Sword_of_Divine_Punishment
+						duration = -1
+					}
+				}
+				else_if = {
+					limit = {
+						has_country_modifier = ERO_Modernize_armaments_update
+					}
+					remove_country_modifier = ERO_Modernize_armaments_update
+					add_country_modifier = {
+						name = ERO_Sword_of_Divine_Punishment_update
+						duration = -1
+					}
+				}
+
+			}
+		}
+	}
+
+	SAN_Nation_of_Triumph = { #凯旋之国
+		icon = mission_protect_albania
+		position = 24
+		required_missions = {
+			SAN_Sword_of_Divine
+			SAN_Our_Sea
+		}
+		provinces_to_highlight = {  }
+
+		trigger = {
+			if = {
+				limit = {
+					has_country_flag = enable_ERO_Exarchate_flag
+				}
+				custom_trigger_tooltip = {
+					tooltip = SAN_Nation_of_Triumph_trigger_at
+					check_variable = { which = ero_battle_win_counter value = 150 }
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = SAN_Nation_of_Triumph_trigger_bf
+					always = no
+				}
+			}
+			has_mil_advisor_5 = yes
+			OR = {
+				army_size_percentage = 0.9
+				manpower_percentage = 0.75
+			}
+			OR = {
+				national_focus = MIL
+				monthly_mil = 12
+				has_commanding_three_star = yes
+			}
+			OR = {
+				num_of_artillery = 40
+				num_of_cavalry = 40
+				army_size = 200
+			}
+		}
+
+		effect = {
+			country_event_with_effect_insight = {
+				id = DD_SAN.98
+				effect = "
+					if = {
+						limit = {
+							reform_level = 5
+						}
+						add_government_reform = ERO_theme_system_reform
+					}
+					else = {
+						custom_tooltip = ERO_theme_system_reform_tooltip_effect
+						tooltip = {
+							add_government_reform = ERO_theme_system_reform
+						}
+					}
+				"
+			}
+
+		}
+	}
+}
+SAN_conquer_mission_branch3 = {
+	slot = 3
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+		OR = {
+			tag = SAN
+			tag = ERO
+		}
+	}
+
+	SAN_Constantinople_1 = { #联络市民
+		icon = mission_establish_high_seas_navy
+		position = 1
+		required_missions = {
+
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 1320
+				province_id = 151
+			}
+		}
+
+		trigger = {
+			#case1 君士坦丁堡持有
+			if = {
+				limit = {
+					151 = {
+						owned_by = CST
+					}
+				}
+				151 = {
+					OR = {
+						#case2 自己拥有
+						country_or_non_sovereign_subject_holds = ROOT
+						#case3 被君士坦丁堡拥有，外交
+						AND = {
+							owned_by = CST
+							custom_trigger_tooltip = {
+								tooltip = SAN_Constantinople_1_trigger_tooltip
+								OR = {
+									1320 = {
+										heavy_ships_in_province = ROOT #重型船
+									}
+									1320 = {
+										transports_in_province = ROOT #运输船
+									}
+									1320 = {
+										galleys_in_province = ROOT #桨帆船
+									}
+									1320 = {
+										light_ships_in_province = ROOT #轻型船
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+			else = {
+				151 = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					ai = no
+					151 = {
+						owned_by = CST
+					}
+				}
+				add_treasury = -100
+				CST = {
+					add_treasury = 100
+					add_historical_friend = ROOT
+					add_opinion = {
+						who = ROOT
+						modifier = Assistance_to_CST_opinion
+					}
+				}
+				ROOT = {
+					add_historical_friend = ROOT
+				}
+				151 = {
+					add_province_modifier = {
+						name = CST_enhenced_defence
+						duration = 1825
+					}
+				}
+				custom_tooltip = SAN_Constantinople_1_tt
+			}
+			else = {
+				add_government_power = {
+					mechanic_type = ERO_restoring_enthusiasm_mechanic
+					power_type = DD_ERO_restoring_enthusiasm_power
+					value = 15
+				}
+			}
+		}
+	}
+
+	SAN_Constantinople_2 = { #圣母之匙
+		icon = take_constantinople
+		position = 2
+		required_missions = {
+			SAN_Constantinople_1
+		}
+		provinces_to_highlight = {
+			province_id = 151
+		}
+
+		trigger = {
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = SAN_Constantinople_2_trigger_tooltip0
+					AND = {
+						is_at_war = no
+						owns = 151
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = SAN_Constantinople_2_trigger_tooltip1
+					AND = {
+						CST = {
+							ai = yes
+							owns = 151
+							has_opinion = {
+								who = ROOT
+								value = 100
+							}
+							NOT = {
+								total_development = ROOT
+								army_size = ROOT
+							}
+							war_with = LAT
+						}
+						ROOT = {
+							war_with = LAT
+						}
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = SAN_Constantinople_2_trigger_tooltip2
+					AND = {
+						CST = {
+							ai = yes
+							owns = 151
+							has_opinion = {
+								who = ROOT
+								value = 100
+							}
+							NOT = {
+								total_development = ROOT
+								army_size = ROOT
+							}
+							is_at_war = no
+						}
+						ROOT = {
+							is_at_war = no
+							has_won_war_against = { who = LAT max_years_since = 15 }
+						}
+					}
+				}
+
+
+			}
+
+		}
+
+		effect = {
+			add_government_power = {
+				mechanic_type = ERO_restoring_enthusiasm_mechanic
+				power_type = DD_ERO_restoring_enthusiasm_power
+				value = 15
+			}
+			custom_tooltip = " "
+			country_event_with_effect_insight = {
+				id = DD_SAN.1
+				effect = "
+					if = {
+						limit = {
+							exists = CST
+						}
+						vassalize = CST
+						CST = {
+							add_country_modifier = {
+								name = CST_not_fighting_alone
+								duration = 730
+							}
+						}
+					}
+					add_country_modifier = {
+						name = SAN_Take_advantage
+						duration = 5475
+					}
+					custom_tooltip = ERO_Enthusiasm_double_tooltip
+				"
+			}
+
+
+
+		}
+	}
+
+	SAN_Coronation = { #加冕礼
+		icon = KRO_coronation
+		position = 4
+		required_missions = {
+			SAN_Constantinople_2
+			SAN_Revival_Mania
+			SAN_Parade_of_Return
+			SAN_conquer_thrace
+			SAN_conquer_thessalia
+		}
+		provinces_to_highlight = {  }
+
+		trigger = {
+			stability = 1
+			is_at_war = no
+			OR = {
+				army_size = 30
+				army_size_percentage = 0.95
+			}
+			OR = {
+				prestige = 75
+				patriarch_authority = 0.25
+				power_projection = 25
+			}
+		}
+		effect = {
+			change_ruler_stat = {
+				type = adm
+				amount = 1
+			}
+			custom_tooltip = " "
+			country_event_with_effect_insight = {
+				id = DD_SAN.2
+				effect = "
+					change_tag = ERO
+					swap_non_generic_missions = yes
+					if = {
+						limit = { has_custom_ideas = no }
+						country_event = { id = ideagroups.1 } #Swap Ideas
+					}
+					set_government_rank = 3
+					custom_tooltip = DD_SAN_2_event_effect_tooltip
+				"
+			}
+		}
+	}
+
+	SAN_dawn_is_breaking = { #永夜终明
+		icon = KRO_constantinople
+		position = 5
+		required_missions = {
+			SAN_Coronation
+			SAN_Morea
+			SAN_conquer_Macedonia
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 151 # Constantinople
+				province_id = 149	# Edirne
+				province_id = 144  # Epiros
+				province_id = 147	# Salonica
+				province_id = 148	# Macedonia
+				province_id = 146	# Athens
+				province_id = 145	# Morea
+				province_id = 1773	# Achea
+				province_id = 1853	# Kozani
+			}
+			NOT = { owned_by = ROOT }
+		}
+
+		trigger = {
+			stability = 2
+			legitimacy_equivalent = 85
+			owns_core_province = 149	# Edirne
+			owns_core_province = 144  # Epiros
+			owns_core_province = 147	# Salonica
+			owns_core_province = 148	# Macedonia
+			owns_core_province = 146	# Athens
+			owns_core_province = 145	# Morea
+			owns_core_province = 1773	# Achea
+			owns_core_province = 1853	# Kozani
+			owns_core_province = 151  # Constantinople
+			151 = {		# Constantinople
+				is_state = yes
+			}
+			is_at_war = no
+			is_free_or_tributary_trigger = yes
+		}
+
+		effect = {
+			change_ruler_stat = {
+				type = dip
+				amount = 1
+			}
+			change_ruler_stat = {
+				type = mil
+				amount = 1
+			}
+			custom_tooltip = " "
+			balkan_region = {
+				add_permanent_claim = ROOT
+			}
+			anatolia_region = {
+				add_permanent_claim = ROOT
+			}
+			crimea_area = { add_permanent_claim = ROOT }
+			custom_tooltip = " "
+			country_event_with_effect_insight = {
+				id = DD_SAN.9
+				effect = "
+					151 = {
+						add_province_modifier = {
+							name = SAN_Constantinople_modifier1
+							duration = -1
+						}
+					}
+					custom_tooltip = SAN_Coronation_effect_tooltip
+					custom_tooltip = DD_SAN_9_event_effect_tooltip
+					DD_change_primary_culture = {
+						culture = greek
+					}
+					custom_tooltip = DD_SAN_nation_tt
+				"
+			}
+			if = {
+				limit = {
+					has_ruler_modifier = SAN_on_start_ruler_modifier
+				}
+				custom_tooltip = SAN_dawn_is_breaking_enable_a_tooltip
+				add_country_modifier = {
+					name = SAN_Quick_Unification_Award_modifier
+					duration = 18250
+				}
+			}
+			else = {
+				custom_tooltip = SAN_dawn_is_breaking_disable_a_tooltip
+				tooltip = {
+					add_country_modifier = {
+						name = SAN_Quick_Unification_Award_modifier
+						duration = 18250
+					}
+				}
+			}
+		}
+	}
+
+	SAN_glory_returns = { #新曙光
+		icon = KRO_Eastern_Empire
+		position = 6
+		required_missions = {
+			SAN_conquer_Epirus
+			SAN_dawn_is_breaking
+			SAN_dev_Athens
+			SAN_conquer_Thessaloniki
+			SAN_Hadrianopolis
+		}
+		provinces_to_highlight = {
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+			culture = greek
+		}
+
+		trigger = {
+			total_development = 400
+			stability = 3
+			custom_trigger_tooltip = {
+				tooltip = Owned_all_greek_province_trigger_tooltip
+				owns_all_provinces = {
+					culture = greek
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = SAN_glory_returns_gt
+			set_country_flag = SAN_greek_province_level1_flag
+			tooltip = {
+				add_province_modifier = {
+					name = SAN_greek_province_modifier_level1
+					duration = -1
+				}
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						culture_group = root
+					}
+					add_province_modifier = {
+						name = SAN_greek_province_modifier_level1
+						duration = -1
+					}
+				}
+			}
+			change_ruler_stat = {
+				type = adm
+				amount = 1
+			}
+			change_ruler_stat = {
+				type = dip
+				amount = 1
+			}
+			change_ruler_stat = {
+				type = mil
+				amount = 1
+			}
+			custom_tooltip = " "
+			country_event_with_effect_insight = {
+				id = DD_SAN.10
+				effect = "
+					add_country_modifier = {
+						name = BYZ_centralize_all_wealth
+						duration = -1
+					}
+					151 = {
+						add_province_modifier = {
+							name = SAN_Constantinople_modifier2
+							duration = -1
+						}
+					}
+					custom_tooltip = DD_ERO_enable_bureaucracy_reform_effect
+					tooltip = {
+						add_government_reform = DD_ERO_bureaucracy_reform
+					}
+				"
+			}
+			custom_tooltip = " "
+			if = {
+				limit = {
+					has_ruler_modifier = SAN_on_start_ruler_modifier
+				}
+				custom_tooltip = SAN_glory_returns_enable_a_tooltip
+				add_country_modifier = {
+					name = SAN_Quick_renaissance_Award_modifier
+					duration = 18250
+				}
+			}
+			else = {
+				custom_tooltip = SAN_glory_returns_disable_a_tooltip
+				tooltip = {
+					add_country_modifier = {
+						name = SAN_Quick_renaissance_Award_modifier
+						duration = 18250
+					}
+				}
+			}
+
+		}
+	}
+}
+SAN_conquer_mission_branch_ex3 = {
+	slot = 3
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+		tag = ERO
+	}
+
+	SAN_moesia = { #默西亚
+		icon = per_establish_western_defenses
+		position = 7
+		required_missions = { SAN_Evros_river }
+		provinces_to_highlight = {
+			OR = {
+				area = bulgaria_area
+				area = silistria_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			bulgaria_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			silistria_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			add_adm_power = 50
+			bulgaria_area = {
+				add_local_autonomy = -25
+			}
+			silistria_area = {
+				add_local_autonomy = -25
+			}
+			custom_tooltip = " "
+			wallachia_area = { add_permanent_claim = ROOT }
+			moldavia_area = { add_permanent_claim = ROOT }
+		}
+	}
+	SAN_Dacia = { #达契亚
+		icon = mission_potosi_silver
+		position = 8
+		required_missions = { SAN_moesia }
+		provinces_to_highlight = {
+			OR = {
+				area = wallachia_area
+				area = moldavia_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 8
+				OR = {
+					area = wallachia_area
+					area = moldavia_area
+				}
+			}
+		}
+
+		effect = {
+			add_yearly_manpower = 1
+			custom_tooltip = " "
+			custom_tooltip = ERO_Dacia_Border_Forces_enable_effect_tooltip
+			set_country_flag = enable_ERO_Dacia_Border_Forces_flag
+		}
+	}
+
+	SAN_Illyricum = { #伊利里亚
+		icon = mission_balkan_conquest
+		position = 9
+		required_missions = {
+			SAN_DaImatia
+		}
+		provinces_to_highlight = {
+			OR = {
+				region = balkan_region
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			balkan_region = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			add_splendor = 200
+			add_country_modifier = {
+				name = ERO_Face_the_Holy_Roman_Empire
+				duration = 7300
+			}
+			carpathia_region = { add_permanent_claim = ROOT }
+			south_german_region = { add_permanent_claim = ROOT }
+		}
+	}
+
+	SAN_Noricum = { #诺里库姆
+		icon = pontifical_universities
+		position = 10
+		required_missions = { SAN_Illyricum }
+		provinces_to_highlight = {
+			OR = {
+				area = austria_proper_area
+				area = inner_austria_area
+				area = east_bavaria_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			austria_proper_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			inner_austria_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			east_bavaria_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			set_country_flag = enable_ERO_rome_crowned_personality_flag
+			custom_tooltip = enable_ERO_rome_crowned_personality_tooltip
+			create_general_with_pips = { tradition = 50 add_shock = 1 }
+			north_german_region = { add_permanent_claim = ROOT }
+		}
+	}
+
+	SAN_Rhine = { #莱茵河
+		icon = mission_develop_the_scandes
+		position = 12
+		required_missions = { SAN_Noricum }
+		provinces_to_highlight = {
+			OR = {
+				region = south_german_region
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 40
+				region = south_german_region
+			}
+		}
+
+		effect = {
+			add_yearly_manpower = 1
+			custom_tooltip = " "
+			poland_region = { add_permanent_claim = ROOT }
+			low_countries_region = { add_permanent_claim = ROOT }
+		}
+	}
+
+	SAN_Labe = {  #易北河
+		icon = mission_secure_khandesh
+		position = 13
+		required_missions = { SAN_Rhine }
+		provinces_to_highlight = {
+			OR = {
+				region = north_german_region
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 40
+				region = north_german_region
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = ERO_Germanicus
+				duration = -1
+			}
+		}
+	}
+
+	SAN_Germania = { #日耳曼尼亚
+		icon = the_imperial_border
+		position = 14
+		required_missions = { SAN_Labe }
+		provinces_to_highlight = {
+			OR = {
+				region = north_german_region
+				region = south_german_region
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				OR = {
+					region = north_german_region
+					region = south_german_region
+				}
+				value = 100
+			}
+			2972 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = ERO_The_Legions_Avenged
+				duration = -1
+			}
+		}
+	}
+
+	SAN_jerusalem = { #耶路撒冷
+		icon = jerusalem
+		position = 15
+		required_missions = { SAN_orientis }
+		provinces_to_highlight = {
+			province_id = 379
+		}
+
+		trigger = {
+			379 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			country_event_with_effect_insight = {
+				id = DD_ERO_recover_events.15
+				effect = "
+					379 = {
+						add_province_modifier = {
+							name = SAN_jerusalem_modifier
+							duration = -1
+						}
+					}
+				"
+			}
+
+		}
+	}
+
+	SAN_Arab_heart = { #折断弯刀 阿拉伯
+		icon = mission_into_arabia
+		position = 16
+		required_missions = { SAN_jerusalem }
+		provinces_to_highlight = {
+			OR = {
+				province_id = 385
+				province_id = 384
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			385 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			384 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+
+			if = {
+				limit = {
+					has_government_mechanic = ERO_revanchism_power_mechanic
+				}
+				remove_country_modifier = SAN_revenge_Plunder_of_Zealots
+				#惩戒阿拉伯
+				country_event_with_effect_insight = {
+					id = DD_SAN.25
+					effect = "
+						add_country_modifier = {
+							name = ERO_Sorrow_of_Islam
+							duration = -1
+						}
+						add_power_projection = {
+							type = SAN_permanent_power_projection_Arab
+							amount = 15
+						}
+						custom_tooltip = chi_permanent_pp
+						385 = {
+							add_devastation = 50
+							destroy_great_project = {
+								type = kaaba
+							}
+							add_province_modifier = {
+								name = LSK_modifier_84a
+								duration = 18250
+							}
+						}
+						384 = {
+							add_province_modifier = {
+								name = LSK_modifier_84a
+								duration = 18250
+							}
+						}
+						custom_tooltip = DD_AFR_30a_tt
+					"
+				}
+			}
+			else = {
+				add_adm_power = 100
+				add_dip_power = 100
+				add_mil_power = 100
+			}
+		}
+	}
+
+	SAN_egypt = {  #埃古普托斯 埃及
+		icon = control_the_means_of_transaction
+		position = 17
+		required_missions = { SAN_palaestina }
+		provinces_to_highlight = {
+			OR = {
+				area = bahari_area
+				area = delta_area
+				area = cyrenaica_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			bahari_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			delta_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			cyrenaica_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			country_event_with_effect_insight = {
+				id = DD_ERO_recover_events.16
+				effect = "
+					358 = {
+						add_province_modifier = {
+							name = SAN_Alexander_modifier
+							duration = -1
+						}
+					}
+				"
+			}
+			add_country_modifier = {
+				name = ERO_Crown_of_Egypt
+				duration = -1
+			}
+			tripolitania_area = { add_permanent_claim = ROOT }
+			fezzan_area = { add_permanent_claim = ROOT }
+			horn_of_africa_region = { add_permanent_claim = ROOT }
+		}
+	}
+
+	SAN_egypt2 = {  #埃古普托斯 埃及
+		icon = mam_city_thousand_minarets
+		position = 18
+		required_missions = { SAN_egypt }
+		provinces_to_highlight = {
+			OR = {
+				province_id = 2316 #al gharbia
+				province_id = 362 #rashid
+				province_id = 363 #dumyat
+				province_id = 4316 #sharqiya
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { has_production_building_trigger = yes }
+				NOT = { development = 20 }
+				NOT = { has_manufactory_trigger = yes }
+			}
+		}
+
+		trigger = {
+			2316 = {
+				owned_by = ROOT
+				has_production_building_trigger = yes
+				development = 20
+				has_manpower_building_trigger = yes
+			}
+			362 = {
+				owned_by = ROOT
+				has_production_building_trigger = yes
+				development = 20
+				has_manpower_building_trigger = yes
+			}
+			363 = {
+				owned_by = ROOT
+				has_production_building_trigger = yes
+				development = 20
+				has_manpower_building_trigger = yes
+			}
+			4316 = {
+				owned_by = ROOT
+				has_production_building_trigger = yes
+				development = 20
+				has_manpower_building_trigger = yes
+			}
+		}
+
+		effect = {
+
+			358 = {
+				add_trade_modifier = {
+					who = ROOT
+					duration = -1
+					power = 100
+					key = BYZ_annona_shipments
+				}
+			}
+
+			custom_tooltip = " "
+
+			capital_scope = {
+				add_permanent_province_modifier = {
+					name = BYZ_grain_shipments
+					duration = -1
+				}
+			}
+
+			custom_tooltip = BYZ_distribute_10_10_0_dev_in_anatolia_and_balkans
+			hidden_effect = {
+				for = {
+					amount = 10
+					effect = "
+						random_owned_province = {
+							limit = {
+								OR = {
+									region = balkan_region
+									region = anatolia_region
+								}
+							}
+							add_base_tax = 1
+						}
+					"
+				}
+				for = {
+					amount = 10
+					effect = "
+						random_owned_province = {
+							limit = {
+								OR = {
+									region = balkan_region
+									region = anatolia_region
+								}
+							}
+							add_base_production = 1
+						}
+					"
+				}
+			}
+		}
+	}
+	SAN_the_only_country = { #至尊之国
+		icon = mission_trade_with_cathay
+		position = 19
+		required_missions = {
+			SAN_western_Emperor
+			SAN_Africa
+			SAN_persia
+			SAN_king_of_kings
+		}
+		provinces_to_highlight = {  }
+
+		trigger = {
+			crown_land_share = 40
+			num_of_owned_provinces_with = {
+				religion = ROOT
+				value = 250
+			}
+			is_at_war = no
+			NOT = { war_exhaustion = 1 }
+			NOT = { num_of_loans = 1 }
+		}
+
+		effect = {
+			add_prestige_or_monarch_power = {
+				amount = 100
+			}
+			custom_tooltip = " "
+			country_event_with_effect_insight = {
+				id = DD_SAN.95
+				effect = "
+					custom_tooltip = SAN_the_only_country_effect
+				"
+			}
+
+		}
+	}
+
+	SAN_Eternal_Empire = { #永昼之国
+		icon = KRO_victory_garland
+		position = 25
+		required_missions = {
+			SAN_religion_vectory
+			SAN_the_only_country
+			SAN_prosperous_country
+			SAN_Nation_of_Triumph
+			SAN_peaceful_country
+		}
+		provinces_to_highlight = {  }
+
+		trigger = {
+			total_development = 2000
+			if = {
+				limit = { has_dlc = "Mandate of Heaven" }
+				OR = {
+					in_golden_age = yes
+					has_had_golden_age = yes
+				}
+			}
+			num_of_states = 40
+			if = {
+				limit = {
+					NOT = {
+						has_government_attribute = blocked_call_diet
+					}
+					OR = {
+						has_estate = estate_nobles
+						has_estate = estate_burghers
+						has_estate = estate_church
+					}
+				}
+				crown_land_share = 50
+				if = {
+					limit = {
+						has_estate = estate_nobles
+					}
+					num_of_estate_agendas_completed = {
+						estate = estate_nobles
+						value = 5
+					}
+				}
+				else = {
+					NOT = { has_estate = estate_nobles }
+				}
+				if = {
+					limit = { has_estate = estate_burghers }
+					num_of_estate_agendas_completed = {
+						estate = estate_burghers
+						value = 5
+					}
+				}
+				else = {
+					NOT = { has_estate = estate_burghers }
+				}
+				if = {
+					limit = { has_estate = estate_church }
+					num_of_estate_agendas_completed = {
+						estate = estate_church
+						value = 5
+					}
+				}
+				else = {
+					NOT = { has_estate = estate_church }
+				}
+			}
+			else = {
+				OR = {
+					crown_land_share = 70
+					absolutism = 50
+				}
+			}
+
+			num_of_owned_provinces_with = {
+				is_prosperous = yes
+				value = 100
+			}
+			if = {
+				limit = { has_dlc = "Emperor" }
+				is_hegemon = yes
+			}
+			is_great_power = yes
+			army_size = 250
+		}
+
+		effect = {
+			if = {
+				limit = { has_dlc = "Mandate of Heaven" }
+				if = {
+					limit = {
+						NOT = {
+							OR = {
+								in_golden_age = yes
+								has_had_golden_age = yes
+							}
+						}
+					}
+					custom_tooltip = SAN_Eternal_Empire_effect_tooltip
+				}
+				if = {
+					limit = { has_had_golden_age = yes }
+					reset_golden_age = yes
+				}
+				else_if = {
+					limit = { in_golden_age = yes }
+					extend_golden_age = 600
+				}
+				custom_tooltip = " "
+			}
+			country_event_with_effect_insight = {
+				id = DD_SAN.100
+				effect = "
+					custom_tooltip = SAN_Eternal_Empire_effect
+				"
+			}
+		}
+	}
+}
+SAN_conquer_mission_branch4 = {
+	slot = 4
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+		OR = {
+			tag = SAN
+			tag = ERO
+		}
+	}
+
+	SAN_Realm_of_the_Rising_Light = { #旭升之境
+		icon = mission_conquer_kannauj
+		position = 2
+		required_missions = {
+			SAN_Storm_in_Silence
+		}
+		provinces_to_highlight = {
+			culture_group = byzantine
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			OR = {
+				total_development = 120
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					value = 12
+					culture_group = byzantine
+				}
+				# num_of_provinces_in_states = 4
+			}
+		}
+		effect = {
+			add_adm_power = 150
+			add_dip_power = 150
+			add_mil_power = 150
+			add_prestige_or_monarch_power = { amount = 25 }
+			custom_tooltip = SAN_Realm_of_the_Rising_Light_effect
+			set_country_flag = Greek_SAN_Realm_of_the_Rising_Light_flag # 强化复国热诚
+		}
+	}
+
+	SAN_Parade_of_Return = {  #重归圣所
+		icon = mission_subdue_rajputana
+		position = 3
+		required_missions = {
+			SAN_Realm_of_the_Rising_Light
+			SAN_Constantinople_2
+		}
+		provinces_to_highlight = {
+			province_id = 151
+		}
+
+		trigger = {
+			is_at_war = no
+			OR = {
+				owns_core_province = 151
+				custom_trigger_tooltip = {
+					tooltip = SAN_Parade_of_Return_trigger_tooltip
+					CST = {
+						owns = 151
+						is_subject_of = ROOT
+						has_opinion = {
+							who = ROOT
+							value = 190
+						}
+						NOT = {
+							total_development = ROOT
+							army_size = ROOT
+						}
+					}
+				}
+
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					exists = CST
+					overlord_of = CST
+				}
+				inherit = CST
+				custom_tooltip = " "
+			}
+			country_event_with_effect_insight = {
+				id = DD_SAN.6
+				effect = "
+					add_prestige_or_monarch_power = { amount = 25 }
+					151 = {
+						move_capital_effect = yes
+						add_base_tax = 2
+						add_base_production = 2
+						add_base_manpower = 2
+						add_devastation = -10
+					}
+
+				"
+			}
+
+		}
+	}
+
+	SAN_conquer_Macedonia = { #马其顿尼亚
+		icon = mission_weather_the_troubles
+		position = 4
+		required_missions = { SAN_conquer_thrace }
+		provinces_to_highlight = {
+			OR = {
+				area = macedonia_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			macedonia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			macedonia_area = {
+				add_province_modifier = {
+					name = SAN_Macedonia_modifier
+					duration = 9125
+				}
+			}
+		}
+	}
+
+	SAN_conquer_Thessaloniki = { #塞萨洛尼基
+		icon = mission_dominate_genoa
+		position = 5
+		required_missions = { SAN_conquer_Macedonia }
+		provinces_to_highlight = {
+			province_id = 148
+		}
+		trigger = {
+			148 = {
+				country_or_non_sovereign_subject_holds = ROOT
+				development = 25
+				num_of_buildings_in_province = 3
+			}
+		}
+
+		effect = {
+			country_event_with_effect_insight = {
+				id = DD_ERO_recover_events.11
+				effect = "
+					148 = {
+						add_or_upgrade_trade_building = yes
+						add_prosperity = 50
+						add_province_modifier = {
+							name = SAN_Thessaloniki_modifier
+							duration = -1
+						}
+					}
+				"
+			}
+		}
+	}
+
+	SAN_Evros_river = { #埃夫罗斯
+		icon = mission_shipyards_of_gujarat
+		position = 6
+		required_missions = { SAN_Hadrianopolis }
+		provinces_to_highlight = {
+			OR = {
+				area = bulgaria_area
+				area = silistria_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 5
+				OR = {
+					area = bulgaria_area
+					area = silistria_area
+				}
+
+			}
+			2750 = {
+				country_or_non_sovereign_subject_holds = ROOT
+				development = 18
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = ERO_Marching_towards_Danube
+				duration = 7300
+			}
+			2750 = {
+				add_permanent_province_modifier = {
+					name = SAN_Philipopolis_modifier
+					duration = -1
+				}
+			}
+		}
+	}
+}
+SAN_conquer_mission_branch_ex4 = {
+	slot = 4
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+		tag = ERO
+	}
+	SAN_Bulgaria = { #保加利亚
+		icon = mission_crusade_for_varna
+		position = 7
+		required_missions = { SAN_Evros_river }
+		provinces_to_highlight = {
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+			culture = bulgarian
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = Owned_all_bulgarian_province_trigger_tooltip
+				NOT = {
+					any_province = {
+						culture = bulgarian
+						NOT = { country_or_non_sovereign_subject_holds = ROOT }
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_power_projection = {
+				type = SAN_power_projection_Bulgaria
+				amount = 15
+			}
+			custom_tooltip = " "
+
+			if = {
+				limit = {
+					has_government_mechanic = ERO_revanchism_power_mechanic
+				}
+				remove_country_modifier = SAN_revenge_Shadow_of_Backstabber
+				if = {
+					limit = {
+						NOT = {
+							has_consort_flag = SAN_consort_case_3_flag
+							has_country_flag = ERO_Accept_bulgarian_flag
+						}
+					}
+					country_event_with_effect_insight = { #惩戒保加利亚的奖励
+						id = DD_SAN.20
+						effect = "
+							custom_tooltip = ERO_punish_Bulgaria_effect
+							custom_tooltip = SAN_Bulgaria_gt
+							tooltip = {
+								add_nationalism = -20
+								add_province_modifier = {
+									name = ERO_Forced_evictions_BUL
+									duration = -1
+								}
+							}
+							custom_tooltip = SAN_convery_extra_effect
+						"
+					}
+				}
+				else_if = {
+					limit = {
+						OR = {
+							has_consort_flag = SAN_consort_case_3_flag
+							has_country_flag = ERO_Accept_bulgarian_flag
+						}
+					}
+					country_event_with_effect_insight = { #惩戒保加利亚的奖励
+						id = DD_SAN.27
+						effect = "
+							custom_tooltip = ERO_bulgarian_integrate_tooltip
+							add_country_modifier = {
+								name = ERO_bulgarian_mod
+								duration = -1
+							}
+						"
+					}
+				}
+			}
+			else = {
+				add_adm_power = 100
+				add_dip_power = 100
+				add_mil_power = 100
+			}
+
+		}
+	}
+	SAN_Nicaea = { # 尼西亚
+		icon = mission_cromandel_coast
+		position = 8
+		required_missions = { SAN_over_Hellespont }
+		provinces_to_highlight = {
+			province_id = 317
+		}
+
+		trigger = {
+			317 = {
+				country_or_non_sovereign_subject_holds = ROOT
+				development = 20
+				OR = {
+					has_manpower_building_trigger = yes
+					num_of_buildings_in_province = 3
+				}
+			}
+		}
+
+		effect = {
+			country_event_with_effect_insight = {
+				id = DD_ERO_recover_events.5
+				effect = "
+					317 = {
+						add_permanent_province_modifier = {
+							name = SAN_Nicaea_modifier
+							duration = -1
+						}
+					}
+				"
+			}
+		}
+	}
+
+	SAN_Smyrna = { #士麦那
+		icon = mission_early_game_buildings
+		position = 9
+		required_missions = { SAN_Nicomedia }
+		provinces_to_highlight = {
+			province_id = 318
+		}
+		trigger = {
+			318 = {
+				country_or_non_sovereign_subject_holds = ROOT
+				development = 20
+				has_shipyard_building_trigger = yes
+				has_dock_building_trigger = yes
+			}
+		}
+		effect = {
+			country_event_with_effect_insight = {
+				id = DD_ERO_recover_events.7
+				effect = "
+					318 = {
+						add_permanent_province_modifier = {
+							name = SAN_Smyrna_modifier
+							duration = -1
+						}
+					}
+				"
+			}
+		}
+	}
+	SAN_Pannonia = { #潘诺尼亚 匈牙利
+		icon = mission_italian_condottiere
+		position = 10
+		required_missions = { SAN_Illyricum }
+		provinces_to_highlight = {
+			OR = {
+				area = alfold_area
+				area = southern_transylvania_area
+				area = transylvania_area
+				area = slovakia_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 12
+				OR = {
+					area = alfold_area
+					area = southern_transylvania_area
+					area = transylvania_area
+					area = slovakia_area
+				}
+			}
+		}
+
+		effect = {
+			change_ruler_stat = {
+				type = mil
+				amount = 1
+			}
+			custom_tooltip = " "
+			add_army_tradition_or_mil_power = { amount = 15 }
+			custom_tooltip = " "
+			set_country_flag = enable_ERO_Magyar_mercenaries_flag
+			custom_tooltip = ERO_Magyar_mercenaries_enable_effect_tooltip
+		}
+	}
+
+	SAN_Boiohaemum = { #波西米亚
+		icon = mission_fire_of_london
+		position = 11
+		required_missions = { SAN_Noricum }
+		provinces_to_highlight = {
+			OR = {
+				area = bohemia_area
+				area = moravia_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			bohemia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			moravia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			define_advisor = {
+				type = commandant
+				skill = 2
+				culture = ROOT
+				religion = ROOT
+				cost_multiplier = 0.5
+			}
+			custom_tooltip = " "
+			add_army_tradition_or_mil_power = { amount = 15 }
+			custom_tooltip = " "
+			set_country_flag = enable_ERO_Bohemian_Army_flag
+			custom_tooltip = ERO_Bohemian_Army_enable_effect_tooltip
+		}
+	}
+
+
+
+	SAN_Caucasus = {  #高加索
+		icon = mission_rajputana_frontier
+		position = 12
+		required_missions = { SAN_heihai }
+		provinces_to_highlight = {
+			OR = {
+				region = caucasia_region
+				culture = georgian
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				region = caucasia_region
+				value = 20
+			}
+			custom_trigger_tooltip = { #georgian_new
+				tooltip = Owned_all_georgian_province_trigger_tooltip
+				NOT = {
+					any_province = {
+						culture = georgian
+						NOT = { country_or_non_sovereign_subject_holds = ROOT }
+					}
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = ERO_Caucasian_warrior_enable_effect_tooltip
+			set_country_flag = enable_ERO_Caucasian_warrior_flag
+			country_event_with_effect_insight = {
+				id = DD_SAN.29
+				effect = "
+					custom_tooltip = ERO_georgian_integrate_tooltip
+					add_manpower = 2
+				"
+			}
+		}
+	}
+
+	SAN_Cilicia = { #奇里乞亚
+		icon = fortress_of_belgrade
+		position = 13
+		required_missions = { SAN_asian }
+		provinces_to_highlight = {
+			OR = {
+				area = cukurova_area
+			}
+			OR = {
+				NOT = { country_or_non_sovereign_subject_holds = ROOT }
+				NOT = {
+					num_of_times_improved_by_owner = 1
+				}
+			}
+		}
+
+		trigger = {
+			cukurova_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+				num_of_times_improved_by_owner = 1
+			}
+		}
+
+		effect = {
+			327 = {
+				add_permanent_province_modifier = {
+					name = SAN_Cilicia_modifier
+					duration = -1
+				}
+			}
+		}
+	}
+
+	SAN_orientis = { #叙利亚
+		icon = byz_avenge_1071
+		position = 14
+		required_missions = { SAN_Cilicia }
+		provinces_to_highlight = {
+			OR = {
+				area = aleppo_area
+				area = al_jazira_area
+				area = syria_area
+				area = syrian_desert_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				OR = {
+					area = aleppo_area
+					area = al_jazira_area
+					area = syria_area
+					area = syrian_desert_area
+				}
+				value = 12
+			}
+			2313 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			create_general_with_pips = { tradition = 50 add_manuever = 1 }
+			custom_tooltip = " "
+			country_event_with_effect_insight = {
+				id = DD_ERO_recover_events.14
+				effect = "
+					2313 = {
+						add_local_autonomy = -25
+						add_devastation = -5
+						add_province_modifier = {
+							name = SAN_Antioch_modifier
+							duration = -1
+						}
+					}
+				"
+			}
+			egypt_region = { add_permanent_claim = ROOT }
+			arabia_region = { add_permanent_claim = ROOT }
+		}
+	}
+
+	SAN_palaestina = { #帕勒斯坦
+		icon = mission_sw_paquime
+		position = 16
+		required_missions = { SAN_orientis }
+		provinces_to_highlight = {
+			OR = {
+				area = palestine_area
+				area = trans_jordan_area
+				area = tabuk_area
+				province_id = 365
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			palestine_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			trans_jordan_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			tabuk_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			365 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			define_advisor = {
+				type = army_organiser
+				skill = 2
+				culture = ROOT
+				religion = ROOT
+				cost_multiplier = 0.5
+			}
+			custom_tooltip = " "
+			add_country_modifier_for_age = {
+				name = ERO_Targeting_the_Arabs
+				age = age_of_reformation
+				else = "
+					add_mil_power = 100
+					add_dip_power = 100
+
+				"
+			}
+		}
+	}
+
+	SAN_Mesopotamia = { #美索不达米亚
+		icon = mission_metropolis_of_the_deccan
+		position = 17
+		required_missions = { SAN_palaestina }
+		provinces_to_highlight = {
+			OR = {
+				area = iraq_arabi_area
+				area = basra_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			iraq_arabi_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			basra_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = ERO_Rule_Mesopotamia
+				duration = -1
+			}
+			408 = {
+				add_permanent_province_modifier = {
+					name = KRO_Pillar_of_Dionysos
+					duration = -1
+				}
+			}
+			persia_region = { add_permanent_claim = ROOT }
+			khorasan_region = { add_permanent_claim = ROOT }
+		}
+	}
+
+	SAN_persia = { #波斯
+		icon = mission_into_persia_2
+		position = 18
+		required_missions = { SAN_Mesopotamia }
+		provinces_to_highlight = {
+			OR = {
+				region = khorasan_region
+				region = persia_region
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			OR = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					value = 35
+					OR = {
+						region = khorasan_region
+						region = persia_region
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = SAN_persia_trigger_tooltip
+					AND = {
+						NOT = {
+							any_country = {
+								OR = {
+									capital_scope = {  region = persia_region }
+									capital_scope = {  region = khorasan_region }
+								}
+								num_of_cities = 10
+							}
+						}
+						NOT = {
+							any_country = {
+								OR = {
+									capital_scope = {  region = persia_region }
+									capital_scope = {  region = khorasan_region }
+								}
+								total_development = 100
+							}
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					has_government_mechanic = ERO_revanchism_power_mechanic
+				}
+				remove_country_modifier = SAN_revenge_Eternal_Rival
+				country_event_with_effect_insight = { #惩戒波斯
+					id = DD_SAN.26
+					effect = "
+						add_power_projection = {
+							type = SAN_power_projection_Persia
+							amount = 25
+						}
+						add_country_modifier = {
+							name = ERO_Crush_Persia
+							duration = -1
+						}
+					"
+				}
+			}
+			else = {
+				add_adm_power = 100
+				add_dip_power = 100
+				add_mil_power = 100
+			}
+
+
+		}
+	}
+
+	SAN_warehouse = { #贸易之枢
+		icon = saxon_manufacturing
+		position = 20
+		provinces_to_highlight = {
+
+		}
+
+		trigger = {
+			monthly_income = 60
+			NOT = { inflation = 0.2 }
+			NOT = { num_of_loans = 1 }
+			home_trade_node = {
+				is_strongest_trade_power = ROOT
+				trade_node_value = 30
+			}
+		}
+
+		effect = {
+			add_years_of_trade_income = {
+				years = 2
+				custom_tooltip = BYZ_add_2_years_of_trade_income
+			}
+			custom_tooltip = " "
+			define_advisor = {
+				type = trader
+				skill = 2
+				culture = ROOT
+				religion = ROOT
+				cost_multiplier = 0.5
+			}
+			custom_tooltip = " "
+			custom_tooltip = BYZ_buff_burgher_loans
+			set_country_flag = feo_merchant_loyalty_per_trader_level #商人提供忠诚度效果
+
+		}
+	}
+
+	SAN_restore_navy = { #恢复舰队
+		icon = expand_the_arsenal
+		position = 21
+		provinces_to_highlight = {  }
+
+		trigger = {
+			navy_size = 40
+		}
+
+		effect = {
+			create_admiral = { tradition = 50 }
+			add_navy_tradition = 20
+			add_country_modifier = {
+				name = ERO_Restore_the_navy
+				duration = 7300
+			}
+		}
+	}
+
+	SAN_greek_fire = { #海洋之火
+		icon = byz_greek_fire
+		position = 22
+		required_missions = { SAN_restore_navy }
+		provinces_to_highlight = {  }
+
+		trigger = {
+			if = {
+				limit = {
+					has_dlc = "Rule Britannia"
+				}
+				OR = {
+					navy_tradition = 60
+					innovativeness = 40
+				}
+			}
+			else = {
+				navy_tradition = 60
+			}
+			OR = {
+				has_dip_advisor_3 = yes
+				naval_reformer = 1
+			}
+			num_of_galley = 30
+			navy_size = 60
+		}
+		effect = {
+			add_country_modifier = {
+				name = ERO_liquid_fire
+				duration = -1
+			}
+
+			complex_dynamic_effect = {
+				first_custom_tooltip = BYZ_if_we_have_the_largest_navy_in_the_world
+				first_limit = "
+					NOT = {
+						any_country = {
+							navy_size = ROOT
+						}
+					}
+				"
+				first_effect = "
+					add_country_modifier = {
+						name = BYZ_dominance_of_the_dromon
+						duration = 7300
+					}
+				"
+			}
+		}
+	}
+
+	SAN_Our_Sea = {  #我们的海
+		icon = defeat_the_english
+		position = 23
+		required_missions = { SAN_greek_fire }
+		provinces_to_highlight = {
+			OR = {
+				region = egypt_region
+				region = italy_region
+				region = france_region
+				region = iberia_region
+				region = maghreb_region
+				region = anatolia_region
+				region = balkan_region
+			}
+			has_port = yes
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				custom_trigger_tooltip = {
+					tooltip = ERO_Naval_mission_column1_10_trigger_tooltip
+					OR = {
+						region = egypt_region
+						region = italy_region
+						region = france_region
+						region = iberia_region
+						region = maghreb_region
+						region = anatolia_region
+						region = balkan_region
+					}
+					has_port = yes
+				}
+				value = 100
+			}
+		}
+		effect = {
+			add_splendor = 100
+			add_country_modifier = {
+				name = ERO_Mare_Nostrum
+				duration = -1
+			}
+		}
+	}
+
+	SAN_peaceful_country = { #安宁
+		icon = develop_provence
+		position = 24
+		provinces_to_highlight = {  }
+
+		trigger = {
+			mission_completed = SAN_glory_returns
+			development_in_provinces = {
+				value = 1000
+				culture_group = ROOT
+			}
+			if = {
+				limit = {
+					has_dlc = "Mandate of Heaven"
+				}
+				custom_trigger_tooltip = {
+					tooltip = SAN_peaceful_country_prosperity_for_all_tt
+					num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+						is_prosperous = yes
+						value = 20
+					}
+				}
+			}
+			else = {
+				all_owned_province = {
+					NOT = { devastation = 1 }
+				}
+			}
+		}
+
+		effect = {
+			country_event_with_effect_insight = {
+				id = DD_SAN.96
+				effect = "
+					custom_tooltip = SAN_peaceful_country_gt
+					tooltip = {
+						add_province_modifier = {
+							name = SAN_greek_province_modifier_level2
+							duration = -1
+						}
+					}
+				"
+			}
+
+		}
+	}
+}
+SAN_conquer_mission_branch5 = {
+	slot = 5
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+		OR = {
+			tag = SAN
+			tag = ERO
+		}
+	}
+
+	SAN_Storm_in_Silence = { #风起于寂
+		icon = mission_ottoman_harem
+		position = 1
+		provinces_to_highlight = {  }
+
+		trigger = {
+			OR = {
+				army_size_percentage = 0.9
+				army_size = 15
+			}
+			OR = {
+				has_mil_advisor = yes
+				national_focus = mil
+			}
+		}
+
+		effect = {
+			thrace_area = { add_permanent_claim = ROOT }
+			bulgaria_area = { add_permanent_claim = ROOT }
+			silistria_area = { add_permanent_claim = ROOT }
+			if = {
+				limit = {
+					has_mil_advisor = yes
+				}
+				custom_tooltip = SAN_Storm_in_Silence_enable_a_tooltip
+				add_country_modifier = {
+					name = SAN_Storm_in_Silence_buff
+					duration = 7300
+				}
+			}
+			else = {
+				custom_tooltip = SAN_Storm_in_Silence_disable_a_tooltip
+				tooltip = {
+					add_country_modifier = {
+						name = SAN_Storm_in_Silence_buff
+						duration = 7300
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					national_focus = mil
+				}
+				custom_tooltip = SAN_Storm_in_Silence_enable_b_tooltip
+				create_general = { tradition = 75 add_shock = 1 }
+			}
+			else = {
+				custom_tooltip = SAN_Storm_in_Silence_disable_b_tooltip
+				tooltip = {
+					create_general = { tradition = 75 add_shock = 1 }
+				}
+			}
+		}
+	}
+
+	SAN_conquer_thrace = {  #色雷斯
+		icon = polish_subjects
+		position = 3
+		required_missions = {
+			SAN_Storm_in_Silence
+	 	}
+		provinces_to_highlight = {
+			OR = {
+				area = thrace_area
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			thrace_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			country_event_with_effect_insight = {
+				id = DD_ERO_recover_events.1
+				effect = "
+					add_manpower = 8
+					thrace_area = {
+						add_local_autonomy = -25
+						add_devastation = -5
+						add_province_modifier = {
+							name = SAN_thrace_modifier
+							duration = 9125
+						}
+					}
+				"
+			}
+			hudavendigar_area = { add_permanent_claim = ROOT }
+			aydin_area = { add_permanent_claim = ROOT }
+			germiyan_area = { add_permanent_claim = ROOT }
+		}
+	}
+
+	SAN_Hadrianopolis = {  # 阿德里安堡
+		icon = spa_new_capital
+		position = 5
+		required_missions = { SAN_conquer_thrace }
+		provinces_to_highlight = { province_id = 149 }
+		trigger = {
+			149 = {
+				country_or_non_sovereign_subject_holds = ROOT
+				base_manpower = 10
+				development = 20
+				has_fort_building_trigger = yes
+			}
+		}
+
+		effect = {
+			country_event_with_effect_insight = {
+				id = DD_ERO_recover_events.10
+				effect = "
+					149 = {
+						add_province_modifier = {
+							name = SAN_Hadrianopolis_modifier
+							duration = -1
+						}
+					}
+				"
+			}
+		}
+
+
+	}
+}
+SAN_conquer_mission_branch_ex5 = {
+	slot = 5
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+		tag = ERO
+	}
+
+	SAN_over_Hellespont = {  #越过赫勒斯滂  海峡
+		icon = end_genoese_competition
+		position = 7
+		required_missions = { SAN_Hadrianopolis }
+		provinces_to_highlight = {
+			OR = {
+				area = hudavendigar_area
+				area = aydin_area
+				area = germiyan_area
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 8
+				OR = {
+					area = hudavendigar_area
+					area = aydin_area
+					area = germiyan_area
+				}
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = SAN_over_Hellespont_modifier
+				duration = 7300
+			}
+			set_country_flag = ERO_unlocked_bosphorus_toll
+			custom_tooltip = ERO_unlock_bosphorus_toll_decision
+			#启用 通行税 决议
+
+		}
+	}
+	SAN_Nicomedia = { #立足尼科米底亚
+		icon = mission_conquer_50_development
+		position = 8
+		required_missions = { SAN_over_Hellespont }
+		provinces_to_highlight = {
+			province_id = 316
+		}
+
+		trigger = {
+			owns_core_province = 316
+			316 = {
+				base_manpower = 7
+				has_fort_building_trigger = yes
+			}
+		}
+
+		effect = {
+			country_event_with_effect_insight = {
+				id = DD_ERO_recover_events.12
+				effect = "
+					316 = {
+						add_local_autonomy = -25
+						add_devastation = -5
+						add_permanent_province_modifier = {
+							name = SAN_Nicomedia_modifier
+							duration = -1
+						}
+					}
+				"
+			}
+		}
+	}
+
+	SAN_Anatolia = { #安纳托利亚
+		icon = mission_bedouins
+		position = 10
+		required_missions = { SAN_Nicomedia }
+		provinces_to_highlight = {
+			OR = {
+				region = anatolia_region
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 15
+				region = anatolia_region
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = ERO_Conquest_of_Asia_Minor
+				duration = 7300
+			}
+			set_country_flag = ERO_conversions
+			custom_tooltip = ERO_provinces_will_convert_to_greek_in_asia_minor
+		}
+	}
+
+	SAN_heihai = { #小亚细亚征伐
+		icon = spa_tercios_system
+		position = 11
+		required_missions = { SAN_Anatolia }
+		provinces_to_highlight = {
+			OR = {
+				region = anatolia_region
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 35
+				region = anatolia_region
+			}
+		}
+
+		effect = {
+
+			set_country_flag = ERO_culture_conversion_faster_flag
+			custom_tooltip = ERO_culture_conversion_faster_tooltip
+			caucasia_region = { add_permanent_claim = ROOT }
+			mashriq_region = { add_permanent_claim = ROOT }
+		}
+	}
+
+	SAN_asian = { #小亚细亚 蛮族
+		icon = mission_lit_harness_steppes
+		position = 12
+		required_missions = { SAN_heihai }
+		provinces_to_highlight = {
+			OR = {
+				region = anatolia_region
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 45
+				region = anatolia_region
+			}
+		}
+
+		effect = {
+			change_ruler_stat = {
+				type = mil
+				amount = 1
+			}
+			custom_tooltip = " "
+			if = {
+				limit = {
+					has_government_mechanic = ERO_revanchism_power_mechanic
+				}
+				remove_country_modifier = SAN_revenge_Border_Wolves
+				country_event_with_effect_insight = { #惩戒突厥
+					id = DD_SAN.24
+					effect = "
+						custom_tooltip = SAN_anatolia_gt
+						tooltip = {
+							add_nationalism = -20
+							add_province_modifier = {
+								name = ERO_Forced_evictions_TUR
+								duration = -1
+							}
+						}
+						custom_tooltip = SAN_convery_extra_effect
+					"
+				}
+			}
+			else = {
+				add_adm_power = 100
+				add_dip_power = 100
+				add_mil_power = 100
+			}
+		}
+	}
+
+	SAN_Pontic = { #特拉比松 本都
+		icon = mission_look_west
+		position = 13
+		required_missions = { SAN_asian }
+		provinces_to_highlight = {
+			OR = {
+				AND = {
+					area = erzurum_area
+					OR = {
+						NOT = { country_or_non_sovereign_subject_holds = ROOT }
+						NOT = {
+							num_of_times_improved_by_owner = 1
+						}
+					}
+				}
+				province_id = 330
+			}
+		}
+
+		trigger = {
+			erzurum_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+				num_of_times_improved_by_owner = 1
+			}
+			330 = {
+				num_of_times_improved_by_owner = 4
+				OR = {
+					has_trade_building_trigger = yes
+					num_of_buildings_in_province = 3
+				}
+			}
+		}
+
+		effect = {
+			add_yearly_sailors = 1
+			custom_tooltip = " "
+			country_event_with_effect_insight = {
+				id = DD_ERO_recover_events.13
+				effect = "
+					330 = {
+						add_local_autonomy = -25
+						add_devastation = -5
+						add_permanent_province_modifier = {
+							name = SAN_trebizond_modifier
+							duration = -1
+						}
+					}
+
+				"
+			}
+		}
+	}
+
+
+	SAN_Kherson = { # 通往草原# 赫尔松
+		icon = mission_expand_great_wall
+		position = 14
+		required_missions = { }
+		provinces_to_highlight = {
+			OR = {
+				province_id = 2410
+				province_id = 285
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		trigger = {
+			2410 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			285 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			2410 = {
+				add_permanent_province_modifier = {
+					name = SAN_Kherson_modifier
+					duration = -1
+				}
+			}
+			285 = {
+				add_permanent_province_modifier = {
+					name = SAN_Kherson_modifier
+					duration = -1
+				}
+			}
+			crimea_region = { add_permanent_claim = ROOT }
+		}
+	}
+
+	SAN_Crimean = { #克里米亚
+		icon = mission_cossack_cavalry
+		position = 15
+		required_missions = { SAN_Kherson }
+		provinces_to_highlight = {
+			OR = {
+				region = crimea_region
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 12
+				OR = {
+					region = crimea_region
+				}
+			}
+			crimea_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			russia_region = { add_permanent_claim = ROOT }
+			ruthenia_region = { add_permanent_claim = ROOT }
+			custom_tooltip = " "
+			custom_tooltip = ERO_cb_spread_the_true_faith_rus_effect
+			set_country_flag = ERO_cb_spread_the_true_faith_rus_effect_flag
+			hidden_effect = {
+				#并没有用
+				# every_country = { #获得 改信cb
+				# 	limit = {
+				# 		capital_scope = {
+				# 			OR = {
+				# 				region = russia_region
+				# 				region = ruthenia_region
+				# 			}
+				# 		}
+				# 	}
+				# 	reverse_add_casus_belli = {
+				# 		target = ROOT
+				# 		type = cb_ERO_forced_Autocephaly
+				# 		months = 180
+				# 	}
+				# }
+			}
+			add_country_modifier = {
+				name = SAN_Crimean_modifier
+				duration = 9125
+			}
+
+		}
+	}
+
+	SAN_Moscow = { #罗斯归正
+		icon = mission_conquer_moscow
+		position = 16
+		required_missions = { SAN_Crimean }
+		provinces_to_highlight = {
+			OR = {
+				region = russia_region
+				region = ruthenia_region
+			}
+			OR = {
+				NOT = { country_or_subject_holds = ROOT }
+				NOT = { religion = ROOT }
+			}
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				OR = {
+					region = russia_region
+					region = ruthenia_region
+				}
+				value = 40
+			}
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				OR = {
+					region = russia_region
+					region = ruthenia_region
+				}
+				religion = root
+				value = 15
+			}
+		}
+
+		effect = {
+			country_event_with_effect_insight = {
+				id = DD_SAN.15
+				effect = "
+					add_country_modifier = {
+						name = ERO_uniform_Orthodox_Church
+						duration = -1
+					}
+					custom_tooltip = United_Orthodox_effect
+				"
+			}
+		}
+	}
+
+	SAN_rus = { #恢复权威
+		icon = mission_sovereign_principality
+		position = 17
+		required_missions = { SAN_Moscow }
+		provinces_to_highlight = {
+			OR = {
+				region = russia_region
+				region = ruthenia_region
+			}
+			NOT = { religion = ROOT }
+		}
+
+		trigger = {
+			OR = {
+				prestige = 85
+				patriarch_authority = 0.5
+			}
+			OR = {
+				calc_true_if = {
+					desc = SAN_rus_ttt
+					all_subject_country = {
+						is_subject_of_type = ERO_Autocephaly_vassal
+					}
+					amount = 10
+				}
+				num_of_provinces_owned_or_owned_by_subjects_with = {
+					OR = {
+						region = russia_region
+						region = ruthenia_region
+					}
+					religion = root
+					value = 40
+				}
+			}
+		}
+
+		effect = {
+			country_event_with_effect_insight = {
+				id = DD_SAN.16
+				effect = "
+					custom_tooltip = BYZ_every_orthodox_country_clerical_buff
+					custom_tooltip = \" \"
+					add_patriarch_authority = 0.25
+					custom_tooltip = \" \"
+					custom_tooltip = BYZ_countries_will_like_us_more
+					custom_tooltip = \" \"
+					custom_tooltip = BYZ_diplo_annexing_orthodox_countries
+				"
+			}
+			custom_tooltip = " "
+			ural_region = { add_permanent_claim = ROOT }
+			scandinavia_region = { add_permanent_claim = ROOT }
+			baltic_region = { add_permanent_claim = ROOT }
+		}
+	}
+
+	SAN_king_of_kings = { #东方的万王之王
+		icon = KRO_mission_belisarius
+		position = 18
+		required_missions = {
+			SAN_rus
+			SAN_egypt
+		}
+		provinces_to_highlight = {
+			OR = {
+				region = anatolia_region
+				region = balkan_region
+				region = caucasia_region
+				region = egypt_region
+				region = mashriq_region
+				region = russia_region
+				region = ruthenia_region
+				region = crimea_region
+			}
+			NOT = { country_or_subject_holds = ROOT }
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				OR = {
+					region = anatolia_region
+					region = balkan_region
+					region = caucasia_region
+					region = egypt_region
+					region = mashriq_region
+					region = russia_region
+					region = ruthenia_region
+				}
+				value = 250
+			}
+		}
+
+		effect = {
+			country_event_with_effect_insight = {
+				id = DD_SAN.18
+				effect = "
+					custom_tooltip = ERO_king_of_kings_effect
+				"
+			}
+
+		}
+	}
+
+	SAN_towards_the_East = { #迈向东方
+		icon = prosperity_for_all
+		position = 19
+		required_missions = {
+			SAN_king_of_kings
+			SAN_persia
+		}
+		provinces_to_highlight = {
+			OR = {
+				superregion = china_superregion
+				superregion = east_indies_superregion
+				superregion = india_superregion
+				superregion = tartary_superregion
+				superregion = far_east_superregion
+				superregion = persia_superregion
+				superregion = near_east_superregion
+			}
+			is_capital = yes
+			owner = {
+				NOT = {
+					tag = ROOT
+				}
+			}
+			OR = {
+				owner = { total_development = ROOT }
+				owner = { army_size = ROOT }
+			}
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = SAN_towards_the_East_trigger_tooltip
+				NOT = {
+					any_country = {
+						OR = {
+							capital_scope = {  superregion = china_superregion }
+							capital_scope = {  superregion = east_indies_superregion }
+							capital_scope = {  superregion = india_superregion }
+							capital_scope = {  superregion = tartary_superregion }
+							capital_scope = {  superregion = far_east_superregion }
+							capital_scope = {  superregion = persia_superregion }
+							capital_scope = {  superregion = near_east_superregion }
+						}
+						army_size = ROOT
+						total_development = ROOT
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = ERO_Orient_Aspiration
+				duration = -1
+			}
+		}
+	}
+	SAN_Prosperous_handicraft = { #手工业
+		icon = purely_for_commerce
+		position = 20
+		provinces_to_highlight = {
+			OR = {
+				AND = {
+					base_production = 7
+					has_production_building_trigger = no
+				}
+				AND = {
+					NOT = {
+						base_production = 7
+					}
+					has_production_building_trigger = yes
+				}
+			}
+			country_or_non_sovereign_subject_holds = ROOT
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 10
+				has_production_building_trigger = yes
+				base_production = 7
+			}
+		}
+		effect = {
+			define_advisor = {
+				type = natural_scientist
+				skill = 2
+				culture = ROOT
+				religion = ROOT
+				cost_multiplier = 0.5
+			}
+			custom_tooltip = " "
+			add_country_modifier = {
+				name = BYZ_supporting_the_guilds
+				duration = 9125
+			}
+		}
+	}
+
+	SAN_return_to_gold = { #新币
+		icon = dominant_economy
+		position = 21
+		required_missions = {
+			SAN_warehouse
+			SAN_Prosperous_handicraft
+		}
+		provinces_to_highlight = {
+			OR = {
+				trade_goods = copper
+				trade_goods = gold
+				trade_goods = iron
+			}
+		}
+		trigger = {
+			OR = {
+				development_in_provinces = {
+					value = 90
+					OR = {
+						trade_goods = copper
+						trade_goods = gold
+						trade_goods = iron
+					}
+				}
+				gold_income = 10
+			}
+			share_of_starting_income = 5
+		}
+
+
+		effect = {
+			add_stability_or_adm_power = yes
+			change_government_reform_progress = 50
+			custom_tooltip = " "
+			define_advisor = {
+				type = master_of_mint
+				skill = 3
+				culture = ROOT
+				religion = ROOT
+				cost_multiplier = 0.33
+			}
+
+			custom_tooltip = " "
+
+			add_country_modifier = {
+				name = BYZ_coin_of_pure_gold
+				duration = 10950
+			}
+		}
+	}
+
+	SAN_exquisite_craft = {
+		icon = bohemian_crystal
+		position = 23
+		required_missions = { SAN_return_to_gold }
+		provinces_to_highlight = {
+			owned_by = ROOT
+			NOT = { has_production_building_trigger = yes }
+			NOT = { trade_goods = gold }
+		}
+		trigger = {
+			num_of_owned_provinces_with = {
+				has_production_building_trigger = yes
+				value = 20
+			}
+			if = {
+				limit = {
+					production_income_percentage = 0.01 #to prevent crashes
+				}
+				custom_trigger_tooltip = {
+					tooltip = ERO_at_least_20_production_income
+					variable_arithmetic_trigger = {
+						export_to_variable = {
+							which = current_production_income
+							value = monthly_income
+						}
+						export_to_variable = {
+							which = production_income_share
+							value = trigger_value:production_income_percentage
+						}
+						multiply_variable = { which = current_production_income which = production_income_share }
+						check_variable = { which = current_production_income value = 20 }
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_estate = estate_burghers
+				}
+				OR = {
+					num_of_estate_agendas_completed = {
+						estate = estate_burghers
+						value = 3
+					}
+					num_of_estate_privileges = {
+						estate = estate_burghers
+						value = 4
+					}
+					crown_land_share = 50
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = FEO_TRADER_GRANTS_MERCHANTS_LOYALTY_PER_LEVEL
+			set_country_flag = BYZ_buff_burgher_loans_flag # 贷款奖励
+			custom_tooltip = " "
+			add_mercantilism = 3
+			custom_tooltip = " "
+			hidden_effect = {
+				unlock_government_reform = { government_reform = ERO_laesio_enormis_reform }
+			}
+			if = {
+				limit = {
+					reform_level = 8
+				}
+				add_government_reform = ERO_laesio_enormis_reform
+			}
+			else = {
+				custom_tooltip = ERO_laesio_enormis_reform_tooltip_effect
+				tooltip = {
+					add_government_reform = ERO_laesio_enormis_reform
+				}
+			}
+		}
+	}
+
+	SAN_prosperous_country = {  #兴盛之国
+		icon = mission_rb_scottish_the_darien_scheme
+		position = 24
+		required_missions = {
+			SAN_Our_Sea
+			SAN_exquisite_craft
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 151
+				province_id = 285
+				province_id = 328
+				province_id = 317
+				province_id = 318
+				province_id = 146
+				province_id = 148
+				province_id = 327
+				province_id = 4174
+				province_id = 358
+				province_id = 378
+			}
+		}
+
+		trigger = {
+			151 = {
+				is_strongest_trade_power = ROOT
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			285 = {
+				country_or_non_sovereign_subject_holds = ROOT
+				is_strongest_trade_power = ROOT
+			}
+			327 = {
+				country_or_non_sovereign_subject_holds = ROOT
+				is_strongest_trade_power = ROOT
+			}
+			358 = {
+				country_or_non_sovereign_subject_holds = ROOT
+				is_strongest_trade_power = ROOT
+			}
+			328 = { country_or_non_sovereign_subject_holds = ROOT }
+			317 = { country_or_non_sovereign_subject_holds = ROOT }
+			318 = { country_or_non_sovereign_subject_holds = ROOT }
+			146 = { country_or_non_sovereign_subject_holds = ROOT }
+			148 = { country_or_non_sovereign_subject_holds = ROOT }
+			4174 = { country_or_non_sovereign_subject_holds = ROOT }
+			378	 = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		effect = {
+			change_ruler_stat = {
+				type = dip
+				amount = 1
+			}
+			custom_tooltip = " "
+			country_event_with_effect_insight = {
+				id = DD_SAN.97
+				effect = "
+					custom_tooltip = ERO_all_highlighted_province_gt
+					tooltip = {
+						add_permanent_province_modifier = {
+							name = SAN_modifier10
+							duration = -1
+						}
+					}
+				"
+			}
+		}
+	}
+}

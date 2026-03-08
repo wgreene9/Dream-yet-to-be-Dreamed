@@ -1,0 +1,53 @@
+ERO_holy_order1 = {    #Dikasterion 设立地方行政署
+    icon = GFX_holy_order_PNcoin
+    trigger = {
+        has_government_mechanic = ERO_bureaucratization_mechanic
+    }
+    color = { 141 153 119 }
+    cost = 100
+    cost_type = adm_power
+    per_province_effect = {
+        add_base_tax = 1
+        custom_tooltip = ERO_holy_order1_effect
+    }
+    per_province_abandon_effect = {
+        add_base_tax = -1
+    }
+    modifier = {
+        local_centralize_state_cost = -0.25
+        local_tax_modifier = 0.2
+		local_governing_cost = -0.1
+        # monthly_ERO_bureaucratization = 0.1
+    }
+    ai_priority = {
+        factor = 2
+    }
+    localization = Eastern_Roman_system
+}
+
+ERO_holy_order2 = {   #Stratiotikon 恢复军籍登记署
+    icon = GFX_holy_order_XPcoin
+    trigger = {
+        has_government_mechanic = ERO_revanchism_power_mechanic
+    }
+    color = { 135 113 186 }
+    cost = 50
+    cost_type = mil_power
+    per_province_effect = {
+        add_base_manpower = 1
+    }
+    per_province_abandon_effect = {
+        add_base_manpower = -1
+    }
+    modifier = {
+        local_tax_modifier = -0.15
+		local_manpower_modifier = 0.25
+        local_amount_of_banners = 0.50
+        local_amount_of_hussars = 0.15
+    }
+    ai_priority = {
+        factor = 2
+    }
+    localization = Eastern_Roman_system
+}
+

@@ -1,4 +1,30 @@
 country_decisions = {
+	DD_german_nervous_time_up = {
+		potential = {
+			has_global_flag = DD_HRE_enable_german_nervous_flag
+			has_country_flag = DD_german_nervous_time_up
+			hre_size = 1
+			DD_germaen_war_or_northfed_exist = yes
+		}
+		color = { 75  130  135 }
+		major = yes
+		allow = {
+			hidden_trigger = {
+				has_global_flag = DD_HRE_enable_german_nervous_flag
+			}
+			custom_trigger_tooltip = {
+				tooltip = NYDD_BRA_north_fed_ttt1
+				tag = event_target:north_fed_leader
+			}
+			is_at_war = no
+		}
+		effect = {
+			DD_change_german_nervous = {
+				amount = 100
+			}
+			clr_country_flag = DD_german_nervous_time_up
+		}
+	}
 	DD_GER_build_fort = {
 		potential = {
 			tag = GR1

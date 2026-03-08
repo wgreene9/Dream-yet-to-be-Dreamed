@@ -1,0 +1,32 @@
+#1
+NYDD_ENG_union_reform = {
+	icon = "rioting_burning"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_ENG_union_reform
+	}
+	modifiers = {
+		land_forcelimit_modifier = -0.25
+		capped_by_forcelimit = yes
+		trade_efficiency = 0.1
+		trade_steering = 0.1
+		merchants = 1
+	}
+	republican_name = no
+	has_term_election = yes
+	duration = 4
+	custom_attributes = {
+		cannot_become_dictatorship = yes
+		locked_government_type = yes
+		enables_plutocratic_idea_group = yes
+	}
+	conditional = {
+		allow = { }
+		can_use_trade_post = yes
+	}
+	can_form_trade_league = yes
+	ai = {
+		factor = 0.5 #generic
+	}
+}

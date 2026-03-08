@@ -1,12 +1,871 @@
-SAN_on_start_modifier = { #破碎帝国
-	global_autonomy = 0.05
-    improve_relation_modifier = -0.25
-    stability_cost_modifier = 0.5
+KRO_Ecumenical_council_holder_mod = { #普世牧首保护者
+    missionaries = 1
 }
 
+ERO_enermy_ERO_Feast_of_Wolve_Pack = {# 群狼之宴 （敌国加成）
+    warscore_from_battles_modifier = 0.5
+    war_exhaustion_cost = -0.5
+    land_morale = 0.25
+    discipline = 0.05
+}
+SAN_on_start_modifier = { #破碎帝国
+	global_autonomy = 0.06
+    improve_relation_modifier = -0.3
+    stability_cost_modifier = 0.6
+}
+SAN_Eye_of_Storm_mod = { #风暴之眼
+    reinforce_speed = 0.2
+    reinforce_cost_modifier = -0.25
+}
+SAN_on_start_modifier_half = { #破碎帝国(减半)
+	global_autonomy = 0.03
+    improve_relation_modifier = -0.15
+    stability_cost_modifier = 0.3
+}
+
+ERO_Roman_hegemony_mod = { #反霸权成功后
+    ae_impact = -0.1
+    mercenary_cost = -0.15
+    #land_morale = 0.1
+}
+
+ERO_Roman_dream_shattered_mod = { #反霸权失败后
+	land_morale = -0.15
+    diplomatic_reputation = -3
+    stability_cost_modifier = 1
+}
+
+ERO_Military_reorganization_modifier = { #军事重组
+	drill_gain_modifier = 0.25
+	drill_decay_modifier = -0.25
+}
+
+ERO_liquid_fire = { #希腊火
+    galley_power = 0.15
+}
 SAN_on_start_ruler_modifier = { #破晓之星
     siege_ability = 0.15
     movement_speed = 0.1
-    reinforce_speed = 0.25
     core_creation = -0.15
+    monarch_lifespan = 0.25
+}
+LAT_Undergo_surprise_attack = { #遭遇奇袭
+    defensiveness = -0.15
+    shock_damage_received = 0.1
+}
+CST_not_fighting_alone = { #并肩作战
+    land_morale = 0.1
+}
+SAN_Take_advantage = { #趁势而起
+    monthly_DD_ERO_restoring_enthusiasm_power = 0.2
+    war_exhaustion = -0.1
+    morale_damage = 0.1
+}
+
+SSL_Epilogue_of_Glory = { #荣耀终途（色萨利） ***自刎归天 修正***
+    land_morale = 0.33
+    shock_damage = 0.15
+}
+SSL_curtain_fall_of_Glory = { #辉煌落幕（色萨利）
+    land_morale = 0.1
+    own_territory_dice_roll_bonus = 1
+}
+SSL_Absurd_martyrdom = { #荒诞的殉道（色萨利）
+    nobles_loyalty_modifier = -0.15
+    land_morale = -0.10
+    recover_army_morale_speed = -0.15
+}
+
+CST_enhenced_defence = { #援助君士坦丁堡
+    local_defensiveness = 0.25
+    local_hostile_attrition = 1
+}
+
+ERO_Pure_Legion = { #纯净军团（ 排外路线 初始修正）
+    has_banners = yes
+    land_forcelimit_modifier = -0.5
+}
+ERO_basic_Hellenion = { #赫勒尼昂卫队（ 特殊兵种 初始修正）
+    land_morale = 0.1
+	regiment_manpower_usage = 0.75
+	#reinforce_speed = 0.5
+    #land_maintenance_modifier = -0.1
+	#已经很强了
+    is_banner_modifier = yes
+}
+
+SAN_conquer_mission_on_start_buff_adm = { #整顿秩序
+	global_autonomy = -0.03
+    stability_cost_modifier = -0.35
+}
+SAN_conquer_mission_on_start_buff_dip = { #彰显财富
+    improve_relation_modifier = 0.25
+    mercenary_cost = -0.1
+}
+SAN_conquer_mission_on_start_buff_mil = { #募集青壮
+    infantry_cost = -0.1
+    manpower_recovery_speed = 0.1
+}
+SAN_Storm_in_Silence_buff = { #时机已到
+    warscore_from_battles_modifier = 0.25
+    infantry_power = 0.1
+}
+SAN_fertile_land_of_Thessaly = { #色萨利的沃土
+    local_development_cost = -0.15
+    trade_goods_size_modifier = 0.1
+    cavalry_cost = -0.10
+}
+
+SAN_native_land_of_Epirus = { #伊庇鲁斯的故土
+    local_development_cost_modifier = -0.1
+    local_production_efficiency = 0.15
+    local_manpower_modifier = 0.15
+}
+
+
+SAN_Arta_modifier = {    #阿塔尔
+    local_governing_cost = -0.2
+    trade_goods_size_modifier = 0.1
+    local_manpower_modifier = 0.15
+}
+
+SAN_thessalia_modifier = {    #色萨利
+    local_tax_modifier = 0.15
+    cav_to_inf_ratio = 0.1
+    cavalry_cost = -0.1
+}
+SAN_Corfu_modifier = {    #科孚
+    local_sailors_modifier = 0.15
+    ship_recruit_speed = -0.15
+	local_ship_cost = -0.1
+}
+
+SAN_Faint_Light_of_Moria = { #摩里亚的微光
+    idea_cost = -0.05
+    trade_efficiency = 0.1
+}
+SAN_Athens_modifier = {  #雅典
+    adm_tech_cost_modifier = -0.1
+    local_institution_spread = 0.25
+    institution_growth = 3
+    #tolerance_own = 1
+}
+
+SAN_thrace_modifier = { #振兴色雷斯
+    local_development_cost = -0.1
+    local_build_cost = -0.1
+    local_production_efficiency = 0.15
+}
+
+SAN_Dyrrhachium_modifier = { #都拉其翁
+    local_sailors_modifier = 0.15
+    local_manpower_modifier = 0.15
+    hostile_fleet_attrition = 1
+}
+
+SAN_Thessaloniki_modifier = { #塞萨洛尼基
+	local_development_cost_modifier = -0.05
+	local_governing_cost = -0.25
+    allowed_num_of_manufactories = 1
+    trade_value_modifier = 0.1
+}
+
+SAN_Macedonia_modifier = { #马其顿尼亚
+	local_development_cost = -0.1
+    local_tax_modifier = 0.15
+    supply_limit_modifier = 0.2
+}
+
+SAN_Hadrianopolis_modifier = {  #阿德里安堡
+    local_defensiveness = 0.25
+    local_fort_maintenance_modifier = -0.5
+    local_defender_dice_roll_bonus = 1
+	local_manpower_modifier = 0.25
+}
+
+SAN_Rising_Tide_modifier = { #光复热潮
+    land_maintenance_modifier = -0.1
+    land_attrition = -0.15
+    recover_army_morale_speed = 0.25
+    manpower_recovery_speed = 0.15
+}
+
+SAN_Quick_Unification_Award_modifier = { #破碎时代的神迹
+    monthly_splendor = 1
+    morale_damage_received = -0.05
+    missionaries = 1
+}
+
+SAN_Quick_renaissance_Award_modifier = { #光复时代的奠基
+    all_estate_loyalty_equilibrium = 0.05
+    all_estate_influence_modifier = -0.05
+	state_governing_cost = -0.1
+}
+
+
+SAN_Constantinople_modifier1 = {  #君士坦丁堡1
+    local_great_project_upgrade_cost = -0.25
+    local_build_cost = -0.15
+    local_tax_modifier = 0.15
+	local_governing_cost_increase = -50
+}
+
+SAN_Constantinople_modifier2 = {  #君士坦丁堡2
+    allowed_num_of_manufactories = 1
+    allowed_num_of_buildings = 1
+    local_manpower_modifier = 0.15
+	local_development_cost_modifier = -0.05
+}
+
+#爱琴海诸岛
+SAN_aegean_modifier = {
+    local_sailors_modifier = 0.25
+	local_ship_cost = -0.1
+    local_ship_repair = 0.15
+}
+
+#特拉比松 330
+SAN_trebizond_modifier = {
+    local_governing_cost = -0.25
+    trade_value_modifier = 0.15
+    province_trade_power_modifier = 0.15
+}
+
+#士麦那 318
+SAN_Smyrna_modifier = {
+    max_flagships = 1
+    local_sailors_modifier = 0.25
+	local_ship_cost = -0.15
+    hostile_fleet_attrition = 2
+}
+
+#尼西亚  317
+SAN_Nicaea_modifier = {
+    local_governing_cost = -0.25
+    local_development_cost = -0.1
+    local_manpower_modifier = 0.15
+}
+
+#尼科米底亚 316
+SAN_Nicomedia_modifier = {
+    local_governing_cost = -0.25
+    local_friendly_movement_speed = 0.33
+    local_manpower_modifier = 0.15
+    local_defender_dice_roll_bonus = 1
+}
+
+#腓力波利斯
+SAN_Philipopolis_modifier = {
+    supply_limit_modifier = 0.25
+    local_development_cost = -0.1
+    local_fort_maintenance_modifier = -0.15
+}
+
+#赫尔松
+SAN_Kherson_modifier = { #卫戍赫尔松
+	local_development_cost = -0.05
+	local_defensiveness = 0.15
+	local_hostile_attrition = 1
+}
+
+#巴里
+SAN_Bari_modifier = {
+	ship_recruit_speed = -0.25
+	local_ship_cost = -0.1
+    local_friendly_movement_speed = 0.25
+}
+
+#西西里
+SAN_Sicily_modifier = {
+    trade_goods_size_modifier = 0.1
+    trade_value_modifier = 0.1
+    local_state_maintenance_modifier = -0.25
+}
+
+#拉古萨
+SAN_Ragusa_modifier = {
+    trade_value_modifier = 0.15
+    local_production_efficiency = 0.15
+    local_sailors_modifier = 0.15
+}
+
+#罗马
+SAN_Rome_city_modifier = {
+    local_build_cost = -0.1
+    local_tax_modifier = 0.25
+    local_governing_cost = -0.25
+    local_development_cost_modifier = -0.05
+}
+
+#耶路撒冷
+SAN_jerusalem_modifier = {
+    local_tax_modifier = 0.2
+    local_governing_cost = -0.25
+    supply_limit_modifier = 0.25
+}
+
+#奇里乞亚之门
+SAN_Cilicia_modifier = {
+    supply_limit_modifier = 0.25
+    local_friendly_movement_speed = 0.25
+    local_fort_maintenance_modifier = -0.25
+}
+
+KRO_Pillar_of_Hercules = { #赫拉克勒斯之柱   （贝提卡）
+	province_trade_power_value = 25
+	trade_value_modifier = 0.15
+	sailors_recovery_speed = 0.1
+}
+KRO_Pillar_of_Dionysos = { #狄俄尼索斯之柱 （巴士拉）
+	province_trade_power_value = 25
+	trade_goods_size = 0.15
+	global_regiment_cost = -0.1
+}
+SAN_Antioch_modifier = {  #安条克
+    local_tax_modifier = 0.15
+    local_build_cost = -0.15
+	local_development_cost = -0.1
+}
+
+SAN_Alexander_modifier = {  #亚历山大
+    trade_goods_size_modifier = 0.25
+	local_development_cost = -0.1
+    local_governing_cost = -0.25
+}
+
+SAN_Ravenna_modifier = {  #拉文纳
+    statewide_governing_cost = -0.15
+    trade_value_modifier = 0.15
+    local_manpower_modifier = 0.15
+}
+
+SAN_Pearl_of_Aegean = { #克里特
+    local_sailors_modifier = 0.25
+	local_ship_cost = -0.15
+    local_ship_repair = 0.15
+}
+SAN_over_Hellespont_modifier = { #越过海峡
+    naval_morale = 0.1
+    land_morale = 0.1
+}
+
+SAN_Divine_Order = { #神圣旨意
+    stability_cost_to_declare_war = -1
+    manpower_in_true_faith_provinces= 0.1
+}
+
+#————————————————————————————————————————————————————“七大恨” bushi  傲慢、嫉妒、暴怒、懒惰、贪婪、暴食和色欲
+
+DD_SAN_11a_modifier = {
+	monthly_DD_ERO_Flame_of_Divine = 1
+}
+
+SAN_revenge_Corpse_Feater = { #卑琐者之欲 （威尼斯）@
+    global_foreign_trade_power = -0.2
+    global_own_trade_power = 0.1
+    #monthly_DD_ERO_Flame_of_Divine = 0.5
+}
+
+SAN_revenge_Pretender_Crown = {  #僭冠者之戾 （法兰克）@
+    global_heretic_missionary_strength = 0.02
+    tolerance_heretic = -2
+    #monthly_DD_ERO_Flame_of_Divine = 0.5
+}
+
+SAN_revenge_Northern_Usurper = {  #僭越者之傲 （神圣罗马）@
+    diplomatic_reputation = -1
+    diplomatic_annexation_cost = -0.1
+    #monthly_DD_ERO_Flame_of_Divine = 0.5
+}
+
+SAN_revenge_Border_Wolves = { #食腐者之噬（突厥）@
+    shock_damage = 0.10
+    shock_damage_received = 0.10
+    #monthly_DD_ERO_Flame_of_Divine = 0.5
+}
+
+SAN_revenge_Eternal_Rival = { #偏执者之灾（波斯）
+    siege_ability = 0.10
+    reinforce_speed = -0.15
+    #monthly_DD_ERO_Flame_of_Divine = 0.5
+}
+SAN_revenge_Plunder_of_Zealots = {  #狂热者之掠 （阿拉伯） @
+    global_heathen_missionary_strength = 0.02
+    tolerance_heathen = -2
+    #monthly_DD_ERO_Flame_of_Divine = 0.5
+}
+
+SAN_revenge_Shadow_of_Backstabber = {  #背刺者之影 （保加利亚）@
+    years_of_nationalism = 3
+    global_rebel_suppression_efficiency = 0.15
+    #monthly_DD_ERO_Flame_of_Divine = 0.5
+}
+
+SAN_Bosphorus_passage_modifier_a = {  #博斯普鲁斯通行税 君士坦丁堡
+    trade_value_modifier = 0.1
+    province_trade_power_value = 10
+	province_trade_power_modifier = 0.5
+}
+
+SAN_Bosphorus_passage_modifier_b = {  #博斯普鲁斯通行税 科贾埃利 316
+    local_sailors_modifier = 0.1
+	province_trade_power_value = 10
+	province_trade_power_modifier = 0.5
+}
+
+SAN_Golden_chains = { #黄金锁链
+    trade_efficiency = -0.2
+    development_cost = 0.1
+    land_maintenance_modifier = 0.10
+}
+
+EPV_modifier = { #威尼斯的支持
+    mercenary_cost = -0.5
+    mercenary_discipline = 0.10
+}
+#####精锐骑兵基础修正
+ERO_enable_Klibanophoroi = {#重组甲胄骑兵
+	can_recruit_hussars = yes
+    cav_to_inf_ratio = 0.10
+}
+
+ERO_Klibanophoroi = {#帝国甲胄骑兵
+	cavalry_power = 0.15
+	shock_damage = 0.25
+	shock_damage_received = -0.1
+	land_maintenance_modifier = 0.25
+	#抵消翼骑兵原本的修正
+	is_hussars_modifier = yes
+	reinforce_speed = -0.25
+	cavalry_shock = -0.25
+	morale_damage = -0.1
+}
+
+#————————————————————————————————————————————————————尚未实装
+SAN_modifier10 = {  #东地中海枢纽，仅针对都拉其翁、塞萨洛尼基、君士坦丁堡、士麦那、雅典、锡诺普、阿达纳、亚历山大、塔拉布卢斯、布尔萨
+	local_development_cost_modifier = -0.05
+    local_tax_modifier = 0.15
+    local_manpower_modifier = 0.15
+}
+
+#审判庭 省份修正 1 （非本文化组）
+
+SAN_revanchism_power_modifier1_level1 = {
+	local_culture_conversion_cost = -0.15
+    local_culture_conversion_time = -0.15
+}
+
+SAN_revanchism_power_modifier1_level2 = {
+	local_culture_conversion_cost = -0.33
+    local_culture_conversion_time = -0.33
+}
+
+#审判庭 省份修正 2 （本文化组）
+
+SAN_revanchism_power_modifier2_level1 = {
+	local_manpower_modifier = 0.1
+    local_tax_modifier = 0.1
+    trade_goods_size_modifier = 0.05
+}
+
+SAN_revanchism_power_modifier2_level2 = {
+	local_manpower_modifier = 0.2
+    local_tax_modifier = 0.2
+    local_development_cost = -0.05
+    trade_goods_size_modifier = 0.1
+}
+
+#审判庭 国家修正 3
+SAN_revanchism_power_modifier3_level1 = {
+    war_exhaustion_cost = -0.10
+    siege_ability = 0.05
+    reinforce_speed = 0.1
+}
+
+SAN_revanchism_power_modifier3_level2 = {
+    war_exhaustion_cost = -0.2
+    siege_ability = 0.1
+    reinforce_speed = 0.25
+}
+
+
+
+SAN_recent_owned_province_modi = {
+    local_manpower_modifier = 0.05
+}
+
+
+
+#阶层相关
+ estate_Paroikoi_ban_on_minority_enlistment_privilege_mod = {
+    local_manpower_modifier = -0.99
+    local_tax_modifier = 0.33
+    local_production_efficiency = 0.33
+}
+ estate_Paroikoi_lighter_Paroikoi_taxes_privilege_mod = {
+    local_tax_modifier = -0.15
+    local_development_cost = -0.05
+    min_local_autonomy = 25
+}
+ estate_Paroikoi_manpower_mod = {
+    local_manpower_modifier = 0.33
+    local_regiment_cost = -0.1
+}
+ estate_Paroikoi_mandatory_cultural_assimilation_mod = {
+    local_culture_conversion_cost = -0.15
+   	local_autonomy = -0.05
+    local_unrest = 5
+}
+ estate_Paroikoi_promote_product_mod = {
+    local_unrest = 5
+    trade_goods_size_modifier = 0.33
+}
+
+ERO_Mare_Nostrum = { #我们的海
+    navy_tradition = 1
+    ship_durability = 0.05
+    naval_morale = 0.1
+}
+
+#伊斯兰之殇（阿拉伯奖励）
+ERO_Sorrow_of_Islam = {
+    leader_land_shock = 1
+    max_general_shock = 1
+}
+#碾碎波斯（波斯奖励）
+ERO_Crush_Persia = {
+    max_general_maneuver = 1
+    leader_land_manuever = 1
+}
+
+#归一正教会
+ERO_uniform_Orthodox_Church = {
+    yearly_patriarch_authority = 0.002
+    missionary_maintenance_cost = -0.1
+}
+
+#埃及之冠
+ERO_Crown_of_Egypt = {
+    tolerance_own = 1
+    governing_capacity = 75
+}
+
+ERO_Rule_Mesopotamia = { #掌控美索不达米亚
+    mercantilism_cost = -0.075
+    trade_steering = 0.075
+}
+#万王之王之名
+ERO_king_of_kings = {
+    yearly_patriarch_authority = 0.004
+    missionary_maintenance_cost = -0.2
+    mercantilism_cost = -0.15
+    trade_steering = 0.15
+    tolerance_own = 2
+    governing_capacity = 150
+}
+
+#意大利之冠
+ERO_Crown_of_Italy = {
+    reduced_liberty_desire_on_same_continent = 5
+    governing_capacity = 75
+}
+#征服不列颠
+ERO_Conquer_Britain = {
+    range = 0.15
+    colonist_placement_chance = 0.05
+}
+#统御希斯帕尼亚
+ERO_Rule_Hispania = {
+    sailors_recovery_speed = 0.1
+    dip_advisor_cost = -0.1
+}
+
+#奥古斯都之尊
+ERO_Augustus_Majesty = {
+    range = 0.3
+    colonist_placement_chance = 0.1
+    reduced_liberty_desire_on_same_continent = 10
+    governing_capacity = 150
+    sailors_recovery_speed = 0.2
+    dip_advisor_cost = -0.2
+}
+
+#至尊之国
+ERO_Supreme_country = {
+    yearly_patriarch_authority = 0.004
+    missionary_maintenance_cost = -0.2
+    tolerance_own = 2
+    mercantilism_cost = -0.15
+    trade_steering = 0.15
+    range = 0.3
+    colonist_placement_chance = 0.1
+    governing_capacity = 300
+    reduced_liberty_desire_on_same_continent = 10
+    sailors_recovery_speed = 0.2
+    dip_advisor_cost = -0.2
+    all_power_cost = -0.05
+    prestige = 1
+}
+
+#永昼之国
+ERO_Eternal_Realm = {
+    yearly_patriarch_authority = 0.004
+    missionary_maintenance_cost = -0.2
+    tolerance_own = 2
+    governing_capacity = 150
+    reduced_liberty_desire_on_same_continent = 10
+    governing_capacity = 150
+    sailors_recovery_speed = 0.2
+    dip_advisor_cost = -0.2
+    all_power_cost = -0.05
+    max_absolutism = 50
+    max_absolutism_effect = 0.5
+}
+
+#东方的野望
+ERO_Orient_Aspiration = {
+    vassal_manpower_bonus = 0.15
+    vassal_sailors_bonus = 0.15
+    reduced_liberty_desire_on_other_continent = 10
+}
+#眺望新世界
+ERO_Looking_Westward = {
+    colonists = 1
+    global_colonial_growth = 30
+    global_tariffs = 0.2
+}
+
+
+#希腊文化奖励 level1
+
+SAN_greek_province_modifier_level1 = {
+	supply_limit_modifier = 0.1
+	local_development_cost = -0.05
+	local_manpower_modifier = 0.1
+	local_governing_cost = -0.1
+}
+
+#希腊文化奖励 level2
+
+SAN_greek_province_modifier_level2 = {
+	supply_limit_modifier = 0.2
+	local_development_cost = -0.1
+	local_manpower_modifier = 0.2
+	local_production_efficiency = 0.15
+	local_governing_cost = -0.25
+}
+
+ERO_dip_integrate_Autocephaly_modifier = { #整合牧首区
+    country_admin_power = -4
+}
+
+#diplomatic_upkeep = 3 宽容路线优先 附属国
+
+ERO_Restore_the_navy = { #重建舰队
+    global_ship_cost = -0.1
+    naval_attrition = -0.15
+}
+
+#日耳曼尼库斯Germanicus
+ERO_Germanicus = {
+	years_of_nationalism = -5
+	province_warscore_cost = -0.1
+}
+
+#Africanus阿非利加努斯 阿非利加征服者
+ERO_Africanus = {
+	prestige_from_land = 0.5
+	movement_speed = 0.1
+}
+
+#军团已复仇
+ERO_The_Legions_Avenged = {
+	global_regiment_recruit_speed = -0.15
+	reserves_organisation = 0.1
+}
+
+
+# 革新军械
+ERO_Modernize_armaments = {
+    leader_land_fire = 1
+    max_general_fire = 1
+}
+
+ERO_Modernize_armaments_update = { #理念奖励
+    leader_land_fire = 1
+    max_general_fire = 1
+    fire_damage = 0.1
+}
+
+# 神罚之剑
+ERO_Sword_of_Divine_Punishment = {
+    leader_land_fire = 1
+    max_general_fire = 1
+    province_warscore_cost = -0.1
+}
+
+ERO_Sword_of_Divine_Punishment_update = {  #理念奖励
+    leader_land_fire = 1
+    max_general_fire = 1
+    fire_damage = 0.1
+    province_warscore_cost = -0.1
+}
+
+# 赫勒利昂专属 level 1
+ERO_Hellenion_update1 = { #赫勒尼昂卫队（ 特殊兵种 初始修正）
+    land_morale = 0.05
+	discipline = 0.025
+    is_banner_modifier = yes
+}
+# 赫勒利昂专属 level 2
+ERO_Hellenion_update2 = { #赫勒尼昂卫队（ 特殊兵种 初始修正）
+    land_morale = 0.1
+	discipline = 0.05
+    is_banner_modifier = yes
+}
+# 赫勒利昂专属 level 3
+ERO_Hellenion_update3 = { #赫勒尼昂卫队（ 特殊兵种 初始修正）
+    land_morale = 0.2
+	discipline = 0.1
+    is_banner_modifier = yes
+}
+
+#时限奖励 country_admin_power = 1 global_manpower_modifier = 0.2
+
+#复仇天使（威尼斯奖励）
+ERO_Avenging_Angel = {
+	fire_damage_received = -0.1
+    accept_vassalization_reasons = 10
+}
+
+ERO_Conquest_of_Asia_Minor = {#小亚细亚征伐
+    infantry_shock = 0.1
+    shock_damage_received = -0.10
+}
+
+ERO_Triumph_of_Sardinia = {#撒丁尼亚的凯旋
+    country_diplomatic_power = 1
+    ship_trade_power_modifier = 0.15
+}
+
+ERO_Targeting_the_Arabs = {#剑指阿拉伯
+    no_cost_for_reinforcing = yes
+    cavalry_cost = -0.15
+}
+
+ERO_Face_the_Holy_Roman_Empire = {#直面神圣罗马
+    ae_impact = -0.15
+    unjustified_demands = -0.25
+}
+
+ERO_Gaulish_Wars_Chronicle = {#高卢战记
+    country_military_power = 1
+    army_tradition_decay = -0.01
+}
+
+
+#驱逐保加利亚
+ERO_Forced_evictions_BUL = {#强制驱逐（保加利亚）
+	local_culture_conversion_cost = -0.33
+	local_culture_conversion_time = -0.15
+	local_manpower_modifier = -0.33
+}
+#驱逐突厥
+ERO_Forced_evictions_TUR = {#强制驱逐（小亚细亚）
+	local_culture_conversion_cost = -0.5
+	local_culture_conversion_time = -0.25
+	local_tax_modifier = -0.33
+}
+
+
+ERO_Marching_towards_Danube = {#向多瑙河进军
+    manpower_recovery_speed = 0.15
+    movement_speed = 0.10
+}
+ERO_Alpine_Trek = {#阿尔卑斯征途
+    morale_damage_received = -0.1
+    movement_speed = 0.10
+}
+
+
+# 配偶相关
+
+SAN_Raiding_License = { #劫掠特许令
+    may_perform_slave_raid = yes
+    capture_ship_chance = 0.2
+}
+
+SAN_support_of_Monemvasia = { #莫奈姆瓦夏的资助
+    interest = -1
+    inflation_action_cost = -0.2
+}
+
+SAN_support_of_Pindus = { #品都斯的扶持
+    defensiveness = 0.15
+    global_manpower_modifier = 0.1
+}
+SAN_Thracian_militia = { #色雷斯民兵
+    infantry_power = 0.1
+    infantry_cost = -0.1
+}
+SAN_Sigma_Man = { #西格玛男人
+    monarch_lifespan = 0.15
+    all_power_cost = -0.025
+}
+
+SAN_consort_mod1 = {
+    global_ship_trade_power = 0.15
+    embargo_efficiency = 0.25
+}
+
+SAN_consort_mod2 = {
+    naval_morale = 0.15
+    privateer_efficiency = 0.25
+}
+
+SAN_consort_mod3 = {
+    production_efficiency = 0.2
+    land_forcelimit_modifier = 0.15
+}
+
+SAN_consort_mod4 = {
+    global_missionary_strength = 0.02
+    global_unrest = -2
+}
+
+SAN_Credit_default = {
+    trade_efficiency = -0.15
+    diplomatic_reputation = -2
+}
+
+SAN_network_of_Notaras = {
+    trade_efficiency = 0.1
+    spy_offence = 0.15
+}
+
+SAN_burning_warehouse = {
+    ship_durability = -0.05
+    naval_forcelimit_modifier = -0.15
+}
+SAN_Bloodthirsty_intimidation = { #血色威慑
+    may_perform_slave_raid = yes
+    global_sailors_modifier = 0.15
+}
+
+ERO_bulgarian_mod = {
+    mercenary_cost = -0.15
+    mercenary_discipline = 0.05
+}
+
+
+
+#NYDD
+SAN_Morea_modifier = {
+	trade_efficiency = 0.1
+}
+SAN_Aegean_modifier2 = {
+	capture_ship_chance = 0.25
+}
+SAN_Crimean_modifier = {
+	global_heretic_missionary_strength = 0.04
 }

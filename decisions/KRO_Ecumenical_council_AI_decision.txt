@@ -1,0 +1,132 @@
+country_decisions = {
+
+	KRO_Ecumenical_council_AI_dec1 = {  #
+		color = { 40 170 80 }
+		potential = {
+			OR = {
+				religion = greek_orthodox
+				religion = orthodox
+			}
+            ai = yes
+            has_global_flag = Restore_greek_Ecumenical_councill_flag
+		}
+		allow = {
+			OR = {
+				religion = greek_orthodox
+				religion = orthodox
+			}
+            patriarch_authority = 0.5
+            NOT = {
+                has_country_modifier = KRO_Heart_of_Sublime
+            }
+		}
+		effect = {
+            add_patriarch_authority = -0.25
+            add_country_modifier = {
+                name = KRO_Heart_of_Sublime
+                duration = 7300
+            }
+            DD_create_general_20 = yes
+		}
+		ai_will_do = {
+			factor = 2
+		}
+	}
+    KRO_Ecumenical_council_AI_dec2 = {  #
+        color = { 40 170 80 }
+        potential = {
+			OR = {
+				religion = greek_orthodox
+				religion = orthodox
+			}
+            ai = yes
+            has_global_flag = Restore_greek_Ecumenical_councill_flag
+        }
+        allow = {
+			OR = {
+				religion = greek_orthodox
+				religion = orthodox
+			}
+            patriarch_authority = 0.5
+            NOT = {
+                has_country_modifier = KRO_Honouring_the_Martyrs
+            }
+        }
+        effect = {
+            add_patriarch_authority = -0.25
+            add_country_modifier = {
+                name = KRO_Honouring_the_Martyrs
+                duration = 7300
+            }
+        }
+        ai_will_do = {
+            factor = 2
+        }
+    }
+    KRO_Ecumenical_council_AI_dec3 = {  #
+        color = { 40 170 80 }
+        potential = {
+			OR = {
+				religion = greek_orthodox
+				religion = orthodox
+			}
+            ai = yes
+            has_global_flag = Restore_greek_Ecumenical_councill_flag
+        }
+        allow = {
+			OR = {
+				religion = greek_orthodox
+				religion = orthodox
+			}
+            patriarch_authority = 0.5
+            NOT = {
+                has_country_modifier = KRO_liturgical_privilege
+            }
+        }
+        effect = {
+            add_patriarch_authority = -0.25
+            add_country_modifier = {
+                name = KRO_liturgical_privilege
+                duration = 7300
+            }
+        }
+        ai_will_do = {
+            factor = 1
+        }
+    }
+	#别浪费AI钱了
+    # KRO_Ecumenical_council_AI_dec4 = {  #
+    #     color = { 40 170 80 }
+    #     potential = {
+	# 		OR = {
+	# 			religion = greek_orthodox
+	# 			religion = orthodox
+	# 		}
+    #         ai = yes
+    #         has_global_flag = Restore_greek_Ecumenical_councill_flag
+    #     }
+    #     allow = {
+	# 		OR = {
+	# 			religion = greek_orthodox
+	# 			religion = orthodox
+	# 		}
+	# 		treasury = 1000
+	# 		NOT = {
+	# 			patriarch_authority = 0.5
+	# 		}
+    #         NOT = {
+    #             has_country_modifier = KRO_Grand_Ceremony
+    #         }
+    #     }
+    #     effect = {
+    #         add_treasury = -500
+    #         add_country_modifier = {
+    #             name = KRO_Grand_Ceremony
+    #             duration = 7300
+    #         }
+    #     }
+    #     ai_will_do = {
+    #         factor = 0
+    #     }
+    # }
+}

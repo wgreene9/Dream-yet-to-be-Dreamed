@@ -1,0 +1,64 @@
+#罗马王冠
+ERO_rome_crowned_personality = { 
+	allow = {
+		has_country_flag = enable_ERO_rome_crowned_personality_flag
+	}
+	ruler_allow = {
+		allow = {
+			ADM = 4
+			DIP = 4
+			MIL = 4
+		}
+		chance = {
+			modifier = {
+				factor = 0.75
+				DIP = 6
+			}
+			modifier = {
+				factor = 0.75
+				ADM = 6
+			}
+			modifier = {
+				factor = 0.75
+				MIL = 6
+			}
+		}
+	}
+
+	heir_allow = {
+		allow = {
+			heir_ADM = 4
+			heir_DIP = 4
+			heir_MIL = 4
+		}
+		chance = {
+			modifier = {
+				factor = 0.75
+				heir_dip = 6
+			}
+			modifier = {
+				factor = 0.75
+				heir_adm = 6
+			}
+			modifier = {
+				factor = 0.75
+				heir_mil = 6
+			}
+		}
+	}
+	core_creation = -0.1
+	ae_impact = -0.10
+	global_autonomy = -0.05
+
+	nation_designer_cost = 300
+	
+	easy_war_chance_multiplier = 3
+	war_chance_multiplier = 2.5
+	building_budget_multiplier = 0.2
+	gift_chance = -50
+	wants_land = yes
+	
+	chance = {	
+	}
+}
+

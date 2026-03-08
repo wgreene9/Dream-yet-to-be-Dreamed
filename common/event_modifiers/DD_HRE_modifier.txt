@@ -940,3 +940,122 @@ DD_BOH_multi_army_modifier = {
 	military_tactics = 0.1
 	discipline = -0.01
 }
+DD_SIL_modifier_start_modifier = {
+	relation_with_same_religion = -50
+	reverse_relation_with_same_religion = -50
+	relation_with_same_culture_group = 25
+}
+
+#尼德兰，荷兰，布拉邦特
+DD_NED_1a_modifier = {
+	global_tax_modifier = -0.1
+	global_unrest = 1
+}
+DD_NED_2a_modifier = {
+	nobles_influence_modifier = 0.1
+	global_manpower_modifier = 0.1
+}
+DD_NED_3a_modifier = {
+	local_unrest = 3
+	trade_goods_size_modifier = -0.5
+}
+DD_NED_5a_modifier2 = {
+	legitimacy = 1
+	prestige = 1
+}
+DD_NED_5a_modifier = {
+	prestige = -1
+}
+
+DD_NED_7a_modiifer = {
+	num_accepted_cultures = 1
+}
+
+DD_NED_reforming_modifier1 = {
+	global_tax_modifier = 0.05
+	reform_progress_growth = 0.05
+}
+DD_NED_reforming_modifier2 = {
+	global_tax_modifier = 0.1
+	reform_progress_growth = 0.1
+}
+DD_NED_reforming_modifier3 = {
+	global_tax_modifier = 0.15
+	reform_progress_growth = 0.15
+}
+DD_NED_reforming_modifier4 = {
+	global_tax_modifier = 0.2
+	reform_progress_growth = 0.2
+}
+DD_NED_reforming_modifier5 = {
+	global_tax_modifier = 0.25
+	reform_progress_growth = 0.25
+}
+
+NYDD_NED_army2_modifier = {
+	mercenary_cost = -0.25
+	cavalry_cost = -0.25
+}
+NYDD_NED_english_ally_modifier1 = {
+	siege_blockade_progress = 1
+	war_taxes_cost_modifier = -1
+}
+NYDD_NED_english_ally_modifier2 = {
+	global_tax_income = 12
+	diplomatic_reputation = 1
+}
+NYDD_NED_convince_modifier2 = {
+	diplomats = 1
+}
+NYDD_NED_convince_modifier = {
+	improve_relation_modifier = 0.20
+}
+if = {
+	limit = {
+		tag = HOL
+	}
+	country_event = {
+		id = DD_NED.6
+	}
+}
+else_if = {
+	limit = {
+		tag = BRB
+	}
+	#记得补
+	country_event = {
+		id = DD_NED.6
+	}
+}
+hidden_effect = {
+	if = {
+		limit = {
+			NOT = {
+				any_country = {
+					mission_completed = NYDD_NED_contact_bishop
+				}
+			}
+		}
+		every_country = {
+			limit = {
+				has_mission = NYDD_NED_contact_bishop
+			}
+			country_event = {
+				id = DD_NED.40
+			}
+		}
+	}
+}
+
+
+
+
+
+
+
+
+
+#施瓦本
+DD_SWA_2a_modifier = {
+	global_tax_income = 60
+}

@@ -27,6 +27,20 @@ declarewar = {
 	#	}
 	#}
 	condition = {
+		tooltip = DD_HRE_BAN_INTER_WAR
+		potential = {
+			has_global_flag = DD_emperor_landfriede_flag
+			is_emperor = no
+			is_part_of_hre = yes
+			FROM = {
+				is_part_of_hre = yes
+			}
+		}
+		allow = {
+			always = no
+		}
+	}
+	condition = {
 		tooltip = WEST_AFRCIA_CANT_WAR_ELY
 		potential = {
 			FROM = {
@@ -859,6 +873,20 @@ demand_unlawful_territory_action = {
 		potential = {
 			FROM = {
 				has_country_modifier = DD_LOM_38a_modifier
+			}
+		}
+		allow = {
+			always = no
+		}
+	}
+}
+#绝罚
+excommunicate_action = {
+	condition = {
+		tooltip = DD_LOM_37a_ttt
+		potential = {
+			FROM = {
+				has_country_flag = DD_LOM_37a
 			}
 		}
 		allow = {

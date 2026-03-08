@@ -1401,43 +1401,6 @@ DD_RUM_ideas = {
 # 		war_exhaustion = -0.15
 # 	}
 # }
-DD_SAN_ideas = {
-	start = {
-		discipline = 0.05
-		war_exhaustion = -0.1
-	}
-	bonus = {
-		administrative_efficiency = 0.05
-	}
-	free = yes
-	trigger = {
-		tag = SAN
-	}
-	SAN_ideas_1 = {#最后的罗马人
-		land_morale = 0.1
-		land_forcelimit_modifier = 0.1
-	}
-	SAN_ideas_2 = {#希腊的救世主
-		manpower_in_own_culture_provinces = 3
-	}
-	SAN_ideas_3 = {#未竟的帝国梦
-		core_creation = -0.25
-	}
-	SAN_ideas_4 = {#反叛的复国者
-		warscore_cost_vs_other_religion = -0.15
-	}
-	SAN_ideas_5 = {#难忘的旧恩怨
-		years_of_nationalism = -5
-	}
-	SAN_ideas_6 = {#决绝的大审判
-		global_missionary_strength = 0.02
-	}
-	SAN_ideas_7 = {#世界的光复者
-		monarch_admin_power = 1
-		monarch_military_power = 1
-	}
-}
-
 
 #北欧不列颠
 
@@ -1933,8 +1896,9 @@ DD_LOM_ideas = {
 	LOM_ideas_3 = {
 		republican_tradition = 0.5
 		legitimacy = 1
-		devotion = 1
-		horde_unity = 1
+		devotion = 0.5
+		horde_unity = 0.5
+		meritocracy = 0.5
 	}
 	#我乃道路、真理、生命。 Ego sum Via, Veritas et Vita.
 	#圣典与野心的联盟
@@ -1973,13 +1937,8 @@ DD_LOM_ideas2 = {
 		global_institution_spread = 1
 	}
 	LOM_ideas_2 = {
-		development_cost_modifier = -0.05
 	}
 	LOM_ideas_3 = {
-		republican_tradition = 0.5
-		legitimacy = 1
-		devotion = 1
-		horde_unity = 1
 	}
 	LOM_ideas2_4 = {
 		tolerance_own = 3
@@ -1989,7 +1948,6 @@ DD_LOM_ideas2 = {
 		discipline = 0.05
 	}
 	LOM_ideas_6 = {
-		administrative_efficiency = 0.05
 	}
 	LOM_ideas2_7 = {
 		monarch_lifespan = 0.5
@@ -2526,5 +2484,653 @@ DD_LAN_ITA_ideas = {
 	DD_LAN_ideas_7_2 = {
 		reduced_liberty_desire_on_same_continent = 50
 		DD_LAN_fake_republic_power_gain_modifier = 0.25
+	}
+}
+
+#博斯普鲁斯 投稿
+DD_BOP_ideas = {
+	start = {
+		naval_morale = 0.15
+		merchants = 1
+	}
+	bonus = {
+		discipline = 0.05
+	}
+	trigger = {
+		tag = BOP
+	}
+	free = yes		#will be added at load.
+
+	DD_BOP_ideas_1 = {
+		global_prov_trade_power_modifier = 0.15
+	}
+	DD_BOP_ideas_2 = {
+		cavalry_power = 0.15
+	}
+	DD_BOP_ideas_3 = {
+		global_trade_goods_size_modifier = 0.15
+	}
+	DD_BOP_ideas_4 = {
+		mercenary_discipline = 0.05
+		merc_maintenance_modifier = -0.15
+	}
+	DD_BOP_ideas_5 = {
+		diplomatic_reputation = 1
+		legitimacy = 1
+		republican_tradition = 0.25
+		devotion = 0.5
+		meritocracy = 0.5
+		horde_unity = 0.5
+	}
+	DD_BOP_ideas_6 = {
+		morale_damage_received = -0.15
+	}
+	DD_BOP_ideas_7 = {
+		development_cost = -0.1
+		advisor_pool = 1
+	}
+}
+#汉萨同盟 投稿
+DD_HSA_ideas = {
+	start = {
+		governing_capacity_modifier = 0.1
+		naval_forcelimit_modifier = 0.1
+	}
+	bonus = {
+		trade_efficiency = 0.1
+	}
+	trigger = {
+		tag = HSA
+	}
+	free = yes		#will be added at load.
+
+	DD_HSA_ideas_1 = {
+		diplomats = 1
+		improve_relation_modifier = 0.25
+	}
+	DD_HSA_ideas_2 = {
+		global_autonomy = -0.1
+	}
+	DD_HSA_ideas_3 = {
+		inflation_reduction = 0.1
+		interest = -0.5
+	}
+	DD_HSA_ideas_4 = {
+		global_manpower_modifier = 0.2
+	}
+	DD_HSA_ideas_5 = {
+		ship_durability = 0.05
+		naval_attrition = -0.1
+	}
+	DD_HSA_ideas_6 = {
+		merchants = 1
+		spy_offence = 0.25
+	}
+	DD_HSA_ideas_7 = {
+		global_trade_goods_size_modifier = 0.1
+	}
+}
+
+DD_PRO_ideas = {
+	start = {
+		mercenary_cost = -0.25
+		diplomatic_reputation = 1
+	}
+	bonus = {
+		leader_land_manuever = 1
+	}
+	trigger = {
+		tag = PRO
+	}
+	free = yes		#will be added at load.
+
+	DD_PRO_ideas_1 = {
+		tolerance_own = 2
+	}
+	DD_PRO_ideas_2 = {
+		ae_impact = -0.15
+	}
+	DD_PRO_ideas_3 = {
+		nobles_loyalty_modifier = 0.1
+		nobles_privilege_slots = 1
+	}
+	DD_PRO_ideas_4 = {
+		leader_siege = 1
+	}
+	DD_PRO_ideas_5 = {
+		global_trade_goods_size_modifier = 0.1
+	}
+	DD_PRO_ideas_6 = {
+		diplomatic_annexation_cost = -0.15
+	}
+	DD_PRO_ideas_7 = {
+		artillery_power = 0.1
+	}
+}
+
+#神秘瓦伦西亚，整合
+VAL_ideas = {
+    start = {
+        development_cost = -0.1
+        light_ship_cost = -0.15
+    }
+
+    bonus = {
+        trade_company_investment_cost = -0.2
+        trade_company_governing_cost = -0.25
+    }
+
+    trigger = {
+		tag = VAL
+        NOT = { has_country_flag = VAL_evolved_ideas }
+    }
+    free = yes
+
+	VAL_consulate_of_the_sea = {
+		trade_efficiency = 0.15
+    }
+	VAL_consell_de_cent = {
+        advisor_cost = -0.1
+        idea_cost = -0.1
+    }
+	VAL_catalan_constitutions = {
+		global_unrest = -2
+    }
+	VAL_fortifying_catalonia = {
+		fort_maintenance_modifier = -0.1
+        own_coast_naval_combat_bonus = 1.0
+	}
+	VAL_miquelets = {
+        manpower_recovery_speed = 0.15
+    }
+	VAL_lliures_morts = {
+        land_morale = 0.1
+    }
+	VAL_catalan_forges = {
+        production_efficiency = 0.1
+    }
+}
+
+VAL_ideas1 = {
+    start = {
+        development_cost = -0.1
+        light_ship_cost = -0.15
+    }
+
+    bonus = {
+        trade_company_investment_cost = -0.2
+        trade_company_governing_cost = -0.25
+    }
+
+    trigger = {
+		tag = VAL
+        has_country_flag = VAL_evolved_ideas
+    }
+    free = yes
+
+	VAL_consulate_of_the_sea = {
+		trade_efficiency = 0.25
+    }
+	VAL_consell_de_cent = {
+        advisor_cost = -0.1
+        idea_cost = -0.1
+    }
+	VAL_catalan_constitutions = {
+		global_unrest = -2
+    }
+	VAL_fortifying_catalonia = {
+		fort_maintenance_modifier = -0.1
+        own_coast_naval_combat_bonus = 1.0
+	}
+	VAL_miquelets = {
+        manpower_recovery_speed = 0.15
+    }
+	VAL_lliures_morts = {
+        land_morale = 0.1
+    }
+	VAL_catalan_forges = {
+        production_efficiency = 0.1
+    }
+}
+
+#神秘阿拉贡，整合
+DD_ARA_ideas = {
+	start = {
+		galley_power = 0.2
+		trade_efficiency = 0.1
+	}
+	bonus = {
+		artillery_fire = 0.5
+	}
+	trigger = {
+		tag = ARA
+	}
+	free = yes
+
+	#遵循1+1比例
+	#夹缝政治
+	DD_ARA_ideas_1 = {
+		diplomatic_reputation = 1
+	}
+	#农民庇护者
+	DD_ARA_ideas_2 = {
+		production_efficiency = 0.1
+	}
+	#海洋理事会
+	DD_ARA_ideas_3 = {
+		trade_steering = 0.20
+		effect = {
+			hidden_effect = {
+				country_event = {
+					id = flavor_ara.1
+					days = 4
+					random = 4
+				}
+			}
+		}
+	}
+	#再征服的遗产
+	DD_ARA_ideas_4 = {
+		province_warscore_cost = -0.1
+	}
+	#拉丁传承
+	DD_ARA_ideas_5 = {
+		culture_conversion_cost = -0.1
+		culture_conversion_time = -0.1
+	}
+	#丝绸委员会
+	DD_ARA_ideas_6 = {
+		development_cost_modifier = -0.05
+	}
+	#阿拉贡王子
+	DD_ARA_ideas_7 = {
+		diplomats = 1
+	}
+}
+DD_ARA_ideas2 = {
+	start = {
+		galley_power = 0.2
+		trade_efficiency = 0.1
+	}
+	bonus = {
+		artillery_fire = 0.5
+	}
+	trigger = {
+		was_tag = ARA
+		tag = SP7
+		has_country_flag = DD_ARA_bandao_flag
+	}
+	free = yes
+	#半岛派加强2467
+	#夹缝政治
+	DD_ARA_ideas_1 = {
+	}
+	#农民庇护者
+	DD_ARA_ideas2_2 = {
+		production_efficiency = 0.2
+	}
+	#海洋理事会
+	DD_ARA_ideas_3 = {
+		effect = {
+			hidden_effect = {
+				country_event = {
+					id = flavor_ara.1
+					days = 4
+					random = 4
+				}
+			}
+		}
+	}
+	#再征服的遗产
+	DD_ARA_ideas2_4 = {
+		province_warscore_cost = -0.15
+	}
+	#拉丁传承
+	DD_ARA_ideas_5 = {
+	}
+	#丝绸委员会
+	DD_ARA_ideas2_6 = {
+		development_cost_modifier = -0.05
+		global_trade_goods_size_modifier = 0.1
+	}
+	#阿拉贡王子
+	DD_ARA_ideas2_7 = {
+		diplomats = 1
+		missionaries = 1
+	}
+}
+DD_ARA_ideas3 = {
+	start = {
+		galley_power = 0.2
+		trade_efficiency = 0.1
+	}
+	bonus = {
+		artillery_fire = 0.5
+	}
+	trigger = {
+		was_tag = ARA
+		tag = SP7
+		has_country_flag = DD_ARA_lading_flag
+	}
+	free = yes
+
+	#拉丁派加强1357
+	#夹缝政治
+	DD_ARA_ideas3_1 = {
+		diplomatic_reputation = 1
+		diplomatic_upkeep = 1
+	}
+	#农民庇护者
+	DD_ARA_ideas_2 = {
+	}
+	#海洋理事会
+	DD_ARA_ideas3_3 = {
+		trade_steering = 0.33
+		effect = {
+			hidden_effect = {
+				country_event = {
+					id = flavor_ara.1
+					days = 4
+					random = 4
+				}
+			}
+		}
+	}
+	#再征服的遗产
+	DD_ARA_ideas_4 = {
+	}
+	#拉丁传承
+	DD_ARA_ideas3_5 = {
+		culture_conversion_cost = -0.15
+		culture_conversion_time = -0.15
+	}
+	#丝绸委员会
+	DD_ARA_ideas_6 = {
+	}
+	#阿拉贡王子
+	DD_ARA_ideas3_7 = {
+		diplomats = 1
+		administrative_efficiency = 0.05
+	}
+}
+
+#萨洛尼卡/色萨利理念 （十字军国家）
+LSK_ideas = {
+	start = {
+		discipline = 0.05
+		tolerance_heretic = 2
+	}
+
+	bonus = {
+        global_heretic_missionary_strength = 0.02
+	}
+
+	trigger = {
+		tag = LSK
+		NOT = {
+			has_country_flag = LSK_reform_LATIN_flag
+		}
+	}
+	free = yes
+
+	LSK_ideas_1 = { #萨洛尼卡主教区
+		papal_influence_from_cardinals = 0.5
+        curia_powers_cost = -0.1
+	}
+	LSK_ideas_2 = { #色萨利骑兵
+		cavalry_power = 0.1
+		cavalry_cost = -0.1
+	}
+	LSK_ideas_3 = { #阿索斯圣山
+		idea_cost = -0.1
+		tolerance_heretic = 1
+	}
+	LSK_ideas_4 = { #胜利之城
+		land_morale = 0.1
+		prestige = 1
+	}
+	LSK_ideas_5 = { #神圣使命
+        manpower_in_true_faith_provinces = 0.2
+	}
+	LSK_ideas_6 = { #马其顿枢纽
+		global_trade_power = 0.15
+	}
+	LSK_ideas_7 = { #东方十字军
+        warscore_cost_vs_other_religion = -0.1
+       	core_creation = -0.05
+	}
+}
+
+SSL_ideas = {
+	start = {
+		discipline = 0.05
+		tolerance_heretic = 2
+	}
+
+	bonus = {
+        manpower_in_true_faith_provinces = 0.15
+	}
+
+	trigger = {
+		tag = SSL
+	}
+	free = yes
+
+	SSL_ideas_1 = { #骑兵之乡
+		cavalry_cost = -0.1
+	}
+	SSL_ideas_2 = { #骑士与雇佣兵
+		mercenary_cost = -0.1
+	}
+	SSL_ideas_3 = { #地方贵族的妥协
+		nobles_influence_modifier = -0.1
+		prestige = 0.5
+	}
+	SSL_ideas_4 = { #奥林匹斯山的余晖
+		stability_cost_modifier = -0.1
+	}
+	SSL_ideas_5 = { #边境防御
+        defensiveness = 0.15
+	}
+	SSL_ideas_6 = { #拉丁传统
+		diplomatic_reputation = 1
+		papal_influence_from_cardinals = 0.5
+	}
+	SSL_ideas_7 = { #逐鹿希腊
+        warscore_cost_vs_other_religion = -0.1
+	}
+}
+
+LAS_LAT_ideas = {
+	start = {
+		tolerance_heretic = 3
+		discipline = 0.05
+	}
+
+	bonus = {
+       global_heathen_missionary_strength = 0.03
+	}
+
+	trigger = {
+		tag = LSK
+		has_country_flag = LSK_reform_LATIN_flag
+	}
+	free = yes
+
+	LAS_LAT_ideas_1 = { #
+		papal_influence_from_cardinals = 0.5
+        curia_powers_cost = -0.2
+	}
+	LAS_LAT_ideas_2 = { #
+		cavalry_power = 0.2
+		cavalry_cost = -0.15
+	}
+	LAS_LAT_ideas_3 = {
+		idea_cost = -0.1
+		missionaries = 1
+	}
+	LAS_LAT_ideas_4 = { #
+		land_morale = 0.15
+		prestige = 1
+	}
+	LAS_LAT_ideas_5 = { #
+        manpower_in_true_faith_provinces = 0.25
+	}
+	LAS_LAT_ideas_6 = { #
+		global_trade_power = 0.15
+		merchants = 1
+	}
+	LAS_LAT_ideas_7 = { #
+        warscore_cost_vs_other_religion = -0.1
+       	core_creation = -0.15
+	}
+}
+
+DD_SAN_ideas = {  #塞萨洛尼基理念
+	start = {
+		infantry_power = 0.1
+		war_exhaustion = -0.1
+	}
+	bonus = {
+		governing_capacity_modifier = 0.1
+	}
+	free = yes
+	trigger = {
+		tag = SAN
+	}
+	SAN_basic_ideas_1 = { #最后的壁垒
+		land_morale = 0.1
+		fort_maintenance_modifier = -0.1
+	}
+	SAN_basic_ideas_2 = { #西方的诺亚
+		manpower_recovery_speed = 0.15
+	}
+	SAN_basic_ideas_3 = { #光复之志
+		core_creation = -0.1
+		warscore_cost_vs_other_religion = -0.1
+	}
+	SAN_basic_ideas_4 = { #隐忍而动
+		ae_impact = -0.1
+	}
+	SAN_basic_ideas_5 = {  #清算血仇 Η εκδίκηση είναι ένα πιάτο που τρώγεται κρύο
+		years_of_nationalism = -5
+	}
+	SAN_basic_ideas_6 = { # 正统教会的传承
+		global_missionary_strength = 0.02
+	}
+	SAN_basic_ideas_7 = { # 名门血脉
+		monarch_military_power = 1
+	}
+}
+
+DD_ERO_ideas = {  #东罗马理念
+	start = {
+		discipline = 0.05
+		war_exhaustion = -0.1
+	}
+	bonus = {
+		administrative_efficiency = 0.05
+	}
+	free = yes
+	trigger = {
+		tag = ERO
+	}
+	SAN_ideas_1 = {#最后的罗马人
+		land_morale = 0.1
+		land_forcelimit_modifier = 0.1
+	}
+	SAN_ideas_2 = {#希腊的救世主
+		manpower_in_own_culture_provinces = 0.5
+	}
+	SAN_ideas_3 = {#未竟的帝国梦
+		core_creation = -0.25
+	}
+	SAN_ideas_4 = {#反叛的复国者
+		warscore_cost_vs_other_religion = -0.15
+	}
+	SAN_ideas_5 = {#难忘的旧恩怨
+		harsh_treatment_cost = -0.15
+		years_of_nationalism = -5
+	}
+	SAN_ideas_6 = {#决绝的大审判
+		global_missionary_strength = 0.03
+	}
+	SAN_ideas_7 = {#世界的光复者
+		monarch_admin_power = 1
+		monarch_military_power = 1
+	}
+}
+
+DD_BUL_ideas = {  #保加利亚理念
+	start = {
+		merchants = 1
+		core_creation = -0.15
+	}
+	bonus = {
+		governing_capacity_modifier = 0.1
+	}
+	free = yes
+	trigger = {
+		OR = {
+			# AND = {
+			# 	has_ruler_modifier = DD_BUL_Gorko_ruler_modifier
+			# 	tag = BUL
+			# }
+			tag = BU1
+			was_tag = BU1
+		}
+
+	}
+	BUL_basic_ideas_1 = { #确立秩序
+		stability_cost_modifier = -0.15
+	}
+	BUL_basic_ideas_2 = { #铲除压迫者
+		land_morale = 0.15
+	}
+	BUL_basic_ideas_3 = { #磨盘下的团结
+		production_efficiency = 0.15
+	}
+	BUL_basic_ideas_4 = { #重斧与火药
+		infantry_cost = -0.1
+		fire_damage = 0.10
+	}
+	BUL_basic_ideas_5 = {  #民众的支柱
+		tolerance_own = 1
+		global_missionary_strength = 0.01
+	}
+	BUL_basic_ideas_6 = { # 山脊的愤怒
+		defensiveness = 0.15
+	}
+	BUL_basic_ideas_7 = { # 再度崛起
+		prestige = 1
+		warscore_cost_vs_other_religion = -0.1
+	}
+}
+
+DD_BG_ideas = {
+	start = {
+
+	}
+	bonus = {
+
+	}
+	trigger = {
+		always = no
+	}
+	free = yes		#will be added at load.
+
+	DD_BG_ideas_1 = {
+	}
+	DD_BG_ideas_2 = {
+	}
+	DD_BG_ideas_3 = {
+	}
+	DD_BG_ideas_4 = {
+	}
+	DD_BG_ideas_5 = {
+	}
+	DD_BG_ideas_6 = {
+	}
+	DD_BG_ideas_7 = {
 	}
 }

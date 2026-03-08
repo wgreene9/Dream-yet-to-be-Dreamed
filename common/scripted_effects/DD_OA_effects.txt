@@ -1245,6 +1245,15 @@ DD_on_province_owner_change_effect = {
 DD_on_monarch_death_effect = {
 	if = {
 		limit = {
+			tag = HUN
+			has_country_flag = DD_start_ruler_country
+		}
+		country_event = {
+			id = DD_HUN.2
+		}
+	}
+	if = {
+		limit = {
 			has_country_flag = DD_BRI_normal_world_flag
 			NOT = {
 				has_country_flag = DD_BRI_normal_world_flag_past
@@ -1435,13 +1444,16 @@ DD_on_monarch_death_effect = {
 	if = {
 		limit = {
 			tag = SWA
-			overlord_of = SIC
-			overlord_of = BRB
+			OR = {
+				overlord_of = SIC
+				overlord_of = BRB
+			}
 		}
 		country_event = {
 			id = DD_SWA.1
 		}
 	}
+	clr_country_flag = DD_start_ruler_country
 }
 #新的统治者，君主
 DD_on_new_monarch_effect = {
@@ -1661,7 +1673,9 @@ DD_on_new_heir_effect = {
 }
 #懒得改历史文件，用OA
 DD_change_history = {
-
+	SWA = {
+		create_marriage = BAV
+	}
 	118 = {
 		add_province_triggered_modifier = catholic_rome
 	}
@@ -1813,6 +1827,18 @@ DD_change_history = {
 DD_on_startup_effect_once = {
 	DD_start_prov_name_change = yes
 	DD_change_history = yes
+	OPL = {
+		add_country_modifier = {
+			name = DD_SIL_modifier_start_modifier
+			duration = 9125
+		}
+	}
+	GLG = {
+		add_country_modifier = {
+			name = DD_SIL_modifier_start_modifier
+			duration = 9125
+		}
+	}
 	LOM = {
 		set_estate_privilege = estate_nobles_supremacy_over_crown
 		set_country_flag = DD_no_form_ITA_flag
@@ -1884,6 +1910,10 @@ DD_on_startup_effect_once = {
 		set_country_flag = DD_is_english_tag
 		swap_non_generic_missions = yes
 	}
+	EN3 = {
+		set_country_flag = EN3
+		swap_non_generic_missions = yes
+	}
 	ELY = {
 		country_event = {
 			id = DD_ELY.1
@@ -1892,7 +1922,8 @@ DD_on_startup_effect_once = {
 	#十字军国家不能重建拜占庭
 	LAE = {	set_country_flag = DD_is_crusader_tag }
 	LAT = {	set_country_flag = DD_is_crusader_tag }
-	SAN = {	set_country_flag = DD_is_crusader_tag }
+	#SAN = {	set_country_flag = DD_is_crusader_tag }
+	#唉罗马人
 	SSL = {	set_country_flag = DD_is_crusader_tag }
 	ATH = {	set_country_flag = DD_is_crusader_tag }
 	MOE = {	set_country_flag = DD_is_crusader_tag }
@@ -1961,6 +1992,7 @@ DD_on_startup_effect_once = {
 	}
 	every_country = {
 		set_ruler_flag = DD_start_ruler
+		set_country_flag = DD_start_ruler_country
 	}
 	LOM = {
 		country_event = {
@@ -2013,6 +2045,11 @@ DD_on_startup_effect_once = {
 
 	emperor = {
 		hre_inheritable = yes
+		set_global_flag = DD_HRE_hre_inheritable_flag
+		add_historical_rival = BRA
+	}
+	BRA = {
+		add_historical_rival = SWA
 	}
 	AFG = {
 		set_ruler_flag = AFG_start_ruler_flag
@@ -2220,7 +2257,7 @@ DD_on_startup_effect_once = {
 			id = DD_FRA.20
 		}
 	}
-	EN1 = {
+	EN3 = {
 		country_event = {
 			id = DD_ENG.1
 		}
@@ -2749,6 +2786,44 @@ DD_on_flagship_captured_effect = {
 DD_on_siege_won_province_effect = {
 	if = {
 		limit = {
+			has_global_flag = DD_ENG_support_CRN_rebel_flag
+			controlled_by = REB
+			233 = {
+				controlled_by = REB
+			}
+			4373 = {
+				controlled_by = REB
+			}
+			owner = {
+				owns = 233
+				owns = 4373
+				ai = yes
+				NOT = {
+					culture_group = british
+				}
+			}
+		}
+		owner = {
+			release = CRN
+			declare_war_with_cb = {
+				casus_belli = cb_core
+				who = CRN
+				war_goal_province = 233
+			}
+			add_core = 233
+		}
+		clr_global_flag = DD_ENG_support_CRN_rebel_flag
+		random_country = {
+			limit = {
+				has_country_flag = DD_ENG_support_CRN_rebel_flag_2
+			}
+			country_event = {
+				id = DD_ENG.15
+			}
+		}
+	}
+	if = {
+		limit = {
 			owner = {
 				OR = {
 					has_country_modifier = DD_LOM_76a_modifier
@@ -3087,6 +3162,54 @@ DD_on_monthly_pulse_effect = {
 #一年脉冲，用来触发趣味事件。
 DD_on_yearly_pulse_effect = {
 
+	#塞萨洛尼基灾难，节省卡顿
+	country_event = {
+		id = DD_ERO_Feast_of_Wolve_Pack_event.0
+	}
+	#塞萨洛尼基洗文化
+	if = {
+		limit = {
+			has_country_flag = ERO_conversions
+			anatolia_region = {
+				owned_by = ROOT
+				NOT = {
+					culture_group = byzantine
+				}
+				has_owner_religion = yes
+				NOT = {
+					nationalism = 1
+				}
+				any_neighbor_province = {
+					culture_group = byzantine
+				}
+			}
+		}
+		random_owned_province = {
+			limit = {
+				region = anatolia_region
+				owned_by = ROOT
+				NOT = {
+					culture_group = byzantine
+				}
+				has_owner_religion = yes
+				NOT = {
+					nationalism = 1
+				}
+				any_neighbor_province = {
+					culture_group = byzantine
+				}
+			}
+			province_event = {
+				id = DD_SAN.31
+			}
+		}
+	}
+
+	#阿尔巴尼亚融合希腊，节省运算
+	country_event = {
+		id = DD_ERO_recover_events.9
+	}
+
 	#阿拉贡拉丁派洗文化
 	country_event = {
 		id = DD_ARA.67
@@ -3135,6 +3258,45 @@ DD_on_yearly_pulse_effect = {
 
 }
 DD_on_yearly_pulse_5_effect = {
+	#塞萨洛尼基，洗的更快
+	if = {
+		limit = {
+			has_country_flag = ERO_culture_conversion_faster_flag
+			has_country_flag = ERO_conversions
+			anatolia_region = {
+				owned_by = ROOT
+				NOT = {
+					culture_group = byzantine
+				}
+				has_owner_religion = yes
+				NOT = {
+					nationalism = 1
+				}
+				any_neighbor_province = {
+					culture_group = byzantine
+				}
+			}
+		}
+		random_owned_province = {
+			limit = {
+				region = anatolia_region
+				owned_by = ROOT
+				NOT = {
+					culture_group = byzantine
+				}
+				has_owner_religion = yes
+				NOT = {
+					nationalism = 1
+				}
+				any_neighbor_province = {
+					culture_group = byzantine
+				}
+			}
+			province_event = {
+				id = DD_SAN.31
+			}
+		}
+	}
 	country_event = {
 		id = DD_ML1.13
 	}
@@ -3144,6 +3306,59 @@ DD_on_yearly_pulse_5_effect = {
 }
 #二年脉冲
 DD_on_bi_yearly_pulse_effect = {
+	#塞萨洛尼基，洗意大利
+	if = {
+		limit = {
+			has_country_flag = ERO_conversions2
+			italy_region = {
+				owned_by = ROOT
+				OR = {
+					area = naples_area
+					area = sicily_area
+					area = western_sicily_area
+					area = calabria_area
+					area = apulia_area
+					area = corsica_sardinia_area
+				}
+				NOT = {
+					culture_group = byzantine
+				}
+				has_owner_religion = yes
+				NOT = {
+					nationalism = 1
+				}
+				any_neighbor_province = {
+					culture_group = byzantine
+				}
+			}
+		}
+		random_owned_province = {
+			limit = {
+				OR = {
+					area = naples_area
+					area = sicily_area
+					area = western_sicily_area
+					area = calabria_area
+					area = apulia_area
+					area = corsica_sardinia_area
+				}
+				owned_by = ROOT
+				NOT = {
+					culture_group = byzantine
+				}
+				has_owner_religion = yes
+				NOT = {
+					nationalism = 1
+				}
+				any_neighbor_province = {
+					culture_group = byzantine
+				}
+			}
+			province_event = {
+				id = DD_SAN.32
+			}
+		}
+	}
 	if = {
 		limit = {
 			has_country_flag = DD_LOM_african_spread_culture_flag
@@ -3497,23 +3712,79 @@ DD_on_alliance_broken_effect = {
 		}
 	}
 }
-#释放国家
-DD_on_country_released_effect = {
+#释放附庸？
+DD_on_create_vassal_effect = {
+	restore_country_color = yes
+	restore_country_name = yes
+	swap_non_generic_missions = yes
 	if = {
 		limit = {
 			NOT = {
 				tag = PAP
 			}
-			is_subject_of = FROM
 			FROM = {
 				has_government_attribute = release_subject_as_republic
 			}
 		}
 		change_government = republic
+		country_event = {
+			id = DD_LOM.3
+		}
+	}
+}
+DD_on_create_client_state_effect = {
+	if = {
+		limit = {
+			NOT = {
+				tag = PAP
+			}
+			FROM = {
+				has_government_attribute = release_subject_as_republic
+			}
+		}
+		change_government = republic
+		country_event = {
+			id = DD_LOM.3
+		}
+	}
+}
+#释放国家
+DD_on_country_released_effect = {
+	restore_country_color = yes
+	restore_country_name = yes
+	swap_non_generic_missions = yes
+	if = {
+		limit = {
+			NOT = {
+				tag = PAP
+			}
+			FROM = {
+				has_government_attribute = release_subject_as_republic
+			}
+		}
+		change_government = republic
+		country_event = {
+			id = DD_LOM.3
+		}
 	}
 }
 #附属关系，附庸，获得附庸
 DD_on_dependency_gained_effect = {
+	if = {
+		limit = {
+			FROM = {
+				is_emperor = yes
+				tag = SWA
+			}
+			NOT = {
+				has_global_flag = DD_HRE_free_election_flag
+			}
+		}
+		FROM = {
+			hre_inheritable = no
+		}
+		set_global_flag = DD_HRE_free_election_flag
+	}
 	FROM = {
 		clr_country_flag = DD_italy_war_competitor_flag
 	}
@@ -5234,6 +5505,7 @@ DD_on_new_age_effect = {
 	remove_country_modifier = ab_latincrusader_modifier
 	remove_country_modifier = ab_englishcomercia_modifier
 	remove_country_modifier = ab_NSE_modifier
+	remove_country_modifier = ab_SAN_modifier
 
 	remove_country_modifier = ab_musketeer_ability
 	remove_country_modifier = ab_BRA_ability
@@ -5244,6 +5516,32 @@ DD_on_new_age_effect = {
 	remove_country_modifier = NYDD_FRA_unite_army_modifier2
 	remove_country_modifier = NYDD_FRA_unite_army_modifier3
 	remove_country_modifier = NYDD_FRA_unite_army_modifier4
+
+	#地理大发现时代结束的
+	if = {
+		limit = {
+			current_age = age_of_reformation
+		}
+
+	}
+
+	#宗教改革时代结束的
+	if = {
+		limit = {
+			current_age = age_of_absolutism
+		}
+		remove_country_modifier = ERO_Triumph_of_Sardinia
+		remove_country_modifier = ERO_Targeting_the_Arabs
+	}
+
+	#专制主义时代结束的
+	if = {
+		limit = {
+			current_age = age_of_revolutions
+		}
+		remove_country_modifier = ERO_Gaulish_Wars_Chronicle
+		remove_country_modifier = ERO_Military_reorganization_modifier
+	}
 
 	#时代事件
 	country_event = {
@@ -5357,13 +5655,7 @@ DD_on_general_recruited_effect = {
 	}
 }
 
-#释放国家
-DD_on_country_released_effect = {
-	restore_country_color = yes
-	restore_country_name = yes
-	swap_non_generic_missions = yes
-}
-
+#解散神罗
 DD_on_hre_dismantled_effect = {
 	if = {
 		limit = {
@@ -5792,6 +6084,7 @@ DD_on_mercenary_recruited_effect = {
 			}
 			OR = {
 				mercenary_company = DD_LOM_investigation_agent
+				mercenary_company = DD_NED_empire_knight_merc
 				mercenary_company = DD_ML2_merc_1
 				mercenary_company = DD_ML2_merc_2
 				mercenary_company = DD_ML2_merc_3
@@ -5819,4 +6112,30 @@ DD_on_mercenary_recruited_effect = {
 			FROM = { add_army_professionalism = 0.05 }
 		}
 	}
+}
+#议会议席获得
+DD_on_parliament_seat_given_effect = {
+	if = {
+		limit = {
+			owner = {
+				has_country_flag = DD_fra_powerful_parliament_flag
+			}
+			NOT = {
+				has_province_flag = DD_fra_powerful_parliament_flag_prov
+			}
+		}
+		set_province_flag = DD_fra_powerful_parliament_flag_prov
+		owner = {
+			change_government_reform_progress = 5
+			random_list = {
+				1 = { add_adm_power = 10 }
+				1 = { add_dip_power = 10 }
+				1 = { add_mil_power = 10 }
+			}
+		}
+	}
+}
+#议会议席失去，
+DD_on_parliament_seat_lost_effect = {
+
 }

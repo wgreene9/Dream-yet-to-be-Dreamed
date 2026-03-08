@@ -10,6 +10,7 @@ DD_LOM_faction_mechanic = {
 				NOT = {
 					has_country_modifier = DD_LOM_faction_interaction_1_modifier
 				}
+				adm_power_cost = 50
 			}
 			effect = {
 				custom_tooltip = DD_LOM_faction_interaction_1_tt
@@ -72,6 +73,7 @@ DD_LOM_faction_mechanic = {
 				NOT = {
 					has_country_modifier = DD_LOM_faction_interaction_2_modifier
 				}
+				dip_power_cost = 50
 			}
 			effect = {
 				custom_tooltip = DD_LOM_faction_interaction_2_tt
@@ -128,10 +130,11 @@ DD_LOM_faction_mechanic = {
 				NOT = {
 					has_country_modifier = DD_LOM_faction_interaction_3_modifier
 				}
+				mil_power_cost = 50
 			}
 			effect = {
 				custom_tooltip = DD_LOM_faction_interaction_3_tt
-				dip_power_cost = 50
+				mil_power_cost = 50
 				add_country_modifier = {
 					name = DD_LOM_faction_interaction_3_modifier
 					duration = 3650
@@ -2368,6 +2371,12 @@ DD_MLO_parliament_mechanic = {
 				NOT = {
 					has_country_modifier = DD_MLO_parliament_stop_modifier
 				}
+				NOT = {
+					has_country_modifier = DD_MLO_parliament_add_modifier2
+				}
+				NOT = {
+					has_country_modifier = DD_MLO_parliament_reduce_modifier2
+				}
 				has_government_power = {
 					mechanic_type = DD_MLO_parliament_mechanic
 					power_type = DD_MLO_parliament_power
@@ -2533,6 +2542,12 @@ DD_MLO_parliament_mechanic = {
 				}
 				NOT = {
 					has_country_modifier = DD_MLO_parliament_stop_modifier
+				}
+				NOT = {
+					has_country_modifier = DD_MLO_parliament_add_modifier2
+				}
+				NOT = {
+					has_country_modifier = DD_MLO_parliament_reduce_modifier2
 				}
 				NOT = {
 					has_government_power = {

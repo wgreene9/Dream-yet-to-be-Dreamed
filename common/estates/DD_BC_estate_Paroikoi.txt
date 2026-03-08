@@ -1,0 +1,99 @@
+# For Government Reforms to identify properly influence and loyalty modifiers, remember to put disqualifying triggers before the has_reform
+
+estate_Paroikoi = { #帕罗科伊 外人
+	icon = 11
+
+	# If true, country will get estate
+	trigger = {
+		NOT = {
+			has_country_flag = disable_estate_Paroikoi
+		}
+		OR = {
+			has_country_flag = enable_estate_Paroikoi
+		}
+		culture_group = byzantine
+		any_owned_province = {  #拥有非主流文化省份
+			NOT = {
+				culture_group = byzantine
+			}
+		}
+	}
+
+	# These scale with loyalty & power
+	country_modifier_happy = {
+		build_cost = -0.15
+		production_efficiency = 0.2
+	}
+	country_modifier_neutral = {
+		production_efficiency = 0.1
+	}
+	country_modifier_angry = {
+		build_cost = 0.15
+		production_efficiency = -0.2
+		global_unrest = 2
+	}
+	land_ownership_modifier = {
+		Paroikoi_loyalty_modifier = 0.2
+	}
+	province_independence_weight = {
+		factor = 1
+		modifier = {
+			factor = 0.1
+			culture_group = byzantine
+		}
+		modifier = {
+			factor = 1.5
+			# has_province_modifier = repression_of_influential_Paroikoi
+		}
+	}
+
+	# Influence modifiers
+	base_influence = 0
+	influence_modifier = {
+		desc = EST_VAL_Cultural_MINORITY
+		trigger = {
+			any_owned_province = {
+				NOT = { culture_group = byzantine }
+			}
+		}
+		influence = 10
+	}
+	influence_modifier = {
+		desc = EST_VAL_RULED_BY_Cultural_MINORITY
+		trigger = {
+			NOT = { dominant_culture = greek  }
+			any_owned_province = {
+				NOT = { culture_group = byzantine }
+			}
+		}
+		influence = 20
+	}
+
+	loyalty_modifier = {
+		desc = good_paroikoi
+		trigger = {
+			stability = 2
+		}
+		loyalty = 10
+	}
+
+	privileges = {
+		estate_Paroikoi_land_rights
+		estate_Paroikoi_Paroikoi_merchants
+		estate_Paroikoi_tolerance
+		estate_Paroikoi_grant_liberties
+		estate_Paroikoi_ban_on_minority_enlistment
+		estate_Paroikoi_lighter_Paroikoi_taxes
+		estate_Paroikoi_manpower
+		estate_Paroikoi_mandatory_cultural_assimilation
+		estate_Paroikoi_promote_product
+	}
+
+	agendas = {
+
+	}
+
+	color = { 65 115 240 }
+
+	influence_from_dev_modifier = 0.5
+}

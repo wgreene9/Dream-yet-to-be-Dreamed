@@ -1,3 +1,82 @@
+
+#世袭时解散神罗用
+
+custom_button = {
+	name = DD_dismantel_button
+	tooltip = DD_dismantel_button_tooltip
+	potential = {
+		NOT = {
+			has_global_flag = DD_HRE_free_election_flag
+		}
+		has_global_flag = DD_HRE_hre_inheritable_flag
+	}
+	trigger = {
+		hidden_trigger = {
+			ai = no
+		}
+		emperor = {
+			war_with = ROOT
+		}
+		war_score_against = {
+			who = emperor
+			value = 75
+		}
+		emperor = {
+			capital_scope = {
+				custom_trigger_tooltip = {
+					tooltip = DD_controlled_by_root_or_ally_ttt
+					controller = {
+						OR = {
+							tag = ROOT
+							alliance_with = ROOT
+							is_subject_of = ROOT
+							AND = {
+								is_subject = yes
+								overlord = {
+									alliance_with = ROOT
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		all_elector = {
+			capital_scope = {
+				custom_trigger_tooltip = {
+					tooltip = DD_controlled_by_root_or_ally_ttt
+					controller = {
+						OR = {
+							tag = ROOT
+							alliance_with = ROOT
+							is_subject_of = ROOT
+							AND = {
+								is_subject = yes
+								overlord = {
+									alliance_with = ROOT
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	effect = {
+
+		country_event = {
+			id = hre_event.15
+		}
+		hidden_effect = {
+			dismantle_hre = yes
+		}
+	}
+}
+
+
+
+
+#德意志紧张度
 custom_icon = {
 	name = DD_german_nervous_icon
 	tooltip = DD_german_nervous_icon_tt

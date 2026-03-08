@@ -1,0 +1,417 @@
+ERO_restoring_enthusiasm_mechanic = {
+	alert_icon_gfx = GFX_BC_alerticons_government_mechanics
+ 	alert_icon_index = 5
+	available = {
+	}
+	powers = {
+		DD_ERO_restoring_enthusiasm_power = { #复国热诚
+			gui = DD_ERO_restoring_enthusiasm_gui
+			show_before_interactions = yes ####
+			min = 0
+			max = 100
+			default = 0
+			reset_on_new_ruler = no #统治者死后不重置
+			base_monthly_growth = 0
+			development_scaled_capped_monthly_growth = -0.25
+			development_scale_cap = 1
+            scaled_modifier = {
+				modifier = {
+					land_morale = 0.15
+					prestige_from_land = 0.5
+				}
+			}
+
+			scaled_modifier = { #强化
+				trigger = {
+					has_country_flag = Greek_SAN_Realm_of_the_Rising_Light_flag # 强化复国热诚
+				}
+				modifier = {
+					reinforce_speed = 0.15
+					reinforce_cost_modifier = -0.15
+				}
+				start_value = 0
+				end_value = 100
+			}
+		}
+	}
+	interactions = {
+		ERO_restoring_enthusiasm_interactions_3 = {
+			gui = DD_ERO_revanchism_gov_mech
+			icon = GFX_ERO_restoring_enthusiasm_button3
+			cost_type = DD_ERO_restoring_enthusiasm_power
+			cost = 25
+			trigger = {
+
+			}
+			effect = {
+				add_estate_loyalty = {
+					estate = all
+					loyalty = 10
+				}
+				add_stability_or_adm_power = yes
+				# change_government_reform_progress = 25
+			}
+			cooldown_years = 3
+			cooldown_token = ERO_restoring_enthusiasm_mechanic
+			ai_chance = {
+				factor = 20
+			}
+		}
+		ERO_restoring_enthusiasm_interactions_2 = {
+			gui = DD_ERO_revanchism_gov_mech
+			icon = GFX_ERO_restoring_enthusiasm_button2
+			cost_type = DD_ERO_restoring_enthusiasm_power
+			cost = 25
+			trigger = {
+				#dip_power = 50
+			}
+			effect = {
+				add_inflation = -2
+				add_years_of_owned_provinces_production_income = {
+					years = 6
+					trigger = {
+						OR = {
+							is_capital = yes
+							culture_group = byzantine
+						}
+					}
+					custom_tooltip = SAN_FROM_GREEK_PROVINCES
+				}
+			}
+			cooldown_years = 3
+			cooldown_token = ERO_restoring_enthusiasm_mechanic
+			ai_chance = {
+				factor = 20
+			}
+		}
+		ERO_restoring_enthusiasm_interactions_1 = { #
+			gui = DD_ERO_revanchism_gov_mech
+			icon = GFX_ERO_restoring_enthusiasm_button1
+			cost_type = DD_ERO_restoring_enthusiasm_power
+			cost = 25
+			trigger = {
+				capital_scope = {
+					controller = {
+						tag = ROOT
+					}
+					has_siege = no
+				}
+			}
+			effect = {
+				add_yearly_manpower = 0.2
+				if = {
+					limit = {
+						total_development = 150
+					}
+					capital_scope = {
+						add_unit_construction = {
+							type = infantry
+							amount = 12
+							speed = 0.25
+							cost = 0
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						total_development = 100
+					}
+					capital_scope = {
+						add_unit_construction = {
+							type = infantry
+							amount = 6
+							speed = 0.25
+							cost = 0
+						}
+					}
+				}
+				else = {
+					capital_scope = {
+						add_unit_construction = {
+							type = infantry
+							amount = 3
+							speed = 0.25
+							cost = 0
+						}
+					}
+				}
+				custom_tooltip = ERO_restoring_enthusiasm_interactions_1_effect
+
+			}
+			cooldown_years = 3
+			cooldown_token = ERO_restoring_enthusiasm_mechanic
+			ai_chance = {
+				factor = 20
+			}
+		}
+	}
+}
+
+ERO_revanchism_power_mechanic = {
+    alert_icon_gfx = GFX_BC_alerticons_government_mechanics
+ 	alert_icon_index = 1
+
+	available = {
+		# has_country_flag = Update_ERO_revanchism_power_flag
+	}
+	powers = {
+		DD_ERO_Flame_of_Divine = { #神罚之焰
+			gui = DD_ERO_revanchism_gui
+			show_before_interactions = yes ####
+			min = 0
+			max = 100
+			default = 75
+			reset_on_new_ruler = no #统治者死后不重置
+			base_monthly_growth = -0.1
+			development_scaled_capped_monthly_growth = -0.3
+			development_scale_cap = 2
+
+            scaled_modifier = {
+				modifier = {
+					reinforce_speed = 0.15
+					reinforce_cost_modifier = -0.15
+					land_morale = 0.15
+					raze_power_gain = 0.5
+				}
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = revanchism_power_update_level1_flag # 强化神罚之焰1
+				}
+				modifier = {
+					manpower_in_own_culture_provinces = 0.1
+					manpower_in_true_faith_provinces = 0.1
+					land_morale = 0.1
+					ae_impact = 0.1
+					raze_power_gain = 0.25
+					monthly_DD_ERO_Flame_of_Divine = 0.5
+				}
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = revanchism_power_update_level2_flag # 强化神罚之焰2
+				}
+				modifier = {
+					land_maintenance_modifier = -0.15
+					naval_maintenance_modifier = -0.15
+					ae_impact = 0.1
+					reverse_relation_with_heretic_religion = -25
+					reverse_relation_with_heathen_religion = -15
+					monthly_DD_ERO_Flame_of_Divine = 0.5
+				}
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = revanchism_power_update_level3_flag # 强化神罚之焰3  政府互动效果 翻倍
+				}
+				modifier = {
+					ae_impact = 0.1
+					raze_power_gain = 0.25
+				}
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = revanchism_power_update_level4_flag # 强化神罚之焰4
+				}
+				modifier = {
+					manpower_in_culture_group_provinces = 0.1
+					manpower_in_true_faith_provinces = 0.1
+					ae_impact = 0.15
+					raze_power_gain = 0.15
+					fire_damage_received = -0.10
+					reverse_relation_with_heretic_religion = -25
+					reverse_relation_with_heathen_religion = -10
+					monthly_DD_ERO_Flame_of_Divine = 0.5
+				}
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = revanchism_power_update_effect_fra_flag # 强化神罚之焰（法兰克）
+				}
+				modifier = {
+					artillery_power = 0.15
+				}
+			}
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = revanchism_power_update_effect_hre_flag # 强化神罚之焰（神罗）
+				}
+				modifier = {
+					diplomatic_annexation_cost = -0.2
+					monthly_DD_ERO_Flame_of_Divine = 1
+				}
+			}
+			on_min_reached = {
+				country_event = {
+					id = DD_SAN.70
+				}
+			}
+
+		}
+	}
+
+	interactions = {
+		ERO_interactions_1 = {  #主流文化省份
+			gui = DD_ERO_revanchism_gov_mech
+			icon = GFX_ERO_revanchism_button1
+			cost_type = DD_ERO_Flame_of_Divine
+			cost = 25
+			trigger = {
+				adm_power = 50
+			}
+			effect = {
+				add_adm_power = -50
+				custom_tooltip = estate_Paroikoi_majority_gt
+				if = {
+					limit = {
+						has_country_flag = revanchism_power_update_level3_flag # 强化神罚之焰3  政府互动效果 翻倍
+					}
+					tooltip = {
+
+						add_province_modifier = {
+							name = SAN_revanchism_power_modifier2_level2
+							duration = 5475
+						}
+					}
+					hidden_effect = {
+						every_owned_province = {
+							limit = {
+								culture_group = root
+							}
+
+							add_province_modifier = {
+								name = SAN_revanchism_power_modifier2_level2
+								duration = 5475
+							}
+						}
+					}
+				}
+				else = {
+					tooltip = {
+
+						add_province_modifier = {
+							name = SAN_revanchism_power_modifier2_level1
+							duration = 5475
+						}
+					}
+					hidden_effect = {
+						every_owned_province = {
+							limit = {
+								culture_group = root
+							}
+
+							add_province_modifier = {
+								name = SAN_revanchism_power_modifier2_level1
+								duration = 5475
+							}
+						}
+					}
+				}
+			}
+			cooldown_years = 15
+			ai_chance = {
+				factor = 20
+			}
+		}
+		ERO_interactions_2 = {
+			gui = DD_ERO_revanchism_gov_mech
+			icon = GFX_ERO_revanchism_button2
+			cost_type = DD_ERO_Flame_of_Divine
+			cost = 50
+			trigger = {
+				dip_power = 50
+			}
+			effect = {
+				add_dip_power = -50
+				if = {
+					limit = {
+						has_country_flag = revanchism_power_update_level3_flag # 强化神罚之焰3  政府互动效果 翻倍
+					}
+					add_yearly_manpower = 1
+					add_country_modifier = {
+						name = SAN_revanchism_power_modifier3_level2
+						duration = 3650
+					}
+				}
+				else = {
+					add_yearly_manpower = 0.5
+					add_country_modifier = {
+						name = SAN_revanchism_power_modifier3_level1
+						duration = 3650
+					}
+				}
+			}
+			cooldown_years = 10
+			ai_chance = {
+				factor = 20
+			}
+		}
+		ERO_interactions_3 = { #非主流文化
+			gui = DD_ERO_revanchism_gov_mech
+			icon = GFX_ERO_revanchism_button3
+			cost_type = DD_ERO_Flame_of_Divine
+			cost = 25
+			trigger = {
+				mil_power = 50
+			}
+			effect = {
+				add_mil_power = -50
+				custom_tooltip = estate_Paroikoi_minority_gt
+				if = {
+					limit = {
+						has_country_flag = revanchism_power_update_level3_flag # 强化神罚之焰3  政府互动效果 翻倍
+					}
+					tooltip = {
+						add_nationalism = -10
+						add_province_modifier  = {
+							name = SAN_revanchism_power_modifier1_level2
+							duration = 5475
+						}
+					}
+					hidden_effect = {
+						every_owned_province = {
+							limit = {
+								NOT = {
+									culture_group = root
+								}
+							}
+							add_nationalism = -10
+							add_province_modifier = {
+								name = SAN_revanchism_power_modifier1_level2
+								duration = 5475
+							}
+						}
+					}
+				}
+				else = {
+					tooltip = {
+						add_nationalism = -10
+						add_province_modifier  = {
+							name = SAN_revanchism_power_modifier1_level1
+							duration = 5475
+						}
+					}
+					hidden_effect = {
+						every_owned_province = {
+							limit = {
+								NOT = {
+									culture_group = root
+								}
+							}
+							add_nationalism = -10
+							add_province_modifier  = {
+								name = SAN_revanchism_power_modifier1_level1
+								duration = 5475
+							}
+						}
+					}
+
+				}
+			}
+			cooldown_years = 15
+			ai_chance = {
+				factor = 20
+			}
+		}
+	}
+}

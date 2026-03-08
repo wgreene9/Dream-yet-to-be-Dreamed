@@ -1,0 +1,36 @@
+ERO_seat_of_a_patriarch = {
+	potential = {
+		owner = {
+			OR = {
+				religion = greek_orthodox
+				religion = orthodox
+			}
+		}
+	}
+
+	trigger = {
+		owner = {
+			stability = 1
+		}
+		country_or_non_sovereign_subject_holds = owner
+		all_neighbor_province = {
+			country_or_non_sovereign_subject_holds = owner
+		}
+		NOT = { devastation = 1 }
+		has_tax_building_trigger = yes
+	}
+
+	tax_income = 12
+	local_tax_modifier = 0.25
+	local_development_cost = -0.1
+	
+	#Province scope
+	on_activation = {
+	
+	}
+	
+	on_deactivation = {
+	
+	}
+	
+}

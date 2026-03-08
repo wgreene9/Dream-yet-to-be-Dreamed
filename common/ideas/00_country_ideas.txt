@@ -2709,7 +2709,7 @@ HSA_ideas = {
 
 	trigger = {
 		OR = {
-			tag = HSA
+			#tag = HSA
 			tag = LBK
 		}
 		NOT = { has_country_flag = hsa_proclaimed_queen_of_the_hansa_flag }
@@ -4823,6 +4823,7 @@ PRO_ideas = {
 	}
 	trigger = {
 		tag = PRO
+		always = no
 	}
 	free = yes		#will be added at load
 
@@ -6704,6 +6705,9 @@ BUL_ideas = {
 
 	trigger = {
 		tag = BUL
+		NOT = {
+			was_tag = BU1
+		}
 	}
 	free = yes
 
@@ -7030,7 +7034,11 @@ WLS_ideas = {
 	}
 
 	trigger = {
-		tag = WLS
+		OR = {
+			tag = WLS
+			tag = WL1
+			tag = WL2
+		}
 	}
 	free = yes		#will be added at load.
 

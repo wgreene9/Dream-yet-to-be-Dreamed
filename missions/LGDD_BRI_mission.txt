@@ -286,12 +286,6 @@ EDG_mission_BRI_slot_1 = {
 		effect = {
 			country_event = { id = EDG_flavor_BRI_mission.17 }
 			custom_tooltip = " "
-			north_german_region = {
-				limit = { NOT = { is_core = ROOT }  NOT = { country_or_non_sovereign_subject_holds = ROOT } }
-				add_permanent_claim = ROOT
-			}
-
-			custom_tooltip = EDG_SPACE_TT
 			complex_dynamic_effect = {
 				first_custom_tooltip = EDG_BRI_french_tt_yes
 				first_limit = "culture_group = french "
@@ -362,6 +356,7 @@ EDG_mission_BRI_slot_1 = {
 
 		trigger = {
 			land_morale = 5
+			culture_group = gaelic
 		}
 
 		effect = {
@@ -383,6 +378,7 @@ EDG_mission_BRI_slot_1 = {
 		}
 
 		trigger = {
+			culture_group = gaelic
 			army_tradition = 75
 			monthly_mil = 15
 			OR = {
@@ -1071,12 +1067,6 @@ EDG_mission_BRI_slot_2 = {
 		}
 
 		effect = {
-			south_german_region = {
-				limit = { NOT = { is_core = ROOT }  NOT = { country_or_non_sovereign_subject_holds = ROOT } }
-				add_permanent_claim = ROOT
-			}
-
-			custom_tooltip = EDG_SPACE_TT
 			complex_dynamic_effect = {
 				first_custom_tooltip = EDG_BRI_french_tt_yes
 				first_limit = "culture_group = french "
@@ -1150,6 +1140,7 @@ EDG_mission_BRI_slot_2 = {
 		}
 
 		trigger = {
+			culture_group = gaelic
 			army_size = 50
 			army_tradition = 65
 			commandant = 3
@@ -1180,6 +1171,7 @@ EDG_mission_BRI_slot_2 = {
 		}
 
 		trigger = {
+			culture_group = gaelic
 			army_size = 150
 			OR = {
 				army_tradition = 95
@@ -1756,7 +1748,10 @@ EDG_mission_BRI_slot_3 = {
 			hidden_effect = {
 				complete_mission = EDG_mission_BRI_3_5
 			}
-
+			custom_tooltip = " "
+			low_countries_region = {
+				add_permanent_claim = ROOT
+			}
 		}
 	}
 
@@ -1837,7 +1832,15 @@ EDG_mission_BRI_slot_3 = {
 				limit = { NOT = { is_core = ROOT }  NOT = { country_or_non_sovereign_subject_holds = ROOT } }
 				add_permanent_claim = ROOT
 			}
-
+			north_german_region = {
+				add_permanent_claim = ROOT
+			}
+			south_german_region = {
+				add_permanent_claim = ROOT
+			}
+			italy_region = {
+				add_permanent_claim = ROOT
+			}
 			custom_tooltip = EDG_SPACE_TT
 			set_country_flag = EDG_MISSION_BRI_France_development_flag
 			custom_tooltip = EDG_MISSION_BRI_France_development_flag_tt
@@ -1882,8 +1885,6 @@ EDG_mission_BRI_slot_3 = {
 		effect = {
 			custom_tooltip = EDG_on_general_recruited_provide_1_army_tradition_flag_tt
 			set_country_flag = EDG_on_general_recruited_provide_1_army_tradition_flag
-
-
 
 			custom_tooltip = EDG_SPACE_TT
 			aragon_area = {
@@ -2072,11 +2073,6 @@ EDG_mission_BRI_slot_3 = {
 		}
 
 		effect = {
-			low_countries_region = {
-				limit = { NOT = { is_core = ROOT }  NOT = { country_or_non_sovereign_subject_holds = ROOT } }
-				add_permanent_claim = ROOT
-			}
-
 			if = {
 				limit = {
 					has_dlc = "Domination"
@@ -2088,7 +2084,6 @@ EDG_mission_BRI_slot_3 = {
 				change_dip = 2
 				add_dip_power = 100
 			}
-
 		}
 	}
 
@@ -2316,8 +2311,10 @@ EDG_mission_BRI_slot_3 = {
 		trigger = {
 			calc_true_if = {
 				amount = 5
+				desc = EDG_mission_BRI_3_19_tt
 				all_subject_country = {
 					is_subject_of_type = EDG_BRI_march
+					total_development = 100
 				}
 			}
 		}
@@ -3147,24 +3144,16 @@ EDG_mission_BRI_slot_4 = {
 		}
 
 		effect = {
-			italy_region = {
-				limit = { NOT = { is_core = ROOT }  NOT = { country_or_non_sovereign_subject_holds = ROOT } }
-				add_permanent_claim = ROOT
-			}
 			if = {
 				limit = { has_estate = estate_burghers }
 				set_country_flag = fra_enable_italian_bookkeeping_privilege_flag
-				if = {
-					limit = {
-						has_dlc = "Emperor"
-					}
-					custom_tooltip = fra_enable_italian_bookkeeping_privilege_tt
-				}
+				custom_tooltip = fra_enable_italian_bookkeeping_privilege_tt
 				add_estate_loyalty = {
 					estate = estate_burghers
 					loyalty = 15
 				}
 			}
+			custom_tooltip = " "
 			add_mercantilism = 3
 
 			custom_tooltip = EDG_SPACE_TT
@@ -3191,6 +3180,7 @@ EDG_mission_BRI_slot_4 = {
 		}
 
 		trigger = {
+			culture_group = french
 			num_of_infantry = 100
 			army_reformer = 3
 			num_of_owned_provinces_with = {
@@ -3936,7 +3926,7 @@ EDG_mission_BRI_slot_5 = {
 		}
 
 		trigger = {
-
+			culture_group = french
 			num_of_cavalry = 20
 		}
 
@@ -3967,6 +3957,7 @@ EDG_mission_BRI_slot_5 = {
 		}
 
 		trigger = {
+			culture_group = french
 			OR = {
 				crown_land_share = 60
 				monthly_mil = 15
@@ -4035,6 +4026,7 @@ EDG_mission_BRI_slot_5 = {
 
 		trigger = {
 			NOT = { current_age = age_of_discovery }
+			religious_unity = 0.9
 		}
 
 		effect = {

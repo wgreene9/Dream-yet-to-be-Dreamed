@@ -1,0 +1,396 @@
+namespace = ERO_Ecumenical_council_event
+
+#恢复大公教会
+country_event = {
+	id = ERO_Ecumenical_council_event.0
+	title = ERO_Ecumenical_council_event.0.t
+	desc = ERO_Ecumenical_council_event.0.d
+	picture = RELIGION_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+
+	goto = 151 #arguably most important seat
+
+	option = {
+		name = ERO_Ecumenical_council_event.0.a
+		add_adm_power = 50
+		add_dip_power = 50
+		add_mil_power = 50
+		add_patriarch_authority = 0.5
+		custom_tooltip = " "
+		set_global_flag = Restore_greek_Ecumenical_councill_flag
+		custom_tooltip = Restore_greek_Ecumenical_councill_tooltip
+		#重建 大公教会
+		hidden_effect = {
+			ROOT = {
+				country_event = {
+					id = ERO_Ecumenical_council_event.1
+				}
+				save_global_event_target_as = KRO_Ecumenical_council_holder_target
+			}
+		}
+
+
+		custom_tooltip = " "
+		hidden_effect = {
+			unlock_government_reform = { government_reform = ERO_Universal_jurisdiction_reform }
+		}
+		if = {
+			limit = {
+				reform_level = 4
+			}
+			add_government_reform = ERO_Universal_jurisdiction_reform
+		}
+		else = {
+			custom_tooltip = ERO_Universal_jurisdiction_reform_tooltip_effect
+			tooltip = {
+				add_government_reform = ERO_Universal_jurisdiction_reform
+			}
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+#改变普世牧首的控制者
+country_event = {
+	id = ERO_Ecumenical_council_event.1
+	title = none
+	desc = none
+	picture = none
+	hidden = yes
+	is_triggered_only = yes
+	trigger = {
+		owns = 151
+		has_global_flag = Restore_greek_Ecumenical_councill_flag
+		NOT = {
+			tag = event_target:KRO_Ecumenical_council_holder_target
+		}
+		# 151 = {
+		# 	owner = {
+		# 		# NOT = {
+		# 		# 	has_saved_event_target = KRO_Ecumenical_council_holder_target
+		# 		# }
+		# 		NOT = {
+		# 			tag = event_target:KRO_Ecumenical_council_holder_target
+		# 		}
+		# 	}
+		# }
+	}
+	# mean_time_to_happen = {
+	# 	days = 1
+	# }
+	immediate = {
+		#当个事办
+		every_country = {
+			clr_country_flag = KRO_Ecumenical_council_holder_flag
+			remove_country_modifier = KRO_Ecumenical_council_holder_mod
+		}
+		151 = {
+			owner = {
+				save_global_event_target_as = KRO_Ecumenical_council_holder_target
+				set_country_flag = KRO_Ecumenical_council_holder_flag
+				add_country_modifier = {
+					name = KRO_Ecumenical_council_holder_mod
+					duration = -1
+				}
+			}
+		}
+	}
+
+	option = {   #
+		name = ERO_Ecumenical_council_event.1.a
+		ai_chance = {
+			factor = 5
+		}
+	}
+}
+#召开普世大公会议
+country_event = {
+	id = ERO_Ecumenical_council_event.2
+	title = ERO_Ecumenical_council_event.2.t #ecumenical council
+	desc = ERO_Ecumenical_council_event.2.d
+	picture = RELIGION_eventPicture
+
+	is_triggered_only = yes
+
+	goto = ERO_council_prov
+
+	immediate = {
+		hidden_effect = {
+			clr_country_flag = KRO_recent_Ecumenical_council_flag
+			set_country_flag = KRO_recent_Ecumenical_council_flag
+			capital_scope = {
+				save_event_target_as = ERO_council_prov
+			}
+			# random_owned_province = {
+			# 	limit = {
+			# 		religion = orthodox
+			# 	}
+			# 	save_event_target_as = kro_council_prov
+			# }
+			# random_owned_province = {
+			# 	limit = {
+			# 		religion = orthodox
+			# 		development = 15
+			# 	}
+			# 	save_event_target_as = kro_council_prov
+			# }
+			# random_owned_province = {
+			# 	limit = {
+			# 		religion = orthodox
+			# 		development = 25
+			# 	}
+			# 	save_event_target_as = kro_council_prov
+			# }
+		}
+	}
+
+	option = { #强化普世牧首的权威。
+		name = ERO_Ecumenical_council_event.2.a
+
+		ai_chance = {
+			factor = 1
+		}
+		add_patriarch_authority = 0.1
+
+		custom_tooltip = " "
+
+		add_country_modifier = {
+			name = KRO_Patriarchal_Primacy_Revered
+			duration = 7300
+		}
+
+	}
+
+	option = { #让基督之言传遍四方。
+		name = ERO_Ecumenical_council_event.2.b
+		add_years_of_income = 0.5
+		ai_chance = {
+			factor = 1
+		}
+		add_stability_or_adm_power = yes
+
+		custom_tooltip = " "
+
+		add_country_modifier = {
+			name = KRO_Widespread_Holy_Word
+			duration = 7300
+		}
+	}
+
+	option = { #以辩论指引道路
+		name = ERO_Ecumenical_council_event.2.c
+
+		ai_chance = {
+			factor = 1
+		}
+
+		add_dip_power = 50
+		add_adm_power = 50
+		change_innovativeness = 5
+		custom_tooltip = " "
+
+		add_country_modifier = {
+			name = KRO_Path_of_Consensus
+			duration = 7300
+		}
+	}
+
+	option = { #强化圣像
+		name = ERO_Ecumenical_council_event.2.e
+		highlight = yes
+		trigger = {
+			ERO_has_orthodox_religious_icon_trigger = yes
+			religion = orthodox #已 统一 正教会
+		}
+		ai_chance = {
+			factor = 1
+		}
+		custom_tooltip = BYZ_double_current_icon
+		hidden_effect = {
+			if = {
+				limit = {
+					current_icon = icon_eleusa
+				}
+				add_country_modifier = {
+					name = BYZ_icon_eleusa
+					duration = 5475
+				}
+			}
+			else_if = {
+				limit = {
+					current_icon = icon_pancreator
+				}
+				add_country_modifier = {
+					name = BYZ_icon_pancreator
+					duration = 5475
+				}
+			}
+			else_if = {
+				limit = {
+					current_icon = icon_nicholas
+				}
+				add_country_modifier = {
+					name = BYZ_icon_nicholas
+					duration = 5475
+				}
+			}
+			else_if = {
+				limit = {
+					current_icon = icon_climacus
+				}
+				add_country_modifier = {
+					name = BYZ_icon_climacus
+					duration = 5475
+				}
+			}
+			else_if = {
+				limit = {
+					current_icon = icon_michael
+				}
+				add_country_modifier = {
+					name = BYZ_icon_michael
+					duration = 5475
+				}
+			}
+			else_if = {
+				limit = {
+					current_icon = icon_greek_constantine_the_great
+
+				}
+				add_country_modifier = {
+					name = ERO_icon_greek_constantine_the_great
+					duration = 5475
+				}
+			}
+			else_if = {
+				limit = {
+					current_icon = icon_greek_helena
+
+				}
+				add_country_modifier = {
+					name = ERO_icon_greek_helena
+					duration = 5475
+				}
+			}
+			else_if = {
+				limit = {
+					current_icon = icon_greek_theodora
+
+				}
+				add_country_modifier = {
+					name = ERO_icon_greek_theodora
+					duration = 5475
+				}
+			}
+			else_if = {
+				limit = {
+					current_icon = icon_greek_theodosius
+
+				}
+				add_country_modifier = {
+					name = ERO_icon_greek_theodosius
+					duration = 5475
+				}
+			}
+			else_if = {
+				limit = {
+					current_icon = icon_greek_justinian
+
+				}
+				add_country_modifier = {
+					name = ERO_icon_greek_justinian
+					duration = 5475
+				}
+			}
+			else_if = {
+				limit = {
+					current_icon = icon_rus_olga
+				}
+				add_country_modifier = {
+					name = ERO_icon_rus_olga
+					duration = 5475
+				}
+			}
+			else_if = {
+				limit = {
+					current_icon = icon_rus_vladimir
+
+				}
+				add_country_modifier = {
+					name = ERO_icon_rus_vladimir
+					duration = 5475
+				}
+			}
+			else_if = {
+				limit = {
+					current_icon = icon_rus_boris
+				}
+				add_country_modifier = {
+					name = ERO_icon_rus_boris
+					duration = 5475
+				}
+			}
+			else_if = {
+				limit = {
+					current_icon = icon_rus_nevsky
+				}
+				add_country_modifier = {
+					name = ERO_icon_rus_nevsky
+					duration = 5475
+				}
+			}
+			else_if = {
+				limit = {
+					current_icon = icon_rus_dmitry
+				}
+				add_country_modifier = {
+					name = ERO_icon_rus_dmitry
+					duration = 5475
+				}
+			}
+
+		}
+		custom_tooltip = " "
+	}
+}
+#光复五大牧首区
+country_event = {
+	id = ERO_Ecumenical_council_event.3
+	title = ERO_Ecumenical_council_event.3.t
+	desc = ERO_Ecumenical_council_event.3.d
+	picture = RELIGION_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+
+	goto = 151 #arguably most important seat
+
+	option = {
+		name = ERO_Ecumenical_council_event.3.a
+		add_adm_power = 50
+		add_dip_power = 50
+		add_mil_power = 50
+		custom_tooltip = " "
+		ai_chance = {
+			factor = 1
+		}
+		country_event_with_effect_insight = {
+			id = catholic_flavor.3
+			effect = "
+				add_prestige = 25
+				add_legitimacy = 25
+				set_religion_papacy_active = {
+					religion = catholic
+					active = no
+				}
+			"
+		}
+		ROOT = {
+			country_event =  { id =  ERO_Ecumenical_council_event.2 days = 3 }
+		}
+	}
+}
+

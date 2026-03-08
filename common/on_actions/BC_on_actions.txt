@@ -1,0 +1,1003 @@
+on_monthly_pulse = {
+
+	if = {
+		limit = {
+			has_country_flag = DD_ERO_bur_Target_holder_flag
+			has_saved_global_event_target = DD_ERO_bur_Target
+		}
+		country_event = {
+			id = DD_SAN.104
+		}
+	}
+}
+on_province_culture_changed = {
+
+}
+
+on_province_owner_change = {
+	if = { #主流省份修正奖励
+		limit = {
+			owner = {
+				OR = {
+					has_country_flag = SAN_greek_province_level1_flag
+					has_country_flag = SAN_greek_province_level2_flag
+				}
+			}
+		}
+
+		owner = {
+			save_global_event_target_as = ERO_culture_counter_Target
+		}
+
+		if = {
+			limit = {
+				owner = {
+					has_country_flag = SAN_greek_province_level1_flag
+				}
+				culture_group = event_target:ERO_culture_counter_Target
+			}
+			add_province_modifier = {
+				name = SAN_greek_province_modifier_level1
+				duration = -1
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					has_country_flag = SAN_greek_province_level2_flag
+				}
+				culture_group = event_target:ERO_culture_counter_Target
+			}
+			add_province_modifier = {
+				name = SAN_greek_province_modifier_level2
+				duration = -1
+			}
+		}
+	}
+	SAN_on_province_owner_change_effect = yes
+}
+
+on_carolean_raised = {
+}
+
+on_mercenary_recruited = { #佣兵
+		if = { ##########mod added
+			limit = {
+				ROOT = { mercenary_company = ERO_Arvanites_warrior }#阿瓦奈战士
+			}
+			FROM = {
+				add_army_professionalism = 0.05
+			}
+		}
+		if = { ##########mod added
+			limit = {
+				ROOT = { mercenary_company = ERO_Caucasian_warrior }
+			}
+			FROM = {
+				add_army_professionalism = 0.05
+			}
+		}
+		if = { ##########mod added
+			limit = {
+				ROOT = { mercenary_company = ERO_Dacia_Border_Forces }
+			}
+			FROM = {
+				add_army_professionalism = 0.05
+			}
+		}
+		if = { ##########mod added
+			limit = {
+				ROOT = { mercenary_company = ERO_Magyar_mercenaries }
+			}
+			FROM = {
+				add_army_professionalism = 0.05
+			}
+		}
+		if = { ##########mod added
+			limit = {
+				ROOT = { mercenary_company = ERO_Bohemian_Army }
+			}
+			FROM = {
+				add_army_professionalism = 0.05
+			}
+		}
+
+}
+on_startup = {
+	SAN = { country_event = { id = DD_SAN.0 } }
+	SAN = { country_event = { id = DD_SAN_Personal_event.11 days = 60 } }
+}
+
+on_siege_won_province = {  #攻下省份
+	SAN_on_siege_won_province_effect = yes
+
+}
+on_siege_won_country = {
+}
+
+on_battle_won_unit = {
+	if = {
+        limit = {
+			enemy_unit = {
+				unit_owner = {
+					OR = {
+						has_government_mechanic = ERO_restoring_enthusiasm_mechanic
+						has_government_mechanic = ERO_revanchism_power_mechanic
+					}
+				}
+			}
+        }
+		unit_owner = {
+			set_variable = {
+				which = ERO_enthusiasm_kill
+				which = land_units_killed
+			}
+			if = {
+				limit = {
+					NOT = { has_country_flag = ERO_Enthusiasm_cap_flag }
+					check_variable = {
+						which = ERO_enthusiasm_kill
+						value =150001
+					}
+				}
+				set_variable = {
+					which = ERO_enthusiasm_kill
+					value = 150000
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_flag = ERO_Enthusiasm_cap_flag
+					check_variable = {
+						which = ERO_enthusiasm_kill
+						value = 300001
+					}
+				}
+				set_variable = {
+					which = ERO_enthusiasm_kill
+					value = 300000
+				}
+			}
+			while = {
+				limit = {
+					check_variable = {
+						which = ERO_enthusiasm_kill
+						value = 1000
+					}
+				}
+				change_variable = {
+					which = ERO_enthusiasm_kill
+					value = -1000
+				}
+				if = {
+					limit = {
+						has_country_flag = ERO_Enthusiasm_cap_flag
+					}
+					enemy_unit = {
+						unit_owner = {
+							add_government_power = {
+								mechanic_type = ERO_restoring_enthusiasm_mechanic
+								power_type = DD_ERO_restoring_enthusiasm_power
+								value = 0.3
+							}
+							add_government_power = {
+								mechanic_type = ERO_revanchism_power_mechanic
+								power_type = DD_ERO_Flame_of_Divine
+								value = 0.3
+							}
+						}
+					}
+				}
+				else = {
+					enemy_unit = {
+						unit_owner = {
+							add_government_power = {
+								mechanic_type = ERO_restoring_enthusiasm_mechanic
+								power_type = DD_ERO_restoring_enthusiasm_power
+								value = 0.15
+							}
+							add_government_power = {
+								mechanic_type = ERO_revanchism_power_mechanic
+								power_type = DD_ERO_Flame_of_Divine
+								value = 0.15
+							}
+						}
+					}
+				}
+
+			}
+		}
+
+    }
+	if = {
+		limit = {
+			unit_owner = {
+				OR = {
+					has_government_mechanic = ERO_restoring_enthusiasm_mechanic
+					has_government_mechanic = ERO_revanchism_power_mechanic
+				}
+			}
+		}
+		unit_owner = {
+			set_variable = {
+				which = ERO_enthusiasm_kill
+				which = land_units_killed
+			}
+			if = {
+				limit = {
+					NOT = { has_country_flag = ERO_Enthusiasm_cap_flag }
+					check_variable = {
+						which = ERO_enthusiasm_kill
+						value =150001
+					}
+				}
+				set_variable = {
+					which = ERO_enthusiasm_kill
+					value = 150000
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_flag = ERO_Enthusiasm_cap_flag
+					check_variable = {
+						which = ERO_enthusiasm_kill
+						value = 300001
+					}
+				}
+				set_variable = {
+					which = ERO_enthusiasm_kill
+					value = 300000
+				}
+			}
+			while = {
+				limit = {
+					check_variable = {
+						which = ERO_enthusiasm_kill
+						value = 1000
+					}
+				}
+				change_variable = {
+					which = ERO_enthusiasm_kill
+					value = -1000
+				}
+
+				if = {
+					limit = {
+						has_country_flag = ERO_Enthusiasm_cap_flag
+					}
+					add_government_power = {
+						mechanic_type = ERO_restoring_enthusiasm_mechanic
+						power_type = DD_ERO_restoring_enthusiasm_power
+						value = 0.3
+					}
+					add_government_power = {
+						mechanic_type = ERO_revanchism_power_mechanic
+						power_type = DD_ERO_Flame_of_Divine
+						value = 0.3
+					}
+				}
+				else = {
+					add_government_power = {
+						mechanic_type = ERO_restoring_enthusiasm_mechanic
+						power_type = DD_ERO_restoring_enthusiasm_power
+						value = 0.15
+					}
+					add_government_power = {
+						mechanic_type = ERO_revanchism_power_mechanic
+						power_type = DD_ERO_Flame_of_Divine
+						value = 0.15
+					}
+				}
+			}
+		}
+	}
+
+	if = { # level4 奖励
+		limit = {
+			unit_owner = {
+				has_government_mechanic = ERO_revanchism_power_mechanic
+				has_country_flag = revanchism_power_update_level4_flag # 强化神罚之焰4
+			}
+		}
+		unit_owner = {
+			ero_flame_level4_battle_counter_effect = yes
+		}
+	}
+
+	if = {
+		limit = {
+			unit_owner = {
+				has_country_flag = enable_ERO_Exarchate_flag
+			}
+		}
+		unit_owner = {
+			change_variable = {
+				which = ero_battle_win_counter
+				value = 1
+			}
+		}
+		if = { #战胜次数 修正 1 → 2
+			limit = {
+				unit_owner = {
+					has_country_modifier = ERO_Hellenion_update1
+					check_variable = { which = ero_battle_win_counter value = 100 }
+				}
+			}
+			unit_owner = {
+				remove_country_modifier = ERO_Hellenion_update1
+				add_country_modifier = {
+					name = ERO_Hellenion_update2
+					duration = -1
+				}
+			}
+		}
+		if = { #战胜次数 修正 2 → 3
+			limit = {
+				unit_owner = {
+					has_country_modifier = ERO_Hellenion_update2
+					check_variable = { which = ero_battle_win_counter value = 200 }
+				}
+			}
+			unit_owner = {
+				remove_country_modifier = ERO_Hellenion_update2
+				add_country_modifier = {
+					name = ERO_Hellenion_update3
+					duration = -1
+				}
+			}
+		}
+	}
+}
+
+on_war_won = {
+	if = {
+        limit = {
+			root = {
+				OR = {
+					has_government_mechanic = ERO_restoring_enthusiasm_mechanic
+					has_government_mechanic = ERO_revanchism_power_mechanic
+				}
+			}
+        }
+		root = {
+			add_government_power = {
+				mechanic_type = ERO_restoring_enthusiasm_mechanic
+				power_type = DD_ERO_restoring_enthusiasm_power
+				value = 5
+			}
+			add_government_power = {
+				mechanic_type = ERO_revanchism_power_mechanic
+				power_type = DD_ERO_Flame_of_Divine
+				value = 5
+			}
+		}
+	}
+	if = {
+        limit = {
+			from = {
+				OR = {
+					has_government_mechanic = ERO_restoring_enthusiasm_mechanic
+					has_government_mechanic = ERO_revanchism_power_mechanic
+				}
+			}
+        }
+		from = {
+			add_government_power = {
+				mechanic_type = ERO_restoring_enthusiasm_mechanic
+				power_type = DD_ERO_restoring_enthusiasm_power
+				value = -20
+			}
+			add_government_power = {
+				mechanic_type = ERO_revanchism_power_mechanic
+				power_type = DD_ERO_Flame_of_Divine
+				value = -20
+			}
+		}
+	}
+}
+
+on_main_war_won = {
+	if = {
+        limit = {
+			root = {
+				OR = {
+					has_government_mechanic = ERO_restoring_enthusiasm_mechanic
+					has_government_mechanic = ERO_revanchism_power_mechanic
+				}
+			}
+        }
+		root = {
+			add_government_power = {
+				mechanic_type = ERO_restoring_enthusiasm_mechanic
+				power_type = DD_ERO_restoring_enthusiasm_power
+				value = 5
+			}
+			add_government_power = {
+				mechanic_type = ERO_revanchism_power_mechanic
+				power_type = DD_ERO_Flame_of_Divine
+				value = 5
+			}
+		}
+	}
+}
+
+on_general_recruited = {
+	if = {
+        limit = {
+			root = {
+				OR = {
+					has_government_mechanic = ERO_restoring_enthusiasm_mechanic
+					has_government_mechanic = ERO_revanchism_power_mechanic
+				}
+			}
+        }
+		add_government_power = {
+			mechanic_type = ERO_restoring_enthusiasm_mechanic
+			power_type = DD_ERO_restoring_enthusiasm_power
+			value = 5
+		}
+		add_government_power = {
+			mechanic_type = ERO_revanchism_power_mechanic
+			power_type = DD_ERO_Flame_of_Divine
+			value = 5
+		}
+	}
+}
+
+on_admiral_recruited = {
+	if = {
+        limit = {
+			root = {
+				OR = {
+					has_government_mechanic = ERO_restoring_enthusiasm_mechanic
+					has_government_mechanic = ERO_revanchism_power_mechanic
+				}
+			}
+        }
+		add_government_power = {
+			mechanic_type = ERO_restoring_enthusiasm_mechanic
+			power_type = DD_ERO_restoring_enthusiasm_power
+			value = 5
+		}
+		add_government_power = {
+			mechanic_type = ERO_revanchism_power_mechanic
+			power_type = DD_ERO_Flame_of_Divine
+			value = 5
+		}
+	}
+}
+
+on_raze = { #焚掠时
+	if = {
+        limit = {
+			owner = {
+				has_government_mechanic = ERO_revanchism_power_mechanic
+			}
+        }
+		owner = {
+			save_global_event_target_as = flame_counter_Target
+		}
+
+		if = {
+			limit = { #非国教 非 主流文化组 省份
+				OR = {
+					NOT = {
+						culture_group = event_target:flame_counter_Target
+					}
+					NOT = {
+						religion = event_target:flame_counter_Target
+					}
+				}
+			}
+			owner = {
+				ero_flame_counter_effect = yes # 淬炼度+1 效果
+				add_government_power = {
+					mechanic_type = ERO_revanchism_power_mechanic
+					power_type = DD_ERO_Flame_of_Divine
+					value = 5
+				}
+			}
+		}
+
+	}
+
+	if = {
+        limit = {
+			owner = {
+				has_government_mechanic = ERO_revanchism_power_mechanic
+			}
+			owner = {
+				has_country_flag = ERO_punish_Bulgaria_flag
+			}
+        }
+		add_nationalism = -5
+	}
+}
+on_adm_exploited = {
+	if = {
+        limit = {
+			owner = {
+				has_government_mechanic = ERO_revanchism_power_mechanic
+			}
+        }
+		owner = {
+			save_global_event_target_as = flame_counter_Target
+		}
+
+		if = {
+			limit = { #非国教 非 主流文化组 省份
+				OR = {
+					NOT = {
+						culture_group = event_target:flame_counter_Target
+					}
+					NOT = {
+						religion = event_target:flame_counter_Target
+					}
+				}
+			}
+			owner = {
+				ero_flame_counter_effect = yes # 淬炼度+1 效果
+			}
+		}
+
+	}
+}
+on_dip_exploited = {
+	if = {
+        limit = {
+			owner = {
+				has_government_mechanic = ERO_revanchism_power_mechanic
+			}
+        }
+		owner = {
+			save_global_event_target_as = flame_counter_Target
+		}
+
+		if = {
+			limit = { #非国教 非 主流文化组 省份
+				OR = {
+					NOT = {
+						culture_group = event_target:flame_counter_Target
+					}
+					NOT = {
+						religion = event_target:flame_counter_Target
+					}
+				}
+			}
+			owner = {
+				ero_flame_counter_effect = yes # 淬炼度+1 效果
+			}
+		}
+
+	}
+}
+on_mil_exploited = {
+	if = {
+        limit = {
+			owner = {
+				has_government_mechanic = ERO_revanchism_power_mechanic
+			}
+        }
+		owner = {
+			save_global_event_target_as = flame_counter_Target
+		}
+
+		if = {
+			limit = { #非国教 非 主流文化组 省份
+				OR = {
+					NOT = {
+						culture_group = event_target:flame_counter_Target
+					}
+					NOT = {
+						religion = event_target:flame_counter_Target
+					}
+				}
+			}
+			owner = {
+				ero_flame_counter_effect = yes # 淬炼度+1 效果
+			}
+		}
+	}
+}
+
+on_province_religion_converted = {
+	if = {
+        limit = {
+			owner = {
+				has_government_mechanic = ERO_revanchism_power_mechanic
+			}
+        }
+		owner = {
+			save_global_event_target_as = flame_counter_Target
+		}
+
+		if = {
+			limit = { #国教省份
+				religion = event_target:flame_counter_Target
+			}
+			owner = {
+				ero_flame_counter_effect = yes # 淬炼度+1 效果
+			}
+		}
+	}
+
+	if = {
+		limit = {
+			owner = {
+				religion = orthodox
+				has_country_flag = KRO_Ecumenical_council_holder_flag
+			}
+		}
+		export_to_variable = {
+			which = orthodox_convey_pa
+			value = development
+		}
+		while = {
+			limit = {
+				check_variable = {
+					which = orthodox_convey_pa
+					value = 1
+				}
+			}
+			subtract_variable = {
+				which = orthodox_convey_pa
+				value = 1
+			}
+
+			owner = {
+				add_patriarch_authority = 0.005
+			}
+			if = {
+				limit = {
+					owner = {
+						full_idea_group = religious_ideas
+					}
+				}
+				owner = {
+					add_patriarch_authority = 0.003
+				}
+			}
+		}
+	}
+}
+
+# province, manually conversion
+on_province_culture_converted = {
+	if = { #移除特权省份修正
+		limit = {
+			culture_group = byzantine
+			OR = {
+				has_province_modifier = estate_Paroikoi_ban_on_minority_enlistment_privilege_mod
+				has_province_modifier = estate_Paroikoi_lighter_Paroikoi_taxes_privilege_mod
+				has_province_modifier = estate_Paroikoi_manpower_mod
+				has_province_modifier = estate_Paroikoi_mandatory_cultural_assimilation_mod
+				has_province_modifier = estate_Paroikoi_promote_product_mod
+			}
+		}
+		remove_province_modifier = estate_Paroikoi_ban_on_minority_enlistment_privilege_mod
+		remove_province_modifier = estate_Paroikoi_lighter_Paroikoi_taxes_privilege_mod
+		remove_province_modifier = estate_Paroikoi_manpower_mod
+		remove_province_modifier = estate_Paroikoi_mandatory_cultural_assimilation_mod
+		remove_province_modifier = estate_Paroikoi_promote_product_mod
+	}
+	if = { #移除政府能力省份修正
+		limit = {
+			culture_group = byzantine
+			OR = {
+				has_province_modifier = SAN_revanchism_power_modifier1_level2
+				has_province_modifier = SAN_revanchism_power_modifier1_level1
+			}
+		}
+		remove_province_modifier = SAN_revanchism_power_modifier1_level2
+		remove_province_modifier = SAN_revanchism_power_modifier1_level1
+	}
+
+	if = {
+        limit = {
+			owner = {
+				has_government_mechanic = ERO_revanchism_power_mechanic
+			}
+        }
+		owner = {
+			save_global_event_target_as = flame_counter_Target
+		}
+
+		if = {
+			limit = { #主流文化组 省份
+				culture_group = event_target:flame_counter_Target
+			}
+			owner = {
+				ero_flame_counter_effect = yes # 淬炼度+1 效果
+			}
+		}
+	}
+	if = { #移除 保加利亚 省份修正
+		limit = {
+			has_province_modifier = ERO_Forced_evictions_BUL
+			culture_group = byzantine
+		}
+		remove_province_modifier = ERO_Forced_evictions_BUL
+        random_list = { #提供额外奖励
+            1 = {
+                add_base_tax = 1
+            }
+            1 = {
+                add_base_production = 1
+            }
+            1 = {
+                add_base_manpower = 1
+            }
+        }
+	}
+
+	if = { #移除 小亚细亚 省份修正
+		limit = {
+			has_province_modifier = ERO_Forced_evictions_TUR
+			culture_group = byzantine
+		}
+		remove_province_modifier = ERO_Forced_evictions_TUR
+        random_list = { #提供额外奖励
+            1 = {
+                add_base_tax = 1
+            }
+            1 = {
+                add_base_production = 1
+            }
+            1 = {
+                add_base_manpower = 1
+            }
+        }
+	}
+
+	if = { #主流省份修正奖励
+		limit = {
+			owner = {
+				OR = {
+					has_country_flag = SAN_greek_province_level1_flag
+					has_country_flag = SAN_greek_province_level2_flag
+				}
+			}
+		}
+
+		owner = {
+			save_global_event_target_as = ERO_culture_counter_Target
+		}
+
+		if = {
+			limit = {
+				owner = {
+					has_country_flag = SAN_greek_province_level1_flag
+				}
+				culture_group = event_target:ERO_culture_counter_Target
+			}
+			add_province_modifier = {
+				name = SAN_greek_province_modifier_level1
+				duration = -1
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					has_country_flag = SAN_greek_province_level2_flag
+				}
+				culture_group = event_target:ERO_culture_counter_Target
+			}
+			add_province_modifier = {
+				name = SAN_greek_province_modifier_level2
+				duration = -1
+			}
+		}
+	}
+}
+
+on_province_culture_changed = {
+	if = { #移除特权省份修正
+		limit = {
+			culture_group = byzantine
+			OR = {
+				has_province_modifier = estate_Paroikoi_ban_on_minority_enlistment_privilege_mod
+				has_province_modifier = estate_Paroikoi_lighter_Paroikoi_taxes_privilege_mod
+				has_province_modifier = estate_Paroikoi_manpower_mod
+				has_province_modifier = estate_Paroikoi_mandatory_cultural_assimilation_mod
+				has_province_modifier = estate_Paroikoi_promote_product_mod
+			}
+		}
+		remove_province_modifier = estate_Paroikoi_ban_on_minority_enlistment_privilege_mod
+		remove_province_modifier = estate_Paroikoi_lighter_Paroikoi_taxes_privilege_mod
+		remove_province_modifier = estate_Paroikoi_manpower_mod
+		remove_province_modifier = estate_Paroikoi_mandatory_cultural_assimilation_mod
+		remove_province_modifier = estate_Paroikoi_promote_product_mod
+	}
+
+	if = { #移除政府能力省份修正
+		limit = {
+			culture_group = byzantine
+			OR = {
+				has_province_modifier = SAN_revanchism_power_modifier1_level2
+				has_province_modifier = SAN_revanchism_power_modifier1_level1
+			}
+		}
+		remove_province_modifier = SAN_revanchism_power_modifier1_level2
+		remove_province_modifier = SAN_revanchism_power_modifier1_level1
+	}
+	if = { #移除 保加利亚 省份修正
+		limit = {
+			has_province_modifier = ERO_Forced_evictions_BUL
+			culture_group = byzantine
+		}
+		remove_province_modifier = ERO_Forced_evictions_BUL
+        random_list = { #提供额外奖励
+            1 = {
+                add_base_tax = 1
+            }
+            1 = {
+                add_base_production = 1
+            }
+            1 = {
+                add_base_manpower = 1
+            }
+        }
+	}
+
+	if = { #移除 小亚细亚 省份修正
+		limit = {
+			has_province_modifier = ERO_Forced_evictions_TUR
+			culture_group = byzantine
+		}
+		remove_province_modifier = ERO_Forced_evictions_TUR
+        random_list = { #提供额外奖励
+            1 = {
+                add_base_tax = 1
+            }
+            1 = {
+                add_base_production = 1
+            }
+            1 = {
+                add_base_manpower = 1
+            }
+        }
+	}
+	if = { #主流省份修正奖励
+		limit = {
+			owner = {
+				OR = {
+					has_country_flag = SAN_greek_province_level1_flag
+					has_country_flag = SAN_greek_province_level2_flag
+				}
+			}
+		}
+
+		owner = {
+			save_global_event_target_as = ERO_culture_counter_Target
+		}
+
+		if = {
+			limit = {
+				owner = {
+					has_country_flag = SAN_greek_province_level1_flag
+				}
+				culture_group = event_target:ERO_culture_counter_Target
+			}
+			add_province_modifier = {
+				name = SAN_greek_province_modifier_level1
+				duration = -1
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					has_country_flag = SAN_greek_province_level2_flag
+				}
+				culture_group = event_target:ERO_culture_counter_Target
+			}
+			add_province_modifier = {
+				name = SAN_greek_province_modifier_level2
+				duration = -1
+			}
+		}
+	}
+}
+on_adm_development = { #发展度1
+	if = {
+        limit = {
+			owner = {
+				has_government_mechanic = ERO_revanchism_power_mechanic
+			}
+        }
+		owner = {
+			save_global_event_target_as = flame_counter_Target
+		}
+
+		if = {
+			limit = { #主流文化组 省份
+				culture_group = event_target:flame_counter_Target
+			}
+			owner = {
+				add_government_power = {
+					mechanic_type = ERO_revanchism_power_mechanic
+					power_type = DD_ERO_Flame_of_Divine
+					value = 3
+				}
+			}
+		}
+		else = { #非主流文化省份
+			owner = {
+				add_government_power = {
+					mechanic_type = ERO_revanchism_power_mechanic
+					power_type = DD_ERO_Flame_of_Divine
+					value = -6
+				}
+			}
+		}
+	}
+}
+
+on_dip_development = { #发展度2
+	if = {
+        limit = {
+			owner = {
+				has_government_mechanic = ERO_revanchism_power_mechanic
+			}
+        }
+		owner = {
+			save_global_event_target_as = flame_counter_Target
+		}
+
+		if = {
+			limit = { #主流文化组 省份
+				culture_group = event_target:flame_counter_Target
+			}
+			owner = {
+				add_government_power = {
+					mechanic_type = ERO_revanchism_power_mechanic
+					power_type = DD_ERO_Flame_of_Divine
+					value = 3
+				}
+			}
+		}
+		else = { #非主流文化省份
+			owner = {
+				add_government_power = {
+					mechanic_type = ERO_revanchism_power_mechanic
+					power_type = DD_ERO_Flame_of_Divine
+					value = -6
+				}
+			}
+		}
+	}
+}
+
+on_mil_development = { #发展度3
+	if = {
+        limit = {
+			owner = {
+				has_government_mechanic = ERO_revanchism_power_mechanic
+			}
+        }
+		owner = {
+			save_global_event_target_as = flame_counter_Target
+		}
+
+		if = {
+			limit = { #主流文化组 省份
+				culture_group = event_target:flame_counter_Target
+			}
+			owner = {
+				add_government_power = {
+					mechanic_type = ERO_revanchism_power_mechanic
+					power_type = DD_ERO_Flame_of_Divine
+					value = 3
+				}
+			}
+		}
+		else = { #非主流文化省份
+			owner = {
+				add_government_power = {
+					mechanic_type = ERO_revanchism_power_mechanic
+					power_type = DD_ERO_Flame_of_Divine
+					value = -6
+				}
+			}
+		}
+	}
+}

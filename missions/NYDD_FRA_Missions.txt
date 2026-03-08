@@ -5128,6 +5128,12 @@ NYDD_FRA_mission_4_2 = {
 			south_america = {
 				has_discovered = ROOT
 			}
+			if = {
+				limit = {
+					ai = yes
+				}
+				is_year = 1480
+			}
 		}
 		provinces_to_highlight = {
 			OR = {
@@ -6202,7 +6208,7 @@ NYDD_FRA_mission_5_2 = {
 			custom_tooltip = NYDD_FRA_courthouse_tt
 
 			custom_tooltip = fra_enabling_parliamentarism_extra_bonus_tt
-			set_country_flag = fra_powerful_parliament_flag
+			set_country_flag = DD_fra_powerful_parliament_flag
 			hidden_effect = {
 				every_owned_province = {
 					limit = {
@@ -6248,9 +6254,14 @@ NYDD_FRA_mission_5_2 = {
 				}
 				num_of_light_ship = 25
 			}
+			if = {
+				limit = {
+					ai = yes
+				}
+				is_year = 1460
+			}
 		}
 		provinces_to_highlight = {
-
 		}
 		effect = {
 			add_country_modifier = {

@@ -381,6 +381,19 @@ age_of_discovery = {
 						desc = until_end_of_age_of_discovery_desc
 					}
 				}
+				if = {
+					limit = {
+						OR = {
+							tag = SAN
+							was_tag = SAN
+						}
+					}
+					add_country_modifier = {
+						name = ab_SAN_modifier
+						duration = -1
+						desc = until_end_of_age_of_discovery_desc
+					}
+				}
 			}
 			allow = {
 				custom_trigger_tooltip = {
@@ -394,6 +407,8 @@ age_of_discovery = {
 						has_country_flag = DD_is_crusader_tag
 						has_country_flag = DD_is_english_tag
 						tag = NSE
+						tag = SAN
+						was_tag = SAN
 					}
 				}
 			}

@@ -143,17 +143,18 @@ DD_has_papal_modifier = {
 }
 DD_BRA_trigger = {
 	OR = {
-		if = {
-			limit = {
-				area = tirol_area
-			}
-			province_id = 110
-		}
-		else = {
-			hidden_trigger = {
-				always = no
-			}
-		}
+		#想了想，感觉会强制吃掉这里，干脆卡着吧
+		# if = {
+		# 	limit = {
+		# 		area = tirol_area
+		# 	}
+		# 	province_id = 110
+		# }
+		# else = {
+		# 	hidden_trigger = {
+		# 		always = no
+		# 	}
+		# }
 		country_or_non_sovereign_subject_holds = ROOT
 		owner = {
 			if = {

@@ -1,0 +1,148 @@
+namespace = DD_BUL
+
+country_event = { #
+    id = DD_BUL.0
+    title = DD_BUL.0.t
+    desc = DD_BUL.0.d
+    picture = REVOLUTION_eventPicture
+    trigger = {
+        tag = LAT
+        owns = 4704
+        OR = {
+            NOT = {
+                army_size_percentage = 0.5
+            }
+            NOT = {
+                army_size = 10
+            }
+            is_year = 1447
+        }
+        OR = {
+            NOT = {
+                stability = 1
+            }
+            NOT = {
+                manpower = 5
+            }
+			NOT = {
+				war_score = -10
+			}
+        }
+		NOT = {
+			is_year = 1454
+		}
+    }
+    major = yes
+    fire_only_once = yes
+	mean_time_to_happen = {
+		days = 30
+	}
+    option = {
+        name = DD_BUL.0.a
+
+        4704 = {
+            add_core = BU1
+        }
+        release = BU1
+        BU1 = {
+            BUL_Stoyan_ruler = yes # 统治者
+            hidden_effect = {
+                every_province = {
+                    limit = {
+                        is_core = BUL
+                        NOT = {
+                            owned_by = BUL
+                        }
+                    }
+                    add_core = BU1
+                    remove_core = BUL
+                }
+                country_event =  {
+                    id = DD_BUL.1
+                    days = 1
+                }
+            }
+        }
+
+        declare_war_with_cb = {
+			casus_belli = cb_core
+			who = BU1
+			war_goal_province = 4704
+		}
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_BUL.0.b }
+}
+
+country_event = { # 碎枷之日
+    id = DD_BUL.1
+    title = DD_BUL.1.t
+    desc = DD_BUL.1.d
+    picture = SAN_event_picture1
+    is_triggered_only = yes
+    fire_only_once = yes
+    major = yes
+    option = {
+        name = DD_BUL.1.a
+
+        add_treasury = 100
+        BU1 = {
+            capital_scope = {
+                build_to_forcelimit = {
+                    infantry = 1
+                }
+            }
+            add_ruler_modifier = {
+                name = DD_BUL_Gorko_ruler_modifier
+                duration = -1
+            }
+        }
+        custom_tooltip = DD_BUL_1_event_tooltip
+        add_government_reform = bulgarian_tsardom_reform
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_BUL.1.b }
+}
+
+province_event = { #保加利亚的扩张
+	id = DD_BUL.2
+	title = DD_BUL.2.t
+	desc = DD_BUL.2.d
+	picture = SAN_Ravage_eventpicture
+
+    trigger = {
+        culture = bulgarian
+        owner = {
+            NOT = { has_ruler_modifier = DD_BUL_Gorko_ruler_modifier }
+        }
+        controller = {
+            has_ruler_modifier = DD_BUL_Gorko_ruler_modifier
+        }
+	}
+	is_triggered_only = yes
+
+	immediate = {
+        hidden_effect = {  ##割让省份的相关事件
+            controller = {
+                save_global_event_target_as = BUL_province_Target
+            }
+            cede_province = event_target:BUL_province_Target
+        }
+	}
+	option = {
+		name = "DD_BUL.2.a"
+		tooltip = {
+			cede_province = event_target:BUL_province_Target
+		}
+        infantry = event_target:BUL_province_Target
+        ai_chance = {
+            factor = 5
+        }
+	}
+}

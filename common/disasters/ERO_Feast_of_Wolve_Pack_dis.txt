@@ -1,0 +1,63 @@
+ERO_Feast_of_Wolve_Pack_dis = {  #群狼之宴
+	potential = {
+		has_country_flag = enable_ERO_Feast_of_Wolve_Pack_dis_flag
+	}
+	can_start = {
+		custom_trigger_tooltip = {
+			tooltip = ERO_Feast_of_Wolve_Pack_dis_trigger_tooltip
+			has_country_flag = enable_ERO_Feast_of_Wolve_Pack_dis_flag
+		}
+		
+	}
+	can_stop = {
+		has_any_disaster = yes
+	}
+
+	progress = {
+		modifier = {
+			factor = 10
+		}
+		modifier = {
+			factor = 5
+			NOT = { total_development = 1000 }
+		}
+		modifier = {
+			factor = 5
+			NOT = { manpower_percentage = 0.75 }
+		}
+		modifier = {
+			factor = 10
+			NOT = { army_size_percentage = 0.75 }
+		}
+		modifier = {
+			factor = 5
+			NOT = { stability = 1 }
+		}
+	}
+
+	can_end = {
+		NOT = {
+			war_with = event_target:ero_wolve_pack_leader_target
+		}
+	}
+
+	modifier = {
+		warscore_from_battles_modifier = 0.25
+		war_exhaustion_cost = 0.5
+	}
+	on_start = DD_ERO_Feast_of_Wolve_Pack_event.3
+	on_end = DD_ERO_Feast_of_Wolve_Pack_event.7
+	on_progress_effect = {
+
+	}
+
+	on_monthly = {
+		events = {
+		}
+		random_events = {
+        }
+	}
+
+}
+
+

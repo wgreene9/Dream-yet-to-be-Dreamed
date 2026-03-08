@@ -1,0 +1,517 @@
+convert_subject_to_Exarchate = {#将附属转化为将军辖区
+	category = influence
+
+	require_acceptance = no
+	is_visible = {
+		OR = {
+			tag = ERO
+			was_tag = ERO
+		}
+		has_country_flag = enable_ERO_Exarchate_flag
+		FROM = {
+			vassal_of = ROOT
+		}
+	}
+	is_allowed = {
+		is_at_war = no
+		FROM = {
+			is_at_war = no
+			NOT = {
+				liberty_desire = 50
+			}
+			years_in_vassalage_under = {
+				who = ROOT
+				years = 10
+			}
+		}
+		mil_power = 50
+		adm_power = 50
+	}
+	on_accept = {
+		create_subject = {subject = FROM subject_type = ERO_Exarchate_vassal }
+		FROM = {
+			change_country_color = { country = ROOT } # 换色 ，后续整合注意移除
+			change_government = republic
+			add_government_reform = ERO_Exarchate_vassal_reform
+			change_religion = ROOT
+			set_ruler_culture = ROOT
+			set_ruler_religion = ROOT
+		}
+		add_adm_power = -50
+		add_mil_power = -50
+	}
+	ai_will_do = {
+		always = no
+	}
+}
+
+convert_to_ERO_Autocephaly_vassal = {#收附自治牧首区
+	category = influence
+
+	alert_index = 65
+	alert_tooltip = promote_primary_culture_alert_tooltip
+
+	require_acceptance = yes
+	is_visible = {
+		ROOT = {
+			has_country_flag = KRO_Ecumenical_council_holder_flag
+			religion = orthodox
+		}
+		FROM = {
+			OR = {
+				is_subject = no
+				is_subject_of = ROOT
+			}
+			NOT = {
+				is_subject_of_type = ERO_Autocephaly_vassal
+			}
+
+		}
+	}
+	is_allowed = {
+		is_at_war = no
+		FROM = { is_at_war = no religion = orthodox  }
+		FROM = {
+			has_opinion = {
+				who = ROOT
+				value = 100
+			}
+		}
+	}
+	on_accept = {
+		create_subject = {
+			subject = FROM
+			subject_type = ERO_Autocephaly_vassal
+		}
+		FROM = {
+			add_truce_with = ROOT
+		}
+	}
+
+	ai_will_do = { # this is a trigger
+	has_country_flag = KRO_Ecumenical_council_holder_flag
+	OR = {
+		ai_attitude = {
+			who = FROM
+			attitude = attitude_friendly
+		}
+		ai_attitude = {
+			who = FROM
+			attitude = attitude_protective
+		}
+		FROM = {
+			any_neighbor_country = {
+				NOT = { tag = ROOT }
+				FROM = {
+					ai_attitude = {
+						who = PREV
+						attitude = attitude_threatened
+					}
+				}
+			}
+		}
+		FROM = {
+			ai_attitude = {
+				who = ROOT
+				attitude = attitude_threatened
+			}
+		}
+	}
+	NOT = {
+		ai_attitude = {
+			who = FROM
+			attitude = attitude_domineering
+		}
+	}
+	NOT = {
+		ai_attitude = {
+			who = FROM
+			attitude = attitude_hostile
+		}
+	}
+	NOT = {
+		ai_attitude = {
+			who = FROM
+			attitude = attitude_outraged
+		}
+	}
+	NOT = {
+		ai_attitude = {
+			who = FROM
+			attitude = attitude_rebellious
+		}
+	}
+	NOT = {
+		ai_attitude = {
+			who = FROM
+			attitude = attitude_disloyal
+		}
+	}
+	has_opinion = {
+		who = FROM
+		value = 100
+	}
+	}
+	ai_acceptance = {
+        add_entry = {
+            name = DIPLO_OPPINION
+			export_to_variable = {
+				variable_name = ai_value
+				value = opinion
+				who = FROM
+				with = ROOT
+			}
+			multiply_variable = {
+				which = ai_value
+				value = 0.2
+			}
+        }
+		add_entry = {
+			name = AI_TRUST_TOWARDS_ROOT
+			export_to_variable = {
+				variable_name = ai_value
+				value = trust
+				who = FROM
+				with = ROOT
+			}
+			subtract_variable = {
+				which = ai_value
+				value = 50
+			}
+			#1 trust = +4 ai points
+			multiply_variable = {
+				which = ai_value
+				value = 0.4
+			}
+		}
+		add_entry = {
+			name = AI_DIPLOMATIC_REPUTATION
+			export_to_variable = {
+				variable_name = ai_value
+				value = trigger_value:diplomatic_reputation
+			}
+			#1 rep = 4
+			multiply_variable = {
+				which = ai_value
+				value = 4
+			}
+		}
+		add_entry = {
+			name = AI_TOTAL_DEVELOPMENT
+			export_to_variable = {
+				variable_name = ai_value
+				value = total_development
+				who = FROM
+			}
+			#4 dev = -1
+			multiply_variable = {
+				which = ai_value
+				value = -0.25
+			}
+		}
+		add_entry = {
+			name = attitude_neutral_DIPLO_ATTITUDE_TT
+			limit = { FROM = { ai_attitude = { who = ROOT attitude = attitude_neutral } } }
+			export_to_variable = { variable_name = ai_value value = 1 }
+			multiply_variable = { which = ai_value value = -20 }
+		}
+		add_entry = {
+			name = attitude_rivalry_DIPLO_ATTITUDE_TT
+			limit = { FROM = { ai_attitude = { who = ROOT attitude = attitude_rivalry } } }
+			export_to_variable = { variable_name = ai_value value = 1 }
+			multiply_variable = { which = ai_value value = -1000 }
+		}
+		add_entry = {
+			name = attitude_hostile_DIPLO_ATTITUDE_TT
+			limit = { FROM = { ai_attitude = { who = ROOT attitude = attitude_hostile } } }
+			export_to_variable = { variable_name = ai_value value = 1 }
+			multiply_variable = { which = ai_value value = -1000 }
+		}
+		add_entry = {
+			name = attitude_friendly_DIPLO_ATTITUDE_TT
+			limit = { FROM = { ai_attitude = { who = ROOT attitude = attitude_friendly } } }
+			export_to_variable = { variable_name = ai_value value = 1 }
+			multiply_variable = { which = ai_value value = 20 }
+		}
+		add_entry = {
+			name = attitude_threatened_DIPLO_ATTITUDE_TT
+			limit = { FROM = { ai_attitude = { who = ROOT attitude = attitude_threatened } } }
+			export_to_variable = { variable_name = ai_value value = 1 }
+			multiply_variable = { which = ai_value value = 50 }
+		}
+		add_entry = {
+			name = attitude_outraged_DIPLO_ATTITUDE_TT
+			limit = { FROM = { ai_attitude = { who = ROOT attitude = attitude_outraged } } }
+			export_to_variable = { variable_name = ai_value value = 1 }
+			multiply_variable = { which = ai_value value = -1000 }
+		}
+		add_entry = {
+			name = attitude_domineering_DIPLO_ATTITUDE_TT
+			limit = { FROM = { ai_attitude = { who = ROOT attitude = attitude_domineering } } }
+			export_to_variable = { variable_name = ai_value value = 1 }
+			multiply_variable = { which = ai_value value = -1000 }
+		}
+		add_entry = {
+			name = attitude_rebellious_DIPLO_ATTITUDE_TT
+			limit = { FROM = { ai_attitude = { who = ROOT attitude = attitude_rebellious } } }
+			export_to_variable = { variable_name = ai_value value = 1 }
+			multiply_variable = { which = ai_value value = -1000 }
+		}
+		add_entry = {
+			name = attitude_disloyal_DIPLO_ATTITUDE_TT
+			limit = { FROM = { ai_attitude = { who = ROOT attitude = attitude_disloyal } } }
+			export_to_variable = { variable_name = ai_value value = 1 }
+			multiply_variable = { which = ai_value value = -100 }
+		}
+		add_entry = {
+			name = DIPLO_BORDER_DISTANCE_TT
+			export_to_variable = {
+				variable_name = ai_value
+				value = border_distance
+				who = FROM
+				with = ROOT
+			}
+			#2 units = -1
+			multiply_variable = {
+				which = ai_value
+				value = -0.5
+			}
+		}
+	}
+}
+
+
+#正义之战
+dip_action_Orthodox_Great_War = { #大公教会 大圣战 正义之战 dikaios polemos (just war)
+	category = relation
+	require_acceptance = no
+
+	is_visible = {
+		has_country_flag = KRO_Ecumenical_council_holder_flag
+		has_country_flag = ERO_enhence_Ecumenical_council_holder_flag
+	}
+	is_allowed = {
+		patriarch_authority = 0.5
+		is_at_war = no
+		FROM = {
+			NOT = {
+				truce_with = ROOT
+				alliance_with = ROOT
+			}
+		}
+		if = {
+			limit = {
+				FROM = { is_subject = yes }
+			}
+			custom_trigger_tooltip = {
+				tooltip = CANNOT_DO_ACTION_TO_SUBJECTS_TT
+				FROM = { is_subject = no }
+			}
+		}
+		FROM = {
+			NOT = {
+				religion_group = christian
+			}
+			is_subject = no
+		}
+		OR = {
+			any_subject_country = {
+				is_neighbor_of = FROM
+			}
+			FROM = {
+				is_neighbor_of = ROOT
+			}
+		}
+	}
+	on_accept = {
+		add_patriarch_authority = -0.5
+		declare_war_with_cb = {
+			casus_belli = cb_Orthodox_Great_War
+			who = FROM
+		}
+		every_subject_country = {
+			limit = {
+				is_subject_of_type = ERO_Autocephaly_vassal
+				NOT = {
+					liberty_desire = 50
+				}
+			}
+			join_all_offensive_wars_of = ROOT
+		}
+	}
+
+	on_decline = {
+	}
+
+	ai_will_do = { # this is a trigger
+		OR = {
+			ai_attitude = {
+				who = FROM
+				attitude = attitude_threatened
+			}
+			any_neighbor_country = {
+				NOT = { tag = FROM }
+				ROOT = {
+					ai_attitude = {
+						who = PREV
+						attitude = attitude_threatened
+					}
+				}
+			}
+			FROM = {
+				OR = {
+					ai_attitude = {
+						who = ROOT
+						attitude = attitude_domineering
+					}
+					ai_attitude = {
+						who = ROOT
+						attitude = attitude_protective
+					}
+				}
+			}
+		}
+		NOT = { mil_tech = FROM }
+		OR = {
+			NOT = { army_size = FROM }
+			AND = {
+				capital_scope = { is_island = yes }
+				NOT = { navy_size = FROM }
+			}
+			FROM = {
+				military_strength = {
+					who = ROOT
+					value = 2
+				}
+			}
+		}
+		NOT = { has_country_modifier = dissolve_protectorate_timer }
+		NOT = {
+			ai_attitude = {
+				who = FROM
+				attitude = attitude_rivalry
+			}
+		}
+		NOT = {
+			ai_attitude = {
+				who = FROM
+				attitude = attitude_hostile
+			}
+		}
+		NOT = {
+			ai_attitude = {
+				who = FROM
+				attitude = attitude_outraged
+			}
+		}
+		NOT = {
+			ai_attitude = {
+				who = FROM
+				attitude = attitude_domineering
+			}
+		}
+	}
+
+}
+
+integrate_subject_to_Autocephaly = { #整合自治牧首区
+	category = influence
+
+	require_acceptance = no
+
+	is_visible = {
+		FROM = {
+			is_subject_of = ROOT
+			is_subject_of_type = ERO_Autocephaly_vassal
+		}
+		has_country_flag = KRO_Ecumenical_council_holder_flag
+		has_country_flag = ERO_enhence_Ecumenical_council_holder_flag
+	}
+	is_allowed = {
+		ROOT = {
+			overlord_of = FROM
+			is_at_war = no
+			patriarch_authority = 0.15
+		}
+		FROM = {
+			has_opinion = {
+				who = ROOT
+				value = 150
+			}
+			is_at_war = no
+			NOT = {
+				liberty_desire = 50
+			}
+		}
+	}
+	on_accept = {
+		if = {
+			limit = {
+				FROM = {
+					total_development = 240
+				}
+			}
+			ROOT = {
+				if = {
+					limit = {
+						has_country_modifier = ERO_dip_integrate_Autocephaly_modifier
+					}
+					extend_country_modifier = {
+						name = ERO_dip_integrate_Autocephaly_modifier
+						duration = 10950
+					}
+				}
+				else = {
+					add_country_modifier = {
+						name = ERO_dip_integrate_Autocephaly_modifier
+						duration = 10950
+					}
+				}
+			}
+		}
+		else = {
+			FROM = { #每点发展度扣6行政点
+				export_to_variable = {
+					which = KRO_Autocephaly_tol_Development
+					value = total_development
+				}
+				while = {
+					limit = {
+						check_variable = {
+							which = KRO_Autocephaly_tol_Development
+							value = 1
+						}
+					}
+					subtract_variable = {
+						which = KRO_Autocephaly_tol_Development
+						value = 1
+					}
+					ROOT = {
+						if = {
+							limit = {
+								has_country_modifier = ERO_dip_integrate_Autocephaly_modifier
+							}
+							extend_country_modifier = {
+								name = ERO_dip_integrate_Autocephaly_modifier
+								duration = 45
+							}
+						}
+						else = {
+							add_country_modifier = {
+								name = ERO_dip_integrate_Autocephaly_modifier
+								duration = 45
+							}
+						}
+					}
+				}
+			}
+		}
+		ROOT = {
+			inherit = FROM
+			add_patriarch_authority = -0.15
+		}
+	}
+	ai_will_do = {
+		always = no
+	}
+}
