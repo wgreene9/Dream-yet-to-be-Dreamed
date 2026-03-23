@@ -337,9 +337,8 @@ cb_civil_war_triggered_DD = {
 	valid_for_subject = no
 	is_triggered_only = yes
 	prerequisites = {
-
 	}
-	ai_peace_desire = -1000
+	ai_peace_desire = -50
 	war_goal = cb_civil_war_triggered_DD_wargoal
 }
 cb_DD_pirate_raid = {
@@ -393,4 +392,112 @@ cb_untie_france_DD = {
 	}
 
 	war_goal = cb_untie_france_DD_wargoal
+}
+
+cb_VAL_iberia_unification = {
+	valid_for_subject = no
+
+	prerequisites_self = {
+		has_country_flag = val_mil_unite_spain_start
+	}
+
+	prerequisites = {
+		FROM = {
+			NOT = { is_subject_of = ROOT }
+			capital_scope = {
+				region = iberia_region
+			}
+		}
+	}
+	war_goal = war_goal_VAL_unify_iberia
+}
+
+
+cb_EDG_gongyitongmeng_war = {#公益同盟战争
+	exclusive = yes
+	independence = yes
+	valid_for_subject = no
+
+	is_triggered_only = yes
+
+	war_goal = EDG_gongyitongmeng_war
+}
+cb_EDG_FRA_Natural_boundaries_conquer_war = {#推进自然疆界
+	valid_for_subject = no
+
+	prerequisites = {
+		has_any_disaster = no
+		OR = {
+			FROM = {
+				is_neighbor_of = root
+				NOT = { is_subject_of = root }
+			}
+			any_subject_country = {
+				is_neighbor_of = FROM
+			}
+		}
+		FROM = {
+			capital_scope = {
+				continent = europe
+			}
+		}
+		has_country_flag = cb_EDG_FRA_Natural_boundaries_conquer_war_enable_flag
+		is_revolutionary = no
+	}
+
+	war_goal = EDG_FRA_Natural_boundaries_conquer_war
+}
+
+cb_ERO_forced_Autocephaly = {  #强迫牧首区 宣扬正信
+	valid_for_subject = no
+
+	prerequisites = {
+		OR = {
+			AND = {
+				has_country_flag = KRO_Ecumenical_council_holder_flag
+				FROM = {
+					NOT = {
+						is_subject_of = ROOT
+					}
+					is_neighbor_of = ROOT
+					religion_group = ROOT
+				}
+			}
+			AND = {
+				has_country_flag = ERO_cb_spread_the_true_faith_rus_effect_flag
+				FROM = {
+					capital_scope = {
+						OR = {
+							region = russia_region
+							region = ruthenia_region
+						}
+					}
+				}
+			}
+		}
+		OR = {
+			religion = orthodox
+			religion = greek_orthodox
+			religion = rus_orthodox
+		}
+
+	}
+	war_goal = ERO_forced_Autocephaly_goal
+}
+
+cb_Orthodox_Great_War = { #正教大圣战
+	valid_for_subject = no
+	holy_war = yes
+	is_triggered_only = yes
+	war_goal = Orthodox_Great_War_goal
+}
+
+
+cb_Anti_ERO_Roman_Hegemony_War = { #反罗马霸权
+	valid_for_subject = no
+
+	is_triggered_only = yes
+	ai_peace_desire = -25
+
+	war_goal = Anti_ERO_Roman_Hegemony_War_goal
 }

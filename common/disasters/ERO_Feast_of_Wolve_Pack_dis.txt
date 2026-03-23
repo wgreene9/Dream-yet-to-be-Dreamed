@@ -7,7 +7,7 @@ ERO_Feast_of_Wolve_Pack_dis = {  #群狼之宴
 			tooltip = ERO_Feast_of_Wolve_Pack_dis_trigger_tooltip
 			has_country_flag = enable_ERO_Feast_of_Wolve_Pack_dis_flag
 		}
-		
+
 	}
 	can_stop = {
 		has_any_disaster = yes
@@ -38,6 +38,10 @@ ERO_Feast_of_Wolve_Pack_dis = {  #群狼之宴
 	can_end = {
 		NOT = {
 			war_with = event_target:ero_wolve_pack_leader_target
+		}
+		is_at_war = no
+		hidden_trigger = {
+			has_country_flag = DD_ERO_Feast_of_Wolve_Pack_event_3a_flag
 		}
 	}
 

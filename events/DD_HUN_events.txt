@@ -22,6 +22,7 @@ country_event = {
 			is_subject = no
 			exists = yes
 		}
+		always = no
 	}
 	option = {
 		name = DD_HUN_1a
@@ -59,6 +60,7 @@ country_event = {
 
 }
 #2 匈牙利继承危机
+#顶替遗嘱继承，因为这样好像更有意思
 country_event = {
 	id = DD_HUN.2
 	title = DD_HUN_2_t
@@ -67,9 +69,10 @@ country_event = {
 
 	is_triggered_only = yes
 	trigger = {
-		has_global_flag = DD_BOH_LUX_path_flag_global
+		#has_global_flag = DD_BOH_LUX_path_flag_global
 		is_subject = no
-		always = no
+		exists = yes
+		#always = no
 	}
 	major = yes
 
@@ -85,9 +88,11 @@ country_event = {
 		every_country = {
 			limit = {
 				exists = yes
+				is_subject = no
 				OR = {
 					tag = TRA
 					tag = BOH
+					tag = SLO
 				}
 			}
 			add_casus_belli = {
@@ -100,18 +105,53 @@ country_event = {
 	option = {
 		name = DD_HUN_2b
 		trigger = {
-			exists = BOH
-			BOH = {
-				has_country_flag = DD_BOH_LUX_path_flag
+			OR = {
+				AND = {
+					SLO = {
+						exists = yes
+						is_subject = no
+						is_Luxemburg_dynasty = yes
+					}
+					NOT = {
+						BOH = {
+							has_country_flag = DD_BOH_LUX_path_flag
+						}
+					}
+				}
+				AND = {
+					BOH = {
+						exists = yes
+						is_subject = no
+						is_Luxemburg_dynasty = yes
+						has_country_flag = DD_BOH_LUX_path_flag
+					}
+				}
 			}
 		}
 		if = {
 			limit = {
+				exists = SLO
+				SLO = {
+					ai = yes
+				}
+				NOT = {
+					BOH = {
+						has_country_flag = DD_BOH_LUX_path_flag
+					}
+				}
+			}
+			DD_BOH_1b = yes
+			inherit = SLO
+		}
+		else_if = {
+			limit = {
 				ai = no
 				BOH = {
 					ai = yes
+					has_country_flag = DD_BOH_LUX_path_flag
 				}
 			}
+			DD_BOH_1b = yes
 			create_subject = {
 				subject_type = personal_union
 				subject = BOH

@@ -574,6 +574,7 @@ country_event = {
 		name = DD_HRE_12a
 		#custom_tooltip = DD_HRE_12a_tt
 		set_global_flag = DD_HRE_free_election_flag
+		clr_global_flag = DD_HRE_hre_inheritable_flag
 		emperor = {
 			hre_inheritable = no
 		}
@@ -593,7 +594,6 @@ country_event = {
 			event_target:hre_strongest_country_1 = {
 				set_emperor = yes
 			}
-
 		}
 	}
 }
@@ -861,8 +861,8 @@ country_event = {
 		set_country_flag = hre_religion_changed
 		emperor = {
 			excommunicate = emperor
-			set_in_empire = no
 		}
+		custom_tooltip = " "
 		if = {
 			limit = {
 				PAP = {
@@ -886,6 +886,23 @@ country_event = {
 							is_league_leader = yes
 							religion = anglican
 						}
+						set_emperor = yes
+					}
+				}
+				else = {
+					pick_best_tags = {
+						global_trigger = "
+							is_subject = no
+							NOT = { tag = emperor }
+							is_part_of_hre = yes
+							government = monarchy
+							religion = anglican
+						"
+						scale = total_development
+						1 = yes
+						event_target_name = hre_strongest_country
+					}
+					event_target:hre_strongest_country_1 = {
 						set_emperor = yes
 					}
 				}
@@ -930,6 +947,23 @@ country_event = {
 						set_emperor = yes
 					}
 				}
+				else = {
+					pick_best_tags = {
+						global_trigger = "
+							is_subject = no
+							NOT = { tag = emperor }
+							is_part_of_hre = yes
+							government = monarchy
+							religion = catholic
+						"
+						scale = total_development
+						1 = yes
+						event_target_name = hre_strongest_country
+					}
+					event_target:hre_strongest_country_1 = {
+						set_emperor = yes
+					}
+				}
 				set_hre_heretic_religion = empire_catholic
 				enable_religion = catholic
 				set_hre_religion = catholic
@@ -956,10 +990,14 @@ country_event = {
 					has_global_flag = DD_HRE_free_election_flag
 				}
 			}
+			set_global_flag = DD_HRE_free_election_flag
+			clr_global_flag = DD_HRE_hre_inheritable_flag
 			emperor = {
 				hre_inheritable = no
 			}
 		}
+		custom_tooltip = " "
+
 	}
 	after = {
 	}

@@ -1673,6 +1673,10 @@ DD_on_new_heir_effect = {
 }
 #懒得改历史文件，用OA
 DD_change_history = {
+	HAI = {
+		define_ruler = {
+		}
+	}
 	SWA = {
 		create_marriage = BAV
 	}
@@ -3779,11 +3783,13 @@ DD_on_dependency_gained_effect = {
 			NOT = {
 				has_global_flag = DD_HRE_free_election_flag
 			}
+			has_global_flag = DD_HRE_hre_inheritable_flag
 		}
 		FROM = {
 			hre_inheritable = no
 		}
 		set_global_flag = DD_HRE_free_election_flag
+		clr_global_flag = DD_HRE_hre_inheritable_flag
 	}
 	FROM = {
 		clr_country_flag = DD_italy_war_competitor_flag

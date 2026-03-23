@@ -80,12 +80,12 @@ Orthodox_Great_War_goal = { #大公教会圣战 正义之战 dikaios polemos (ju
 
 
 Anti_ERO_Roman_Hegemony_War_goal = { #肢解罗马
-	type = take_capital
+	type = superiority
 
 	attacker = {
 		badboy_factor = 0.1
 		prestige_factor = 2
-		peace_cost_factor = 1
+		peace_cost_factor = 1.0
 
 		peace_options = {
 			po_ERO_Roman_Hegemony_War_be
@@ -94,12 +94,12 @@ Anti_ERO_Roman_Hegemony_War_goal = { #肢解罗马
 	}
 
 	defender = {
-		badboy_factor = 0.5
+		badboy_factor = 1
 		prestige_factor = 2
-		peace_cost_factor = 1
-		allowed_provinces = {
-			always = yes
-		}
+		peace_cost_factor = 1.0
+		# allowed_provinces = {
+		# 	always = yes
+		# }
 
 		peace_options = {
 			po_ERO_Roman_Hegemony_War_ge

@@ -429,6 +429,17 @@ country_event = { #狂潮
                     }
                 }
                 add_territorial_core = ROOT
+				if = {
+					limit = {
+						controlled_by = ROOT
+						is_capital = no
+					}
+					province_event = {
+						id = DD_SAN.101
+						days = 10
+						random = 10
+					}
+				}
             }
         }
         add_country_modifier = {
@@ -849,11 +860,9 @@ country_event = { #佩拉公约的裂痕 伊庇鲁斯的再叛离 （狄奥多�
         release = EPV
         EPV = {
             create_alliance = VEN
-            capital_scope = {
-                build_to_forcelimit = {
-                    infantry = 1
-                }
-            }
+            hidden_effect = {
+				NYDD_country_start_effect = yes
+			}
             add_country_modifier = {
                 name = EPV_modifier
                 duration = 7300
@@ -3470,7 +3479,7 @@ country_event = { #悼念之夜 II
                     NOT = {
                         has_ruler_flag = Finish_SAN_consort_flag
                     }
-                    has_consort = no
+                    #has_consort = no
                 }
                 country_event = {
                     id = DD_SAN_Personal_event.51
@@ -3588,6 +3597,11 @@ country_event = { # 安娜·诺塔拉斯（摩里亚） 莫奈姆瓦夏
     is_triggered_only = yes
     option = {  #
         name = DD_SAN_Personal_event.21.a
+		trigger = {
+			NOT = {
+				has_ruler_flag = Finish_SAN_consort_flag
+			}
+		}
 
         set_ruler_flag = Finish_SAN_consort_flag
 
@@ -3800,7 +3814,11 @@ country_event = { #海伦娜·巴列奥略（爱琴海）
     is_triggered_only = yes
     option = {  #
         name = DD_SAN_Personal_event.31.a
-
+		trigger = {
+			NOT = {
+				has_ruler_flag = Finish_SAN_consort_flag
+			}
+		}
         vassalize = LSW
 
         set_ruler_flag = Finish_SAN_consort_flag
@@ -4003,7 +4021,11 @@ country_event = { #伊莲娜·斯特拉提戈普洛斯（色雷斯）
 	is_triggered_only = yes
     option = {  #
         name = DD_SAN_Personal_event.41.a
-
+		trigger = {
+			NOT = {
+				has_ruler_flag = Finish_SAN_consort_flag
+			}
+		}
         set_ruler_flag = Finish_SAN_consort_flag
 
         add_ruler_modifier = { #
@@ -4158,7 +4180,11 @@ country_event = { #狄奥多拉·加布里埃洛普洛斯（伊庇鲁斯）
 
     option = {  #
         name = DD_SAN_Personal_event.51.a
-
+		trigger = {
+			NOT = {
+				has_ruler_flag = Finish_SAN_consort_flag
+			}
+		}
         set_ruler_flag = Finish_SAN_consort_flag
         add_ruler_modifier = { #
             name = SAN_support_of_Pindus
@@ -4360,6 +4386,7 @@ country_event = { #
     picture = HRE_eventPicture
     trigger = {
         tag = ERO
+		ai = no
         total_development = 1000
         has_government_mechanic = ERO_revanchism_power_mechanic # 图图线
         NOT = {
@@ -4380,24 +4407,24 @@ country_event = { #
 		}
 		any_country = {
 			ai = yes
-            NOT = { tag = ERO }
+            NOT = { tag = ROOT }
             NOT = {
                 has_opinion = {
-                    who = ERO
+                    who = ROOT
                     value = -120
                 }
             }
-            NOT = { war_with = ERO }
-            NOT = { alliance_with = ERO }
+            NOT = { war_with = ROOT }
+            NOT = { alliance_with = ROOT }
             is_subject = no
             NOT = {
-                truce_with = ERO
+                truce_with = ROOT
             }
             OR = {
                 total_development = 500
-                is_rival = ERO
+                is_rival = ROOT
                 is_great_power = yes
-                is_enemy = ERO
+                is_enemy = ROOT
             }
             is_at_war = no
 		}
@@ -4411,26 +4438,27 @@ country_event = { #
 
         random_country = { #随机国家被设置为领袖
             limit = {
-                NOT = { tag = root }
-                NOT = {
-                    has_opinion = {
-                        who = root
-                        value = -120
-                    }
-                }
-                NOT = { war_with = root }
-                NOT = { alliance_with = root }
-                is_subject = no
-                NOT = {
-                    truce_with = root
-                }
-                OR = {
-                    total_development = 500
-                    is_rival = root
-                    is_great_power = yes
-                    is_enemy = ERO
-                }
-                is_at_war = no
+				ai = yes
+				NOT = { tag = ROOT }
+				NOT = {
+					has_opinion = {
+						who = ROOT
+						value = -120
+					}
+				}
+				NOT = { war_with = ROOT }
+				NOT = { alliance_with = ROOT }
+				is_subject = no
+				NOT = {
+					truce_with = ROOT
+				}
+				OR = {
+					total_development = 500
+					is_rival = ROOT
+					is_great_power = yes
+					is_enemy = ROOT
+				}
+				is_at_war = no
             }
             hidden_effect = {
                 save_global_event_target_as = ero_wolve_pack_leader_target
@@ -4613,7 +4641,7 @@ country_event = { #开战
         }
 
         custom_tooltip = ERO_end_Feast_of_Wolve_Pack_dis_tip
-
+		set_country_flag = DD_ERO_Feast_of_Wolve_Pack_event_3a_flag
         ai_chance = {
             factor = 5
         }
@@ -4627,8 +4655,18 @@ country_event = { #胜利
     title = DD_ERO_Feast_of_Wolve_Pack_event.4.t
     desc = DD_ERO_Feast_of_Wolve_Pack_event.4.d
     picture = ERO_dream_of_Rome_eventPicture
-    is_triggered_only = yes
     major = yes
+	fire_only_once = yes
+	trigger = {
+		has_country_flag = DD_ERO_Feast_of_Wolve_Pack_event_3a_flag
+		war_score_against = {
+			who = event_target:ero_wolve_pack_leader_target
+			value = 80
+		}
+	}
+	mean_time_to_happen = {
+		days = 1
+	}
     option = {
         name = DD_ERO_Feast_of_Wolve_Pack_event.4.a
 
@@ -4681,6 +4719,15 @@ country_event = { #胜利
         }
 
     }
+	immediate = {
+		hidden_effect = {
+			set_country_flag = DD_cant_not_sent_peace_flag
+		}
+	}
+	after = {
+		clr_country_flag = DD_cant_not_sent_peace_flag
+		clr_country_flag = DD_ERO_Feast_of_Wolve_Pack_event_3a_flag
+	}
 	# option = { name = DD_ERO_Feast_of_Wolve_Pack_event.4.b }
 }
 
@@ -4689,8 +4736,20 @@ country_event = { #失败
     title = DD_ERO_Feast_of_Wolve_Pack_event.5.t
     desc = DD_ERO_Feast_of_Wolve_Pack_event.5.d
     picture = COUNTRY_COLLAPSE_eventPicture
-    is_triggered_only = yes
     major = yes
+	trigger = {
+		has_country_flag = DD_ERO_Feast_of_Wolve_Pack_event_3a_flag
+		NOT = {
+			war_score_against = {
+				who = event_target:ero_wolve_pack_leader_target
+				value = -80
+			}
+		}
+	}
+	fire_only_once = yes
+	mean_time_to_happen = {
+		days = 1
+	}
     option = {
         name = DD_ERO_Feast_of_Wolve_Pack_event.5.a
 
@@ -4740,6 +4799,15 @@ country_event = { #失败
         }
 
     }
+	immediate = {
+		hidden_effect = {
+			set_country_flag = DD_cant_not_sent_peace_flag
+		}
+	}
+	after = {
+		clr_country_flag = DD_cant_not_sent_peace_flag
+		clr_country_flag = DD_ERO_Feast_of_Wolve_Pack_event_3a_flag
+	}
 	# option = { name = DD_ERO_Feast_of_Wolve_Pack_event.5.b }
 }
 
@@ -4750,15 +4818,28 @@ country_event = {
     picture = BATTLE_eventPicture
     is_triggered_only = yes
     immediate = {
-        set_country_flag = end_ERO_Feast_of_Wolve_war  #战争结束计数标志
-        clr_country_flag = enable_ERO_Feast_of_Wolve_Pack_dis_flag  #结束此次灾难
+		hidden_effect = {
+			clr_country_flag = end_ERO_Feast_of_Wolve_war
+			set_country_flag = end_ERO_Feast_of_Wolve_war  #战争结束计数标志
+			clr_country_flag = enable_ERO_Feast_of_Wolve_Pack_dis_flag  #结束此次灾难
+		}
     }
     major = yes
     option = {
         name = DD_ERO_Feast_of_Wolve_Pack_event.7.a
 
         add_war_exhaustion = -10
-        custom_tooltip = DD_ERO_Feast_of_Wolve_Pack_event_7_effect
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = finish_ERO_Feast_of_Wolve_Pack_dis_flag
+				}
+			}
+			custom_tooltip = DD_ERO_Feast_of_Wolve_Pack_event_7_effect
+		}
+		else = {
+			custom_tooltip = DD_ERO_Feast_of_Wolve_Pack_event_4_effect
+		}
         hidden_effect = {
             every_country = {
                 limit = {
@@ -4786,6 +4867,9 @@ country_event = {
         }
 
     }
+	after = {
+		clr_country_flag = DD_ERO_Feast_of_Wolve_Pack_event_3a_flag
+	}
 	# option = { name = DD_ERO_Feast_of_Wolve_Pack_event.5.b }
 }
 
@@ -5046,6 +5130,12 @@ country_event = { # 都拉其翁（城市）
         ai_chance = {
             factor = 5
         }
+		hidden_effect = {
+			country_event = {
+				id = DD_ERO_recover_events.9
+				days = 10
+			}
+		}
 
     }
 	# option = { name = DD_ERO_recover_events.8.b }
@@ -5080,6 +5170,9 @@ country_event = { #  阿尔巴尼亚 融合 [都拉其翁 后续]
 				culture = albanian
 				NOT = { religion = ROOT }
 			}
+		}
+		any_owned_province = {
+			culture = albanian
 		}
 		# owns_all_provinces = {
 		# 	culture = albanian

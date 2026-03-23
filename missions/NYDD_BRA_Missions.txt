@@ -992,6 +992,7 @@ NYDD_BRA_mission_3 = {
 			south_german_region = {
 				type = all
 				OR = {
+					province_id = 110
 					area = carinthia_area
 					country_or_subject_holds = ROOT
 				}
@@ -1007,6 +1008,9 @@ NYDD_BRA_mission_3 = {
 			}
 			NOT = {
 				province_id = 13
+			}
+			NOT = {
+				province_id = 110
 			}
 			NOT = {
 				country_or_subject_holds = ROOT
@@ -2355,7 +2359,7 @@ NYDD_BRA_mission2_2 = {
 			NYDD_BRA_france
 		}
 		trigger = {
-			FR2 = {
+			AQT = {
 				OR = {
 					exists = NO
 					is_subject_of = ROOT
@@ -3651,19 +3655,19 @@ NYDD_BRA_mission2_5 = {
 						has_dlc = "Emperor"
 					}
 				}
-				NOT = { great_power_rank = 6 }
+				NOT = { great_power_rank = 4 }
 			}
 			else = {
 				total_development = 500
 			}
-			army_size = 200
+			army_size = 100
 			power_projection = 25
 			if = {
 				limit = {
 					has_dlc = "Mandate of Heaven"
 				}
 				num_of_age_rewards_taken = {
-					amount = 4
+					amount = 2
 				}
 			}
 		}
