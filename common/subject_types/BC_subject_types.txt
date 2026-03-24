@@ -39,7 +39,6 @@ ERO_Exarchate_vassal = { #将军辖区
 	overlord_protects_external = yes # 宗主是否有保护义务
 	overlord_can_attack = no #宗主可以进攻
 	can_be_annexed = yes # 可吞并
-	trust_on_start = 15 #信任加成
 	share_rebel_popup = yes # 共享叛乱消息
 	military_focus = 1 #附属国在军队和要塞上花多少钱的系数
 	does_overlord_size_count_for_warscore_cost = yes
@@ -55,7 +54,7 @@ ERO_Exarchate_vassal = { #将军辖区
 	can_union_break = no #宗主可以强制解除附属关系
 	overlord_can_fabricate_for = yes #宗主可以帮助附属国建造建筑物
 	#forcelimit_bonus = 0.5 #附属国的军队上限奖励系数
-	forcelimit_to_overlord = 0.5 #附属国的军队上限奖励系数
+	#forcelimit_to_overlord = 0.5 #附属国的军队上限奖励系数
 	##独立相关设定
 	trust_on_start = 60
 	base_liberty_desire = -15
@@ -65,7 +64,7 @@ ERO_Exarchate_vassal = { #将军辖区
 	should_quit_wars_on_activation = yes
 	#宗主收入
 	pays_overlord = 0.3 #附属国向领主缴纳的税收奖励系数
-	forcelimit_to_overlord = 0.2
+	forcelimit_to_overlord = 0.25
 	#关系修正
 	overlord_opinion_modifier = is_vassal
 	subject_opinion_modifier = is_vassal
@@ -144,9 +143,9 @@ ERO_Exarchate_vassal = { #将军辖区
 ERO_Autocephaly_vassal = { #自治牧首区
 	copy_from = default
 	# Triggers:
-	is_potential_overlord = {
-		has_country_flag = KRO_Ecumenical_council_holder_flag
-	}
+	# is_potential_overlord = {
+	# 	has_country_flag = KRO_Ecumenical_council_holder_flag
+	# }
 
 	# Graphics:
 	sprite = GFX_icon_ERO_Autocephaly_vassal
@@ -181,7 +180,6 @@ ERO_Autocephaly_vassal = { #自治牧首区
 	overlord_protects_external = yes # 宗主是否有保护义务
 	overlord_can_attack = no #宗主可以进攻
 	can_be_annexed = no # 可吞并
-	trust_on_start = 10 #信任加成
 	share_rebel_popup = yes # 共享叛乱消息
 	military_focus = 0.5 #附属国在军队和要塞上花多少钱的系数
 	does_overlord_size_count_for_warscore_cost = yes
@@ -196,7 +194,6 @@ ERO_Autocephaly_vassal = { #自治牧首区
 	can_union_break = yes #宗主可以强制解除附属关系
 	overlord_can_fabricate_for = yes #宗主可以帮助附属国建造建筑物
 	#forcelimit_bonus = 0 #附属国的军队上限奖励系数
-	forcelimit_to_overlord = 0
 	#独立相关设定
 	trust_on_start = 55
 	base_liberty_desire = -1

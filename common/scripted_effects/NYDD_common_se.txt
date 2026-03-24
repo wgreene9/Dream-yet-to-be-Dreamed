@@ -1,4 +1,27 @@
 
+DD_event_preview = {
+	custom_tooltip = DD_event_preview_tt
+}
+DD_allow_cb_imperial_effect = {
+	if = {
+		limit = {
+			OR = {
+				dip_tech = 23
+				invasion_nation = yes
+				has_country_flag = DD_cb_imperial_allow_flag
+			}
+		}
+		custom_tooltip = DD_allow_cb_imperial_effect_tt2
+		add_country_modifier = {
+			name = DD_allow_cb_imperial_effect_modifier
+			duration = 9125
+		}
+	}
+	else = {
+		custom_tooltip = DD_allow_cb_imperial_effect_tt
+		set_country_flag = DD_cb_imperial_allow_flag
+	}
+}
 DD_LOM_spawn_rebel = {
 	if = {
 		limit = {

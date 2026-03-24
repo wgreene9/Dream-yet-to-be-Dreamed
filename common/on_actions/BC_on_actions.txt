@@ -11,7 +11,6 @@ on_monthly_pulse = {
 	}
 }
 on_province_culture_changed = {
-
 }
 
 on_province_owner_change = {
@@ -316,36 +315,52 @@ on_battle_won_unit = {
 				value = 1
 			}
 		}
-		if = { #战胜次数 修正 1 → 2
+		if = {
 			limit = {
 				unit_owner = {
-					has_country_modifier = ERO_Hellenion_update1
-					check_variable = { which = ero_battle_win_counter value = 100 }
+					mission_completed = SAN_Unconquered_Tagma
 				}
 			}
 			unit_owner = {
-				remove_country_modifier = ERO_Hellenion_update1
-				add_country_modifier = {
-					name = ERO_Hellenion_update2
-					duration = -1
+				change_variable = {
+					which = ero_battle_win_counter2
+					value = 1
 				}
 			}
-		}
-		if = { #战胜次数 修正 2 → 3
-			limit = {
+			#战胜次数 修正 1 → 2
+			if = {
+				limit = {
+					unit_owner = {
+						has_country_modifier = ERO_Hellenion_update1
+						check_variable = { which = ero_battle_win_counter2 value = 100 }
+					}
+				}
 				unit_owner = {
-					has_country_modifier = ERO_Hellenion_update2
-					check_variable = { which = ero_battle_win_counter value = 200 }
+					remove_country_modifier = ERO_Hellenion_update1
+					add_country_modifier = {
+						name = ERO_Hellenion_update2
+						duration = -1
+					}
 				}
 			}
-			unit_owner = {
-				remove_country_modifier = ERO_Hellenion_update2
-				add_country_modifier = {
-					name = ERO_Hellenion_update3
-					duration = -1
+			#战胜次数 修正 2 → 3
+			if = {
+				limit = {
+					unit_owner = {
+						has_country_modifier = ERO_Hellenion_update2
+						check_variable = { which = ero_battle_win_counter2 value = 200 }
+					}
+				}
+				unit_owner = {
+					remove_country_modifier = ERO_Hellenion_update2
+					add_country_modifier = {
+						name = ERO_Hellenion_update3
+						duration = -1
+					}
 				}
 			}
 		}
+
 	}
 }
 
@@ -624,7 +639,11 @@ on_province_religion_converted = {
 	if = {
 		limit = {
 			owner = {
-				religion = orthodox
+				OR = {
+					religion = orthodox
+					religion = rus_orthodox
+					religion = greek_orthodox
+				}
 				has_country_flag = KRO_Ecumenical_council_holder_flag
 			}
 		}
@@ -645,7 +664,7 @@ on_province_religion_converted = {
 			}
 
 			owner = {
-				add_patriarch_authority = 0.005
+				add_patriarch_authority = 0.001
 			}
 			if = {
 				limit = {
@@ -654,7 +673,7 @@ on_province_religion_converted = {
 					}
 				}
 				owner = {
-					add_patriarch_authority = 0.003
+					add_patriarch_authority = 0.001
 				}
 			}
 		}

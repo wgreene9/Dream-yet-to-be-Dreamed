@@ -8079,8 +8079,16 @@ kiev_pechersk_lavra = {
 
 	#can we build it?
 	build_trigger = {
-		province_is_or_accepts_religion = {
-			religion = rus_orthodox
+		OR = {
+			province_is_or_accepts_religion = {
+				religion = greek_orthodox
+			}
+			province_is_or_accepts_religion = {
+				religion = orthodox
+			}
+			province_is_or_accepts_religion = {
+				religion = rus_orthodox
+			}
 		}
 	}
 
@@ -8096,15 +8104,31 @@ kiev_pechersk_lavra = {
 
 	#can our country use it?
 	can_use_modifiers_trigger = {
-		province_is_or_accepts_religion = {
-			religion = rus_orthodox
+		OR = {
+			province_is_or_accepts_religion = {
+				religion = greek_orthodox
+			}
+			province_is_or_accepts_religion = {
+				religion = orthodox
+			}
+			province_is_or_accepts_religion = {
+				religion = rus_orthodox
+			}
 		}
 	}
 
 	#can our country upgrade it?
 	can_upgrade_trigger = {
-		province_is_or_accepts_religion = {
-			religion = rus_orthodox
+		OR = {
+			province_is_or_accepts_religion = {
+				religion = greek_orthodox
+			}
+			province_is_or_accepts_religion = {
+				religion = orthodox
+			}
+			province_is_or_accepts_religion = {
+				religion = rus_orthodox
+			}
 		}
 	}
 
@@ -15316,8 +15340,16 @@ rila_monasteries = {
 	type = monument
 
 	build_trigger = {
-		province_is_or_accepts_religion = {
-			religion = greek_orthodox
+		OR = {
+			province_is_or_accepts_religion = {
+				religion = greek_orthodox
+			}
+			province_is_or_accepts_religion = {
+				religion = orthodox
+			}
+			province_is_or_accepts_religion = {
+				religion = rus_orthodox
+			}
 		}
 	}
 
@@ -15328,14 +15360,30 @@ rila_monasteries = {
 	}
 
 	can_use_modifiers_trigger = {
-		province_is_or_accepts_religion = {
-			religion = greek_orthodox
+		OR = {
+			province_is_or_accepts_religion = {
+				religion = greek_orthodox
+			}
+			province_is_or_accepts_religion = {
+				religion = orthodox
+			}
+			province_is_or_accepts_religion = {
+				religion = rus_orthodox
+			}
 		}
 	}
 
 	can_upgrade_trigger = {
-		province_is_or_accepts_religion = {
-			religion = greek_orthodox
+		OR = {
+			province_is_or_accepts_religion = {
+				religion = greek_orthodox
+			}
+			province_is_or_accepts_religion = {
+				religion = orthodox
+			}
+			province_is_or_accepts_religion = {
+				religion = rus_orthodox
+			}
 		}
 	}
 
@@ -19120,7 +19168,13 @@ st_basil_cathedral = {
 			if = {
 				limit = {
 					has_dlc = "Third Rome"
-					owner = { religion = rus_orthodox }
+					owner = {
+						OR = {
+							religion = greek_orthodox
+							religion = rus_orthodox
+							religion = orthodox
+						}
+					}
 				}
 				custom_tooltip = orthodox_icon_events_bonuses_tt
 				owner = { set_country_flag = orthodox_icon_events_bonuses_flag }

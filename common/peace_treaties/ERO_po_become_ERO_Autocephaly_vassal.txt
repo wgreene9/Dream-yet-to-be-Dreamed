@@ -34,6 +34,21 @@ po_become_ERO_Autocephaly_vassal = {
 	}
 	is_allowed = { # Defaults to equivalent of "always = yes"和平条约中是否允许
 		always = yes
+		if = {
+			limit = {
+				from = {
+					tag = PAP
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = DD_SAN_not_PAP_ttt
+				FROM = {
+					NOT = {
+						tag = PAP
+					}
+				}
+			}
+		}
 	}
 	effect = { # Defaults to empty effect (which makes error log entry but is safe)
 		create_subject = {
@@ -42,6 +57,7 @@ po_become_ERO_Autocephaly_vassal = {
 		}
 		FROM = {
 			change_religion = ROOT
+			add_liberty_desire = -50
 		}
 
 		#add_adm_power = 100

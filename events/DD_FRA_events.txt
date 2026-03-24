@@ -845,13 +845,7 @@ country_event = {
 	picture = NOBLE_ESTATE_eventPicture
 
 	is_triggered_only = yes
-	after = {
-		country_event = {
-			id = DD_FRA.115
-			days = 1825
-			random = 1825
-		}
-	}
+
 	option = {
 		name = DD_FRA_14a
 		trigger = {
@@ -917,6 +911,11 @@ country_event = {
 				days = 7
 				random = 7
 			}
+		}
+		country_event = {
+			id = DD_FRA.115
+			days = 1825
+			random = 1825
 		}
 
 	}
@@ -1504,9 +1503,22 @@ country_event = {
 	option = {
 		name = DD_FRA_27a
 		complete_mission = NYDD_FRA_chaos_rule
-		every_subject_country = {
-			add_liberty_desire = 25
+		if = {
+			limit = {
+				has_country_flag = DD_FRA_bro_path_flag
+			}
+			custom_tooltip = DD_FRA_27a_tt
+			every_subject_country = {
+				add_liberty_desire = -10
+				set_country_flag = DD_no_subject_debuff_flag_subject
+			}
 		}
+		else = {
+			every_subject_country = {
+				add_liberty_desire = 25
+			}
+		}
+
 		set_global_flag = DD_FRA_pari_night_flag
 	}
 	after = {
@@ -1535,8 +1547,29 @@ country_event = {
 				}
 			}
 		}
-
 		if = {
+			limit = {
+				any_subject_country = {
+					ai = no
+					is_subject_of_type = appanage
+				}
+				OR = {
+					has_country_flag = DD_FRA_nrm_path_flag
+					has_country_flag = DD_FRA_eng_path_flag
+				}
+			}
+			random_subject_country = {
+				limit = {
+					is_subject_of_type = appanage
+					ai = no
+				}
+				country_event = {
+					id = DD_FRA.13
+					days = 3
+				}
+			}
+		}
+		else_if = {
 			limit = {
 				overlord_of = CHP
 				OR = {
@@ -3198,12 +3231,20 @@ country_event = {
 			limit = {
 				has_country_flag = DD_FRA_subject_BRA_flag
 			}
-			north_german_region = {
-				limit = {
-					country_or_subject_holds = event_target:north_fed_leader
+			hidden_effect = {
+				north_german_region = {
+					limit = {
+						OR = {
+							country_or_subject_holds = event_target:north_fed_leader
+							owner = {
+								is_subject_of_type = DD_german_fed_subject
+								is_subject_of = event_target:north_fed_leader
+							}
+						}
+					}
+					add_core = SAX
+					cede_province = SAX
 				}
-				add_core = SAX
-				cede_province = SAX
 			}
 			SAX = {
 				inherit = event_target:north_fed_leader
@@ -4058,7 +4099,10 @@ country_event = {
 					}
 				}
 				AND = {
-					culture = highland_scottish
+					OR = {
+						culture = highland_scottish
+						culture = alba_gaelic
+					}
 					owner = {
 						has_country_flag = DD_FRA_spread_anglois_flag_scotland
 					}
@@ -4090,7 +4134,10 @@ country_event = {
 						}
 					}
 					AND = {
-						culture = highland_scottish
+						OR = {
+							culture = highland_scottish
+							culture = alba_gaelic
+						}
 						owner = {
 							has_country_flag = DD_FRA_spread_anglois_flag_scotland
 						}
@@ -7103,6 +7150,9 @@ country_event = {
 
 	is_triggered_only = yes
 	trigger = {
+		NOT = {
+			has_global_flag = DD_FRA_public_union_war_happen_flag
+		}
 		any_subject_country = {
 			has_country_flag = DD_FRA_public_union_leader_flag
 		}
@@ -7122,6 +7172,7 @@ country_event = {
 					days = 1
 				}
 			}
+			set_global_flag = DD_FRA_public_union_war_happen_flag
 		}
 	}
 	option = {
@@ -7571,6 +7622,10 @@ country_event = {
 		hidden_effect = {
 			set_revolution_target = ---
 			set_revolution_target = ROOT
+			country_event = {
+				id = DD_FRA.141
+				days = 1
+			}
 		}
 		183 = {
 			hidden_effect = {
@@ -8202,9 +8257,13 @@ country_event = {
 	picture = POPE_PREACHING_eventPicture
 
 	is_triggered_only = yes
+	hidden = yes
+
+	immediate = {
+		set_revolution_target = ROOT
+	}
 	option = {
 		name = DD_FRA_141a
-
 	}
 }
 #142

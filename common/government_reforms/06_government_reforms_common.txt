@@ -3361,7 +3361,10 @@ manrent_reform = {
 	allow_normal_conversion = yes
 	potential = {
 		has_dlc = "Domination"
-		primary_culture = scottish
+		OR = {
+			primary_culture = scottish
+			primary_culture = alba_gaelic
+		}
 	}
 	trigger = {
 		if = {

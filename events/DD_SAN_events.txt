@@ -728,10 +728,20 @@ country_event = { #博格米勒派的低语 （伊莲娜·斯特拉提戈普洛�
             tag = SAN
 			was_tag = SAN
 		}
+		has_global_flag = DD_BU1_appear_flag
+		ai = no
+		NOT = {
+			war_with = BU1
+		}
         # has_country_modifier = SAN_revenge_Shadow_of_Backstabber
-        exists = BU1
-		any_owned_province = {
-			culture = bulgarian
+        #exists = BU1
+		OR = {
+			any_owned_province = {
+				culture = bulgarian
+			}
+			BU1 = {
+				is_neighbor_of = ROOT
+			}
 		}
     }
     mean_time_to_happen = {
@@ -744,27 +754,46 @@ country_event = { #博格米勒派的低语 （伊莲娜·斯特拉提戈普洛�
                 has_consort_flag = SAN_consort_case_3_flag
             }
 		}
+		if = {
+			limit = {
+				NOT = {
+					exists = BU1
+				}
+			}
+			every_owned_province = {
+				limit = {
+					culture = bulgarian
+				}
+				add_core = BU1
+			}
+			release = BU1
+			BU1 = {
+				NYDD_country_start_effect = yes
+			}
+		}
+		else = {
+			every_owned_province = {
+				limit = {
+					culture = bulgarian
+				}
+				cede_province = BU1
+			}
+		}
+		custom_tooltip = " "
         BU1 = {
             add_country_modifier = {
                 name = DD_BUL_support_of_Bogomilists
                 duration = 7300
             }
         }
-        every_owned_province = {
-            limit = {
-                culture = bulgarian
-            }
-            cede_province = BU1
-        }
         declare_war_with_cb = {
-			casus_belli = cb_annex
+			casus_belli = cb_civil_war_triggered_DD
 			who = BU1
 		}
 
         ai_chance = {
             factor = 5
         }
-
     }
 
     option = {
@@ -778,7 +807,7 @@ country_event = { #博格米勒派的低语 （伊莲娜·斯特拉提戈普洛�
             limit = {
                 culture = bulgarian
             }
-            add_unrest = -10
+            add_nationalism = -10
             add_local_autonomy = 10
         }
         set_country_flag = ERO_Accept_bulgarian_flag
@@ -1370,47 +1399,47 @@ country_event = { # 阿拉伯
     fire_only_once = yes
     option = {
         name = DD_SAN.25.a
-			add_country_modifier = {
-				name = ERO_Sorrow_of_Islam
-				duration = -1
+		add_country_modifier = {
+			name = ERO_Sorrow_of_Islam
+			duration = -1
+		}
+		add_power_projection = {
+			type = SAN_permanent_power_projection_Arab
+			amount = 15
+		}
+		custom_tooltip = chi_permanent_pp # 提示 永久力量投射
+		custom_tooltip = " "
+		385 = {
+			add_devastation = 50
+			add_province_modifier = {
+				name = LSK_modifier_84a
+				duration = 18250
 			}
-			add_power_projection = {
-				type = SAN_permanent_power_projection_Arab
-				amount = 15
+		}
+		384 = {
+			add_province_modifier = {
+				name = LSK_modifier_84a
+				duration = 18250
 			}
-			custom_tooltip = chi_permanent_pp # 提示 永久力量投射
-			custom_tooltip = " "
-            385 = {
-                add_devastation = 50
-                add_province_modifier = {
-                    name = LSK_modifier_84a
-                    duration = 18250
-                }
-            }
-            384 = {
-                add_province_modifier = {
-                    name = LSK_modifier_84a
-                    duration = 18250
-                }
-            }
-			385 = {
-				destroy_great_project = {
-					type = kaaba
+		}
+		385 = {
+			destroy_great_project = {
+				type = kaaba
+			}
+		}
+		custom_tooltip = " "
+		custom_tooltip = DD_AFR_30a_tt
+		hidden_effect = {
+			every_country = {
+				limit = {
+					religion_group = muslim
+				}
+				add_opinion = {
+					who = ROOT
+					modifier = opinion_modifier_destroy_kaaba
 				}
 			}
-            custom_tooltip = " "
-            custom_tooltip = DD_AFR_30a_tt
-            hidden_effect = {
-                every_country = {
-                    limit = {
-                        religion_group = muslim
-                    }
-                    add_opinion = {
-                        who = ROOT
-                        modifier = opinion_modifier_destroy_kaaba
-                    }
-                }
-            }
+		}
         ai_chance = {
             factor = 5
         }
@@ -1845,17 +1874,25 @@ country_event = { # 额外奖励
     desc = DD_SAN.94.d
     picture = ERO_Roman_triumph_eventPicture
     is_triggered_only = yes
-    fire_only_once = yes
+    #fire_only_once = yes
     option = {
         name = DD_SAN.94.a
-        add_years_of_owned_provinces_manpower = {
-            years = 1
-            trigger = {
-                religion = ROOT
-                culture_group = ROOT
-            }
-            custom_tooltip = DD_SAN_94_tt
-        }
+		if = {
+			limit = {
+				manpower_percentage = 1
+			}
+			custom_tooltip = DD_SAN_94a_tt2
+		}
+		else = {
+			add_years_of_owned_provinces_manpower = {
+				years = 1
+				trigger = {
+					religion = ROOT
+					culture_group = ROOT
+				}
+				custom_tooltip = DD_SAN_94_tt
+			}
+		}
 		if = {
 			limit = {
 				has_country_modifier = SAN_Divine_Order
@@ -1890,7 +1927,8 @@ country_event = { # 至尊之国
     fire_only_once = yes
     option = {
         name = DD_SAN.95.a
-
+		override_country_name = ROM
+		custom_tooltip = " "
         custom_tooltip = SAN_the_only_country_effect
         hidden_effect = {
             remove_country_modifier = ERO_king_of_kings
@@ -2537,7 +2575,7 @@ country_event = { # 测试用
 
 		set_variable = {  #淬炼度 重置
 			which = ero_flame_counter
-			value = 29
+			value = 49
 		}
         set_variable = {
             which = ero_battle_win_counter
@@ -4405,73 +4443,108 @@ country_event = { #
 				days = 5475
 			}
 		}
-		any_country = {
+		any_known_country = {
 			ai = yes
             NOT = { tag = ROOT }
-            NOT = {
-                has_opinion = {
-                    who = ROOT
-                    value = -120
-                }
-            }
+            # NOT = {
+            #     has_opinion = {
+            #         who = ROOT
+            #         value = -120
+            #     }
+            # }
             NOT = { war_with = ROOT }
             NOT = { alliance_with = ROOT }
             is_subject = no
             NOT = {
                 truce_with = ROOT
             }
-            OR = {
-                total_development = 500
+			NOT = {
+				has_opinion = {
+					who = ROOT
+					value = -100
+				}
+			}
+			OR = {
                 is_rival = ROOT
-                is_great_power = yes
                 is_enemy = ROOT
+				total_development = 500
+                is_great_power = yes
             }
             is_at_war = no
+		}
+		calc_true_if = {
+			amount = 10
+			all_known_country = {
+				ai = yes
+				NOT = {
+					tag = ROOT
+				}
+				OR = {
+                    NOT = {
+                        has_opinion = {
+                            who = ERO
+                            value = -100
+                        }
+                    }
+                    is_rival = ERO
+                    is_enemy = ERO
+                }
+                NOT = { war_with = ERO }
+				NOT = { alliance_with = ERO }
+	            is_subject = no
+                NOT = {
+                    truce_with = ERO
+                }
+			}
 		}
     }
 	is_triggered_only = yes
     major = yes
-    option = {
-        name = DD_ERO_Feast_of_Wolve_Pack_event.0.a
-
-        custom_tooltip = DD_ERO_Feast_of_Wolve_Pack_event_0_effect
-
-        random_country = { #随机国家被设置为领袖
-            limit = {
-				ai = yes
+	immediate = {
+		hidden_effect = {
+			pick_best_tags = {
+				global_trigger = "
+				knows_country = ROOT
 				NOT = { tag = ROOT }
-				NOT = {
-					has_opinion = {
-						who = ROOT
-						value = -120
-					}
-				}
 				NOT = { war_with = ROOT }
 				NOT = { alliance_with = ROOT }
 				is_subject = no
 				NOT = {
 					truce_with = ROOT
 				}
+				NOT = {
+					has_opinion = {
+						who = ROOT
+						value = -100
+					}
+				}
 				OR = {
-					total_development = 500
 					is_rival = ROOT
-					is_great_power = yes
 					is_enemy = ROOT
+					total_development = 500
+					is_great_power = yes
 				}
 				is_at_war = no
-            }
-            hidden_effect = {
-                save_global_event_target_as = ero_wolve_pack_leader_target
-            }
+				"
+				scale = total_development
+				1 = yes
+				event_target_name = ero_wolve_pack_leader_target
+			}
+		}
+	}
+    option = {
+        name = DD_ERO_Feast_of_Wolve_Pack_event.0.a
 
-        }
+        custom_tooltip = DD_ERO_Feast_of_Wolve_Pack_event_0_effect
 
-        event_target:ero_wolve_pack_leader_target = {
-            country_event = {
+        event_target:ero_wolve_pack_leader_target_1 = {
+			hidden_effect = {
+				save_global_event_target_as = ero_wolve_pack_leader_target
+			}
+			country_event = {
                 id = DD_ERO_Feast_of_Wolve_Pack_event.1
             }
-        }
-
+		}
 
         if = {
             limit = {
@@ -4511,20 +4584,19 @@ country_event = { #包围网领袖事件
                     NOT = {
                         has_opinion = {
                             who = ERO
-                            value = -75
+                            value = -100
                         }
                     }
                     is_rival = ERO
                     is_enemy = ERO
                 }
-
                 NOT = { war_with = ERO }
 				NOT = { alliance_with = ERO }
 	            is_subject = no
                 NOT = {
                     truce_with = ERO
                 }
-                is_at_war = no
+                #is_at_war = no
             }
             country_event = {
                 id = DD_ERO_Feast_of_Wolve_Pack_event.2
@@ -4669,7 +4741,8 @@ country_event = { #胜利
 	}
     option = {
         name = DD_ERO_Feast_of_Wolve_Pack_event.4.a
-
+		white_peace = event_target:ero_wolve_pack_leader_target
+		custom_tooltip = " "
         add_prestige_or_monarch_power = {
             amount = 100
         }
@@ -4752,7 +4825,8 @@ country_event = { #失败
 	}
     option = {
         name = DD_ERO_Feast_of_Wolve_Pack_event.5.a
-
+		white_peace = event_target:ero_wolve_pack_leader_target
+		custom_tooltip = " "
         add_prestige = -100
 
         end_disaster = ERO_Feast_of_Wolve_Pack_dis

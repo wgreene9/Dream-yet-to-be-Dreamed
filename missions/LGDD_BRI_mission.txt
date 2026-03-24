@@ -244,6 +244,7 @@ EDG_mission_BRI_slot_1 = {
 						every_province = {
 							limit = {
 								culture = scottish
+								country_or_non_sovereign_subject_holds = ROOT
 							}
 							change_culture = alba_gaelic
 						}
@@ -2688,6 +2689,9 @@ EDG_mission_BRI_slot_4 = {
 					has_global_flag = DD_FRA_form_public_union_flag
 					NOT = {
 						has_global_flag = DD_DD_FRA_win_win_public_war_flag
+					}
+					NOT = {
+						has_global_flag = DD_FRA_public_union_war_happen_flag
 					}
 				}
 				if = {

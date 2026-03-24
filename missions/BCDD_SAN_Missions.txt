@@ -773,6 +773,7 @@ SAN_conquer_mission_branch_ex1 = {
 				army_tradition = 30
 				army_professionalism = 0.2
 			}
+
 			if = {
 				limit = {
 					has_country_flag = enable_ERO_Exarchate_flag
@@ -794,15 +795,22 @@ SAN_conquer_mission_branch_ex1 = {
 				name = ERO_Hellenion_update1
 				duration = -1
 			}
-			if = {
-				limit = {
-					has_country_flag = enable_ERO_Exarchate_flag
+			custom_tooltip = SAN_Unconquered_Tagma_effect_at
+			hidden_effect = {
+				set_variable = {
+					which = ero_battle_win_counter2
+					value = 0
 				}
-				custom_tooltip = SAN_Unconquered_Tagma_effect_at
 			}
-			else = {
-				custom_tooltip = SAN_Unconquered_Tagma_effect_bf
-			}
+			# if = {
+			# 	limit = {
+			# 		has_country_flag = enable_ERO_Exarchate_flag
+			# 	}
+			# 	custom_tooltip = SAN_Unconquered_Tagma_effect_at
+			# }
+			# else = {
+			# 	custom_tooltip = SAN_Unconquered_Tagma_effect_bf
+			# }
 		}
 	}
 
@@ -3060,6 +3068,7 @@ SAN_conquer_mission_branch_ex3 = {
 			country_event_with_effect_insight = {
 				id = DD_SAN.95
 				effect = "
+					override_country_name = ROM
 					custom_tooltip = SAN_the_only_country_effect
 				"
 			}
@@ -3359,11 +3368,27 @@ SAN_conquer_mission_branch4 = {
 		required_missions = { SAN_Hadrianopolis }
 		provinces_to_highlight = {
 			OR = {
-				area = bulgaria_area
-				area = silistria_area
-			}
-			NOT = {
-				country_or_non_sovereign_subject_holds = ROOT
+				AND = {
+					OR = {
+						area = bulgaria_area
+						area = silistria_area
+					}
+					NOT = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+				}
+				AND = {
+					province_id = 2750
+					ROOT = {
+						num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+							value = 5
+							OR = {
+								area = bulgaria_area
+								area = silistria_area
+							}
+						}
+					}
+				}
 			}
 		}
 
@@ -3374,7 +3399,6 @@ SAN_conquer_mission_branch4 = {
 					area = bulgaria_area
 					area = silistria_area
 				}
-
 			}
 			2750 = {
 				country_or_non_sovereign_subject_holds = ROOT
@@ -3969,7 +3993,7 @@ SAN_conquer_mission_branch_ex4 = {
 			}
 			custom_tooltip = " "
 			custom_tooltip = BYZ_buff_burgher_loans
-			set_country_flag = feo_merchant_loyalty_per_trader_level #商人提供忠诚度效果
+			set_country_flag = BYZ_buff_burgher_loans_flag #商人提供忠诚度效果
 
 		}
 	}

@@ -235,7 +235,48 @@ declarewar = {
 	}
 }
 requestpeace = {
+	condition = {
+		tooltip = cb_Orthodox_Great_War_peace_tooltip
+		potential = {
+			OR = {
+				AND = { #是防守方 且对方是自治牧首区
+					is_in_war = {
+						casus_belli = cb_Orthodox_Great_War
+						defenders = ROOT
+					}
+					FROM = {
+						is_subject_of_type = ERO_Autocephaly_vassal
+					}
 
+				}
+
+				AND = { #是进攻方 且是自治牧首区
+					is_in_war = {
+						casus_belli = cb_Orthodox_Great_War
+						attackers = ROOT
+					}
+					is_subject_of_type = ERO_Autocephaly_vassal
+				}
+			}
+		}
+		allow = {
+			always = no
+		}
+	}
+	condition = {
+		tooltip = potential_ERO_Wolve_Pack_member_peace_tooltip
+		potential = {  #反罗马霸权 进攻方非盟主无法和谈
+			OR = {
+				has_country_flag = potential_ERO_Wolve_Pack_member
+				FROM = {
+					has_country_flag = potential_ERO_Wolve_Pack_member
+				}
+			}
+		}
+		allow = {
+			always = no
+		}
+	}
 	condition = {
 		tooltip = DD_cant_not_sent_peace_TT
 		potential = {

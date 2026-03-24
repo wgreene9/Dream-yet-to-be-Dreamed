@@ -9,7 +9,7 @@ DD_SAN_Thessaloniki_Despotate_reform = { #塞萨洛尼基专制国
 		}
 		culture_group = byzantine
 	}
-
+	maintain_dynasty = yes
 	custom_attributes = {
 
 	}
@@ -72,6 +72,7 @@ DD_ERO_Tribunal_of_Apocalypse_reform = { #天启审判庭   涤罪仲裁
 			government_reform = DD_ERO_Tribunal_of_Apocalypse_reform
 		}
 	}
+	maintain_dynasty = yes
 	conditional = {
 		allow = {
 			has_dlc = "The Cossacks"
@@ -269,7 +270,6 @@ ERO_laesio_enormis_reform = { #非常损失制度 (经济层的改革) level8
 	icon = "laesio_enormis_reform"
 	allow_normal_conversion = yes
 	potential = {
-		has_dlc = "King of Kings"
 		has_unlocked_government_reform = { government_reform = ERO_laesio_enormis_reform }
 		is_or_was_tag = { tag = ERO }
 	}
@@ -285,13 +285,10 @@ ERO_laesio_enormis_reform = { #非常损失制度 (经济层的改革) level8
 	}
 }
 
-
-
 ERO_Universal_jurisdiction_reform = { # level4 普世审判权
 	icon = "ERO_Universal_jurisdiction_icon"
 	allow_normal_conversion = yes
 	potential = {
-		has_dlc = "King of Kings"
 		has_unlocked_government_reform = { government_reform = ERO_Universal_jurisdiction_reform }
 		is_or_was_tag = { tag = ERO }
 	}

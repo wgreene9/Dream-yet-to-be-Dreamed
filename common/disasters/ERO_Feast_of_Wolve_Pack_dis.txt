@@ -1,38 +1,116 @@
 ERO_Feast_of_Wolve_Pack_dis = {  #群狼之宴
 	potential = {
-		has_country_flag = enable_ERO_Feast_of_Wolve_Pack_dis_flag
+		#has_country_flag = enable_ERO_Feast_of_Wolve_Pack_dis_flag
+		tag = ERO
+		ai = no
+        has_government_mechanic = ERO_revanchism_power_mechanic # 图图线
+		NOT = {
+            has_country_flag = finish_ERO_Feast_of_Wolve_Pack_dis_flag  #不再爆发此灾难
+            #has_country_flag = ERO_Feast_of_Wolve_Pack_dis_ongoing_flag #灾难进行中 标准
+        }
+		OR = { #距离上次群狼之宴结束至少15年
+			NOT = {
+				has_country_flag = end_ERO_Feast_of_Wolve_war
+			}
+			had_country_flag = {
+				flag = end_ERO_Feast_of_Wolve_war
+				days = 5475
+			}
+		}
 	}
 	can_start = {
-		custom_trigger_tooltip = {
-			tooltip = ERO_Feast_of_Wolve_Pack_dis_trigger_tooltip
-			has_country_flag = enable_ERO_Feast_of_Wolve_Pack_dis_flag
+		# custom_trigger_tooltip = {
+		# 	tooltip = ERO_Feast_of_Wolve_Pack_dis_trigger_tooltip
+		# 	has_country_flag = enable_ERO_Feast_of_Wolve_Pack_dis_flag
+		# }
+		tag = ERO
+        total_development = 1000
+        NOT = {
+            has_disaster = ERO_Feast_of_Wolve_Pack_dis #未处在此灾难中
+        }
+		any_known_country = {
+			ai = yes
+            is_at_war = no
+            NOT = { tag = ROOT }
+            # NOT = {
+            #     has_opinion = {
+            #         who = ROOT
+            #         value = -120
+            #     }
+            # }
+            NOT = { war_with = ROOT }
+            NOT = { alliance_with = ROOT }
+            is_subject = no
+            NOT = {
+                truce_with = ROOT
+            }
+			NOT = {
+				has_opinion = {
+					who = ROOT
+					value = -100
+				}
+			}
+			OR = {
+                is_rival = ROOT
+                is_enemy = ROOT
+				total_development = 500
+                is_great_power = yes
+            }
 		}
-
+		calc_true_if = {
+			amount = 10
+			all_known_country = {
+				ai = yes
+				NOT = {
+					tag = ROOT
+				}
+				NOT = { war_with = ERO }
+				NOT = { alliance_with = ERO }
+	            is_subject = no
+                NOT = {
+                    truce_with = ERO
+                }
+				OR = {
+                    NOT = {
+                        has_opinion = {
+                            who = ERO
+                            value = -100
+                        }
+                    }
+                    is_rival = ERO
+                    is_enemy = ERO
+                }
+			}
+		}
 	}
 	can_stop = {
 		has_any_disaster = yes
 	}
-
 	progress = {
 		modifier = {
 			factor = 10
+			custom_trigger_tooltip = {
+				tooltip = ERO_Feast_of_Wolve_Pack_dis_trigger_tooltip
+				has_country_flag = enable_ERO_Feast_of_Wolve_Pack_dis_flag
+			}
 		}
-		modifier = {
-			factor = 5
-			NOT = { total_development = 1000 }
-		}
-		modifier = {
-			factor = 5
-			NOT = { manpower_percentage = 0.75 }
-		}
-		modifier = {
-			factor = 10
-			NOT = { army_size_percentage = 0.75 }
-		}
-		modifier = {
-			factor = 5
-			NOT = { stability = 1 }
-		}
+		#固定10个月吧
+		# modifier = {
+		# 	factor = 5
+		# 	NOT = { total_development = 1000 }
+		# }
+		# modifier = {
+		# 	factor = 5
+		# 	NOT = { manpower_percentage = 0.75 }
+		# }
+		# modifier = {
+		# 	factor = 10
+		# 	NOT = { army_size_percentage = 0.75 }
+		# }
+		# modifier = {
+		# 	factor = 5
+		# 	NOT = { stability = 1 }
+		# }
 	}
 
 	can_end = {
@@ -52,7 +130,6 @@ ERO_Feast_of_Wolve_Pack_dis = {  #群狼之宴
 	on_start = DD_ERO_Feast_of_Wolve_Pack_event.3
 	on_end = DD_ERO_Feast_of_Wolve_Pack_event.7
 	on_progress_effect = {
-
 	}
 
 	on_monthly = {

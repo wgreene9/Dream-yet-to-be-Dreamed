@@ -25,6 +25,7 @@ NYDD_FRA_chambin_modifier2 = {
 NYDD_FRA_chambin_modifier3 = {
 	estate_interaction_cooldown_modifier = -0.25
 	loyalty_change_on_revoked = 0.1
+	monthly_fervor_increase = 0.25
 }
 NYDD_FRA_pacify_angloi_modifier = {
 	siege_blockade_progress = 1
@@ -886,7 +887,7 @@ EDG_mission_BRI_5_3_modifier = {#大诸侯
 	legitimacy = 1
 }
 EDG_mission_BRI_5_6_modifier_a = {#光复阿基坦
-	land_morale = 0.05
+	morale_damage = 0.1
 	legitimacy = 1
 }
 EDG_mission_BRI_5_6_modifier_b = {#高卢的脚步
@@ -898,16 +899,19 @@ EDG_mission_BRI_5_10_modifier = {#光复瓦伦西亚
 	mercenary_manpower= 0.2
 }
 EDG_flavor_BRI_mission_9_ruler_modifier_1 = {#举办萨温节庆典:I
-	army_tradition = 0.5
+	army_tradition = 0.25
+	land_morale = 0.025
+	monthly_EDG_FR3_Monarchy_power = 0.05
 }
 EDG_flavor_BRI_mission_9_ruler_modifier_2 = {#举办萨温节庆典:II
 	army_tradition = 0.5
-	monthly_EDG_FR3_Monarchy_power = 0.05
-}
-EDG_flavor_BRI_mission_9_ruler_modifier_3 = {#举办萨温节庆典:III
-	army_tradition = 0.5
 	land_morale = 0.05
 	monthly_EDG_FR3_Monarchy_power = 0.1
+}
+EDG_flavor_BRI_mission_9_ruler_modifier_3 = {#举办萨温节庆典:III
+	army_tradition = 1
+	land_morale = 0.1
+	monthly_EDG_FR3_Monarchy_power = 0.15
 }
 
 EDG_mission_BRI_1_19_province_modifier = {#军屯制
@@ -926,7 +930,7 @@ EDG_mission_BRI_1_23_modifier = {#海军后勤
 EDG_mission_BRI_1_24_province_modifier = {#比斯开捕鱼场
 	trade_goods_size = 1
 	trade_value = 1
-	local_sailors = 1000
+	local_sailors = 500
 }
 EDG_mission_BRI_1_25_modifier = {#掌握高卢海峡
 	trade_steering = 0.2

@@ -9,6 +9,7 @@ country_decisions = {
 			}
 		}
 		potential = {
+			ai = no
 			#has_country_flag = EDG_BRI_in_gongyitongmeng_flag
 			has_country_flag = EDG_BRI_in_gongyitongmeng_decision_enable_flag
 			NOT = { has_country_flag = EDG_BRI_in_gongyitongmeng_decision_flag }
@@ -16,9 +17,13 @@ country_decisions = {
 				is_subject_of = FRA
 				has_country_flag = DD_FRA_part_of_public_union_flag
 			}
+			NOT = {
+				has_global_flag = DD_FRA_public_union_war_happen_flag
+			}
 		}
 		allow = {
 			hidden_trigger = {
+				ai = no
 				has_country_flag = EDG_BRI_in_gongyitongmeng_decision_enable_flag
 			}
 			is_at_war = no
@@ -36,6 +41,7 @@ country_decisions = {
 			#custom_tooltip = EDG_BRI_in_gongyitongmeng_decision_tt
 			hidden_effect = {
 				save_global_event_target_as = fra_public_union_leader
+				set_global_flag = DD_FRA_public_union_war_happen_flag
 			}
 			every_country = {
 				limit = {
@@ -59,10 +65,8 @@ country_decisions = {
 	EDG_BRI_quite_gongyitongmeng_decision = { #退出公益同盟
 		major = yes
 		color = { 138 218 255 }
-		provinces_to_highlight = {
-
-		}
 		potential = {
+			ai = no
 			has_country_flag = EDG_BRI_in_gongyitongmeng_flag
 			NOT = {
 				has_country_flag = EDG_BRI_in_gongyitongmeng_decision_flag
@@ -70,7 +74,11 @@ country_decisions = {
 			NOT = { has_country_flag = EDG_BRI_in_gongyitongmeng_decision_enable_flag }
 		}
 		allow = {
-			has_country_flag = EDG_BRI_in_gongyitongmeng_flag
+			hidden_trigger = {
+				has_country_flag = EDG_BRI_in_gongyitongmeng_flag
+				ai = no
+			}
+			is_at_war = no
 		}
 		effect = {
 			clr_country_flag = EDG_BRI_in_gongyitongmeng_flag
@@ -89,19 +97,23 @@ country_decisions = {
 
 		}
 		potential = {
-			or = {
-				has_country_flag = EDG_mission_BRI_5_16_decision_global_flag
-				and = {
-					has_global_flag = EDG_mission_BRI_5_16_decision_global_flag
-					or = {
-						tag = FR3
-						tag = BRI
-					}
-				}
-			}
-			NOT = { has_country_flag = EDG_mission_BRI_5_16_decision_ruler_flag }
+			has_country_flag = EDG_mission_BRI_5_16_decision_global_flag
+			# OR = {
+			# 	has_country_flag = EDG_mission_BRI_5_16_decision_global_flag
+			# 	AND = {
+			# 		has_global_flag = EDG_mission_BRI_5_16_decision_global_flag
+			# 		or = {
+			# 			tag = FR3
+			# 			tag = BRI
+			# 		}
+			# 	}
+			# }
+			NOT = { has_ruler_flag = EDG_mission_BRI_5_16_decision_ruler_flag }
 		}
 		allow = {
+			hidden_trigger = {
+				has_country_flag = EDG_mission_BRI_5_16_decision_global_flag
+			}
 			mil = 2
 			mil_power = 50
 			has_regency = no
@@ -111,8 +123,9 @@ country_decisions = {
 		}
 		effect = {
 			add_mil_power = -50
-			set_country_flag = EDG_mission_BRI_5_16_decision_ruler_flag
+			set_ruler_flag = EDG_mission_BRI_5_16_decision_ruler_flag
 			country_event = { id = EDG_flavor_BRI_mission.9 }
+			custom_tooltip = EDG_mission_BRI_5_16_decision_tt
 		}
 		ai_will_do = {
 			factor = 0

@@ -1,0 +1,393 @@
+namespace = DD_China
+
+#1 交州爆了
+country_event = {
+	id = DD_China.1
+	title = DD_China_1_t
+	desc = DD_China_1_d
+	picture = COMET_SIGHTED_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		NOT = {
+			exists = ANN
+		}
+	}
+	immediate = {
+		hidden_effect = {
+			vietnam_area = {
+				add_core = ANN
+			}
+			release = ANN
+			ANN = {
+				change_government = monarchy
+				NYDD_country_start_effect = yes
+				declare_war_with_cb = {
+					casus_belli = cb_civil_war_triggered_DD
+					who = ROOT
+				}
+			}
+		}
+	}
+
+	option = {
+		name = DD_China_1a
+		custom_tooltip = DD_China_1a_tt
+	}
+
+}
+#2 入主中原
+country_event = {
+	id = DD_China.2
+	title = DD_China_2_t
+	desc = DD_China_2_d
+	picture = HORDE_ON_HORSEBACK_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_China_2a
+		#启用宣战理由「§Y统一中国§!」。
+		custom_tooltip = DD_China_2a_tt
+		set_country_flag = DD_has_unify_china_cb_flag
+	}
+}
+#3 滇也爆了
+country_event = {
+	id = DD_China.3
+	title = DD_China_3_t
+	desc = DD_China_3_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		NOT = {
+			exists = CDL
+		}
+	}
+	immediate = {
+		hidden_effect = {
+			every_owned_province = {
+				remove_core = CDL
+			}
+			every_owned_province = {
+				limit = {
+					OR = {
+						#province_id = 661
+						province_id = 2166
+						province_id = 583
+						province_id = 587
+						province_id = 660
+					}
+				}
+				add_core = CDL
+			}
+			release = CDL
+			CDL = {
+				change_government = monarchy
+				NYDD_country_start_effect = yes
+
+			}
+			declare_war_with_cb = {
+				casus_belli = cb_civil_war_triggered_DD
+				who = CDL
+			}
+		}
+	}
+
+	option = {
+		name = DD_China_3a
+
+	}
+}
+#4 苗也爆了
+country_event = {
+	id = DD_China.4
+	title = DD_China_4_t
+	desc = DD_China_4_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		NOT = {
+			exists = CYI
+		}
+	}
+	immediate = {
+		hidden_effect = {
+			every_owned_province = {
+				remove_core = CYI
+			}
+			every_owned_province = {
+				limit = {
+					OR = {
+						province_id = 2168
+						province_id = 674
+					}
+				}
+				add_core = CYI
+			}
+			release = CYI
+			CYI = {
+				change_government = monarchy
+				NYDD_country_start_effect = yes
+			}
+			declare_war_with_cb = {
+				casus_belli = cb_civil_war_triggered_DD
+				who = CYI
+			}
+			if = {
+				limit = {
+					exists = SHU
+					SHU = {
+						any_owned_province = {
+							is_core = CYI
+						}
+					}
+				}
+				SHU = {
+					country_event = {
+						id = DD_China.5
+						days = 3
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = DD_China_4a
+
+	}
+}
+#5 蜀支持彝叛乱？
+country_event = {
+	id = DD_China.5
+	title = DD_China_5_t
+	desc = DD_China_5_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_China_5a
+		ai_chance = {
+			factor = 1
+		}
+		every_owned_province = {
+			limit = {
+				is_core = CYI
+			}
+			cede_province = CYI
+			remove_core = ROOT
+		}
+		custom_tooltip = " "
+		create_subject = {
+			subject_type = vassal
+			subject = CYI
+		}
+	}
+	option = {
+		name = DD_China_5b
+		ai_chance = {
+			factor = 3
+		}
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+	}
+}
+#6
+country_event = {
+	id = DD_China.6
+	title = DD_China_6_t
+	desc = DD_China_6_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_China_6a
+
+	}
+}
+#7
+country_event = {
+	id = DD_China.7
+	title = DD_China_7_t
+	desc = DD_China_7_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_China_7a
+
+	}
+}
+#8
+country_event = {
+	id = DD_China.8
+	title = DD_China_8_t
+	desc = DD_China_8_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_China_8a
+
+	}
+}
+#9
+country_event = {
+	id = DD_China.9
+	title = DD_China_9_t
+	desc = DD_China_9_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_China_9a
+
+	}
+}
+#10
+country_event = {
+	id = DD_China.10
+	title = DD_China_10_t
+	desc = DD_China_10_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_China_10a
+
+	}
+}
+#11
+country_event = {
+	id = DD_China.11
+	title = DD_China_11_t
+	desc = DD_China_11_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_China_11a
+
+	}
+}
+#12
+country_event = {
+	id = DD_China.12
+	title = DD_China_12_t
+	desc = DD_China_12_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_China_12a
+
+	}
+}
+#13
+country_event = {
+	id = DD_China.13
+	title = DD_China_13_t
+	desc = DD_China_13_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_China_13a
+
+	}
+}
+#14
+country_event = {
+	id = DD_China.14
+	title = DD_China_14_t
+	desc = DD_China_14_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_China_14a
+
+	}
+}
+#15
+country_event = {
+	id = DD_China.15
+	title = DD_China_15_t
+	desc = DD_China_15_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_China_15a
+
+	}
+}
+#16
+country_event = {
+	id = DD_China.16
+	title = DD_China_16_t
+	desc = DD_China_16_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_China_16a
+
+	}
+}
+#17
+country_event = {
+	id = DD_China.17
+	title = DD_China_17_t
+	desc = DD_China_17_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_China_17a
+
+	}
+}
+#18
+country_event = {
+	id = DD_China.18
+	title = DD_China_18_t
+	desc = DD_China_18_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_China_18a
+
+	}
+}
+#19
+country_event = {
+	id = DD_China.19
+	title = DD_China_19_t
+	desc = DD_China_19_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_China_19a
+
+	}
+}
+#20
+country_event = {
+	id = DD_China.20
+	title = DD_China_20_t
+	desc = DD_China_20_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_China_20a
+
+	}
+}

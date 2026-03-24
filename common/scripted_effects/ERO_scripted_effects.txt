@@ -443,7 +443,7 @@ ero_flame_counter_effect = {
 		limit = {
 			check_variable = {
 				which = ero_flame_counter
-				value = 29
+				value = 49
 			}
 		}
 		if = {
@@ -525,12 +525,12 @@ ero_flame_counter_effect = {
 
 
 
-ero_flame_level4_battle_counter_effect = { #每10次胜利 粹炼度+1
+ero_flame_level4_battle_counter_effect = { #每20次胜利 粹炼度+1
 	if = {
 		limit = {
 			check_variable = {
 				which = ero_flame_level4_battle_counter
-				value = 10
+				value = 20
 			}
 		}
 		ero_flame_counter_effect = yes # 淬炼度+1 效果
@@ -605,4 +605,20 @@ remove_all_ruler_personality = {
     if = { limit = { ruler_has_personality = enlightened_personality } remove_ruler_personality = enlightened_personality }
     if = { limit = { ruler_has_personality = absolutist_personality } remove_ruler_personality = absolutist_personality }
     if = { limit = { ruler_has_personality = legendary_pirate_personality } remove_ruler_personality = legendary_pirate_personality }
+}
+remove_all_bad_ruler_personality = {
+	# --- 负面特质 (Negative Traits) ---
+    if = { limit = { ruler_has_personality = babbling_buffoon_personality } remove_ruler_personality = babbling_buffoon_personality }
+    if = { limit = { ruler_has_personality = embezzler_personality } remove_ruler_personality = embezzler_personality }
+    if = { limit = { ruler_has_personality = infertile_personality } remove_ruler_personality = infertile_personality }
+    if = { limit = { ruler_has_personality = drunkard_personality } remove_ruler_personality = drunkard_personality }
+    if = { limit = { ruler_has_personality = sinner_personality } remove_ruler_personality = sinner_personality }
+    if = { limit = { ruler_has_personality = greedy_personality } remove_ruler_personality = greedy_personality }
+    if = { limit = { ruler_has_personality = cruel_personality } remove_ruler_personality = cruel_personality }
+    if = { limit = { ruler_has_personality = naive_personality } remove_ruler_personality = naive_personality }
+    if = { limit = { ruler_has_personality = craven_personality } remove_ruler_personality = craven_personality }
+    if = { limit = { ruler_has_personality = loose_lips_personality } remove_ruler_personality = loose_lips_personality }
+    if = { limit = { ruler_has_personality = obsessive_perfectionist_personality } remove_ruler_personality = obsessive_perfectionist_personality }
+    if = { limit = { ruler_has_personality = malevolent_personality } remove_ruler_personality = malevolent_personality }
+
 }

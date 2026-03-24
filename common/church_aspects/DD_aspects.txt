@@ -1,0 +1,37 @@
+
+
+#波西米亚新增
+#贞德的激励
+DD_BOH_rangna_aspect = {
+	cost = 100
+	potential = {
+		OR = {
+			has_country_flag = DD_BOH_rangna_aspect_flag
+		}
+	}
+	modifier = {
+		morale_damage = 0.1
+	}
+
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					has_country_flag = boh_aspect_refund_chance
+				}
+				random_list = {
+					20 = {
+						add_church_power = 25
+					}
+					80 = {
+					}
+				}
+			}
+			remove_country_modifier = DD_BOH_rangna_aspect_modifier
+			add_country_modifier = {
+				name = DD_BOH_rangna_aspect_modifier
+				duration = 3650
+			}
+		}
+	}
+}

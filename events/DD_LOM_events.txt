@@ -1944,7 +1944,24 @@ country_event = {
 		hidden_effect = {
 			swap_free_idea_group = yes
 		}
-
+		custom_tooltip = " "
+		if = {
+			limit = {
+				is_part_of_hre = yes
+				is_elector = no
+				is_emperor = no
+			}
+			emperor = {
+				add_opinion = {
+					who = root
+					modifier = opinion_left_empire
+				}
+			}
+			set_in_empire = no
+			emperor = {
+				country_event = { id = hre_event.5 }
+			}
+		}
 	}
 	after = {
 		country_event = {
