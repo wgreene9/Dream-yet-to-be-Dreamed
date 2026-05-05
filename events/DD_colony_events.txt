@@ -16,6 +16,7 @@ country_event = {
 			has_institution = new_world_i
 		}
 		is_colonial_nation = no
+
 	}
 
 	option = {
@@ -141,6 +142,7 @@ country_event = {
 	picture = COLONIZATION_eventPicture
 
 	is_triggered_only = yes
+	fire_only_once = yes
 	trigger = {
 		full_idea_group = exploration_ideas
 		full_idea_group = expansion_ideas
@@ -157,6 +159,12 @@ country_event = {
 	option = {
 		name = DD_colony_4a
 		custom_tooltip = DD_colony_4a_tt
+		hidden_effect = {
+			every_owned_province = {
+				remove_province_modifier = DD_colony_2a_modifier
+				remove_province_modifier = DD_colony_1a_modifier
+			}
+		}
 	}
 }
 #5
@@ -368,12 +376,21 @@ country_event = {
 				change_government = republic
 				add_government_reform = merchants_reform
 				DD_set_new_world_country_effect = yes
+				if = {
+					limit = {
+						NOT = {
+							has_idea_group = expansion_ideas
+						}
+					}
+					add_idea_group = expansion_ideas
+				}
 			}
 		}
 		create_subject = {
 			subject_type = private_enterprise
 			subject = NW1
 		}
+		custom_tooltip = DD_colony_11a_tt
 	}
 	option = {
 		name = DD_colony_11b

@@ -1,3 +1,37 @@
+
+
+#阿尔及尔，齐米，自由社会
+DD_estate_dhimmi_ALG_freedom = {
+	icon = privilege_royal_authority
+	land_share = 10
+	max_absolutism = -20
+	loyalty = 0.1
+	influence = 0.1
+	check_valid_when_tag_switching = no
+	is_valid = {
+		has_reform = NYDD_ALG_noreligous_reform
+	}
+	can_revoke = {
+	}
+	can_select = {
+		has_reform = NYDD_ALG_noreligous_reform
+	}
+	on_granted = {
+	}
+	penalties = {
+		stability_cost_modifier = 0.1
+	}
+	benefits = {
+		country_admin_power = 1
+		country_military_power = 1
+		country_diplomatic_power = 1
+	}
+	ai_will_do = {
+		factor = 0
+	}
+}
+
+
 #伦巴第
 
 # DD_LOM_estate_noble_ = {
@@ -82,19 +116,39 @@ DD_estate_noble_FRA_paris = {
 		has_estate_privilege = DD_estate_noble_FRA_paris
 	}
 	can_revoke = {
-		always = no
+		custom_trigger_tooltip = {
+			tooltip = DD_estate_noble_FRA_paris_ttt
+			NOT = {
+				any_subject_country = {
+					capital_scope = {
+						region = france_region
+					}
+				}
+			}
+		}
 	}
 	can_select = {
 	}
 	on_granted = {
-	}
-	penalties = {
-
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = DD_FRA_bro_path_flag
+				}
+			}
+			custom_tooltip = DD_estate_noble_FRA_paris_tt
+		}
 	}
 	conditional_modifier = {
 		trigger = {
 			NOT = {
-				mission_completed = NYDD_FRA_care_noble
+				mission_completed = NYDD_FRA_loyaty_to_law
+			}
+			NOT = {
+				check_variable = {
+					which = fra_annex_app
+					value = 1
+				}
 			}
 		}
 		modifier = {
@@ -106,7 +160,7 @@ DD_estate_noble_FRA_paris = {
 	}
 	conditional_modifier = {
 		trigger = {
-			mission_completed = NYDD_FRA_care_noble
+			mission_completed = NYDD_FRA_loyaty_to_law
 		}
 		modifier = {
 			land_morale = -0.05
@@ -116,8 +170,85 @@ DD_estate_noble_FRA_paris = {
 			max_absolutism = -5
 		}
 	}
-	benefits = {
-
+	conditional_modifier = {
+		trigger = {
+			check_variable = {
+				which = fra_annex_app
+				value = 1
+			}
+			NOT = {
+				check_variable = {
+					which = fra_annex_app
+					value = 2
+				}
+			}
+		}
+		modifier = {
+			land_morale = -0.08
+			global_manpower_modifier = -0.08
+			global_tax_modifier = -0.08
+			vassal_income = -0.08
+		}
+	}
+	conditional_modifier = {
+		trigger = {
+			check_variable = {
+				which = fra_annex_app
+				value = 2
+			}
+			NOT = {
+				check_variable = {
+					which = fra_annex_app
+					value = 3
+				}
+			}
+		}
+		modifier = {
+			global_manpower_modifier = -0.06
+			global_tax_modifier = -0.06
+			vassal_income = -0.06
+			land_morale = -0.06
+		}
+	}
+	conditional_modifier = {
+		trigger = {
+			check_variable = {
+				which = fra_annex_app
+				value = 3
+			}
+			NOT = {
+				check_variable = {
+					which = fra_annex_app
+					value = 4
+				}
+			}
+		}
+		modifier = {
+			land_morale = -0.04
+			global_manpower_modifier = -0.04
+			global_tax_modifier = -0.04
+			vassal_income = -0.04
+		}
+	}
+	conditional_modifier = {
+		trigger = {
+			check_variable = {
+				which = fra_annex_app
+				value = 4
+			}
+			NOT = {
+				check_variable = {
+					which = fra_annex_app
+					value = 5
+				}
+			}
+		}
+		modifier = {
+			land_morale = -0.02
+			global_manpower_modifier = -0.02
+			global_tax_modifier = -0.02
+			vassal_income = -0.02
+		}
 	}
 	ai_will_do = {
 		factor = 0
@@ -146,6 +277,8 @@ DD_estate_noble_super_strong = {
 		loyalty_change_on_revoked = -0.25
 		church_loyalty_modifier = -0.1
 		burghers_loyalty_modifier = -0.1
+		church_influence_modifier = -0.2
+		burghers_influence_modifier = -0.2
 	}
 
 	conditional_modifier = {
@@ -303,15 +436,15 @@ DD_estate_noble_FRA_GUY_S = {
 		nobles_privilege_slots = 1
 
 	}
-	conditional_modifier = {
-		trigger = {
-			has_country_flag = DD_FRA_35b_flag
-		}
-		modifier = {
-			global_manpower_modifier = 0.075
-			land_forcelimit_modifier = 0.075
-		}
-	}
+	# conditional_modifier = {
+	# 	trigger = {
+	# 		has_country_flag = DD_FRA_35b_flag
+	# 	}
+	# 	modifier = {
+	# 		global_manpower_modifier = 0.075
+	# 		land_forcelimit_modifier = 0.075
+	# 	}
+	# }
 	conditional_modifier = {
 		trigger = {
 			has_country_flag = DD_FRA_35b_flag

@@ -1,4 +1,74 @@
 
+DD_NED_update_reforming_modifier = {
+	if = {
+		limit = {
+			has_country_modifier = DD_NED_reforming_modifier4
+		}
+		custom_tooltip = DD_NED_update_reforming_modifier_tt
+		hidden_effect = {
+			remove_country_modifier = DD_NED_reforming_modifier4
+			add_country_modifier = {
+				name = DD_NED_reforming_modifier5
+				duration = -1
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			has_country_modifier = DD_NED_reforming_modifier3
+		}
+		custom_tooltip = DD_NED_update_reforming_modifier_tt
+		hidden_effect = {
+			remove_country_modifier = DD_NED_reforming_modifier3
+			add_country_modifier = {
+				name = DD_NED_reforming_modifier4
+				duration = -1
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			has_country_modifier = DD_NED_reforming_modifier2
+		}
+		custom_tooltip = DD_NED_update_reforming_modifier_tt
+		hidden_effect = {
+			remove_country_modifier = DD_NED_reforming_modifier2
+			add_country_modifier = {
+				name = DD_NED_reforming_modifier3
+				duration = -1
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			has_country_modifier = DD_NED_reforming_modifier1
+		}
+		custom_tooltip = DD_NED_update_reforming_modifier_tt
+		hidden_effect = {
+			remove_country_modifier = DD_NED_reforming_modifier1
+			add_country_modifier = {
+				name = DD_NED_reforming_modifier2
+				duration = -1
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			NOT = {
+				has_country_modifier = DD_NED_reforming_modifier1
+			}
+		}
+		add_country_modifier = {
+			name = DD_NED_reforming_modifier1
+			duration = -1
+		}
+	}
+}
+#启用xx宗教的奇观
+DD_enable_religion_group_great_project = {
+	custom_tooltip = DD_enbale_$religion_group$_great_project_tt
+	set_country_flag = DD_enbale_$religion_group$_great_project_flag
+}
 DD_event_preview = {
 	custom_tooltip = DD_event_preview_tt
 }
@@ -1793,6 +1863,83 @@ DD_call_favor_subject_into_war_effect = {
 			add_favors = {
 				who = ROOT
 				amount = -15
+			}
+		}
+		else_if = {
+			limit = {
+				is_subject_of_type = DD_FRA_appanage2
+				OR = {
+					owes_favors = {
+						who = ROOT
+						value = 50
+					}
+					AND = {
+						ROOT = {
+							has_country_flag = DD_FRA_cheaper_call_appanage
+						}
+						owes_favors = {
+							who = ROOT
+							value = 25
+						}
+					}
+				}
+			}
+			join_all_offensive_wars_of = ROOT
+			if = {
+				limit = {
+					ROOT = {
+						has_country_flag = DD_FRA_cheaper_call_appanage
+					}
+				}
+				add_favors = {
+					who = ROOT
+					amount = -25
+				}
+			}
+			else = {
+				add_favors = {
+					who = ROOT
+					amount = -50
+				}
+			}
+
+		}
+		else_if = {
+			limit = {
+				is_subject_of_type = appanage
+				OR = {
+					owes_favors = {
+						who = ROOT
+						value = 20
+					}
+					AND = {
+						ROOT = {
+							has_country_flag = DD_FRA_cheaper_call_appanage
+						}
+						owes_favors = {
+							who = ROOT
+							value = 10
+						}
+					}
+				}
+			}
+			join_all_offensive_wars_of = ROOT
+			if = {
+				limit = {
+					ROOT = {
+						has_country_flag = DD_FRA_cheaper_call_appanage
+					}
+				}
+				add_favors = {
+					who = ROOT
+					amount = -10
+				}
+			}
+			else = {
+				add_favors = {
+					who = ROOT
+					amount = -20
+				}
 			}
 		}
 		else_if = {
@@ -3895,6 +4042,40 @@ DD_subject_color = {
 						subject = PREV
 					}
 				}
+			}
+		}
+		every_subject_country = {
+			limit = {
+				NOT = { is_playing_custom_nation = yes }
+				NOT = { is_colonial_nation = yes }
+				is_subject_other_than_tributary_trigger = yes
+				NOT = {
+					is_subject_of_type = daimyo_vassal
+				}
+			}
+			if = {
+				limit = {
+					NOT = { has_country_flag = has_overriden_color_flag }
+				}
+				clr_country_flag = color_toggled_from_ui
+				restore_country_color = yes
+			}
+			if = {
+				limit = {
+					ROOT = {
+						has_country_flag = overlord_color_toggled_from_ui
+					}
+					is_subject_other_than_tributary_trigger = yes
+				}
+				change_country_color = { country = ROOT }
+				set_country_flag = color_toggled_from_ui
+			}
+			else_if = {
+				limit = {
+					NOT = { has_country_flag = has_overriden_color_flag }
+				}
+				clr_country_flag = color_toggled_from_ui
+				restore_country_color = yes
 			}
 		}
 	}

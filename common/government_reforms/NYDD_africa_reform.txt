@@ -396,6 +396,36 @@ NYDD_ALG_watch_reform = {
 		factor = 0.5 #generic
 	}
 }
+NYDD_ALG_noreligous_reform = {
+	icon = "asian_scripture"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		tag = ALG
+		has_reform = NYDD_ALG_noreligous_reform
+	}
+	trigger = {
+		is_subject = no
+		has_reform = NYDD_ALG_noreligous_reform
+	}
+	modifiers = {
+		tolerance_of_heathens_capacity = 3
+		tolerance_heathen = 3
+		dhimmi_loyalty_modifier = 0.1
+	}
+	custom_attributes = {
+		enables_estate_dhimmi = yes
+		disables_estate_church = yes
+		free_guarantee_dhimmi_autonomy = yes
+		no_religious_cb = yes
+	}
+	government_abilities = {
+		DD_ALG_humanity_mechanic
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
 #3
 #众埃米尔大会
 NYDD_TLC_amir_reform = {

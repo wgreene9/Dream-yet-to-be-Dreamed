@@ -1554,9 +1554,286 @@ country_event = {
 	}
 }
 
+#31 心灵的野性叛变
+country_event = {
+	id = DD_ALG.31
+	title = DD_ALG_31_t
+	desc = DD_ALG_31_d
+	picture = BIG_BOOK_eventPicture
 
+	is_triggered_only = yes
+	option = {
+		name = DD_ALG_31a
+		custom_tooltip = DD_ALG_31a_tt
+		change_religion = noreligion
+		custom_tooltip = " "
+		add_country_modifier = {
+			name = DD_ALG_31a_modifier
+			duration = -1
+		}
+		change_government = republic
+		add_government_reform = NYDD_ALG_noreligous_reform
+		custom_tooltip = " "
+		set_country_flag = DD_ALG_heart_betrayer_path_flag
+		swap_non_generic_missions = yes
+		if = {
+			limit = {
+				NOT = {
+					has_idea_group = humanist_ideas
+				}
+			}
+			add_idea_group = humanist_ideas
+		}
+	}
+	option = {
+		name = DD_ALG_31b
+		add_stability_or_adm_power = yes
+	}
+}
+#32 理想之国
+country_event = {
+	id = DD_ALG.32
+	title = DD_ALG_32_t
+	desc = DD_ALG_32_d
+	picture = BIG_BOOK_eventPicture
 
+	is_triggered_only = yes
+	option = {
+		name = DD_ALG_32a
 
+	}
+
+}
+#33 破晓之时
+country_event = {
+	id = DD_ALG.33
+	title = DD_ALG_33_t
+	desc = DD_ALG_33_d
+	picture = CITY_DEVELOPMENT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ALG_33a
+		add_country_modifier = {
+			name = DD_ALG_33a_modifier
+			duration = -1
+		}
+		maghreb_region = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			add_province_modifier = {
+				name = DD_ALG_33a_modifier2
+				duration = -1
+			}
+		}
+		NYDD_subject_cb_effect = {
+			TAG = BDH
+			MONTH = 240
+		}
+		NYDD_subject_cb_effect = {
+			TAG = SEW
+			MONTH = 240
+		}
+		NYDD_subject_cb_effect = {
+			TAG = GRA
+			MONTH = 240
+		}
+		NYDD_subject_cb_effect = {
+			TAG = VAL
+			MONTH = 240
+		}
+	}
+
+}
+#34 驱散阴霾
+country_event = {
+	id = DD_ALG.34
+	title = DD_ALG_34_t
+	desc = DD_ALG_34_d
+	picture = RELIGIOUS_WARS_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ALG_34a
+		DD_enable_religion_group_great_project = {
+			religion_group = muslim
+		}
+		DD_enable_religion_group_great_project = {
+			religion_group = christian
+		}
+		if = {
+			limit = {
+				has_country_modifier = NYDD_ALG_iberia_modifier2
+			}
+			remove_country_modifier = NYDD_ALG_iberia_modifier2
+			add_country_modifier = {
+				name = DD_ALG_34a_modifier2
+				duration = -1
+			}
+		}
+		else = {
+			remove_country_modifier = NYDD_ALG_iberia_modifier
+			add_country_modifier = {
+				name = DD_ALG_34a_modifier
+				duration = -1
+			}
+		}
+
+	}
+
+}
+#35 巴巴罗萨海雷丁
+country_event = {
+	id = DD_ALG.35
+	title = DD_ALG_35_t
+	desc = DD_ALG_35_d
+	picture = PIRATE_CAPTAINS_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ALG_35a
+		add_country_modifier = {
+			name = DD_ALG_35a_modifier
+			duration = -1
+		}
+		DD_ML1_15b = yes
+	}
+}
+#36 真正的信仰
+country_event = {
+	id = DD_ALG.36
+	title = DD_ALG_36_t
+	desc = DD_ALG_36_d
+	picture = BIG_BOOK_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ALG_36a
+		add_country_modifier = {
+			name = DD_ALG_36a_modifier
+			duration = -1
+		}
+		add_reform_desire = 0.25
+		add_treasury = 5000
+		add_curia_treasury = -5000
+		custom_tooltip = " "
+		custom_tooltip = DD_ALG_36a_tt
+		set_global_flag = DD_no_roma_debuff_flag
+	}
+
+}
+#37 普世之国
+country_event = {
+	id = DD_ALG.37
+	title = DD_ALG_37_t
+	desc = DD_ALG_37_d
+	picture = COMET_SIGHTED_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ALG_37a
+		custom_tooltip = DD_ALG_37a_tt
+		add_country_modifier = {
+			name = DD_ALG_37a_modifier
+			duration = -1
+		}
+		add_power_projection = {
+			type = mission_rewards_power_projection
+			amount = 50
+		}
+		country_event = {
+			id = DD_ALG.39
+			days = 1
+		}
+	}
+
+}
+#38 击碎神的冠冕
+country_event = {
+	id = DD_ALG.38
+	title = DD_ALG_38_t
+	desc = DD_ALG_38_d
+	picture = WESTERNISATION_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ALG_38a
+		add_country_modifier = {
+			name = DD_ALG_38a_modifier
+			duration = -1
+		}
+		379 = {
+			change_religion = noreligion
+			add_great_project_tier = {
+				type = holy_city_jerusalem
+				tier = 1
+			}
+			custom_tooltip = " "
+			add_province_modifier = {
+				name = DD_ALG_secure_control_peace_modifier
+				duration = -1
+			}
+		}
+		custom_tooltip = " "
+		custom_tooltip = DD_ALG_38a_tt
+		set_country_flag = DD_ALG_38a
+		custom_tooltip = DD_ALG_38a_tt2
+		hidden_effect = {
+			every_country = {
+				limit = {
+					NOT = {
+						is_subject_of = ROOT
+					}
+					OR = {
+						religion_group = jewish_group
+						religion_group = muslim
+						religion_group = christian
+					}
+				}
+				add_opinion = {
+					who = ROOT
+					modifier = insulted
+				}
+			}
+		}
+	}
+
+}
+#39 更换国名？
+country_event = {
+	id = DD_ALG.39
+	title = DD_ALG_39_t
+	desc = DD_ALG_39_d
+	picture = BIG_BOOK_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ALG_39a
+		override_country_name = DD_ALG_39NAME
+	}
+	option = {
+		name = DD_ALG_39b
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+	}
+
+}
+#40
+country_event = {
+	id = DD_ALG.40
+	title = DD_ALG_40_t
+	desc = DD_ALG_40_d
+	picture = BIG_BOOK_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_ALG_40a
+
+	}
+
+}
 
 
 

@@ -2060,6 +2060,10 @@ DD_ARA_5_branch = {
 			if = {
 				limit = {
 					exists = NAV
+					NAV = {
+						ai = yes
+						is_subject = no
+					}
 				}
 				NOT = {
 					truce_with = NAV
@@ -2084,31 +2088,91 @@ DD_ARA_5_branch = {
 					loyalty = 60
 				}
 			}
-
 		}
 
 		effect = {
 			if = {
 				limit = {
-					has_government_power = {
-						mechanic_type = DD_ARA_fight_ability
-						power_type = DD_ARA_fight_power
-						value = 0
+					exists = NAV
+					NAV = {
+						is_subject = no
+						ai = yes
 					}
 				}
-				custom_tooltip = DD_ARA_5_2_alagong_yes
-				add_government_power = {
-					mechanic_type = DD_ARA_fight_ability
-					power_type = DD_ARA_fight_power
-					value = 5
+				if = {
+					limit = {
+						has_government_power = {
+							mechanic_type = DD_ARA_fight_ability
+							power_type = DD_ARA_fight_power
+							value = 0
+						}
+					}
+					custom_tooltip = DD_ARA_5_2_alagong_yes
+					add_government_power = {
+						mechanic_type = DD_ARA_fight_ability
+						power_type = DD_ARA_fight_power
+						value = 5
+					}
+					country_event_with_insight = {
+						id = DD_ARA.4
+						insight_tooltip = DD_ARA.4_shijianqianzhanwenben
+					}
+					custom_tooltip = " "
+					custom_tooltip = DD_ARA_5_2_falanxi_no
+					tooltip = {
+						custom_tooltip = DD_ARA_5_2_falanxi.t
+						hidden_effect = {
+							every_country = {
+								limit = {
+									capital_scope = {
+										region = france_region
+									}
+									alliance_with = ROOT
+								}
+								break_alliance = NAV
+							}
+						}
+						210 = {
+							add_permanent_claim = ROOT
+						}
+						209 = {
+							add_permanent_claim = ROOT
+						}
+						2989 = {
+							add_permanent_claim = ROOT
+						}
+						NAV = {
+							add_country_modifier = {
+								name = DD_ARA_5_2_buff
+								duration = 3650
+							}
+						}
+						add_country_modifier = {
+							name = DD_ARA_5_2_b_buff
+							duration = 3650
+						}
+						add_government_power = {
+							mechanic_type = DD_ARA_fight_ability
+							power_type = DD_ARA_fight_power
+							value = -5
+						}
+					}
 				}
-				country_event_with_insight = {
-					id = DD_ARA.4
-					insight_tooltip = DD_ARA.4_shijianqianzhanwenben
-				}
-				custom_tooltip = " "
-				custom_tooltip = DD_ARA_5_2_falanxi_no
-				tooltip = {
+				else = {
+					custom_tooltip = DD_ARA_5_2_alagong_no
+					tooltip = {
+						add_government_power = {
+							mechanic_type = DD_ARA_fight_ability
+							power_type = DD_ARA_fight_power
+							value = 5
+						}
+						country_event_with_insight = {
+							id = DD_ARA.4
+							insight_tooltip = DD_ARA.4_shijianqianzhanwenben
+						}
+					}
+					custom_tooltip = " "
+					custom_tooltip = DD_ARA_5_2_falanxi_yes
 					custom_tooltip = DD_ARA_5_2_falanxi.t
 					hidden_effect = {
 						every_country = {
@@ -2130,6 +2194,7 @@ DD_ARA_5_branch = {
 					2989 = {
 						add_permanent_claim = ROOT
 					}
+					custom_tooltip = " "
 					NAV = {
 						add_country_modifier = {
 							name = DD_ARA_5_2_buff
@@ -2148,31 +2213,9 @@ DD_ARA_5_branch = {
 				}
 			}
 			else = {
-				custom_tooltip = DD_ARA_5_2_alagong_no
-				tooltip = {
-					add_government_power = {
-						mechanic_type = DD_ARA_fight_ability
-						power_type = DD_ARA_fight_power
-						value = 5
-					}
-					country_event_with_insight = {
-						id = DD_ARA.4
-						insight_tooltip = DD_ARA.4_shijianqianzhanwenben
-					}
-				}
-				custom_tooltip = " "
-				custom_tooltip = DD_ARA_5_2_falanxi_yes
-				custom_tooltip = DD_ARA_5_2_falanxi.t
-				hidden_effect = {
-					every_country = {
-						limit = {
-							capital_scope = {
-								region = france_region
-							}
-							alliance_with = ROOT
-						}
-						break_alliance = NAV
-					}
+				add_country_modifier = {
+					name = DD_ARA_5_2_b_buff
+					duration = 3650
 				}
 				210 = {
 					add_permanent_claim = ROOT
@@ -2182,21 +2225,6 @@ DD_ARA_5_branch = {
 				}
 				2989 = {
 					add_permanent_claim = ROOT
-				}
-				NAV = {
-					add_country_modifier = {
-						name = DD_ARA_5_2_buff
-						duration = 3650
-					}
-				}
-				add_country_modifier = {
-					name = DD_ARA_5_2_b_buff
-					duration = 3650
-				}
-				add_government_power = {
-					mechanic_type = DD_ARA_fight_ability
-					power_type = DD_ARA_fight_power
-					value = -5
 				}
 			}
 		}

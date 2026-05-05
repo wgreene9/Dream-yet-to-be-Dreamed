@@ -78,6 +78,13 @@ country_event = {
 
 	option = {
 		name = DD_HUN_2a
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 2
+				is_great_power = yes
+			}
+		}
 		add_legitimacy_or_mil_power = {
 			amount = 10
 		}
@@ -104,6 +111,25 @@ country_event = {
 	}
 	option = {
 		name = DD_HUN_2b
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 2
+				alliance_with = BOH
+				BOH = {
+					has_country_flag = DD_BOH_LUX_path_flag
+				}
+			}
+			modifier = {
+				factor = 2
+				alliance_with = SLO
+				NOT = {
+					BOH = {
+						has_country_flag = DD_BOH_LUX_path_flag
+					}
+				}
+			}
+		}
 		trigger = {
 			OR = {
 				AND = {
@@ -168,6 +194,13 @@ country_event = {
 	}
 	option = {
 		name = DD_HUN_2c
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 2
+				alliance_with = TRA
+			}
+		}
 		trigger = {
 			exists = TRA
 		}
@@ -181,6 +214,13 @@ country_event = {
 	}
 	option = {
 		name = DD_HUN_2d
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 2
+				alliance_with = TEU
+			}
+		}
 		trigger = {
 			TEU = {
 				has_ruler_flag = DD_start_ruler

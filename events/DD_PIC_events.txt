@@ -1,0 +1,827 @@
+namespace = DD_PIC
+
+#1 黯淡长夜
+country_event = {
+	id = DD_PIC.1
+	title = DD_PIC_1_t
+	desc = DD_PIC_1_d
+	picture = COMET_SIGHTED_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+	}
+
+	option = {
+		name = DD_PIC_1a
+		custom_tooltip = DD_PIC_1a_tt
+		add_ruler_modifier = {
+			name = DD_PIC_1a_modifier
+			duration = -1
+		}
+	}
+}
+#2 巴黎血夜
+country_event = {
+	id = DD_PIC.2
+	title = DD_PIC_2_t
+	desc = {
+		trigger = {
+			FRA = {
+				has_country_flag = DD_FRA_bro_path_flag
+			}
+		}
+		desc = DD_PIC_2_d2
+	}
+	desc = {
+		trigger = {
+			FRA = {
+				has_country_flag = DD_FRA_mil_path_flag
+			}
+		}
+		desc = DD_PIC_2_d3
+	}
+	desc = DD_FRA_27_d
+	picture = OVEREXTENSION_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+	}
+
+	option = {
+		name = DD_PIC_2a
+
+		if = {
+			limit = {
+				FRA = {
+					has_country_flag = DD_FRA_mil_path_flag
+				}
+			}
+			custom_tooltip = DD_PIC_2a_tt
+			add_manpower = 5
+			add_country_modifier = {
+				name = DD_PIC_2a_modifier
+				duration = 3650
+			}
+		}
+		else_if = {
+			limit = {
+				FRA = {
+					has_country_flag = DD_FRA_bro_path_flag
+				}
+			}
+			custom_tooltip = DD_PIC_2a_tt2
+			add_country_modifier = {
+				name = DD_PIC_2a_modifier2
+				duration = 3650
+			}
+		}
+		else = {
+			custom_tooltip = DD_PIC_2a_tt3
+			add_country_modifier = {
+				name = DD_PIC_2a_modifier3
+				duration = 3650
+			}
+			set_country_flag = EDG_BRI_in_gongyitongmeng_decision_enable_flag
+			set_country_flag = EDG_BRI_in_gongyitongmeng_flag
+		}
+		complete_mission = NYDD_PIC_bloody_paris
+	}
+}
+#3 久违巴黎
+country_event = {
+	id = DD_PIC.3
+	title = DD_PIC_3_t
+	desc = DD_PIC_3_d
+	picture = KING_DOING_GREAT_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			set_country_flag = DD_cant_not_sent_peace_flag
+		}
+	}
+	after = {
+		clr_country_flag = DD_cant_not_sent_peace_flag
+		if = {
+			limit = {
+				has_ruler_flag = DD_start_ruler
+				NOT = {
+					is_year = 1450
+				}
+			}
+			country_event = {
+				id = DD_PIC.10
+				days = 3
+			}
+		}
+		if = {
+			limit = {
+				is_part_of_hre = yes
+			}
+			every_subject_country = {
+				limit = {
+					religion_group = christian
+					capital_scope = {
+						continent = europe
+					}
+				}
+				set_in_empire = yes
+			}
+		}
+		clr_country_flag = DD_FRA_public_union_leader_flag
+		every_country = {
+			clr_country_flag = DD_FRA_part_of_public_union_flag
+		}
+	}
+
+	option = {
+		name = DD_PIC_3a
+		if = {
+			limit = {
+				war_with = FRA
+			}
+			hidden_effect = {
+				every_ally = {
+					limit = {
+						has_country_flag = DD_FRA_start_subject_flag
+					}
+					set_country_flag = DD_PIC_used_ally
+				}
+			}
+			white_peace = FRA
+			grant_independence = yes
+			custom_tooltip = " "
+			custom_tooltip = DD_PIC_3a_tt
+			hidden_effect = {
+				FRA = {
+					every_owned_province = {
+						limit = {
+							region = france_region
+						}
+						cede_province = ROOT
+						if = {
+							limit = {
+								NOT = {
+									is_core = ROOT
+								}
+							}
+							add_territorial_core = ROOT
+						}
+						else = {
+							add_permanent_claim = ROOT
+						}
+					}
+					every_subject_country = {
+						grant_independence = yes
+						if = {
+							limit = {
+								tag = LOR
+								hre_size = 1
+							}
+							emperor = {
+								create_subject = {
+									subject_type = vassal
+									subject = LOR
+								}
+							}
+						}
+						else_if = {
+							limit = {
+								#is_subject_of_type = appanage
+								OR = {
+									has_country_flag = DD_PIC_used_ally
+									alliance_with = ROOT
+									has_country_flag = DD_FRA_part_of_public_union_flag
+								}
+							}
+							ROOT = {
+								create_subject = {
+									subject_type = appanage
+									subject = PREV
+								}
+							}
+							clr_country_flag = DD_PIC_used_ally
+						}
+					}
+					every_country = {
+						limit = {
+							OR = {
+								has_country_flag = DD_PIC_used_ally
+								has_country_flag = DD_FRA_part_of_public_union_flag
+							}
+						}
+						ROOT = {
+							create_subject = {
+								subject_type = appanage
+								subject = PREV
+							}
+						}
+						clr_country_flag = DD_PIC_used_ally
+					}
+				}
+				if = {
+					limit = {
+						FRA = {
+							exists = yes
+							any_owned_province = {
+								region = british_isles_region
+							}
+						}
+					}
+					FRA = {
+						override_country_name = FRA_ANGLOS_NAME
+						DD_change_primary_culture = {
+							culture = anglois
+						}
+					}
+				}
+			}
+		}
+		183 = {
+			add_core = ROOT
+			move_capital_effect = yes
+		}
+		custom_tooltip = " "
+		DD_add_ruler_personality = {
+			personality = conqueror_personality
+		}
+		add_country_modifier = {
+			name = DD_PIC_3a_modifier
+			duration = 9125
+		}
+		france_region = {
+			add_permanent_claim = ROOT
+		}
+		wessex_area = {
+			add_permanent_claim = ROOT
+		}
+		home_counties_area = {
+			add_permanent_claim = ROOT
+		}
+		east_anglia_area = {
+			add_permanent_claim = ROOT
+		}
+		custom_tooltip = " "
+		if = {
+			limit = {
+				has_country_modifier = DD_PIC_5a_modifier
+			}
+			remove_country_modifier = DD_PIC_5a_modifier
+			custom_tooltip = " "
+		}
+		if = {
+			limit = {
+				has_country_flag = DD_PIC_5a
+				hre_size = 1
+			}
+			custom_tooltip = DD_PIC_3a_tt2
+			hidden_effect = {
+				lorraine_area = {
+					remove_claim = ROOT
+					remove_core = ROOT
+					if = {
+						limit = {
+							country_or_non_sovereign_subject_holds = ROOT
+						}
+						cede_province = emperor
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				has_country_flag = DD_PIC_5b
+				hre_size = 1
+				religion_group = christian
+				capital_scope = {
+					continent = europe
+				}
+			}
+			custom_tooltip = DD_PIC_3a_tt3
+			set_in_empire = yes
+
+			custom_tooltip = " "
+		}
+		DD_on_change_tag = {
+			tag = FR8
+		}
+		hidden_effect = {
+			change_country_color = {
+				color = {
+					50 120 255
+				}
+			}
+			swap_free_idea_group = yes
+			DD_change_primary_culture = {
+				culture = cosmopolitan_french
+			}
+			change_government = monarchy
+			add_government_reform = feudal_france_reform
+		}
+	}
+}
+#4 反叛的国王
+country_event = {
+	id = DD_PIC.4
+	title = DD_PIC_4_t
+	desc = DD_PIC_4_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		ai = no
+	}
+
+	option = {
+		name = DD_PIC_4a
+		add_ruler_modifier = {
+			name = DD_PIC_4a_modifier
+		}
+		create_general = {
+			tradition = 75
+		}
+	}
+	after = {
+		every_country = {
+			add_aggressive_expansion = {
+				who = ROOT
+				value = -1000
+				apply_calc = no
+			}
+		}
+	}
+}
+#5 求助帝国？
+country_event = {
+	id = DD_PIC.5
+	title = DD_PIC_5_t
+	desc = DD_PIC_5_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_PIC_5a
+		set_country_flag = DD_PIC_5a
+		emperor = {
+			country_event = {
+				id = DD_PIC.6
+				days = 1
+			}
+		}
+		custom_tooltip = " "
+		custom_tooltip = DD_PIC_5a_tt
+		tooltip = {
+			add_dip_power = 100
+			add_adm_power = 100
+			add_mil_power = 100
+			add_manpower = 5
+			add_country_modifier = {
+				name = DD_PIC_5a_modifier
+				duration = 3650
+			}
+		}
+	}
+	option = {
+		name = DD_PIC_5b
+		set_country_flag = DD_PIC_5b
+		emperor = {
+			country_event = {
+				id = DD_PIC.7
+				days = 1
+			}
+		}
+		custom_tooltip = " "
+		custom_tooltip = DD_PIC_5b_tt
+		tooltip = {
+			add_dip_power = 100
+			add_adm_power = 100
+			add_mil_power = 100
+			add_manpower = 5
+			add_country_modifier = {
+				name = DD_PIC_5a_modifier
+				duration = 3650
+			}
+		}
+	}
+	option = {
+		name = DD_PIC_5c
+		add_dip_power = 50
+		add_manpower = 2
+	}
+}
+#6 皇帝视角——洛林
+country_event = {
+	id = DD_PIC.6
+	title = DD_PIC_6_t
+	desc = DD_PIC_6_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_PIC_6a
+
+		custom_tooltip = DD_PIC_6a_tt
+		add_adm_power = -50
+		add_dip_power = -50
+		add_mil_power = -50
+		add_manpower = -5
+		tooltip = {
+			from = {
+				add_dip_power = 100
+				add_adm_power = 100
+				add_mil_power = 100
+				add_manpower = 5
+				add_country_modifier = {
+					name = DD_PIC_5a_modifier
+					duration = 3650
+				}
+			}
+		}
+		from = {
+			country_event = {
+				id = DD_PIC.8
+				days = 1
+			}
+		}
+	}
+	option = {
+		name = DD_PIC_6b
+		trigger = {
+			ai = no
+		}
+		from = {
+			country_event = {
+				id = DD_PIC.9
+				days = 1
+			}
+		}
+	}
+}
+#7 皇帝视角——加入神罗
+country_event = {
+	id = DD_PIC.7
+	title = DD_PIC_7_t
+	desc = DD_PIC_7_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_PIC_6a
+
+		custom_tooltip = DD_PIC_7a_tt
+		add_adm_power = -50
+		add_dip_power = -50
+		add_mil_power = -50
+		add_manpower = -5
+		tooltip = {
+			from = {
+				add_dip_power = 100
+				add_adm_power = 100
+				add_mil_power = 100
+				add_manpower = 5
+				add_country_modifier = {
+					name = DD_PIC_5a_modifier
+					duration = 3650
+				}
+
+			}
+		}
+		from = {
+			country_event = {
+				id = DD_PIC.8
+				days = 1
+			}
+		}
+	}
+	option = {
+		name = DD_PIC_6b
+		trigger = {
+			ai = no
+		}
+		from = {
+			country_event = {
+				id = DD_PIC.9
+				days = 1
+			}
+		}
+	}
+}
+#8 皇帝同意
+country_event = {
+	id = DD_PIC.8
+	title = DD_PIC_8_t
+	desc = DD_PIC_8_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_PIC_8a
+
+		add_dip_power = 100
+		add_adm_power = 100
+		add_mil_power = 100
+		add_manpower = 5
+		add_country_modifier = {
+			name = DD_PIC_5a_modifier
+			duration = 3650
+		}
+		if = {
+			limit = {
+				has_country_flag = DD_PIC_5a
+			}
+			complete_mission = NYDD_PIC_lorrine
+		}
+		else_if = {
+			limit = {
+				has_country_flag = DD_PIC_5b
+			}
+			set_global_flag = DD_south_france_ready_leave_hre_flag_no
+		}
+	}
+}
+#9 皇帝拒绝
+country_event = {
+	id = DD_PIC.9
+	title = DD_PIC_9_t
+	desc = DD_PIC_9_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_PIC_9a
+		add_dip_power = 50
+		add_manpower = 2
+	}
+}
+#10 地牢中的卡佩
+country_event = {
+	id = DD_PIC.10
+	title = DD_PIC_10_t
+	desc = DD_PIC_10_d
+	picture = PRAYING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_PIC_10a
+		DD_PIC_10a = yes
+		set_heir_flag = DD_PIC_xiaer_flag
+
+	}
+	option = {
+		name = DD_PIC_10b
+		add_stability_or_adm_power = yes
+		add_prestige_or_monarch_power = {
+			amount = 25
+		}
+	}
+}
+#11 卡佩归来
+country_event = {
+	id = DD_PIC.11
+	title = DD_PIC_11_t
+	desc = DD_PIC_11_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_PIC_11a
+		#custom_tooltip = DD_PIC_11a_tt
+		add_country_modifier = {
+			name = DD_PIC_11a_modifier
+			duration = -1
+		}
+		custom_tooltip = NYDD_FRA_sunrise_tt
+		set_country_flag = DD_sunking_personality
+		if = {
+			limit = {
+				has_dlc = "Rights of Man"
+				NOT = { num_of_ruler_traits = { amount = 3 } }
+			}
+			add_ruler_personality = DD_sunking_personality
+		}
+		else = {
+			change_ruler_stat = {
+				type = mil
+				amount = 1
+			}
+		}
+		custom_tooltip = " "
+		british_isles_region = {
+			add_permanent_claim = ROOT
+		}
+		iberia_region = {
+			add_permanent_claim = ROOT
+		}
+		italy_region = {
+			add_permanent_claim = ROOT
+		}
+		north_german_region = {
+			add_permanent_claim = ROOT
+		}
+		south_german_region = {
+			add_permanent_claim = ROOT
+		}
+		low_countries_region = {
+			add_permanent_claim = ROOT
+		}
+		custom_tooltip = " "
+		change_government = monarchy
+		add_government_reform = absolutist_france_reform
+	}
+}
+#12 卡佩重建神罗
+country_event = {
+	id = DD_PIC.12
+	title = DD_PIC_12_t
+	desc = DD_PIC_12_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_PIC_12a
+
+		custom_tooltip = DD_PIC_11a_tt
+		custom_tooltip = " "
+		add_power_projection = {
+			type = DD_FRA_mission_50_PP
+			amount = 50
+		}
+		if = {
+			limit = {
+				is_emperor = yes
+			}
+			country_event = { id = 9075 }
+		}
+		else = {
+			DD_on_change_tag = {
+				tag = HLR
+			}
+			restore_country_name_effect = yes
+			custom_tooltip = " "
+			add_country_modifier = {
+				name = "rome_reborn"
+				duration = -1
+			}
+			custom_tooltip = DD_hre_core_tt
+			hidden_effect = {
+				every_province = {
+					limit = {
+						OR = {
+							region = north_german_region
+							region = south_german_region
+							area = tuscany_area
+							area = venetia_area
+							area = lombardy_area
+							area = po_valley_area
+							area = liguria_area
+							area = piedmont_area
+							area = emilia_romagna_area
+						}
+					}
+					add_core = ROOT
+				}
+			}
+			dismantle_hre = yes
+			set_government_rank = 3
+			if = {
+				limit = { has_dlc = "Domination" }
+				add_government_reform = holy_imperial_monarchy_reform
+			}
+			add_adm_power = 250
+			if = {
+				limit = {
+					has_custom_ideas = no
+				}
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			#swap_non_generic_missions = yes
+			on_change_tag_effect = yes
+			# custom_tooltip = NYDD_BOH_true_hre_tt2
+			# set_country_flag = DD_allow_form_HRE_flag
+		}
+
+	}
+}
+#13 幸福的小情侣
+country_event = {
+	id = DD_PIC.13
+	title = DD_PIC_13_t
+	desc = DD_PIC_13_d
+	picture = COMET_SIGHTED_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		has_ruler_flag = DD_PIC_xiaer_flag
+	}
+	fire_only_once = yes
+	option = {
+		name = DD_PIC_13a
+		DD_PIC_10a2 = yes
+		custom_tooltip = " "
+		add_ruler_modifier = {
+			name = DD_PIC_13a_modifier
+		}
+		DD_change_ruler_3_stat = {
+			amount = 1
+		}
+		hidden_effect = {
+			add_queen_personality = well_connected_personality
+		}
+		add_ruler_personality = conqueror_personality
+		add_ruler_personality = careful_personality
+	}
+}
+#14
+country_event = {
+	id = DD_PIC.14
+	title = DD_PIC_14_t
+	desc = DD_PIC_14_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_PIC_14a
+
+	}
+}
+#15
+country_event = {
+	id = DD_PIC.15
+	title = DD_PIC_15_t
+	desc = DD_PIC_15_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_PIC_15a
+
+	}
+}
+#16
+country_event = {
+	id = DD_PIC.16
+	title = DD_PIC_16_t
+	desc = DD_PIC_16_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_PIC_16a
+
+	}
+}
+#17
+country_event = {
+	id = DD_PIC.17
+	title = DD_PIC_17_t
+	desc = DD_PIC_17_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_PIC_17a
+
+	}
+}
+#18
+country_event = {
+	id = DD_PIC.18
+	title = DD_PIC_18_t
+	desc = DD_PIC_18_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_PIC_18a
+
+	}
+}
+#19
+country_event = {
+	id = DD_PIC.19
+	title = DD_PIC_19_t
+	desc = DD_PIC_19_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_PIC_19a
+
+	}
+}
+#20
+country_event = {
+	id = DD_PIC.20
+	title = DD_PIC_20_t
+	desc = DD_PIC_20_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_PIC_20a
+
+	}
+}

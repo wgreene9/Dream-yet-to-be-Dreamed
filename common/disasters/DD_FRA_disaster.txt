@@ -8,10 +8,11 @@ DD_FRA_coalition = {
 		}
 	}
 	can_start = {
-		any_neighbor_country = {
-			has_opinion_modifier = {
-				who = ROOT
-				modifier = aggressive_expansion
+		calc_true_if = {
+			amount = 10
+			all_country = {
+				coalition_target = ROOT
+				exists = yes
 			}
 		}
 	}
@@ -29,78 +30,12 @@ DD_FRA_coalition = {
 	}
 	progress = {
 		modifier = {
-			factor = -1
+			factor = -0.8
 			is_at_war = no
 		}
 		modifier = {
-			factor = 0.3
-			calc_true_if = {
-				amount = 3
-				all_country = {
-					coalition_target = ROOT
-					exists = yes
-				}
-			}
-		}
-		modifier = {
-			factor = 0.1
-			calc_true_if = {
-				amount = 4
-				all_country = {
-					coalition_target = ROOT
-					exists = yes
-				}
-			}
-		}
-		modifier = {
-			factor = 0.1
-			calc_true_if = {
-				amount = 5
-				all_country = {
-					coalition_target = ROOT
-					exists = yes
-				}
-			}
-		}
-		modifier = {
-			factor = 0.1
-			calc_true_if = {
-				amount = 6
-				all_country = {
-					coalition_target = ROOT
-					exists = yes
-				}
-			}
-		}
-		modifier = {
-			factor = 0.1
-			calc_true_if = {
-				amount = 7
-				all_country = {
-					coalition_target = ROOT
-					exists = yes
-				}
-			}
-		}
-		modifier = {
-			factor = 0.1
-			calc_true_if = {
-				amount = 8
-				all_country = {
-					coalition_target = ROOT
-					exists = yes
-				}
-			}
-		}
-		modifier = {
-			factor = 0.1
-			calc_true_if = {
-				amount = 9
-				all_country = {
-					coalition_target = ROOT
-					exists = yes
-				}
-			}
+			factor = 0.4
+			is_at_war = yes
 		}
 		modifier = {
 			factor = 0.1
@@ -156,6 +91,56 @@ DD_FRA_coalition = {
 			factor = 0.1
 			calc_true_if = {
 				amount = 15
+				all_country = {
+					coalition_target = ROOT
+					exists = yes
+				}
+			}
+		}
+		modifier = {
+			factor = 0.1
+			calc_true_if = {
+				amount = 16
+				all_country = {
+					coalition_target = ROOT
+					exists = yes
+				}
+			}
+		}
+		modifier = {
+			factor = 0.1
+			calc_true_if = {
+				amount = 17
+				all_country = {
+					coalition_target = ROOT
+					exists = yes
+				}
+			}
+		}
+		modifier = {
+			factor = 0.1
+			calc_true_if = {
+				amount = 18
+				all_country = {
+					coalition_target = ROOT
+					exists = yes
+				}
+			}
+		}
+		modifier = {
+			factor = 0.1
+			calc_true_if = {
+				amount = 19
+				all_country = {
+					coalition_target = ROOT
+					exists = yes
+				}
+			}
+		}
+		modifier = {
+			factor = 0.1
+			calc_true_if = {
+				amount = 20
 				all_country = {
 					coalition_target = ROOT
 					exists = yes

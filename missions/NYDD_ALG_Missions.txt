@@ -343,10 +343,11 @@ NYDD_ALG_mission_3 = {
 						has_ruler_flag = DD_AFR_dage_flag
 					}
 				}
+				always = no
 			}
 		}
 		provinces_to_highlight = {
-
+			owned_by = AFR
 		}
 		effect = {
 			tooltip = {
@@ -841,6 +842,9 @@ NYDD_ALG_mission_4 = {
 			maghreb_region = {
 				add_permanent_claim = ROOT
 			}
+			baleares_area = {
+				add_permanent_claim = ROOT
+			}
 		}
 	}
 	#和解法案
@@ -972,6 +976,9 @@ NYDD_ALG_mission_5 = {
 					who = AFR
 					value = 20
 				}
+				NOT = {
+					exists = AFR
+				}
 			}
 		}
 		provinces_to_highlight = {
@@ -988,7 +995,7 @@ NYDD_ALG_mission_5 = {
 				target = AFR
 				months = 240
 			}
-			custom_tooltip = " "
+			custom_tooltip = NYDD_ALG_not_a_slave_tt
 			# if = {
 			# 	limit = {
 			# 		has_country_modifier = NYDD_ALG_encourage_modifier
@@ -1070,9 +1077,8 @@ NYDD_ALG_mission_5 = {
 			add_war_exhaustion = -4
 			add_country_modifier = {
 				name = NYDD_ALG_freedom_modifier
-				duration = 3650
+				duration = 7300
 			}
-
 		}
 	}
 	#接触海盗
@@ -1111,6 +1117,10 @@ NYDD_ALG_mission_5 = {
 				name = NYDD_ALG_attrat_pirate_modifier
 				duration = 9125
 			}
+			iberia_region = {
+				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
 			if = {
 				limit = {
 					ML1 = {
@@ -1331,11 +1341,521 @@ NYDD_ALG_mission_3_2_ne = {
 			NYDD_ALG_friends
 		}
 		trigger = {
-			always = no
+			stability = 3
+			is_at_war = no
+			custom_trigger_tooltip = {
+				tooltip = NYDD_ALG_not_so_far_ttt
+				NOT = {
+					any_owned_province = {
+						unrest = 0
+					}
+				}
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = DD_ALG_become_subject_again_flag
+				}
+				country_event = {
+					id = DD_ALG.188
+				}
+			}
+			else = {
+				country_event = {
+					id = DD_ALG.18
+				}
+			}
+		}
+	}
+}
+NYDD_ALG_mission_3_2_fool = {
+	slot = 3
+	generic = no
+	potential = {
+		OR = {
+			tag = ALG
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_ALG_heart_betrayer = {
+		icon = mission_gain_mana
+		position = 11
+		required_missions = {
+		}
+		trigger = {
+			stability = 3
+			has_institution = renaissance
+			if = {
+				limit = {
+					has_mission = NYDD_ALG_not_so_far
+				}
+				mission_completed = NYDD_ALG_not_so_far
+
+			}
+			else = {
+				mission_completed = NYDD_ALG_swordmaker
+			}
+
 		}
 		effect = {
 			country_event = {
-				id = DD_ALG.18
+				id = DD_ALG.31
+			}
+			custom_tooltip = " "
+			egypt_region = {
+				add_permanent_claim = ROOT
+			}
+			palestine_area = {
+				add_permanent_claim = ROOT
+			}
+			italy_region = {
+				add_permanent_claim = ROOT
+			}
+			iberia_region = {
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+}
+NYDD_ALG_mission_1_3 = {
+	slot = 1
+	generic = no
+	potential = {
+		OR = {
+			tag = ALG
+		}
+		has_country_flag = DD_ALG_heart_betrayer_path_flag
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	#熄灭纷争
+	NYDD_ALG_iberia_peace = {
+		icon = mission_develop_cordoba
+		position = 12
+		required_missions = {
+			NYDD_ALG_heart_betrayer
+		}
+		trigger = {
+			iberia_region = {
+				type = all
+				OR = {
+					is_empty = yes
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+			}
+		}
+		provinces_to_highlight = {
+			region = iberia_region
+			NOT = {
+				OR = {
+					is_empty = yes
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+			}
+		}
+		effect = {
+			add_government_power = {
+				mechanic_type = DD_ALG_humanity_mechanic
+				power_type = DD_ALG_humanity_power
+				value = 20
+			}
+			custom_tooltip = " "
+			france_region = {
+				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
+			country_event = {
+				id = DD_ALG.34
+			}
+			DD_event_preview = yes
+			tooltip = {
+				DD_enable_religion_group_great_project = {
+					religion_group = muslim
+				}
+				DD_enable_religion_group_great_project = {
+					religion_group = christian
+				}
+				if = {
+					limit = {
+						has_country_modifier = NYDD_ALG_iberia_modifier2
+					}
+					remove_country_modifier = NYDD_ALG_iberia_modifier2
+					add_country_modifier = {
+						name = DD_ALG_34a_modifier2
+						duration = -1
+					}
+				}
+				else = {
+					remove_country_modifier = NYDD_ALG_iberia_modifier
+					add_country_modifier = {
+						name = DD_ALG_34a_modifier
+						duration = -1
+					}
+				}
+			}
+		}
+	}
+}
+NYDD_ALG_mission_2_3 = {
+	slot = 2
+	generic = no
+	potential = {
+		OR = {
+			tag = ALG
+		}
+		has_country_flag = DD_ALG_heart_betrayer_path_flag
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	#曙光再现
+	NYDD_ALG_unite_magreb = {
+		icon = mission_portuguese_interference
+		position = 12
+		required_missions = {
+			NYDD_ALG_heart_betrayer
+		}
+		trigger = {
+			maghreb_region = {
+				type = all
+				OR = {
+					is_empty = yes
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+			}
+		}
+		provinces_to_highlight = {
+			region = maghreb_region
+			NOT = {
+				OR = {
+					is_empty = yes
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+			}
+		}
+		effect = {
+			add_government_power = {
+				mechanic_type = DD_ALG_humanity_mechanic
+				power_type = DD_ALG_humanity_power
+				value = 20
+			}
+			custom_tooltip = " "
+			country_event = {
+				id = DD_ALG.33
+			}
+			DD_event_preview = yes
+			tooltip = {
+				add_country_modifier = {
+					name = DD_ALG_33a_modifier
+					duration = -1
+				}
+				maghreb_region = {
+					limit = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					add_province_modifier = {
+						name = DD_ALG_33a_modifier2
+						duration = -1
+					}
+				}
+				NYDD_subject_cb_effect = {
+					TAG = BDH
+					MONTH = 240
+				}
+				NYDD_subject_cb_effect = {
+					TAG = SEW
+					MONTH = 240
+				}
+				NYDD_subject_cb_effect = {
+					TAG = GRA
+					MONTH = 240
+				}
+				NYDD_subject_cb_effect = {
+					TAG = VAL
+					MONTH = 240
+				}
+			}
+		}
+	}
+}
+NYDD_ALG_mission_3_3 = {
+	slot = 3
+	generic = no
+	potential = {
+		OR = {
+			tag = ALG
+		}
+		has_country_flag = DD_ALG_heart_betrayer_path_flag
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_ALG_humanity = {
+		icon = the_land_of_moses
+		position = 12
+		required_missions = {
+			NYDD_ALG_heart_betrayer
+		}
+		trigger = {
+			OR = {
+				full_idea_group = humanist_ideas
+				estate_loyalty = {
+					estate = estate_dhimmi
+					loyalty = 90
+				}
+			}
+		}
+		effect = {
+			add_government_power = {
+				mechanic_type = DD_ALG_humanity_mechanic
+				power_type = DD_ALG_humanity_power
+				value = 20
+			}
+			custom_tooltip = " "
+			add_country_modifier = {
+				name = NYDD_ALG_humanity_modifier
+				duration = -1
+			}
+			custom_tooltip = NYDD_ALG_humanity_tt
+		}
+	}
+	#普世之国
+	NYDD_ALG_universe_empire = {
+		icon = mission_che_the_cave_country
+		position = 13
+		required_missions = {
+			NYDD_ALG_iberia_peace
+			NYDD_ALG_unite_magreb
+			NYDD_ALG_humanity
+			NYDD_ALG_italy
+			NYDD_ALG_jerusalem
+		}
+		trigger = {
+			NOT = {
+				great_power_rank = 4
+			}
+			num_of_estate_agendas_completed = {
+				estate = estate_dhimmi
+				value = 4
+			}
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 200
+				OR = {
+					religion_group = christian
+					religion_group = muslim
+					religion = ROOT
+				}
+			}
+		}
+		provinces_to_highlight = {
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			OR = {
+				religion_group = christian
+				religion_group = muslim
+				religion = ROOT
+			}
+			has_discovered = ROOT
+		}
+		effect = {
+			add_government_power = {
+				mechanic_type = DD_ALG_humanity_mechanic
+				power_type = DD_ALG_humanity_power
+				value = 100
+			}
+			custom_tooltip = " "
+			persia_superregion = {
+				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
+			country_event = {
+				id = DD_ALG.37
+			}
+			DD_event_preview = yes
+			tooltip = {
+				add_country_modifier = {
+					name = DD_ALG_37a_modifier
+					duration = -1
+				}
+				add_power_projection = {
+					type = mission_rewards_power_projection
+					amount = 50
+				}
+			}
+		}
+	}
+}
+NYDD_ALG_mission_4_3 = {
+	slot = 4
+	generic = no
+	potential = {
+		OR = {
+			tag = ALG
+		}
+		has_country_flag = DD_ALG_heart_betrayer_path_flag
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	#自由灯塔
+	NYDD_ALG_italy = {
+		icon = mission_conquer_alexandria
+		position = 12
+		required_missions = {
+			NYDD_ALG_heart_betrayer
+		}
+		trigger = {
+			118 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			custom_trigger_tooltip = {
+				tooltip = NYDD_ALG_italy_ttt
+				NOT = {
+					any_country = {
+						religion_group = christian
+						army_size = ROOT
+					}
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				AND = {
+					province_id = 118
+					NOT = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+				}
+				AND = {
+					owner = {
+						NOT = {
+							tag = ROOT
+						}
+						religion_group = christian
+						army_size = ROOT
+					}
+				}
+			}
+		}
+		effect = {
+			add_government_power = {
+				mechanic_type = DD_ALG_humanity_mechanic
+				power_type = DD_ALG_humanity_power
+				value = 20
+			}
+			custom_tooltip = " "
+			balkan_region = {
+				add_permanent_claim = ROOT
+			}
+			anatolia_region = {
+				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
+			country_event = {
+				id = DD_ALG.36
+			}
+			DD_event_preview = yes
+			tooltip = {
+				add_country_modifier = {
+					name = DD_ALG_36a_modifier
+					duration = -1
+				}
+				add_reform_desire = 0.25
+				add_treasury = 5000
+				add_curia_treasury = -5000
+				custom_tooltip = " "
+				custom_tooltip = DD_ALG_36a_tt
+				set_global_flag = DD_no_roma_debuff_flag
+			}
+		}
+	}
+}
+NYDD_ALG_mission_5_3 = {
+	slot = 5
+	generic = no
+	potential = {
+		OR = {
+			tag = ALG
+		}
+		has_country_flag = DD_ALG_heart_betrayer_path_flag
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	#理想之地
+	NYDD_ALG_jerusalem = {
+		icon = jerusalem
+		position = 12
+		required_missions = {
+			NYDD_ALG_heart_betrayer
+		}
+		trigger = {
+			379 = {
+				owned_by = ROOT
+				is_core = ROOT
+			}
+			palestine_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			delta_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			bahari_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = palestine_area
+				area = bahari_area
+				area = delta_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			add_government_power = {
+				mechanic_type = DD_ALG_humanity_mechanic
+				power_type = DD_ALG_humanity_power
+				value = 20
+			}
+			custom_tooltip = " "
+			mashriq_region = {
+				add_permanent_claim = ROOT
+			}
+			arabia_region = {
+				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
+			country_event = {
+				id = DD_ALG.38
+			}
+			DD_event_preview = yes
+			tooltip = {
+				add_country_modifier = {
+					name = DD_ALG_38a_modifier
+					duration = -1
+				}
+				379 = {
+					change_religion = noreligion
+					add_great_project_tier = {
+						type = holy_city_jerusalem
+						tier = 1
+					}
+				}
+				custom_tooltip = " "
+				custom_tooltip = DD_ALG_38a_tt
+				set_country_flag = DD_ALG_38a
+				custom_tooltip = DD_ALG_38a_tt2
 			}
 		}
 	}

@@ -430,6 +430,9 @@ country_decisions = {
 			capital_scope = {
 				region = france_region
 			}
+			NOT = {
+				has_country_flag = DD_cant_form_france_flag
+			}
 		}
 		provinces_to_highlight = {
 			OR = {
@@ -476,6 +479,22 @@ country_decisions = {
 			}
 		}
 		effect = {
+			hidden_effect = {
+				if = {
+					limit = {
+						NOT = {
+							exists = FRA
+						}
+					}
+					every_province = {
+						limit = {
+							is_core = FRA
+						}
+						remove_core = FRA
+						add_core = ROOT
+					}
+				}
+			}
 			183 = { #Paris
 				move_capital_effect = yes
 			}
@@ -946,7 +965,6 @@ country_decisions = {
 			is_at_war = no
 			is_free_or_tributary_trigger = yes
 			is_nomad = no
-			NOT = { exists = ENG }
 			owns_core_province = 237		# Oxfordshire
 			owns_core_province = 234		# Wessex
 			owns_core_province = 235		# Kent
@@ -978,9 +996,7 @@ country_decisions = {
 			}
 		}
 		effect = {
-			DD_on_change_tag = {
-				tag = YWK
-			}
+			
 			random_list = {
 				1 = {
 					country_event = {

@@ -1,0 +1,28 @@
+DD_ALG_humanity_mechanic = {
+	alert_icon_gfx = GFX_alerticons_government_mechanics
+	alert_icon_index = 13
+	available = {
+		#has_dlc = "Domination"
+	}
+
+	powers = {
+		DD_ALG_humanity_power = {
+			gui = council_of_ten_gov_mech
+			min = 0
+			max = 100
+			#monarch_power = DIP
+			base_monthly_growth = 0
+			scaled_modifier = {
+				modifier = {
+					development_cost_in_primary_culture = 0.25
+					religious_unity = -0.25
+					tolerance_heathen = 4
+					warscore_cost_vs_other_religion = -0.2
+				}
+				start_value = 0
+				end_value = 100
+			}
+		}
+	}
+
+}

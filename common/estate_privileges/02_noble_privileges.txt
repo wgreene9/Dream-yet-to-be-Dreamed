@@ -604,7 +604,10 @@ estate_nobles_french_strong_duchies = {
 	}
 	can_revoke = {
 		NOT = {
-			appanage = 2
+			any_subject_country = {
+				capital_scope = { region = france_region }
+				culture_group = french
+			}
 		}
 	}
 	penalties = {

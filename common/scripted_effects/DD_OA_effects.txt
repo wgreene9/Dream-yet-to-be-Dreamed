@@ -205,6 +205,73 @@ DD_on_province_owner_change_effect = {
 	if = {
 		limit = {
 			owner = {
+				has_country_modifier = NYDD_ALG_humanity_modifier
+			}
+		}
+		if = {
+			limit = {
+				owner = {
+					has_global_modifier_value = {
+						which = tolerance_heathen
+						value = 2
+					}
+				}
+			}
+			add_local_autonomy = -5
+			add_nationalism = -5
+		}
+		if = {
+			limit = {
+				owner = {
+					has_global_modifier_value = {
+						which = tolerance_heathen
+						value = 4
+					}
+				}
+			}
+			add_local_autonomy = -5
+			add_nationalism = -5
+		}
+		if = {
+			limit = {
+				owner = {
+					has_global_modifier_value = {
+						which = tolerance_heathen
+						value = 6
+					}
+				}
+			}
+			add_local_autonomy = -5
+			add_nationalism = -5
+		}
+		if = {
+			limit = {
+				owner = {
+					has_global_modifier_value = {
+						which = tolerance_heathen
+						value = 8
+					}
+				}
+			}
+			add_local_autonomy = -5
+			add_nationalism = -5
+		}
+		if = {
+			limit = {
+				owner = {
+					has_global_modifier_value = {
+						which = tolerance_heathen
+						value = 10
+					}
+				}
+			}
+			add_local_autonomy = -5
+			add_nationalism = -5
+		}
+	}
+	if = {
+		limit = {
+			owner = {
 				culture_group = adulusian_cg
 				has_country_flag = DD_ADU_22a_4_flag
 			}
@@ -256,6 +323,17 @@ DD_on_province_owner_change_effect = {
 			}
 		}
 		if = {
+			limit = {
+				owner = {
+					has_country_flag = DD_colony_4a
+				}
+			}
+			add_province_modifier = {
+				name = DD_colony_2a_modifier
+				duration = 3650
+			}
+		}
+		else_if = {
 			limit = {
 				owner = {
 					has_country_flag = DD_colony_2a
@@ -937,7 +1015,7 @@ DD_on_province_owner_change_effect = {
 				religion_group = christian
 			}
 			NOT = {
-				has_province_flag = cas_conquer_var
+				has_province_flag = cas_conquer_var_flag
 			}
 		}
 		owner = {
@@ -1369,6 +1447,9 @@ DD_on_monarch_death_effect = {
 	if = {
 		limit = {
 		  	has_country_flag = DD_ARA.4.a.flag
+			ai = yes
+			tag = NAV
+			is_subject = no
 		}
 		clr_country_flag = DD_ARA.4.a.flag
 		random_country = {
@@ -1378,7 +1459,10 @@ DD_on_monarch_death_effect = {
 					was_tag = ARA
 				}
 			}
-			inherit = ROOT
+			create_subject = {
+				subject_type = vassal
+				subject = ROOT
+			}
 		}
 	}
 	if = {
@@ -1455,8 +1539,17 @@ DD_on_monarch_death_effect = {
 	}
 	clr_country_flag = DD_start_ruler_country
 }
-#新的统治者，君主
+#新统治者，君主
 DD_on_new_monarch_effect = {
+	if = {
+		limit = {
+			has_ruler_flag = DD_PIC_xiaer_flag
+		}
+		country_event = {
+			id = DD_PIC.13
+			days = 1
+		}
+	}
 	if = {
 		limit = {
 			has_government_mechanic = DD_LAN_fake_republic_mechanic
@@ -1530,7 +1623,7 @@ DD_on_new_monarch_effect = {
 		limit = {
 			tag = FRA
 			NOT = {
-				has_country_flag = DD_FRA_abolish_wartax_falg
+				has_country_flag = DD_FRA_no_more_war_tax_flag
 			}
 		}
 		country_event = {
@@ -1679,10 +1772,11 @@ DD_change_history = {
 	}
 	SWA = {
 		create_marriage = BAV
+		add_historical_rival = FRA
 	}
-	118 = {
-		add_province_triggered_modifier = catholic_rome
-	}
+	# 118 = {
+	# 	add_province_triggered_modifier = catholic_rome
+	# }
 	#不能写在外交关系里，会导致他们四个被吞并。只好开局再触发了。
 	NSE = {
 		create_subject = {
@@ -1831,6 +1925,31 @@ DD_change_history = {
 DD_on_startup_effect_once = {
 	DD_start_prov_name_change = yes
 	DD_change_history = yes
+	every_country = {
+		limit = {
+			OR = {
+				tag = PIC
+				tag = ARA
+				tag = BRI
+				tag = FRA
+			}
+		}
+		set_country_flag = DD_cant_form_france_flag
+	}
+	PIC = {
+		swap_non_generic_missions = yes
+		country_event = {
+			id = DD_PIC.1
+		}
+	}
+	FRA = {
+		every_subject_country = {
+			limit = {
+				is_subject_of_type = appanage
+			}
+			set_country_flag = DD_FRA_start_subject_flag
+		}
+	}
 	OPL = {
 		add_country_modifier = {
 			name = DD_SIL_modifier_start_modifier
@@ -2308,6 +2427,18 @@ DD_on_startup_effect = {
 		DD_on_startup_effect_once = yes
 		set_global_flag = has_start_flag
 	}
+	if = {
+		limit = {
+			mission_completed = NYDD_ML2_infamous
+		}
+		set_country_flag = NYDD_ML2_den_cap30_flag
+	}
+	if = {
+		limit = {
+			mission_completed = NYDD_ML2_no_more_old_way
+		}
+		set_country_flag = NYDD_ML2_den_cap20_flag
+	}
 	# if = {
 	# 	limit = {
 	# 		NOT = {
@@ -2381,10 +2512,20 @@ DD_on_raid_coast_effect = {
 	}
 }
 DD_colony_modernize = {
-	owner = {
-		country_event = { id = DD_colony.1 }
-		country_event = { id = DD_colony.2 }
-		country_event = { id = DD_colony.4 }
+	if = {
+		limit = {
+			OR = {
+				continent = north_america
+				continent = south_america
+				continent = new_world
+				continent = oceania
+			}
+		}
+		owner = {
+			country_event = { id = DD_colony.1 }
+			country_event = { id = DD_colony.2 }
+			country_event = { id = DD_colony.4 }
+		}
 	}
 }
 #殖民地建立时
@@ -2472,6 +2613,17 @@ DD_on_colony_established_effect = {
 				}
 			}
 			if = {
+				limit = {
+					owner = {
+						has_country_flag = DD_colony_4a
+					}
+				}
+				add_province_modifier = {
+					name = DD_colony_2a_modifier
+					duration = 3650
+				}
+			}
+			else_if = {
 				limit = {
 					owner = {
 						has_country_flag = DD_colony_2a
@@ -2815,6 +2967,9 @@ DD_on_siege_won_province_effect = {
 				war_goal_province = 233
 			}
 			add_core = 233
+			CRN = {
+				DD_ENG_14a = yes
+			}
 		}
 		clr_global_flag = DD_ENG_support_CRN_rebel_flag
 		random_country = {
@@ -3142,6 +3297,7 @@ DD_on_siege_won_country_effect = {
 }
 #月度脉冲
 DD_on_monthly_pulse_effect = {
+
 	country_event = {
 		id = DD_BRA.9
 	}
@@ -3165,6 +3321,59 @@ DD_on_monthly_pulse_effect = {
 }
 #一年脉冲，用来触发趣味事件。
 DD_on_yearly_pulse_effect = {
+	if = {
+		limit = {
+			owns = 1
+			has_global_flag = DD_NED_fame_start_flag
+			NOT = {
+				has_global_flag = DD_NED_fame_end_flag
+			}
+		}
+		1 = {
+			change_variable = {
+				which = ned_fame_time_var
+				value = -1
+			}
+			if = {
+				limit = {
+					check_variable = {
+						which = ned_fame_time_var
+						value = -1
+					}
+				}
+				random_country = {
+					limit = {
+						owns = 1
+					}
+				}
+			}
+		}
+
+	}
+	if = {
+		limit = {
+			tag = FRA
+			exists = yes
+			france_region = {
+				type = all
+				NOT = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+			}
+		}
+		override_country_name = FRA_ANGLOS_NAME
+		set_country_flag = FRA_ANGLOS_NAME
+	}
+	if = {
+		limit = {
+			has_country_flag = FRA_ANGLOS_NAME
+			france_region = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		restore_country_name = yes
+		clr_country_flag = FRA_ANGLOS_NAME
+	}
 
 	#塞萨洛尼基灾难，节省卡顿
 	country_event = {
@@ -3226,12 +3435,117 @@ DD_on_yearly_pulse_effect = {
 		limit = {
 			tag = ML2
 		}
+		if = {
+			limit = {
+				NOT = {
+					has_global_flag = DD_fear_sea_flag
+				}
+			}
+			if = {
+				limit = {
+					has_country_flag = NYDD_ML2_den_cap30_flag
+				}
+				while = {
+					limit = {
+						check_variable = {
+							ml2_den_cap = 30
+						}
+					}
+					subtract_variable = {
+						which = ml2_den_cap
+						value = 1
+					}
+					add_adm_power = -1
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_flag = NYDD_ML2_den_cap20_flag
+				}
+				while = {
+					limit = {
+						check_variable = {
+							ml2_den_cap = 20
+						}
+					}
+					subtract_variable = {
+						which = ml2_den_cap
+						value = 1
+					}
+					add_adm_power = -1
+				}
+			}
+			else = {
+				while = {
+					limit = {
+						check_variable = {
+							ml2_den_cap = 10
+						}
+					}
+					subtract_variable = {
+						which = ml2_den_cap
+						value = 1
+					}
+					add_adm_power = -1
+				}
+			}
+			set_variable = {
+				which = ml2_den_cap
+				value = 0
+			}
+			every_province = {
+				limit = {
+					has_province_flag = DD_ML2_has_count_den_cap
+				}
+				ROOT = {
+					change_variable = {
+						which = ml2_den_cap
+						value = 1
+					}
+				}
+			}
+
+		}
 		every_province = {
 			limit = {
 				has_active_triggered_province_modifier = DD_ML2_pirate_den_modifier_trigger
 			}
 			DD_ML2_gain_den_income = yes
+			# if = {
+			# 	limit = {
+			# 		has_province_modifier = DD_ML2_pirate_den_modifier_3
+			# 	}
+			# 	ROOT = {
+			# 		change_variable = {
+			# 			which = ml2_den_cap
+			# 			value = 1
+			# 		}
+			# 	}
+			# }
+			# if = {
+			# 	limit = {
+			# 		has_province_modifier = DD_ML2_pirate_den_modifier_2
+			# 	}
+			# 	ROOT = {
+			# 		change_variable = {
+			# 			which = ml2_den_cap
+			# 			value = 1
+			# 		}
+			# 	}
+			# }
+			# if = {
+			# 	limit = {
+			# 		has_province_modifier = DD_ML2_pirate_den_modifier_1
+			# 	}
+			# 	ROOT = {
+			# 		change_variable = {
+			# 			which = ml2_den_cap
+			# 			value = 1
+			# 		}
+			# 	}
+			# }
 		}
+
 		random = {
 			chance = 10
 			random_province = {
@@ -3239,6 +3553,11 @@ DD_on_yearly_pulse_effect = {
 					has_active_triggered_province_modifier = DD_ML2_pirate_den_modifier_trigger
 				}
 				save_event_target_as = ml2_den_destroy_prov
+				ROOT = {
+					country_event = {
+						id = DD_ML2.12
+					}
+				}
 			}
 		}
 	}
@@ -4080,6 +4399,32 @@ DD_on_diplomatic_annex_effect = {
 			value = -5
 		}
 	}
+	if = {
+		limit = {
+			has_estate_privilege = DD_estate_noble_FRA_paris
+			NOT = {
+				has_country_flag = DD_FRA_bro_path_flag
+			}
+			FROM = {
+				capital_scope = {
+					region = france_region
+				}
+			}
+		}
+		change_variable = {
+			which = fra_annex_app
+			value = 1
+		}
+		if = {
+			limit = {
+				check_variable = {
+					which = fra_annex_app
+					value = 5
+				}
+			}
+			remove_estate_privilege = DD_estate_noble_FRA_paris
+		}
+	}
 }
 #获得或者失去北德邦联成员
 DD_german_fed_subject_effect = {
@@ -4641,6 +4986,48 @@ DD_on_mil_development_effect = {
 }
 #当宣战时
 DD_on_war_declaration_effect = {
+	if = {
+		limit = {
+			tag = HSA
+			FROM = {
+				tag = event_target:north_fed_leader
+			}
+			is_in_war = {
+				casus_belli = cb_independence_war
+			}
+		}
+		set_country_flag = DD_HSA_dont_kill_yourself
+	}
+	# if = {
+	# 	limit = {
+	# 		PIC = {
+	# 			has_mission = NYDD_PIC_starlight
+	# 		}
+	# 		PIC = {
+	# 			NOT = {
+	# 				mission_completed = NYDD_PIC_starlight
+	# 			}
+	# 		}
+	# 		OR = {
+	# 			tag = PIC
+	# 			FROM = {
+	# 				tag = PIC
+	# 			}
+	# 		}
+	# 		OR = {
+	# 			tag = FRA
+	# 			FROM = {
+	# 				tag = FRA
+	# 			}
+	# 		}
+	# 	}
+	# 	PIC = {
+	# 		country_event = {
+	# 			id = DD_PIC.4
+	# 			days = 1
+	# 		}
+	# 	}
+	# }
 	#假如施瓦本不能如期触发意大利战争
 	if = {
 		limit = {

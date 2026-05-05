@@ -149,34 +149,46 @@ country_decisions = {
 				tag = HLR
 			}
 			restore_country_name_effect = yes
+			custom_tooltip = " "
 			add_country_modifier = {
 				name = "rome_reborn"
 				duration = -1
 			}
-			custom_tooltip = hre_core_tt
+			custom_tooltip = DD_hre_core_tt
 			hidden_effect = {
 				every_province = {
 					limit = {
-						is_part_of_hre = yes
 						OR = {
-							owned_by = ROOT
-							owner = { is_neighbor_of = ROOT }
+							region = north_german_region
+							region = south_german_region
+							area = tuscany_area
+							area = venetia_area
+							area = lombardy_area
+							area = po_valley_area
+							area = liguria_area
+							area = piedmont_area
+							area = emilia_romagna_area
 						}
-						NOT = { is_core = ROOT }
 					}
-					add_core = emperor
+					add_core = ROOT
 				}
 			}
-			custom_tooltip = hre_inheritance_tt
-			hidden_effect = {
-				every_country = {
-					limit = {
-						is_part_of_hre = yes
-						is_emperor = no
-						num_of_cities = 1
-					}
-					country_event = { id = 9076 }
+			if = {
+				limit = {
+					is_emperor = yes
 				}
+				custom_tooltip = hre_inheritance_tt
+				hidden_effect = {
+					every_country = {
+						limit = {
+							is_part_of_hre = yes
+							is_emperor = no
+							num_of_cities = 1
+						}
+						country_event = { id = 9076 }
+					}
+				}
+				custom_tooltip = " "
 			}
 			dismantle_hre = yes
 			set_government_rank = 3
@@ -191,7 +203,7 @@ country_decisions = {
 				}
 				country_event = { id = ideagroups.1 } #Swap Ideas
 			}
-			swap_non_generic_missions = yes
+			#swap_non_generic_missions = yes
 			on_change_tag_effect = yes
 		}
 	}

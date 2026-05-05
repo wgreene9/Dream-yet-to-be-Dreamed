@@ -751,6 +751,9 @@ cb_crusade = {
 
 	prerequisites_self = {
 		is_revolutionary = no
+		NOT = {
+			has_government_attribute = no_religious_cb
+		}
 		NOT = { has_government_attribute = has_upgraded_holy_wars }
 	}
 
@@ -811,6 +814,9 @@ cb_crusade_pheasants = {
 		}
 		NOT = { religion_group = FROM }
 		NOT = {	has_matching_religion = FROM }
+		NOT = {
+			has_government_attribute = no_religious_cb
+		}
 	}
 
 	war_goal = superiority_crusade
@@ -824,6 +830,9 @@ cb_defender_of_the_faith = {
 		is_defender_of_faith = yes
 		cb_on_religious_enemies = yes
 		is_revolutionary = no
+		NOT = {
+			has_government_attribute = no_religious_cb
+		}
 	}
 
 	prerequisites = {
@@ -845,6 +854,9 @@ cb_heretic = {
 
 	prerequisites_self = {
 		is_revolutionary = no
+		NOT = {
+			has_government_attribute = no_religious_cb
+		}
 	}
 
 	prerequisites = {
@@ -878,6 +890,9 @@ cb_external_perfectionism = {
 		OR = {
 			full_idea_group = humanist_ideas	#Oh, the irony
 			cb_on_religious_enemies = yes
+		}
+		NOT = {
+			has_government_attribute = no_religious_cb
 		}
 	}
 
@@ -1594,6 +1609,9 @@ cb_world_crusade = {
 			has_government_attribute = has_upgraded_holy_wars
 		}
 		is_revolutionary = no
+		NOT = {
+			has_government_attribute = no_religious_cb
+		}
 	}
 
 	prerequisites = {
@@ -1976,6 +1994,9 @@ cb_spread_islam = {
 				mission_completed = NYDD_MOR_tuer_revege
 				mission_completed = NYDD_MOR_islamnize_iberia
 			}
+		}
+		NOT = {
+			has_government_attribute = no_religious_cb
 		}
 	}
 

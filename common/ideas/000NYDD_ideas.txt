@@ -676,7 +676,7 @@ CAS_SPA_ideas = {
 	}
 	DD_CAS_SPA_6 = {
 		army_tradition_decay = -0.01
-		land_forcelimit_modifier = 0.25
+		morale_damage = 0.1
 	}
 	DD_CAS_SPA_7 = {
 		tolerance_own = 3
@@ -1644,7 +1644,7 @@ DD_FRA_ideas = {
 		OR = {
 			tag = FRA
 			tag = SP8
-			tag = FR8
+			#tag = FR8
 		}
 		NOT = {
 			has_country_flag = NOT_use_FRA_idea_flag
@@ -2003,6 +2003,7 @@ FR2_BRI_ideas = {
 	}
 	trigger = {
 		tag = FR2
+		was_tag = BRI
 	}
 	free = yes
 	EDG_FR2_1 = {
@@ -2029,6 +2030,41 @@ FR2_BRI_ideas = {
 	}
 	EDG_FR2_7 = {
 		technology_cost = -0.05
+	}
+}
+FR2_ideas = {
+	start = {
+		global_manpower_modifier = 0.2
+		trade_steering = 0.10
+	}
+	bonus = {
+		naval_forcelimit_modifier = 0.25
+	}
+	trigger = {
+		tag = FR2
+		NOT = {
+			was_tag = BRI
+		}
+	}
+	free = yes
+	EDG_FR2_1_2 = {
+		legitimacy = 1
+		devotion = 1
+		republican_tradition = 0.3
+		meritocracy = 1
+		horde_unity = 1
+	}
+	EDG_FR2_2 = {
+	}
+	EDG_FR2_3 = {
+	}
+	protect_the_coastline = {
+	}
+	EDG_FR2_5 = {
+	}
+	EDG_FR2_6 = {
+	}
+	EDG_FR2_7 = {
 	}
 }
 FR3_ideas = {
@@ -3106,7 +3142,102 @@ DD_BUL_ideas = {  #保加利亚理念
 		warscore_cost_vs_other_religion = -0.1
 	}
 }
+#卡佩法兰西理念
+DD_FRA_ideas_PIC = {
+	start = {
+		diplomatic_reputation = 1
+		global_manpower_modifier = 0.2
+	}
 
+	bonus = {
+		development_cost = -0.1
+	}
+
+	trigger = {
+		OR = {
+			tag = FR8
+		}
+		NOT = {
+			has_country_flag = DD_FRA_ideas_PIC_2_flag
+		}
+		NOT = {
+			has_country_flag = NOT_use_FRA_idea_flag
+		}
+		is_revolutionary = no
+		is_revolution_target = no
+	}
+	free = yes		#will be added at load.
+
+	#卡佩归来
+	DD_FRA_ideas_1_capet_come_back = {
+		province_warscore_cost = -0.1
+	}
+	#普瓦图悲剧永不重演
+	DD_FRA_ideas_2 = {
+	}
+	#大宪章的启示
+	DD_FRA_ideas_3 = {
+	}
+	#同化法案
+	DD_FRA_ideas_4 = {
+	}
+	#君权神授
+	DD_FRA_ideas_5 = {
+	}
+	#法兰西常备军
+	DD_FRA_ideas_6 = {
+	}
+	#荣耀复兴的鸢尾花
+	DD_FRA_ideas_7 = {
+	}
+}
+#卡佩法兰西理念升级
+DD_FRA_ideas2_PIC = {
+	start = {
+		diplomatic_reputation = 1
+		global_manpower_modifier = 0.2
+	}
+
+	bonus = {
+		development_cost = -0.1
+	}
+
+	trigger = {
+		OR = {
+			tag = FR8
+		}
+		has_country_flag = DD_FRA_ideas_PIC_2_flag
+		NOT = {
+			has_country_flag = NOT_use_FRA_idea_flag
+		}
+		is_revolutionary = no
+		is_revolution_target = no
+	}
+	free = yes		#will be added at load.
+
+	#卡佩归来
+	DD_FRA_ideas_1_capet_come_back = {
+	}
+	#普瓦图悲剧永不重演
+	DD_FRA_ideas_2 = {
+	}
+	#掌控海峡
+	DD_FRA_ideas_3_2 = {
+		trade_efficiency = 0.2
+	}
+	#同化法案
+	DD_FRA_ideas_4 = {
+	}
+	#君权神授
+	DD_FRA_ideas_5 = {
+	}
+	#法兰西常备军
+	DD_FRA_ideas_6 = {
+	}
+	#荣耀复兴的鸢尾花
+	DD_FRA_ideas_7 = {
+	}
+}
 DD_BG_ideas = {
 	start = {
 

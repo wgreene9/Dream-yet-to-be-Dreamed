@@ -10464,7 +10464,7 @@ holy_city_jerusalem = {
 			prestige = 0.1
 			global_missionary_strength = 0.01
 			monthly_fervor_increase = 0.25
-			church_power_modifier = 0.05
+			church_power_modifier = 0.1
 			papal_influence = 0.25
 		}
 		conditional_modifier = {
@@ -10527,6 +10527,27 @@ holy_city_jerusalem = {
 				warscore_cost_vs_other_religion = -0.05
 			}
 		}
+		conditional_modifier = {
+			tooltip_potential = {
+				hidden_trigger = {
+					owner = {
+						has_country_flag = DD_ALG_38a
+					}
+				}
+			}
+			trigger = {
+				hidden_trigger = {
+					owner = {
+						has_country_flag = DD_ALG_38a
+					}
+				}
+			}
+			modifier = {
+				global_missionary_strength = -0.01
+				tolerance_of_heathens_capacity = 1
+				tolerance_heathen = 1
+			}
+		}
 		#what effects happen when this tier is achieved
 		on_upgraded = {
 		}
@@ -10554,10 +10575,10 @@ holy_city_jerusalem = {
 
 		#what modifiers are added to the country when we have this project here on this tier
 		country_modifiers = {
-			prestige = 0.25
+			prestige = 0.5
 			global_missionary_strength = 0.02
 			monthly_fervor_increase = 0.5
-			church_power_modifier = 0.1
+			church_power_modifier = 0.15
 			papal_influence = 0.5
 		}
 
@@ -10621,6 +10642,27 @@ holy_city_jerusalem = {
 				warscore_cost_vs_other_religion = -0.1
 			}
 		}
+		conditional_modifier = {
+			tooltip_potential = {
+				hidden_trigger = {
+					owner = {
+						has_country_flag = DD_ALG_38a
+					}
+				}
+			}
+			trigger = {
+				hidden_trigger = {
+					owner = {
+						has_country_flag = DD_ALG_38a
+					}
+				}
+			}
+			modifier = {
+				global_missionary_strength = -0.02
+				tolerance_of_heathens_capacity = 2
+				tolerance_heathen = 2
+			}
+		}
 		#what effects happen when this tier is achieved
 		on_upgraded = {
 		}
@@ -10648,11 +10690,11 @@ holy_city_jerusalem = {
 
 		#what modifiers are added to the country when we have this project here on this tier
 		country_modifiers = {
-			prestige = 0.5
+			prestige = 1
 			global_missionary_strength = 0.03
 			missionaries = 1
 			monthly_fervor_increase = 1
-			church_power_modifier = 0.15
+			church_power_modifier = 0.25
 			papal_influence = 1
 		}
 		conditional_modifier = {
@@ -10713,6 +10755,28 @@ holy_city_jerusalem = {
 			}
 			modifier = {
 				warscore_cost_vs_other_religion = -0.15
+			}
+		}
+		conditional_modifier = {
+			tooltip_potential = {
+				hidden_trigger = {
+					owner = {
+						has_country_flag = DD_ALG_38a
+					}
+				}
+			}
+			trigger = {
+				hidden_trigger = {
+					owner = {
+						has_country_flag = DD_ALG_38a
+					}
+				}
+			}
+			modifier = {
+				global_missionary_strength = -0.03
+				missionaries = -1
+				tolerance_of_heathens_capacity = 3
+				tolerance_heathen = 3
 			}
 		}
 		#what effects happen when this tier is achieved

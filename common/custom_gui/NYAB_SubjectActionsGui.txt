@@ -115,5 +115,80 @@ custom_button = {
 			clr_country_flag = DD_call_favor_subject_into_war_flag
 			custom_tooltip = DD_call_favor_subject_into_war_tt2
 		}
+		if = {
+			limit = {
+				any_subject_country = {
+					DD_need_favor_subject_trigger = yes
+				}
+			}
+			custom_tooltip = DD_call_favor_subject_into_war_tt_yes
+			if = {
+				limit = {
+					any_subject_country = {
+						is_subject_of_type = DD_german_ally_subject
+					}
+				}
+				custom_tooltip = DD_call_favor_subject_into_war_tt_DD_german_ally_subject
+			}
+			if = {
+				limit = {
+					any_subject_country = {
+						is_subject_of_type = DD_german_fed_subject
+					}
+				}
+				custom_tooltip = DD_call_favor_subject_into_war_tt_DD_german_fed_subject
+			}
+			if = {
+				limit = {
+					any_subject_country = {
+						is_subject_of_type = DD_FRA_ally_subject
+					}
+				}
+				custom_tooltip = DD_call_favor_subject_into_war_tt_DD_FRA_ally_subject
+			}
+			if = {
+				limit = {
+					any_subject_country = {
+						is_subject_of_type = appanage
+					}
+				}
+				custom_tooltip = DD_call_favor_subject_into_war_tt_appanage
+			}
+			if = {
+				limit = {
+					any_subject_country = {
+						is_subject_of_type = DD_FRA_appanage2
+					}
+				}
+				custom_tooltip = DD_call_favor_subject_into_war_tt_DD_FRA_appanage2
+			}
+			if = {
+				limit = {
+					any_subject_country = {
+						is_subject_of_type = DD_tribal_subject
+					}
+				}
+				custom_tooltip = DD_call_favor_subject_into_war_tt_DD_tribal_subject
+			}
+			if = {
+				limit = {
+					any_subject_country = {
+						is_subject_of_type = private_enterprise
+					}
+				}
+				custom_tooltip = DD_call_favor_subject_into_war_tt_private_enterprise
+			}
+			if = {
+				limit = {
+					any_subject_country = {
+						is_subject_of_type = self_governing_colony
+					}
+				}
+				custom_tooltip = DD_call_favor_subject_into_war_tt_self_governing_colony
+			}
+		}
+		else = {
+			custom_tooltip = DD_call_favor_subject_into_war_tt_nono
+		}
 	}
 }

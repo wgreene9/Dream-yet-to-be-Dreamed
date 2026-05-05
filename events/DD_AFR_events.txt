@@ -1784,6 +1784,14 @@ country_event = {
 	is_triggered_only = yes
 	fire_only_once = yes
 	major = yes
+	major_trigger = {
+		capital_scope = {
+			OR = {
+				region = iberia_region
+				region = maghreb_region
+			}
+		}
+	}
 	immediate = {
 		hidden_effect = {
 			set_country_flag = DD_AFR_2nd_rebel_end_flag

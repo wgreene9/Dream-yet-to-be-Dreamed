@@ -394,6 +394,7 @@ country_event = {
 		}
 		LON = {
 			tooltip = {
+				add_truce_with = ROOT
 				add_manpower = 5
 				add_treasury = 100
 			}
@@ -439,6 +440,7 @@ country_event = {
 		}
 		ASU = {
 			tooltip = {
+				add_truce_with = ROOT
 				add_manpower = 5
 				add_treasury = 100
 			}
@@ -633,8 +635,14 @@ country_event = {
 				capital_scope = {
 					region = iberia_region
 				}
-				NOT = {
-					tag = ARA
+				OR = {
+					NOT = {
+						tag = ARA
+					}
+					AND = {
+						tag = ARA
+						ai = no
+					}
 				}
 				NOT = {
 					has_country_flag = DD_ADU_3b_flag

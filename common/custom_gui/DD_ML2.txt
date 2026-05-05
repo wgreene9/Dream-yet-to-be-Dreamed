@@ -51,19 +51,91 @@ custom_button = {
 			adm_power_cost = 50
 		}
 		FROM = {
-			treasury = 100
+			treasury = 50
 		}
 	}
 	effect = {
 		custom_tooltip = DD_ML2_up_tt2
 		FROM = {
 			adm_power_cost = 50
-			add_treasury = -100
+			add_treasury = -50
 		}
 		custom_tooltip = " "
 		DD_ML2_level_up_den_effect = yes
 		hidden_effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_province_flag = DD_ML2_has_count_den_cap
+					}
+				}
+				FROM = {
+					change_variable = {
+						which = ml2_den_cap
+						value = 1
+					}
+				}
+				set_permanent_province_flag = DD_ML2_has_count_den_cap
+			}
 			add_province_triggered_modifier = DD_ML2_pirate_den_modifier_trigger
+		}
+		if = {
+			limit = {
+				FROM = {
+					NOT = {
+						has_global_flag = DD_fear_sea_flag
+					}
+				}
+			}
+			if = {
+				limit = {
+					FROM = {
+						has_country_flag = NYDD_ML2_den_cap30_flag
+					}
+				}
+				custom_tooltip = DD_ML2_up_tt_cap30
+				if = {
+					limit = {
+						FROM = {
+							check_variable = {
+								ml2_den_cap = 30
+							}
+						}
+					}
+					custom_tooltip = DD_ML2_up_tt_cap_above
+				}
+			}
+			else_if = {
+				limit = {
+					FROM = {
+						has_country_flag = NYDD_ML2_den_cap20_flag
+					}
+				}
+				custom_tooltip = DD_ML2_up_tt_cap20
+				if = {
+					limit = {
+						FROM = {
+							check_variable = {
+								ml2_den_cap = 20
+							}
+						}
+					}
+					custom_tooltip = DD_ML2_up_tt_cap_above
+				}
+			}
+			else = {
+				custom_tooltip = DD_ML2_up_tt_cap10
+				if = {
+					limit = {
+						FROM = {
+							check_variable = {
+								ml2_den_cap = 10
+							}
+						}
+					}
+					custom_tooltip = DD_ML2_up_tt_cap_above
+				}
+			}
 		}
 	}
 	tooltip = DD_ML2_up_tt
@@ -94,6 +166,20 @@ custom_button = {
 		}
 		custom_tooltip = " "
 		DD_ML2_level_down_den_effect = yes
+		hidden_effect = {
+			if = {
+				limit = {
+					has_province_modifier = DD_ML2_pirate_den_modifier_1
+				}
+				clr_province_flag = DD_ML2_has_count_den_cap
+				FROM = {
+					change_variable = {
+						ml2_den_cap = -1
+					}
+				}
+			}
+
+		}
 	}
 	tooltip = DD_ML2_down_tt
 }

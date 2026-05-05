@@ -1,4 +1,134 @@
 country_decisions = {
+
+	#结束法兰西内战
+	DD_FRA_end_2nd_civil_war = {
+		major = yes
+		potential = {
+			has_country_flag = DD_FRA_2nd_civil_war_flag
+			NOT = {
+				has_mission = NYDD_FRA_chaos_rule
+			}
+			NOT = {
+				has_country_flag = DD_FRA_end_2nd_civil_war
+			}
+		}
+		allow = {
+			hidden_trigger = {
+				has_country_flag = DD_FRA_2nd_civil_war_flag
+			}
+			is_at_war = no
+			183 = {
+				owned_by = ROOT
+				is_state = yes
+			}
+			if = {
+				limit = {
+					NOT = {
+						tag = FR3
+					}
+				}
+				NOT = {
+					exists = FR3
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						tag = FR4
+					}
+				}
+				NOT = {
+					exists = FR4
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						tag = FR8
+					}
+				}
+				NOT = {
+					exists = FR8
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						tag = DAU
+					}
+				}
+				NOT = {
+					exists = DAU
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				owned_by = FR7
+				owned_by = FR8
+				owned_by = DAU
+				owned_by = FR3
+			}
+			NOT = {
+				owned_by = ROOT
+			}
+		}
+		effect = {
+			DD_on_change_tag = {
+				tag = FR2
+			}
+			set_country_flag = DD_FRA_end_2nd_civil_war
+			override_country_name = FRA
+			183 = {
+				move_capital_effect = yes
+			}
+			custom_tooltip = " "
+			remove_country_modifier = DD_FRA_134a_modifier
+			add_country_modifier = {
+				name = DD_FRA_end_2nd_civil_war_modifier
+				duration = -1
+			}
+			hidden_effect = {
+				every_province = {
+					remove_province_modifier = DD_FRA_134a_modifier2
+					remove_province_modifier = DD_FRA_134a_modifier3
+				}
+			}
+			# if = {
+			# 	limit = {
+			# 		tag = FR3
+			# 	}
+			# 	FR3 = {
+			# 		override_country_name = FR3_FRA_NAME
+			# 	}
+			# }
+			# if = {
+			# 	limit = {
+			# 		tag = FR8
+			# 	}
+			# 	FR8 = {
+			# 		override_country_name = FR8_FRA_NAME
+			# 	}
+			# }
+			# if = {
+			# 	limit = {
+			# 		tag = DAU
+			# 	}
+			# 	DAU = {
+			# 		override_country_name = DAU_FRA_NAME
+			# 	}
+			# }
+			hidden_effect = {
+				every_owned_province = {
+					remove_core = FR7
+					remove_core = FR3
+					remove_core = FR8
+					remove_core = DAU
+					add_core = ROOT
+				}
+			}
+		}
+	}
 	#布列塔尼
 	DD_BRI_celtic_north_iberea = {
 		major = yes
@@ -896,6 +1026,7 @@ country_decisions = {
 		}
 		allow = {
 			hidden_trigger = {
+				ai = no
 				has_country_flag = DD_FRA_unlock_public_war_flag
 			}
 			is_at_war = no

@@ -280,6 +280,20 @@ DD_GER_cultural_unity_integrated_specific = {
 						duration = -1
 					}
 				}
+				every_province = {
+					limit = {
+						culture_group = germanic
+						OR = {
+							region = north_german_region
+							region = south_german_region
+						}
+						culture = $culture$
+						NOT = {
+							is_core = ROOT
+						}
+					}
+					add_core = ROOT
+				}
 			}
 		}
 

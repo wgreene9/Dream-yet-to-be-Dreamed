@@ -9,10 +9,10 @@
 # 				has_country_flag = NYAB_allow_transfer_prov_to_overlord_button
 # 			}
 # 		}
-		
+
 # 	}
 # 	trigger = {
-		
+
 # 	}
 # 	effect = {
 # 		cede_province = event_target:overlord_country
@@ -26,7 +26,7 @@
 # 				}
 # 			}
 # 			else_if = {
-# 				limit = { 
+# 				limit = {
 # 					is_core = ROOT
 # 				}
 # 				ROOT = {
@@ -79,8 +79,8 @@ custom_button = {
 				}
 				custom_trigger_tooltip = {
 					tooltip = transfer_occupation_from_ally_button_ttt1
-					owes_favors = { 
-						 who = FROM 
+					owes_favors = {
+						 who = FROM
 						 value = 10
 					}
 				}
@@ -91,8 +91,8 @@ custom_button = {
 				}
 				custom_trigger_tooltip = {
 					tooltip = transfer_occupation_from_ally_button_ttt2
-					owes_favors = { 
-						 who = FROM 
+					owes_favors = {
+						 who = FROM
 						 value = 5
 					}
 				}
@@ -103,8 +103,8 @@ custom_button = {
 				}
 				custom_trigger_tooltip = {
 					tooltip = transfer_occupation_from_ally_button_ttt3
-					owes_favors = { 
-						 who = FROM 
+					owes_favors = {
+						 who = FROM
 						 value = 2
 					}
 				}
@@ -140,8 +140,8 @@ custom_button = {
 						is_core = ROOT
 					}
 					FROM = {
-						add_favors = { 
-							 who = PREV 
+						add_favors = {
+							 who = PREV
 							 amount = -10
 						}
 					}
@@ -151,8 +151,8 @@ custom_button = {
 						is_claim = ROOT
 					}
 					FROM = {
-						add_favors = { 
-							 who = PREV 
+						add_favors = {
+							 who = PREV
 							 amount = -5
 						}
 					}
@@ -162,8 +162,8 @@ custom_button = {
 						always = yes
 					}
 					FROM = {
-						add_favors = { 
-							 who = PREV 
+						add_favors = {
+							 who = PREV
 							 amount = -2
 						}
 					}
@@ -171,6 +171,9 @@ custom_button = {
 			}
 		}
 		change_controller = FROM
+		hidden_effect = {
+			DD_on_siege_won_province_effect = yes
+		}
 	}
 	tooltip = transfer_occupation_from_ally_button_tooltip
 }

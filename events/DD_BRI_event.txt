@@ -1383,8 +1383,11 @@ country_event = {#弗朗索瓦的阴谋
 		trigger = {
 			OR = {
 				ai = no
-				NOT = {
-					has_country_flag = DD_FRA_help_BRI_flag_BRI
+				AND = {
+					NOT = {
+						has_country_flag = DD_FRA_help_BRI_flag_BRI
+					}
+					is_subject = no
 				}
 			}
 		}
@@ -1402,6 +1405,7 @@ country_event = {#弗朗索瓦的阴谋
 			OR = {
 				has_country_flag = DD_FRA_help_BRI_flag_BRI
 				has_country_flag = DD_BRI_smart_jile_flag
+				is_subject = yes
 			}
 		}
 		custom_tooltip = EDG_flavor_BRI_mission.31.b_tt

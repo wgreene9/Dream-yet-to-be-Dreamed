@@ -131,7 +131,6 @@ country_event = {
 			custom_tooltip = DD_FRA_35b_tt
 			hidden_effect = {
 				swap_free_idea_group = yes
-
 			}
 			hidden_effect = {
 				change_country_color = {
@@ -160,7 +159,12 @@ country_event = {
 		DD_change_ruler_3_stat = {
 			amount = 1
 		}
-		DD_FRA_sprit_war = yes
+		if = {
+			limit = {
+				has_mission = NYDD_FRA_chaos_rule
+			}
+			DD_FRA_sprit_war = yes
+		}
 	}
 }
 #4 法兰西再一统 （南方）
@@ -200,6 +204,9 @@ country_event = {
 		is_subject = yes
 		overlord = {
 			has_mission = NYDD_FRA_chaos_rule
+			NOT = {
+				has_country_flag = DD_FRA_no_LOR_delimma_flag
+			}
 		}
 		hre_size = 1
 	}
@@ -715,6 +722,9 @@ country_event = {
 	is_triggered_only = yes
 	trigger = {
 		overlord_of = CHP
+		NOT = {
+			has_country_flag = DD_PIC_no_inherit_CHP_flag
+		}
 	}
 	immediate = {
 		hidden_effect = {
@@ -791,6 +801,15 @@ country_event = {
 					id = DD_FRA.14
 					days = 30
 				}
+			}
+		}
+		if = {
+			limit = {
+				mission_completed = NYDD_PIC_new_friend_or_old_enemy
+			}
+			custom_tooltip = NYDD_PIC_new_friend_or_old_enemy_tt3
+			CHP = {
+				set_country_flag = DD_FRA_part_of_public_union_flag
 			}
 		}
 	}
@@ -1524,6 +1543,20 @@ country_event = {
 	after = {
 		if = {
 			limit = {
+				overlord_of = PIC
+				PIC = {
+					ai = no
+				}
+			}
+			PIC = {
+				country_event = {
+					id = DD_PIC.2
+					days = 1
+				}
+			}
+		}
+		if = {
+			limit = {
 				overlord_of = BRI
 			}
 			if = {
@@ -1645,8 +1678,8 @@ country_event = {
 			}
 			country_event = {
 				id = DD_FRA.12
-				days = 30
-				random = 30
+				days = 60
+				random = 60
 			}
 		}
 		if = {
@@ -1829,9 +1862,36 @@ country_event = {
 
 	option = {
 		name = DD_FRA_33a
-		change_estate_land_share = {
-			estate = all
-			share = -5
+		if = {
+			limit = {
+				has_country_flag = DD_FRA_bro_path_flag
+			}
+			change_estate_land_share = {
+				estate = estate_church
+				share = -5
+			}
+			change_estate_land_share = {
+				estate = estate_burghers
+				share = -5
+			}
+			change_estate_land_share = {
+				estate = estate_nobles
+				share = 5
+			}
+			custom_tooltip = " "
+			france_region = {
+				limit = {
+					owned_by = ROOT
+				}
+				add_local_autonomy = 25
+			}
+			custom_tooltip = " "
+		}
+		else = {
+			change_estate_land_share = {
+				estate = all
+				share = -5
+			}
 		}
 		custom_tooltip = " "
 		if = {
@@ -1855,6 +1915,28 @@ country_event = {
 					grant_independence = yes
 				}
 				custom_tooltip = " "
+			}
+			if = {
+				limit = {
+					ai = yes
+					NOT = {
+						any_subject_country = {
+							ai = no
+						}
+					}
+				}
+				capital_scope = {
+					infantry = ROOT
+					infantry = ROOT
+					infantry = ROOT
+					infantry = ROOT
+					infantry = ROOT
+					infantry = ROOT
+					infantry = ROOT
+					infantry = ROOT
+					infantry = ROOT
+					infantry = ROOT
+				}
 			}
 			every_subject_country = {
 				limit = {
@@ -1898,7 +1980,10 @@ country_event = {
 			custom_tooltip = DD_FRA_33a_tt3
 			set_estate_privilege = DD_estate_noble_super_strong
 			every_subject_country = {
-				add_liberty_desire = -10
+				add_trust = {
+					who = ROOT
+					value = 10
+				}
 			}
 		}
 		else = {
@@ -1907,11 +1992,21 @@ country_event = {
 			# }
 			custom_tooltip = DD_FRA_33a_tt4
 			set_country_flag = DD_FRA_allow_annex_subject_down_10_crownland_flag
-			capital_scope = {
-				noble_rebels = 3
+			if = {
+				limit = {
+					ai = no
+				}
+				capital_scope = {
+					noble_rebels = 3
+				}
+				random_owned_province = {
+					noble_rebels = 2
+				}
 			}
-			random_owned_province = {
-				noble_rebels = 2
+			else = {
+				capital_scope = {
+					noble_rebels = 1
+				}
 			}
 		}
 	}
@@ -1934,8 +2029,13 @@ country_event = {
 			add_devastation = 25
 		}
 		custom_tooltip = " "
-		custom_tooltip = DD_FRA_34a_tt
-		DD_FRA_sprit_war = yes
+		if = {
+			limit = {
+				has_mission = NYDD_FRA_chaos_rule
+			}
+			custom_tooltip = DD_FRA_34a_tt
+			DD_FRA_sprit_war = yes
+		}
 	}
 	option = {
 		name = DD_FRA_34b
@@ -1951,15 +2051,26 @@ country_event = {
 		}
 		custom_tooltip = DD_FRA_34b_tt
 		custom_tooltip = " "
-		custom_tooltip = DD_FRA_34a_tt
-		DD_FRA_sprit_peace = yes
+		if = {
+			limit = {
+				has_mission = NYDD_FRA_chaos_rule
+			}
+			custom_tooltip = DD_FRA_34a_tt
+			DD_FRA_sprit_peace = yes
+		}
 	}
 	after = {
-		country_event = {
-			id = DD_FRA.97
-			days = 1
-			random = 3
+		if = {
+			limit = {
+				has_mission = NYDD_FRA_chaos_rule
+			}
+			country_event = {
+				id = DD_FRA.97
+				days = 1
+				random = 3
+			}
 		}
+
 	}
 }
 #35 审判叛党
@@ -4276,8 +4387,6 @@ country_event = {
 			custom_tooltip = DD_FRA_unlock_S_sprit_peace_tt
 			set_country_flag = DD_FRA_unlock_S_sprit_peace_flag
 		}
-
-
 	}
 }
 #60 南方代表到达
@@ -4300,7 +4409,6 @@ country_event = {
 
 	is_triggered_only = yes
 
-
 	option = {
 		name = DD_FRA_60a
 		trigger = {
@@ -4310,6 +4418,9 @@ country_event = {
 					has_country_flag = DD_FRA_south_join_flag
 				}
 			}
+		}
+		hidden_effect = {
+			set_country_flag = DD_FRA_south_meeting_flag_ing
 		}
 		every_country = {
 			limit = {
@@ -4564,7 +4675,7 @@ country_event = {
 		}
 		custom_tooltip = " "
 		custom_tooltip = DD_FRA_appanage2_long_desc
-		set_estate_privilege = DD_estate_noble_FRA_PRO_S
+		set_estate_privilege = DD_estate_noble_FRA_minor_S
 	}
 	option = {
 		name = DD_FRA_61b
@@ -4683,6 +4794,9 @@ country_event = {
 				add_liberty_desire = 25
 			}
 		}
+	}
+	after = {
+		clr_country_flag = DD_FRA_south_meeting_flag_ing
 	}
 }
 #66 热浪
@@ -6036,12 +6150,27 @@ country_event = {
 	option = {
 		name = DD_FRA_90a
 		add_manpower = -0.001
-	}
-	after = {
+		custom_tooltip = " "
 		country_event = {
 			id = DD_FRA.91
 			days = 60
 			random = 120
+		}
+	}
+	option = {
+		name = DD_FRA_90b
+		highlight = yes
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = DD_FRA_90b_tt
+			}
+		}
+		custom_tooltip = DD_FRA_90b_tt
+		custom_tooltip = " "
+		add_manpower = -0.001
+		custom_tooltip = " "
+		add_prestige_or_monarch_power = {
+			amount = 10
 		}
 	}
 }
@@ -6912,6 +7041,11 @@ country_event = {
 	picture = BATTLE_eventPicture
 
 	is_triggered_only = yes
+	trigger = {
+		NOT = {
+			tag = event_target:fra_public_union_leader
+		}
+	}
 	option = {
 		name = DD_FRA_109a
 		ai_chance = {
@@ -7159,6 +7293,28 @@ country_event = {
 	}
 	immediate = {
 		hidden_effect = {
+			if = {
+				limit = {
+					ai = yes
+					NOT = {
+						any_subject_country = {
+							ai = no
+						}
+					}
+				}
+				capital_scope = {
+					infantry = ROOT
+					infantry = ROOT
+					infantry = ROOT
+					infantry = ROOT
+					infantry = ROOT
+					infantry = ROOT
+					infantry = ROOT
+					infantry = ROOT
+					infantry = ROOT
+					infantry = ROOT
+				}
+			}
 			declare_war_with_cb = {
 				casus_belli = cb_FRA_public_war_DD
 				who = event_target:fra_public_union_leader
@@ -7166,6 +7322,9 @@ country_event = {
 			every_country = {
 				limit = {
 					has_country_flag = DD_FRA_part_of_public_union_flag
+					NOT = {
+						has_country_flag = DD_FRA_public_union_leader_flag
+					}
 				}
 				country_event = {
 					id = DD_FRA.109
@@ -7389,6 +7548,18 @@ country_event = {
 	picture = KINGS_CHOICE_eventPicture
 
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			FR8 = {
+				restore_country_name = yes
+			}
+			every_owned_province = {
+				remove_core = FR3
+				remove_core = FR8
+				remove_core = DAU
+			}
+		}
+	}
 	option = {
 		name = DD_FRA_123a
 		DD_on_change_tag = {
@@ -7890,6 +8061,7 @@ country_event = {
 
 	immediate = {
 		hidden_effect = {
+
 			FR3 = {
 				override_country_name = GAUL_MIL
 			}
@@ -7994,6 +8166,7 @@ country_event = {
 			release = DAU
 			set_country_flag = DD_FRA_2nd_civil_war_flag
 			FR3 = {
+				set_country_flag = formed_france_flag
 				set_country_flag = DD_FRA_2nd_civil_war_flag
 				change_government = monarchy
 				add_government_reform = NYDD_FRA_mil_reform
@@ -8025,6 +8198,7 @@ country_event = {
 				}
 			}
 			FR8 = {
+				set_country_flag = formed_france_flag
 				set_country_flag = DD_FRA_2nd_civil_war_flag
 				if = {
 					limit = {
@@ -8064,6 +8238,7 @@ country_event = {
 				}
 			}
 			DAU = {
+				set_country_flag = formed_france_flag
 				set_country_flag = DD_FRA_2nd_civil_war_flag
 				change_government = theocracy
 				add_government_reform = leading_clergy_reform
@@ -8120,7 +8295,7 @@ country_event = {
 		}
 		country_event = {
 			id = DD_FRA.136
-			days = 1
+			days = 3
 		}
 		FR3 = {
 			declare_war_with_cb = {
@@ -8137,6 +8312,10 @@ country_event = {
 				casus_belli = cb_civil_war_triggered_DD
 				who = DAU
 			}
+		}
+		country_event = {
+			id = DD_FRA.150
+			days = 1
 		}
 	}
 }
@@ -8249,7 +8428,7 @@ country_event = {
 		set_country_flag = DD_FRA_140a
 	}
 }
-#141
+# 隐藏设置革命目标用
 country_event = {
 	id = DD_FRA.141
 	title = DD_FRA_141_t
@@ -8266,20 +8445,61 @@ country_event = {
 		name = DD_FRA_141a
 	}
 }
-#142
+#142 赎回加莱
 country_event = {
 	id = DD_FRA.142
 	title = DD_FRA_142_t
 	desc = DD_FRA_142_d
-	picture = POPE_PREACHING_eventPicture
+	picture = BURGHER_ESTATE_eventPicture
 
 	is_triggered_only = yes
 	option = {
 		name = DD_FRA_142a
-
+		custom_tooltip = DD_FRA_142a_tt
+		set_country_flag = DD_FRA_142a
+		hidden_effect = {
+			EN3 = {
+				country_event = {
+					id = DD_FRA.143
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_142b
+		custom_tooltip = DD_FRA_142b_tt
+		set_country_flag = DD_FRA_142b
+		hidden_effect = {
+			EN3 = {
+				country_event = {
+					id = DD_FRA.143
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_142c
+		custom_tooltip = DD_FRA_142c_tt
+		set_country_flag = DD_FRA_142c
+		hidden_effect = {
+			EN3 = {
+				country_event = {
+					id = DD_FRA.143
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_142g
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+		87 = {
+			add_core = ROOT
+		}
 	}
 }
-#143
+#143 法国人想要赎回加莱
 country_event = {
 	id = DD_FRA.143
 	title = DD_FRA_143_t
@@ -8289,15 +8509,90 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = DD_FRA_143a
-
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 3
+				from = {
+					has_country_flag = DD_FRA_142b
+				}
+			}
+			modifier = {
+				factor = 10000
+				from = {
+					has_country_flag = DD_FRA_142c
+				}
+			}
+		}
+		if = {
+			limit = {
+				FROM = {
+					has_country_flag = DD_FRA_142c
+				}
+			}
+			FROM = {
+				add_treasury = -500
+			}
+			add_treasury = 500
+		}
+		else_if = {
+			limit = {
+				FROM = {
+					has_country_flag = DD_FRA_142b
+				}
+			}
+			FROM = {
+				add_treasury = -250
+			}
+			add_treasury = 250
+		}
+		else_if = {
+			limit = {
+				FROM = {
+					has_country_flag = DD_FRA_142a
+				}
+			}
+			FROM = {
+				add_treasury = -100
+			}
+			add_treasury = 100
+		}
+		custom_tooltip = " "
+		87 = {
+			cede_province = FROM
+			add_core = FROM
+		}
+		custom_tooltip = " "
+		from = {
+			country_event = {
+				id = DD_FRA.144
+			}
+		}
 	}
+	option = {
+		name = DD_FRA_143b
+		ai_chance = {
+			factor = 1
+		}
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+		custom_tooltip = " "
+		FROM = {
+			country_event = {
+				id = DD_FRA.145
+			}
+		}
+		custom_tooltip = DD_FRA_143b_tt
+	}
+
 }
-#144
+#144 英格兰人同意了
 country_event = {
 	id = DD_FRA.144
 	title = DD_FRA_144_t
 	desc = DD_FRA_144_d
-	picture = POPE_PREACHING_eventPicture
+	picture = GOOD_WITH_MONARCH_eventPicture
 
 	is_triggered_only = yes
 	option = {
@@ -8305,17 +8600,79 @@ country_event = {
 
 	}
 }
-#145
+#145 英格兰人拒绝了
 country_event = {
 	id = DD_FRA.145
 	title = DD_FRA_145_t
 	desc = DD_FRA_145_d
-	picture = POPE_PREACHING_eventPicture
+	picture = BAD_POPE_eventPicture
 
 	is_triggered_only = yes
 	option = {
-		name = DD_FRA_145a
-
+		name = DD_FRA_142a
+		trigger = {
+			NOT = {
+				has_country_flag = DD_FRA_142a
+			}
+			NOT = {
+				has_country_flag = DD_FRA_142b
+			}
+			NOT = {
+				has_country_flag = DD_FRA_142c
+			}
+		}
+		custom_tooltip = DD_FRA_142a_tt
+		set_country_flag = DD_FRA_142a
+		hidden_effect = {
+			EN3 = {
+				country_event = {
+					id = DD_FRA.143
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_142b
+		trigger = {
+			NOT = {
+				has_country_flag = DD_FRA_142c
+			}
+			NOT = {
+				has_country_flag = DD_FRA_142b
+			}
+		}
+		custom_tooltip = DD_FRA_142b_tt
+		set_country_flag = DD_FRA_142b
+		hidden_effect = {
+			EN3 = {
+				country_event = {
+					id = DD_FRA.143
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_142c
+		trigger = {
+			NOT = {
+				has_country_flag = DD_FRA_142c
+			}
+		}
+		custom_tooltip = DD_FRA_142c_tt
+		set_country_flag = DD_FRA_142c
+		hidden_effect = {
+			EN3 = {
+				country_event = {
+					id = DD_FRA.143
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_145d
+		87 = {
+			add_core = ROOT
+		}
 	}
 }
 #146
@@ -8328,7 +8685,46 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = DD_FRA_146a
-
+		every_subject_country = {
+			limit = {
+				has_country_flag = DD_FRA_loser_public_union_flag
+			}
+			ROOT = {
+				create_subject = {
+					subject_type = incorporated_vassal
+					subject = PREV
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_146a
+		every_subject_country = {
+			limit = {
+				is_subject_of_type = appanage
+			}
+			add_liberty_desire = -25
+		}
+	}
+	option = {
+		name = DD_FRA_146a
+		every_subject_country = {
+			limit = {
+				has_country_flag = DD_FRA_loser_public_union_flag
+			}
+			every_owned_province = {
+				limit = {
+					is_core = PREV
+				}
+				add_core = ROOT
+			}
+		}
+		every_subject_country = {
+			limit = {
+				is_subject_of_type = appanage
+			}
+			add_liberty_desire = -25
+		}
 	}
 }
 #147
@@ -8370,17 +8766,29 @@ country_event = {
 
 	}
 }
-#150
+#150 风暴降临
 country_event = {
 	id = DD_FRA.150
 	title = DD_FRA_150_t
 	desc = DD_FRA_150_d
-	picture = POPE_PREACHING_eventPicture
+	picture = BATTLE_eventPicture
 
 	is_triggered_only = yes
 	option = {
 		name = DD_FRA_150a
 
+	}
+	option = {
+		name = DD_FRA_150b
+		switch_tag = FR3
+	}
+	option = {
+		name = DD_FRA_150c
+		switch_tag = DAU
+	}
+	option = {
+		name = DD_FRA_150d
+		switch_tag = FR8
 	}
 }
 namespace = flavor_fra

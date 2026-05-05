@@ -2068,6 +2068,10 @@ country_event = {
 		hidden_effect = {
 			set_global_flag = DD_german_war_end_flag
 			set_country_flag = DD_german_war_win_flag
+			emperor = {
+				release_all_possible_countries = yes
+				release_all_subjects = yes
+			}
 		}
 	}
 	# option = {
@@ -5236,6 +5240,24 @@ country_event = {
 			}
 		}
 	}
+	after = {
+		every_country = {
+			limit = {
+				OR = {
+					culture_group = germanic
+					culture_group = west_slavic
+				}
+				capital_scope = {
+					is_part_of_hre = no
+					region = north_german_region
+				}
+			}
+			country_event = {
+				id = DD_BRA.98
+				days = 1
+			}
+		}
+	}
 }
 #95 [From.GetName]的消息
 country_event = {
@@ -5276,52 +5298,159 @@ country_event = {
 		}
 	}
 }
-#99
+#97 没有邦联国了，紫砂吧，
 country_event = {
-	id = DD_BRA.99
-	title = DD_BRA_99_t
-	desc = DD_BRA_99_d
-	picture = BATTLE_eventPicture
+	id = DD_BRA.97
+	title = DD_BRA_97_t
+	desc = DD_BRA_97_d
+	picture = HRE_eventPicture
 
 	is_triggered_only = yes
+	major = yes
+	trigger = {
+		ai = yes
+		hre_size = 1
+		NOT = {
+			any_subject_country = {
+				is_subject_of_type = DD_german_fed_subject
+			}
+		}
+	}
 	option = {
-		name = DD_BRA_99a
-
+		name = DD_BRA_97a
+		add_prestige = -10
+	}
+	after = {
+		every_country = {
+			limit = {
+				OR = {
+					culture_group = germanic
+					culture_group = west_slavic
+				}
+				capital_scope = {
+					is_part_of_hre = no
+					region = north_german_region
+				}
+			}
+			country_event = {
+				id = DD_BRA.98
+				days = 1
+			}
+		}
 	}
 }
-#98
+#98 重新加入神圣罗马帝国？
 country_event = {
 	id = DD_BRA.98
 	title = DD_BRA_98_t
 	desc = DD_BRA_98_d
-	picture = BATTLE_eventPicture
+	picture = HRE_eventPicture
 
 	is_triggered_only = yes
 	option = {
 		name = DD_BRA_98a
+		ai_chance = {
+			factor = 9
+			modifier = {
+				factor = 0.1
+				DD_is_rival_or_enemy = {
+					tag = emperor
+				}
+			}
+			modifier = {
+				factor = 109
+				OR = {
+					alliance_with = emperor
+					has_opinion = {
+						who = emperor
+						value = 50
+					}
+					ai_attitude = {
+						who = emperor
+						attitude = attitude_friendly
+					}
+				}
+			}
+		}
+		emperor = {
+			country_event = {
+				id = DD_BRA.99
+			}
+		}
+		custom_tooltip = DD_BRA_98a_tt
+	}
+	option = {
+		name = DD_BRA_98b
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 2
+				total_development = 100
+			}
+			modifier = {
+				factor = 10
+				is_great_power = yes
+			}
+		}
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
 	}
 }
-#99
+#99 [From.GetName]希望重新加入神圣罗马帝国
 country_event = {
 	id = DD_BRA.99
 	title = DD_BRA_99_t
 	desc = DD_BRA_99_d
-	picture = BATTLE_eventPicture
+	picture = HRE_eventPicture
 
 	is_triggered_only = yes
 	option = {
 		name = DD_BRA_99a
-
+		from = {
+			country_event = {
+				id = DD_BRA.100
+			}
+			set_in_empire = yes
+			every_subject_country = {
+				limit = {
+					OR = {
+						culture_group = germanic
+						culture_group = west_slavic
+					}
+					capital_scope = {
+						is_part_of_hre = no
+						region = north_german_region
+					}
+				}
+				set_in_empire = yes
+			}
+		}
+	}
+	option = {
+		name = DD_BRA_99b
+		ai_chance = {
+			factor = 1
+		}
+		from = {
+			country_event = {
+				id = DD_BRA.101
+			}
+			add_opinion = {
+				who = ROOT
+				modifier = insulted_tribe
+			}
+		}
 	}
 }
 
 
-#100
+#100 同意加入帝国
 country_event = {
 	id = DD_BRA.100
 	title = DD_BRA_100_t
 	desc = DD_BRA_100_d
-	picture = BATTLE_eventPicture
+	picture = HRE_eventPicture
 
 	is_triggered_only = yes
 	option = {
@@ -5329,12 +5458,12 @@ country_event = {
 
 	}
 }
-#101
+#101 拒绝加入帝国
 country_event = {
 	id = DD_BRA.101
 	title = DD_BRA_101_t
 	desc = DD_BRA_101_d
-	picture = BATTLE_eventPicture
+	picture = HRE_eventPicture
 
 	is_triggered_only = yes
 	option = {

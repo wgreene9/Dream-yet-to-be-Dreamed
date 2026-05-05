@@ -1,3 +1,399 @@
+DD_NED_influ_ally_action = {
+	category = influence
+
+	require_acceptance = no
+
+	is_visible = {
+		hidden_trigger = {
+			has_country_flag = DD_NED_can_influ_ally_flag
+		}
+		from = {
+			capital_scope = {
+				region = low_countries_region
+			}
+			is_subject = no
+		}
+		FROM = {
+			NOT = {
+				tag = LUX
+			}
+		}
+	}
+	is_allowed = {
+		hidden_trigger = {
+			has_country_flag = DD_NED_can_influ_ally_flag
+		}
+		dip_power_cost = 50
+		custom_trigger_tooltip = {
+			tooltip = DD_NED_influ_ally_action_ttt
+			FROM = {
+				has_country_flag = DD_NED_already_choose_side
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = DD_NED_influ_ally_action_ttt2
+			FROM = {
+				NOT = {
+					has_country_flag = DD_NED_alread_try_flag
+				}
+			}
+		}
+		if = {
+			limit = {
+				FROM = {
+					tag = BRB
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = DD_NED_influ_ally_action_ttt_NO_BRB
+				always = no
+			}
+		}
+		if = {
+			limit = {
+				FROM = {
+					tag = HOL
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = DD_NED_influ_ally_action_ttt_NO_HOL
+				always = no
+			}
+		}
+		if = {
+			limit = {
+				tag = HOL
+			}
+			if = {
+				limit = {
+					FROM = {
+						tag = EFR
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = DD_NED_influ_ally_action_ttt_NO_EFR
+					always = no
+				}
+			}
+			if = {
+				limit = {
+					FROM = {
+						tag = LIE
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = DD_NED_influ_ally_action_ttt_NO_LIE
+					always = no
+				}
+			}
+		}
+		if = {
+			limit = {
+				tag = BRB
+			}
+			if = {
+				limit = {
+					FROM = {
+						tag = FRI
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = DD_NED_influ_ally_action_ttt_NO_FRI
+					always = no
+				}
+			}
+			if = {
+				limit = {
+					FROM = {
+						tag = UTR
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = DD_NED_influ_ally_action_ttt_NO_UTR
+					always = no
+				}
+			}
+			if = {
+				limit = {
+					FROM = {
+						OR = {
+							tag = NE1
+							tag = NE2
+							tag = NE3
+							tag = NE4
+						}
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = DD_NED_influ_ally_action_ttt_NO_FREE_CITY
+					always = no
+				}
+			}
+			if = {
+				limit = {
+					FROM = {
+						culture = wallonian
+						NOT = {
+							OR = {
+								tag = NE1
+								tag = NE2
+								tag = NE3
+								tag = NE4
+							}
+						}
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = DD_NED_influ_ally_action_ttt_NO_wallon
+					always = no
+				}
+			}
+		}
+	}
+	on_accept = {
+		dip_power_cost = 50
+		FROM = {
+			set_country_flag = DD_NED_alread_try_flag
+			save_event_target_as = NED_ally_temp
+		}
+		if = {
+			limit = {
+				tag = HOL
+				FROM = {
+					OR = {
+						tag = FRI
+					}
+				}
+			}
+			country_event = {
+				id = DD_NED.31
+			}
+		}
+		else_if = {
+			limit = {
+				tag = BRB
+				FROM = {
+					tag = EFR
+				}
+			}
+			country_event = {
+				id = DD_NED.36
+			}
+		}
+		else_if = {
+			limit = {
+				FROM = {
+					tag = UTR
+				}
+			}
+			country_event = {
+				id = DD_NED.6
+			}
+		}
+		else_if = {
+			limit = {
+				FROM = {
+					tag = LIE
+				}
+			}
+			country_event = {
+				id = DD_NED.32
+			}
+		}
+		else_if = {
+			limit = {
+				FROM = {
+					tag = GEL
+				}
+			}
+			country_event = {
+				id = DD_NED.32
+			}
+		}
+		else_if = {
+			limit = {
+				FROM = {
+					tag = EFR
+				}
+			}
+			country_event = {
+				id = DD_NED.36
+			}
+		}
+		# else_if = {
+		# 	limit = {
+		# 		FROM = {
+		# 			OR = {
+		# 				tag = FLA
+		# 			}
+		# 		}
+		# 	}
+		# 	country_event = {
+		# 		id = DD_NED.33
+		# 	}
+		# }
+		else_if = {
+			limit = {
+				FROM = {
+					OR = {
+						tag = NE1
+						tag = NE2
+						tag = NE3
+						tag = NE4
+					}
+				}
+			}
+			country_event = {
+				id = DD_NED.34
+			}
+		}
+		else_if = {
+			limit = {
+				FROM = {
+					OR = {
+						tag = HAI
+						tag = NE3
+					}
+				}
+			}
+			country_event = {
+				id = DD_NED.35
+			}
+		}
+	}
+	ai_will_do = {
+		always = no
+	}
+}
+
+DD_FRA_call_appanage = {
+	category = influence
+
+	require_acceptance = no
+
+	is_visible = {
+		hidden_trigger = {
+			has_country_flag = DD_FRA_cheaper_call_appanage
+		}
+		from = {
+			OR = {
+				is_subject_of_type = appanage
+				is_subject_of_type = DD_FRA_appanage2
+			}
+		}
+	}
+	is_allowed = {
+		hidden_trigger = {
+			has_country_flag = DD_FRA_cheaper_call_appanage
+		}
+		from = {
+			NOT = {
+				liberty_desire = 50
+			}
+		}
+		from = {
+			if = {
+				limit = {
+					is_subject_of_type = appanage
+				}
+				if = {
+					limit = {
+						ROOT = {
+							has_country_flag = DD_FRA_cheaper_call_appanage
+						}
+					}
+					owes_favors = {
+						who = ROOT
+						value = 10
+					}
+				}
+				else = {
+					owes_favors = {
+						who = ROOT
+						value = 20
+					}
+				}
+			}
+			if = {
+				limit = {
+					is_subject_of_type = DD_FRA_appanage2
+				}
+				if = {
+					limit = {
+						ROOT = {
+							has_country_flag = DD_FRA_cheaper_call_appanage
+						}
+					}
+					owes_favors = {
+						who = ROOT
+						value = 25
+					}
+				}
+				else = {
+					owes_favors = {
+						who = ROOT
+						value = 50
+					}
+				}
+			}
+		}
+	}
+	on_accept = {
+		from = {
+			join_all_defensive_wars_of = ROOT
+			join_all_offensive_wars_of = ROOT
+			if = {
+				limit = {
+					is_subject_of_type = appanage
+				}
+				if = {
+					limit = {
+						ROOT = {
+							has_country_flag = DD_FRA_cheaper_call_appanage
+						}
+					}
+					add_favors = {
+						who = ROOT
+						amount = -10
+					}
+				}
+				else = {
+					add_favors = {
+						who = ROOT
+						amount = -20
+					}
+				}
+			}
+			if = {
+				limit = {
+					is_subject_of_type = DD_FRA_appanage2
+				}
+				if = {
+					limit = {
+						ROOT = {
+							has_country_flag = DD_FRA_cheaper_call_appanage
+						}
+					}
+					add_favors = {
+						who = ROOT
+						amount = -25
+					}
+				}
+				else = {
+					add_favors = {
+						who = ROOT
+						amount = -50
+					}
+				}
+			}
+
+		}
+	}
+	ai_will_do = {
+		always = yes
+	}
+}
+
 DD_LAN_spread_republic = {
 	category = influence
 
@@ -39,8 +435,6 @@ DD_LAN_spread_republic = {
 		always = no
 	}
 }
-
-
 
 DD_north_fed_break_ally = {
 	category = events
@@ -526,13 +920,18 @@ DD_FRA_invite_public_union = {
 			overlord = {
 				overlord_of = ROOT
 			}
+			NOT = {
+				has_country_flag = DD_FRA_part_of_public_union_flag
+			}
 		}
 	}
 	is_allowed = {
 		hidden_trigger = {
 			has_country_flag = DD_FRA_public_union_leader_flag
 		}
+		is_at_war = no
 		FROM = {
+			is_at_war = no
 			OR = {
 				liberty_desire = 50
 				alliance_with = ROOT
@@ -561,19 +960,19 @@ DD_FRA_invite_public_union = {
 			}
 		}
 		remove_rival = FROM
-		if = {
-			limit = {
-				is_in_war = {
-					casus_belli = cb_FRA_public_war_DD
-					defender_leader = ROOT
-				}
-			}
-			FROM = {
-				grant_independence = yes
-				join_all_defensive_wars_of = ROOT
-				join_all_offensive_wars_of = ROOT
-			}
-		}
+		# if = {
+		# 	limit = {
+		# 		is_in_war = {
+		# 			casus_belli = cb_FRA_public_war_DD
+		# 			defender_leader = ROOT
+		# 		}
+		# 	}
+		# 	FROM = {
+		# 		grant_independence = yes
+		# 		join_all_defensive_wars_of = ROOT
+		# 		join_all_offensive_wars_of = ROOT
+		# 	}
+		# }
 	}
 	ai_will_do = {
 		always = yes

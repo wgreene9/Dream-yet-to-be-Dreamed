@@ -2638,6 +2638,14 @@ province_is_or_accepts_religion_group = {
 					has_owner_religion = yes
 				}
 			}
+			AND = {
+				OR = {
+					religion_group = $religion_group$
+				}
+				owner = {
+					has_country_flag = DD_enbale_$religion_group$_great_project_flag
+				}
+			}
 		}
 	}
 }

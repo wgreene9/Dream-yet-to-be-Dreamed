@@ -1715,24 +1715,36 @@ EDG_mission_BRI_slot_3 = {
 				first_custom_tooltip = EDG_BRI_french_tt_yes
 				first_limit = "culture_group = french "
 				first_effect = "
-					change_tag = FR2
-					override_country_name = BRETAGNE
+					DD_on_change_tag = {
+						tag = BR1
+					}
 					if = {
 						limit = {
 							has_custom_ideas = no
 						}
 						country_event = {
 							id = ideagroups.1
-						}				#Swap Ideas
+						}
+					}
+					hidden_effect = {
+						change_country_color = {
+							color = {
+								207 207 255
+							}
+						}
 					}
 				"
 			}
+
+			#override_country_name = BRETAGNE
 			custom_tooltip = EDG_SPACE_TT
 			complex_dynamic_effect = {
 				first_custom_tooltip = EDG_BRI_gaelic_tt_yes
 				first_limit = "culture_group = gaelic "
 				first_effect = "
-					change_tag = FR3
+					DD_on_change_tag = {
+						tag = FR3
+					}
 					if = {
 						limit = {
 							has_custom_ideas = no
