@@ -1456,6 +1456,7 @@ country_event = {
 
 	option = {
 		name = DD_LOM_30a
+		custom_tooltip = DD_LOM_unlock_italy_war_gui_tt
 		custom_tooltip = DD_LOM_30a_tt
 
 		every_country = {
@@ -1475,7 +1476,7 @@ country_event = {
 		118 = {
 			province_event = {
 				id = DD_LOM.35
-				days = 10950
+				days = 18250
 				random = 365
 			}
 		}
@@ -4729,36 +4730,208 @@ country_event = {
 }
 
 
-#110
+#110 意大利战争，维持现状
 country_event = {
 	id = DD_LOM.110
 	title = DD_LOM_110_t
 	desc = DD_LOM_110_d
-	picture = BATTLE_eventPicture
+	picture = ITALIAN_wars_eventPicture
 
 	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		capital_scope = {
+			continent = europe
+		}
+	}
 
 	option = {
 		name = DD_LOM_110a
+		custom_tooltip = DD_LOM_31a_tt
+		set_global_flag = DD_italy_war_end_flag
+		custom_tooltip = DD_LOM_110a_tt
 
+		hidden_effect = {
+			italy_region = {
+				limit = {
+					owner = {
+						has_country_flag = DD_italian_wars_interfere_flag
+						is_part_of_hre = no
+					}
+					is_part_of_hre = yes
+				}
+				set_in_empire = no
+				add_nationalism = -10
+			}
+		}
+		if = {
+			limit = {
+				hre_size = 1
+			}
+			custom_tooltip = DD_LOM_110a_tt2
+			every_country = {
+				limit = {
+					exists = yes
+					capital_scope = {
+						region = italy_region
+					}
+					is_part_of_hre = yes
+					OR = {
+						is_subject = no
+						AND = {
+							is_subject = yes
+							overlord = { # overlord chooses for their vassals if eligible to leave themselves
+								NOT = {
+									is_part_of_hre = yes
+									capital_scope = { region = italy_region }
+								}
+							}
+						}
+					}
+					is_elector = no
+					is_emperor = no
+					NOT = {
+						OR = {
+							alliance_with = emperor
+							has_opinion = {
+								who = emperor
+								value = 100
+							}
+							marriage_with = ROOT
+							emperor = {
+								has_won_war_against = {
+									who = PREV
+									max_years_since = 5
+								}
+							}
+						}
+					}
+				}
+				country_event = {
+					id = DD_LOM.111
+					days = 1
+				}
+			}
+		}
 	}
 }
 #111
 country_event = {
 	id = DD_LOM.111
-	title = DD_LOM_111_t
-	desc = DD_LOM_111_d
-	picture = BATTLE_eventPicture
+	title = hre_event.1.t
+	desc = {
+		trigger = {
+			has_country_flag = reined_in_for_shadow_kingdom
+		}
+		desc = shadow_kingdom.4.d2
+	}
+	desc = {
+		trigger = {
+			NOT = { has_country_flag = reined_in_for_shadow_kingdom }
+		}
+		desc = hre_event.1.d
+	}
+	picture = HRE_eventPicture
 
 	is_triggered_only = yes
 
-	option = {
-		name = DD_LOM_111a
-
+	option = { # remain
+		ai_chance = {
+			factor = 1
+			# modifier = {
+			# 	factor = 1000
+			# 	will_leave_for_shadow_kingdom_trigger = no
+			# }
+			modifier = {
+				factor = 2
+				has_opinion = {
+					who = emperor
+					value = 0
+				}
+			}
+		}
+		name = hre_event.1.b
+		if = {
+			limit = {
+				has_global_flag = emperor_trying_to_avert_shadow_kingdom
+			}
+			emperor = {
+				add_imperial_influence = 5
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = reined_in_for_shadow_kingdom
+				}
+			}
+			add_prestige = -20
+			#custom_tooltip = shadow_kingdom_triggered_modifier_tt
+		}
+	}
+	option = { # leave
+		ai_chance = {
+			factor = 1
+			# modifier = {
+			# 	factor = 1000
+			# 	will_leave_for_shadow_kingdom_trigger = yes
+			# }
+			modifier = {
+				factor = 2
+				NOT = {
+					has_opinion = {
+						who = emperor
+						value = 0
+					}
+				}
+			}
+		}
+		trigger = {
+			NOT = {
+				has_country_flag = reined_in_for_shadow_kingdom
+			}
+		}
+		name = hre_event.1.a
+		set_in_empire = no
+		set_country_flag = permanently_left_hre_flag
+		emperor = {
+			add_opinion = {
+				who = ROOT
+				modifier = hre_country_left
+			}
+		}
+		if = {
+			limit = {
+				any_country = {
+					is_subject_of = ROOT
+					capital_scope = {
+						region = italy_region
+					}
+					is_part_of_hre = yes
+				}
+			}
+			every_subject_country = {
+				limit = {
+					capital_scope = {
+						region = italy_region
+					}
+					is_part_of_hre = yes
+				}
+				set_in_empire = no
+			}
+		}
+		if = {
+			limit = {
+				has_global_flag = emperor_trying_to_avert_shadow_kingdom
+			}
+			emperor = {
+				add_imperial_influence = -10
+			}
+		}
 	}
 
 }
-#112
+#112 [From.GetName]成为了意大利强权
 country_event = {
 	id = DD_LOM.112
 	title = DD_LOM_112_t
@@ -4769,11 +4942,11 @@ country_event = {
 
 	option = {
 		name = DD_LOM_112a
-
+		custom_tooltip = DD_LOM_112a_tt
 	}
 
 }
-#113
+#113 [From.GetName]介入了意大利
 country_event = {
 	id = DD_LOM.113
 	title = DD_LOM_113_t
@@ -4784,7 +4957,7 @@ country_event = {
 
 	option = {
 		name = DD_LOM_113a
-
+		custom_tooltip = DD_LOM_113a_tt
 	}
 
 }
@@ -4814,7 +4987,190 @@ country_event = {
 
 	option = {
 		name = DD_LOM_115a
-
+		iberia_region = {
+			change_culture = BYZ_iberia
+		}
+		france_region = {
+			change_culture = BYZ_keltike
+		}
+		british_isles_region = {
+			change_culture = BYZ_prettanike
+		}
+		south_german_region = {
+			change_culture = BYZ_herkynia
+		}
+		carpathia_region = {
+			change_culture = BYZ_karpathia
+		}
+		mashriq_region = {
+			change_culture = BYZ_assyria
+		}
+		caucasia_region = {
+			change_culture = BYZ_colchis
+		}
+		egypt_region = {
+			change_culture = BYZ_aigyptos
+		}
+		maghreb_region = {
+			change_culture = BYZ_libya
+		}
+		arabia_region = {
+			change_culture = BYZ_arabia
+		}
+		crimea_region = {
+			change_culture = BYZ_bosphorus
+		}
+		hidden_effect = {
+			every_province = {
+				if = {
+					limit = {
+						culture = albanian
+					}
+					change_culture = Arvanites
+				}
+				else_if = {
+					limit = {
+						OR = {
+							area = croatia_area
+							area = east_adriatic_coast_area
+							area = bosnia_area
+							area = serbia_area
+							area = rascia_area
+							area = slavonia_area
+						}
+					}
+					change_culture = BYZ_yililiya
+				}
+				else_if = {
+					limit = {
+						culture = bulgarian
+					}
+					change_culture = BYZ_moxiya
+				}
+				else_if = {
+					limit = {
+						OR = {
+							area = venetia_area
+							area = lombardy_area
+							area = piedmont_area
+							area = tuscany_area
+							area = liguria_area
+							area = emilia_romagna_area
+							area = central_italy_area
+							area = lazio_area
+							area = po_valley_area
+						}
+					}
+					change_culture = BYZ_eridania
+				}
+				else_if = {
+					limit = {
+						OR = {
+							region = poland_region
+							region = ruthenia_region
+							region = baltic_region
+						}
+					}
+					change_culture = BYZ_vistulinia
+				}
+				else_if = {
+					limit = {
+						OR = {
+							region = north_german_region
+							region = low_countries_region
+						}
+					}
+					change_culture = BYZ_cimbria
+				}
+				else_if = {
+					limit = {
+						OR = {
+							region = persia_region
+							region = khorasan_region
+						}
+					}
+					change_culture = BYZ_persis
+				}
+				else_if = {
+					limit = {
+						OR = {
+							area = naples_area
+							area = sicily_area
+							area = western_sicily_area
+							area = calabria_area
+							area = apulia_area
+							area = corsica_sardinia_area
+						}
+					}
+					change_culture = griko
+				}
+				else_if = {
+					limit = {
+						region = scandinavia_region
+					}
+					change_culture = BYZ_scania
+				}
+				else_if = {
+					limit = {
+						OR = {
+							region = russia_region
+							region = ural_region
+						}
+					}
+					change_culture = BYZ_hyperborea
+				}
+				russia_region = {
+					change_culture = BYZ_hyperborea
+				}
+			}
+			niger_region = {
+				change_culture = DD_ELY_culture
+			}
+			sahel_region = {
+				change_culture = DD_ELY_culture
+			}
+			guinea_region = {
+				change_culture = DD_ELY_culture
+			}
+			anatolia_region = {
+				if = {
+					limit = {
+						OR = {
+							area = erzurum_area
+							area = kastamonu_area
+						}
+					}
+					change_culture = pontic_greek
+				}
+				else_if = {
+					limit = {
+						area = karaman_area
+					}
+					change_culture = cappadocian_greek
+				}
+				else = {
+					change_culture = greek
+				}
+			}
+		}
+		DD_change_primary_culture = {
+			culture = greek
+		}
+		every_province = {
+			limit = {
+				OR = {
+					culture = BYZ_thrace
+					culture = BYZ_macadon
+					culture = BYZ_sesali
+					culture = BYZ_yibilusi
+					culture = BYZ_yagaiya
+					culture = BYZ_agean
+					culture = BYZ_krete
+				}
+			}
+			change_culture = greek
+			change_original_culture = greek
+		}
 	}
 }
 #116

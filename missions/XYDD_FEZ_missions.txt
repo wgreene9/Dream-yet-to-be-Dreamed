@@ -168,19 +168,16 @@ DD_FEZ_1_branch = {
 		required_missions = { DD_FEZ_1_4 }
 		provinces_to_highlight = {
 			OR = {
-				province_id = 347
-				province_id = 1110
-				province_id = 348
-				province_id = 2464
-				province_id = 2470
-				province_id = 345
-				province_id = 344
-				province_id = 4568
-				province_id = 2466
+				area = sus_area
+				area = southern_morocco_area
 				province_id = 2460
 				province_id = 346
+				owned_by = MRK
+				owned_by = SOS
+				owned_by = TFL
 			}
 			NOT = {
+				owned_by = ROOT
 				is_core = ROOT
 			}
 		}
@@ -191,42 +188,60 @@ DD_FEZ_1_branch = {
 				exists = SOS
 				exists = TFL
 			}
-			custom_trigger_tooltip = {
-				tooltip = DD_FEZ_1_5.tooltip
-				347 = {
-					is_core = ROOT
-				}
-				1110 = {
-					is_core = ROOT
-				}
-				348 = {
-					is_core = ROOT
-				}
-				2464 = {
-					is_core = ROOT
-				}
-				2470 = {
-					is_core = ROOT
-				}
-				345 = {
-					is_core = ROOT
-				}
-				344 = {
-					is_core = ROOT
-				}
-				4568 = {
-					is_core = ROOT
-				}
-				2466 = {
-					is_core = ROOT
-				}
-				2460 = {
-					is_core = ROOT
-				}
-				346 = {
-					is_core = ROOT
-				}
+			sus_area = {
+				type = all
+				owned_by = ROOT
+				is_core = ROOT
 			}
+			southern_morocco_area = {
+				type = all
+				owned_by = ROOT
+				is_core = ROOT
+			}
+			346 = {
+				owned_by = ROOT
+				is_core = ROOT
+			}
+			2460 = {
+				owned_by = ROOT
+				is_core = ROOT
+			}
+			# custom_trigger_tooltip = {
+			# 	tooltip = DD_FEZ_1_5.tooltip
+			# 	347 = {
+			# 		is_core = ROOT
+			# 	}
+			# 	1110 = {
+			# 		is_core = ROOT
+			# 	}
+			# 	348 = {
+			# 		is_core = ROOT
+			# 	}
+			# 	2464 = {
+			# 		is_core = ROOT
+			# 	}
+			# 	2470 = {
+			# 		is_core = ROOT
+			# 	}
+			# 	345 = {
+			# 		is_core = ROOT
+			# 	}
+			# 	344 = {
+			# 		is_core = ROOT
+			# 	}
+			# 	4568 = {
+			# 		is_core = ROOT
+			# 	}
+			# 	2466 = {
+			# 		is_core = ROOT
+			# 	}
+			# 	2460 = {
+			# 		is_core = ROOT
+			# 	}
+			# 	346 = {
+			# 		is_core = ROOT
+			# 	}
+			# }
 		}
 
 		effect = {
@@ -344,6 +359,8 @@ DD_FEZ_1_branch = {
 		}
 
 		effect = {
+			custom_tooltip = DD_ARA_3_4.t3
+			set_country_flag = enable_estate_knight
 			add_country_modifier = {
 				name = DD_FEZ_1_9_buff
 				duration = -1
@@ -411,7 +428,7 @@ DD_FEZ_2_branch = {
 				limit = {
 					ai = no
 				}
-				army_size_percentage = 1
+				army_size_percentage = 0.9
 				2467 = {
 					infantry_in_province = 5
 				}
@@ -617,8 +634,9 @@ DD_FEZ_2_branch = {
 					cede_province = ROOT
 					add_core = ROOT
 				}
+				custom_tooltip = " "
 			}
-
+			FEZ_zunwang = yes
 		}
 	}
 
@@ -654,6 +672,7 @@ DD_FEZ_2_branch = {
 			unlock_estate_privilege = {
 				estate_privilege = estate_burghers_hydraulic_rights
 			}
+			custom_tooltip = " "
 			ouled_nail_area = {
 				add_province_modifier = {
 					name = DD_FEZ_2_6_buff
@@ -695,6 +714,19 @@ DD_FEZ_2_branch = {
 		}
 
 		effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_country_flag = ab_reconquest_ability
+					}
+					current_age = age_of_discovery
+				}
+				custom_tooltip = ab_reconquest_ability_tt
+				set_country_flag = ab_reconquest_ability
+			}
+			else = {
+				add_splendor = 400
+			}
 			add_country_modifier = {
 				name = DD_FEZ_2_8_buff
 				duration = -1
@@ -715,12 +747,16 @@ DD_FEZ_2_branch = {
 		position = 9
 		required_missions = { DD_FEZ_2_8 }
 		provinces_to_highlight = {
-			province_id = 207
+			region = iberia_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
 		}
 
 		trigger = {
-			207 = {
-				country_or_non_sovereign_subject_holds = ROOT
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 30
+				region = iberia_region
 			}
 		}
 
@@ -749,7 +785,7 @@ DD_FEZ_2_branch = {
 	DD_FEZ_2_10 = {
 		icon = spread_the_von_wettins
 		position = 10
-		required_missions = { DD_FEZ_2_9 }
+		required_missions = { DD_FEZ_1_9 DD_FEZ_2_9 }
 		provinces_to_highlight = {
 			region = iberia_region
 			NOT = {
@@ -767,6 +803,15 @@ DD_FEZ_2_branch = {
 
 		effect = {
 			country_event = { id = DD_FEZ.1 }
+			DD_event_preview = yes
+			tooltip = {
+				set_government_rank = 3
+				custom_tooltip = DD_FEZ.1.a.t
+				add_country_modifier = {
+					name = DD_FEZ.1.a_buff
+					duration = -1
+				}
+			}
 		}
 	}
 
@@ -783,7 +828,7 @@ DD_FEZ_2_branch = {
 				AND = {
 					owned_by = ROOT
 					NOT = {
-						is_state_core = ROOT
+						is_core = ROOT
 					}
 				}
 			}
@@ -798,7 +843,7 @@ DD_FEZ_2_branch = {
 						is_empty = yes
 						AND = {
 							owned_by = ROOT
-							is_state_core = ROOT
+							is_core = ROOT
 						}
 					}
 				}
@@ -810,7 +855,7 @@ DD_FEZ_2_branch = {
 			maghreb_region = {
 				limit = {
 					owned_by = ROOT
-					is_state_core = ROOT
+					is_core = ROOT
 				}
 				add_province_modifier = {
 					name = DD_FEZ_2_12_buff
@@ -828,6 +873,9 @@ DD_FEZ_2_branch = {
 		provinces_to_highlight = {
 			region = maghreb_region
 			is_empty = no
+			NOT = {
+				area = macaronesia_area
+			}
 			OR = {
 				NOT = {
 					owned_by = ROOT
@@ -847,26 +895,45 @@ DD_FEZ_2_branch = {
 				maghreb_region = {
 					type = all
 					OR = {
+						area = macaronesia_area
 						is_empty = yes
 						AND = {
-							num_of_times_improved = 2
+							num_of_times_improved = 1
+							owned_by = ROOT
+						}
+						AND = {
+							num_of_buildings_in_province = 1
 							owned_by = ROOT
 						}
 					}
 				}
 			}
-
 		}
 
 		effect = {
-			maghreb_region = {
-				limit = {
-					num_of_times_improved = 2
-					owned_by = ROOT
-				}
+			TT_NYDD_owns_province_get_tt = YES
+			tooltip = {
 				add_province_modifier = {
 					name = DD_FEZ_2_13_buff
 					duration = -1
+				}
+			}
+			hidden_effect = {
+				maghreb_region = {
+					limit = {
+						NOT = {
+							area = macaronesia_area
+						}
+						OR = {
+							num_of_times_improved = 1
+							num_of_buildings_in_province = 1
+						}
+						owned_by = ROOT
+					}
+					add_province_modifier = {
+						name = DD_FEZ_2_13_buff
+						duration = -1
+					}
 				}
 			}
 			custom_tooltip = DD_FEZ_2_13.t
@@ -880,6 +947,9 @@ DD_FEZ_2_branch = {
 		provinces_to_highlight = {
 			is_empty = no
 			region = maghreb_region
+			NOT = {
+				area = macaronesia_area
+			}
 			OR = {
 				NOT = {
 					owned_by = ROOT
@@ -900,6 +970,7 @@ DD_FEZ_2_branch = {
 				maghreb_region = {
 					type = all
 					OR = {
+						area = macaronesia_area
 						is_empty = yes
 						AND = {
 							NOT = {
@@ -919,6 +990,9 @@ DD_FEZ_2_branch = {
 			}
 			maghreb_region = {
 				limit = {
+					NOT = {
+						area = macaronesia_area
+					}
 					NOT = {
 						local_autonomy_above_min = 5
 					}
@@ -962,6 +1036,7 @@ DD_FEZ_3_branch = {
 
 		trigger = {
 			OR = {
+				has_heir = no
 				heir_age = 16
 				ruler_has_personality = DD_FEZ_YIGENAXIU_personality
 			}
@@ -975,7 +1050,10 @@ DD_FEZ_3_branch = {
 		}
 
 		effect = {
-
+			add_legitimacy_or_mil_power = {
+				amount = 25
+			}
+			custom_tooltip = " "
 			if = {
 				limit = {
 					NOT = {
@@ -987,6 +1065,7 @@ DD_FEZ_3_branch = {
 					target = AFR
 					months = 240
 				}
+				custom_tooltip = " "
 			}
 			if = {
 				limit = {
@@ -1007,11 +1086,12 @@ DD_FEZ_3_branch = {
 					id = DD_FEZ.3
 					days = 1826
 				}
-				add_government_power = {
-					mechanic_type = DD_FEZ_shezheng_ability
-					power_type = DD_FEZ_shezheng_power
-					value = 50
-				}
+
+			}
+			add_government_power = {
+				mechanic_type = DD_FEZ_shezheng_ability
+				power_type = DD_FEZ_shezheng_power
+				value = 25
 			}
 		}
 	}
@@ -1154,6 +1234,45 @@ DD_FEZ_3_branch = {
 			country_event = {
 				id = DD_FEZ.4
 			}
+			DD_event_preview = yes
+			tooltip = {
+				AFR = {
+					kill_ruler = yes
+				}
+				white_peace = AFR
+				inherit = AFR
+				if = {
+					limit = {
+						heir_has_personality = DD_FEZ_YIGENAXIU_personality
+					}
+					change_heir_stat = {
+						type = adm
+						amount = 1
+					}
+					change_heir_stat = {
+						type = dip
+						amount = 1
+					}
+					change_heir_stat = {
+						type = mil
+						amount = 1
+					}
+				}
+				else = {
+					change_ruler_stat = {
+						type = adm
+						amount = 1
+					}
+					change_ruler_stat = {
+						type = dip
+						amount = 1
+					}
+					change_ruler_stat = {
+						type = mil
+						amount = 1
+					}
+				}
+			}
 			hidden_effect = {
 				country_event = {
 					id = DD_FEZ.5
@@ -1182,6 +1301,8 @@ DD_FEZ_3_branch = {
 		}
 
 		trigger = {
+			is_at_war = no
+			is_subject = no
 			custom_trigger_tooltip = {
 				tooltip = DD_FEZ_3_7_ttt
 				maghreb_region = {
@@ -1197,15 +1318,30 @@ DD_FEZ_3_branch = {
 		}
 
 		effect = {
-			change_tag = MOT
-			set_government_rank = 2
-			swap_free_idea_group = yes
+			DD_on_change_tag = {
+				tag = MOT
+			}
+			custom_tooltip = " "
+			custom_tooltip = DD_FEZ_3_7_tt
+			if = {
+				limit = {
+					NOT = {
+						government_rank = 2
+					}
+				}
+				set_government_rank = 2
+			}
+			hidden_effect = {
+				swap_free_idea_group = yes
+			}
+
 			change_primary_culture = maolitaniya_culture
 			custom_tooltip = DD_FEZ_3_7_culture.t
 			hidden_effect = {
 				every_owned_province = {
 					limit = {
-						religion = owner
+						religion = ROOT
+						region = maghreb_region
 					}
 					change_culture = maolitaniya_culture
 				}
@@ -1266,11 +1402,37 @@ DD_FEZ_3_branch = {
 			palestine_area = {
 				add_permanent_claim = ROOT
 			}
-			add_casus_belli = {
-				target = HSN
-				type = cb_crusade_pheasants
-				months = 240
+			if = {
+				limit = {
+					exists = HSN
+				}
+				add_casus_belli = {
+					target = HSN
+					type = cb_crusade_pheasants
+					months = 240
+				}
 			}
+			if = {
+				limit = {
+					exists = MAM
+				}
+				add_casus_belli = {
+					target = MAM
+					type = cb_crusade_pheasants
+					months = 240
+				}
+			}
+			if = {
+				limit = {
+					exists = CAJ
+				}
+				add_casus_belli = {
+					target = CAJ
+					type = cb_vassalize_mission
+					months = 240
+				}
+			}
+			custom_tooltip = " "
 			set_country_flag = DD_AFR_unlock_plantation_gui
 			custom_tooltip = DD_FEZ_3_11.t
 			hidden_effect = {
@@ -1393,6 +1555,17 @@ DD_FEZ_3_branch = {
 		effect = {
 			country_event = {
 				id = DD_FEZ.6
+			}
+			DD_event_preview = yes
+			tooltip = {
+				add_country_modifier = {
+					name = DD_FEZ.6_buff
+					duration = -1
+				}
+				add_power_projection = {
+					type = mission_rewards_power_projection
+					amount = 25
+				}
 			}
 		}
 	}
@@ -1518,8 +1691,12 @@ DD_FEZ_3_branch = {
 		}
 
 		effect = {
-			add_dip_power = 100
 			add_mercantilism_or_monarch_power = { amount = 10 }
+			custom_tooltip = " "
+			add_country_modifier = {
+				name = DD_FEZ_3_13_modifier
+				duration = 9125
+			}
 			custom_tooltip = fra_improve_trade_power_state_edict_tt
 			set_country_flag = fra_improve_trade_power_state_edict_flag
 		}
@@ -1585,6 +1762,8 @@ DD_FEZ_3_branch = {
 					id = DD_FEZ.7
 				}
 			}
+			DD_event_preview = yes
+			custom_tooltip = DD_FEZ_3_15_tt2
 			custom_tooltip = " "
 			custom_tooltip = DD_FEZ_3_15_tt
 			hidden_effect = {
@@ -1919,6 +2098,7 @@ DD_FEZ_4_branch = {
 					who = HSN
 					value = 90
 				}
+				overlord_of = CAJ
 			}
 		}
 
@@ -1955,11 +2135,15 @@ DD_FEZ_4_branch = {
 					name = DD_FEZ_4_8_modifier
 					duration = 9125
 				}
-				egypt_region = {
-					limit = {
-						country_or_non_sovereign_subject_holds = HSN
+				custom_tooltip = DD_FEZ_4_8_tt
+				hidden_effect = {
+					egypt_region = {
+						limit = {
+							controlled_by = ROOT
+							country_or_non_sovereign_subject_holds = HSN
+						}
+						cede_province = ROOT
 					}
-					cede_province = ROOT
 				}
 			}
 			else = {
@@ -1969,12 +2153,30 @@ DD_FEZ_4_branch = {
 						name = DD_FEZ_4_8_modifier
 						duration = 9125
 					}
-					egypt_region = {
-						limit = {
-							country_or_non_sovereign_subject_holds = HSN
-						}
-						cede_province = ROOT
-					}
+					custom_tooltip = DD_FEZ_4_8_tt
+				}
+			}
+			if = {
+				limit = {
+					overlord_of = CAJ
+				}
+				custom_tooltip = DD_FEZ_4_8_yes_t2
+				create_subject = {
+					subject_type = DD_crusader_subject
+					subject = CAJ
+				}
+				CAJ = {
+					add_liberty_desire = -50
+				}
+			}
+			else = {
+				custom_tooltip = DD_FEZ_4_8_no_t2
+				create_subject = {
+					subject_type = DD_crusader_subject
+					subject = CAJ
+				}
+				CAJ = {
+					add_liberty_desire = -50
 				}
 			}
 		}
@@ -2006,6 +2208,9 @@ DD_FEZ_4_branch = {
 			medina_area = {
 				type = all
 				country_or_non_sovereign_subject_holds = ROOT
+			}
+			medina_area = {
+				type = all
 				OR = {
 					religion = ROOT
 					has_province_modifier = DD_estate_muslim_work_together_modifier_prov
@@ -2014,6 +2219,9 @@ DD_FEZ_4_branch = {
 			mecca_area = {
 				type = all
 				country_or_non_sovereign_subject_holds = ROOT
+			}
+			mecca_area = {
+				type = all
 				OR = {
 					religion = ROOT
 					has_province_modifier = DD_estate_muslim_work_together_modifier_prov
@@ -2079,16 +2287,16 @@ DD_FEZ_4_branch = {
 		provinces_to_highlight = {  }
 
 		trigger = {
-			reform_level = 3
 			monthly_adm = 9
 			prestige = 25
+			OR = {
+				reform_level = 3
+				government_reform_progress = 50
+			}
 		}
 
 		effect = {
-			country_event = {
-				id = DD_FEZ.9
-			}
-			custom_tooltip = " "
+
 			change_government_reform_progress = 25
 
 			custom_tooltip = SEPERATOR_TOOLTIP
@@ -2102,6 +2310,23 @@ DD_FEZ_4_branch = {
 				change_estate_land_share = {
 					estate = all
 					share = -5
+				}
+			}
+			country_event = {
+				id = DD_FEZ.9
+			}
+			DD_event_preview = yes
+			tooltip = {
+				DD_event_preview_option1 = yes
+				add_corruption = 2
+				add_country_modifier = {
+					name = DD_FEZ.9.a_buff
+					duration = 9125
+				}
+				DD_event_preview_option2 = yes
+				add_country_modifier = {
+					name = DD_FEZ.9.b_buff
+					duration = 9125
 				}
 			}
 		}
@@ -2123,12 +2348,46 @@ DD_FEZ_4_branch = {
 		}
 
 		effect = {
+
+			custom_tooltip = HAB_UNLOCK_HABSBURG_CONNECTIONS_ESTATE_PRIVILEGE
+			set_country_flag = hab_unlocked_habsburg_connections
+			custom_tooltip = " "
 			country_event = {
 				id = DD_FEZ.10
 			}
-			custom_tooltip = " "
-			custom_tooltip = HAB_UNLOCK_HABSBURG_CONNECTIONS_ESTATE_PRIVILEGE
-			set_country_flag = hab_unlocked_habsburg_connections
+			DD_event_preview = yes
+			tooltip = {
+				DD_event_preview_option1 = yes
+				add_years_of_income = 0.5
+				add_prestige_or_monarch_power = { amount = 10 }
+				add_government_power = {
+					mechanic_type = DD_FEZ_shezheng_ability
+					power_type = DD_FEZ_shezheng_power
+					value = 10
+				}
+				custom_tooltip = " "
+				DD_event_preview_option2 = yes
+				if = {
+					limit = {
+						heir_has_personality = DD_FEZ_YIGENAXIU_personality
+					}
+					change_heir_stat = {
+						type = dip
+						amount = 1
+					}
+				}
+				else = {
+					change_ruler_stat = {
+						type = dip
+						amount = 1
+					}
+				}
+				add_government_power = {
+					mechanic_type = DD_FEZ_shezheng_ability
+					power_type = DD_FEZ_shezheng_power
+					value = -10
+				}
+			}
 		}
 	}
 
@@ -2178,6 +2437,8 @@ DD_FEZ_4_branch = {
 					id = DD_FEZ.11
 				}
 			}
+			DD_event_preview = yes
+			custom_tooltip = DD_FEZ_4_14_tt
 			hidden_effect = {
 				if = {
 					limit = {
@@ -2264,8 +2525,8 @@ DD_FEZ_5_branch = {
 						id = DD_FEZ.16
 					}
 				}
-
 			}
+			custom_tooltip = " "
 			custom_tooltip = DD_FEZ_5_2.t
 			hidden_effect = {
 				if = {
@@ -2584,10 +2845,12 @@ DD_FEZ_5_branch = {
 			410 = {
 				add_or_upgrade_tax_building = yes
 				set_center_level_3_center_of_trade = yes
+				custom_tooltip = " "
 				add_province_modifier = {
 					name = tur_the_gem_of_worlds_desire
 					duration = -1
 				}
+
 			}
 		}
 	}
@@ -2610,12 +2873,49 @@ DD_FEZ_5_branch = {
 		}
 
 		effect = {
+
+			set_country_flag = hun_empower_religious_diplomats
+			custom_tooltip = hun_empower_religious_diplomats_tt
+			custom_tooltip = " "
 			country_event = {
 				id = DD_FEZ.13
 			}
-			custom_tooltip = " "
-			set_country_flag = hun_empower_religious_diplomats
-			custom_tooltip = DD_FEZ_5_13.t
+			DD_event_preview = yes
+			tooltip = {
+				DD_event_preview_option1 = yes
+				add_government_power = {
+					mechanic_type = DD_FEZ_shezheng_ability
+					power_type = DD_FEZ_shezheng_power
+					value = 10
+				}
+				custom_tooltip = " "
+				add_adm_power = -100
+				custom_tooltip = DD_FEZ.13.a.t
+				set_country_flag = improved_expansionist_zealotry
+				DD_event_preview_option2 = yes
+				add_government_power = {
+					mechanic_type = DD_FEZ_shezheng_ability
+					power_type = DD_FEZ_shezheng_power
+					value = -10
+				}
+				custom_tooltip = " "
+				if = {
+					limit = {
+						heir_has_personality = DD_FEZ_YIGENAXIU_personality
+					}
+					change_heir_stat = {
+						type = mil
+						amount = 1
+					}
+				}
+				else = {
+					change_ruler_stat = {
+						type = mil
+						amount = 1
+					}
+				}
+				add_ruler_personality = DD_ARA_shizijunzhiwang_personality
+			}
 		}
 	}
 }

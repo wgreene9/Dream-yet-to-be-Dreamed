@@ -210,7 +210,16 @@ estate_nobles = {
 			has_government_attribute = has_LOM_faction
 		}
 	}
-
+	custom_name = {
+		desc = DD_estate_eugeneis
+		trigger = {
+			has_country_flag = DD_is_crusader_tag
+			OR = {
+				culture_group = byzantine
+				culture_group = ERO_rome_group
+			}
+		}
+	}
 	#DD
 
 	#Alternative naming of estates
@@ -233,13 +242,7 @@ estate_nobles = {
 			tag = OYO
 		}
 	}
-	custom_name = {
-		desc = estate_eugeneis
-		trigger = {
-			tag = BYZ
-			culture_group = byzantine
-		}
-	}
+
 	custom_name = {
 		desc = estate_nakomse
 		trigger = {

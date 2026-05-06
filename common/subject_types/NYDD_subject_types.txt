@@ -762,17 +762,60 @@ DD_FRA_appanage2 = {
 	modifier_overlord = {
 		modifier = NYDD_FRA_zongcan_modifier3
 		trigger = {
+			NOT = {
+				liberty_desire = 50
+			}
 			overlord = {
 				has_country_modifier = NYDD_FRA_zongcan_modifier
-				NOT = {
-					calc_true_if = {
-						amount = 10
-						all_subject_country = {
-							is_subject_of_type = DD_FRA_appanage2
-						}
-					}
-				}
 			}
+		}
+	}
+	modifier_overlord = {
+		modifier = NYDD_FRA_zongcan_modifier3
+		trigger = {
+			NOT = {
+				liberty_desire = 50
+			}
+			overlord = {
+				has_country_modifier = NYDD_FRA_zongcan_modifier
+			}
+			total_development = 50
+		}
+	}
+	modifier_overlord = {
+		modifier = NYDD_FRA_zongcan_modifier3
+		trigger = {
+			NOT = {
+				liberty_desire = 50
+			}
+			overlord = {
+				has_country_modifier = NYDD_FRA_zongcan_modifier
+			}
+			total_development = 100
+		}
+	}
+	modifier_overlord = {
+		modifier = NYDD_FRA_zongcan_modifier3
+		trigger = {
+			NOT = {
+				liberty_desire = 50
+			}
+			overlord = {
+				has_country_modifier = NYDD_FRA_zongcan_modifier
+			}
+			total_development = 150
+		}
+	}
+	modifier_overlord = {
+		modifier = NYDD_FRA_zongcan_modifier3
+		trigger = {
+			NOT = {
+				liberty_desire = 50
+			}
+			overlord = {
+				has_country_modifier = NYDD_FRA_zongcan_modifier
+			}
+			total_development = 200
 		}
 	}
 }

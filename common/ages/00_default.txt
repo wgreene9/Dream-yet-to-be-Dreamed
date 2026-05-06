@@ -432,6 +432,15 @@ age_of_reformation = {
 			OR = {
 				has_global_flag = evangelical_union_happened
 				is_religion_enabled = protestant
+				has_global_flag = ab_has_abolished_papacy
+				NOT = {
+					calc_true_if = {
+						amount = 10
+						all_country = {
+							religion = catholic
+						}
+					}
+				}
 			}
 		}
 	}
@@ -640,6 +649,9 @@ age_of_reformation = {
 								is_reformation_center = yes
 							}
 						}
+						NOT = {
+							has_global_flag = ab_empire_religion_flag
+						}
 					}
 					custom_tooltip = ab_empire_religion_tt
 					capital_scope = {
@@ -647,6 +659,7 @@ age_of_reformation = {
 						add_reform_center = empire_catholic
 					}
 					custom_tooltip = " "
+					set_global_flag = ab_empire_religion_flag
 				}
 			}
 			modifier = {

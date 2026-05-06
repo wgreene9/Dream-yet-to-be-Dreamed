@@ -236,7 +236,6 @@ country_event = {
 				id = DD_AFR.10
 			}
 		}
-
 	}
 }
 #7 寒夜
@@ -599,7 +598,9 @@ country_event = {
 				tag = TLC
 			}
 			add_adm_power = 100
-			change_tag = MGB
+			DD_on_change_tag = {
+				tag = MGB
+			}
 			country_event = {
 				id = ideagroups.1
 			}
@@ -648,10 +649,13 @@ country_event = {
 				duration = -1
 			}
 		}
-		add_accepted_culture_or_dip_power = {
-			culture = adalusi
-			free = yes
+		else = {
+			add_accepted_culture_or_dip_power = {
+				culture = adalusi
+				free = yes
+			}
 		}
+
 		if = {
 			limit = {
 				NOT = {
@@ -682,6 +686,9 @@ country_event = {
 					set_ruler_culture = adalusi
 				}
 			}
+		}
+		else = {
+			add_dip_power = 100
 		}
 	}
 }

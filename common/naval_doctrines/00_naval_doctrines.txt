@@ -156,6 +156,7 @@ DD_marines_doctrines = {
 		#siege_blockade_progress = 1
 		global_naval_barrage_cost = -0.5
 		allowed_marine_fraction = 0.25
+		has_marines = yes
 	}
 	effect = {
 		if = {
@@ -178,7 +179,7 @@ DD_marines_doctrines = {
 wooden_wall = {
 	can_select = {
 		is_primitive = no
-		NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
+		#NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
 		OR = {
 			culture_group = british
 			primary_culture = anglois
@@ -203,7 +204,7 @@ wooden_wall = {
 grand_armada = {
 	can_select = {
 		is_primitive = no
-		NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
+		#NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
 		NOT = {
 			OR = {
 				primary_culture = portugese
@@ -232,7 +233,7 @@ grand_armada = {
 aragonese_fleet = {
 	can_select = {
 		is_primitive = no
-		NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
+		#NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
 		OR = {
 			primary_culture = aragonese
 			primary_culture = catalan
@@ -254,7 +255,7 @@ aragonese_fleet = {
 danish_admirality = {
 	can_select = {
 		is_primitive = no
-		NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
+		#NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
 		primary_culture = danish
 	}
 
@@ -312,7 +313,7 @@ norwegian_sailors_upgraded = {
 dutch_trade_fleet = {
 	can_select = {
 		is_primitive = no
-		NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
+		#NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
 		OR = {
 			primary_culture = dutch
 			primary_culture = flemish
@@ -333,7 +334,7 @@ dutch_trade_fleet = {
 norse_raid_fleet = {
 	can_select = {
 		is_primitive = no
-		NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
+		#NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
 		primary_culture = norse
 	}
 
@@ -351,7 +352,7 @@ norse_raid_fleet = {
 venetian_arsenal_naval_doctrine = {
 	can_select = {
 		is_primitive = no
-		NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
+		#NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
 		OR = {
 			primary_culture = venetian
 			owns = 112
@@ -372,7 +373,7 @@ venetian_arsenal_naval_doctrine = {
 korean_panokseon = {
 	can_select = {
 		is_primitive = no
-		NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
+		#NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
 		OR = {
 			culture_group = korean_g
 			primary_culture = korean_new
@@ -393,7 +394,7 @@ korean_panokseon = {
 japanese_atakebune = {
 	can_select = {
 		is_primitive = no
-		NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
+		#NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
 		OR = {
 			has_country_flag = unlocked_japanese_atakebuna_doctrine_flag
 			culture_group = japanese_g
@@ -414,7 +415,7 @@ japanese_atakebune = {
 hanseatic_trade_fleet = {
 	can_select = {
 		is_primitive = no
-		NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
+		#NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
 		OR = {
 			primary_culture = lower_saxon
 			has_country_flag = GER_unlock_the_hanseatic_doctrine_flag
@@ -452,7 +453,7 @@ hanseatic_trade_fleet = {
 ottoman_great_navy = {
 	can_select = {
 		is_primitive = no
-		NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
+		#NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
 		primary_culture = turkish
 	}
 
@@ -470,7 +471,7 @@ ottoman_great_navy = {
 maghrebi_corsairs = {
 	can_select = {
 		is_primitive = no
-		NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
+		#NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
 		OR = {
 			culture_group = maghrebi
 			tag = ML1
@@ -492,7 +493,7 @@ maghrebi_corsairs = {
 letter_of_marque = {
 	can_select = {
 		is_primitive = no
-		NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
+		#NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
 		culture_group = french
 		NOT = { primary_culture = anglois }
 		NOT = {
@@ -515,7 +516,7 @@ letter_of_marque = {
 novgorodian_ushkuiniks = {
 	can_select = {
 		is_primitive = no
-		NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
+		#NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
 		OR = {
 			culture = novgorodian
 			culture = novgorodian_new
@@ -536,7 +537,7 @@ novgorodian_ushkuiniks = {
 dvoyane_admiralty = {
 	can_select = {
 		is_primitive = no
-		NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
+		#NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
 		OR = {
 			culture_group = east_slavic
 			# culture = russian
@@ -558,7 +559,7 @@ dvoyane_admiralty = {
 malayan_seafaring = {
 	can_select = {
 		is_primitive = no
-		NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
+		#NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
 		culture_group = malay
 	}
 
@@ -577,7 +578,7 @@ malayan_seafaring = {
 the_junk_fleet = {
 	can_select = {
 		is_primitive = no
-		NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
+		#NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
 		culture_group = east_asian
 		NOT = { culture = korean_new }
 		# NOT = { culture = jianghuai }
@@ -597,7 +598,7 @@ the_junk_fleet = {
 chinese_treasure_fleet = {
 	can_select = {
 		is_primitive = no
-		NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
+		#NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
 		is_emperor_of_china = yes
 	}
 
@@ -616,7 +617,7 @@ chinese_treasure_fleet = {
 maratha_naval_bombards = {
 	can_select = {
 		is_primitive = no
-		NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
+		#NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
 		culture_group = western_aryan
 	}
 
@@ -635,7 +636,7 @@ maratha_naval_bombards = {
 polynesian_navigation_seas = {
 	can_select = {
 		is_primitive = no
-		NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
+		#NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
 		culture_group = pacific
 	}
 
@@ -653,9 +654,10 @@ polynesian_navigation_seas = {
 naval_tactica = {
 	can_select = {
 		is_primitive = no
-		NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
+		#NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
 		OR = {
 			culture_group = byzantine
+			culture_group = ERO_rome_group
 			primary_culture = roman
 		}
 	}
@@ -685,7 +687,7 @@ naval_tactica = {
 basque_marines = {
 	can_select = {
 		is_primitive = no
-		NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
+		#NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
 		primary_culture = basque
 	}
 

@@ -635,15 +635,7 @@ country_event = {
 				capital_scope = {
 					region = iberia_region
 				}
-				OR = {
-					NOT = {
-						tag = ARA
-					}
-					AND = {
-						tag = ARA
-						ai = no
-					}
-				}
+				ai = yes
 				NOT = {
 					has_country_flag = DD_ADU_3b_flag
 				}
@@ -835,7 +827,9 @@ country_event = {
 			limit = {
 				has_country_flag = DD_ASU_CAS_path_flag
 			}
-			change_tag = CAS
+			DD_on_change_tag = {
+				tag = CAS
+			}
 			change_primary_culture = castillian
 			swap_free_idea_group = yes
 			change_government = monarchy
@@ -845,7 +839,9 @@ country_event = {
 			limit = {
 				has_country_flag = DD_ASU_LON_path_flag
 			}
-			change_tag = LON
+			DD_on_change_tag = {
+				tag = LON
+			}
 			change_primary_culture = leonese
 			swap_free_idea_group = yes
 			change_government = monarchy
@@ -1043,7 +1039,7 @@ country_event = {
 				has_country_flag = DD_ADU_3a_flag_accept
 			}
 			remove_country_modifier = DD_ASU_7a_modifier
-			random_country = {
+			every_country = {
 				limit = {
 					has_country_flag = DD_ADU_3a_flag_accept
 				}
@@ -1939,6 +1935,7 @@ country_event = {
 			type = mil
 			amount = 1
 		}
+		custom_tooltip = " "
 		custom_tooltip = NYDD_ASU_doom_of_badbad_tt
 		tooltip = {
 			add_province_modifier = {
@@ -1968,6 +1965,7 @@ country_event = {
 			type = mil
 			amount = 1
 		}
+		custom_tooltip = " "
 		custom_tooltip = NYDD_ASU_doom_of_badbad_tt
 		tooltip = {
 			add_devastation = 20
@@ -1998,6 +1996,7 @@ country_event = {
 			type = mil
 			amount = 1
 		}
+		custom_tooltip = " "
 		custom_tooltip = NYDD_ASU_doom_of_badbad_tt
 		tooltip = {
 			add_nationalism = -5
@@ -2519,7 +2518,11 @@ country_event = {
 			limit = {
 				overlord_of = AFR
 			}
-			inherit = AFR
+			country_event = {
+				id = DD_ASU.99
+				days = 1
+			}
+			custom_tooltip = " "
 		}
 		if = {
 			limit = {
@@ -2555,13 +2558,16 @@ country_event = {
 		dip_power_cost = 50
 		mil_power_cost = 50
 		AFR = {
+			add_historical_friend = ROOT
+		}
+		add_historical_friend = AFR
+		custom_tooltip = " "
+		AFR = {
 			add_country_modifier = {
 				name = DD_ASU_33a_modifier
 				duration = 9125
 			}
-			add_historical_friend = ROOT
 		}
-		add_historical_friend = AFR
 	}
 	option = {
 		name = DD_ASU_38b
@@ -2601,6 +2607,12 @@ country_event = {
 			create_subject = {
 				subject_type = integrated_personal_union
 				subject = AFR
+			}
+
+		}
+		hidden_effect = {
+			AFR = {
+				DD_remove_subject_opinion = yes
 			}
 		}
 		AFR = {
@@ -2652,13 +2664,20 @@ country_event = {
 				change_religion = ROOT
 				change_primary_culture = maolitaniya_culture
 				add_liberty_desire = -100
+				DD_remove_subject_opinion = yes
+				every_owned_province = {
+					limit = {
+						culture = africa_culture
+					}
+					change_culture = maolitaniya_culture
+				}
 			}
 		}
-		AFR = {
-			define_ruler = {
-				dynasty = ROOT
-			}
-		}
+		# AFR = {
+		# 	define_ruler = {
+		# 		dynasty = ROOT
+		# 	}
+		# }
 
 	}
 
@@ -3441,7 +3460,9 @@ country_event = {
 			amount = 1
 			type = dip
 		}
-		add_ruler_personality = patron_of_arts_personality
+		DD_add_ruler_personality = {
+			personality = patron_of_arts_personality
+		}
 		DD_ASU_59a = yes
 	}
 	option = {
@@ -3461,7 +3482,9 @@ country_event = {
 			add_ruler_personality = legendary_conqueror_personality
 		}
 		else = {
-			add_ruler_personality = conqueror_personality
+			DD_add_ruler_personality = {
+				personality = conqueror_personality
+			}
 		}
 		DD_ASU_59b = yes
 
@@ -4166,6 +4189,11 @@ country_event = {
 	picture = COMET_SIGHTED_eventPicture
 
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			play_sound = AG
+		}
+	}
 	option = {
 		name = DD_ASU_79a
 		custom_tooltip = DD_ASU_79a_tt
@@ -4902,18 +4930,57 @@ country_event = {
 	}
 
 }
-#_99
+#_99 阿非利加的去留
 country_event = {
 	id = DD_ASU.99
 	title = DD_ASU_99_t
 	desc = DD_ASU_99_d
-	picture = BATTLE_eventPicture
+	picture = GOOD_WITH_MONARCH_eventPicture
 
 	is_triggered_only = yes
 	option = {
 		name = DD_ASU_99a
-
-
+		inherit = AFR
+	}
+	option = {
+		name = DD_ASU_99b
+		trigger = {
+			AFR = {
+				NOT = {
+					is_subject_of_type = DD_crusader_subject
+				}
+			}
+		}
+		create_subject = {
+			subject_type = DD_crusader_subject
+			subject = AFR
+		}
+		AFR = {
+			add_liberty_desire = -50
+		}
+	}
+	option = {
+		name = DD_ASU_99c
+		trigger = {
+			AFR = {
+				NOT = {
+					is_subject_of_type = integrated_personal_union
+				}
+			}
+		}
+		create_subject = {
+			subject_type = integrated_personal_union
+			subject = AFR
+		}
+		AFR = {
+			add_liberty_desire = -50
+		}
+	}
+	option = {
+		name = DD_ASU_99d
+		AFR = {
+			add_liberty_desire = -100
+		}
 	}
 }
 
@@ -5176,6 +5243,9 @@ country_event = {
 				duration = -1
 			}
 		}
+		224 = {
+			upgrade_building = { trade = yes }
+		}
 	}
 }
 # Reforming the Colonial Administration (Bourbon Reforms)
@@ -5271,7 +5341,6 @@ country_event = {
 	title = "flavor_spa.EVTNAME3165"
 	desc = "flavor_spa.EVTDESC3165"
 	picture = PLAGUE_eventPicture
-
 
 	fire_only_once = yes
 	trigger = {
@@ -5443,8 +5512,16 @@ country_event = {
 				}
 			}
 		}
+		220 = {
+			change_trade_goods = silk
+			add_province_modifier = {
+				name = "llotja_de_la_seda"
+				duration = -1
+			}
+		}
 		give_estate_land_share_medium = { estate = estate_nobles }
 		give_estate_land_share_medium = { estate = estate_church }
+
 	}
 	after = {
 		country_event = {

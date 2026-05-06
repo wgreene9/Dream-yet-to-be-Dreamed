@@ -761,9 +761,11 @@ country_event = {
 				}
 			}
 			remove_rival = ROOT
-			add_favors = {
-				who = ROOT
-				amount = 30
+			ROOT = {
+				add_favors = {
+					who = prev
+					amount = 30
+				}
 			}
 		}
 		remove_rival = LON
@@ -1514,6 +1516,7 @@ country_event = {
 				culture = moroccan
 				value = 100
 			}
+			custom_tooltip = " "
 		}
 		if = {
 			limit = {
@@ -1587,6 +1590,7 @@ country_event = {
 				culture = algerian
 				value = 100
 			}
+			custom_tooltip = " "
 		}
 
 		if = {
@@ -1643,6 +1647,7 @@ country_event = {
 				culture = tunisian
 				value = 100
 			}
+			custom_tooltip = " "
 		}
 		if = {
 			limit = {
@@ -2912,6 +2917,7 @@ country_event = {
 			name = DD_ADU_57a_modifier
 			duration = -1
 		}
+		DD_extend_golden_age_or_reset = yes
 	}
 }
 #_58 无明之晨

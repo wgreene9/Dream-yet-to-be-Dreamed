@@ -15,20 +15,22 @@ country_event = {
 	option = {
 		name = DD_AFR_1a
 
-		add_country_modifier = {
-			name = DD_AFR_1a_modifier
-			duration = -1
-			desc = until_what_is_done_is_done
-		}
-		add_country_modifier = {
-			name = DD_AFR_1a_modifier2
-			duration = -1
-			desc = until_we_recover
-		}
-		add_country_modifier = {
-			name = DD_AFR_1a_modifier3
-			duration = -1
-			desc = until_we_make_new_life
+		tooltip = {
+			add_country_modifier = {
+				name = DD_AFR_1a_modifier
+				duration = -1
+				desc = until_what_is_done_is_done
+			}
+			add_country_modifier = {
+				name = DD_AFR_1a_modifier2
+				duration = -1
+				desc = until_we_recover
+			}
+			add_country_modifier = {
+				name = DD_AFR_1a_modifier3
+				duration = -1
+				desc = until_we_make_new_life
+			}
 		}
 		custom_tooltip = DD_AFR_1a_tt
 	}
@@ -59,6 +61,21 @@ country_event = {
 			}
 			every_subject_country = {
 				add_liberty_desire = -50
+			}
+			add_country_modifier = {
+				name = DD_AFR_1a_modifier
+				duration = -1
+				desc = until_what_is_done_is_done
+			}
+			add_country_modifier = {
+				name = DD_AFR_1a_modifier2
+				duration = -1
+				desc = until_we_recover
+			}
+			add_country_modifier = {
+				name = DD_AFR_1a_modifier3
+				duration = -1
+				desc = until_we_make_new_life
 			}
 		}
 	}
@@ -360,11 +377,27 @@ country_event = {
 		adm_power_cost = 100
 		dip_power_cost = 100
 		mil_power_cost = 100
-		join_all_defensive_wars_of = FEZ
-		create_subject = {
-			subject_type = march
-			subject = FEZ
+		custom_tooltip = " "
+		FEZ = {
+			add_stability = 1
+			add_country_modifier = {
+				name = DD_AFR_3b_modifier
+				duration = -1
+			}
+			capital_scope = {
+				infantry = THIS
+				infantry = THIS
+				infantry = THIS
+				infantry = THIS
+				infantry = THIS
+			}
 		}
+		custom_tooltip = DD_AFR_3b_tt
+		# join_all_defensive_wars_of = FEZ
+		# create_subject = {
+		# 	subject_type = march
+		# 	subject = FEZ
+		# }
 	}
 }
 #4 特莱姆森起义
@@ -391,11 +424,26 @@ country_event = {
 		adm_power_cost = 100
 		dip_power_cost = 100
 		mil_power_cost = 100
-		join_all_defensive_wars_of = ALG
-		create_subject = {
-			subject_type = march
-			subject = ALG
+		custom_tooltip = " "
+		ALG = {
+			add_stability = 1
+			add_country_modifier = {
+				name = DD_AFR_3b_modifier
+				duration = -1
+			}
+			capital_scope = {
+				infantry = THIS
+				infantry = THIS
+				infantry = THIS
+				infantry = THIS
+				infantry = THIS
+			}
 		}
+		# join_all_defensive_wars_of = ALG
+		# create_subject = {
+		# 	subject_type = march
+		# 	subject = ALG
+		# }
 	}
 }
 #5 忤逆行军
@@ -1407,7 +1455,6 @@ country_event = {
 		name = DD_AFR_30b
 		custom_tooltip = DD_AFR_30b_tt
 		set_country_flag = allow_great_project_kaaba_flag
-
 	}
 	option = {
 		name = DD_AFR_30c
@@ -1596,6 +1643,9 @@ country_event = {
 					duration = -1
 				}
 			}
+		}
+		else = {
+			add_stability_or_adm_power = yes
 		}
 		change_ruler_stat = {
 			amount = 1
@@ -2307,18 +2357,21 @@ country_event = {
 				}
 			}
 			FROM = {
-				kill_ruler = yes
-				kill_heir = {
-					allow_new_heir = no
-				}
 				change_tag = KON
-				swap_free_idea_group = yes
-				swap_non_generic_missions = yes
-				hidden_effect = {
-					change_government = theocracy
-					add_government_reform = monastic_order_reform
-					DD_AFR_46a = yes
-				}
+			}
+		}
+		FROM = {
+			kill_ruler = yes
+			kill_heir = {
+				allow_new_heir = no
+			}
+			change_tag = KON
+			swap_free_idea_group = yes
+			swap_non_generic_missions = yes
+			hidden_effect = {
+				change_government = theocracy
+				add_government_reform = monastic_order_reform
+				DD_AFR_46a = yes
 			}
 		}
 		create_subject = {
@@ -2537,6 +2590,25 @@ country_event = {
 	major = yes
 	option = {
 		name = DD_AFR_54a
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = DD_AFR_unlock_plantation_gui
+				}
+			}
+			custom_tooltip = DD_AFR_24a_tt
+			set_country_flag = DD_AFR_unlock_plantation_gui
+			tooltip = {
+				add_province_modifier = {
+					name = DD_AFR_plantation_modifier
+					duration = -1
+				}
+			}
+		}
+		else = {
+			add_stability_or_adm_power = yes
+			custom_tooltip = " "
+		}
 		random_owned_area = {
 			limit = {
 				OR = {
@@ -2550,6 +2622,17 @@ country_event = {
 			}
 			add_base_tax = -1
 			add_devastation = 25
+			if = {
+				limit = {
+					ROOT = {
+						ai = yes
+					}
+					NOT = {
+						culture = africa_culture
+					}
+				}
+				change_culture = africa_culture
+			}
 		}
 		random_owned_area = {
 			limit = {
@@ -2564,6 +2647,17 @@ country_event = {
 			}
 			add_base_manpower = -1
 			add_devastation = 25
+			if = {
+				limit = {
+					ROOT = {
+						ai = yes
+					}
+					NOT = {
+						culture = africa_culture
+					}
+				}
+				change_culture = africa_culture
+			}
 		}
 	}
 }
@@ -2595,26 +2689,99 @@ country_event = {
 #_56 阿非利加难民（触发）
 country_event = {
 	id = DD_AFR.56
-	hidden = yes
+	title = DD_AFR_56_t
+	desc = DD_AFR_56_d
+	picture = CULTURE_eventPicture
+
 	fire_only_once = yes
-	mean_time_to_happen = {
-		days = 1
-	}
+	is_triggered_only = yes
 	trigger = {
 		owns = 341
 		religion_group = muslim
+		maghreb_region = {
+			type = all
+			OR = {
+				area = macaronesia_area
+				is_empty = yes
+				owner = {
+					NOT = {
+						religion_group = christian
+						culture_group = latin
+						culture_group = iberian
+					}
+				}
+			}
+		}
 		NOT = {
 			exists = AFR
 		}
 	}
+	major = yes
 
 	option = {
 		name = DD_AFR_56a
-		every_province = {
+		add_prestige_or_monarch_power = {
+			amount = 25
+		}
+		custom_tooltip = " "
+		maghreb_region = {
 			limit = {
 				is_core = AFR
 			}
 			remove_core = AFR
+		}
+		maghreb_region = {
+			limit = {
+				OR = {
+					culture_group = latin
+					culture_group = iberian
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						area = tunisia_area
+						area = djerba_area
+						area = kabylia_area
+						area = ouled_nail_area
+						area = north_saharan_area
+					}
+				}
+				change_culture = tunisian
+			}
+			else_if = {
+				limit = {
+					OR = {
+						area = algiers_area
+						area = barbary_coast_area
+						area = hautes_plaines_area
+					}
+				}
+				change_culture = algerian
+			}
+			else_if = {
+				limit = {
+					OR = {
+						area = fezzan_area
+						area = tripolitania_area
+						area = cyrenaica_area
+					}
+				}
+				change_culture = tripoli_maghrebi
+			}
+			else_if = {
+				limit = {
+					OR = {
+						area = tafilalt_area
+						area = sus_area
+						area = southern_morocco_area
+						area = western_morocco_area
+						area = marrekesh_area
+						area = northern_morocco_area
+					}
+				}
+				change_culture = moroccan
+			}
 		}
 		every_country = {
 			limit = {
@@ -2829,6 +2996,42 @@ country_event = {
 			type = cb_crusade_pheasants
 			target = ADU
 			months = 240
+		}
+	}
+}
+
+#_61 重回正轨
+country_event = {
+	id = DD_AFR.61
+	title = DD_AFR_61_t
+	desc = {
+		trigger = {
+			from = {
+				tag = FEZ
+			}
+		}
+		desc = DD_AFR_61_d_FEZ
+	}
+	desc = {
+		trigger = {
+			from = {
+				tag = ALG
+			}
+		}
+		desc = DD_AFR_61_d_ALG
+	}
+	desc = DD_AFR_61_d
+	picture = DIPLOMACY_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_AFR_61a
+		add_adm_power = 25
+		add_dip_power = 25
+		add_mil_power = 25
+		add_prestige_or_monarch_power = {
+			amount = 10
 		}
 	}
 }

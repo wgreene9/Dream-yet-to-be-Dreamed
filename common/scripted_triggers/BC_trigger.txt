@@ -1,13 +1,3 @@
-ERO_can_integrate_culture = {
-	NOT = { has_country_flag = GER_integrated_$culture$ }
-	NOT = { has_country_flag = GER_integrating_$culture$ }
-	any_owned_province = {
-		culture = $culture$ 
-	}
-	NOT = { primary_culture = $culture$ }
-}
-
-
 ERO_has_orthodox_religious_icon_trigger = {
 	custom_trigger_tooltip = {
 		tooltip = BYZ_has_religious_icon
@@ -20,13 +10,188 @@ ERO_has_orthodox_religious_icon_trigger = {
 			current_icon = icon_greek_constantine_the_great
 			current_icon = icon_greek_helena
 			current_icon = icon_greek_theodora
-			current_icon = icon_greek_theodosius 
+			current_icon = icon_greek_theodosius
 			current_icon = icon_greek_justinian
-			current_icon = icon_rus_olga 
-			current_icon = icon_rus_vladimir 
-			current_icon = icon_rus_boris 
+			current_icon = icon_rus_olga
+			current_icon = icon_rus_vladimir
+			current_icon = icon_rus_boris
 			current_icon = icon_rus_nevsky
-			current_icon = icon_rus_dmitry 
+			current_icon = icon_rus_dmitry
 		}
 	}
 }
+
+
+ERO_can_integrate_a_culture = {
+	OR = {
+		AND = {  # 可整合拉丁 §J拉丁§!文化组---§T拉丁§!文化\n
+			NOT = { has_country_flag = ERO_integrating_latin }
+			NOT = { has_country_flag = ERO_integrated_latin }
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+				culture_group = latin
+			}
+		}
+		AND = {  # 可整合 不列颠  凯尔特、不列颠§!文化组---§T不列颠-罗马§!文化
+			NOT = { has_country_flag = ERO_integrating_british }
+			NOT = { has_country_flag = ERO_integrated_british }
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+				OR = {
+					culture_group = british
+					culture_group = gaelic
+				}
+			}
+		}
+		AND = {  # 可整合法兰西 §J法兰西§!文化组---§T高卢-罗马§!文化\n
+			NOT = { has_country_flag = ERO_integrating_french }
+			NOT = { has_country_flag = ERO_integrated_french }
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+				culture_group = french
+			}
+		}
+		AND = {  # 可整合伊比利亚 §J伊比利亚、安达卢斯§!文化组---§T希斯帕尼亚-罗马§!文化\n
+			NOT = { has_country_flag = ERO_integrating_iberian }
+			NOT = { has_country_flag = ERO_integrated_iberian }
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+				OR = {
+					culture_group = iberian
+					culture_group = adulusian_cg
+				}
+			}
+		}
+		AND = {  # 可整合日耳曼 §J日耳曼§!文化组---§T日耳曼-罗马§!文化\n
+			NOT = { has_country_flag = ERO_integrating_germanic }
+			NOT = { has_country_flag = ERO_integrated_germanic }
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+				culture_group = germanic
+			}
+		}
+		AND = {  # 可整合南斯拉夫  §J南斯拉夫§!文化组---§T伊利里亚-罗马§!文化\n
+			NOT = { has_country_flag = ERO_integrating_south_slavic }
+			NOT = { has_country_flag = ERO_integrated_south_slavic }
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+				culture_group = south_slavic
+				NOT = { culture = bulgarian }
+			}
+		}
+		AND = {  # 可整合埃及 §J埃及§!文化---§T科普特-罗马§!文化\n
+			NOT = { has_country_flag = ERO_integrating_egyptian }
+			NOT = { has_country_flag = ERO_integrated_egyptian }
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+				culture = al_misr_arabic
+			}
+		}
+		AND = {  # 可整合马什里克  §J库尔德、马什里克、叙利亚§!文化、§J海外§!文化组---§T叙利亚-罗马§!文化
+			NOT = { has_country_flag = ERO_integrating_mashriq }
+			NOT = { has_country_flag = ERO_integrated_mashriq }
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+				OR = {
+					culture = kurdish
+					culture = al_suryah_arabic
+					culture = al_iraqiya_arabic
+					culture_group = DD_haiwai_cg
+				}
+
+			}
+		}
+
+ 		AND = {  # 可整合阿拉伯   §J贝都因、汉志、也门、阿曼、海利季、迈赫拉§!文化---§T阿拉比亚-罗马§!文化\n"
+			NOT = { has_country_flag = ERO_integrating_arab }
+			NOT = { has_country_flag = ERO_integrated_arab }
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+				OR = {
+					culture = gulf_arabic
+					culture = bedouin_arabic
+					culture = mahri_culture
+					culture = hejazi_culture
+					culture = omani_culture
+					culture = yemeni_culture
+				}
+			}
+		}
+		AND = {  # 可整合安纳托利亚   §J突厥、亚美尼亚§!文化---§T安纳托利亚-罗马§!文化\n
+			NOT = { has_country_flag = ERO_integrating_anatolia }
+			NOT = { has_country_flag = ERO_integrated_anatolia }
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+				OR = {
+					culture = turkish
+					culture = armenian
+				}
+			}
+		}
+		AND = {  # 可整合卡帕提亚 §J喀尔巴阡§!文化组---§T达契亚-罗马§!文化\n
+			NOT = { has_country_flag = ERO_integrating_carpathian }
+			NOT = { has_country_flag = ERO_integrated_carpathian }
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+				culture_group = carpathian
+			}
+		}
+		AND = {  # 可整合马格里布 §J马格里布§!文化组---§T阿非利加-罗马§!文化\n
+			NOT = { has_country_flag = ERO_integrating_maghreb }
+			NOT = { has_country_flag = ERO_integrated_maghreb }
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+				culture_group = maghrebi
+			}
+		}
+
+	}
+}
+
+ERO_integrating_a_culture = { #正在整合文化
+	OR = {
+		has_country_flag = ERO_integrating_latin
+		has_country_flag = ERO_integrating_british
+		has_country_flag = ERO_integrating_french
+		has_country_flag = ERO_integrating_iberian
+		has_country_flag = ERO_integrating_germanic
+		has_country_flag = ERO_integrating_south_slavic
+		has_country_flag = ERO_integrating_egyptian
+		has_country_flag = ERO_integrating_mashriq
+		has_country_flag = ERO_integrating_arab
+		has_country_flag = ERO_integrating_anatolia
+		has_country_flag = ERO_integrating_carpathian
+		has_country_flag = ERO_integrating_maghreb
+	}
+}
+
+ERO_integrated_all_cultures = { #已整合所有文化
+	has_country_flag = ERO_integrated_latin
+	has_country_flag = ERO_integrated_british
+	has_country_flag = ERO_integrated_french
+	has_country_flag = ERO_integrated_iberian
+	has_country_flag = ERO_integrated_germanic
+	has_country_flag = ERO_integrated_south_slavic
+	has_country_flag = ERO_integrated_egyptian
+	has_country_flag = ERO_integrated_mashriq
+	has_country_flag = ERO_integrated_arab
+	has_country_flag = ERO_integrated_anatolia
+	has_country_flag = ERO_integrated_carpathian
+	has_country_flag = ERO_integrated_maghreb
+}
+
+
+# ERO_greek:0 "希腊"         # （Graeco-Roman
+# ERO_latin:0 "拉丁"         # （Latino-Roman）
+# ERO_bulgarian:0 "默西亚-罗马"   # （Moeso-Roman）
+# ERO_british:0 "不列颠-罗马"     # （Romano-British
+# ERO_french:0 "高卢-罗马"        # （Gallo-Roman
+# ERO_iberian:0 "希斯帕尼亚-罗马" # （Hispano-Roman）
+# ERO_germanic:0 "日耳曼-罗马"    # （Germano-Roman）
+# ERO_south_slavic:0 "伊利里亚-罗马"# （Illyro-Roman）
+# ERO_egyptian:0 "科普特-罗马"    # （Copto-Roman
+# ERO_mashriq:0 "叙利亚-罗马"     # （Syro-Roman）
+# ERO_arab:0 "阿拉比亚-罗马"      # （Arabio-Roman）
+# ERO_turk:0 "安纳托利亚-罗马"    # （Anatolio-Roman）
+# ERO_carpathian:0 "达契亚-罗马"  # （Daco-Roman
+# ERO_maghrebi:0 "阿非利加-罗马"  # （Afro-Roman）

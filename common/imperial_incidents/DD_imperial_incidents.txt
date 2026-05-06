@@ -33,10 +33,6 @@ incident_pope_ask_for_elector = {
 			factor = 4
 			alliance_with = PAP
 		}
-		modifier = {
-			factor = 0
-			tag = PAP
-		}
 	}
 
 	1 = {
@@ -48,10 +44,6 @@ incident_pope_ask_for_elector = {
 				is_elector = yes
 			}
 		}
-		modifier = {
-			factor = 100
-			tag = PAP
-		}
 	}
 
 }
@@ -61,7 +53,14 @@ incident_religious_edict = {
 	default_option = 0
 
 	can_stop = {
-		always = no
+		OR = {
+			NOT = {
+				exists = PAP
+			}
+			PAP = {
+				is_subject = yes
+			}
+		}
 	}
 
 	0 = {
@@ -73,6 +72,10 @@ incident_religious_edict = {
 				is_elector = yes
 			}
 		}
+		modifier = {
+			factor = 0
+			tag = PAP
+		}
 	}
 
 	1 = {
@@ -80,6 +83,10 @@ incident_religious_edict = {
 		modifier = {
 			factor = 2
 			alliance_with = PAP
+		}
+		modifier = {
+			factor = 100
+			tag = PAP
 		}
 
 	}

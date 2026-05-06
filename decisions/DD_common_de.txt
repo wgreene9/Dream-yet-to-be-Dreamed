@@ -1,5 +1,93 @@
 country_decisions = {
 
+	DD_21_test = {
+		major = yes
+		potential = {
+			ai = no
+			always = no
+		}
+		allow = {
+			ai = no
+			treasury = 10
+			NOT = {
+				has_country_flag = DD_21P_ing
+			}
+		}
+		effect = {
+			hidden_effect = {
+				1 = {
+					set_variable = {
+						which = 21p_card_1
+						value = 0
+					}
+				}
+			}
+			set_country_flag = DD_21P_ing
+			country_event = {
+				id = DD_21P.1
+			}
+		}
+	}
+	#波兰人统一文化
+	DD_POL_unite_culture = {
+		potential = {
+			culture_group = west_slavic
+			OR = {
+				culture = mazowsze_WS
+				culture = vistulan_WS
+				culture = poznan_WS
+			}
+			NOT = {
+				has_global_flag = DD_POL_unite_culture
+			}
+		}
+		major = yes
+		allow = {
+			hidden_trigger = {
+				culture_group = west_slavic
+			}
+			owns_all_provinces = {
+				OR = {
+					culture = mazowsze_WS
+					culture = vistulan_WS
+					culture = poznan_WS
+				}
+			}
+			dip_power_cost = 100
+		}
+		provinces_to_highlight = {
+			OR = {
+				culture = mazowsze_WS
+				culture = vistulan_WS
+				culture = poznan_WS
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			dip_power_cost = 100
+			set_global_flag = DD_POL_unite_culture
+			hidden_effect = {
+				DD_culture_integrate_effect = {
+					old = "
+					OR = {
+						culture = mazowsze_WS
+						culture = vistulan_WS
+						culture = poznan_WS
+					}
+					"
+					new = polish
+				}
+				every_province = {
+					limit = {
+						culture = polish
+					}
+					change_original_culture = polish
+				}
+			}
+		}
+	}
 	#神秘突厥人的崛起
 	DD_SEL_rise = {
 		potential = {

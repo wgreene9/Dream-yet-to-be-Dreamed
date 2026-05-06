@@ -77,6 +77,7 @@ country_decisions = {
 	DD_LOM_italy_war_end = {
 		potential = {
 			has_global_flag = italian_wars_global_flag
+			ai = yes
 			OR = {
 				custom_trigger_tooltip = {
 					tooltip = DD_LOM_italy_war_end_ttt3
@@ -98,9 +99,14 @@ country_decisions = {
 				NOT = {
 					tag = ROOT
 				}
-				has_country_flag = DD_italy_war_competitor_flag
-				capital_scope = {
-					region = italy_region
+				OR = {
+					AND = {
+						has_country_flag = DD_italy_war_competitor_flag
+						capital_scope = {
+							region = italy_region
+						}
+					}
+					has_country_flag = DD_italy_war_competitor_flag
 				}
 			}
 		}
@@ -120,13 +126,29 @@ country_decisions = {
 			}
 			custom_trigger_tooltip = {
 				tooltip = DD_LOM_italy_war_end_ttt2
-				NOT = {
-					any_country = {
-						exists = yes
-						has_country_flag = DD_italy_war_competitor_flag
-						is_subject = no
-						capital_scope = {
-							region = italy_region
+				italy_region = {
+					type = all
+					OR = {
+						country_or_non_sovereign_subject_holds = ROOT
+						owner = {
+							NOT = {
+								has_country_flag = DD_italy_war_competitor_flag
+							}
+
+						}
+					}
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = DD_LOM_italy_war_end_ttt5
+				italy_region = {
+					type = all
+					OR = {
+						country_or_non_sovereign_subject_holds = ROOT
+						owner = {
+							NOT = {
+								has_country_flag = DD_italy_war_competitor_flag
+							}
 						}
 					}
 				}
@@ -182,6 +204,7 @@ country_decisions = {
 	}
 	DD_LOM_italy_war_join = {
 		potential = {
+			ai = yes
 			has_global_flag = italian_wars_global_flag
 			capital_scope = {
 				region = italy_region
@@ -217,6 +240,18 @@ country_decisions = {
 			custom_tooltip = DD_LOM_italy_war_join_tt
 			set_country_flag = DD_italy_war_competitor_flag
 			dip_power_cost = 100
+			custom_tooltip = " "
+			every_country = {
+				limit = {
+					NOT = {
+						tag = ROOT
+					}
+					is_italian_war_tag = yes
+				}
+				country_event = {
+					id = DD_LOM.112
+				}
+			}
 		}
 		ai_will_do = {
 			factor = 1
@@ -225,6 +260,7 @@ country_decisions = {
 	DD_LOM_italy_war_interfere = {
 		potential = {
 			has_global_flag = italian_wars_global_flag
+			ai = yes
 			NOT = {
 				has_country_flag = DD_italian_wars_interfere_flag
 			}
@@ -248,6 +284,7 @@ country_decisions = {
 					region = balkan_region
 				}
 			}
+			is_subject = no
 		}
 		major = yes
 		provinces_to_highlight = {
@@ -407,6 +444,7 @@ country_decisions = {
 				}
 			}
 			dip_power_cost = 100
+			is_subject = no
 		}
 		effect = {
 			custom_tooltip = DD_LOM_33a_tt
@@ -425,6 +463,125 @@ country_decisions = {
 			}
 			custom_tooltip = " "
 			dip_power_cost = 100
+			custom_tooltip = " "
+			every_country = {
+				limit = {
+					NOT = {
+						tag = ROOT
+					}
+					is_italian_war_tag = yes
+				}
+				country_event = {
+					id = DD_LOM.113
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	DD_LOM_italy_war_end_peace = {
+		potential = {
+			has_global_flag = italian_wars_global_flag
+			ai = yes
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = DD_LOM_italy_war_end_ttt3
+					has_country_flag = DD_italy_war_competitor_flag
+				}
+				custom_trigger_tooltip = {
+					tooltip = DD_LOM_italy_war_end_ttt4
+					has_country_flag = DD_italian_wars_interfere_flag
+				}
+			}
+			is_subject = no
+			NOT = {
+				has_global_flag = DD_italy_war_end_flag
+			}
+		}
+		major = yes
+		provinces_to_highlight = {
+			owner = {
+				NOT = {
+					tag = ROOT
+				}
+				has_country_flag = DD_italy_war_competitor_flag
+				capital_scope = {
+					region = italy_region
+				}
+			}
+		}
+		allow = {
+			hidden_trigger = {
+				has_global_flag = italian_wars_global_flag
+			}
+			is_subject = no
+			OR = {
+				is_emperor = yes
+				custom_trigger_tooltip = {
+					tooltip = DD_LOM_italy_war_end_ttt3
+					has_country_flag = DD_italy_war_competitor_flag
+				}
+				custom_trigger_tooltip = {
+					tooltip = DD_LOM_italy_war_end_ttt4
+					has_country_flag = DD_italian_wars_interfere_flag
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = DD_LOM_italy_war_end_peace_ttt
+				italy_region = {
+					type = all
+					OR = {
+						country_or_non_sovereign_subject_holds = ROOT
+						owner = {
+							OR = {
+								alliance_with = ROOT
+								has_opinion = {
+									who = ROOT
+									value = 100
+								}
+								marriage_with = ROOT
+								ROOT = {
+									has_won_war_against = {
+										who = PREV
+										max_years_since = 5
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+			NOT = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					value = 30
+					region = italy_region
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = gui_DD_italy_war_right_option_ttt2
+				NOT = {
+					any_country = {
+						num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+							value = 30
+							region = italy_region
+						}
+					}
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = DD_LOM_italy_war_end_ttt1
+				had_global_flag = {
+					flag = italian_wars_global_flag
+					days = 10950
+				}
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_LOM.110
+			}
 		}
 		ai_will_do = {
 			factor = 1

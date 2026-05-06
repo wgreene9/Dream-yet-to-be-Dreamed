@@ -27,7 +27,9 @@ DD_NED_influ_ally_action = {
 		custom_trigger_tooltip = {
 			tooltip = DD_NED_influ_ally_action_ttt
 			FROM = {
-				has_country_flag = DD_NED_already_choose_side
+				NOT = {
+					has_country_flag = DD_NED_already_choose_side
+				}
 			}
 		}
 		custom_trigger_tooltip = {
@@ -266,6 +268,49 @@ DD_NED_influ_ally_action = {
 	}
 }
 
+DD_FRA_inherit_appanage = {
+	category = influence
+
+	require_acceptance = no
+
+	is_visible = {
+		hidden_trigger = {
+			has_country_flag = DD_FRA_bro_path_flag
+			has_country_flag = DD_FRA_inherit_appanage_unlock
+		}
+		from = {
+			is_subject_of_type = appanage
+			capital_scope = {
+				region = france_region
+			}
+		}
+	}
+	is_allowed = {
+		hidden_trigger = {
+			has_country_flag = DD_FRA_bro_path_flag
+			has_country_flag = DD_FRA_inherit_appanage_unlock
+		}
+		FROM = {
+			NOT = {
+				liberty_desire = 50
+			}
+			capital_scope = {
+				region = france_region
+			}
+		}
+	}
+	on_accept = {
+		every_country = {
+			clr_country_flag = DD_FRA_select_appanage
+		}
+		FROM = {
+			set_country_flag = DD_FRA_select_appanage
+		}
+	}
+	ai_will_do = {
+		always = no
+	}
+}
 DD_FRA_call_appanage = {
 	category = influence
 
@@ -352,15 +397,19 @@ DD_FRA_call_appanage = {
 							has_country_flag = DD_FRA_cheaper_call_appanage
 						}
 					}
-					add_favors = {
-						who = ROOT
-						amount = -10
+					ROOT = {
+						add_favors = {
+							who = prev
+							amount = -10
+						}
 					}
 				}
 				else = {
-					add_favors = {
-						who = ROOT
-						amount = -20
+					ROOT = {
+						add_favors = {
+							who = prev
+							amount = -20
+						}
 					}
 				}
 			}
@@ -374,15 +423,19 @@ DD_FRA_call_appanage = {
 							has_country_flag = DD_FRA_cheaper_call_appanage
 						}
 					}
-					add_favors = {
-						who = ROOT
-						amount = -25
+					ROOT = {
+						add_favors = {
+							who = prev
+							amount = -25
+						}
 					}
 				}
 				else = {
-					add_favors = {
-						who = ROOT
-						amount = -50
+					ROOT = {
+						add_favors = {
+							who = prev
+							amount = -50
+						}
 					}
 				}
 			}
@@ -761,6 +814,10 @@ DD_FRA_make_vassal_to_appanage = {
 				num_of_cities = 10
 			}
 		}
+		FROM = {
+			is_at_war = no
+		}
+		is_at_war = no
 		dip_power_cost = 100
 
 	}
@@ -793,20 +850,50 @@ DD_FRA_make_appanage_to_vassal = {
 			has_country_flag = DD_FRA_allow_change_subject_flag
 		}
 
-		crown_land_share = 50
+		OR = {
+			crown_land_share = 50
+			custom_trigger_tooltip = {
+				tooltip = DD_FRA_can_annex_appanages_points_ttt
+				check_variable = {
+					can_annex_appanages_points = 1
+				}
+			}
+		}
 		FROM = {
 			NOT = {
 				liberty_desire = 50
 			}
 		}
+		FROM = {
+			is_at_war = no
+		}
+		is_at_war = no
 		dip_power_cost = 100
 
 	}
 	on_accept = {
+		change_estate_land_share = {
+			estate = estate_nobles
+			share = -1
+		}
 		dip_power_cost = 100
 		create_subject = {
 			subject_type = vassal
 			subject = FROM
+		}
+		FROM = {
+			add_liberty_desire = 25
+		}
+		if = {
+			limit = {
+				NOT = {
+					crown_land_share = 50
+				}
+			}
+			subtract_variable = {
+				which = can_annex_appanages_points
+				value = 1
+			}
 		}
 	}
 	ai_will_do = {
@@ -836,6 +923,10 @@ DD_FRA_make_appanage_to_S_appanage = {
 				liberty_desire = 50
 			}
 		}
+		FROM = {
+			is_at_war = no
+		}
+		is_at_war = no
 		dip_power_cost = 100
 	}
 	on_accept = {
@@ -882,6 +973,10 @@ DD_FRA_make_S_appanage_to_appanage = {
 				liberty_desire = 50
 			}
 		}
+		FROM = {
+			is_at_war = no
+		}
+		is_at_war = no
 		stability = 1
 	}
 	on_accept = {
@@ -906,6 +1001,58 @@ DD_FRA_make_S_appanage_to_appanage = {
 		always = no
 	}
 }
+
+DD_FRA_make_ally_to_appanage = {
+	category = influence
+
+	require_acceptance = no
+
+	is_visible = {
+		hidden_trigger = {
+			has_country_flag = DD_FRA_allow_make_ally_appange
+		}
+		from = {
+			is_subject_of_type = DD_FRA_ally_subject
+		}
+	}
+	is_allowed = {
+		hidden_trigger = {
+			has_country_flag = DD_FRA_allow_make_ally_appange
+		}
+		estate_loyalty = {
+			estate = estate_nobles
+			loyalty = 50
+		}
+		FROM = {
+			NOT = {
+				liberty_desire = 50
+			}
+		}
+		FROM = {
+			is_at_war = no
+		}
+		is_at_war = no
+		stability = 1
+	}
+	on_accept = {
+		change_estate_land_share = {
+			estate = estate_nobles
+			share = -2.5
+		}
+		create_subject = {
+			subject_type = appanage
+			subject = FROM
+		}
+		FROM = {
+			change_government = monarchy
+			add_government_reform = appanage_reform
+		}
+	}
+	ai_will_do = {
+		always = no
+	}
+}
+
 DD_FRA_invite_public_union = {
 	category = influence
 

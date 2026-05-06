@@ -9,84 +9,375 @@ ERO_Rome_Pax_mechanic = { #罗马秩序 机制
 			show_before_interactions = yes ####
 			min = 0
 			max = 100
-			default = 0
+			default = 75
 			reset_on_new_ruler = no #统治者死后不重置
-			base_monthly_growth = 0
-			development_scaled_capped_monthly_growth = -0.1
+			base_monthly_growth = 0.25
+			development_scaled_capped_monthly_growth = -0.25 #达到600时 -0.1
 			development_scale_cap = 1
+
             scaled_modifier = {
 				modifier = {
-					
+					stability_cost_modifier = -0.25
+					global_unrest = -2
+					reduced_liberty_desire = 25
+				}
+			}
+			scaled_modifier = {
+				trigger = {
+					has_reform = DD_ERO_Patriarch_Tutor_reform
+				}
+				modifier = {
+					min_autonomy = -10
+					min_autonomy_in_territories = -0.1
+				}
+			}
+			# range_modifier = { #稳定度低于-2
+			# 	trigger = {
+			# 		NOT = {
+			# 			stability = -2
+			# 		}
+			# 	}
+			# 	modifier = {
+			# 		monthly_DD_ERO_Rome_Pax_power = -0.25
+			# 	}
+			# 	start_value = 0
+			# 	end_value = 100
+			# }
+			# range_modifier = { #稳定度低于-1
+			# 	trigger = {
+			# 		NOT = {
+			# 			stability = -1
+			# 		}
+			# 	}
+			# 	modifier = {
+			# 		monthly_DD_ERO_Rome_Pax_power = -0.25
+			# 	}
+			# 	start_value = 0
+			# 	end_value = 100
+			# }
+			# range_modifier = { #稳定度低于0
+			# 	trigger = {
+			# 		NOT = {
+			# 			stability = 0
+			# 		}
+			# 	}
+			# 	modifier = {
+			# 		monthly_DD_ERO_Rome_Pax_power = -0.25
+			# 	}
+			# 	start_value = 0
+			# 	end_value = 100
+			# }
+			# range_modifier = { #稳定度至少为1
+			# 	trigger = {
+			# 		stability = 1
+			# 	}
+			# 	modifier = {
+			# 		monthly_DD_ERO_Rome_Pax_power = 0.25
+			# 	}
+			# 	start_value = 0
+			# 	end_value = 100
+			# }
+			# range_modifier = { #稳定度至少为2
+			# 	trigger = {
+			# 		stability = 2
+			# 	}
+			# 	modifier = {
+			# 		monthly_DD_ERO_Rome_Pax_power = 0.25
+			# 	}
+			# 	start_value = 0
+			# 	end_value = 100
+			# }
+			# range_modifier = { #稳定度至少为3
+			# 	trigger = {
+			# 		stability = 3
+			# 	}
+			# 	modifier = {
+			# 		monthly_DD_ERO_Rome_Pax_power = 0.25
+			# 	}
+			# 	start_value = 0
+			# 	end_value = 100
+			# }
+			range_modifier = { #正在吸纳文化
+				trigger = {
+					ERO_integrating_a_culture = yes
+				}
+				modifier = {
+					monthly_DD_ERO_Rome_Pax_power = -1.5
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = {
+					is_at_war = no
+				}
+				modifier = {
+					monthly_DD_ERO_Rome_Pax_power = 0.15
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = { # 人文
+				trigger = {
+					full_idea_group = humanist_ideas
+				}
+				modifier = {
+					monthly_DD_ERO_Rome_Pax_power = 0.3
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = { # 基建
+				trigger = {
+					full_idea_group = infrastructure_ideas
+				}
+				modifier = {
+					monthly_DD_ERO_Rome_Pax_power = 0.3
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = { #宗教
+				trigger = {
+					full_idea_group = religious_ideas
+				}
+				modifier = {
+					monthly_DD_ERO_Rome_Pax_power = 0.2
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = { #宫廷
+				trigger = {
+					full_idea_group = court_ideas
+				}
+				modifier = {
+					monthly_DD_ERO_Rome_Pax_power = 0.2
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = { #人力太少
+				trigger = {
+					NOT = {
+						manpower_percentage = 0.50
+					}
+				}
+				modifier = {
+					monthly_DD_ERO_Rome_Pax_power = -0.25
+				}
+				start_value = 0
+				end_value = 100
+			}
+			on_min_reached = { # 失败结局 直接自我解体
+				country_event = { id = DD_SAN.63 }
+				DD_event_preview = yes
+				tooltip = {
+					release_all_possible_countries = yes #肢解我国
+					release_all_subjects = yes
 				}
 			}
 		}
 	}
 	interactions = {
-		ERO_restoring_enthusiasm_interactions_1 = {
+		ERO_Rome_Pax_interactions_1 = { # 政治相关
 			gui = DD_ERO_revanchism_gov_mech
-			icon = GFX_ERO_restoring_enthusiasm_button3
-			cost_type = DD_ERO_restoring_enthusiasm_power
-			cost = 25
-			trigger = {
+			icon = GFX_ERO_Rome_Pax_button1
 
+			trigger = {
 			}
 			effect = {
-				add_adm_power = 50
-				add_estate_loyalty = {
-					estate = all
-					loyalty = 10
+				if = { # 高 能力值 下 消耗
+					limit = {
+						has_government_power = {
+							mechanic_type = ERO_Rome_Pax_mechanic
+							power_type = DD_ERO_Rome_Pax_power
+							value = 50
+						}
+					}
+					custom_tooltip = enable_ERO_Rome_Pax_interactions_high_effect
+
+					add_government_power = {
+						mechanic_type = ERO_Rome_Pax_mechanic
+						power_type = DD_ERO_Rome_Pax_power
+						value = -10
+					}
+					add_years_of_income = 2
+					add_country_modifier = {
+						name = ERO_Rome_Pax_interaction_mod1
+						duration = 3650
+					}
+
+					custom_tooltip = disable_ERO_Rome_Pax_interactions_low_effect
+					tooltip = {
+						add_adm_power = -50
+						add_government_power = {
+							mechanic_type = ERO_Rome_Pax_mechanic
+							power_type = DD_ERO_Rome_Pax_power
+							value = 10
+						}
+					}
 				}
-				add_stability_or_adm_power = yes
-				# change_government_reform_progress = 25
+				else = {  # 低 能力值 下 回复
+					custom_tooltip = disable_ERO_Rome_Pax_interactions_high_effect
+					tooltip = {
+						add_government_power = {
+							mechanic_type = ERO_Rome_Pax_mechanic
+							power_type = DD_ERO_Rome_Pax_power
+							value = -10
+						}
+						add_years_of_income = 2
+						add_country_modifier = {
+							name = ERO_Rome_Pax_interaction_mod1
+							duration = 3650
+						}
+					}
+					custom_tooltip = enable_ERO_Rome_Pax_interactions_low_effect
+					add_adm_power = -50
+					add_government_power = {
+						mechanic_type = ERO_Rome_Pax_mechanic
+						power_type = DD_ERO_Rome_Pax_power
+						value = 10
+					}
+				}
 			}
-			cooldown_years = 5
-			cooldown_token = ERO_restoring_enthusiasm_mechanic
+			cooldown_years = 10
+
 			ai_chance = {
 				factor = 20
 			}
 		}
-		ERO_restoring_enthusiasm_interactions_2 = {
-			gui = DD_ERO_revanchism_gov_mech
-			icon = GFX_ERO_restoring_enthusiasm_button3
-			cost_type = DD_ERO_restoring_enthusiasm_power
-			cost = 25
-			trigger = {
 
+		ERO_Rome_Pax_interactions_2 = { # 外交相关
+			gui = DD_ERO_revanchism_gov_mech
+			icon = GFX_ERO_Rome_Pax_button2
+
+			trigger = {
 			}
 			effect = {
-				add_adm_power = 50
-				add_estate_loyalty = {
-					estate = all
-					loyalty = 10
+				if = { # 高 能力值 下 消耗
+					limit = {
+						has_government_power = {
+							mechanic_type = ERO_Rome_Pax_mechanic
+							power_type = DD_ERO_Rome_Pax_power
+							value = 50
+						}
+					}
+					custom_tooltip = enable_ERO_Rome_Pax_interactions_high_effect
+
+					add_government_power = {
+						mechanic_type = ERO_Rome_Pax_mechanic
+						power_type = DD_ERO_Rome_Pax_power
+						value = -10
+					}
+					add_yearly_sailors = 2
+					add_country_modifier = {
+						name = ERO_Rome_Pax_interaction_mod2
+						duration = 3650
+					}
+
+					custom_tooltip = disable_ERO_Rome_Pax_interactions_low_effect
+					tooltip = {
+						add_dip_power = -50
+						add_government_power = {
+							mechanic_type = ERO_Rome_Pax_mechanic
+							power_type = DD_ERO_Rome_Pax_power
+							value = 10
+						}
+					}
 				}
-				add_stability_or_adm_power = yes
-				# change_government_reform_progress = 25
+				else = {  # 低 能力值 下 回复
+					custom_tooltip = disable_ERO_Rome_Pax_interactions_high_effect
+					tooltip = {
+						add_government_power = {
+							mechanic_type = ERO_Rome_Pax_mechanic
+							power_type = DD_ERO_Rome_Pax_power
+							value = -10
+						}
+						add_yearly_sailors = 2
+						add_country_modifier = {
+							name = ERO_Rome_Pax_interaction_mod2
+							duration = 3650
+						}
+					}
+					custom_tooltip = enable_ERO_Rome_Pax_interactions_low_effect
+					add_dip_power = -50
+					add_government_power = {
+						mechanic_type = ERO_Rome_Pax_mechanic
+						power_type = DD_ERO_Rome_Pax_power
+						value = 10
+					}
+				}
 			}
-			cooldown_years = 5
-			cooldown_token = ERO_restoring_enthusiasm_mechanic
+			cooldown_years = 10
+
 			ai_chance = {
 				factor = 20
 			}
 		}
-		ERO_restoring_enthusiasm_interactions_3 = {
+		ERO_Rome_Pax_interactions_3 = { # 军事相关
 			gui = DD_ERO_revanchism_gov_mech
-			icon = GFX_ERO_restoring_enthusiasm_button3
-			cost_type = DD_ERO_restoring_enthusiasm_power
-			cost = 25
-			trigger = {
+			icon = GFX_ERO_Rome_Pax_button3
 
+			trigger = {
 			}
 			effect = {
-				add_adm_power = 50
-				add_estate_loyalty = {
-					estate = all
-					loyalty = 10
+				if = { # 高 能力值 下 消耗
+					limit = {
+						has_government_power = {
+							mechanic_type = ERO_Rome_Pax_mechanic
+							power_type = DD_ERO_Rome_Pax_power
+							value = 50
+						}
+					}
+					custom_tooltip = enable_ERO_Rome_Pax_interactions_high_effect
+
+					add_government_power = {
+						mechanic_type = ERO_Rome_Pax_mechanic
+						power_type = DD_ERO_Rome_Pax_power
+						value = -10
+					}
+					add_yearly_manpower = 2
+					add_country_modifier = {
+						name = ERO_Rome_Pax_interaction_mod3
+						duration = 3650
+					}
+
+					custom_tooltip = disable_ERO_Rome_Pax_interactions_low_effect
+					tooltip = {
+						add_mil_power = -50
+						add_government_power = {
+							mechanic_type = ERO_Rome_Pax_mechanic
+							power_type = DD_ERO_Rome_Pax_power
+							value = 10
+						}
+					}
 				}
-				add_stability_or_adm_power = yes
-				# change_government_reform_progress = 25
+				else = {  # 低 能力值 下 回复
+					custom_tooltip = disable_ERO_Rome_Pax_interactions_high_effect
+					tooltip = {
+						add_government_power = {
+							mechanic_type = ERO_Rome_Pax_mechanic
+							power_type = DD_ERO_Rome_Pax_power
+							value = -10
+						}
+						add_yearly_manpower = 2
+						add_country_modifier = {
+							name = ERO_Rome_Pax_interaction_mod3
+							duration = 3650
+						}
+					}
+					custom_tooltip = enable_ERO_Rome_Pax_interactions_low_effect
+					add_mil_power = -50
+					add_government_power = {
+						mechanic_type = ERO_Rome_Pax_mechanic
+						power_type = DD_ERO_Rome_Pax_power
+						value = 10
+					}
+				}
 			}
-			cooldown_years = 5
-			cooldown_token = ERO_restoring_enthusiasm_mechanic
+			cooldown_years = 10
+
 			ai_chance = {
 				factor = 20
 			}
@@ -98,7 +389,7 @@ ERO_Rome_cultural_unity_mechanic = {  #罗马文化融合
 	alert_icon_gfx = GFX_alerticons_government_mechanics
 	alert_icon_index = 21
 	available = {
-		has_dlc = "Winds of Change"
+		#has_dlc = "Winds of Change"
 	}
 
 	powers = {
@@ -106,20 +397,260 @@ ERO_Rome_cultural_unity_mechanic = {  #罗马文化融合
 			gui = ERO_cultural_unity_gov_mech
 			max = 100
 			min = 0
-			base_monthly_growth = 0.83
-			scaled_modifier = {
+			base_monthly_growth = 0.5
+			range_modifier = {
 				trigger = {
-					always = yes
+					has_country_flag = ERO_integrating_anatolia_faster_flag
+					has_country_flag = ERO_integrating_anatolia
 				}
 				modifier = {
-					
+					monthly_ERO_Rome_cultural_unity = 1
 				}
 				start_value = 0
-				end_value = 100			
+				end_value = 100
 			}
+			# range_modifier = {
+			# 	trigger = {
+			# 		is_at_war = no
+			# 	}
+			# 	modifier = {
+			# 		monthly_ERO_Rome_cultural_unity = 0.1
+			# 	}
+			# 	start_value = 0
+			# 	end_value = 100
+			# }
 
+			# range_modifier = { #稳定度低于-2
+			# 	trigger = {
+			# 		NOT = {
+			# 			stability = -2
+			# 		}
+			# 	}
+			# 	modifier = {
+			# 		monthly_ERO_Rome_cultural_unity = -0.2
+			# 	}
+			# 	start_value = 0
+			# 	end_value = 100
+			# }
+			# range_modifier = { #稳定度低于-1
+			# 	trigger = {
+			# 		NOT = {
+			# 			stability = -1
+			# 		}
+			# 	}
+			# 	modifier = {
+			# 		monthly_ERO_Rome_cultural_unity = -0.2
+			# 	}
+			# 	start_value = 0
+			# 	end_value = 100
+			# }
+			# range_modifier = { #稳定度低于0
+			# 	trigger = {
+			# 		NOT = {
+			# 			stability = 0
+			# 		}
+			# 	}
+			# 	modifier = {
+			# 		monthly_ERO_Rome_cultural_unity = -0.2
+			# 	}
+			# 	start_value = 0
+			# 	end_value = 100
+			# }
+			# range_modifier = { #稳定度至少为1
+			# 	trigger = {
+			# 		stability = 1
+			# 	}
+			# 	modifier = {
+			# 		monthly_ERO_Rome_cultural_unity = 0.2
+			# 	}
+			# 	start_value = 0
+			# 	end_value = 100
+			# }
+			# range_modifier = { #稳定度至少为2
+			# 	trigger = {
+			# 		stability = 2
+			# 	}
+			# 	modifier = {
+			# 		monthly_ERO_Rome_cultural_unity = 0.2
+			# 	}
+			# 	start_value = 0
+			# 	end_value = 100
+			# }
+			# range_modifier = { #稳定度至少为3
+			# 	trigger = {
+			# 		stability = 3
+			# 	}
+			# 	modifier = {
+			# 		monthly_ERO_Rome_cultural_unity = 0.2
+			# 	}
+			# 	start_value = 0
+			# 	end_value = 100
+			# }
+
+
+			range_modifier = {
+				trigger = {
+					ERO_integrating_a_culture = no
+				}
+				modifier = {
+					monthly_ERO_Rome_cultural_unity = -3
+				}
+				start_value = 0
+				end_value = 100
+			}
+			# range_modifier = {
+			# 	trigger = {
+			# 		has_global_modifier_value = {
+			# 			which = tolerance_heretic
+			# 			value = 2
+			# 		}
+			# 	}
+			# 	modifier = {
+			# 		monthly_ERO_Rome_cultural_unity = 0.2
+			# 	}
+			# 	start_value = 0
+			# 	end_value = 100
+			# }
+			# range_modifier = {
+			# 	trigger = {
+			# 		has_global_modifier_value = {
+			# 			which = tolerance_heathen
+			# 			value = 2
+			# 		}
+			# 	}
+			# 	modifier = {
+			# 		monthly_ERO_Rome_cultural_unity = 0.2
+			# 	}
+			# 	start_value = 0
+			# 	end_value = 100
+			# }
+			range_modifier = {
+				trigger = {
+					full_idea_group = humanist_ideas
+				}
+				modifier = {
+					monthly_ERO_Rome_cultural_unity = 0.5
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = {
+					full_idea_group = religious_ideas
+				}
+				modifier = {
+					monthly_ERO_Rome_cultural_unity = 0.25
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = {
+					full_idea_group = court_ideas
+				}
+				modifier = {
+					monthly_ERO_Rome_cultural_unity = 0.25
+				}
+				start_value = 0
+				end_value = 100
+			}
 			on_max_reached = {
-				#country_event = { id = flavor_ger.10 }
+				if = {
+					limit = {
+						has_country_flag = ERO_integrating_latin
+					}
+					clr_country_flag = ERO_integrating_latin
+					set_country_flag = ERO_integrated_latin
+					country_event = { id = DD_SAN.72 }
+				}
+				if = {
+					limit = {
+						has_country_flag = ERO_integrating_british
+					}
+					clr_country_flag = ERO_integrating_british
+					set_country_flag = ERO_integrated_british
+					country_event = { id = DD_SAN.73 }
+				}
+				if = {
+					limit = {
+						has_country_flag = ERO_integrating_french
+					}
+					clr_country_flag = ERO_integrating_french
+					set_country_flag = ERO_integrated_french
+					country_event = { id = DD_SAN.74 }
+				}
+				if = {
+					limit = {
+						has_country_flag = ERO_integrating_iberian
+					}
+					clr_country_flag = ERO_integrating_iberian
+					set_country_flag = ERO_integrated_iberian
+					country_event = { id = DD_SAN.75 }
+				}
+				if = {
+					limit = {
+						has_country_flag = ERO_integrating_germanic
+					}
+					clr_country_flag = ERO_integrating_germanic
+					set_country_flag = ERO_integrated_germanic
+					country_event = { id = DD_SAN.76 }
+				}
+				if = {
+					limit = {
+						has_country_flag = ERO_integrating_south_slavic
+					}
+					clr_country_flag = ERO_integrating_south_slavic
+					set_country_flag = ERO_integrated_south_slavic
+					country_event = { id = DD_SAN.77 }
+				}
+				if = {
+					limit = {
+						has_country_flag = ERO_integrating_egyptian
+					}
+					clr_country_flag = ERO_integrating_egyptian
+					set_country_flag = ERO_integrated_egyptian
+					country_event = { id = DD_SAN.78 }
+				}
+				if = {
+					limit = {
+						has_country_flag = ERO_integrating_mashriq
+					}
+					clr_country_flag = ERO_integrating_mashriq
+					set_country_flag = ERO_integrated_mashriq
+					country_event = { id = DD_SAN.79 }
+				}
+				if = {
+					limit = {
+						has_country_flag = ERO_integrating_arab
+					}
+					clr_country_flag = ERO_integrating_arab
+					set_country_flag = ERO_integrated_arab
+					country_event = { id = DD_SAN.80 }
+				}
+				if = {
+					limit = {
+						has_country_flag = ERO_integrating_anatolia
+					}
+					clr_country_flag = ERO_integrating_anatolia
+					set_country_flag = ERO_integrated_anatolia
+					country_event = { id = DD_SAN.81 }
+				}
+				if = {
+					limit = {
+						has_country_flag = ERO_integrating_carpathian
+					}
+					clr_country_flag = ERO_integrating_carpathian
+					set_country_flag = ERO_integrated_carpathian
+					country_event = { id = DD_SAN.82 }
+				}
+				if = {
+					limit = {
+						has_country_flag = ERO_integrating_maghreb
+					}
+					clr_country_flag = ERO_integrating_maghreb
+					set_country_flag = ERO_integrated_maghreb
+					country_event = { id = DD_SAN.83 }
+				}
 			}
 		}
 	}

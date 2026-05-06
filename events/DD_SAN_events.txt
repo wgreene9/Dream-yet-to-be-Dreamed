@@ -143,20 +143,19 @@ country_event = { # 正仪的加冕礼
                 duration = -1
             }
         }
-        ai_chance = {
-            factor = 5
-        }
-
+        custom_tooltip = " "
+		# 抉择路线
+		country_event = {
+			id = DD_SAN.56
+			days = 10
+		}
     }
     after = {
 		country_event = {
 			id = DD_LSK.101
 			days = 1
 		}
-		country_event = {
-			id = DD_SAN.3
-			days = 10
-		}
+
 		country_event = {
 			id = DD_SAN_Personal_event.17
 			days = 30
@@ -493,44 +492,86 @@ country_event = { #永夜终明
         hidden_effect = {
             remove_country_modifier = SAN_on_start_modifier_half
         }
-        #统一文化组
-        DD_change_primary_culture = {
-            culture = greek
-        }
         set_country_flag = United_greek_effect
         custom_tooltip = DD_SAN_nation_tt
         hidden_effect = {
-            every_province = {
+            if = {
                 limit = {
-                    OR = {
-                        culture = BYZ_thrace
-                        culture = BYZ_macadon
-                        culture = BYZ_sesali
-                        culture = BYZ_yibilusi
-                        culture = BYZ_yagaiya
-                        culture = BYZ_agean
-						culture = BYZ_krete
-                    }
+					has_government_mechanic = ERO_revanchism_power_mechanic # 希腊化路线的奖励
                 }
-                change_culture = greek
-                change_original_culture = greek
+                #统一文化组
+                DD_change_primary_culture = {
+                    culture = greek
+                }
+                every_province = {
+                    limit = {
+                        OR = {
+                            culture = BYZ_thrace
+                            culture = BYZ_macadon
+                            culture = BYZ_sesali
+                            culture = BYZ_yibilusi
+                            culture = BYZ_yagaiya
+                            culture = BYZ_agean
+                            culture = BYZ_krete
+                        }
+                    }
+                    change_culture = greek
+                    change_original_culture = greek
+                }
+                every_country = {
+                    limit = {
+                        OR = {
+                            culture = BYZ_thrace
+                            culture = BYZ_macadon
+                            culture = BYZ_sesali
+                            culture = BYZ_yibilusi
+                            culture = BYZ_yagaiya
+                            culture = BYZ_agean
+                            culture = BYZ_krete
+                        }
+                    }
+                    change_primary_culture = greek
+                    set_ruler_culture = greek
+                    set_heir_culture = greek
+                    set_consort_culture = greek
+                }
             }
-            every_country = {
-                limit = {
-                    OR = {
-                        culture = BYZ_thrace
-                        culture = BYZ_macadon
-                        culture = BYZ_sesali
-                        culture = BYZ_yibilusi
-                        culture = BYZ_yagaiya
-                        culture = BYZ_agean
-						culture = BYZ_krete
+            else_if = {
+				limit = {
+					has_government_mechanic = ERO_Rome_Pax_mechanic # 多元路线的奖励
+				}
+                every_province = {
+                    limit = {
+                        OR = {
+                            culture = BYZ_thrace
+                            culture = BYZ_macadon
+                            culture = BYZ_sesali
+                            culture = BYZ_yibilusi
+                            culture = BYZ_yagaiya
+                            culture = BYZ_agean
+                            culture = BYZ_krete
+                        }
                     }
+                    change_culture = ERO_greek
+                    change_original_culture = ERO_greek
                 }
-                change_primary_culture = greek
-                set_ruler_culture = greek
-                set_heir_culture = greek
-                set_consort_culture = greek
+                every_country = {
+                    limit = {
+                        OR = {
+                            culture = BYZ_thrace
+                            culture = BYZ_macadon
+                            culture = BYZ_sesali
+                            culture = BYZ_yibilusi
+                            culture = BYZ_yagaiya
+                            culture = BYZ_agean
+                            culture = BYZ_krete
+                        }
+                    }
+                    change_primary_culture = ERO_greek
+                    set_ruler_culture = ERO_greek
+                    set_heir_culture = ERO_greek
+                    set_consort_culture = ERO_greek
+                }
             }
         }
 
@@ -1513,13 +1554,31 @@ country_event = { #  格鲁吉亚 融合
 
     option = {
         name = DD_SAN.29.a
-		hidden_effect = {
-			ERO_integrate_culture = {
-				selected_culture = georgian
-				changed_culture = georgian_new
-			}
-		}
-		custom_tooltip = ERO_georgian_integrate_tooltip
+
+        if = {
+            limit = {
+                has_government_mechanic = ERO_revanchism_power_mechanic # 希腊化路线的奖励
+            }
+            hidden_effect = {
+                ERO_integrate_culture = {
+                    selected_culture = georgian
+                    changed_culture = georgian_new
+                }
+            }
+            custom_tooltip = ERO_georgian_integrate_tooltip
+        }
+        else_if = {
+            limit = {
+                has_government_mechanic = ERO_Rome_Pax_mechanic # 多元路线的奖励
+            }
+            hidden_effect = {
+                ERO_integrate_culture = {
+                    selected_culture = georgian
+                    changed_culture = ERO_kartvelian
+                }
+            }
+            custom_tooltip = ERO_georgian_mul_integrate_tooltip
+        }
 		add_yearly_manpower = 2
         ai_chance = {
             factor = 5
@@ -1578,29 +1637,61 @@ country_event = {   #MEE_Byzantine_Events.2
 		ai_chance = {
 			factor = 1
 		}
+        if = {
+            limit = {
+                has_government_mechanic = ERO_revanchism_power_mechanic # 希腊化路线的奖励
+            }
+            123 = {
+                change_culture = griko
+                add_base_tax = 1
+                add_base_production = 1
+            }
+            122 = {
+                change_culture = griko
+                add_base_tax = 1
+                add_base_production = 1
+            }
 
-		123 = {
-			change_culture = griko
-			add_base_tax = 1
-			add_base_production = 1
-		}
-		122 = {
-			change_culture = griko
-			add_base_tax = 1
-			add_base_production = 1
-		}
+            event_target:Byz_griko_target_1 = {
+                change_culture = griko
+            }
 
-		event_target:Byz_griko_target_1 = {
-			change_culture = griko
-		}
+            event_target:Byz_griko_target_2 = {
+                change_culture = griko
+            }
 
-		event_target:Byz_griko_target_2 = {
-			change_culture = griko
-		}
+            event_target:Byz_griko_target_3 = {
+                change_culture = griko
+            }
+        }
+        else_if = {
+            limit = {
+                has_government_mechanic = ERO_Rome_Pax_mechanic # 多元路线的奖励
+            }
+            123 = {
+                change_culture = ERO_greek
+                add_base_tax = 1
+                add_base_production = 1
+            }
+            122 = {
+                change_culture = ERO_greek
+                add_base_tax = 1
+                add_base_production = 1
+            }
 
-		event_target:Byz_griko_target_3 = {
-			change_culture = griko
-		}
+            event_target:Byz_griko_target_1 = {
+                change_culture = ERO_greek
+            }
+
+            event_target:Byz_griko_target_2 = {
+                change_culture = ERO_greek
+            }
+
+            event_target:Byz_griko_target_3 = {
+                change_culture = ERO_greek
+            }
+        }
+
 		custom_tooltip = " "
 		add_years_of_trade_income = {
 			years = 1
@@ -1718,14 +1809,31 @@ province_event = { # MEE_Byzantine_Events.  #文化转变2 意大利希腊
             area = apulia_area
             area = corsica_sardinia_area
         }
-        NOT = {
-            culture_group = byzantine
+        OR = {
+            AND = {
+                owner = {
+                    has_government_mechanic = ERO_revanchism_power_mechanic # 希腊化路线的奖励
+                }
+                NOT = {
+                    culture_group = byzantine
+                }
+            }
+            AND = {
+                owner = {
+                    has_government_mechanic = ERO_Rome_Pax_mechanic # 多元路线的奖励
+                }
+                NOT = {
+                    culture_group = ERO_rome_group
+                }
+            }
         }
+
 		has_owner_religion = yes
 		NOT = {
 			nationalism = 1
 		}
 	}
+	is_triggered_only = yes
 
 	goto = ROOT
 
@@ -1735,17 +1843,1850 @@ province_event = { # MEE_Byzantine_Events.  #文化转变2 意大利希腊
 
 	option = {
 		name = DD_SAN.32.a
-        hidden_effect = {
-            ero_flame_counter_effect = yes # 淬炼度+1 效果
+
+        if = {
+            limit = {
+                owner = {
+					has_government_mechanic = ERO_revanchism_power_mechanic # 希腊化路线的奖励
+				}
+            }
+            hidden_effect = {
+                ero_flame_counter_effect = yes # 淬炼度+1 效果
+            }
+            change_culture = griko
         }
-        change_culture = griko
+        else_if = {
+            limit = {
+                owner = {
+					has_government_mechanic = ERO_Rome_Pax_mechanic # 多元路线的奖励
+				}
+            }
+            change_culture = ERO_greek
+        }
 	}
 }
 
-#————————————————————————仲裁庭 政府改革 相关升级事件(开始)————————————————————————
+#————————————————————————希腊化 地方方言 相关事件(开始)————————————————————————
+country_event = { # 希腊化方言的开端
+    id = DD_SAN.39
+    title = DD_SAN.39.t
+    desc = DD_SAN.39.d
+    picture = LSK_Constantinople_eventPicture
+    trigger = {
+		mission_completed = SAN_dawn_is_breaking
+        has_government_mechanic = ERO_revanchism_power_mechanic
+        culture_group = byzantine
+        development_in_provinces = {
+            value = 500
+            culture_group = byzantine
+        }
+    }
+    fire_only_once = yes
+    option = { # 开启 地方文化 相关事件
+        name = DD_SAN.39.a
+
+        set_country_flag = start_ERO_Hellenistic_flag
+
+        custom_tooltip = DD_SAN_39_event_effect_tip
+        ai_chance = {
+            factor = 5
+        }
+    }
+	after = {
+		every_owned_province = {
+			limit = {
+				culture_group = byzantine
+			}
+			BC_greek_province_culture_converted_effect = yes
+		}
+	}
+}
+country_event = { # 伊比利亚方言
+    id = DD_SAN.40
+    title = DD_SAN.40.t
+    desc = DD_SAN.40.d
+    picture = FARMING_eventPicture
+    trigger = {
+        has_government_mechanic = ERO_revanchism_power_mechanic
+        has_country_flag = start_ERO_Hellenistic_flag   # 已开启 希腊化时代
+        culture_group = byzantine
+		any_province = { # 任意 相关地区省份 文化 是 希腊组
+            country_or_non_sovereign_subject_holds = ROOT
+            culture_group = ROOT
+            region = iberia_region
+		}
+    }
+    fire_only_once = yes
+	is_triggered_only = yes
+	after = {
+		set_country_flag = DD_SAN_greek_iberia
+	}
+    option = { #推行通用语
+        name = DD_SAN.40.a
+        add_prestige_or_monarch_power = { amount = 5 }
+        add_dip_power = -33
+        custom_tooltip = DD_SAN_hellenistic_gen_tip
+
+        add_country_modifier = {
+            name = BYZ_iberia_gen_modifier
+            duration = -1
+            hidden = yes
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+    }
+    option = { # 准许发展方言
+        name = DD_SAN.40.b
+        custom_tooltip = DD_SAN_hellenistic_mul_tip
+
+        add_country_modifier = {
+            name = BYZ_iberia_mul_modifier
+            duration = -1
+            hidden = yes
+        }
+        custom_tooltip = DD_SAN_hellenistic_mul_cov_tip_1
+        hidden_effect = {
+            every_province = {
+                limit = {
+                    country_or_non_sovereign_subject_holds = ROOT
+                    culture_group = ROOT
+                    region = iberia_region
+                }
+                change_culture = BYZ_iberia
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+}
+
+country_event = { #法兰西方言
+    id = DD_SAN.41
+    title = DD_SAN.41.t
+    desc = DD_SAN.41.d
+    picture = FARMING_eventPicture
+    trigger = {
+        has_government_mechanic = ERO_revanchism_power_mechanic
+        has_country_flag = start_ERO_Hellenistic_flag   # 已开启 希腊化时代
+        culture_group = byzantine
+        any_province = { # 任意 相关地区省份 文化 是 希腊组
+            country_or_non_sovereign_subject_holds = ROOT
+            culture_group = ROOT
+            region = france_region
+		}
+    }
+    fire_only_once = yes
+	is_triggered_only = yes
+	after = {
+		set_country_flag = DD_SAN_greek_france
+	}
+    option = { #推行通用语
+        name = DD_SAN.41.a
+        add_prestige_or_monarch_power = { amount = 5 }
+        add_dip_power = -33
+        custom_tooltip = DD_SAN_hellenistic_gen_tip
+
+        add_country_modifier = {
+            name = BYZ_keltike_gen_modifier
+            duration = -1
+            hidden = yes
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+    }
+    option = { # 准许发展方言
+        name = DD_SAN.41.b
+        custom_tooltip = DD_SAN_hellenistic_mul_tip
+
+        add_country_modifier = {
+            name = BYZ_keltike_mul_modifier
+            duration = -1
+            hidden = yes
+        }
+        custom_tooltip = DD_SAN_hellenistic_mul_cov_tip_2
+        hidden_effect = {
+            every_province = {
+                limit = {
+                    country_or_non_sovereign_subject_holds = ROOT
+                    culture_group = ROOT
+                    region = france_region
+                }
+                change_culture = BYZ_keltike
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+}
+
+country_event = { #北意大利
+    id = DD_SAN.42
+    title = DD_SAN.42.t
+    desc = DD_SAN.42.d
+    picture = FARMING_eventPicture
+    trigger = {
+        has_government_mechanic = ERO_revanchism_power_mechanic
+        has_country_flag = start_ERO_Hellenistic_flag   # 已开启 希腊化时代
+        culture_group = byzantine
+        any_province = { # 任意 相关地区省份 文化 是 希腊组
+            country_or_non_sovereign_subject_holds = ROOT
+            culture_group = ROOT
+            OR = {
+                area = venetia_area
+                area = lombardy_area
+                area = piedmont_area
+                area = tuscany_area
+                area = liguria_area
+                area = emilia_romagna_area
+                area = central_italy_area
+                area = lazio_area
+                area = po_valley_area
+            }
+		}
+    }
+    fire_only_once = yes
+	is_triggered_only = yes
+	after = {
+		set_country_flag = DD_SAN_greek_italy
+	}
+    option = { #推行通用语
+        name = DD_SAN.42.a
+        add_prestige_or_monarch_power = { amount = 5 }
+        add_dip_power = -33
+        custom_tooltip = DD_SAN_hellenistic_gen_tip
+
+        add_country_modifier = {
+            name = BYZ_eridania_gen_modifier
+            duration = -1
+            hidden = yes
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+    }
+    option = { # 准许发展方言
+        name = DD_SAN.42.b
+        custom_tooltip = DD_SAN_hellenistic_mul_tip
+
+        add_country_modifier = {
+            name = BYZ_eridania_mul_modifier
+            duration = -1
+            hidden = yes
+        }
+        custom_tooltip = DD_SAN_hellenistic_mul_cov_tip_3
+        hidden_effect = {
+            every_province = {
+                limit = {
+                    country_or_non_sovereign_subject_holds = ROOT
+                    culture_group = ROOT
+                    OR = {
+                        area = venetia_area
+                        area = lombardy_area
+                        area = piedmont_area
+                        area = tuscany_area
+                        area = liguria_area
+                        area = emilia_romagna_area
+                        area = central_italy_area
+                        area = lazio_area
+                        area = po_valley_area
+                    }
+                }
+                change_culture = BYZ_eridania
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+}
+
+country_event = { #不列颠
+    id = DD_SAN.43
+    title = DD_SAN.43.t
+    desc = DD_SAN.43.d
+    picture = FARMING_eventPicture
+    trigger = {
+        has_government_mechanic = ERO_revanchism_power_mechanic
+        has_country_flag = start_ERO_Hellenistic_flag   # 已开启 希腊化时代
+        culture_group = byzantine
+        any_province = { # 任意 相关地区省份 文化 是 希腊组
+            country_or_non_sovereign_subject_holds = ROOT
+            culture_group = ROOT
+            region = british_isles_region
+		}
+    }
+    fire_only_once = yes
+	is_triggered_only = yes
+	after = {
+		set_country_flag = DD_SAN_greek_british
+	}
+    option = { #推行通用语
+        name = DD_SAN.43.a
+        add_prestige_or_monarch_power = { amount = 5 }
+        add_dip_power = -33
+        custom_tooltip = DD_SAN_hellenistic_gen_tip
+
+        add_country_modifier = {
+            name = BYZ_Prettanike_gen_modifier
+            duration = -1
+            hidden = yes
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+    }
+    option = { # 准许发展方言
+        name = DD_SAN.43.b
+        custom_tooltip = DD_SAN_hellenistic_mul_tip
+
+        add_country_modifier = {
+            name = BYZ_Prettanike_mul_modifier
+            duration = -1
+            hidden = yes
+        }
+        custom_tooltip = DD_SAN_hellenistic_mul_cov_tip_4
+        hidden_effect = {
+            every_province = {
+                limit = {
+                    country_or_non_sovereign_subject_holds = ROOT
+                    culture_group = ROOT
+                    region = british_isles_region
+                }
+                change_culture = BYZ_prettanike
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+}
+
+country_event = { #​西斯拉夫地区 波兰地区/鲁塞尼亚
+    id = DD_SAN.44
+    title = DD_SAN.44.t
+    desc = DD_SAN.44.d
+    picture = FARMING_eventPicture
+    trigger = {
+        has_government_mechanic = ERO_revanchism_power_mechanic
+        has_country_flag = start_ERO_Hellenistic_flag   # 已开启 希腊化时代
+        culture_group = byzantine
+        any_province = { # 任意 相关地区省份 文化 是 希腊组
+            country_or_non_sovereign_subject_holds = ROOT
+            culture_group = ROOT
+            OR = {
+                region = poland_region
+                region = ruthenia_region
+                region = baltic_region
+            }
+		}
+    }
+    fire_only_once = yes
+	is_triggered_only = yes
+	after = {
+		set_country_flag = DD_SAN_greek_slavic
+	}
+    option = { #推行通用语
+        name = DD_SAN.44.a
+        add_prestige_or_monarch_power = { amount = 5 }
+        add_dip_power = -33
+        custom_tooltip = DD_SAN_hellenistic_gen_tip
+
+        add_country_modifier = {
+            name = BYZ_vistulinia_gen_modifier
+            duration = -1
+            hidden = yes
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+    }
+    option = { # 准许发展方言
+        name = DD_SAN.44.b
+        custom_tooltip = DD_SAN_hellenistic_mul_tip
+
+        add_country_modifier = {
+            name = BYZ_vistulinia_mul_modifier
+            duration = -1
+            hidden = yes
+        }
+        custom_tooltip = DD_SAN_hellenistic_mul_cov_tip_5
+        hidden_effect = {
+            every_province = {
+                limit = {
+                    country_or_non_sovereign_subject_holds = ROOT
+                    culture_group = ROOT
+                    OR = {
+                        region = poland_region
+                        region = ruthenia_region
+                        region = baltic_region
+                    }
+                }
+                change_culture = BYZ_vistulinia
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+}
+
+country_event = { #​南德意志地区
+    id = DD_SAN.45
+    title = DD_SAN.45.t
+    desc = DD_SAN.45.d
+    picture = FARMING_eventPicture
+    trigger = {
+        has_government_mechanic = ERO_revanchism_power_mechanic
+        has_country_flag = start_ERO_Hellenistic_flag   # 已开启 希腊化时代
+        culture_group = byzantine
+        any_province = { # 任意 相关地区省份 文化 是 希腊组
+            country_or_non_sovereign_subject_holds = ROOT
+            culture_group = ROOT
+            region = south_german_region
+		}
+    }
+    fire_only_once = yes
+	is_triggered_only = yes
+	after = {
+		set_country_flag = DD_SAN_greek_german
+	}
+    option = { #推行通用语
+        name = DD_SAN.45.a
+        add_prestige_or_monarch_power = { amount = 5 }
+        add_dip_power = -33
+        custom_tooltip = DD_SAN_hellenistic_gen_tip
+
+        add_country_modifier = {
+            name = BYZ_herkynia_gen_modifier
+            duration = -1
+            hidden = yes
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+    }
+    option = { # 准许发展方言
+        name = DD_SAN.45.b
+        custom_tooltip = DD_SAN_hellenistic_mul_tip
+
+        add_country_modifier = {
+            name = BYZ_herkynia_mul_modifier
+            duration = -1
+            hidden = yes
+        }
+        custom_tooltip = DD_SAN_hellenistic_mul_cov_tip_6
+        hidden_effect = {
+            every_province = {
+                limit = {
+                    country_or_non_sovereign_subject_holds = ROOT
+                    culture_group = ROOT
+                    region = south_german_region
+                }
+                change_culture = BYZ_herkynia
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+}
+
+country_event = { # 北德意志/低地
+    id = DD_SAN.46
+    title = DD_SAN.46.t
+    desc = DD_SAN.46.d
+    picture = FARMING_eventPicture
+    trigger = {
+        has_government_mechanic = ERO_revanchism_power_mechanic
+        has_country_flag = start_ERO_Hellenistic_flag   # 已开启 希腊化时代
+        culture_group = byzantine
+        any_province = { # 任意 相关地区省份 文化 是 希腊组
+            country_or_non_sovereign_subject_holds = ROOT
+            culture_group = ROOT
+            OR = {
+                region = north_german_region
+                region = low_countries_region
+            }
+		}
+    }
+    fire_only_once = yes
+	is_triggered_only = yes
+	after = {
+		set_country_flag = DD_SAN_greek_german_north
+	}
+    option = { #推行通用语
+        name = DD_SAN.46.a
+        add_prestige_or_monarch_power = { amount = 5 }
+        add_dip_power = -33
+        custom_tooltip = DD_SAN_hellenistic_gen_tip
+
+        add_country_modifier = {
+            name = BYZ_cimbria_gen_modifier
+            duration = -1
+            hidden = yes
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+    }
+    option = { # 准许发展方言
+        name = DD_SAN.46.b
+        custom_tooltip = DD_SAN_hellenistic_mul_tip
+
+        add_country_modifier = {
+            name = BYZ_cimbria_mul_modifier
+            duration = -1
+            hidden = yes
+        }
+        custom_tooltip = DD_SAN_hellenistic_mul_cov_tip_7
+        hidden_effect = {
+            every_province = {
+                limit = {
+                    country_or_non_sovereign_subject_holds = ROOT
+                    culture_group = ROOT
+                    OR = {
+                        region = north_german_region
+                        region = low_countries_region
+                    }
+                }
+                change_culture = BYZ_cimbria
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+}
+
+country_event = { # 喀尔巴阡
+    id = DD_SAN.47
+    title = DD_SAN.47.t
+    desc = DD_SAN.47.d
+    picture = FARMING_eventPicture
+    trigger = {
+        has_government_mechanic = ERO_revanchism_power_mechanic
+        has_country_flag = start_ERO_Hellenistic_flag   # 已开启 希腊化时代
+        culture_group = byzantine
+        any_province = { # 任意 相关地区省份 文化 是 希腊组
+            country_or_non_sovereign_subject_holds = ROOT
+            culture_group = ROOT
+            region = carpathia_region
+		}
+    }
+    fire_only_once = yes
+	is_triggered_only = yes
+	after = {
+		set_country_flag = DD_SAN_greek_carpathia
+	}
+    option = { #推行通用语
+        name = DD_SAN.47.a
+        add_prestige_or_monarch_power = { amount = 5 }
+        add_dip_power = -33
+        custom_tooltip = DD_SAN_hellenistic_gen_tip
+
+        add_country_modifier = {
+            name = BYZ_karpathia_gen_modifier
+            duration = -1
+            hidden = yes
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+    }
+    option = { # 准许发展方言
+        name = DD_SAN.47.b
+        custom_tooltip = DD_SAN_hellenistic_mul_tip
+
+        add_country_modifier = {
+            name = BYZ_karpathia_mul_modifier
+            duration = -1
+            hidden = yes
+        }
+        custom_tooltip = DD_SAN_hellenistic_mul_cov_tip_8
+        hidden_effect = {
+            every_province = {
+                limit = {
+                    country_or_non_sovereign_subject_holds = ROOT
+                    culture_group = ROOT
+                    region = carpathia_region
+                }
+                change_culture = BYZ_karpathia
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+}
+
+country_event = { #​马什利克
+    id = DD_SAN.48
+    title = DD_SAN.48.t
+    desc = DD_SAN.48.d
+    picture = FARMING_eventPicture
+    trigger = {
+        has_government_mechanic = ERO_revanchism_power_mechanic
+        has_country_flag = start_ERO_Hellenistic_flag   # 已开启 希腊化时代
+        culture_group = byzantine
+        any_province = { # 任意 相关地区省份 文化 是 希腊组
+            country_or_non_sovereign_subject_holds = ROOT
+            culture_group = ROOT
+            region = mashriq_region
+		}
+    }
+    fire_only_once = yes
+	is_triggered_only = yes
+	after = {
+		set_country_flag = DD_SAN_greek_mashriq
+	}
+    option = { #推行通用语
+        name = DD_SAN.48.a
+        add_prestige_or_monarch_power = { amount = 5 }
+        add_dip_power = -33
+        custom_tooltip = DD_SAN_hellenistic_gen_tip
+
+        add_country_modifier = {
+            name = BYZ_assyria_gen_modifier
+            duration = -1
+            hidden = yes
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+    }
+    option = { # 准许发展方言
+        name = DD_SAN.48.b
+        custom_tooltip = DD_SAN_hellenistic_mul_tip
+
+        add_country_modifier = {
+            name = BYZ_assyria_mul_modifier
+            duration = -1
+            hidden = yes
+        }
+        custom_tooltip = DD_SAN_hellenistic_mul_cov_tip_9
+        hidden_effect = {
+            every_province = {
+                limit = {
+                    country_or_non_sovereign_subject_holds = ROOT
+                    culture_group = ROOT
+                    region = mashriq_region
+                }
+                change_culture = BYZ_assyria
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+}
+
+country_event = { #​高加索地区
+    id = DD_SAN.49
+    title = DD_SAN.49.t
+    desc = DD_SAN.49.d
+    picture = FARMING_eventPicture
+    trigger = {
+        has_government_mechanic = ERO_revanchism_power_mechanic
+        has_country_flag = start_ERO_Hellenistic_flag   # 已开启 希腊化时代
+        culture_group = byzantine
+        any_province = { # 相关地区的文化 是 希腊组
+            country_or_non_sovereign_subject_holds = ROOT
+            culture_group = ROOT
+            region = caucasia_region
+		}
+    }
+    fire_only_once = yes
+	is_triggered_only = yes
+	after = {
+		set_country_flag = DD_SAN_greek_caucasia
+	}
+    option = { #推行通用语
+        name = DD_SAN.49.a
+        add_prestige_or_monarch_power = { amount = 5 }
+        add_dip_power = -33
+        custom_tooltip = DD_SAN_hellenistic_gen_tip
+
+        add_country_modifier = {
+            name = BYZ_colchis_gen_modifier
+            duration = -1
+            hidden = yes
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+    }
+    option = { # 准许发展方言
+        name = DD_SAN.49.b
+        custom_tooltip = DD_SAN_hellenistic_mul_tip
+
+        add_country_modifier = {
+            name = BYZ_colchis_mul_modifier
+            duration = -1
+            hidden = yes
+        }
+        custom_tooltip = DD_SAN_hellenistic_mul_cov_tip_10
+        hidden_effect = {
+            every_province = {
+                limit = {
+                    country_or_non_sovereign_subject_holds = ROOT
+                    culture_group = ROOT
+                    region = caucasia_region
+                }
+                change_culture = BYZ_colchis
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+}
+
+country_event = { #​埃及地区
+    id = DD_SAN.50
+    title = DD_SAN.50.t
+    desc = DD_SAN.50.d
+    picture = FARMING_eventPicture
+    trigger = {
+        has_government_mechanic = ERO_revanchism_power_mechanic
+        has_country_flag = start_ERO_Hellenistic_flag   # 已开启 希腊化时代
+        culture_group = byzantine
+        any_province = { # 相关地区的文化 是 希腊组
+            country_or_non_sovereign_subject_holds = ROOT
+            culture_group = ROOT
+            region = egypt_region
+		}
+    }
+    fire_only_once = yes
+	is_triggered_only = yes
+	after = {
+		set_country_flag = DD_SAN_greek_egypt
+	}
+    option = { #推行通用语
+        name = DD_SAN.50.a
+        add_prestige_or_monarch_power = { amount = 5 }
+        add_dip_power = -33
+        custom_tooltip = DD_SAN_hellenistic_gen_tip
+
+        add_country_modifier = {
+            name = BYZ_aigyptos_gen_modifier
+            duration = -1
+            hidden = yes
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+    }
+    option = { # 准许发展方言
+        name = DD_SAN.50.b
+        custom_tooltip = DD_SAN_hellenistic_mul_tip
+
+        add_country_modifier = {
+            name = BYZ_aigyptos_mul_modifier
+            duration = -1
+            hidden = yes
+        }
+        custom_tooltip = DD_SAN_hellenistic_mul_cov_tip_11
+        hidden_effect = {
+            every_province = {
+                limit = {
+                    country_or_non_sovereign_subject_holds = ROOT
+                    culture_group = ROOT
+                    region = egypt_region
+                }
+                change_culture = BYZ_aigyptos
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+}
+
+country_event = { #​马格里布地区
+    id = DD_SAN.51
+    title = DD_SAN.51.t
+    desc = DD_SAN.51.d
+    picture = FARMING_eventPicture
+    trigger = {
+        has_government_mechanic = ERO_revanchism_power_mechanic
+        has_country_flag = start_ERO_Hellenistic_flag   # 已开启 希腊化时代
+        culture_group = byzantine
+        any_province = { # 相关地区的文化 是 希腊组
+            country_or_non_sovereign_subject_holds = ROOT
+            culture_group = ROOT
+            region = maghreb_region
+		}
+    }
+    fire_only_once = yes
+	is_triggered_only = yes
+	after = {
+		set_country_flag = DD_SAN_greek_maghreb
+	}
+    option = { #推行通用语
+        name = DD_SAN.51.a
+        add_prestige_or_monarch_power = { amount = 5 }
+        add_dip_power = -33
+        custom_tooltip = DD_SAN_hellenistic_gen_tip
+
+        add_country_modifier = {
+            name = BYZ_libya_gen_modifier
+            duration = -1
+            hidden = yes
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+    }
+    option = { # 准许发展方言
+        name = DD_SAN.51.b
+        custom_tooltip = DD_SAN_hellenistic_mul_tip
+
+        add_country_modifier = {
+            name = BYZ_libya_mul_modifier
+            duration = -1
+            hidden = yes
+        }
+        custom_tooltip = DD_SAN_hellenistic_mul_cov_tip_12
+        hidden_effect = {
+            every_province = {
+                limit = {
+                    country_or_non_sovereign_subject_holds = ROOT
+                    culture_group = ROOT
+                    region = maghreb_region
+                }
+                change_culture = BYZ_libya
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+}
+
+country_event = { #阿拉伯地区
+    id = DD_SAN.52
+    title = DD_SAN.52.t
+    desc = DD_SAN.52.d
+    picture = FARMING_eventPicture
+    trigger = {
+        has_government_mechanic = ERO_revanchism_power_mechanic
+        has_country_flag = start_ERO_Hellenistic_flag   # 已开启 希腊化时代
+        culture_group = byzantine
+        any_province = { # 相关地区的文化 是 希腊组
+            country_or_non_sovereign_subject_holds = ROOT
+            culture_group = ROOT
+            region = arabia_region
+		}
+    }
+    fire_only_once = yes
+	is_triggered_only = yes
+	after = {
+		set_country_flag = DD_SAN_greek_arabia
+	}
+    option = { #推行通用语
+        name = DD_SAN.52.a
+        add_prestige_or_monarch_power = { amount = 5 }
+        add_dip_power = -33
+        custom_tooltip = DD_SAN_hellenistic_gen_tip
+
+        add_country_modifier = {
+            name = BYZ_arabia_gen_modifier
+            duration = -1
+            hidden = yes
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+    }
+    option = { # 准许发展方言
+        name = DD_SAN.52.b
+        custom_tooltip = DD_SAN_hellenistic_mul_tip
+
+        add_country_modifier = {
+            name = BYZ_arabia_mul_modifier
+            duration = -1
+            hidden = yes
+        }
+        custom_tooltip = DD_SAN_hellenistic_mul_cov_tip_13
+        hidden_effect = {
+            every_province = {
+                limit = {
+                    country_or_non_sovereign_subject_holds = ROOT
+                    culture_group = ROOT
+                    region = arabia_region
+                }
+                change_culture = BYZ_arabia
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+}
+
+country_event = { #波斯地区
+    id = DD_SAN.53
+    title = DD_SAN.53.t
+    desc = DD_SAN.53.d
+    picture = FARMING_eventPicture
+    trigger = {
+        has_government_mechanic = ERO_revanchism_power_mechanic
+        has_country_flag = start_ERO_Hellenistic_flag   # 已开启 希腊化时代
+        culture_group = byzantine
+        any_province = { # 相关地区的文化 是 希腊组
+            country_or_non_sovereign_subject_holds = ROOT
+            culture_group = ROOT
+            OR = {
+                region = persia_region
+                region = khorasan_region
+            }
+		}
+    }
+    fire_only_once = yes
+	is_triggered_only = yes
+	after = {
+		set_country_flag = DD_SAN_greek_persia
+	}
+    option = { #推行通用语
+        name = DD_SAN.53.a
+        add_prestige_or_monarch_power = { amount = 5 }
+        add_dip_power = -33
+        custom_tooltip = DD_SAN_hellenistic_gen_tip
+
+        add_country_modifier = {
+            name = BYZ_persis_gen_modifier
+            duration = -1
+            hidden = yes
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+    }
+    option = { # 准许发展方言
+        name = DD_SAN.53.b
+        custom_tooltip = DD_SAN_hellenistic_mul_tip
+
+        add_country_modifier = {
+            name = BYZ_persis_mul_modifier
+            duration = -1
+            hidden = yes
+        }
+        custom_tooltip = DD_SAN_hellenistic_mul_cov_tip_14
+        hidden_effect = {
+            every_province = {
+                limit = {
+                    country_or_non_sovereign_subject_holds = ROOT
+                    culture_group = ROOT
+                    OR = {
+                        region = persia_region
+                        region = khorasan_region
+                    }
+                }
+                change_culture = BYZ_persis
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+}
+
+country_event = { #博斯普鲁斯 克里米亚 东欧大草
+    id = DD_SAN.54
+    title = DD_SAN.54.t
+    desc = DD_SAN.54.d
+    picture = FARMING_eventPicture
+    trigger = {
+        has_government_mechanic = ERO_revanchism_power_mechanic
+        has_country_flag = start_ERO_Hellenistic_flag   # 已开启 希腊化时代
+        culture_group = byzantine
+        any_province = { # 相关地区的文化 是 希腊组
+            country_or_non_sovereign_subject_holds = ROOT
+            culture_group = ROOT
+            region = crimea_region
+		}
+    }
+    fire_only_once = yes
+	is_triggered_only = yes
+	after = {
+		set_country_flag = DD_SAN_greek_crimea
+	}
+    option = { #推行通用语
+        name = DD_SAN.54.a
+        add_prestige_or_monarch_power = { amount = 5 }
+        add_dip_power = -33
+        custom_tooltip = DD_SAN_hellenistic_gen_tip
+
+        add_country_modifier = {
+            name = BYZ_bosphorus_gen_modifier
+            duration = -1
+            hidden = yes
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+    }
+    option = { # 准许发展方言
+        name = DD_SAN.54.b
+        custom_tooltip = DD_SAN_hellenistic_mul_tip
+
+        add_country_modifier = {
+            name = BYZ_bosphorus_mul_modifier
+            duration = -1
+            hidden = yes
+        }
+        custom_tooltip = DD_SAN_hellenistic_mul_cov_tip_15
+        hidden_effect = {
+            every_province = {
+                limit = {
+                    country_or_non_sovereign_subject_holds = ROOT
+                    culture_group = ROOT
+                    region = crimea_region
+                }
+                change_culture = BYZ_bosphorus
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+}
+
+country_event = { # 伊利里亚 巴尔干西北
+    id = DD_SAN.55
+    title = DD_SAN.55.t
+    desc = DD_SAN.55.d
+    picture = FARMING_eventPicture
+    trigger = {
+        has_government_mechanic = ERO_revanchism_power_mechanic
+        has_country_flag = start_ERO_Hellenistic_flag   # 已开启 希腊化时代
+        culture_group = byzantine
+        any_province = { # 相关地区的文化 是 希腊组
+            country_or_non_sovereign_subject_holds = ROOT
+            culture_group = ROOT
+            OR = {
+		        area = croatia_area
+		        area = east_adriatic_coast_area
+		        area = bosnia_area
+		        area = serbia_area
+		        area = rascia_area
+		        area = slavonia_area
+            }
+		}
+    }
+    fire_only_once = yes
+	is_triggered_only = yes
+	after = {
+		set_country_flag = DD_SAN_greek_yililiya
+	}
+    option = { #推行通用语
+        name = DD_SAN.55.a
+        add_prestige_or_monarch_power = { amount = 5 }
+        add_dip_power = -33
+        custom_tooltip = DD_SAN_hellenistic_gen_tip
+
+        add_country_modifier = {
+            name = BYZ_yililiya_gen_modifier
+            duration = -1
+            hidden = yes
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+    }
+    option = { # 准许发展方言
+        name = DD_SAN.55.b
+        custom_tooltip = DD_SAN_hellenistic_mul_tip
+
+        add_country_modifier = {
+            name = BYZ_yililiya_mul_modifier
+            duration = -1
+            hidden = yes
+        }
+        custom_tooltip = DD_SAN_hellenistic_mul_cov_tip_16
+        hidden_effect = {
+            every_province = {
+                limit = {
+                    country_or_non_sovereign_subject_holds = ROOT
+                    culture_group = ROOT
+                    OR = {
+                        area = croatia_area
+                        area = east_adriatic_coast_area
+                        area = bosnia_area
+                        area = serbia_area
+                        area = rascia_area
+                        area = slavonia_area
+                    }
+                }
+                change_culture = BYZ_yililiya
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+}
+#————————————————————————希腊化 地方方言 相关事件(结束)————————————————————————
+
+#————————————————————————多元化路线 相关事件(开始)————————————————————————
+#欢腾之下
+country_event = { #
+    id = DD_SAN.56
+    title = DD_SAN.56.t
+    desc = DD_SAN.56.d
+    picture = STREET_SPEECH_eventPicture
+    is_triggered_only = yes
+
+    option = { #指向 排外路线
+        name = DD_SAN.56.a
+
+        add_prestige = 10
+
+        country_event = {
+			id = DD_SAN.3
+			days = 10
+		}
+		custom_tooltip = " "
+		custom_tooltip = DD_SAN_this_lead_revenge
+        ai_chance = {
+            factor = 5
+        }
+    }
+    option = { #指向 多元路线
+        name = DD_SAN.56.b
+		trigger = {
+			ai = no
+		}
+        add_prestige = -10
+        add_adm_power = -33
+        add_dip_power = -33
+        add_mil_power = -33
+
+        country_event = {
+			id = DD_SAN.57
+			days = 10
+		}
+		custom_tooltip = " "
+		custom_tooltip = DD_SAN_this_lead_peace
+        ai_chance = {
+            factor = 5
+        }
+    }
+}
+
+country_event = { #
+    id = DD_SAN.57
+    title = DD_SAN.57.t
+    desc = DD_SAN.57.d
+    picture = BIG_BOOK_eventPicture
+    is_triggered_only = yes
+
+    option = { #指向 排外路线
+        name = DD_SAN.57.a
+
+        add_prestige = 10
+
+        country_event = {
+			id = DD_SAN.3
+			days = 10
+		}
+		custom_tooltip = " "
+		custom_tooltip = DD_SAN_this_lead_revenge
+        ai_chance = {
+            factor = 5
+        }
+    }
+    option = { #指向 多元路线
+        name = DD_SAN.57.b
+
+        country_event = {
+			id = DD_SAN.58
+			days = 10
+		}
+
+        add_stability = -1
+        add_adm_power = -33
+        add_dip_power = -33
+        add_mil_power = -33
+		custom_tooltip = " "
+		custom_tooltip = DD_SAN_this_lead_peace
+        ai_chance = {
+            factor = 5
+        }
+    }
+}
+
+country_event = { #
+    id = DD_SAN.58
+    title = DD_SAN.58.t
+    desc = DD_SAN.58.d
+    picture = ACCUSATION_eventPicture
+    is_triggered_only = yes
+
+    option = { #指向 排外路线
+        name = DD_SAN.58.a
+
+        add_prestige = 10
+
+        country_event = {
+			id = DD_SAN.3
+			days = 10
+		}
+		custom_tooltip = " "
+		custom_tooltip = DD_SAN_this_lead_revenge
+        ai_chance = {
+            factor = 5
+        }
+    }
+    option = { #指向 多元路线
+        name = DD_SAN.58.b
+        add_stability = -1
+        add_estate_loyalty = {
+            estate = all
+            loyalty = -10
+        }
+        country_event = {
+			id = DD_SAN.59
+			days = 10
+		}
+		custom_tooltip = " "
+		custom_tooltip = DD_SAN_this_lead_peace
+        ai_chance = {
+            factor = 5
+        }
+    }
+}
 
 
-country_event = { #低 神罚之焰 事件
+country_event = { #
+    id = DD_SAN.59
+    title = DD_SAN.59.t
+    desc = DD_SAN.59.d
+    picture = BATTLE_eventPicture
+    is_triggered_only = yes
+    immediate = {
+        hidden_effect = { # 给四个省份添加叛军
+            random_owned_province = {  #1
+                limit = {
+                    controlled_by = ROOT
+                    NOT = {
+                        has_province_flag = ERO_mul_rebels_flag
+                    }
+                }
+                set_province_flag = ERO_mul_rebels_flag
+            }
+            if = { #2
+                limit = {
+                    any_owned_province = {
+                        NOT = {
+                            has_province_flag = ERO_mul_rebels_flag
+                        }
+                    }
+                }
+                random_owned_province = {
+                    limit = {
+                        controlled_by = ROOT
+                        NOT = {
+                            has_province_flag = ERO_mul_rebels_flag
+                        }
+                    }
+                    set_province_flag = ERO_mul_rebels_flag
+                }
+            }
+            if = { # 3
+                limit = {
+                    any_owned_province = {
+                        NOT = {
+                            has_province_flag = ERO_mul_rebels_flag
+                        }
+                    }
+                }
+                random_owned_province = {
+                    limit = {
+                        controlled_by = ROOT
+                        NOT = {
+                            has_province_flag = ERO_mul_rebels_flag
+                        }
+                    }
+                    set_province_flag = ERO_mul_rebels_flag
+                }
+            }
+            if = { # 4
+                limit = {
+                    any_owned_province = {
+                        NOT = {
+                            has_province_flag = ERO_mul_rebels_flag
+                        }
+                    }
+                }
+                random_owned_province = {
+                    limit = {
+                        controlled_by = ROOT
+                        NOT = {
+                            has_province_flag = ERO_mul_rebels_flag
+                        }
+                    }
+                    set_province_flag = ERO_mul_rebels_flag
+                }
+            }
+        }
+    }
+
+    option = { #指向 排外路线
+        name = DD_SAN.59.a
+
+        add_prestige = 10
+
+        country_event = {
+			id = DD_SAN.3
+			days = 10
+		}
+        every_province = {
+            limit = {
+                has_province_flag = ERO_mul_rebels_flag
+            }
+            clr_province_flag = ERO_mul_rebels_flag
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+    }
+    option = { #指向 多元路线
+        name = DD_SAN.59.b
+
+        # kill_leader = { type = general } #将领在战乱中战死
+        add_stability = -1
+        set_country_flag = ERO_start_Multiculturalism_flag
+        add_country_modifier = {
+            name = ERO_Rome_in_Turmoil
+            duration = -1
+        }
+
+        capital_scope = {
+            spawn_rebels = {
+                type = pretender_rebels
+                size = 3
+                religion = ROOT
+                culture = ROOT
+            }
+        }
+        every_province = {
+            limit = {
+                has_province_flag = ERO_mul_rebels_flag
+            }
+            spawn_rebels = {
+                type = noble_rebels
+                size = 2
+            }
+            clr_province_flag = ERO_mul_rebels_flag
+        }
+        custom_tooltip = ERO_Rome_in_Turmoil_tip
+        ai_chance = {
+            factor = 5
+        }
+    }
+}
+
+
+country_event = { # 多元初始
+    id = DD_SAN.60
+    title = DD_SAN.60.t
+    desc = DD_SAN.60.d
+    picture = REFORM_eventPicture
+    fire_only_once = yes
+    trigger = {
+        has_country_flag = ERO_start_Multiculturalism_flag
+		NOT = {  # 已经选择多元路线 且 已清剿所有叛军
+			num_of_rebel_armies = 1
+			num_of_rebel_controlled_provinces = 1
+		}
+    }
+	mean_time_to_happen = {
+		days = 1
+	}
+
+    option = { #
+        name = DD_SAN.60.a
+        remove_country_modifier = ERO_Rome_in_Turmoil
+        add_prestige_or_monarch_power = {
+			amount = 25
+		}
+        add_stability_or_adm_power = yes
+		custom_tooltip = " "
+        hidden_effect = {
+            unlock_government_reform = { government_reform = DD_ERO_Patriarch_Tutor_reform }
+        }
+        add_government_reform = DD_ERO_Patriarch_Tutor_reform
+        swap_free_idea_group = yes
+		custom_tooltip = " "
+        hidden_effect = { # 治下所有希腊文化省份并入罗马文化组
+            DD_change_primary_culture = {
+                culture = ERO_greek
+            }
+            every_province = {
+                limit = {
+                    culture_group = byzantine
+                    country_or_non_sovereign_subject_holds = ROOT
+                }
+                change_culture = ERO_greek
+            }
+            freeze_government_power = {
+                mechanic_type = ERO_Rome_cultural_unity_mechanic
+                power_type = ERO_Rome_cultural_unity
+            }
+            set_ruler_culture = ERO_greek
+            set_heir_culture = ERO_greek
+            set_consort_culture = ERO_greek
+            remove_accepted_culture = BYZ_macadon
+            remove_accepted_culture = greek
+            remove_accepted_culture = pontic_greek
+        }
+        set_country_flag = ERO_Roman_greek_enable_flag
+        custom_tooltip = ERO_Roman_greek_enable_tip
+        ai_chance = {
+            factor = 5
+        }
+    }
+}
+
+country_event = { # 多元路线的最终奖励 （已整合12种文化后） 众声和鸣的新巴别塔
+    id = DD_SAN.61
+    title = DD_SAN.61.t
+    desc = DD_SAN.61.d
+    picture = LSK_Constantinople_eventPicture
+    is_triggered_only = yes
+
+    option = { #
+        name = DD_SAN.61.a
+
+        add_prestige_or_monarch_power = { amount = 100 }
+
+        set_global_flag = enable_ERO_Domus_of_Concordia_flag
+
+        151 = {
+            add_great_project = { type = ERO_Domus_of_Concordia instant = yes }
+        }
+        hidden_effect = {
+            unlock_government_reform = { government_reform = DD_ERO_Princeps_Oecumene_reform }
+        }
+
+        add_government_reform = DD_ERO_Princeps_Oecumene_reform
+
+        ai_chance = {
+            factor = 5
+        }
+    }
+	after = {
+		every_country = {
+			country_event = {
+				id = DD_SAN.204
+			}
+		}
+	}
+}
+
+
+country_event = { # 整合文化事件
+    id = DD_SAN.62
+    title = DD_SAN.62.t
+    desc = DD_SAN.62.d
+    picture = ARTWORK_eventPicture
+    is_triggered_only = yes
+
+	option = {
+		name = DD_SAN_62_nevermind
+	}
+    option = { # 拉丁文化组
+        name = DD_SAN.62.a
+        trigger = {
+            NOT = { has_country_flag = ERO_integrating_latin }
+            NOT = { has_country_flag = ERO_integrated_latin }
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+                culture_group = latin
+            }
+        }
+        set_country_flag = ERO_integrating_latin
+        custom_tooltip = ERO_start_integrating_tip
+        tooltip = {
+            add_country_modifier = {
+                name = ERO_latin_mod
+                duration = -1
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+    option = { # 不列颠/凯尔特文化组
+        name = DD_SAN.62.b
+        trigger = {
+            NOT = { has_country_flag = ERO_integrating_british }
+            NOT = { has_country_flag = ERO_integrated_british }
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+                OR = {
+                    culture_group = british
+                    culture_group = gaelic
+                }
+            }
+        }
+        set_country_flag = ERO_integrating_british
+        custom_tooltip = ERO_start_integrating_tip
+        tooltip = {
+            add_country_modifier = {
+                name = ERO_british_mod
+                duration = -1
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+    option = { # 法兰西文化组
+        name = DD_SAN.62.c
+        trigger = {
+            NOT = { has_country_flag = ERO_integrating_french }
+            NOT = { has_country_flag = ERO_integrated_french }
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+                culture_group = french
+            }
+        }
+        set_country_flag = ERO_integrating_french
+        custom_tooltip = ERO_start_integrating_tip
+        tooltip = {
+            add_country_modifier = {
+                name = ERO_french_mod
+                duration = -1
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+    option = { # 伊比利亚/安达卢斯文化组
+        name = DD_SAN.62.e
+        trigger = {
+            NOT = { has_country_flag = ERO_integrating_iberian }
+            NOT = { has_country_flag = ERO_integrated_iberian }
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+                OR = {
+                    culture_group = iberian
+                    culture_group = adulusian_cg
+                }
+            }
+        }
+        set_country_flag = ERO_integrating_iberian
+        custom_tooltip = ERO_start_integrating_tip
+        tooltip = {
+            add_country_modifier = {
+                name = ERO_iberian_mod
+                duration = -1
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+    option = { # 日耳曼文化组
+        name = DD_SAN.62.f
+        trigger = {
+            NOT = { has_country_flag = ERO_integrating_germanic }
+            NOT = { has_country_flag = ERO_integrated_germanic }
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+                culture_group = germanic
+            }
+        }
+        set_country_flag = ERO_integrating_germanic
+        custom_tooltip = ERO_start_integrating_tip
+        tooltip = {
+            add_country_modifier = {
+                name = ERO_germanic_mod
+                duration = -1
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+    option = { # 南斯拉夫文化组
+        name = DD_SAN.62.g
+        trigger = {
+            NOT = { has_country_flag = ERO_integrating_south_slavic }
+            NOT = { has_country_flag = ERO_integrated_south_slavic }
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+                culture_group = south_slavic
+				NOT = {
+					culture = bulgarian
+				}
+            }
+        }
+        set_country_flag = ERO_integrating_south_slavic
+        custom_tooltip = ERO_start_integrating_tip
+        tooltip = {
+            add_country_modifier = {
+                name = ERO_south_slavic_mod
+                duration = -1
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+    option = { # 埃及文化
+        name = DD_SAN.62.h
+        trigger = {
+            NOT = { has_country_flag = ERO_integrating_egyptian }
+            NOT = { has_country_flag = ERO_integrated_egyptian }
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+                culture = al_misr_arabic
+            }
+        }
+        set_country_flag = ERO_integrating_egyptian
+        custom_tooltip = ERO_start_integrating_tip
+        tooltip = {
+            add_country_modifier = {
+                name = ERO_egyptian_mod
+                duration = -1
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+    option = { # 马什里克文化
+        name = DD_SAN.62.i
+        trigger = {
+            NOT = { has_country_flag = ERO_integrating_mashriq }
+            NOT = { has_country_flag = ERO_integrated_mashriq }
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+                OR = {
+                    culture = kurdish
+                    culture = al_suryah_arabic
+                    culture = al_iraqiya_arabic
+                    culture_group = DD_haiwai_cg
+                }
+            }
+        }
+        set_country_flag = ERO_integrating_mashriq
+        custom_tooltip = ERO_start_integrating_tip
+        tooltip = {
+            add_country_modifier = {
+                name = ERO_mashriq_mod
+                duration = -1
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+    option = { # 阿拉伯文化
+        name = DD_SAN.62.j
+        trigger = {
+            NOT = { has_country_flag = ERO_integrating_arab }
+            NOT = { has_country_flag = ERO_integrated_arab }
+        	num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+                OR = {
+                    culture = gulf_arabic
+                    culture = bedouin_arabic
+                    culture = mahri_culture
+                    culture = hejazi_culture
+                    culture = omani_culture
+                    culture = yemeni_culture
+					culture = arabic_culture
+                }
+            }
+        }
+        set_country_flag = ERO_integrating_arab
+        custom_tooltip = ERO_start_integrating_tip
+        tooltip = {
+            add_country_modifier = {
+                name = ERO_arab_mod
+                duration = -1
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+    option = { # 安纳托利亚文化
+        name = DD_SAN.62.k
+        trigger = {
+            NOT = { has_country_flag = ERO_integrating_anatolia }
+            NOT = { has_country_flag = ERO_integrated_anatolia }
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+                OR = {
+                    culture = turkish
+                    culture = armenian
+                }
+            }
+        }
+        set_country_flag = ERO_integrating_anatolia
+        custom_tooltip = ERO_start_integrating_tip
+        tooltip = {
+            add_country_modifier = {
+                name = ERO_turk_mod
+                duration = -1
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+    option = { # 卡帕提亚文化组
+        name = DD_SAN.62.l
+        trigger = {
+            NOT = { has_country_flag = ERO_integrating_carpathian }
+            NOT = { has_country_flag = ERO_integrated_carpathian }
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+                culture_group = carpathian
+            }
+        }
+        set_country_flag = ERO_integrating_carpathian
+        custom_tooltip = ERO_start_integrating_tip
+        tooltip = {
+            add_country_modifier = {
+                name = ERO_carpathian_mod
+                duration = -1
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+    option = { # 马格里布文化组
+        name = DD_SAN.62.m
+        trigger = {
+            NOT = { has_country_flag = ERO_integrating_maghreb }
+            NOT = { has_country_flag = ERO_integrated_maghreb }
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+                culture_group = maghrebi
+            }
+        }
+        set_country_flag = ERO_integrating_maghreb
+        custom_tooltip = ERO_start_integrating_tip
+        tooltip = {
+            add_country_modifier = {
+                name = ERO_maghrebi_mod
+                duration = -1
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+    after = {
+        if = {
+			limit = {
+				ERO_integrating_a_culture = yes
+			}
+			hidden_effect = {
+				regenerate_government_mechanics = yes
+				unfreeze_government_power = {
+					mechanic_type = ERO_Rome_cultural_unity_mechanic
+					power_type = ERO_Rome_cultural_unity
+				}
+			}
+		}
+    }
+}
+
+
+country_event = { # 多元路线 失败结局 巴别塔的倒塌
+    id = DD_SAN.63
+    title = DD_SAN.63.t
+    desc = DD_SAN.63.d
+    picture = COUNTRY_COLLAPSE_eventPicture
+    is_triggered_only = yes
+
+    option = { #
+        name = DD_SAN.63.a
+
+        add_prestige = -100
+        add_stability = -6
+        add_adm_power = -300
+        add_dip_power = -300
+        add_mil_power = -300
+        add_yearly_manpower = -5
+
+        release_all_possible_countries = yes #肢解我国
+		release_all_subjects = yes
+
+        ai_chance = {
+            factor = 5
+        }
+    }
+}
+
+
+country_event = { # 多元路线 失败结局 叛军胜利
+    id = DD_SAN.64
+    title = DD_SAN.64.t
+    desc = DD_SAN.64.d
+    picture = ANGRY_MOB_eventPicture
+    is_triggered_only = yes
+
+    option = { #
+        name = DD_SAN.64.a
+		clr_country_flag = ERO_start_Multiculturalism_flag
+        add_prestige = -25
+        add_stability_or_adm_power = yes #仅恢复一点稳定度
+        hidden_effect = {
+            unlock_government_reform = { government_reform = DD_ERO_Tribunal_of_Apocalypse_reform }
+        }
+        add_government_reform = DD_ERO_Tribunal_of_Apocalypse_reform
+		custom_tooltip = " "
+        set_country_flag = enable_estate_Paroikoi
+        custom_tooltip = enable_estate_Paroikoi_effect
+        country_event =  {
+            id = DD_SAN.11
+            days = 3
+        }
+        country_event =  {
+            id = DD_SAN.4
+            days = 10
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+}
+
+#————————————————————————政府机制相关事件(开始)————————————————————————
+
+
+country_event = { #低 神罚之焰 事件 I
     id = DD_SAN.70
     title = DD_SAN.70.t
     desc = DD_SAN.70.d
@@ -1761,14 +3702,911 @@ country_event = { #低 神罚之焰 事件
 			value = 25
 		}
 		custom_tooltip = " "
-        add_stability = -1
+        add_stability = -2
+        set_country_flag = DD_first_low_flame_of_divine_flag
         ai_chance = {
             factor = 5
         }
 
     }
+}
+
+country_event = { #低 神罚之焰 事件 II
+    id = DD_SAN.71
+    title = DD_SAN.71.t
+    desc = DD_SAN.71.d
+    picture = ANGRY_MOB_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = DD_SAN.71.a
+        add_government_power = {
+			mechanic_type = ERO_revanchism_power_mechanic
+			power_type = DD_ERO_Flame_of_Divine
+			value = 30
+		}
+		custom_tooltip = " "
+        add_stability = -2
+        every_owned_province = {
+            limit = {
+                NOT = {
+                    culture_group = ROOT
+                }
+                OR = {
+                    unrest = 1
+                    nationalism = 1
+                    local_autonomy_above_min = 15
+                }
+            }
+            spawn_rebels = {
+                type = nationalist_rebels
+                size = 2
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+}
+
+
+country_event = { #融合文化组 事件 1 拉丁（-5%所受火力伤害 10%海军陆战队规模）
+    id = DD_SAN.72
+    title = DD_SAN.72.t
+    desc = DD_SAN.72.d
+    picture = FARMING_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = DD_SAN.72.a
+
+
+        hidden_effect = { # 治下所有拉丁文化省份并入罗马文化组
+            every_province = {
+                limit = {
+                    culture_group = latin
+                    country_or_non_sovereign_subject_holds = ROOT
+                }
+                change_culture = ERO_latin
+            }
+            set_government_power = {
+			    mechanic_type = ERO_Rome_cultural_unity_mechanic
+			    power_type = ERO_Rome_cultural_unity
+			    value = 0
+		    }
+        }
+        custom_tooltip = ERO_latin_mul_integrate_tooltip
+        add_country_modifier = {
+            name = ERO_latin_mod
+            duration = -1
+        }
+        if = {
+            limit = {
+                ERO_integrated_all_cultures = yes
+            }
+            country_event = { id = DD_SAN.61 }
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+
+    option = {
+        name = DD_SAN.72.b
+
+        set_country_flag = ERO_Accept_Augustus_title_flag # 采用 奥古斯都头衔
+        custom_tooltip = ERO_Accept_Augustus_title_tooltip
+        hidden_effect = { # 治下所有拉丁文化省份并入罗马文化组
+            every_province = {
+                limit = {
+                    culture_group = latin
+                    country_or_non_sovereign_subject_holds = ROOT
+                }
+                change_culture = ERO_latin
+            }
+            set_government_power = {
+			    mechanic_type = ERO_Rome_cultural_unity_mechanic
+			    power_type = ERO_Rome_cultural_unity
+			    value = 0
+		    }
+        }
+        custom_tooltip = ERO_latin_mul_integrate_tooltip
+        add_country_modifier = {
+            name = ERO_latin_mod
+            duration = -1
+        }
+        if = {
+            limit = {
+                ERO_integrated_all_cultures = yes
+            }
+            country_event = { id = DD_SAN.61 }
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+    after = {
+		freeze_government_power = {
+			mechanic_type = ERO_Rome_cultural_unity_mechanic
+			power_type = ERO_Rome_cultural_unity
+		}
+	}
 
 }
+
+country_event = { #融合文化组 事件 2 不列颠（5%海军重船伤害 10%船只维修速度）
+    id = DD_SAN.73
+    title = DD_SAN.73.t
+    desc = DD_SAN.73.d
+    picture = FARMING_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = DD_SAN.73.a
+
+        hidden_effect = { # 治下所有不列颠/凯尔特文化省份并入罗马文化组
+            every_province = {
+                limit = {
+                    OR = {
+                        culture_group = british
+                        culture_group = gaelic
+                    }
+                    country_or_non_sovereign_subject_holds = ROOT
+                }
+                change_culture = ERO_british
+            }
+            set_government_power = {
+			    mechanic_type = ERO_Rome_cultural_unity_mechanic
+			    power_type = ERO_Rome_cultural_unity
+			    value = 0
+		    }
+        }
+        custom_tooltip = ERO_british_mul_integrate_tooltip
+        add_country_modifier = {
+            name = ERO_british_mod
+            duration = -1
+        }
+        if = {
+            limit = {
+                ERO_integrated_all_cultures = yes
+            }
+            country_event = { id = DD_SAN.61 }
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+    after = {
+		freeze_government_power = {
+			mechanic_type = ERO_Rome_cultural_unity_mechanic
+			power_type = ERO_Rome_cultural_unity
+		}
+	}
+}
+
+country_event = { #融合文化组 事件 3 法兰西（5%火力伤害 -10%炮兵花费）
+    id = DD_SAN.74
+    title = DD_SAN.74.t
+    desc = DD_SAN.74.d
+    picture = FARMING_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = DD_SAN.74.a
+
+        hidden_effect = { # 治下所有法兰西文化省份并入罗马文化组
+            every_province = {
+                limit = {
+                    culture_group = french
+                    country_or_non_sovereign_subject_holds = ROOT
+                }
+                change_culture = ERO_french
+            }
+            set_government_power = {
+			    mechanic_type = ERO_Rome_cultural_unity_mechanic
+			    power_type = ERO_Rome_cultural_unity
+			    value = 0
+		    }
+        }
+        custom_tooltip = ERO_french_mul_integrate_tooltip
+        add_country_modifier = {
+            name = ERO_french_mod
+            duration = -1
+        }
+        if = {
+            limit = {
+                ERO_integrated_all_cultures = yes
+            }
+            country_event = { id = DD_SAN.61 }
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+    after = {
+		freeze_government_power = {
+			mechanic_type = ERO_Rome_cultural_unity_mechanic
+			power_type = ERO_Rome_cultural_unity
+		}
+	}
+}
+
+country_event = { #融合文化组 事件 4 伊比利亚（5%轻型船只花费 10%海军规模）
+    id = DD_SAN.75
+    title = DD_SAN.75.t
+    desc = DD_SAN.75.d
+    picture = FARMING_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = DD_SAN.75.a
+
+        hidden_effect = { # 治下所有伊比利亚/安达卢斯文化省份并入罗马文化组
+            every_province = {
+                limit = {
+                    OR = {
+                        culture_group = iberian
+                        culture_group = adulusian_cg
+                    }
+                    country_or_non_sovereign_subject_holds = ROOT
+                }
+                change_culture = ERO_iberian
+            }
+            set_government_power = {
+			    mechanic_type = ERO_Rome_cultural_unity_mechanic
+			    power_type = ERO_Rome_cultural_unity
+			    value = 0
+		    }
+        }
+        custom_tooltip = ERO_iberian_mul_integrate_tooltip
+        add_country_modifier = {
+            name = ERO_iberian_mod
+            duration = -1
+        }
+        if = {
+            limit = {
+                ERO_integrated_all_cultures = yes
+            }
+            country_event = { id = DD_SAN.61 }
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+    after = {
+		freeze_government_power = {
+			mechanic_type = ERO_Rome_cultural_unity_mechanic
+			power_type = ERO_Rome_cultural_unity
+		}
+	}
+}
+
+country_event = { #融合文化组 事件 5 德意志（5%士气 -10%步兵花费）
+    id = DD_SAN.76
+    title = DD_SAN.76.t
+    desc = DD_SAN.76.d
+    picture = FARMING_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = DD_SAN.76.a
+
+        hidden_effect = { # 治下所有日耳曼文化省份并入罗马文化组
+            every_province = {
+                limit = {
+                    culture_group = germanic
+                    country_or_non_sovereign_subject_holds = ROOT
+                }
+                change_culture = ERO_germanic
+            }
+            set_government_power = {
+			    mechanic_type = ERO_Rome_cultural_unity_mechanic
+			    power_type = ERO_Rome_cultural_unity
+			    value = 0
+		    }
+        }
+        custom_tooltip = ERO_germanic_mul_integrate_tooltip
+        add_country_modifier = {
+            name = ERO_germanic_mod
+            duration = -1
+        }
+        if = {
+            limit = {
+                ERO_integrated_all_cultures = yes
+            }
+            country_event = { id = DD_SAN.61 }
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+    after = {
+		freeze_government_power = {
+			mechanic_type = ERO_Rome_cultural_unity_mechanic
+			power_type = ERO_Rome_cultural_unity
+		}
+	}
+}
+
+country_event = { #融合文化组 事件 6 南斯拉夫（5%步兵作战 人力恢复+10%）
+    id = DD_SAN.77
+    title = DD_SAN.77.t
+    desc = DD_SAN.77.d
+    picture = FARMING_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = DD_SAN.77.a
+
+        hidden_effect = { # 治下所有南斯拉夫文化省份并入罗马文化组
+            every_province = {
+                limit = {
+                    culture_group = south_slavic
+                    NOT = { culture = bulgarian }
+                    country_or_non_sovereign_subject_holds = ROOT
+                }
+                change_culture = ERO_south_slavic
+            }
+            set_government_power = {
+			    mechanic_type = ERO_Rome_cultural_unity_mechanic
+			    power_type = ERO_Rome_cultural_unity
+			    value = 0
+		    }
+        }
+        custom_tooltip = ERO_south_slavic_mul_integrate_tooltip
+        add_country_modifier = {
+            name = ERO_south_slavic_mod
+            duration = -1
+        }
+        if = {
+            limit = {
+                ERO_integrated_all_cultures = yes
+            }
+            country_event = { id = DD_SAN.61 }
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+    }
+    after = {
+		freeze_government_power = {
+			mechanic_type = ERO_Rome_cultural_unity_mechanic
+			power_type = ERO_Rome_cultural_unity
+		}
+	}
+}
+
+country_event = { #融合文化组 事件 7 埃及（全局补给上限+5% 10%商品产出）
+    id = DD_SAN.78
+    title = DD_SAN.78.t
+    desc = DD_SAN.78.d
+    picture = FARMING_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = DD_SAN.78.a
+
+        hidden_effect = { # 治下所有埃及文化省份并入罗马文化组
+            every_province = {
+                limit = {
+                    culture = al_misr_arabic
+                    country_or_non_sovereign_subject_holds = ROOT
+                }
+                change_culture = ERO_egyptian
+            }
+            set_government_power = {
+			    mechanic_type = ERO_Rome_cultural_unity_mechanic
+			    power_type = ERO_Rome_cultural_unity
+			    value = 0
+		    }
+        }
+        custom_tooltip = ERO_egyptian_mul_integrate_tooltip
+        add_country_modifier = {
+            name = ERO_egyptian_mod
+            duration = -1
+        }
+        if = {
+            limit = {
+                ERO_integrated_all_cultures = yes
+            }
+            country_event = { id = DD_SAN.61 }
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+    after = {
+		freeze_government_power = {
+			mechanic_type = ERO_Rome_cultural_unity_mechanic
+			power_type = ERO_Rome_cultural_unity
+		}
+	}
+}
+
+country_event = { #融合文化组 事件 8 马什利克（-5%所受冲击伤害 10%补员速度）
+    id = DD_SAN.79
+    title = DD_SAN.79.t
+    desc = DD_SAN.79.d
+    picture = FARMING_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = DD_SAN.79.a
+
+        hidden_effect = { # 治下所有马什里克文化省份并入罗马文化组
+            every_province = {
+                limit = {
+                    OR = {
+                        culture = kurdish
+                        culture = al_suryah_arabic
+                        culture = al_iraqiya_arabic
+                        culture_group = DD_haiwai_cg
+                    }
+                    country_or_non_sovereign_subject_holds = ROOT
+                }
+                change_culture = ERO_mashriq
+            }
+            set_government_power = {
+			    mechanic_type = ERO_Rome_cultural_unity_mechanic
+			    power_type = ERO_Rome_cultural_unity
+			    value = 0
+		    }
+        }
+        custom_tooltip = ERO_mashriq_mul_integrate_tooltip
+        add_country_modifier = {
+            name = ERO_mashriq_mod
+            duration = -1
+        }
+        if = {
+            limit = {
+                ERO_integrated_all_cultures = yes
+            }
+            country_event = { id = DD_SAN.61 }
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+    after = {
+		freeze_government_power = {
+			mechanic_type = ERO_Rome_cultural_unity_mechanic
+			power_type = ERO_Rome_cultural_unity
+		}
+	}
+}
+
+country_event = { #融合文化组 事件 9 阿拉伯 (5%骑兵作战 -10%陆军损耗)
+    id = DD_SAN.80
+    title = DD_SAN.80.t
+    desc = DD_SAN.80.d
+    picture = FARMING_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = DD_SAN.80.a
+
+        hidden_effect = { # 治下所有阿拉伯文化省份并入罗马文化组
+            every_province = {
+                limit = {
+                    OR = {
+                        culture = gulf_arabic
+                        culture = bedouin_arabic
+                        culture = mahri_culture
+                        culture = hejazi_culture
+                        culture = omani_culture
+                        culture = yemeni_culture
+                    }
+                    country_or_non_sovereign_subject_holds = ROOT
+                }
+                change_culture = ERO_arab
+            }
+            set_government_power = {
+			    mechanic_type = ERO_Rome_cultural_unity_mechanic
+			    power_type = ERO_Rome_cultural_unity
+			    value = 0
+		    }
+        }
+        custom_tooltip = ERO_arab_mul_integrate_tooltip
+        add_country_modifier = {
+            name = ERO_arab_mod
+            duration = -1
+        }
+        if = {
+            limit = {
+                ERO_integrated_all_cultures = yes
+            }
+            country_event = { id = DD_SAN.61 }
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+    after = {
+		freeze_government_power = {
+			mechanic_type = ERO_Rome_cultural_unity_mechanic
+			power_type = ERO_Rome_cultural_unity
+		}
+	}
+}
+
+country_event = { #融合文化组 事件 10 土耳其/亚美尼亚（5%骑兵比例 10%骑兵作战）
+    id = DD_SAN.81
+    title = DD_SAN.81.t
+    desc = DD_SAN.81.d
+    picture = FARMING_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = DD_SAN.81.a
+
+
+        hidden_effect = { # 治下所有安纳托利亚文化省份并入罗马文化组
+            every_province = {
+                limit = {
+                    OR = {
+                        culture = turkish
+                        culture = armenian
+                    }
+                    country_or_non_sovereign_subject_holds = ROOT
+                }
+                change_culture = ERO_turk
+            }
+            set_government_power = {
+			    mechanic_type = ERO_Rome_cultural_unity_mechanic
+			    power_type = ERO_Rome_cultural_unity
+			    value = 0
+		    }
+        }
+        custom_tooltip = ERO_turk_mul_integrate_tooltip
+        add_country_modifier = {
+            name = ERO_turk_mod
+            duration = -1
+        }
+        if = {
+            limit = {
+                ERO_integrated_all_cultures = yes
+            }
+            country_event = { id = DD_SAN.61 }
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+    after = {
+		freeze_government_power = {
+			mechanic_type = ERO_Rome_cultural_unity_mechanic
+			power_type = ERO_Rome_cultural_unity
+		}
+	}
+}
+
+country_event = { #融合文化组 事件 11 喀尔巴阡（5%冲击伤害 雇佣兵人力+10%）
+    id = DD_SAN.82
+    title = DD_SAN.82.t
+    desc = DD_SAN.82.d
+    picture = FARMING_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = DD_SAN.82.a
+
+        hidden_effect = { # 治下所有卡帕提亚文化省份并入罗马文化组
+            every_province = {
+                limit = {
+                    culture_group = carpathian
+                    country_or_non_sovereign_subject_holds = ROOT
+                }
+                change_culture = ERO_carpathian
+            }
+            set_government_power = {
+			    mechanic_type = ERO_Rome_cultural_unity_mechanic
+			    power_type = ERO_Rome_cultural_unity
+			    value = 0
+		    }
+        }
+        custom_tooltip = ERO_carpathian_mul_integrate_tooltip
+        add_country_modifier = {
+            name = ERO_carpathian_mod
+            duration = -1
+        }
+        if = {
+            limit = {
+                ERO_integrated_all_cultures = yes
+            }
+            country_event = { id = DD_SAN.61 }
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+    after = {
+		freeze_government_power = {
+			mechanic_type = ERO_Rome_cultural_unity_mechanic
+			power_type = ERO_Rome_cultural_unity
+		}
+	}
+}
+
+country_event = { #融合文化组 事件 12 马格里布（5%骑兵比例 10%骑兵花费）
+    id = DD_SAN.83
+    title = DD_SAN.83.t
+    desc = DD_SAN.83.d
+    picture = FARMING_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = DD_SAN.83.a
+
+        hidden_effect = { # 治下所有马格里布文化省份并入罗马文化组
+            every_province = {
+                limit = {
+                    culture_group = maghrebi
+                    country_or_non_sovereign_subject_holds = ROOT
+                }
+                change_culture = ERO_maghrebi
+            }
+            set_government_power = {
+			    mechanic_type = ERO_Rome_cultural_unity_mechanic
+			    power_type = ERO_Rome_cultural_unity
+			    value = 0
+		    }
+        }
+        custom_tooltip = ERO_maghrebi_mul_integrate_tooltip
+        add_country_modifier = {
+            name = ERO_maghrebi_mod
+            duration = -1
+        }
+        if = {
+            limit = {
+                ERO_integrated_all_cultures = yes
+            }
+            country_event = { id = DD_SAN.61 }
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+    after = {
+		freeze_government_power = {
+			mechanic_type = ERO_Rome_cultural_unity_mechanic
+			power_type = ERO_Rome_cultural_unity
+		}
+	}
+}
+
+#审视宿敌
+
+
+
+country_event = { #审视保加利亚
+    id = DD_SAN.69
+    title = DD_SAN.69.t
+    desc = DD_SAN.69.d
+    picture = RELIGIOUS_CONVERSION_eventPicture
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = DD_SAN.69.a
+        add_government_power = {
+            mechanic_type = ERO_Rome_Pax_mechanic
+            power_type = DD_ERO_Rome_Pax_power
+            value = 5
+        }
+        hidden_effect = {
+			ERO_integrate_culture = {
+				selected_culture = bulgarian
+				changed_culture = ERO_bulgarian
+			}
+		}
+		custom_tooltip = ERO_bulgarian_mul_integrate_tooltip
+        add_country_modifier = {
+            name = ERO_mul_mission_reward_mod1
+            duration = -1
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+	# option = { name = DD_SAN.0.b }
+}
+
+country_event = { #2.审视威尼斯
+    id = DD_SAN.84
+    title = DD_SAN.84.t
+    desc = DD_SAN.84.d
+    picture = PORTUGUESE_MERCHANTS_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = DD_SAN.84.a
+		add_country_modifier = {
+            name = ERO_mul_mission_reward_mod2
+            duration = -1
+        }
+        add_treasury = 500
+        add_government_power = {
+            mechanic_type = ERO_Rome_Pax_mechanic
+            power_type = DD_ERO_Rome_Pax_power
+            value = 10
+        }
+		custom_tooltip = " "
+        if = {
+			limit = {
+				has_dlc = "Domination"
+			}
+			add_country_modifier = {
+				name = BYZ_may_construct_galleass
+				duration = -1
+			}
+			custom_tooltip = BYZ_may_only_build_in_112
+			hidden_effect = {
+				112 = {
+					add_province_modifier = {
+						name = BYZ_local_galleass
+						duration = -1
+					}
+				}
+			}
+		}
+		else = {
+			112 = {
+				add_province_modifier = {
+					name = BYZ_arsenal
+					duration = -1
+				}
+			}
+		}
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+}
+
+
+country_event = { #.审视法兰克
+    id = DD_SAN.85
+    title = DD_SAN.85.t
+    desc = DD_SAN.85.d
+    picture = LSK_eventpicture4
+    is_triggered_only = yes
+    option = {
+        name = DD_SAN.85.a
+		add_country_modifier = {
+            name = ERO_mul_mission_reward_mod3
+            duration = -1
+        }
+        add_power_projection = {
+            type = SAN_permanent_power_projection_Francia
+            amount = 15
+        }
+        custom_tooltip = chi_permanent_pp # 提示 永久力量投射
+		custom_tooltip = " "
+        add_prestige_or_monarch_power = {
+            amount = 50
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+}
+
+country_event = { #.审视神罗
+    id = DD_SAN.86
+    title = DD_SAN.86.t
+    desc = DD_SAN.86.d
+    picture = HRE_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = DD_SAN.86.a
+        add_war_exhaustion = -10
+        add_stability_or_adm_power = yes
+        add_country_modifier = {
+            name = ERO_mul_mission_reward_mod4
+            duration = -1
+        }
+        set_country_flag = Convert_convert_Exarchate_to_core_flag # 允许 核心化 将军辖区
+        custom_tooltip = Enable_convert_convert_Exarchate_to_core_tip
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+}
+
+country_event = { #.审视 小亚细亚
+    id = DD_SAN.87
+    title = DD_SAN.87.t
+    desc = DD_SAN.87.d
+    picture = BORDER_TENSION_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = DD_SAN.87.a
+        add_government_power = {
+            mechanic_type = ERO_Rome_Pax_mechanic
+            power_type = DD_ERO_Rome_Pax_power
+            value = 10
+        }
+        add_country_modifier = {
+            name = ERO_mul_mission_reward_mod5
+            duration = -1
+        }
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+}
+
+country_event = { #.审视 阿拉伯
+    id = DD_SAN.88
+    title = DD_SAN.88.t
+    desc = DD_SAN.88.d
+    picture = GOOD_WITH_MONARCH_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = DD_SAN.88.a
+
+        add_government_power = {
+            mechanic_type = ERO_Rome_Pax_mechanic
+            power_type = DD_ERO_Rome_Pax_power
+            value = 10
+        }
+        add_power_projection = {
+			type = SAN_permanent_power_projection_Arab
+			amount = 15
+		}
+		custom_tooltip = chi_permanent_pp # 提示 永久力量投射
+		custom_tooltip = " "
+        add_country_modifier = {
+            name = ERO_mul_mission_reward_mod6
+            duration = -1
+        }
+        custom_tooltip = DD_AFR_30b_tt
+		set_country_flag = allow_great_project_kaaba_flag
+        ai_chance = {
+            factor = 5
+        }
+    }
+}
+
+country_event = { #.审视 波斯
+    id = DD_SAN.89
+    title = DD_SAN.89.t
+    desc = DD_SAN.89.d
+    picture = SAN_event_picture2
+    is_triggered_only = yes
+    option = {
+        name = DD_SAN.89.a
+        add_country_modifier = {
+            name = ERO_mul_mission_reward_mod7
+            duration = -1
+        }
+        add_power_projection = {
+            type = SAN_power_projection_Persia
+            amount = 25
+        }
+        ai_chance = {
+            factor = 5
+        }
+
+    }
+}
+
+#————————————————————————政府机制相关事件(结束)————————————————————————
+
+#————————————————————————仲裁庭 政府改革 相关升级事件(开始)————————————————————————
 
 country_event = { #
     id = DD_SAN.90
@@ -1866,6 +4704,13 @@ country_event = { #
             factor = 5
         }
     }
+	after = {
+		every_country = {
+			country_event = {
+				id = DD_SAN.205
+			}
+		}
+	}
 }
 
 country_event = { # 额外奖励
@@ -2581,7 +5426,10 @@ country_event = { # 测试用
             which = ero_battle_win_counter
             value = 150
         }
-
+        set_variable = {
+            which = ero_battle_win_counter2
+            value = 299
+        }
         ai_chance = {
             factor = 5
         }
@@ -2641,8 +5489,17 @@ country_event = { # 测试用
 			cede_province = ROOT
 			change_religion = ROOT
 		}
+        ai_chance = {
+            factor = 5
+        }
 
+    }
+    option = {
+        name = DD_SAN.1000.g
 
+		every_owned_province = {
+			change_culture = root
+		}
         ai_chance = {
             factor = 5
         }
@@ -3056,7 +5913,614 @@ country_event = {
         }
 	}
 }
+#罗斯管辖区
+country_event = {
+	id = DD_SAN.202
+	title = DD_SAN.202.t
+	desc = DD_SAN.202.d
+	picture = ICONS_IN_CHURCH_eventPicture
 
+	is_triggered_only = yes
+	trigger = {
+		any_owned_province = {
+			OR = {
+				region = russia_region
+				region = ruthenia_region
+			}
+		}
+	}
+
+	option = {
+		name = DD_SAN_202a
+		trigger = {
+			any_owned_province = {
+				OR = {
+					region = russia_region
+					region = ruthenia_region
+				}
+			}
+		}
+		hidden_effect = {
+			every_province = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					OR = {
+						region = russia_region
+						region = ruthenia_region
+					}
+				}
+				add_core = RUS
+			}
+		}
+		release = RUS
+		RUS = {
+			override_country_name = UKR
+		}
+		create_subject = {
+			subject_type = ERO_Autocephaly_vassal
+			subject = RUS
+		}
+		hidden_effect = {
+			RUS = {
+				change_religion = ROOT
+				set_ruler_culture = ROOT
+				set_ruler_religion = ROOT
+				NYDD_country_start_effect = yes
+				add_liberty_desire = -100
+				change_government = theocracy
+				add_government_reform = leading_clergy_reform
+			}
+		}
+	}
+	option = {
+		name = DD_SAN_202b
+		trigger = {
+			any_owned_province = {
+				OR = {
+					region = russia_region
+					region = ruthenia_region
+				}
+			}
+		}
+		hidden_effect = {
+			every_province = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					OR = {
+						region = russia_region
+						region = ruthenia_region
+					}
+				}
+				add_core = RUS
+			}
+		}
+		release = RUS
+		RUS = {
+			override_country_name = UKR
+		}
+		create_subject = {
+			subject_type = ERO_Exarchate_vassal
+			subject = RUS
+		}
+		hidden_effect = {
+			RUS = {
+				change_country_color = { country = ROOT } # 换色 ，后续整合注意移除
+				change_government = republic
+				add_government_reform = ERO_Exarchate_vassal_reform
+				change_religion = ROOT
+				set_ruler_culture = ROOT
+				set_ruler_religion = ROOT
+				NYDD_country_start_effect = yes
+				add_liberty_desire = -100
+			}
+		}
+	}
+	option = {
+		name = DD_SAN_202a2
+		trigger = {
+			any_owned_province = {
+				OR = {
+					region = russia_region
+					region = ruthenia_region
+				}
+			}
+		}
+		hidden_effect = {
+			every_province = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					OR = {
+						region = russia_region
+					}
+				}
+				add_core = RUS
+			}
+			every_province = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					OR = {
+						region = ruthenia_region
+					}
+				}
+				add_core = UKR
+			}
+		}
+		release = RUS
+		release = UKR
+		RUS = {
+			override_country_name = UKR
+		}
+		UKR = {
+			override_country_name = RUTHENIA_NAME
+		}
+		create_subject = {
+			subject_type = ERO_Autocephaly_vassal
+			subject = RUS
+		}
+		create_subject = {
+			subject_type = ERO_Autocephaly_vassal
+			subject = UKR
+		}
+		hidden_effect = {
+			RUS = {
+				change_religion = ROOT
+				set_ruler_culture = ROOT
+				set_ruler_religion = ROOT
+				NYDD_country_start_effect = yes
+				add_liberty_desire = -100
+				change_government = theocracy
+				add_government_reform = leading_clergy_reform
+			}
+			UKR = {
+				change_religion = ROOT
+				set_ruler_culture = ROOT
+				set_ruler_religion = ROOT
+				NYDD_country_start_effect = yes
+				add_liberty_desire = -100
+				change_government = theocracy
+				add_government_reform = leading_clergy_reform
+			}
+		}
+	}
+	option = {
+		name = DD_SAN_202b2
+		trigger = {
+			any_owned_province = {
+				OR = {
+					region = russia_region
+					region = ruthenia_region
+				}
+			}
+		}
+		hidden_effect = {
+			every_province = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					OR = {
+						region = russia_region
+					}
+				}
+				add_core = RUS
+			}
+			every_province = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					OR = {
+						region = ruthenia_region
+					}
+				}
+				add_core = UKR
+			}
+		}
+		release = RUS
+		release = UKR
+		RUS = {
+			override_country_name = UKR
+		}
+		UKR = {
+			override_country_name = RUTHENIA_NAME
+		}
+		create_subject = {
+			subject_type = ERO_Exarchate_vassal
+			subject = RUS
+		}
+		create_subject = {
+			subject_type = ERO_Exarchate_vassal
+			subject = UKR
+		}
+		hidden_effect = {
+			RUS = {
+				change_country_color = { country = ROOT } # 换色 ，后续整合注意移除
+				change_government = republic
+				add_government_reform = ERO_Exarchate_vassal_reform
+				change_religion = ROOT
+				set_ruler_culture = ROOT
+				set_ruler_religion = ROOT
+				NYDD_country_start_effect = yes
+				add_liberty_desire = -100
+			}
+			UKR = {
+				change_country_color = { country = ROOT } # 换色 ，后续整合注意移除
+				change_government = republic
+				add_government_reform = ERO_Exarchate_vassal_reform
+				change_religion = ROOT
+				set_ruler_culture = ROOT
+				set_ruler_religion = ROOT
+				NYDD_country_start_effect = yes
+				add_liberty_desire = -100
+			}
+		}
+	}
+	option = {
+		name = DD_SAN_202c
+		add_dip_power = 200
+	}
+}
+#波斯管辖区
+country_event = {
+	id = DD_SAN.203
+	title = DD_SAN.203.t
+	desc = DD_SAN.203.d
+	picture = HORDE_ON_HORSEBACK_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		any_owned_province = {
+			OR = {
+				region = persia_region
+				region = khorasan_region
+			}
+		}
+	}
+
+	option = {
+		name = DD_SAN_203a
+		trigger = {
+			any_owned_province = {
+				OR = {
+					region = persia_region
+					region = khorasan_region
+				}
+			}
+		}
+		hidden_effect = {
+			every_province = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					OR = {
+						region = persia_region
+						region = khorasan_region
+					}
+				}
+				add_core = PER
+			}
+		}
+		release = PER
+		create_subject = {
+			subject_type = ERO_Autocephaly_vassal
+			subject = PER
+		}
+		hidden_effect = {
+			PER = {
+				change_religion = ROOT
+				set_ruler_culture = ROOT
+				set_ruler_religion = ROOT
+				NYDD_country_start_effect = yes
+				add_liberty_desire = -100
+				change_government = theocracy
+				add_government_reform = leading_clergy_reform
+			}
+		}
+	}
+	option = {
+		name = DD_SAN_203b
+		trigger = {
+			any_owned_province = {
+				OR = {
+					region = persia_region
+					region = khorasan_region
+				}
+			}
+		}
+		hidden_effect = {
+			every_province = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					OR = {
+						region = persia_region
+						region = khorasan_region
+					}
+				}
+				add_core = PER
+			}
+		}
+		release = PER
+		create_subject = {
+			subject_type = ERO_Exarchate_vassal
+			subject = PER
+		}
+		hidden_effect = {
+			PER = {
+				change_country_color = { country = ROOT } # 换色 ，后续整合注意移除
+				change_government = republic
+				add_government_reform = ERO_Exarchate_vassal_reform
+				change_religion = ROOT
+				set_ruler_culture = ROOT
+				set_ruler_religion = ROOT
+				NYDD_country_start_effect = yes
+				add_liberty_desire = -100
+			}
+		}
+	}
+	option = {
+		name = DD_SAN_202c
+		add_dip_power = 200
+	}
+}
+#超事件 乌托邦
+country_event = {
+	id = DD_SAN.204
+	title = DD_SAN.204.t
+	desc = DD_SAN.204.d
+	picture = SHIP_SAILING_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			play_sound = LoR
+		}
+	}
+
+	option = {
+		name = DD_SAN_204a
+
+	}
+
+}
+#超事件，天国
+country_event = {
+	id = DD_SAN.205
+	title = DD_SAN.205.t
+	desc = DD_SAN.205.d
+	picture = SHIP_SAILING_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			play_sound = YWCAL
+		}
+	}
+
+	option = {
+		name = DD_SAN_205a
+
+	}
+
+}
+province_event = {
+	id = DD_SAN.206
+
+	is_triggered_only = yes
+	hidden = yes
+	trigger = {
+
+	}
+	immediate = {
+		BC_roman_mul_culture_province_owner_changed_effect = yes # 多元机制 拥有 已整合文化的省份 将 自动转变文化
+	}
+
+	option = {
+		name = DD_SAN_206a
+
+	}
+
+}
+#207 斯堪尼亚方言
+country_event = {
+	id = DD_SAN.207
+	title = DD_SAN.207.t
+	desc = DD_SAN.207.d
+	picture = SHIP_SAILING_eventPicture
+
+	trigger = {
+        has_government_mechanic = ERO_revanchism_power_mechanic
+        has_country_flag = start_ERO_Hellenistic_flag   # 已开启 希腊化时代
+        culture_group = byzantine
+        any_province = { # 相关地区的文化 是 希腊组
+            country_or_non_sovereign_subject_holds = ROOT
+            culture_group = ROOT
+            region = scandinavia_region
+		}
+    }
+    fire_only_once = yes
+	is_triggered_only = yes
+	after = {
+		set_country_flag = DD_SAN_greek_scania
+	}
+    option = { #推行通用语
+        name = DD_SAN.207.a
+        add_prestige_or_monarch_power = { amount = 5 }
+        add_dip_power = -33
+        custom_tooltip = DD_SAN_hellenistic_gen_tip
+
+        add_country_modifier = {
+            name = BYZ_scania_gen_modifier
+            duration = -1
+            hidden = yes
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+    }
+    option = { # 准许发展方言
+        name = DD_SAN.207.b
+        custom_tooltip = DD_SAN_hellenistic_mul_tip
+
+        add_country_modifier = {
+            name = BYZ_scania_mul_modifier
+            duration = -1
+            hidden = yes
+        }
+        custom_tooltip = DD_SAN_hellenistic_mul_cov_tip_17
+        hidden_effect = {
+            every_province = {
+                limit = {
+                    country_or_non_sovereign_subject_holds = ROOT
+                    culture_group = ROOT
+                    region = scandinavia_region
+                }
+                change_culture = BYZ_scania
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+
+}
+#208 许柏尔瑞亚方言
+country_event = {
+	id = DD_SAN.208
+	title = DD_SAN.208.t
+	desc = DD_SAN.208.d
+	picture = SHIP_SAILING_eventPicture
+
+	trigger = {
+        has_government_mechanic = ERO_revanchism_power_mechanic
+        has_country_flag = start_ERO_Hellenistic_flag   # 已开启 希腊化时代
+        culture_group = byzantine
+        any_province = { # 相关地区的文化 是 希腊组
+            country_or_non_sovereign_subject_holds = ROOT
+            culture_group = ROOT
+            OR = {
+				region = russia_region
+				region = ural_region
+			}
+		}
+    }
+    fire_only_once = yes
+	is_triggered_only = yes
+	after = {
+		set_country_flag = DD_SAN_greek_hyperborea
+	}
+    option = { #推行通用语
+        name = DD_SAN.208.a
+        add_prestige_or_monarch_power = { amount = 5 }
+        add_dip_power = -33
+        custom_tooltip = DD_SAN_hellenistic_gen_tip
+
+        add_country_modifier = {
+            name = BYZ_hyperborea_gen_modifier
+            duration = -1
+            hidden = yes
+        }
+
+        ai_chance = {
+            factor = 5
+        }
+    }
+    option = { # 准许发展方言
+        name = DD_SAN.208.b
+        custom_tooltip = DD_SAN_hellenistic_mul_tip
+
+        add_country_modifier = {
+            name = BYZ_hyperborea_mul_modifier
+            duration = -1
+            hidden = yes
+        }
+        custom_tooltip = DD_SAN_hellenistic_mul_cov_tip_18
+        hidden_effect = {
+            every_province = {
+                limit = {
+                    country_or_non_sovereign_subject_holds = ROOT
+                    culture_group = ROOT
+                    OR = {
+						region = russia_region
+						region = ural_region
+					}
+                }
+                change_culture = BYZ_hyperborea
+            }
+        }
+        ai_chance = {
+            factor = 5
+        }
+    }
+
+}
+#209 失落的世界
+country_event = {
+	id = DD_SAN.209
+	title = DD_SAN.209.t
+	desc = DD_SAN.209.d
+	picture = SHIP_SAILING_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	fire_only_once = yes
+	trigger = {
+		OR = {
+			has_government_mechanic = ERO_revanchism_power_mechanic
+			has_government_mechanic = ERO_Rome_Pax_mechanic
+		}
+	}
+
+	option = {
+		name = DD_SAN.209a
+		if = {
+			limit = {
+				has_government_mechanic = ERO_revanchism_power_mechanic
+			}
+			custom_tooltip = DD_SAN_209a_tt
+			set_country_flag = DD_SAN_lost_world_flag
+		}
+		if = {
+			limit = {
+				has_government_mechanic = ERO_Rome_Pax_mechanic
+			}
+			custom_tooltip = DD_SAN_209a_tt2
+			hidden_effect = {
+				DD_culture_integrate_effect = {
+					old = "
+					OR = {
+						culture = DD_ELY_culture
+						culture = DD_NMC_culture
+						culture = DD_acadia_culture
+					}
+					"
+					new = ERO_greek
+				}
+			}
+		}
+	}
+
+}
+#210 迷失的世界
+country_event = {
+	id = DD_SAN.210
+	title = DD_SAN.210.t
+	desc = DD_SAN.210.d
+	picture = SHIP_SAILING_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_SAN.210a
+		FROM = {
+			if = {
+				limit = {
+					is_city = no
+				}
+				add_colonysize = 100
+			}
+		}
+		add_prestige_or_monarch_power = {
+			amount = 100
+		}
+	}
+
+}
 namespace = DD_SAN_Personal_event
 
 country_event = { #拉里萨的围攻 （色萨利视角）
@@ -5263,13 +8727,33 @@ country_event = { #  阿尔巴尼亚 融合 [都拉其翁 后续]
 
     option = {
         name = DD_ERO_recover_events.9.a
-		hidden_effect = {
-			ERO_integrate_culture = {
-				selected_culture = albanian
-				changed_culture = Arvanites
-			}
-		}
-		custom_tooltip = ERO_Arvanites_integrate_tooltip
+
+
+
+        if = {
+            limit = {
+                has_government_mechanic = ERO_revanchism_power_mechanic # 希腊化路线的奖励
+            }
+            hidden_effect = {
+                ERO_integrate_culture = {
+                    selected_culture = albanian
+                    changed_culture = Arvanites
+                }
+            }
+            custom_tooltip = ERO_Arvanites_integrate_tooltip
+        }
+        else_if = {
+            limit = {
+                has_government_mechanic = ERO_Rome_Pax_mechanic # 多元路线的奖励
+            }
+            hidden_effect = {
+                ERO_integrate_culture = {
+                    selected_culture = albanian
+                    changed_culture = ERO_greek
+                }
+            }
+            custom_tooltip = ERO_Arvanites_mul_integrate_tooltip
+        }
         ai_chance = {
             factor = 5
         }
@@ -5544,7 +9028,7 @@ country_event = { #  克里特
                 }
             }
             163 = {
-                change_culture = greek
+                change_culture = ROOT
             }
         }
 	}
@@ -5581,7 +9065,7 @@ country_event = { #  Cyprus 塞浦路斯
                 }
             }
             321 = {
-                change_culture = greek
+                change_culture = ROOT
             }
         }
 	}

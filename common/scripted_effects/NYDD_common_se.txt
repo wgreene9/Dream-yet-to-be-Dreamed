@@ -1,4 +1,250 @@
 
+DD_NED_on_rebel_start = {
+
+	if = {
+		limit = {
+			tag = HOL
+		}
+		if = {
+			limit = {
+				NOT = {
+					mission_completed = NYDD_NED_stablitze
+				}
+			}
+			custom_tooltip = NYDD_NED_stablitze_tt_no_complete_HOL
+			add_stability = -1
+		}
+	}
+	else_if = {
+		limit = {
+			tag = BRB
+		}
+		if = {
+			limit = {
+				NOT = {
+					mission_completed = NYDD_NED_stablitze
+				}
+			}
+			custom_tooltip = NYDD_NED_stablitze_tt_no_complete_BRB
+			capital_scope = {
+				add_devastation = 25
+			}
+		}
+	}
+}
+
+DD_show_card = {
+	#抽了几张卡就显示几张卡
+	if = {
+		limit = {
+			1 = {
+				check_variable = {
+					21p_card_5 = 1
+				}
+			}
+		}
+		custom_tooltip = DD_21P_1a_tt_show_now_5
+	}
+	else_if = {
+		limit = {
+			1 = {
+				check_variable = {
+					21p_card_4 = 1
+				}
+			}
+		}
+		custom_tooltip = DD_21P_1a_tt_show_now_4
+	}
+	else_if = {
+		limit = {
+			1 = {
+				check_variable = {
+					21p_card_3 = 1
+				}
+			}
+		}
+		custom_tooltip = DD_21P_1a_tt_show_now_3
+	}
+	else = {
+		custom_tooltip = DD_21P_1a_tt_show_now_2
+	}
+}
+DD_show_card2 = {
+	#抽了几张卡就显示几张卡
+	if = {
+		limit = {
+			1 = {
+				check_variable = {
+					21p_card2_5 = 1
+				}
+			}
+		}
+		custom_tooltip = DD_21P_3a_tt_show_now_5
+	}
+	else_if = {
+		limit = {
+			1 = {
+				check_variable = {
+					21p_card2_4 = 1
+				}
+			}
+		}
+		custom_tooltip = DD_21P_3a_tt_show_now_4
+	}
+	else_if = {
+		limit = {
+			1 = {
+				check_variable = {
+					21p_card2_3 = 1
+				}
+			}
+		}
+		custom_tooltip = DD_21P_3a_tt_show_now_3
+	}
+	else = {
+		custom_tooltip = DD_21P_3a_tt_show_now_2
+	}
+}
+DD_gain_card = {
+	if = {
+		limit = {
+			1 = {
+				check_variable = {
+					21p_card_5 = 1
+				}
+			}
+		}
+		custom_tooltip = DD_21P_1a_tt_card_limit
+	}
+	else_if = {
+		limit = {
+			1 = {
+				check_variable = {
+					21p_card_4 = 1
+				}
+			}
+		}
+		custom_tooltip = DD_21P_1a_tt_card_one_more
+		hidden_effect = {
+			random_country = {
+				limit = {
+					ai = yes
+				}
+				country_event = {
+					id = DD_21P.15
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			1 = {
+				check_variable = {
+					21p_card_3 = 1
+				}
+			}
+		}
+		custom_tooltip = DD_21P_1a_tt_card_one_more
+		hidden_effect = {
+			random_country = {
+				limit = {
+					ai = yes
+				}
+				country_event = {
+					id = DD_21P.14
+				}
+			}
+		}
+	}
+	else = {
+		custom_tooltip = DD_21P_1a_tt_card_one_more
+		hidden_effect = {
+			random_country = {
+				limit = {
+					ai = yes
+				}
+				country_event = {
+					id = DD_21P.13
+				}
+			}
+		}
+	}
+}
+DD_gain_card2 = {
+	if = {
+		limit = {
+			1 = {
+				check_variable = {
+					21p_card2_5 = 1
+				}
+			}
+		}
+		custom_tooltip = DD_21P_1a_tt_card_limit
+	}
+	else_if = {
+		limit = {
+			1 = {
+				check_variable = {
+					21p_card2_4 = 1
+				}
+			}
+		}
+		custom_tooltip = DD_21P_1a_tt_card_one_more
+		hidden_effect = {
+			random_country = {
+				limit = {
+					ai = yes
+				}
+				country_event = {
+					id = DD_21P.25
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			1 = {
+				check_variable = {
+					21p_card2_3 = 1
+				}
+			}
+		}
+		custom_tooltip = DD_21P_1a_tt_card_one_more
+		hidden_effect = {
+			random_country = {
+				limit = {
+					ai = yes
+				}
+				country_event = {
+					id = DD_21P.24
+				}
+			}
+		}
+	}
+	else = {
+		custom_tooltip = DD_21P_1a_tt_card_one_more
+		hidden_effect = {
+			random_country = {
+				limit = {
+					ai = yes
+				}
+				country_event = {
+					id = DD_21P.23
+				}
+			}
+		}
+	}
+}
+DD_remove_subject_opinion = {
+	remove_opinion = {
+		who = ROOT
+		modifier = they_force_vassalized_us
+	}
+	remove_opinion = {
+		who = ROOT
+		modifier = they_force_unioned_us
+	}
+}
 DD_NED_update_reforming_modifier = {
 	if = {
 		limit = {
@@ -71,6 +317,12 @@ DD_enable_religion_group_great_project = {
 }
 DD_event_preview = {
 	custom_tooltip = DD_event_preview_tt
+}
+DD_event_preview_option1 = {
+	custom_tooltip = DD_event_option1_tt
+}
+DD_event_preview_option2 = {
+	custom_tooltip = DD_event_option2_tt
 }
 DD_allow_cb_imperial_effect = {
 	if = {
@@ -1846,9 +2098,11 @@ DD_call_favor_subject_into_war_effect = {
 				}
 			}
 			join_all_offensive_wars_of = ROOT
-			add_favors = {
-				who = ROOT
-				amount = -30
+			ROOT = {
+				add_favors = {
+					who = prev
+					amount = -30
+				}
 			}
 		}
 		else_if = {
@@ -1860,9 +2114,11 @@ DD_call_favor_subject_into_war_effect = {
 				}
 			}
 			join_all_offensive_wars_of = ROOT
-			add_favors = {
-				who = ROOT
-				amount = -15
+			ROOT = {
+				add_favors = {
+					who = prev
+					amount = -15
+				}
 			}
 		}
 		else_if = {
@@ -1891,15 +2147,19 @@ DD_call_favor_subject_into_war_effect = {
 						has_country_flag = DD_FRA_cheaper_call_appanage
 					}
 				}
-				add_favors = {
-					who = ROOT
-					amount = -25
+				ROOT = {
+					add_favors = {
+						who = prev
+						amount = -25
+					}
 				}
 			}
 			else = {
-				add_favors = {
-					who = ROOT
-					amount = -50
+				ROOT = {
+					add_favors = {
+						who = prev
+						amount = -50
+					}
 				}
 			}
 
@@ -1930,15 +2190,19 @@ DD_call_favor_subject_into_war_effect = {
 						has_country_flag = DD_FRA_cheaper_call_appanage
 					}
 				}
-				add_favors = {
-					who = ROOT
-					amount = -10
+				ROOT = {
+					add_favors = {
+						who = prev
+						amount = -10
+					}
 				}
 			}
 			else = {
-				add_favors = {
-					who = ROOT
-					amount = -20
+				ROOT = {
+					add_favors = {
+						who = prev
+						amount = -20
+					}
 				}
 			}
 		}
@@ -1951,9 +2215,11 @@ DD_call_favor_subject_into_war_effect = {
 				}
 			}
 			join_all_offensive_wars_of = ROOT
-			add_favors = {
-				who = ROOT
-				amount = -20
+			ROOT = {
+				add_favors = {
+					who = prev
+					amount = -20
+				}
 			}
 		}
 	}
@@ -3880,6 +4146,105 @@ DD_FRA_set_subject = {
 		}
 	}
 }
+DD_FRA_set_app_subject = {
+	if = {
+		limit = {
+			any_subject_country = {
+				capital_scope = {
+					region = france_region
+				}
+			}
+		}
+		custom_tooltip = DD_FRA_bro_annex_appanage_subject_tt
+		if = {
+			limit = {
+				NOT = {
+					any_subject_country = {
+						capital_scope = {
+							region = france_region
+						}
+						is_subject_of_type = appanage
+					}
+				}
+			}
+			custom_tooltip = DD_FRA_bro_not_appanage_subject_tt
+		}
+		else = {
+			if = {
+				limit = {
+					any_subject_country = {
+						capital_scope = {
+							region = france_region
+						}
+						is_subject_of_type = appanage
+						has_country_flag = DD_FRA_select_appanage
+					}
+				}
+				random_country = {
+					limit = {
+						capital_scope = {
+							region = france_region
+						}
+						is_subject_of_type = appanage
+						has_country_flag = DD_FRA_select_appanage
+					}
+					if = {
+						limit = {
+							exists = $tag$
+						}
+						inherit = $tag$
+					}
+					change_tag = $tag$
+					custom_tooltip = DD_FRA_bro_annex_appanage_subject_tt_give_lands
+				}
+			}
+			else = {
+				random_country = {
+					limit = {
+						capital_scope = {
+							region = france_region
+						}
+						is_subject_of_type = appanage
+					}
+					if = {
+						limit = {
+							exists = $tag$
+						}
+						inherit = $tag$
+					}
+					change_tag = $tag$
+					custom_tooltip = DD_FRA_bro_annex_appanage_subject_tt_give_lands
+				}
+			}
+		}
+	}
+	hidden_effect = {
+		if = {
+			limit = {
+				NOT = { exists = $tag$ }
+			}
+			release = $tag$
+		}
+	}
+	create_subject = {
+		subject_type = appanage
+		subject = $tag$
+		keep_liberty_desire = yes
+	}
+	custom_tooltip = " "
+	hidden_effect = {
+		#add_historical_friend = $tag$
+		$tag$ = {
+			#add_historical_friend = ROOT
+			hidden_effect = {
+				add_government_reform = appanage_reform
+			}
+			NYDD_country_start_effect = yes
+			change_religion = ROOT
+			add_liberty_desire = -25
+		}
+	}
+}
 DD_FRA_set_ally_subject = {
 	hidden_effect = {
 		if = {
@@ -3989,6 +4354,12 @@ DD_on_change_tag = {
 				set_country_flag = historical_rival_with
 			}
 		}
+		if = {
+			limit = {
+				tag = event_target:fra_iberian_ally
+			}
+			set_country_flag = used_fra_iberian_ally
+		}
 	}
 	change_tag = $tag$
 	hidden_effect = {
@@ -4016,6 +4387,13 @@ DD_on_change_tag = {
 			}
 		}
 		DD_subject_color = yes
+		if = {
+			limit = {
+				has_country_flag = used_fra_iberian_ally
+			}
+			clr_country_flag = used_fra_iberian_ally
+			save_global_event_target_as = fra_iberian_ally
+		}
 	}
 }
 DD_subject_color = {

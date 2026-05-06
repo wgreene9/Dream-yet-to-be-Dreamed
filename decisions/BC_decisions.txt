@@ -1,4 +1,295 @@
 country_decisions = {
+	ERO_show_culture_can_greek = {
+		major = yes
+		color = { 130 90 170 }
+		potential = {
+			mission_completed = SAN_dawn_is_breaking
+			has_government_mechanic = ERO_revanchism_power_mechanic
+		}
+		provinces_to_highlight = {
+			OR = {
+				AND = {
+					region = iberia_region
+					ROOT = {
+						NOT = { has_country_flag = DD_SAN_greek_iberia }
+					}
+				}
+				AND = {
+					region = france_region
+					ROOT = {
+						NOT = { has_country_flag = DD_SAN_greek_france }
+					}
+				}
+				AND = {
+					OR = {
+						area = venetia_area
+						area = lombardy_area
+						area = piedmont_area
+						area = tuscany_area
+						area = liguria_area
+						area = emilia_romagna_area
+						area = central_italy_area
+						area = lazio_area
+						area = po_valley_area
+					}
+					ROOT = {
+						NOT = { has_country_flag = DD_SAN_greek_italy }
+					}
+				}
+				AND = {
+					region = british_isles_region
+					ROOT = {
+						NOT = { has_country_flag = DD_SAN_greek_british }
+					}
+				}
+				AND = {
+					OR = {
+						region = poland_region
+						region = ruthenia_region
+						region = russia_region
+						region = baltic_region
+					}
+					ROOT = {
+						NOT = { has_country_flag = DD_SAN_greek_slavic }
+					}
+				}
+				AND = {
+					region = south_german_region
+					ROOT = {
+						NOT = { has_country_flag = DD_SAN_greek_german }
+					}
+				}
+				AND = {
+					OR = {
+						region = north_german_region
+						region = low_countries_region
+					}
+					ROOT = {
+						NOT = { has_country_flag = DD_SAN_greek_german_north }
+					}
+				}
+				AND = {
+					region = carpathia_region
+					ROOT = {
+						NOT = { has_country_flag = DD_SAN_greek_carpathia }
+					}
+				}
+				AND = {
+					region = mashriq_region
+					ROOT = {
+						NOT = { has_country_flag = DD_SAN_greek_mashriq }
+					}
+				}
+				AND = {
+					region = caucasia_region
+					ROOT = {
+						NOT = { has_country_flag = DD_SAN_greek_caucasia }
+					}
+				}
+				AND = {
+					region = egypt_region
+					ROOT = {
+						NOT = { has_country_flag = DD_SAN_greek_egypt }
+					}
+				}
+				AND = {
+					region = maghreb_region
+					ROOT = {
+						NOT = { has_country_flag = DD_SAN_greek_maghreb }
+					}
+				}
+				AND = {
+					region = arabia_region
+					ROOT = {
+						NOT = { has_country_flag = DD_SAN_greek_arabia }
+					}
+				}
+				AND = {
+					OR = {
+						region = persia_region
+						region = khorasan_region
+					}
+					ROOT = {
+						NOT = { has_country_flag = DD_SAN_greek_persia }
+					}
+				}
+				AND = {
+					region = crimea_region
+					ROOT = {
+						NOT = { has_country_flag = DD_SAN_greek_crimea }
+					}
+				}
+				AND = {
+					OR = {
+						area = croatia_area
+						area = east_adriatic_coast_area
+						area = bosnia_area
+						area = serbia_area
+						area = rascia_area
+						area = slavonia_area
+					}
+					ROOT = {
+						NOT = { has_country_flag = DD_SAN_greek_yililiya }
+					}
+				}
+			}
+			NOT = {
+				culture_group = byzantine
+			}
+		}
+		allow = {
+			custom_trigger_tooltip = {
+				tooltip = ERO_show_culture_can_greek_ttt
+				always = no
+			}
+		}
+		effect = {
+			custom_tooltip = ERO_show_culture_can_greek_tt
+			if = {
+				limit = {
+					has_country_flag = DD_SAN_greek_iberia
+				}
+				custom_tooltip = DD_SAN_greek_iberia_yes
+			}
+			else = {
+				custom_tooltip = DD_SAN_greek_iberia_no
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_SAN_greek_france
+				}
+				custom_tooltip = DD_SAN_greek_france_yes
+			}
+			else = {
+				custom_tooltip = DD_SAN_greek_france_no
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_SAN_greek_italy
+				}
+				custom_tooltip = DD_SAN_greek_italy_yes
+			}
+			else = {
+				custom_tooltip = DD_SAN_greek_italy_no
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_SAN_greek_british
+				}
+				custom_tooltip = DD_SAN_greek_british_yes
+			}
+			else = {
+				custom_tooltip = DD_SAN_greek_british_no
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_SAN_greek_slavic
+				}
+				custom_tooltip = DD_SAN_greek_slavic_yes
+			}
+			else = {
+				custom_tooltip = DD_SAN_greek_slavic_no
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_SAN_greek_german
+				}
+				custom_tooltip = DD_SAN_greek_german_yes
+			}
+			else = {
+				custom_tooltip = DD_SAN_greek_german_no
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_SAN_greek_german_north
+				}
+				custom_tooltip = DD_SAN_greek_german_north_yes
+			}
+			else = {
+				custom_tooltip = DD_SAN_greek_german_north_no
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_SAN_greek_carpathia
+				}
+				custom_tooltip = DD_SAN_greek_carpathia_yes
+			}
+			else = {
+				custom_tooltip = DD_SAN_greek_carpathia_no
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_SAN_greek_mashriq
+				}
+				custom_tooltip = DD_SAN_greek_mashriq_yes
+			}
+			else = {
+				custom_tooltip = DD_SAN_greek_mashriq_no
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_SAN_greek_caucasia
+				}
+				custom_tooltip = DD_SAN_greek_caucasia_yes
+			}
+			else = {
+				custom_tooltip = DD_SAN_greek_caucasia_no
+			}if = {
+				limit = {
+					has_country_flag = DD_SAN_greek_egypt
+				}
+				custom_tooltip = DD_SAN_greek_egypt_yes
+			}
+			else = {
+				custom_tooltip = DD_SAN_greek_egypt_no
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_SAN_greek_maghreb
+				}
+				custom_tooltip = DD_SAN_greek_maghreb_yes
+			}
+			else = {
+				custom_tooltip = DD_SAN_greek_maghreb_no
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_SAN_greek_arabia
+				}
+				custom_tooltip = DD_SAN_greek_arabia_yes
+			}
+			else = {
+				custom_tooltip = DD_SAN_greek_arabia_no
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_SAN_greek_persia
+				}
+				custom_tooltip = DD_SAN_greek_persia_yes
+			}
+			else = {
+				custom_tooltip = DD_SAN_greek_persia_no
+			}if = {
+				limit = {
+					has_country_flag = DD_SAN_greek_crimea
+				}
+				custom_tooltip = DD_SAN_greek_crimea_yes
+			}
+			else = {
+				custom_tooltip = DD_SAN_greek_crimea_no
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_SAN_greek_yililiya
+				}
+				custom_tooltip = DD_SAN_greek_yililiya_yes
+			}
+			else = {
+				custom_tooltip = DD_SAN_greek_yililiya_no
+			}
+
+		}
+	}
 	ERO_Parade_of_Return_dec1 = {  #举办凯旋式
 		color = { 130 90 170 }
 		potential = {
@@ -143,6 +434,7 @@ country_decisions = {
 			hidden_trigger = {
 				has_country_flag = enable_SAN_subject_MOE_dec_flag
 			}
+			is_at_war = no
 			custom_trigger_tooltip = {
 				tooltip = SAN_subject_MOE_decision_trigger_tooltip
 				OR = {
@@ -203,6 +495,246 @@ country_decisions = {
 		}
 		ai_will_do = {
 			factor = 100
+		}
+	}
+
+	ERO_pick_culture_to_integrate = {
+		potential = {
+			has_reform = DD_ERO_Patriarch_Tutor_reform
+			NOT = { ERO_integrated_all_cultures = yes }
+		}
+		color = { 130 105 175 }
+		allow = {
+			hidden_trigger = {
+				has_reform = DD_ERO_Patriarch_Tutor_reform
+			}
+			custom_trigger_tooltip = {
+				tooltip = ERO_can_integrate_a_culture
+				ERO_can_integrate_a_culture = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = ERO_not_integrating_a_culture
+				NOT = { ERO_integrating_a_culture = yes }
+			}
+		}
+		provinces_to_highlight = {
+			has_discovered = ROOT
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			OR = {
+
+				AND = {
+					culture_group = latin
+					ROOT = {
+						NOT = { has_country_flag = ERO_integrated_latin }
+					}
+				}
+				AND = {
+					OR = {
+						culture_group = british
+						culture_group = gaelic
+					}
+					ROOT = {
+						NOT = { has_country_flag = ERO_integrated_british }
+					}
+				}
+				AND = {
+					culture_group = french
+					ROOT = {
+						NOT = { has_country_flag = ERO_integrated_french }
+					}
+				}
+				AND = {
+					OR = {
+						culture_group = iberian
+						culture_group = adulusian_cg
+					}
+					ROOT = {
+						NOT = { has_country_flag = ERO_integrated_iberian }
+					}
+				}
+				AND = {
+					culture_group = germanic
+					ROOT = {
+						NOT = { has_country_flag = ERO_integrated_germanic }
+					}
+				}
+				AND = {
+					culture_group = south_slavic
+					NOT = {
+						culture = bulgarian
+					}
+					ROOT = {
+						NOT = { has_country_flag = ERO_integrated_south_slavic }
+					}
+				}
+				AND = {
+					culture = al_misr_arabic
+					ROOT = {
+						NOT = { has_country_flag = ERO_integrated_egyptian }
+					}
+				}
+				AND = {
+					OR = {
+						culture = kurdish
+						culture = al_suryah_arabic
+						culture = al_iraqiya_arabic
+						culture_group = DD_haiwai_cg
+					}
+					ROOT = {
+						NOT = { has_country_flag = ERO_integrated_mashriq }
+					}
+				}
+				AND = {
+					OR = {
+						culture = gulf_arabic
+						culture = bedouin_arabic
+						culture = mahri_culture
+						culture = hejazi_culture
+						culture = omani_culture
+						culture = yemeni_culture
+						culture = arabic_culture
+					}
+					ROOT = {
+						NOT = { has_country_flag = ERO_integrated_arab }
+					}
+				}
+				AND = {
+					OR = {
+						culture = turkish
+						culture = armenian
+					}
+					ROOT = {
+						NOT = { has_country_flag = ERO_integrated_anatolia }
+					}
+				}
+				AND = {
+					culture_group = carpathian
+					ROOT = {
+						NOT = { has_country_flag = ERO_integrated_carpathian }
+					}
+				}
+				AND = {
+					culture_group = maghrebi
+					ROOT = {
+						NOT = { has_country_flag = ERO_integrated_maghreb }
+					}
+				}
+			}
+		}
+		effect = {
+			country_event = { id = DD_SAN.62 }
+			custom_tooltip = ERO_pick_culture_to_integrate_tt
+			if = {
+				limit = {
+					has_country_flag = ERO_integrated_latin
+				}
+				custom_tooltip = ERO_integrated_latin_yes
+			}
+			else = {
+				custom_tooltip = ERO_integrated_latin_no
+			}
+			if = {
+				limit = {
+					has_country_flag = ERO_integrated_british
+				}
+				custom_tooltip = ERO_integrated_british_yes
+			}
+			else = {
+				custom_tooltip = ERO_integrated_british_no
+			}
+			if = {
+				limit = {
+					has_country_flag = ERO_integrated_french
+				}
+				custom_tooltip = ERO_integrated_french_yes
+			}
+			else = {
+				custom_tooltip = ERO_integrated_french_no
+			}
+			if = {
+				limit = {
+					has_country_flag = ERO_integrated_iberian
+				}
+				custom_tooltip = ERO_integrated_iberian_yes
+			}
+			else = {
+				custom_tooltip = ERO_integrated_iberian_no
+			}
+			if = {
+				limit = {
+					has_country_flag = ERO_integrated_germanic
+				}
+				custom_tooltip = ERO_integrated_germanic_yes
+			}
+			else = {
+				custom_tooltip = ERO_integrated_germanic_no
+			}
+			if = {
+				limit = {
+					has_country_flag = ERO_integrated_south_slavic
+				}
+				custom_tooltip = ERO_integrated_south_slavic_yes
+			}
+			else = {
+				custom_tooltip = ERO_integrated_south_slavic_no
+			}
+			if = {
+				limit = {
+					has_country_flag = ERO_integrated_egyptian
+				}
+				custom_tooltip = ERO_integrated_egyptian_yes
+			}
+			else = {
+				custom_tooltip = ERO_integrated_egyptian_no
+			}
+			if = {
+				limit = {
+					has_country_flag = ERO_integrated_mashriq
+				}
+				custom_tooltip = ERO_integrated_mashriq_yes
+			}
+			else = {
+				custom_tooltip = ERO_integrated_mashriq_no
+			}
+			if = {
+				limit = {
+					has_country_flag = ERO_integrated_arab
+				}
+				custom_tooltip = ERO_integrated_arab_yes
+			}
+			else = {
+				custom_tooltip = ERO_integrated_arab_no
+			}
+			if = {
+				limit = {
+					has_country_flag = ERO_integrated_anatolia
+				}
+				custom_tooltip = ERO_integrated_anatolia_yes
+			}
+			else = {
+				custom_tooltip = ERO_integrated_anatolia_no
+			}
+			if = {
+				limit = {
+					has_country_flag = ERO_integrated_carpathian
+				}
+				custom_tooltip = ERO_integrated_carpathian_yes
+			}
+			else = {
+				custom_tooltip = ERO_integrated_carpathian_no
+			}
+			if = {
+				limit = {
+					has_country_flag = ERO_integrated_maghreb
+				}
+				custom_tooltip = ERO_integrated_maghreb_yes
+			}
+			else = {
+				custom_tooltip = ERO_integrated_maghreb_no
+			}
+
 		}
 	}
 }

@@ -70,6 +70,18 @@ NYDD_AFR_mission_1 = {
 			country_event = {
 				id = DD_AFR.16
 			}
+			DD_event_preview = yes
+			tooltip = {
+				remove_country_modifier = DD_AFR_1a_modifier3
+				add_country_modifier = {
+					name = DD_AFR_16a_modifier
+					duration = 3650
+				}
+				add_country_modifier = {
+					name = DD_AFR_16a_modifier2
+					duration = -1
+				}
+			}
 		}
 	}
 	NYDD_AFR_south_desert = {
@@ -219,7 +231,20 @@ NYDD_AFR_mission_1 = {
 			country_event = {
 				id = DD_AFR.27
 			}
-
+			DD_event_preview = yes
+			tooltip = {
+				add_years_of_income = 2
+				custom_tooltip = DD_AFR_27a_tt
+				tooltip = {
+					add_province_modifier = {
+						name = DD_AFR_27a_modifier
+						duration = 9125
+					}
+				}
+				guinea_region = {
+					add_permanent_claim = ROOT
+				}
+			}
 		}
 	}
 	NYDD_AFR_west_africa = {
@@ -280,6 +305,32 @@ NYDD_AFR_mission_1 = {
 			country_event = {
 				id = DD_AFR.39
 			}
+			DD_event_preview = yes
+			tooltip = {
+				add_years_of_income = 1
+				add_country_modifier = {
+					name = DD_AFR_39a_modifier
+					duration = -1
+				}
+				sahel_region = {
+					limit = {
+						owned_by = ROOT
+					}
+					add_nationalism = -10
+				}
+				niger_region = {
+					limit = {
+						owned_by = ROOT
+					}
+					add_nationalism = -10
+				}
+				guinea_region = {
+					limit = {
+						owned_by = ROOT
+					}
+					add_nationalism = -10
+				}
+			}
 		}
 	}
 	NYDD_AFR_golden_crown = {
@@ -306,7 +357,18 @@ NYDD_AFR_mission_1 = {
 			country_event = {
 				id = DD_AFR.42
 			}
-
+			DD_event_preview = yes
+			tooltip = {
+				add_prestige_or_monarch_power = {
+					amount = 200
+				}
+				capital_scope = {
+					add_province_modifier = {
+						name = NYDD_AFR_golden_crown_modifier
+						duration = -1
+					}
+				}
+			}
 		}
 	}
 	NYDD_AFR_cross_land = {
@@ -332,6 +394,8 @@ NYDD_AFR_mission_1 = {
 			country_event = {
 				id = DD_AFR.37
 			}
+			DD_event_preview = yes
+			custom_tooltip = NYDD_AFR_cross_land_tt
 		}
 	}
 	NYDD_AFR_compromise = {
@@ -365,11 +429,31 @@ NYDD_AFR_mission_1 = {
 				country_event = {
 					id = DD_AFR.51
 				}
+				DD_event_preview = yes
+				tooltip = {
+					custom_tooltip = DD_AFR_51a_tt
+					add_yearly_manpower = -2
+					capital_scope = {
+						add_devastation = 25
+					}
+					custom_tooltip = " "
+					add_country_modifier = {
+						name = DD_AFR_51a_modifier
+						duration = 3650
+					}
+				}
 			}
 			else = {
 				custom_tooltip = NYDD_AFR_compromise_tt2
 				country_event = {
 					id = DD_AFR.52
+				}
+				DD_event_preview = yes
+				tooltip = {
+					add_country_modifier = {
+						name = DD_AFR_52a_modifier
+						duration = 3650
+					}
 				}
 			}
 		}
@@ -414,6 +498,19 @@ NYDD_AFR_mission_2 = {
 				}
 				country_event = {
 					id = DD_AFR.6
+				}
+				DD_event_preview = yes
+				tooltip = {
+					add_yearly_manpower = 2
+					add_country_modifier = {
+						name = DD_AFR_60a_modifier
+						duration = 3650
+					}
+					add_casus_belli = {
+						type = cb_crusade_pheasants
+						target = ADU
+						months = 240
+					}
 				}
 			}
 			else = {
@@ -467,6 +564,25 @@ NYDD_AFR_mission_2 = {
 			country_event = {
 				id = DD_AFR.18
 			}
+			DD_event_preview = yes
+			DD_event_preview_option1 = yes
+			tooltip = {
+				add_corruption = -2
+				remove_country_modifier = DD_AFR_1a_modifier2
+				add_country_modifier = {
+					name = DD_AFR_18a_modifier
+					duration = 9125
+				}
+			}
+			DD_event_preview_option2 = yes
+			tooltip = {
+				add_corruption = 2
+				remove_country_modifier = DD_AFR_1a_modifier2
+				add_country_modifier = {
+					name = DD_AFR_18b_modifier
+					duration = 9125
+				}
+			}
 		}
 	}
 	NYDD_AFR_nearby_future = {
@@ -510,6 +626,28 @@ NYDD_AFR_mission_2 = {
 		effect = {
 			country_event = {
 				id = DD_AFR.15
+			}
+			DD_event_preview = yes
+			tooltip = {
+				remove_country_modifier = DD_AFR_2a_modifier
+				add_country_modifier = {
+					name = DD_AFR_15a_modifier
+					duration = 9125
+				}
+				if = {
+					limit = {
+						NOT = {
+							has_reform = NYDD_AFR_new_kindom_reform
+						}
+					}
+					change_government = monarchy
+					add_government_reform = NYDD_AFR_new_kindom_reform
+					add_government_power = {
+						mechanic_type = DD_AFR_holy_war_mechanic
+						power_type = DD_AFR_holy_war_power
+						value = 80
+					}
+				}
 			}
 		}
 	}
@@ -616,12 +754,35 @@ NYDD_AFR_mission_2 = {
 			country_event = {
 				id = DD_AFR.26
 			}
-			custom_tooltip = " "
+			DD_event_preview = yes
+			tooltip = {
+				add_government_power = {
+					mechanic_type = DD_AFR_holy_war_mechanic
+					power_type = DD_AFR_holy_war_power
+					value = 10
+				}
+				add_country_modifier = {
+					name = DD_AFR_26a_modifier2
+					duration = 9125
+				}
+				custom_tooltip = DD_AFR_26a_tt
+				iberia_region = {
+					limit = {
+						country_or_non_sovereign_subject_holds = ROOT
+						NOT = {
+							religion = ROOT
+						}
+					}
+					add_province_modifier = {
+						name = DD_AFR_26a_modifier
+						duration = -1
+					}
+				}
+			}
 			if = {
 				limit = {
 					has_country_modifier = NYDD_AFR_prepare_conquest_modifier
 				}
-				custom_tooltip = " "
 				custom_tooltip = NYDD_AFR_prepare_conquest_tt_has
 				custom_tooltip = DD_AFR_25a_tt
 				hidden_effect = {
@@ -665,6 +826,25 @@ NYDD_AFR_mission_2 = {
 		effect = {
 			country_event = {
 				id = DD_AFR.44
+			}
+			DD_event_preview = yes
+			custom_tooltip = NYDD_AFR_knightland_tt
+			tooltip = {
+				if = {
+					limit = {
+						has_dlc = "Lions of the North"
+					}
+					add_country_modifier = {
+						name = DD_AFR_44b_modifier
+						duration = -1
+					}
+				}
+				else = {
+					add_country_modifier = {
+						name = DD_AFR_44b_modifier2
+						duration = -1
+					}
+				}
 			}
 		}
 	}
@@ -775,6 +955,8 @@ NYDD_AFR_mission_2 = {
 						id = DD_AFR.45
 					}
 				}
+				DD_event_preview = yes
+				custom_tooltip = NYDD_AFR_kongol_mission_tt
 			}
 			else = {
 				TT_NYDD_complete_by_dip_tt_no = yes
@@ -998,6 +1180,15 @@ NYDD_AFR_mission_3 = {
 				country_event = {
 					id = DD_AFR.14
 				}
+				DD_event_preview = yes
+				tooltip = {
+					inherit = XLN
+					add_stability = 1
+					add_country_modifier = {
+						name = DD_AFR_14a_modifier
+						duration = 9125
+					}
+				}
 			}
 			else = {
 				add_mil_power = 100
@@ -1031,6 +1222,17 @@ NYDD_AFR_mission_3 = {
 		effect = {
 			country_event = {
 				id = DD_AFR.13
+			}
+			DD_event_preview = yes
+			tooltip = {
+				add_country_modifier = {
+					name = DD_AFR_13a_modifier
+					duration = 9125
+				}
+				add_country_modifier = {
+					name = DD_AFR_13a_modifier2
+					duration = 9125
+				}
 			}
 		}
 	}
@@ -1104,13 +1306,65 @@ NYDD_AFR_mission_3 = {
 			}
 		}
 		effect = {
-			country_event = {
-				id = DD_AFR.25
-			}
-			custom_tooltip = " "
 			iberia_region = {
 				add_permanent_claim = ROOT
 			}
+			custom_tooltip = " "
+
+			country_event = {
+				id = DD_AFR.25
+			}
+			DD_event_preview = yes
+			tooltip = {
+				add_country_modifier = {
+					name = DD_AFR_25a_modifier
+					duration = 9125
+				}
+				if = {
+					limit = {
+						any_country = {
+							capital_scope = {
+								region = iberia_region
+							}
+							religion_group = muslim
+						}
+					}
+					every_country = {
+						limit = {
+							capital_scope = {
+								region = iberia_region
+							}
+							religion_group = muslim
+						}
+						reverse_add_casus_belli = {
+							type = cb_crusade_pheasants
+							target = ROOT
+						}
+					}
+				}
+				if = {
+					limit = {
+						has_country_modifier = NYDD_AFR_prepare_conquest_modifier
+					}
+					custom_tooltip = " "
+					custom_tooltip = NYDD_AFR_prepare_conquest_tt_has
+					custom_tooltip = DD_AFR_25a_tt
+					lower_andalucia_area = {
+						add_nationalism = 10
+					}
+					upper_andalucia_area = {
+						add_nationalism = 10
+					}
+					hidden_effect = {
+						extend_country_modifier = {
+							name = NYDD_AFR_prepare_conquest_modifier
+							duration = 1825
+						}
+					}
+
+				}
+			}
+
 		}
 	}
 	NYDD_AFR_jeresulem = {
@@ -1135,7 +1389,21 @@ NYDD_AFR_mission_3 = {
 			country_event = {
 				id = DD_AFR.29
 			}
-
+			DD_event_preview = yes
+			tooltip = {
+				379 = {
+					add_province_modifier = {
+						name = DD_AFR_29a_modifier
+						duration = -1
+					}
+				}
+				mashriq_region = {
+					add_permanent_claim = ROOT
+				}
+				palestine_area = {
+					add_core = ROOT
+				}
+			}
 		}
 	}
 	NYDD_AFR_crusader_king = {
@@ -1200,6 +1468,21 @@ NYDD_AFR_mission_3 = {
 		effect = {
 			country_event = {
 				id = DD_AFR.31
+			}
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = DD_AFR_31a_tt
+				add_country_modifier = {
+					name = DD_AFR_31a_modifier
+					duration = -1
+				}
+				anatolia_region = {
+					add_permanent_claim = ROOT
+				}
+				NYDD_subject_cb_effect = {
+					TAG = RUM
+					MONTH = 300
+				}
 			}
 		}
 	}
@@ -1668,6 +1951,21 @@ NYDD_AFR_mission_4 = {
 			country_event = {
 				id = DD_AFR.47
 			}
+			DD_event_preview = yes
+			DD_event_preview_option1 = yes
+			tooltip = {
+				add_country_modifier = {
+					name = DD_AFR_47a_modifier
+					duration = -1
+				}
+			}
+			DD_event_preview_option1 = yes
+			tooltip = {
+				create_subject = {
+					subject_type = DD_crusader_subject
+					subject = LAT
+				}
+			}
 		}
 	}
 	NYDD_AFR_holy_war = {
@@ -1794,6 +2092,8 @@ NYDD_AFR_mission_4 = {
 			country_event = {
 				id = DD_AFR.50
 			}
+			DD_event_preview = yes
+			custom_tooltip = NYDD_AFR_dawn_tt
 		}
 	}
 	NYDD_AFR_make_future = {
@@ -1820,7 +2120,7 @@ NYDD_AFR_mission_4 = {
 					}
 				}
 				else = {
-					crown_land_share = 0.5
+					crown_land_share = 50
 				}
 				if = {
 					limit = {
@@ -1861,6 +2161,22 @@ NYDD_AFR_mission_4 = {
 			country_event = {
 				id = DD_AFR.48
 			}
+			DD_event_preview = yes
+			custom_tooltip = NYDD_AFR_reform_army_tt
+			tooltip = {
+				add_country_modifier = {
+					name = DD_AFR_48a_modifier
+					duration = -1
+				}
+				add_country_modifier = {
+					name = DD_AFR_48b_modifier
+					duration = -1
+				}
+				add_country_modifier = {
+					name = DD_AFR_48c_modifier
+					duration = -1
+				}
+			}
 		}
 	}
 	NYDD_AFR_new_army = {
@@ -1882,7 +2198,7 @@ NYDD_AFR_mission_4 = {
 				}
 			}
 			else = {
-				crown_land_share = 0.6
+				crown_land_share = 60
 			}
 			num_of_owned_provinces_with = {
 				value = 10
@@ -2214,6 +2530,55 @@ NYDD_AFR_mission_5 = {
 			country_event = {
 				id = DD_AFR.54
 			}
+			DD_event_preview = yes
+			tooltip = {
+				if = {
+					limit = {
+						NOT = {
+							has_country_flag = DD_AFR_unlock_plantation_gui
+						}
+					}
+					custom_tooltip = DD_AFR_24a_tt
+					set_country_flag = DD_AFR_unlock_plantation_gui
+					tooltip = {
+						add_province_modifier = {
+							name = DD_AFR_plantation_modifier
+							duration = -1
+						}
+					}
+				}
+				else = {
+					add_stability_or_adm_power = yes
+				}
+				random_owned_area = {
+					limit = {
+						OR = {
+							area = algiers_area
+							area = hautes_plaines_area
+							area = western_morocco_area
+							area = northern_morocco_area
+							area = southern_morocco_area
+							area = hautes_plaines_area
+						}
+					}
+					add_base_tax = -1
+					add_devastation = 25
+				}
+				random_owned_area = {
+					limit = {
+						OR = {
+							area = algiers_area
+							area = hautes_plaines_area
+							area = western_morocco_area
+							area = northern_morocco_area
+							area = southern_morocco_area
+							area = hautes_plaines_area
+						}
+					}
+					add_base_manpower = -1
+					add_devastation = 25
+				}
+			}
 		}
 	}
 	NYDD_AFR_new_nation = {
@@ -2234,6 +2599,8 @@ NYDD_AFR_mission_5 = {
 						culture = ROOT
 						culture = maolitaniya_culture
 						culture = xln_culture
+						has_province_modifier = DD_AFR_plantation_modifier
+						has_province_modifier = DD_AFR_plantation_modifier2
 					}
 				}
 				# custom_trigger_tooltip = {
@@ -2257,21 +2624,13 @@ NYDD_AFR_mission_5 = {
 					culture = ROOT
 					culture = maolitaniya_culture
 					culture = xln_culture
+					has_province_modifier = DD_AFR_plantation_modifier
+					has_province_modifier = DD_AFR_plantation_modifier2
 				}
 			}
 		}
 		effect = {
-			if = {
-				limit = {
-					any_owned_province = {
-						culture = maolitaniya_culture
-					}
-				}
-				country_event = {
-					id = DD_AFR.34
-				}
-				custom_tooltip = " "
-			}
+
 			set_country_flag = DD_AFR_3rd_rebel_end_flag
 			custom_tooltip = NYDD_AFR_new_nation_tt
 			tooltip = {
@@ -2292,7 +2651,18 @@ NYDD_AFR_mission_5 = {
 						duration = -1
 					}
 				}
-
+			}
+			if = {
+				limit = {
+					any_owned_province = {
+						culture = maolitaniya_culture
+					}
+				}
+				country_event = {
+					id = DD_AFR.34
+				}
+				DD_event_preview = yes
+				custom_tooltip = NYDD_AFR_new_nation_tt3
 			}
 		}
 	}
@@ -2435,12 +2805,51 @@ NYDD_AFR_mission_5 = {
 			}
 		}
 		effect = {
+			thrace_area = {
+				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
 			country_event = {
 				id = DD_AFR.28
 			}
-			custom_tooltip = " "
-			thrace_area = {
-				add_permanent_claim = ROOT
+			DD_event_preview = yes
+			tooltip = {
+				361 = {
+					if = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+						}
+						cede_province = ROOT
+					}
+					add_province_modifier = {
+						name = DD_AFR_28a_modifier
+						duration = -1
+					}
+				}
+				arabia_region = {
+					add_permanent_claim = ROOT
+				}
+				custom_tooltip = " "
+				if = {
+					limit = {
+						has_country_modifier = NYDD_AFR_prepare_conquest_modifier
+					}
+					custom_tooltip = NYDD_AFR_prepare_conquest_tt_has
+					egypt_region = {
+						limit = {
+							controller = {
+								war_with = ROOT
+							}
+						}
+						change_controller = ROOT
+						add_province_modifier = {
+							name = DD_AFR_28a_modifier2
+							duration = 3650
+						}
+					}
+				}
 			}
 		}
 	}
@@ -2460,12 +2869,16 @@ NYDD_AFR_mission_5 = {
 			}
 		}
 		effect = {
+			horn_of_africa_region = {
+				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
 			country_event = {
 				id = DD_AFR.30
 			}
-			custom_tooltip = " "
-			horn_of_africa_region = {
-				add_permanent_claim = ROOT
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = NYDD_AFR_mecca_tt
 			}
 		}
 	}
@@ -2654,7 +3067,7 @@ NYDD_AFR_mission_5 = {
 				}
 			}
 			else = {
-				crown_land_share = 0.6
+				crown_land_share = 60
 			}
 			estate_loyalty = {
 				estate = estate_knight

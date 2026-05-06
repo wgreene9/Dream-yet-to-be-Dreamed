@@ -212,17 +212,32 @@ estate_burghers = {
 			has_government_attribute = has_LOM_faction
 		}
 	}
-
+	custom_name = {
+		desc = DD_estate_emporoi
+		trigger = {
+			NOT = {
+				has_country_flag = DD_is_crusader_tag
+			}
+			OR = {
+				culture_group = byzantine
+				culture_group = ERO_rome_group
+			}
+		}
+	}
+	custom_name = {
+		desc = DD_estate_latin_burgher
+		trigger = {
+			has_country_flag = DD_is_crusader_tag
+			OR = {
+				culture_group = byzantine
+				culture_group = ERO_rome_group
+			}
+		}
+	}
 	#DD
 
 	#Custom Names
-	custom_name = {
-		desc = estate_emporoi
-		trigger = {
-			tag = BYZ
-			culture_group = byzantine
-		}
-	}
+
 	custom_name = {
 		desc = estate_quartersmasters
 		trigger = {

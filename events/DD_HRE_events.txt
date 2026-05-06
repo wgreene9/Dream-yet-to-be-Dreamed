@@ -134,6 +134,15 @@ country_event = {
 				will_leave_for_free_kingdom_trigger = no
 			}
 		}
+		# trigger = {
+		# 	OR = {
+		# 		ai = no
+		# 		emperor = {
+		# 			has_country_flag = free_kingdom_early_success
+		# 		}
+		# 		has_country_flag = reined_in_for_free_kingdom
+		# 	}
+		# }
 		name = DD_HRE_3a
 		if = {
 			limit = {
@@ -146,7 +155,7 @@ country_event = {
 		if = {
 			limit = {
 				NOT = {
-					has_country_flag = reined_in_for_shadow_kingdom
+					has_country_flag = reined_in_for_free_kingdom
 				}
 			}
 			add_prestige = -20
@@ -162,8 +171,18 @@ country_event = {
 			}
 		}
 		trigger = {
-			NOT = {
-				has_country_flag = reined_in_for_shadow_kingdom
+			OR = {
+				ai = no
+				AND = {
+					NOT = {
+						has_country_flag = reined_in_for_free_kingdom
+					}
+					NOT = {
+						emperor = {
+							has_country_flag = free_kingdom_early_success
+						}
+					}
+				}
 			}
 		}
 		name = DD_HRE_3b
@@ -206,7 +225,6 @@ country_event = {
 	}
 }
 
-
 #4 教宗要求选帝侯
 country_event = {
 	id = DD_HRE.4
@@ -219,11 +237,16 @@ country_event = {
 	trigger = {
 		is_emperor = yes
 		is_year = 1460
+		NOT = {
+			is_year = 1490
+		}
 		PAP = {
 			is_part_of_hre = yes
 			NOT = {
 				is_elector = yes
 			}
+			exists = yes
+			is_subject = no
 		}
 	}
 	option = {
@@ -300,8 +323,14 @@ country_event = {
 
 	trigger = {
 		is_year = 1495
+		NOT = {
+			is_religion_enabled = protestant
+		}
 		is_emperor = yes
 		exists = PAP
+		PAP = {
+			is_subject = no
+		}
 	}
 	fire_only_once = yes
 	major = yes
@@ -484,7 +513,6 @@ country_event = {
 	}
 }
 
-
 #11 汉萨同盟解体
 country_event = {
 	id = DD_HRE.11
@@ -604,20 +632,50 @@ country_event = {
 
 	}
 }
+#13 低地饥荒
 country_event = {
 	id = DD_HRE.13
 	title = DD_HRE_13_t
 	desc = DD_HRE_13_d
-	picture = HRE_eventPicture
+	picture = FAMINE_eventPicture
 
 	is_triggered_only = yes
 
 	option = {
 		name = DD_HRE_13a
+		add_treasury = -500
+		custom_tooltip = NYDD_NED_faster_recover_5
+		hidden_effect = {
+			every_country = {
+				limit = {
+					capital_scope = {
+						region = low_countries_region
+					}
+				}
+				country_event = {
+					id = DD_HRE.14
+					days = 1
+				}
+			}
+		}
+	}
+	# 懒得做
+	# option = {
+	# 	name = DD_HRE_13b
+	# 	hidden_effect = {
+	# 		every_country = {
+	# 			limit = {
 
-
+	# 			}
+	# 		}
+	# 	}
+	# }
+	option = {
+		name = DD_HRE_13c
+		add_imperial_influence = -10
 	}
 }
+#14 帝国决定援助我们
 country_event = {
 	id = DD_HRE.14
 	title = DD_HRE_14_t
@@ -628,7 +686,7 @@ country_event = {
 
 	option = {
 		name = DD_HRE_14a
-
+		custom_tooltip = NYDD_NED_faster_recover_5
 
 	}
 }
@@ -711,6 +769,7 @@ country_event = {
 		}
 		enable_hre_leagues = yes
 
+		clr_global_flag = DD_HRE_PAP_is_elcetor_flag
 		set_global_flag = evangelical_union_happened
 		change_religion = empire_catholic
 		hidden_effect = {
@@ -719,6 +778,7 @@ country_event = {
 				join_league = catholic
 				change_religion = catholic
 				DD_change_new_religion = yes
+				elector = no
 			}
 			every_owned_province = {
 				limit = {
@@ -732,6 +792,15 @@ country_event = {
 					religion = catholic
 					NOT = {
 						tag = PAP
+					}
+					OR = {
+						is_subject = no
+						AND = {
+							is_subject = yes
+							overlord = {
+								is_part_of_hre = no
+							}
+						}
 					}
 				}
 				country_event = {
@@ -1268,6 +1337,19 @@ country_event = {
 				}
 				change_religion = empire_catholic
 			}
+			every_subject_country = {
+				limit = {
+					religion = catholic
+					is_part_of_hre = yes
+				}
+				change_religion = empire_catholic
+				every_owned_province = {
+					limit = {
+						religion = catholic
+					}
+					change_religion = empire_catholic
+				}
+			}
 		}
 		DD_change_new_religion = yes
 		ai_chance = {
@@ -1438,7 +1520,9 @@ country_event = {
 					is_elector = yes
 				}
 			}
-			elector = no
+			PAP = {
+				elector = no
+			}
 			KOL = {
 				elector = yes
 			}

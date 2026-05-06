@@ -44,7 +44,58 @@ convert_subject_to_Exarchate = {#将附属转化为将军辖区
 		always = no
 	}
 }
+convert_Exarchate_to_core = {#核心化 将军辖区
+	category = influence
 
+	require_acceptance = no
+	is_visible = {
+		has_country_flag = Convert_convert_Exarchate_to_core_flag
+		has_country_flag = enable_ERO_Exarchate_flag
+		FROM = {
+			is_subject_of = ROOT
+			is_subject_of_type = ERO_Exarchate_vassal
+		}
+		NOT = {
+			FROM = {
+				has_country_flag = core_Exarchate_vassal_flag
+		    }
+		}
+
+	}
+	is_allowed = {
+		hidden_trigger = {
+			has_country_flag = Convert_convert_Exarchate_to_core_flag
+		}
+		is_at_war = no
+		has_government_power = {
+			mechanic_type = ERO_Rome_Pax_mechanic
+			power_type = DD_ERO_Rome_Pax_power
+			value = 25
+		}
+		FROM = {
+			is_at_war = no
+			NOT = {
+				liberty_desire = 25
+			}
+			#years_in_vassalage_under = { who = ROOT  years = 10 }
+			religion = ROOT
+		}
+
+	}
+	on_accept = {
+		add_government_power = {
+			mechanic_type = ERO_Rome_Pax_mechanic
+			power_type = DD_ERO_Rome_Pax_power
+			value = -25
+		}
+		FROM = {
+			set_country_flag = core_Exarchate_vassal_flag
+		}
+	}
+	ai_will_do = {
+		always = no
+	}
+}
 convert_to_ERO_Autocephaly_vassal = {#收附自治牧首区
 	category = influence
 
@@ -77,7 +128,7 @@ convert_to_ERO_Autocephaly_vassal = {#收附自治牧首区
 		FROM = {
 			has_opinion = {
 				who = ROOT
-				value = 100
+				value = 190
 			}
 		}
 	}
@@ -423,6 +474,7 @@ integrate_subject_to_Autocephaly = { #整合自治牧首区
 	require_acceptance = no
 
 	is_visible = {
+		always = no
 		FROM = {
 			is_subject_of = ROOT
 			is_subject_of_type = ERO_Autocephaly_vassal

@@ -9,7 +9,7 @@ ERO_Exarchate_vassal = { #将军辖区
 	diplomacy_overlord_sprite = GFX_diplomacy_leadvassal # The one that the overlord sees
 	diplomacy_subject_sprite = GFX_diplomacy_amvassal	# The one that the subject sees
 
-	annex_cost_per_development = 5 # annex/integrate cost per development
+	annex_cost_per_development = 6 # annex/integrate cost per development
 	# Triggers:
 	is_potential_overlord = { always = yes } 			# This part is not copied in copy_from. Actual default is equivalent to always = yes
 
@@ -104,20 +104,23 @@ ERO_Exarchate_vassal = { #将军辖区
 		same_overlord = ERO_Exarchate_vassal
 	}
 
+	modifier_subject = clear
+	modifier_overlord = clear
 
-	#国家修正
-	#modifier_overlord = {
-		#modifier = large_colonial_nation
-		#trigger = {
-			#num_of_cities = 10
-		#}
-	#}
-	#modifier_subject = {
-		#modifier = XXX
-		#trigger = {
-			#overlord = { has_government_attribute = extra_trade_goods_for_colonial_subjects }
-		#}
-	#}
+	modifier_subject = { #核心化后的奖励
+		modifier = core_Exarchate_vassal_basic_modifer
+		trigger = {
+			has_country_flag = core_Exarchate_vassal_flag
+		}
+	}
+
+	modifier_overlord = { #核心化后的奖励
+		modifier = core_Exarchate_vassal_overlord_core_modifer #抵消外交关系占用
+		trigger = {
+			has_country_flag = core_Exarchate_vassal_flag
+		}
+	}
+
 	cities_required_for_bonuses = 0 #附属国拥有多少块土地时，宗主可以得到奖励
 	modifier_subject = {
 		modifier = ERO_Exarchate_vassal_modifier
@@ -151,6 +154,7 @@ ERO_Autocephaly_vassal = { #自治牧首区
 	sprite = GFX_icon_ERO_Autocephaly_vassal
 	diplomacy_overlord_sprite = GFX_diplomacy_leadtributary
 	diplomacy_subject_sprite = GFX_diplomacy_amtributary
+	annex_cost_per_development = 6
 	# Triggers:
 	is_potential_overlord = { always = yes } 			# This part is not copied in copy_from. Actual default is equivalent to always = yes
 
@@ -180,6 +184,7 @@ ERO_Autocephaly_vassal = { #自治牧首区
 	overlord_protects_external = yes # 宗主是否有保护义务
 	overlord_can_attack = no #宗主可以进攻
 	can_be_annexed = no # 可吞并
+	can_be_integrated = yes
 	share_rebel_popup = yes # 共享叛乱消息
 	military_focus = 0.5 #附属国在军队和要塞上花多少钱的系数
 	does_overlord_size_count_for_warscore_cost = yes

@@ -142,17 +142,62 @@ country_event = {
 		}
 	}
 }
-#7
+#7 立陶宛-基辅同盟
 country_event = {
 	id = DD_RUS.7
 	title = DD_RUS_7_t
 	desc = DD_RUS_7_d
-	picture = BATTLE_eventPicture
+	picture = DIPLOMACY_eventPicture
 
-	is_triggered_only = yes
+	fire_only_once = yes
+	major = yes
+	major_trigger = {
+		capital_scope = {
+			OR = {
+				superregion = eastern_europe_superregion
+				region = north_german_region
+				region = south_german_region
+				region = scandinavia_region
+			}
+		}
+	}
+	trigger = {
+		tag = LIT
+		is_year = 1453
+		LIT = {
+			exists = yes
+			ai = yes
+			is_subject = no
+			is_at_war = no
+		}
+		KIE = {
+			exists = yes
+			ai = yes
+			is_subject = no
+			is_at_war = no
+		}
+		OR =  {
+			LIT = {
+				any_rival_country = {
+					is_rival = KIE
+				}
+			}
+			KIE = {
+				any_rival_country = {
+					is_rival = LIT
+				}
+			}
+		}
+	}
 	option = {
 		name = DD_RUS_7a
-
+		create_alliance = KIE
+		add_historical_friend = KIE
+		remove_rival = KIE
+		KIE = {
+			remove_rival = LIT
+			add_historical_friend = LIT
+		}
 	}
 }
 #8

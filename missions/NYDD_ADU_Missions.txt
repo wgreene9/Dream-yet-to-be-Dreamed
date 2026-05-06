@@ -109,13 +109,14 @@ NYDD_ADU_mission_1_TLT = {
 			}
 		}
 		effect = {
-			country_event = {
-				id = DD_ADU.21
-			}
-			custom_tooltip = " "
 			DD_change_ruler_3_stat = {
 				amount = 1
 			}
+			country_event = {
+				id = DD_ADU.21
+			}
+			DD_event_preview = yes
+			custom_tooltip = NYDD_TLT_strike_tt
 		}
 	}
 }
@@ -183,6 +184,55 @@ NYDD_ADU_mission_1 = {
 		effect = {
 			country_event = {
 				id = DD_ADU.5
+			}
+			DD_event_preview = yes
+			tooltip = {
+				if = {
+					limit = {
+						has_global_flag = DD_ADU_ally_flag
+					}
+					custom_tooltip = DD_ADU_5a_tt2
+					set_country_flag = DD_ADU_allow_control_taifa_flag
+				}
+				if = {
+					limit = {
+						has_country_flag = DD_ADU_north_first_flag
+					}
+					DD_add_ruler_personality = {
+						personality = legendary_conqueror_personality
+					}
+				}
+				else = {
+					DD_add_ruler_personality = {
+						personality = conqueror_personality
+					}
+				}
+
+				add_country_modifier = {
+					name = DD_ADU_5a_modifier
+					duration = 9125
+				}
+				if = {
+					limit = {
+						has_country_flag = DD_ADU_north_first_flag
+					}
+					custom_tooltip = NYDD_ADU_due_to_face_north_first_tt
+					custom_tooltip = DD_ADU_5a_tt
+					hidden_effect = {
+						extend_country_modifier = {
+							name = DD_ADU_5a_modifier
+							duration = 3650
+						}
+					}
+					add_splendor = 400
+				}
+				else = {
+					add_splendor = 200
+				}
+				custom_tooltip = " "
+				iberia_region = {
+					add_permanent_claim = ROOT
+				}
 			}
 		}
 	}
@@ -263,10 +313,6 @@ NYDD_ADU_mission_1 = {
 			}
 		}
 		effect = {
-			country_event = {
-				id = DD_ADU.23
-			}
-			custom_tooltip = " "
 			sicily_area = {
 				add_permanent_claim = ROOT
 			}
@@ -275,6 +321,26 @@ NYDD_ADU_mission_1 = {
 			}
 			corsica_sardinia_area = {
 				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
+			country_event = {
+				id = DD_ADU.23
+			}
+			DD_event_preview = yes
+			DD_event_preview_option1 = yes
+			tooltip = {
+				add_years_of_income = 1
+				add_country_modifier = {
+					name = DD_ADU_23a_modifier
+					duration = 9125
+				}
+			}
+			DD_event_preview_option2 = yes
+			tooltip = {
+				create_subject = {
+					subject_type = DD_zongdu_muslim_subject
+					subject = ML1
+				}
 			}
 		}
 	}
@@ -377,7 +443,22 @@ NYDD_ADU_mission_1 = {
 			country_event = {
 				id = DD_ADU.35
 			}
-
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = NYDD_ADU_control_sea_tt
+				add_country_modifier = {
+					name = DD_ADU_35a_modifier
+					duration = -1
+				}
+				add_country_modifier = {
+					name = DD_ADU_35b_modifier
+					duration = -1
+				}
+				add_country_modifier = {
+					name = DD_ADU_35c_modifier
+					duration = -1
+				}
+			}
 		}
 	}
 	NYDD_ADU_roma = {
@@ -398,6 +479,35 @@ NYDD_ADU_mission_1 = {
 		effect = {
 			country_event = {
 				id = DD_ADU.36
+			}
+			DD_event_preview = yes
+			tooltip = {
+				118 = {
+					change_culture = ROOT
+					DD_add_religious_center_effect = {
+						religion = sunni
+					}
+				}
+				if = {
+					limit = {
+						has_country_flag = DD_ADU_decentralize_flag
+					}
+					custom_tooltip = DD_ADU_36a_tt
+					set_country_flag = allow_DD_ADU_release_ITL_flag
+					if = {
+						limit = {
+							mission_completed = NYDD_ADU_north_italy
+						}
+						custom_tooltip = DD_ADU_release_ITL_tt
+						set_country_flag = DD_ADU_ITL_buff_flag
+					}
+				}
+				else = {
+					118 = {
+						add_province_triggered_modifier = DD_ADU_adm_center
+						custom_tooltip = desc_DD_ADU_adm_center
+					}
+				}
 			}
 		}
 	}
@@ -438,7 +548,10 @@ NYDD_ADU_mission_1 = {
 					}
 				}
 			}
-			custom_tooltip = " "
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = NYDD_ADU_dream_italyya_tt_latin
+			}
 			if = {
 				limit = {
 					culture_group = maghrebi
@@ -517,13 +630,43 @@ NYDD_ADU_mission_1 = {
 			}
 		}
 		effect = {
-			country_event = {
-				id = DD_ADU.43
-			}
-			custom_tooltip = " "
 			add_country_modifier = {
 				name = NYDD_ADU_kill_fadima_modifier
 				duration = -1
+			}
+			country_event = {
+				id = DD_ADU.43
+			}
+			DD_event_preview = yes
+			DD_event_preview_option1 = yes
+			tooltip = {
+				if = {
+					limit = {
+						has_country_flag = DD_ADU_decentralize_flag
+					}
+					custom_tooltip = DD_ADU_43a_tt
+				}
+				set_country_flag = DD_ADU_43a
+				custom_tooltip = DD_ADU_43a_tt2
+				tooltip = {
+					add_local_autonomy = -25
+					add_nationalism = -10
+					add_province_modifier = {
+						name = DD_ADU_43a_modifier
+						duration = -1
+					}
+				}
+			}
+			DD_event_preview_option2 = yes
+			tooltip = {
+				custom_tooltip = DD_ADU_43a_tt2
+				tooltip = {
+					add_nationalism = -20
+					add_province_modifier = {
+						name = DD_ADU_43b_modifier
+						duration = -1
+					}
+				}
 			}
 		}
 	}
@@ -748,6 +891,10 @@ NYDD_ADU_mission_2 = {
 				country_event = {
 					id = DD_ADU.3
 				}
+				DD_event_preview = yes
+				tooltip = {
+					custom_tooltip = NYDD_ADU_face_enemy_tt2
+				}
 				#custom_tooltip = NYDD_ADU_face_enemy_tt
 			}
 			hidden_effect = {
@@ -784,6 +931,19 @@ NYDD_ADU_mission_2 = {
 			country_event = {
 				id = DD_ADU.27
 			}
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = NYDD_ADU_fate_of_adm_tt
+			}
+			DD_event_preview_option1 = yes
+			tooltip = {
+				custom_tooltip = DD_ADU_27a_tt
+			}
+			DD_event_preview_option2 = yes
+			tooltip = {
+				custom_tooltip = DD_ADU_27b_tt
+			}
+
 		}
 	}
 	NYDD_ADU_morrocan = {
@@ -815,6 +975,68 @@ NYDD_ADU_mission_2 = {
 		effect = {
 			country_event = {
 				id = DD_ADU.24
+			}
+			DD_event_preview = yes
+			tooltip = {
+				if = {
+					limit = {
+						culture_group = maghrebi
+					}
+					custom_tooltip = DD_ADU_24a_tt3
+					hidden_effect = {
+						every_owned_province = {
+							limit = {
+								culture = moroccan
+							}
+							add_nationalism = -10
+						}
+					}
+					if = {
+						limit = {
+							overlord_of = MOR
+						}
+						MOR = {
+							add_liberty_desire = -50
+							change_religion = ROOT
+						}
+					}
+					if = {
+						limit = {
+							overlord_of = FEZ
+						}
+						FEZ = {
+							add_liberty_desire = -50
+							change_religion = ROOT
+						}
+					}
+				}
+				else = {
+					add_accepted_culture_or_dip_power = {
+						culture = moroccan
+						value = 100
+					}
+					custom_tooltip = " "
+				}
+				if = {
+					limit = {
+						has_country_modifier = DD_ADU_7a_modifier
+					}
+					custom_tooltip = DD_ADU_24a_tt
+					hidden_effect = {
+						extend_country_modifier = {
+							name = DD_ADU_7a_modifier
+							duration = 3650
+						}
+					}
+				}
+				else = {
+					add_country_modifier = {
+						name = DD_ADU_7a_modifier
+						duration = 3650
+					}
+					custom_tooltip = DD_ADU_7a_tt
+				}
+				DD_ADU_maghreb_reward_tt = yes
 			}
 		}
 	}
@@ -948,10 +1170,6 @@ NYDD_ADU_mission_2 = {
 			}
 		}
 		effect = {
-			country_event = {
-				id = DD_ADU.42
-			}
-			custom_tooltip = " "
 			if = {
 				limit = {
 					has_country_flag = DD_ADU_decentralize_flag
@@ -964,6 +1182,68 @@ NYDD_ADU_mission_2 = {
 					add_province_triggered_modifier = DD_ADU_adm_center
 					custom_tooltip = desc_DD_ADU_adm_center
 				}
+			}
+			country_event = {
+				id = DD_ADU.42
+			}
+			DD_event_preview = yes
+			DD_event_preview_option1 = yes
+			tooltip = {
+				if = {
+					limit = {
+						has_country_flag = DD_ADU_decentralize_flag
+					}
+					custom_tooltip = DD_ADU_42a_tt
+				}
+				set_country_flag = DD_ADU_42a
+				medina_area = {
+					limit = {
+						owned_by = ROOT
+					}
+					add_province_modifier = {
+						name = DD_ADU_42a_modifier
+						duration = -1
+					}
+				}
+				mecca_area = {
+					limit = {
+						owned_by = ROOT
+					}
+					add_province_modifier = {
+						name = DD_ADU_42a_modifier
+						duration = -1
+					}
+				}
+				385 = {
+					DD_add_great_project = {
+						type = kaaba
+					}
+				}
+				custom_tooltip = " "
+				custom_tooltip = DD_ADU_42a_tt2
+			}
+			DD_event_preview_option2 = yes
+			tooltip = {
+				medina_area = {
+					limit = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					add_province_modifier = {
+						name = DD_ADU_42b_modifier
+						duration = -1
+					}
+				}
+				mecca_area = {
+					limit = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					add_province_modifier = {
+						name = DD_ADU_42b_modifier
+						duration = -1
+					}
+				}
+				set_country_flag = DD_ADU_42b
+				custom_tooltip = DD_ADU_42a_tt3
 			}
 		}
 	}
@@ -989,6 +1269,22 @@ NYDD_ADU_mission_2 = {
 		effect = {
 			country_event = {
 				id = DD_ADU.45
+			}
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = NYDD_ADU_reward_turks_tt
+				add_country_modifier = {
+					name = DD_ADU_45a_modifier
+					duration = -1
+				}
+				add_country_modifier = {
+					name = DD_ADU_45b_modifier
+					duration = -1
+				}
+				add_country_modifier = {
+					name = DD_ADU_45c_modifier
+					duration = -1
+				}
 			}
 		}
 	}
@@ -1052,6 +1348,10 @@ NYDD_ADU_mission_3 = {
 			country_event = {
 				id = DD_ADU.2
 			}
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = NYDD_ADU_legacy_tt
+			}
 		}
 	}
 	NYDD_ADU_taifa_union = {
@@ -1083,6 +1383,34 @@ NYDD_ADU_mission_3 = {
 		effect = {
 			country_event = {
 				id = DD_ADU.15
+			}
+			DD_event_preview = yes
+			tooltip = {
+				220 = {
+					add_devastation = 25
+				}
+				add_country_modifier = {
+					name = DD_ADU_15a_modifier
+					duration = 9125
+				}
+				if = {
+					limit = {
+						mil_tech = 7
+					}
+					capital_scope = {
+						artillery = ROOT
+						artillery = ROOT
+						artillery = ROOT
+					}
+				}
+				else = {
+					capital_scope = {
+						large_cast_bronze_mortar = ROOT
+						large_cast_bronze_mortar = ROOT
+						large_cast_bronze_mortar = ROOT
+					}
+				}
+
 			}
 		}
 	}
@@ -1120,7 +1448,7 @@ NYDD_ADU_mission_3 = {
 				limit = {
 					ai = no
 				}
-				legitimacy_equivalent = 100
+				legitimacy_equivalent = 90
 			}
 			custom_trigger_tooltip = {
 				tooltip = NYDD_ADU_claim_andalus_ttt
@@ -1143,20 +1471,29 @@ NYDD_ADU_mission_3 = {
 		}
 		provinces_to_highlight = {
 			OR = {
+				AND = {
+					region = iberia_region
+					religion_group = muslim
+					NOT = {
+						ROOT = {
+							owns_all_provinces = {
+								region = iberia_region
+								religion_group = muslim
+							}
+						}
+					}
+				}
 				area = lower_andalucia_area
 				area = upper_andalucia_area
 				area = toledo_area
 				area = alentejo_area
+				area = valencia_area
 			}
 			NOT = {
 				country_or_non_sovereign_subject_holds = ROOT
 			}
 		}
 		effect = {
-			country_event = {
-				id = DD_ADU.6
-			}
-			custom_tooltip = " "
 			if = {
 				limit = {
 					NOT = {
@@ -1188,6 +1525,71 @@ NYDD_ADU_mission_3 = {
 				change_ruler_stat = {
 					type = adm
 					amount = 1
+				}
+			}
+			custom_tooltip = " "
+			country_event = {
+				id = DD_ADU.6
+			}
+			DD_event_preview = yes
+			tooltip = {
+				DD_on_change_tag = {
+					tag = ADU
+				}
+				swap_free_idea_group = yes
+				add_country_modifier = {
+					name = centralised_state
+					duration = 3650
+				}
+				on_change_tag_effect = yes
+				remove_non_electors_emperors_from_empire_effect = yes
+				if = {
+					limit = {
+						NOT = { government_rank = 2 }
+					}
+					set_government_rank = 2
+				}
+				custom_tooltip = " "
+				change_government = monarchy
+				if = {
+					limit = {
+						has_country_flag = BDH
+					}
+					custom_tooltip = DD_ADU_6a_tt_ideas_up_BDH
+					add_government_reform = NYDD_BDH_ADU_reform
+				}
+				if = {
+					limit = {
+						has_country_flag = SEW
+					}
+					custom_tooltip = DD_ADU_6a_tt_ideas_up_SEW
+					add_government_reform = NYDD_SEW_ADU_reform
+				}
+				if = {
+					limit = {
+						has_country_flag = GRA
+					}
+					add_government_reform = NYDD_GRA_ADU_reform
+				}
+				if = {
+					limit = {
+						has_country_flag = TLT
+					}
+					custom_tooltip = DD_ADU_6a_tt_ideas_up_TLT
+					add_government_reform = NYDD_TLT_ADU_reform
+				}
+				custom_tooltip = " "
+				pyrenees_area = {
+					add_permanent_claim = ROOT
+				}
+				guyenne_area = {
+					add_permanent_claim = ROOT
+				}
+				languedoc_area = {
+					add_permanent_claim = ROOT
+				}
+				provence_area = {
+					add_permanent_claim = ROOT
 				}
 			}
 		}
@@ -1242,6 +1644,38 @@ NYDD_ADU_mission_3 = {
 			country_event = {
 				id = DD_ADU.7
 			}
+			DD_event_preview = yes
+			tooltip = {
+				add_country_modifier = {
+					name = DD_ADU_7a_modifier
+					duration = 9125
+				}
+				custom_tooltip = DD_ADU_7a_tt
+				maghreb_region = {
+					add_permanent_claim = ROOT
+				}
+				if = {
+					limit = {
+						culture_group = maghrebi
+					}
+					NYDD_subject_cb_effect = {
+						TAG = TLC
+						MONTH = 240
+					}
+					NYDD_subject_cb_effect = {
+						TAG = MOR
+						MONTH = 240
+					}
+					NYDD_subject_cb_effect = {
+						TAG = FEZ
+						MONTH = 240
+					}
+					NYDD_subject_cb_effect = {
+						TAG = ALG
+						MONTH = 240
+					}
+				}
+			}
 		}
 	}
 	NYDD_ADU_algier = {
@@ -1274,6 +1708,73 @@ NYDD_ADU_mission_3 = {
 			country_event = {
 				id = DD_ADU.25
 			}
+			DD_event_preview = yes
+			tooltip = {
+				if = {
+					limit = {
+						culture_group = maghrebi
+					}
+					custom_tooltip = DD_ADU_25a_tt
+					hidden_effect = {
+						every_owned_province = {
+							limit = {
+								OR = {
+									culture = algerian
+									culture = berber
+								}
+							}
+							add_nationalism = -10
+						}
+					}
+					if = {
+						limit = {
+							overlord_of = ALG
+						}
+						ALG = {
+							add_liberty_desire = -50
+							change_religion = ROOT
+						}
+					}
+					if = {
+						limit = {
+							overlord_of = TLC
+						}
+						TLC = {
+							add_liberty_desire = -50
+							change_religion = ROOT
+						}
+					}
+				}
+				else = {
+					add_accepted_culture_or_dip_power = {
+						culture = algerian
+						value = 100
+					}
+					custom_tooltip = " "
+				}
+
+				if = {
+					limit = {
+						has_country_modifier = DD_ADU_7a_modifier
+					}
+					custom_tooltip = DD_ADU_24a_tt
+					hidden_effect = {
+						extend_country_modifier = {
+							name = DD_ADU_7a_modifier
+							duration = 3650
+						}
+					}
+				}
+				else = {
+					add_country_modifier = {
+						name = DD_ADU_7a_modifier
+						duration = 3650
+					}
+					custom_tooltip = DD_ADU_7a_tt
+				}
+
+				DD_ADU_maghreb_reward_tt = yes
+			}
 		}
 	}
 	NYDD_ADU_untie_north_africa = {
@@ -1297,13 +1798,10 @@ NYDD_ADU_mission_3 = {
 			}
 		}
 		effect = {
-			country_event = {
-				id = DD_ADU.28
-			}
-			custom_tooltip = " "
 			egypt_region = {
 				add_permanent_claim = ROOT
 			}
+			custom_tooltip = " "
 			if = {
 				limit = {
 					any_country = {
@@ -1330,7 +1828,53 @@ NYDD_ADU_mission_3 = {
 						months = 240
 					}
 				}
+				custom_tooltip = " "
 			}
+			country_event = {
+				id = DD_ADU.28
+			}
+			DD_event_preview = yes
+			tooltip = {
+				if = {
+					limit = {
+						has_country_flag = DD_ADU_decentralize_flag
+					}
+					custom_tooltip = DD_ADU_28a_tt
+					set_country_flag = allow_DD_ADU_release_MGB_flag
+					custom_tooltip = DD_ADU_28a_tt5
+					if = {
+						limit = {
+							has_country_modifier = DD_ADU_7a_modifier
+						}
+						custom_tooltip = DD_ADU_28a_tt3
+						custom_tooltip = DD_ADU_28a_tt4
+						set_country_flag = DD_ADU_MGB_reward_flag
+					}
+				}
+				else = {
+					341 = {
+						add_province_triggered_modifier = DD_ADU_adm_center
+						custom_tooltip = desc_DD_ADU_adm_center
+					}
+					if = {
+						limit = {
+							has_country_modifier = DD_ADU_7a_modifier
+						}
+						custom_tooltip = DD_ADU_28a_tt3
+						add_country_modifier = {
+							name = DD_ADU_7a_modifier2
+							duration = -1
+						}
+					}
+					else = {
+						add_country_modifier = {
+							name = DD_ADU_7a_modifier2
+							duration = 9125
+						}
+					}
+				}
+			}
+
 		}
 	}
 	NYDD_ADU_holy_city = {
@@ -1352,14 +1896,57 @@ NYDD_ADU_mission_3 = {
 			}
 		}
 		effect = {
-			country_event = {
-				id = DD_ADU.38
-			}
-			custom_tooltip = " "
 			arabia_region = {
 				add_permanent_claim = ROOT
 			}
-
+			custom_tooltip = " "
+			country_event = {
+				id = DD_ADU.38
+			}
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = DD_ADU_38a_tt
+				379 = {
+					change_religion = ROOT
+					if = {
+						limit = {
+							NOT = {
+								has_great_project = {
+									type = holy_city_jerusalem
+									tier = 3
+								}
+							}
+						}
+						add_great_project_tier = {
+							type = holy_city_jerusalem
+							tier = 1
+						}
+					}
+					else = {
+						add_base_tax = 5
+					}
+				}
+				custom_tooltip = " "
+				set_country_flag = DD_ADU_38a
+				if = {
+					limit = {
+						379 = {
+							has_great_project = {
+								type = holy_city_jerusalem
+								tier = 3
+							}
+						}
+					}
+					379 = {
+						DD_add_religious_center_effect = {
+							religion = sunni
+						}
+					}
+				}
+				else = {
+					custom_tooltip = DD_ADU_38a_tt2
+				}
+			}
 		}
 	}
 	NYDD_ADU_invade_anatolia = {
@@ -1471,12 +2058,24 @@ NYDD_ADU_mission_3 = {
 		}
 		trigger = {
 			is_hegemon = yes
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 300
+				religion = ROOT
+			}
 		}
 		provinces_to_highlight = {
+			country_or_non_sovereign_subject_holds = ROOT
+			NOT = {
+				religion = ROOT
+			}
 		}
 		effect = {
 			country_event = {
 				id = DD_ADU.57
+			}
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = NYDD_ADU_ture_caliph_tt
 			}
 		}
 	}
@@ -1757,6 +2356,10 @@ NYDD_ADU_mission_4 = {
 			country_event = {
 				id = DD_ADU.18
 			}
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = NYDD_ADU_fate_of_christan_tt
+			}
 		}
 	}
 	NYDD_ADU_tunis = {
@@ -1780,6 +2383,52 @@ NYDD_ADU_mission_4 = {
 		effect = {
 			country_event = {
 				id = DD_ADU.26
+			}
+			DD_event_preview = yes
+			tooltip = {
+				if = {
+					limit = {
+						culture_group = maghrebi
+					}
+					custom_tooltip = DD_ADU_26a_tt
+					hidden_effect = {
+						every_owned_province = {
+							limit = {
+								OR = {
+									culture = tunisian
+								}
+							}
+							add_nationalism = -10
+						}
+					}
+				}
+				else = {
+					add_accepted_culture_or_dip_power = {
+						culture = tunisian
+						value = 100
+					}
+					custom_tooltip = " "
+				}
+				if = {
+					limit = {
+						has_country_modifier = DD_ADU_7a_modifier
+					}
+					custom_tooltip = DD_ADU_24a_tt
+					hidden_effect = {
+						extend_country_modifier = {
+							name = DD_ADU_7a_modifier
+							duration = 3650
+						}
+					}
+				}
+				else = {
+					add_country_modifier = {
+						name = DD_ADU_7a_modifier
+						duration = 3650
+					}
+					custom_tooltip = DD_ADU_7a_tt
+				}
+				DD_ADU_maghreb_reward_tt = yes
 			}
 		}
 	}
@@ -1844,7 +2493,30 @@ NYDD_ADU_mission_4 = {
 					}
 				}
 			}
-			custom_tooltip = " "
+			DD_event_preview = yes
+			tooltip = {
+				egypt_region = {
+					limit = {
+						owner = {
+							war_with = ROOT
+						}
+					}
+					cede_province = ROOT
+				}
+				if = {
+					limit = {
+						has_country_flag = DD_ADU_religious_flag
+					}
+					custom_tooltip = DD_ADU_32a_tt
+					tooltip = {
+						add_nationalism = -20
+						add_province_modifier = {
+							name = DD_ADU_32a_modifier
+							duration = 3650
+						}
+					}
+				}
+			}
 			if = {
 				limit = {
 					NOT = {
@@ -2037,10 +2709,6 @@ NYDD_ADU_mission_4 = {
 			province_id = 382
 		}
 		effect = {
-			country_event = {
-				id = DD_ADU.39
-			}
-			custom_tooltip = " "
 			382 = {
 				add_or_upgrade_courthouse_building = yes
 				add_or_upgrade_tax_building = yes
@@ -2054,8 +2722,28 @@ NYDD_ADU_mission_4 = {
 			}
 			else = {
 				custom_tooltip = NYDD_ADU_heart_of_empire_tt2
-
 			}
+			country_event = {
+				id = DD_ADU.39
+			}
+			DD_event_preview = yes
+			tooltip = {
+				capital_scope = {
+					add_base_tax = -1
+					add_base_manpower = -1
+					add_base_production = -1
+				}
+				set_capital = 382
+				382 = {
+					add_base_manpower = 2
+					add_base_production = 2
+					add_base_tax = 2
+					DD_add_religious_center_effect = {
+						religion = sunni
+					}
+				}
+			}
+
 		}
 	}
 	NYDD_ADU_old_dream = {
@@ -2097,6 +2785,31 @@ NYDD_ADU_mission_4 = {
 			}
 			country_event = {
 				id = DD_ADU.41
+			}
+			DD_event_preview = yes
+			tooltip = {
+				151 = {
+					change_religion = ROOT
+					add_devastation = 50
+					add_base_manpower = -2
+					add_base_production = -2
+					add_base_tax = -2
+					change_culture = ROOT
+				}
+				add_country_modifier = {
+					name = DD_ADU_41a_modifier
+					duration = 9125
+				}
+
+				if = {
+					limit = {
+						has_country_flag = DD_ADU_centralize_flag
+					}
+					148 = {
+						add_province_triggered_modifier = DD_ADU_adm_center
+						custom_tooltip = desc_DD_ADU_adm_center
+					}
+				}
 			}
 		}
 	}
@@ -2214,7 +2927,8 @@ NYDD_ADU_mission_5 = {
 				country_event = {
 					id = DD_ADU.4
 				}
-				custom_tooltip = " "
+				DD_event_preview = yes
+				custom_tooltip = DD_ADU_4a_tt
 			}
 
 			if = {
@@ -2311,6 +3025,17 @@ NYDD_ADU_mission_5 = {
 					country_event = {
 						id = DD_ADU.8
 					}
+					DD_event_preview = yes
+					tooltip = {
+						add_ruler_modifier = {
+							name = DD_ADU_8a_modifier
+						}
+						change_ruler_stat = {
+							type = mil
+							amount = 1
+						}
+					}
+					custom_tooltip = " "
 				}
 				if = {
 					limit = {
@@ -2407,10 +3132,6 @@ NYDD_ADU_mission_5 = {
 			}
 		}
 		effect = {
-			country_event = {
-				id = DD_MOR.18
-			}
-			custom_tooltip = " "
 			hidden_effect = {
 				set_variable = {
 					which = mor_war_win_heathen_var
@@ -2442,6 +3163,17 @@ NYDD_ADU_mission_5 = {
 					duration = 7300
 				}
 			}
+
+			country_event = {
+				id = DD_MOR.18
+			}
+			DD_event_preview = yes
+			tooltip = {
+				add_country_modifier = {
+					name = DD_MOR_18a_modifier
+					duration = -1
+				}
+			}
 		}
 	}
 	NYDD_ADU_sword_of_islam = {
@@ -2453,6 +3185,9 @@ NYDD_ADU_mission_5 = {
 		trigger = {
 			is_defender_of_faith = yes
 			is_defender_of_faith_of_tier = 4
+			183 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
 			OR = {
 				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 					value = 200
@@ -2481,7 +3216,24 @@ NYDD_ADU_mission_5 = {
 			country_event = {
 				id = DD_MOR.29
 			}
-			custom_tooltip = " "
+			DD_event_preview = yes
+			tooltip = {
+				add_prestige_or_monarch_power = {
+					amount = 100
+				}
+				change_ruler_stat = {
+					type = adm
+					amount = 1
+				}
+				change_ruler_stat = {
+					type = dip
+					amount = 1
+				}
+				change_ruler_stat = {
+					type = mil
+					amount = 1
+				}
+			}
 
 			if = {
 				limit = {
@@ -2713,7 +3465,7 @@ NYDD_ADU_mission_5 = {
 				exists = JLR
 			}
 			NOT = {
-				exists = ILK
+				exists = CHG
 			}
 		}
 		provinces_to_highlight = {
@@ -2730,7 +3482,15 @@ NYDD_ADU_mission_5 = {
 			country_event = {
 				id = DD_ADU.46
 			}
-			custom_tooltip = " "
+			DD_event_preview = yes
+			tooltip = {
+				add_country_modifier = {
+					name = DD_ADU_46a_modifier
+					duration = -1
+				}
+				set_country_flag = DD_holy_war_for_eastern_religion_flag
+				custom_tooltip = DD_ADU_46a_tt
+			}
 
 			if = {
 				limit = {

@@ -26,16 +26,17 @@ country_event = {
 		}
 		OR = {
 			reform_desire = 1
+			has_global_flag = evangelical_union_happened
 			AND = {
 				is_year = 1500
-				OR = {
-					hre_religion_locked = yes
-					hre_religion_treaty = yes
-					hre_reform_passed = erbkaisertum
-					NOT = {
-						hre_size = 1
-					}
-				}
+				# OR = {
+				# 	hre_religion_locked = yes
+				# 	hre_religion_treaty = yes
+				# 	hre_reform_passed = erbkaisertum
+				# 	NOT = {
+				# 		hre_size = 1
+				# 	}
+				# }
 			}
 		}
 		NOT = { is_religion_enabled = protestant }
@@ -56,6 +57,10 @@ country_event = {
 			NOT = {
 				hre_size = 1
 			}
+		}
+		modifier = {
+			factor = 0.1
+			is_year = 1500
 		}
 		modifier = {
 			factor = 0.5

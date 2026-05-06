@@ -259,11 +259,8 @@ stonehenge = {
 				religion_group = pagan
 			}
 			AND = {
-				culture = roman
-				province_is_or_accepts_culture = yes
-			}
-			AND = {
 				OR = {
+					culture = roman
 					culture = anglois
 					culture = english
 				}
@@ -289,11 +286,8 @@ stonehenge = {
 				religion_group = pagan
 			}
 			AND = {
-				culture = roman
-				province_is_or_accepts_culture = yes
-			}
-			AND = {
 				OR = {
+					culture = roman
 					culture = anglois
 					culture = english
 				}
@@ -309,11 +303,8 @@ stonehenge = {
 				religion_group = pagan
 			}
 			AND = {
-				culture = roman
-				province_is_or_accepts_culture = yes
-			}
-			AND = {
 				OR = {
+					culture = roman
 					culture = anglois
 					culture = english
 				}
@@ -1038,15 +1029,12 @@ parthenon = {
 				religion_group = pagan
 			}
 			AND = {
-				culture = greek
-				province_is_or_accepts_culture = yes
-			}
-			AND = {
-				culture = athenian
-				province_is_or_accepts_culture = yes
-			}
-			AND = {
-				culture = roman
+				OR = {
+					culture_group = byzantine
+					culture_group = ERO_rome_group
+					culture = athenian
+					culture = roman
+				}
 				province_is_or_accepts_culture = yes
 			}
 		}
@@ -1078,15 +1066,12 @@ parthenon = {
 				religion_group = pagan
 			}
 			AND = {
-				culture = greek
-				province_is_or_accepts_culture = yes
-			}
-			AND = {
-				culture = athenian
-				province_is_or_accepts_culture = yes
-			}
-			AND = {
-				culture = roman
+				OR = {
+					culture_group = byzantine
+					culture_group = ERO_rome_group
+					culture = athenian
+					culture = roman
+				}
 				province_is_or_accepts_culture = yes
 			}
 		}
@@ -1099,15 +1084,12 @@ parthenon = {
 				religion_group = pagan
 			}
 			AND = {
-				culture = greek
-				province_is_or_accepts_culture = yes
-			}
-			AND = {
-				culture = athenian
-				province_is_or_accepts_culture = yes
-			}
-			AND = {
-				culture = roman
+				OR = {
+					culture_group = byzantine
+					culture_group = ERO_rome_group
+					culture = athenian
+					culture = roman
+				}
 				province_is_or_accepts_culture = yes
 			}
 		}
@@ -1642,19 +1624,12 @@ petra = {
 	#can we build it?
 	build_trigger = {
 		OR = {
-			AND = {
-				culture = al_suryah_arabic
-				province_is_or_accepts_culture = yes
-			}
-			AND = {
-				culture = bedouin_arabic
-				province_is_or_accepts_culture = yes
-			}
-			AND = {
-				culture = roman
-				province_is_or_accepts_culture = yes
-			}
+			culture = al_suryah_arabic
+			culture = bedouin_arabic
+			culture = roman
 		}
+		province_is_or_accepts_culture = yes
+
 	}
 
 	#what to do when it's built
@@ -1670,37 +1645,21 @@ petra = {
 	#can our country use it?
 	can_use_modifiers_trigger = {
 		OR = {
-			AND = {
-				culture = al_suryah_arabic
-				province_is_or_accepts_culture = yes
-			}
-			AND = {
-				culture = bedouin_arabic
-				province_is_or_accepts_culture = yes
-			}
-			AND = {
-				culture = roman
-				province_is_or_accepts_culture = yes
-			}
+			culture = al_suryah_arabic
+			culture = bedouin_arabic
+			culture = roman
 		}
+		province_is_or_accepts_culture = yes
 	}
 
 	#can our country upgrade it?
 	can_upgrade_trigger = {
 		OR = {
-			AND = {
-				culture = al_suryah_arabic
-				province_is_or_accepts_culture = yes
-			}
-			AND = {
-				culture = bedouin_arabic
-				province_is_or_accepts_culture = yes
-			}
-			AND = {
-				culture = roman
-				province_is_or_accepts_culture = yes
-			}
+			culture = al_suryah_arabic
+			culture = bedouin_arabic
+			culture = roman
 		}
+		province_is_or_accepts_culture = yes
 	}
 
 	#can our country keep it or is it destroyed when we get hold of it?
@@ -7140,12 +7099,11 @@ pyramid_of_cheops = {
 				religion_group = pagan
 			}
 			AND = {
-				culture_group = turko_semitic
-				province_is_or_accepts_culture = yes
-			}
-			AND = {
-				culture = roman
-				province_is_or_accepts_culture = yes
+				OR = {
+					culture_group = turko_semitic
+					culture = roman
+				}
+				ce_is_or_accepts_culture = yes
 			}
 		}
 	}
@@ -7167,12 +7125,11 @@ pyramid_of_cheops = {
 				religion_group = pagan
 			}
 			AND = {
-				culture_group = turko_semitic
-				province_is_or_accepts_culture = yes
-			}
-			AND = {
-				culture = roman
-				province_is_or_accepts_culture = yes
+				OR = {
+					culture_group = turko_semitic
+					culture = roman
+				}
+				ce_is_or_accepts_culture = yes
 			}
 			custom_trigger_tooltip = {
 				tooltip = DD_has_enable_ttt
@@ -7190,12 +7147,11 @@ pyramid_of_cheops = {
 				religion_group = pagan
 			}
 			AND = {
-				culture_group = turko_semitic
-				province_is_or_accepts_culture = yes
-			}
-			AND = {
-				culture = roman
-				province_is_or_accepts_culture = yes
+				OR = {
+					culture_group = turko_semitic
+					culture = roman
+				}
+				ce_is_or_accepts_culture = yes
 			}
 			custom_trigger_tooltip = {
 				tooltip = DD_has_enable_ttt
@@ -9484,15 +9440,11 @@ el_escorial = {
 			always = no
 		}
 		OR = {
-			AND = {
-				culture_group = iberian
-				province_is_or_accepts_culture = yes
-			}
-			AND = {
-				culture = roman
-				province_is_or_accepts_culture = yes
-			}
+			culture = roman
+			culture_group = iberian
 		}
+		province_is_or_accepts_culture = yes
+
 	}
 
 	#what to do when it's built
@@ -9508,29 +9460,19 @@ el_escorial = {
 	#can our country use it?
 	can_use_modifiers_trigger = {
 		OR = {
-			AND = {
-				culture_group = iberian
-				province_is_or_accepts_culture = yes
-			}
-			AND = {
-				culture = roman
-				province_is_or_accepts_culture = yes
-			}
+			culture = roman
+			culture_group = iberian
 		}
+		province_is_or_accepts_culture = yes
 	}
 
 	#can our country upgrade it?
 	can_upgrade_trigger = {
 		OR = {
-			AND = {
-				culture_group = iberian
-				province_is_or_accepts_culture = yes
-			}
-			AND = {
-				culture = roman
-				province_is_or_accepts_culture = yes
-			}
+			culture = roman
+			culture_group = iberian
 		}
+		province_is_or_accepts_culture = yes
 	}
 
 	#can our country keep it or is it destroyed when we get hold of it?
@@ -17172,28 +17114,18 @@ ulm_minster_great_project = {
 
 	can_use_modifiers_trigger = {
 		OR = {
-			AND = {
-				culture_group = germanic
-				province_is_or_accepts_culture = yes
-			}
-			AND = {
-				culture = roman
-				province_is_or_accepts_culture = yes
-			}
+			culture_group = germanic
+			culture = roman
 		}
+		province_is_or_accepts_culture = yes
 	}
 
 	can_upgrade_trigger = {
 		OR = {
-			AND = {
-				culture_group = germanic
-				province_is_or_accepts_culture = yes
-			}
-			AND = {
-				culture = roman
-				province_is_or_accepts_culture = yes
-			}
+			culture_group = germanic
+			culture = roman
 		}
+		province_is_or_accepts_culture = yes
 	}
 
 	keep_trigger = {
@@ -20782,7 +20714,8 @@ al_azhar_university = {
 		}
 		country_modifiers = {
 			advisor_pool = 1
-			yearly_government_power = 0.25
+			advisor_cost = -0.1
+			#yearly_government_power = 0.25
 		}
 		on_upgraded = {
 			if = {
@@ -20824,8 +20757,9 @@ al_azhar_university = {
 		}
 		country_modifiers = {
 			advisor_pool = 1
-			idea_cost = -0.05
-			yearly_government_power = 0.5
+			idea_cost = -0.1
+			advisor_cost = -0.15
+			#yearly_government_power = 0.5
 		}
 		on_upgraded = {
 			if = {
@@ -20863,8 +20797,9 @@ al_azhar_university = {
 		}
 		country_modifiers = {
 			advisor_pool = 2
-			idea_cost = -0.05
-			yearly_government_power = 1
+			idea_cost = -0.15
+			advisor_cost = -0.2
+			#yearly_government_power = 1
 		}
 		on_upgraded = {
 			if = {

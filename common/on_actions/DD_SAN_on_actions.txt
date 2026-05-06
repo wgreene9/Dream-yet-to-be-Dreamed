@@ -161,6 +161,17 @@ on_province_owner_change = {
 		}
 
 	}
+	# 多元路线的相关效果
+	if = {
+		limit = {  # 治下 希腊 文化组 省份 将被纳入 罗马 文化组
+			culture_group = byzantine
+			owner = {
+				has_country_flag = ERO_Roman_greek_enable_flag
+				culture_group = ERO_rome_group
+			}
+		}
+		change_culture = ERO_greek
+	}
 }
 
 
@@ -218,6 +229,9 @@ on_battle_won_country = {
 			}
 		"
 	}
+}
 
-
+#必须比00后加载。
+on_mandate_of_heaven_gained = {
+	DD_on_mandate_of_heaven_gained_effect = yes
 }

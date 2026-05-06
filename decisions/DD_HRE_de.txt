@@ -7,6 +7,7 @@ country_decisions = {
 			emperor = {
 				tag = SWA
 			}
+			ai = yes
 			NOT = {
 				hre_reform_passed = emperor_imperial_estates
 			}
@@ -236,6 +237,9 @@ country_decisions = {
 			has_global_flag = emperor_trying_to_avert_free_kingdom
 			NOT = { has_global_flag = franchs_leave_hre }
 			NOT = { is_year = 1500 }
+			NOT = {
+				has_country_flag = free_kingdom_early_success
+			}
 		}
 		provinces_to_highlight = {
 			owner = {
@@ -244,21 +248,43 @@ country_decisions = {
 			}
 		}
 		allow = {
-
+			is_emperor = yes
+			custom_trigger_tooltip = {
+				tooltip = emperor_trying_to_avert_free_kingdom_tt
+				has_global_flag = emperor_trying_to_avert_free_kingdom
+			}
 			custom_trigger_tooltip = {
 				tooltip = DD_emp_control_free_kingdom_ttt
-				NOT = {
-					any_country = {
-						will_leave_for_shadow_kingdom_trigger = yes
-						is_shadow_kingdom_eligible_trigger = yes
-						OR = {
-							is_subject = no
-							AND = {
-								is_subject = yes
-								overlord = { # overlord chooses for their vassals if eligible to leave themselves
-									NOT = {
-										is_part_of_hre = yes
-										capital_scope = { region = italy_region }
+				france_region = {
+					type = all
+					OR = {
+						area = brittany_area
+						is_part_of_hre = yes
+					}
+					OR = {
+						area = brittany_area
+						country_or_subject_holds = ROOT
+						owner = {
+							OR = {
+								has_country_flag = reined_in_for_free_kingdom
+								alliance_with = emperor
+								has_opinion = {
+									who = emperor
+									value = 150
+								}
+								is_subject_of = emperor
+								has_reform = free_city
+							}
+							is_freekingdom_trigger = yes
+							OR = {
+								is_subject = no
+								AND = {
+									is_subject = yes
+									overlord = { # overlord chooses for their vassals if eligible to leave themselves
+										is_part_of_hre = no
+										NOT = {
+											capital_scope = { region = france_region }
+										}
 									}
 								}
 							}
@@ -271,8 +297,8 @@ country_decisions = {
 			set_country_flag = free_kingdom_early_success
 			every_country = {
 				limit = {
-					is_shadow_kingdom_eligible_trigger = yes
-					will_leave_for_shadow_kingdom_trigger = yes
+					will_leave_for_free_kingdom_trigger = yes
+					is_freekingdom_trigger = yes
 					OR = {
 						is_subject = no
 						AND = {
@@ -280,13 +306,21 @@ country_decisions = {
 							overlord = { # overlord chooses for their vassals if eligible to leave themselves
 								NOT = {
 									is_part_of_hre = yes
-									capital_scope = { region = italy_region }
+									capital_scope = { region = france_region }
 								}
 							}
 						}
 					}
 				}
 				custom_tooltip = shadow_kingdom_will_leave_info_decision_tt
+			}
+			every_country = {
+				limit = {
+					is_freekingdom_trigger = yes
+				}
+				country_event = {
+					id = DD_HRE.3
+				}
 			}
 			# country_event = {
 			# 	id = shadow_kingdom.3

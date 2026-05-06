@@ -31,6 +31,8 @@ country_event = { #濒死之息
 				value = 50
 			}
 		}
+		custom_tooltip = " "
+		custom_tooltip = DD_FEZ_zheyan_decision_desc
 		ai_chance = {
 			factor = 1
 		}
@@ -58,10 +60,13 @@ country_event = { #全伊比利亚皇帝
 		set_government_rank = 3
 		custom_tooltip = DD_FEZ.1.a.t
 		hidden_effect = {
-			add_country_modifier = {
-				name = DD_FEZ.1.a_buff
-				duration = -1
-			}
+			remove_country_modifier = DD_FEZ_2_9_buff
+			remove_country_modifier = DD_FEZ_2_8_buff
+			remove_country_modifier = DD_FEZ_1_9_buff
+		}
+		add_country_modifier = {
+			name = DD_FEZ.1.a_buff
+			duration = -1
 		}
 	}
 }
@@ -81,7 +86,7 @@ country_event = { #往昔的岁月
 			NOT = {
 				unrest = 1
 			}
-			religion_group = ROOT
+			religion = ROOT
 			NOT = {
 				culture_group = ROOT
 			}
@@ -439,6 +444,38 @@ country_event = { #何物为真
 		}
 		add_stability = -1
 		set_country_flag = DD_FEZ_4_14_huanzheng_flag
+		custom_tooltip = " "
+		if = {
+			limit = {
+				heir_has_personality = DD_FEZ_YIGENAXIU_personality
+			}
+			change_heir_stat = {
+				type = adm
+				amount = 1
+			}
+			change_heir_stat = {
+				type = dip
+				amount = 1
+			}
+			change_heir_stat = {
+				type = mil
+				amount = 1
+			}
+		}
+		else = {
+			change_ruler_stat = {
+				type = adm
+				amount = 1
+			}
+			change_ruler_stat = {
+				type = dip
+				amount = 1
+			}
+			change_ruler_stat = {
+				type = mil
+				amount = 1
+			}
+		}
 	}
 }
 
@@ -455,6 +492,7 @@ country_event = { #圣战激励
 			power_type = DD_FEZ_shezheng_power
 			value = 10
 		}
+		custom_tooltip = " "
 		add_adm_power = -100
 		custom_tooltip = DD_FEZ.13.a.t
 		set_country_flag = improved_expansionist_zealotry
@@ -466,11 +504,12 @@ country_event = { #圣战激励
 			power_type = DD_FEZ_shezheng_power
 			value = -10
 		}
+		custom_tooltip = " "
 		if = {
 			limit = {
 				heir_has_personality = DD_FEZ_YIGENAXIU_personality
 			}
-			change_ruler_stat = {
+			change_heir_stat = {
 				type = mil
 				amount = 1
 			}
@@ -481,7 +520,6 @@ country_event = { #圣战激励
 				amount = 1
 			}
 		}
-
 		add_ruler_personality = DD_ARA_shizijunzhiwang_personality
 	}
 }

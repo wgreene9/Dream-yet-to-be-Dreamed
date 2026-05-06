@@ -1,0 +1,168 @@
+
+
+SAN_monarchy = {
+	rank = {
+		1 = PRINCEDOM
+		2 = KINGDOM
+		3 = EMPIRE
+	}
+
+	ruler_male = {
+		1 = DESPOT
+		2 = GREAT_DOSPOTE
+		3 = BASILEUS
+	}
+
+	ruler_female = {
+		1 = DESPOTISSA
+		2 = GREAT_DESPOTISSA
+		3 = BASILISSA
+	}
+
+	consort_male = {
+		1 = DESPOT
+		2 = GREAT_DOSPOTE
+		3 = BASILEUS
+	}
+
+	consort_female = {
+		1 = DESPOTISSA
+		2 = GREAT_DESPOTISSA
+		3 = BASILISSA
+	}
+
+	heir_male = {
+		1 = PRINCE
+		2 = DESPOT
+		3 = SYMBASILEUS
+	}
+
+	heir_female = {
+		1 = PRINCESS
+		2 = DESPOTISSA
+		3 = SYMBASILISSA
+	}
+
+	trigger = {
+		government = monarchy
+		culture_group = byzantine
+		OR = {
+			tag = SAN
+			has_reform = DD_SAN_Thessaloniki_Despotate_reform
+		}
+	}
+}
+
+Eastern_Rome_monarchy = {
+	rank = {
+		1 = PRINCEDOM
+		2 = KINGDOM
+		3 = EMPIRE
+	}
+
+	ruler_male = {
+		1 = DESPOT
+		2 = AUTOKRATOR
+		3 = BASILEUS
+	}
+
+	ruler_female = {
+		1 = DESPOTISSA
+		2 = AUTOKRATEIRA
+		3 = BASILISSA
+	}
+
+	consort_male = {
+		1 = PRINCE_CONSORT
+		2 = PRINCE_CONSORT
+		3 = PRINCE_CONSORT
+	}
+
+	consort_female = {
+		1 = DESPOTISSA
+		2 = AUTOKRATEIRA
+		3 = BASILISSA
+	}
+
+	heir_male = {
+		1 = PRINCE
+		2 = DESPOT
+		3 = SYMBASILEUS
+	}
+
+	heir_female = {
+		1 = PRINCESS
+		2 = DESPOTISSA
+		3 = SYMBASILISSA
+	}
+
+	trigger = {
+		government = monarchy
+		OR = {
+			tag = ERO
+			was_tag = ERO
+			primary_culture = ERO_greek
+		}
+		NOT = {
+			has_country_flag = ERO_Accept_Augustus_title_flag
+		}
+	}
+}
+
+gov_KRO_Rome_empire = { #罗帝
+	rank = {
+		3 = EMPIRE
+	}
+	ruler_male = {
+		3 = AUGUSTUS #奥古斯都
+	}
+	ruler_female = {
+		3 = AUGUSTA #奥古斯塔
+	}
+	consort_male = {
+		3 = AUGUSTUS
+	}
+	consort_female = {
+		3 = AUGUSTA
+	}
+	heir_male = {
+		3 = Nobilissimus_Caesar #最尊贵的凯撒(男)
+	}
+	heir_female = {
+		3 = Nobilissima_Caesar #最尊贵的凯撒(女)
+	}
+	trigger = {
+		government_rank = 3
+		government = monarchy
+		OR = {
+			tag = ERO
+			was_tag = ERO
+			primary_culture = ERO_greek
+		}
+
+	}
+}
+
+gov_roma_general_vassal = {
+	rank = {
+		1 = CAPTAINCY
+		2 = CAPTAINCY
+		3 = CAPTAINCY
+	}
+
+	ruler_male = {
+		1 = CAPTAIN_GENERAL
+		2 = CAPTAIN_GENERAL
+		3 = CAPTAIN_GENERAL
+	}
+
+	ruler_female = {
+		1 = CAPTAIN_GENERAL_fem
+		2 = CAPTAIN_GENERAL_fem
+		3 = CAPTAIN_GENERAL_fem
+	}
+	trigger = {
+		is_subject_of_type = ERO_Exarchate_vassal
+		government = republic
+	}
+}

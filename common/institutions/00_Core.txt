@@ -347,6 +347,10 @@ renaissance = {
 				culture_group = byzantine
 				region = balkan_region
 			}
+			AND = {
+				culture_group = ERO_rome_group
+				region = balkan_region
+			}
 		}
 		is_state = yes
 		NOT = { province_id = 126 }
@@ -418,13 +422,19 @@ renaissance = {
 		modifier = {
 			factor = 1
 			potential = {
-				culture_group = byzantine
+				OR = {
+					culture_group = byzantine
+					culture_group = ERO_rome_group
+				}
 				region = balkan_region
 			}
 			custom_trigger_tooltip = {
 				tooltip = tooltip_balkan_greek_capital
 				is_capital = yes
-				culture_group = byzantine
+				OR = {
+					culture_group = byzantine
+					culture_group = ERO_rome_group
+				}
 				region = balkan_region
 			}
 		}

@@ -2146,6 +2146,9 @@ country_event = {
 					has_estate_privilege = DD_estate_noble_FRA_PRO_S
 					has_estate_privilege = DD_estate_noble_FRA_minor_S
 				}
+				NOT = {
+					has_country_flag = DD_FRA_35b_flag
+				}
 			}
 			custom_tooltip = DD_FRA_35b_tt2
 			set_country_flag = DD_FRA_35b_flag
@@ -2643,6 +2646,14 @@ country_event = {
 	picture = CONQUEST_eventPicture
 
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			set_country_flag = DD_FRA_inherit_appanage_unlock
+		}
+	}
+	after = {
+		clr_country_flag = DD_FRA_inherit_appanage_unlock
+	}
 	option = {
 		name = DD_FRA_39a
 		trigger = {
@@ -2739,6 +2750,7 @@ country_event = {
 		}
 		custom_tooltip = DD_FRA_39b_tt
 	}
+
 	option = {
 		name = DD_FRA_39c
 		trigger = {
@@ -2818,6 +2830,76 @@ country_event = {
 		}
 		custom_tooltip = DD_FRA_39b_tt
 	}
+	option = {
+		name = DD_FRA_39e
+		trigger = {
+			has_country_flag = DD_FRA_bro_path_flag
+		}
+		hidden_effect = {
+			every_province = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					OR = {
+						area = home_counties_area
+						area = east_anglia_area
+						area = east_midlands_area
+						area = west_midlands_area
+						area = wales_area
+						area = scottish_marches_area
+						area = yorkshire_area
+					}
+					NOT = {
+						owned_by = ENG
+					}
+				}
+				cede_province = ROOT
+				add_core = ENG
+				remove_core = ROOT
+			}
+		}
+
+		DD_FRA_set_app_subject = {
+			tag = ENG
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					OR = {
+						area = home_counties_area
+						area = east_anglia_area
+						area = east_midlands_area
+						area = west_midlands_area
+						area = wales_area
+						area = scottish_marches_area
+						area = yorkshire_area
+					}
+				}
+				cede_province = ENG
+			}
+			france_region = {
+				limit = {
+					owned_by = ENG
+				}
+				cede_province = ROOT
+				add_core = ROOT
+			}
+		}
+		ENG = {
+			set_country_flag = DD_FRA_spread_anglois_flag
+			if = {
+				limit = {
+					NOT = {
+						has_idea_group = exploration_ideas
+					}
+				}
+				add_idea_group = exploration_ideas
+			}
+			DD_change_primary_culture = {
+				culture = anglois
+			}
+		}
+		custom_tooltip = DD_FRA_39b_tt
+	}
 }
 #40 爱尔兰的归属
 country_event = {
@@ -2827,6 +2909,14 @@ country_event = {
 	picture = FARMING_eventPicture
 
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			set_country_flag = DD_FRA_inherit_appanage_unlock
+		}
+	}
+	after = {
+		clr_country_flag = DD_FRA_inherit_appanage_unlock
+	}
 	#
 	option = {
 		name = DD_FRA_40a
@@ -2864,9 +2954,13 @@ country_event = {
 			}
 		}
 		hidden_effect = {
-			every_owned_province = {
+			every_province = {
 				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
 					is_ireland_province_group = yes
+					NOT = {
+						owned_by = IRE
+					}
 				}
 				add_core = IRE
 				remove_core = ROOT
@@ -2940,13 +3034,17 @@ country_event = {
 			}
 		}
 		hidden_effect = {
-			every_owned_province = {
+			every_province = {
 				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
 					OR = {
 						is_ireland_province_group = yes
 						area = lowlands_area
 						area = highlands_area
 						area = kingdom_of_the_isles_area
+					}
+					NOT = {
+						owned_by = HSC
 					}
 				}
 				add_core = HSC
@@ -2966,6 +3064,52 @@ country_event = {
 		}
 
 	}
+	option = {
+		name = DD_FRA_40f
+		trigger = {
+			any_owned_province = {
+				is_ireland_province_group = yes
+			}
+			has_country_flag = DD_FRA_bro_path_flag
+		}
+		hidden_effect = {
+			every_province = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					is_ireland_province_group = yes
+					NOT = {
+						owned_by = IRE
+					}
+				}
+				add_core = IRE
+				remove_core = ROOT
+				cede_province = ROOT
+			}
+		}
+		DD_FRA_set_app_subject = {
+			tag = IRE
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					is_ireland_province_group = yes
+				}
+				cede_province = IRE
+			}
+			france_region = {
+				limit = {
+					owned_by = IRE
+				}
+				cede_province = ROOT
+				add_core = ROOT
+			 }
+		}
+		custom_tooltip = " "
+		country_event = {
+			id = DD_FRA.400
+			days = 1
+		}
+	}
 }
 #400 苏格兰的归属
 country_event = {
@@ -2975,6 +3119,14 @@ country_event = {
 	picture = FARMING_eventPicture
 
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			set_country_flag = DD_FRA_inherit_appanage_unlock
+		}
+	}
+	after = {
+		clr_country_flag = DD_FRA_inherit_appanage_unlock
+	}
 	#
 	option = {
 		name = DD_FRA_400a
@@ -3097,6 +3249,59 @@ country_event = {
 		}
 
 	}
+	option = {
+		name = DD_FRA_39e
+		trigger = {
+			any_owned_province = {
+				OR = {
+					area = lowlands_area
+					area = highlands_area
+					area = kingdom_of_the_isles_area
+				}
+			}
+			has_country_flag = DD_FRA_bro_path_flag
+		}
+		hidden_effect = {
+			every_province = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					OR = {
+						area = lowlands_area
+						area = highlands_area
+						area = kingdom_of_the_isles_area
+					}
+					NOT = {
+						owned_by = SCO
+					}
+				}
+				add_core = SCO
+				remove_core = ROOT
+				cede_province = ROOT
+			}
+		}
+		DD_FRA_set_app_subject = {
+			tag = SCO
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					OR = {
+						area = lowlands_area
+						area = highlands_area
+						area = kingdom_of_the_isles_area
+					}
+				}
+				cede_province = SCO
+			}
+			france_region = {
+				limit = {
+					owned_by = SCO
+				}
+				cede_province = ROOT
+				add_core = ROOT
+			 }
+		}
+	}
 }
 #41 上升的军人群体
 country_event = {
@@ -3204,6 +3409,15 @@ country_event = {
 	picture = CONQUEST_eventPicture
 
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			set_country_flag = DD_FRA_inherit_appanage_unlock
+		}
+	}
+	after = {
+		clr_country_flag = DD_FRA_inherit_appanage_unlock
+	}
+
 	option = {
 		name = DD_FRA_45a
 		custom_tooltip = DD_FRA_45a_tt
@@ -3317,6 +3531,48 @@ country_event = {
 				duration = -1
 				power = 100
 				key = DD_FRA_45d_KEY
+			}
+		}
+	}
+	option = {
+		name = DD_FRA_39e
+		trigger = {
+			has_country_flag = DD_FRA_bro_path_flag
+		}
+		hidden_effect = {
+			every_province = {
+				limit = {
+					region = low_countries_region
+					NOT = {
+						culture = wallonian
+					}
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				cede_province = ROOT
+				add_core = NED
+				remove_core = ROOT
+			}
+		}
+		DD_FRA_set_app_subject = {
+			tag = NED
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					region = low_countries_region
+					NOT = {
+						culture = wallonian
+					}
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				cede_province = NED
+			}
+			france_region = {
+				limit = {
+					owned_by = NED
+				}
+				cede_province = ROOT
+				add_core = ROOT
 			}
 		}
 	}
@@ -3539,6 +3795,9 @@ country_event = {
 				limit = {
 					colonial_region = colonial_eastern_america
 					country_or_non_sovereign_subject_holds = ROOT
+					NOT = {
+						owned_by = FROM
+					}
 				}
 				if = {
 					limit = {
@@ -3693,6 +3952,14 @@ country_event = {
 	picture = FORT_eventPicture
 
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			set_country_flag = DD_FRA_inherit_appanage_unlock
+		}
+	}
+	after = {
+		clr_country_flag = DD_FRA_inherit_appanage_unlock
+	}
 	option = {
 		name = DD_FRA_51a
 
@@ -3701,12 +3968,14 @@ country_event = {
 				culture = swiss
 			}
 			change_culture = swiss_french
+			add_local_autonomy = -25
 		}
 		romandie_area = {
 			limit = {
 				culture = swiss
 			}
 			change_culture = swiss_french
+			add_local_autonomy = -25
 		}
 		hidden_effect = {
 			every_subject_country = {
@@ -3781,6 +4050,67 @@ country_event = {
 			override_country_name = SWI_MIL
 		}
 	}
+	option = {
+		name = DD_FRA_39e
+		trigger = {
+			has_country_flag = DD_FRA_bro_path_flag
+		}
+		hidden_effect = {
+			every_province = {
+				limit = {
+					OR = {
+						area = switzerland_area
+						area = romandie_area
+					}
+					NOT = {
+						owned_by = SWI
+					}
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				cede_province = ROOT
+				add_core = SWI
+				remove_core = ROOT
+			}
+		}
+		DD_FRA_set_app_subject = {
+			tag = SWI
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					OR = {
+						area = switzerland_area
+						area = romandie_area
+					}
+				}
+				cede_province = SWI
+			}
+			france_region = {
+				limit = {
+					owned_by = SWI
+				}
+				cede_province = ROOT
+				add_core = ROOT
+			}
+			SWI = {
+				change_primary_culture = swiss_french
+				every_owned_province = {
+					limit = {
+						OR = {
+							area = switzerland_area
+							area = romandie_area
+						}
+					}
+					province_event = {
+						id = DD_FRA.147
+						days = 1825
+						random = 1825
+					}
+				}
+			}
+		}
+		custom_tooltip = DD_FRA_SWI_app_tt
+	}
 }
 #52 以血偿血
 country_event = {
@@ -3792,7 +4122,12 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = DD_FRA_52a
+
 		custom_tooltip = DD_FRA_52a_tt
+		add_country_modifier = {
+			name = DD_FRA_52a_modifier2
+			duration = 9125
+		}
 		custom_tooltip = DD_FRA_52a_tt2
 		set_country_flag = DD_FRA_52a
 		tooltip = {
@@ -3824,10 +4159,7 @@ country_event = {
 				}
 			}
 		}
-		add_country_modifier = {
-			name = DD_FRA_52a_modifier
-			duration = 9125
-		}
+
 
 	}
 
@@ -3845,7 +4177,11 @@ country_event = {
 			SP8 = {
 				override_country_name = IBERIQUE
 			}
+			set_country_flag = DD_FRA_inherit_appanage_unlock
 		}
+	}
+	after = {
+		clr_country_flag = DD_FRA_inherit_appanage_unlock
 	}
 	option = {
 		name = DD_FRA_53a
@@ -4013,6 +4349,82 @@ country_event = {
 		}
 	}
 	option = {
+		name = DD_FRA_39e
+		trigger = {
+			has_country_flag = DD_FRA_bro_path_flag
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					overlord_of = CAT
+					has_country_flag = DD_FRA_restore_CAT
+				}
+				CAT = {
+					change_tag = SP8
+					override_country_name = IBERIQUE
+				}
+			}
+			else = {
+				random_owned_province = {
+					limit = {
+						region = iberia_region
+					}
+					add_core = SP8
+				}
+			}
+			iberia_region = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = {
+						owned_by = SP8
+					}
+				}
+				cede_province = ROOT
+				add_core = SP8
+				remove_core = ROOT
+			}
+		}
+		DD_FRA_set_app_subject = {
+			tag = SP8
+		}
+		hidden_effect = {
+			iberia_region = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+					NOT = {
+						owned_by = SP8
+					}
+				}
+				add_core = SP8
+				cede_province = SP8
+			}
+			france_region = {
+				limit = {
+					owned_by = SP8
+				}
+				cede_province = ROOT
+				add_core = ROOT
+			 }
+			SP8 = {
+				set_country_flag = NOT_use_FRA_idea_flag
+				set_country_flag = use_SP9_idea_flag
+				swap_free_idea_group = yes
+				change_country_color = {
+					country = ASU
+				}
+				if = {
+					limit = {
+						NOT = {
+							has_idea_group = exploration_ideas
+						}
+					}
+					add_idea_group = exploration_ideas
+				}
+				override_country_name = IBERIQUE
+			}
+		}
+	}
+	option = {
 		name = DD_FRA_53a2
 		trigger = {
 			has_country_flag = DD_FRA_iberia_friend_flag
@@ -4042,6 +4454,16 @@ country_event = {
 		name = DD_FRA_53b2
 		trigger = {
 			has_country_flag = DD_FRA_iberia_friend_flag
+			event_target:fra_iberian_ally = {
+				ai = yes
+				exists = yes
+			}
+		}
+		event_target:fra_iberian_ally = {
+			add_trust = {
+				who = ROOT
+				value = -50
+			}
 		}
 		custom_tooltip = DD_FRA_53b2_tt
 		set_country_flag = DD_FRA_iberia_control_flag
@@ -5335,6 +5757,9 @@ country_event = {
 	option = {
 		name = DD_FRA_77b
 		trigger = {
+			PAP = {
+				ai = yes
+			}
 		}
 		remove_country_modifier = NYDD_FRA_holy_seat_modifier
 		if = {
@@ -5419,6 +5844,9 @@ country_event = {
 					NOT = {
 						owned_by = ROOT
 					}
+					owner = {
+						ai = yes
+					}
 				}
 				cede_province = ROOT
 			}
@@ -5444,7 +5872,11 @@ country_event = {
 			TTS = {
 				override_country_name = SIC_NAME2
 			}
+			set_country_flag = DD_FRA_inherit_appanage_unlock
 		}
+	}
+	after = {
+		clr_country_flag = DD_FRA_inherit_appanage_unlock
 	}
 	option = {
 		name = DD_FRA_78a
@@ -5695,6 +6127,7 @@ country_event = {
 			duration = -1
 		}
 	}
+
 	after = {
 		if = {
 			limit = {
@@ -6925,6 +7358,25 @@ country_event = {
 				set_country_flag = DD_FRA_leave_subject_flag
 			}
 		}
+		if = {
+			limit = {
+				any_subject_country = {
+					OR = {
+						is_subject_of_type = appanage
+						is_subject_of_type = DD_FRA_appanage2
+					}
+				}
+			}
+			every_subject_country = {
+				limit = {
+					OR = {
+						is_subject_of_type = DD_FRA_ally_subject
+						is_subject_of_type = EDG_BRI_march
+					}
+				}
+				add_liberty_desire = 50
+			}
+		}
 		custom_tooltip = " "
 		complete_mission = NYDD_FRA_unknow_rev_misison
 		swap_non_generic_missions = yes
@@ -7491,7 +7943,24 @@ country_event = {
 		add_stability_or_adm_power = yes
 	}
 	after = {
+
 		set_country_flag = DD_FRA_mil_good_end_flag
+		complete_mission = NYDD_FRA_old_age
+		country_event = {
+			id = DD_FRA.132
+			days = 1
+		}
+		hidden_effect = {
+			every_country = {
+				limit = {
+					has_country_flag = DD_FRA_leave_subject_flag
+				}
+				country_event = {
+					id = DD_FRA.133
+					days = 1
+				}
+			}
+		}
 	}
 }
 #121 百日王朝
@@ -7883,7 +8352,19 @@ country_event = {
 country_event = {
 	id = DD_FRA.132
 	title = DD_FRA_132_t
+	desc = {
+		trigger = {
+			has_country_flag = DD_FRA_mil_good_end_flag
+		}
+		desc = DD_FRA_132_d_ge
+	}
 	desc = DD_FRA_132_d
+	picture = {
+		trigger = {
+			has_country_flag = DD_FRA_mil_good_end_flag
+		}
+		picture = DECLARATION_INDEPENDENCE_eventPicture
+	}
 	picture = FAILED_REVOLUTION_eventPicture
 
 	is_triggered_only = yes
@@ -8675,7 +9156,7 @@ country_event = {
 		}
 	}
 }
-#146
+#146 处理公益同盟
 country_event = {
 	id = DD_FRA.146
 	title = DD_FRA_146_t
@@ -8698,7 +9179,7 @@ country_event = {
 		}
 	}
 	option = {
-		name = DD_FRA_146a
+		name = DD_FRA_146b
 		every_subject_country = {
 			limit = {
 				is_subject_of_type = appanage
@@ -8707,7 +9188,7 @@ country_event = {
 		}
 	}
 	option = {
-		name = DD_FRA_146a
+		name = DD_FRA_146c
 		every_subject_country = {
 			limit = {
 				has_country_flag = DD_FRA_loser_public_union_flag
@@ -8723,21 +9204,28 @@ country_event = {
 			limit = {
 				is_subject_of_type = appanage
 			}
-			add_liberty_desire = -25
+			add_liberty_desire = 25
 		}
 	}
 }
-#147
-country_event = {
+#147 洗瑞士文化
+province_event = {
 	id = DD_FRA.147
 	title = DD_FRA_147_t
 	desc = DD_FRA_147_d
 	picture = POPE_PREACHING_eventPicture
 
 	is_triggered_only = yes
+	trigger = {
+		culture = swiss
+		owner = {
+			culture_group = french
+		}
+	}
+	hidden = yes
 	option = {
 		name = DD_FRA_147a
-
+		change_culture = swiss_french
 	}
 }
 #148

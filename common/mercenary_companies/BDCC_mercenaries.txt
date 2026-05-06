@@ -77,3 +77,19 @@ ERO_Bohemian_Army = { #波西米亚军团
 	}
 	cost_modifier = 0.75
 }
+
+ERO_Turcopole_Army = { #图科波军团
+    regiments_per_development = 0.05
+    cavalry_weight = 0.3
+    artillery_weight = 0.3
+	home_province = 324
+	cost_modifier = 1.1
+	sprites = { dlc006_byz_sprite_pack easterngfx_sprite_pack }
+    trigger = { 
+		has_country_flag = enable_ERO_Turcopole_Army_flag
+	}
+	modifier = {
+		cavalry_fire = 0.5
+		land_attrition = -0.1
+	}
+}

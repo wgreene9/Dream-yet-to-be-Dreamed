@@ -622,3 +622,1515 @@ remove_all_bad_ruler_personality = {
     if = { limit = { ruler_has_personality = malevolent_personality } remove_ruler_personality = malevolent_personality }
 
 }
+
+BC_greek_province_culture_converted_effect = {
+	if = {
+		limit = {
+			culture_group = byzantine
+			region = iberia_region
+		}
+		if = {
+			limit = {
+				calc_true_if = {
+					amount = 5
+					all_province = {
+						region = iberia_region
+						culture_group = byzantine
+					}
+				}
+			}
+			every_country = {
+				limit = {
+					has_country_flag = start_ERO_Hellenistic_flag
+				}
+				country_event = {
+					id = DD_SAN.40
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					owner = {
+						has_country_modifier = BYZ_iberia_mul_modifier
+					}
+					owner = {
+						overlord = {
+							has_country_modifier = BYZ_iberia_mul_modifier
+						}
+					}
+				}
+			}
+			change_culture = BYZ_iberia
+		}
+	}
+	if = {
+		limit = {
+			culture_group = byzantine
+			region = france_region
+		}
+		if = {
+			limit = {
+				calc_true_if = {
+					amount = 5
+					all_province = {
+						region = france_region
+						culture_group = byzantine
+					}
+				}
+			}
+			every_country = {
+				limit = {
+					has_country_flag = start_ERO_Hellenistic_flag
+				}
+				country_event = {
+					id = DD_SAN.41
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					owner = {
+						has_country_modifier = BYZ_keltike_mul_modifier
+					}
+					owner = {
+						overlord = {
+							has_country_modifier = BYZ_keltike_mul_modifier
+						}
+					}
+				}
+			}
+			change_culture = BYZ_keltike
+		}
+	}
+
+	if = {
+		limit = {
+			culture_group = byzantine
+			OR = {
+				area = venetia_area
+				area = lombardy_area
+				area = piedmont_area
+				area = tuscany_area
+				area = liguria_area
+				area = emilia_romagna_area
+				area = central_italy_area
+				area = lazio_area
+				area = po_valley_area
+			}
+		}
+		if = {
+			limit = {
+				calc_true_if = {
+					amount = 5
+					all_province = {
+						OR = {
+							area = venetia_area
+							area = lombardy_area
+							area = piedmont_area
+							area = tuscany_area
+							area = liguria_area
+							area = emilia_romagna_area
+							area = central_italy_area
+							area = lazio_area
+							area = po_valley_area
+						}
+						culture_group = byzantine
+					}
+				}
+			}
+			every_country = {
+				limit = {
+					has_country_flag = start_ERO_Hellenistic_flag
+				}
+				country_event = {
+					id = DD_SAN.42
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					owner = {
+						has_country_modifier = BYZ_eridania_mul_modifier
+					}
+					owner = {
+						overlord = {
+							has_country_modifier = BYZ_eridania_mul_modifier
+						}
+					}
+				}
+			}
+			change_culture = BYZ_eridania
+		}
+	}
+
+	if = {
+		limit = {
+			culture_group = byzantine
+			region = british_isles_region
+		}
+		if = {
+			limit = {
+				calc_true_if = {
+					amount = 5
+					all_province = {
+						region = british_isles_region
+						culture_group = byzantine
+					}
+				}
+			}
+			every_country = {
+				limit = {
+					has_country_flag = start_ERO_Hellenistic_flag
+				}
+				country_event = {
+					id = DD_SAN.43
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					owner = {
+						has_country_modifier = BYZ_Prettanike_mul_modifier
+					}
+					owner = {
+						overlord = {
+							has_country_modifier = BYZ_Prettanike_mul_modifier
+						}
+					}
+				}
+			}
+			change_culture = BYZ_prettanike
+		}
+	}
+
+	if = {
+		limit = {
+			culture_group = byzantine
+			OR = {
+				region = poland_region
+				region = ruthenia_region
+				region = baltic_region
+			}
+		}
+		if = {
+			limit = {
+				calc_true_if = {
+					amount = 5
+					all_province = {
+						OR = {
+							region = poland_region
+							region = ruthenia_region
+							region = baltic_region
+						}
+						culture_group = byzantine
+					}
+				}
+			}
+			every_country = {
+				limit = {
+					has_country_flag = start_ERO_Hellenistic_flag
+				}
+				country_event = {
+					id = DD_SAN.44
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					owner = {
+						has_country_modifier = BYZ_vistulinia_mul_modifier
+					}
+					owner = {
+						overlord = {
+							has_country_modifier = BYZ_vistulinia_mul_modifier
+						}
+					}
+				}
+			}
+			change_culture = BYZ_vistulinia
+		}
+	}
+
+	if = {
+		limit = {
+			culture_group = byzantine
+			region = south_german_region
+		}
+		if = {
+			limit = {
+				calc_true_if = {
+					amount = 5
+					all_province = {
+						region = south_german_region
+						culture_group = byzantine
+					}
+				}
+			}
+			every_country = {
+				limit = {
+					has_country_flag = start_ERO_Hellenistic_flag
+				}
+				country_event = {
+					id = DD_SAN.45
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					owner = {
+						has_country_modifier = BYZ_herkynia_mul_modifier
+					}
+					owner = {
+						overlord = {
+							has_country_modifier = BYZ_herkynia_mul_modifier
+						}
+					}
+				}
+			}
+			change_culture = BYZ_herkynia
+		}
+	}
+
+	if = {
+		limit = {
+			culture_group = byzantine
+			OR = {
+				region = north_german_region
+				region = low_countries_region
+			}
+		}
+
+		if = {
+			limit = {
+				calc_true_if = {
+					amount = 5
+					all_province = {
+						OR = {
+							region = north_german_region
+							region = low_countries_region
+						}
+						culture_group = byzantine
+					}
+				}
+			}
+			every_country = {
+				limit = {
+					has_country_flag = start_ERO_Hellenistic_flag
+				}
+				country_event = {
+					id = DD_SAN.46
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					owner = {
+						has_country_modifier = BYZ_cimbria_mul_modifier
+					}
+					owner = {
+						overlord = {
+							has_country_modifier = BYZ_cimbria_mul_modifier
+						}
+					}
+				}
+			}
+			change_culture = BYZ_cimbria
+		}
+	}
+
+	if = {
+		limit = {
+			culture_group = byzantine
+			region = carpathia_region
+		}
+		if = {
+			limit = {
+				calc_true_if = {
+					amount = 5
+					all_province = {
+						region = carpathia_region
+						culture_group = byzantine
+					}
+				}
+			}
+			every_country = {
+				limit = {
+					has_country_flag = start_ERO_Hellenistic_flag
+				}
+				country_event = {
+					id = DD_SAN.47
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					owner = {
+						has_country_modifier = BYZ_karpathia_mul_modifier
+					}
+					owner = {
+						overlord = {
+							has_country_modifier = BYZ_karpathia_mul_modifier
+						}
+					}
+				}
+			}
+			change_culture = BYZ_karpathia
+		}
+	}
+
+	if = {
+		limit = {
+			culture_group = byzantine
+			region = mashriq_region
+		}
+		if = {
+			limit = {
+				calc_true_if = {
+					amount = 5
+					all_province = {
+						region = mashriq_region
+						culture_group = byzantine
+					}
+				}
+			}
+			every_country = {
+				limit = {
+					has_country_flag = start_ERO_Hellenistic_flag
+				}
+				country_event = {
+					id = DD_SAN.48
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					owner = {
+						has_country_modifier = BYZ_assyria_mul_modifier
+					}
+					owner = {
+						overlord = {
+							has_country_modifier = BYZ_assyria_mul_modifier
+						}
+					}
+				}
+			}
+			change_culture = BYZ_assyria
+		}
+	}
+
+	if = {
+		limit = {
+			culture_group = byzantine
+			region = caucasia_region
+		}
+		if = {
+			limit = {
+				calc_true_if = {
+					amount = 5
+					all_province = {
+						region = caucasia_region
+						culture_group = byzantine
+					}
+				}
+			}
+			every_country = {
+				limit = {
+					has_country_flag = start_ERO_Hellenistic_flag
+				}
+				country_event = {
+					id = DD_SAN.49
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					owner = {
+						has_country_modifier = BYZ_colchis_mul_modifier
+					}
+					owner = {
+						overlord = {
+							has_country_modifier = BYZ_colchis_mul_modifier
+						}
+					}
+				}
+			}
+			change_culture = BYZ_colchis
+		}
+	}
+
+	if = {
+		limit = {
+			culture_group = byzantine
+			region = egypt_region
+		}
+		if = {
+			limit = {
+				calc_true_if = {
+					amount = 5
+					all_province = {
+						region = egypt_region
+						culture_group = byzantine
+					}
+				}
+			}
+			every_country = {
+				limit = {
+					has_country_flag = start_ERO_Hellenistic_flag
+				}
+				country_event = {
+					id = DD_SAN.50
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					owner = {
+						has_country_modifier = BYZ_aigyptos_mul_modifier
+					}
+					owner = {
+						overlord = {
+							has_country_modifier = BYZ_aigyptos_mul_modifier
+						}
+					}
+				}
+			}
+			change_culture = BYZ_aigyptos
+		}
+	}
+
+	if = {
+		limit = {
+			culture_group = byzantine
+			region = maghreb_region
+		}
+		if = {
+			limit = {
+				calc_true_if = {
+					amount = 5
+					all_province = {
+						region = maghreb_region
+						culture_group = byzantine
+					}
+				}
+			}
+			every_country = {
+				limit = {
+					has_country_flag = start_ERO_Hellenistic_flag
+				}
+				country_event = {
+					id = DD_SAN.51
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					owner = {
+						has_country_modifier = BYZ_libya_mul_modifier
+					}
+					owner = {
+						overlord = {
+							has_country_modifier = BYZ_libya_mul_modifier
+						}
+					}
+				}
+			}
+			change_culture = BYZ_libya
+		}
+	}
+
+	if = {
+		limit = {
+			culture_group = byzantine
+			region = arabia_region
+		}
+		if = {
+			limit = {
+				calc_true_if = {
+					amount = 5
+					all_province = {
+						region = arabia_region
+						culture_group = byzantine
+					}
+				}
+			}
+			every_country = {
+				limit = {
+					has_country_flag = start_ERO_Hellenistic_flag
+				}
+				country_event = {
+					id = DD_SAN.52
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					owner = {
+						has_country_modifier = BYZ_arabia_mul_modifier
+					}
+					owner = {
+						overlord = {
+							has_country_modifier = BYZ_arabia_mul_modifier
+						}
+					}
+				}
+			}
+			change_culture = BYZ_arabia
+		}
+	}
+
+	if = {
+		limit = {
+			culture_group = byzantine
+			OR = {
+				region = persia_region
+				region = khorasan_region
+			}
+		}
+		if = {
+			limit = {
+				calc_true_if = {
+					amount = 5
+					all_province = {
+						OR = {
+							region = persia_region
+							region = khorasan_region
+						}
+						culture_group = byzantine
+					}
+				}
+			}
+			every_country = {
+				limit = {
+					has_country_flag = start_ERO_Hellenistic_flag
+				}
+				country_event = {
+					id = DD_SAN.53
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					owner = {
+						has_country_modifier = BYZ_persis_mul_modifier
+					}
+					owner = {
+						overlord = {
+							has_country_modifier = BYZ_persis_mul_modifier
+						}
+					}
+				}
+			}
+			change_culture = BYZ_persis
+		}
+	}
+
+	if = {
+		limit = {
+			culture_group = byzantine
+			region = crimea_region
+		}
+		if = {
+			limit = {
+				calc_true_if = {
+					amount = 5
+					all_province = {
+						region = crimea_region
+						culture_group = byzantine
+					}
+				}
+			}
+			every_country = {
+				limit = {
+					has_country_flag = start_ERO_Hellenistic_flag
+				}
+				country_event = {
+					id = DD_SAN.54
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					owner = {
+						has_country_modifier = BYZ_bosphorus_mul_modifier
+					}
+					owner = {
+						overlord = {
+							has_country_modifier = BYZ_bosphorus_mul_modifier
+						}
+					}
+				}
+			}
+			change_culture = BYZ_bosphorus
+		}
+	}
+
+	if = {
+		limit = {
+			culture_group = byzantine
+			OR = {
+				area = croatia_area
+				area = east_adriatic_coast_area
+				area = bosnia_area
+				area = serbia_area
+				area = rascia_area
+				area = slavonia_area
+			}
+		}
+		if = {
+			limit = {
+				calc_true_if = {
+					amount = 5
+					all_province = {
+						OR = {
+							area = croatia_area
+							area = east_adriatic_coast_area
+							area = bosnia_area
+							area = serbia_area
+							area = rascia_area
+							area = slavonia_area
+						}
+						culture_group = byzantine
+					}
+				}
+			}
+			every_country = {
+				limit = {
+					has_country_flag = start_ERO_Hellenistic_flag
+				}
+				country_event = {
+					id = DD_SAN.55
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					owner = {
+						has_country_modifier = BYZ_yililiya_mul_modifier
+					}
+					owner = {
+						overlord = {
+							has_country_modifier = BYZ_yililiya_mul_modifier
+						}
+					}
+				}
+			}
+			change_culture = BYZ_yililiya
+		}
+	}
+
+	if = {
+		limit = {
+			culture_group = byzantine
+			region = scandinavia_region
+		}
+		if = {
+			limit = {
+				calc_true_if = {
+					amount = 5
+					all_province = {
+						region = scandinavia_region
+						culture_group = byzantine
+					}
+				}
+			}
+			every_country = {
+				limit = {
+					has_country_flag = start_ERO_Hellenistic_flag
+				}
+				country_event = {
+					id = DD_SAN.207
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					owner = {
+						has_country_modifier = BYZ_scania_mul_modifier
+					}
+					owner = {
+						overlord = {
+							has_country_modifier = BYZ_scania_mul_modifier
+						}
+					}
+				}
+			}
+			change_culture = BYZ_scania
+		}
+	}
+	if = {
+		limit = {
+			culture_group = byzantine
+			OR = {
+				region = russia_region
+				region = ural_region
+			}
+		}
+		if = {
+			limit = {
+				calc_true_if = {
+					amount = 5
+					all_province = {
+						region = scandinavia_region
+						culture_group = byzantine
+					}
+				}
+			}
+			every_country = {
+				limit = {
+					has_country_flag = start_ERO_Hellenistic_flag
+				}
+				country_event = {
+					id = DD_SAN.207
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					owner = {
+						has_country_modifier = BYZ_scania_mul_modifier
+					}
+					owner = {
+						overlord = {
+							has_country_modifier = BYZ_scania_mul_modifier
+						}
+					}
+				}
+			}
+			change_culture = BYZ_hyperborea
+		}
+	}
+	if = {
+		limit = {
+			culture_group = byzantine
+			OR = {
+				region = sahel_region
+				region = niger_region
+				region = guinea_region
+			}
+			owner = {
+				OR = {
+					has_country_flag = DD_SAN_lost_world_flag
+					overlord = {
+						has_country_flag = DD_SAN_lost_world_flag
+					}
+				}
+			}
+		}
+		change_culture = DD_ELY_culture
+	}
+}
+
+
+BC_roman_mul_culture_province_owner_changed_effect = {
+		if = {
+			limit = {
+				OR = {
+					owner = {
+						has_country_flag = ERO_integrated_latin
+					}
+					owner = {
+						overlord = {
+							has_country_flag = ERO_integrated_latin
+						}
+					}
+				}
+				culture_group = latin
+			}
+			change_culture = ERO_latin
+		}
+		if = {
+			limit = {
+				OR = {
+					owner = {
+						has_country_flag = ERO_integrated_british
+					}
+					owner = {
+						overlord = {
+							has_country_flag = ERO_integrated_british
+						}
+					}
+				}
+				OR = {
+					culture_group = british
+					culture_group = gaelic
+				}
+			}
+			change_culture = ERO_british
+		}
+		if = {
+			limit = {
+				OR = {
+					owner = {
+						has_country_flag = ERO_integrated_french
+					}
+					owner = {
+						overlord = {
+							has_country_flag = ERO_integrated_french
+						}
+					}
+				}
+				culture_group = french
+			}
+			change_culture = ERO_french
+		}
+		if = {
+			limit = {
+				OR = {
+					owner = {
+						has_country_flag = ERO_integrated_iberian
+					}
+					owner = {
+						overlord = {
+							has_country_flag = ERO_integrated_iberian
+						}
+					}
+				}
+				OR = {
+					culture_group = iberian
+					culture_group = adulusian_cg
+				}
+			}
+			change_culture = ERO_iberian
+		}
+		if = {
+			limit = {
+				OR = {
+					owner = {
+						has_country_flag = ERO_integrated_germanic
+					}
+					owner = {
+						overlord = {
+							has_country_flag = ERO_integrated_germanic
+						}
+					}
+				}
+				culture_group = germanic
+			}
+			change_culture = ERO_germanic
+		}
+		if = {
+			limit = {
+				OR = {
+					owner = {
+						has_country_flag = ERO_integrated_south_slavic
+					}
+					owner = {
+						overlord = {
+							has_country_flag = ERO_integrated_south_slavic
+						}
+					}
+				}
+				culture_group = south_slavic
+				NOT = { culture = bulgarian }
+			}
+			change_culture = ERO_south_slavic
+		}
+		if = {
+			limit = {
+				OR = {
+					owner = {
+						has_country_flag = ERO_integrated_egyptian
+					}
+					owner = {
+						overlord = {
+							has_country_flag = ERO_integrated_egyptian
+						}
+					}
+				}
+				culture = al_misr_arabic
+			}
+			change_culture = ERO_egyptian
+		}
+		if = {
+			limit = {
+				OR = {
+					owner = {
+						has_country_flag = ERO_integrated_mashriq
+					}
+					owner = {
+						overlord = {
+							has_country_flag = ERO_integrated_mashriq
+						}
+					}
+				}
+				OR = {
+					culture = kurdish
+					culture = al_suryah_arabic
+					culture = al_iraqiya_arabic
+					culture_group = DD_haiwai_cg
+				}
+			}
+			change_culture = ERO_mashriq
+		}
+		if = {
+			limit = {
+				OR = {
+					owner = {
+						has_country_flag = ERO_integrated_arab
+					}
+					owner = {
+						overlord = {
+							has_country_flag = ERO_integrated_arab
+						}
+					}
+				}
+				OR = {
+					culture = gulf_arabic
+					culture = bedouin_arabic
+					culture = mahri_culture
+					culture = hejazi_culture
+					culture = omani_culture
+					culture = yemeni_culture
+				}
+			}
+			change_culture = ERO_arab
+		}
+		if = {
+			limit = {
+				OR = {
+					owner = {
+						has_country_flag = ERO_integrated_anatolia
+					}
+					owner = {
+						overlord = {
+							has_country_flag = ERO_integrated_anatolia
+						}
+					}
+				}
+				OR = {
+					culture = turkish
+					culture = armenian
+				}
+			}
+			change_culture = ERO_turk
+		}
+		if = {
+			limit = {
+				OR = {
+					owner = {
+						has_country_flag = ERO_integrated_carpathian
+					}
+					owner = {
+						overlord = {
+							has_country_flag = ERO_integrated_carpathian
+						}
+					}
+				}
+				culture_group = carpathian
+			}
+			change_culture = ERO_carpathian
+		}
+		if = {
+			limit = {
+				OR = {
+					owner = {
+						has_country_flag = ERO_integrated_maghreb
+					}
+					owner = {
+						overlord = {
+							has_country_flag = ERO_integrated_maghreb
+						}
+					}
+				}
+				culture_group = maghrebi
+			}
+			change_culture = ERO_maghrebi
+		}
+}
+
+
+BC_roman_mul_culture_province_improve_effect = {
+	# 拉丁
+	if = {
+		limit = {
+			owner = {
+				has_country_flag = ERO_integrating_latin
+			}
+			culture_group = latin
+		}
+		owner = {
+			add_government_power = {
+				mechanic_type = ERO_Rome_cultural_unity_mechanic
+				power_type = ERO_Rome_cultural_unity
+				value = 1.0
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			owner = {
+				overlord = {
+					has_country_flag = ERO_integrating_latin
+				}
+			}
+			culture_group = latin
+		}
+		owner = {
+			overlord = {
+				add_government_power = {
+					mechanic_type = ERO_Rome_cultural_unity_mechanic
+					power_type = ERO_Rome_cultural_unity
+					value = 1.0
+				}
+			}
+		}
+	}
+
+	# 不列颠尼亚
+	if = {
+		limit = {
+			owner = {
+				has_country_flag = ERO_integrating_british
+			}
+			OR = {
+				culture_group = british
+				culture_group = gaelic
+			}
+		}
+		owner = {
+			add_government_power = {
+				mechanic_type = ERO_Rome_cultural_unity_mechanic
+				power_type = ERO_Rome_cultural_unity
+				value = 1.0
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			owner = {
+				overlord = {
+					has_country_flag = ERO_integrating_british
+				}
+			}
+			OR = {
+				culture_group = british
+				culture_group = gaelic
+			}
+		}
+		owner = {
+			overlord = {
+				add_government_power = {
+					mechanic_type = ERO_Rome_cultural_unity_mechanic
+					power_type = ERO_Rome_cultural_unity
+					value = 1.0
+				}
+			}
+		}
+	}
+
+	# 高卢
+	if = {
+		limit = {
+			owner = {
+				has_country_flag = ERO_integrating_french
+			}
+			culture_group = french
+		}
+		owner = {
+			add_government_power = {
+				mechanic_type = ERO_Rome_cultural_unity_mechanic
+				power_type = ERO_Rome_cultural_unity
+				value = 1.0
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			owner = {
+				overlord = {
+					has_country_flag = ERO_integrating_french
+				}
+			}
+			culture_group = french
+		}
+		owner = {
+			overlord = {
+				add_government_power = {
+					mechanic_type = ERO_Rome_cultural_unity_mechanic
+					power_type = ERO_Rome_cultural_unity
+					value = 1.0
+				}
+			}
+		}
+	}
+
+	# 希斯帕尼亚
+	if = {
+		limit = {
+			owner = {
+				has_country_flag = ERO_integrating_iberian
+			}
+			OR = {
+				culture_group = iberian
+				culture_group = adulusian_cg
+			}
+		}
+		owner = {
+			add_government_power = {
+				mechanic_type = ERO_Rome_cultural_unity_mechanic
+				power_type = ERO_Rome_cultural_unity
+				value = 1.0
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			owner = {
+				overlord = {
+					has_country_flag = ERO_integrating_iberian
+				}
+			}
+			OR = {
+				culture_group = iberian
+				culture_group = adulusian_cg
+			}
+		}
+		owner = {
+			overlord = {
+				add_government_power = {
+					mechanic_type = ERO_Rome_cultural_unity_mechanic
+					power_type = ERO_Rome_cultural_unity
+					value = 1.0
+				}
+			}
+		}
+	}
+
+	# 日耳曼尼亚
+	if = {
+		limit = {
+			owner = {
+				has_country_flag = ERO_integrating_germanic
+			}
+			culture_group = germanic
+		}
+		owner = {
+			add_government_power = {
+				mechanic_type = ERO_Rome_cultural_unity_mechanic
+				power_type = ERO_Rome_cultural_unity
+				value = 1.0
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			owner = {
+				overlord = {
+					has_country_flag = ERO_integrating_germanic
+				}
+			}
+			culture_group = germanic
+		}
+		owner = {
+			overlord = {
+				add_government_power = {
+					mechanic_type = ERO_Rome_cultural_unity_mechanic
+					power_type = ERO_Rome_cultural_unity
+					value = 1.0
+				}
+			}
+		}
+	}
+
+	# 伊利里亚
+	if = {
+		limit = {
+			owner = {
+				has_country_flag = ERO_integrating_south_slavic
+			}
+			culture_group = south_slavic
+			NOT = { culture = bulgarian }
+		}
+		owner = {
+			add_government_power = {
+				mechanic_type = ERO_Rome_cultural_unity_mechanic
+				power_type = ERO_Rome_cultural_unity
+				value = 1.0
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			owner = {
+				overlord = {
+					has_country_flag = ERO_integrating_south_slavic
+				}
+			}
+			culture_group = south_slavic
+			NOT = { culture = bulgarian }
+		}
+		owner = {
+			overlord = {
+				add_government_power = {
+					mechanic_type = ERO_Rome_cultural_unity_mechanic
+					power_type = ERO_Rome_cultural_unity
+					value = 1.0
+				}
+			}
+		}
+	}
+
+	# 科普特
+	if = {
+		limit = {
+			owner = {
+				has_country_flag = ERO_integrating_egyptian
+			}
+			culture = al_misr_arabic
+		}
+		owner = {
+			add_government_power = {
+				mechanic_type = ERO_Rome_cultural_unity_mechanic
+				power_type = ERO_Rome_cultural_unity
+				value = 1.0
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			owner = {
+				overlord = {
+					has_country_flag = ERO_integrating_egyptian
+				}
+			}
+			culture = al_misr_arabic
+		}
+		owner = {
+			overlord = {
+				add_government_power = {
+					mechanic_type = ERO_Rome_cultural_unity_mechanic
+					power_type = ERO_Rome_cultural_unity
+					value = 1.0
+				}
+			}
+		}
+	}
+
+	# 叙利亚
+	if = {
+		limit = {
+			owner = {
+				has_country_flag = ERO_integrating_mashriq
+			}
+			OR = {
+				culture = kurdish
+				culture = al_suryah_arabic
+				culture = al_iraqiya_arabic
+				culture_group = DD_haiwai_cg
+			}
+		}
+		owner = {
+			add_government_power = {
+				mechanic_type = ERO_Rome_cultural_unity_mechanic
+				power_type = ERO_Rome_cultural_unity
+				value = 1.0
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			owner = {
+				overlord = {
+					has_country_flag = ERO_integrating_mashriq
+				}
+			}
+			OR = {
+				culture = kurdish
+				culture = al_suryah_arabic
+				culture = al_iraqiya_arabic
+				culture_group = DD_haiwai_cg
+			}
+		}
+		owner = {
+			overlord = {
+				add_government_power = {
+					mechanic_type = ERO_Rome_cultural_unity_mechanic
+					power_type = ERO_Rome_cultural_unity
+					value = 1.0
+				}
+			}
+		}
+	}
+
+	# 阿拉比亚
+	if = {
+		limit = {
+			owner = {
+				has_country_flag = ERO_integrating_arab
+			}
+			OR = {
+				culture = gulf_arabic
+				culture = bedouin_arabic
+				culture = mahri_culture
+				culture = hejazi_culture
+				culture = omani_culture
+				culture = yemeni_culture
+			}
+		}
+		owner = {
+			add_government_power = {
+				mechanic_type = ERO_Rome_cultural_unity_mechanic
+				power_type = ERO_Rome_cultural_unity
+				value = 1.0
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			owner = {
+				overlord = {
+					has_country_flag = ERO_integrating_arab
+				}
+			}
+			OR = {
+				culture = gulf_arabic
+				culture = bedouin_arabic
+				culture = mahri_culture
+				culture = hejazi_culture
+				culture = omani_culture
+				culture = yemeni_culture
+			}
+		}
+		owner = {
+			overlord = {
+				add_government_power = {
+					mechanic_type = ERO_Rome_cultural_unity_mechanic
+					power_type = ERO_Rome_cultural_unity
+					value = 1.0
+				}
+			}
+		}
+	}
+
+	# 安纳托利亚
+	if = {
+		limit = {
+			owner = {
+				has_country_flag = ERO_integrating_anatolia
+			}
+			OR = {
+				culture = turkish
+				culture = armenian
+			}
+		}
+		owner = {
+			add_government_power = {
+				mechanic_type = ERO_Rome_cultural_unity_mechanic
+				power_type = ERO_Rome_cultural_unity
+				value = 1.0
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			owner = {
+				overlord = {
+					has_country_flag = ERO_integrating_anatolia
+				}
+			}
+			OR = {
+				culture = turkish
+				culture = armenian
+			}
+		}
+		owner = {
+			overlord = {
+				add_government_power = {
+					mechanic_type = ERO_Rome_cultural_unity_mechanic
+					power_type = ERO_Rome_cultural_unity
+					value = 1.0
+				}
+			}
+		}
+	}
+
+	# 达契亚
+	if = {
+		limit = {
+			owner = {
+				has_country_flag = ERO_integrating_carpathian
+			}
+			culture_group = carpathian
+		}
+		owner = {
+			add_government_power = {
+				mechanic_type = ERO_Rome_cultural_unity_mechanic
+				power_type = ERO_Rome_cultural_unity
+				value = 1.0
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			owner = {
+				overlord = {
+					has_country_flag = ERO_integrating_carpathian
+				}
+			}
+			culture_group = carpathian
+		}
+		owner = {
+			overlord = {
+				add_government_power = {
+					mechanic_type = ERO_Rome_cultural_unity_mechanic
+					power_type = ERO_Rome_cultural_unity
+					value = 1.0
+				}
+			}
+		}
+	}
+
+	# 阿非利加
+	if = {
+		limit = {
+			owner = {
+				has_country_flag = ERO_integrating_maghreb
+			}
+			culture_group = maghrebi
+		}
+		owner = {
+			add_government_power = {
+				mechanic_type = ERO_Rome_cultural_unity_mechanic
+				power_type = ERO_Rome_cultural_unity
+				value = 1.0
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			owner = {
+				overlord = {
+					has_country_flag = ERO_integrating_maghreb
+				}
+			}
+			culture_group = maghrebi
+		}
+		owner = {
+			overlord = {
+				add_government_power = {
+					mechanic_type = ERO_Rome_cultural_unity_mechanic
+					power_type = ERO_Rome_cultural_unity
+					value = 1.0
+				}
+			}
+		}
+	}
+}

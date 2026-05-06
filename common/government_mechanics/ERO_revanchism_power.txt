@@ -180,7 +180,6 @@ ERO_revanchism_power_mechanic = {
 				modifier = {
 					manpower_in_own_culture_provinces = 0.1
 					manpower_in_true_faith_provinces = 0.1
-					land_morale = 0.05
 					ae_impact = 0.1
 					raze_power_gain = 0.25
 					#monthly_DD_ERO_Flame_of_Divine = 0.5
@@ -206,7 +205,6 @@ ERO_revanchism_power_mechanic = {
 				}
 				modifier = {
 					shock_damage_received = -0.1
-					land_morale = 0.05
 					ae_impact = 0.1
 					raze_power_gain = 0.25
 					reverse_relation_with_heretic_religion = -10
@@ -255,9 +253,22 @@ ERO_revanchism_power_mechanic = {
 				end_value = 100
 			}
 			on_min_reached = {
-				country_event = {
-					id = DD_SAN.70
+				if = {
+					limit = {
+						NOT = {
+							has_country_flag = DD_first_low_flame_of_divine_flag
+						}
+					}
+					country_event = {
+						id = DD_SAN.70
+					}
 				}
+				else = {
+					country_event = {
+						id = DD_SAN.71
+					}
+				}
+
 			}
 
 		}

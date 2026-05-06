@@ -108,6 +108,47 @@ NYDD_FRA_mission_1_1 = {
 			country_event = {
 				id = DD_FRA.34
 			}
+			DD_event_preview = yes
+			DD_event_preview_option1 = yes
+			tooltip = {
+				brittany_area = {
+					limit = {
+						culture = briton
+					}
+					change_culture = breton
+					add_devastation = 25
+				}
+				custom_tooltip = " "
+				if = {
+					limit = {
+						has_mission = NYDD_FRA_chaos_rule
+					}
+					custom_tooltip = DD_FRA_34a_tt
+					DD_FRA_sprit_war = yes
+				}
+			}
+			DD_event_preview_option2 = yes
+			tooltip = {
+				brittany_area = {
+					limit = {
+						culture = briton
+					}
+					add_nationalism = -10
+					add_province_modifier = {
+						name = DD_FRA_34b_modifier
+						duration = 18250
+					}
+				}
+				custom_tooltip = DD_FRA_34b_tt
+				custom_tooltip = " "
+				if = {
+					limit = {
+						has_mission = NYDD_FRA_chaos_rule
+					}
+					custom_tooltip = DD_FRA_34a_tt
+					DD_FRA_sprit_peace = yes
+				}
+			}
 		}
 	}
 	NYDD_FRA_england = {
@@ -150,6 +191,12 @@ NYDD_FRA_mission_1_1 = {
 			}
 		}
 		effect = {
+			custom_tooltip = DD_FRA_39a_tt
+			set_country_flag = DD_FRA_spread_anglois_flag
+			add_country_modifier = {
+				name = NYDD_FRA_england_modifier
+				duration = 18250
+			}
 			custom_tooltip = NYDD_FRA_england_tt
 			NYDD_FRA_england = yes
 
@@ -157,11 +204,8 @@ NYDD_FRA_mission_1_1 = {
 			country_event = {
 				id = DD_FRA.54
 			}
-			custom_tooltip = " "
-			add_country_modifier = {
-				name = NYDD_FRA_england_modifier
-				duration = 18250
-			}
+			DD_event_preview = yes
+			custom_tooltip = NYDD_FRA_england_tt2
 		}
 	}
 	NYDD_FRA_rule_enland = {
@@ -198,6 +242,31 @@ NYDD_FRA_mission_1_1 = {
 			country_event = {
 				id = DD_FRA.39
 			}
+			DD_event_preview = yes
+			if = {
+				limit = {
+					has_country_flag = DD_FRA_eng_path_flag
+				}
+				tooltip = {
+					DD_change_primary_culture = {
+						culture = anglois
+					}
+					DD_on_change_tag = {
+						tag = FR1
+					}
+					hidden_effect = {
+						change_country_color = {
+							color = { 80 50 210 }
+						}
+						restore_country_name = yes
+						swap_free_idea_group = yes
+					}
+					custom_tooltip = DD_FRA_39c_tt
+				}
+			}
+			else = {
+				custom_tooltip = NYDD_FRA_rule_enland_tt
+			}
 			hidden_effect = {
 				country_event = {
 					id = DD_FRA.56
@@ -231,14 +300,23 @@ NYDD_FRA_mission_1_1 = {
 					area = kingdom_of_the_isles_area
 				}
 			}
-			NOT = {
-				exists = IRE
+			OR = {
+				NOT = {
+					exists = IRE
+				}
+				overlord_of = IRE
 			}
-			NOT = {
-				exists = HSC
+			OR = {
+				NOT = {
+					exists = HSC
+				}
+				overlord_of = HSC
 			}
-			NOT = {
-				exists = SCO
+			OR = {
+				NOT = {
+					exists = SCO
+				}
+				overlord_of = SCO
 			}
 		}
 		provinces_to_highlight = {
@@ -259,6 +337,8 @@ NYDD_FRA_mission_1_1 = {
 			country_event = {
 				id = DD_FRA.40
 			}
+			DD_event_preview = yes
+			custom_tooltip = NYDD_FRA_ireland_tt
 		}
 	}
 	NYDD_FRA_payback = {
@@ -340,17 +420,41 @@ NYDD_FRA_mission_1_1 = {
 				}
 				if = {
 					limit = {
-						custom_trigger_tooltip = {
-							tooltip = NYDD_FRA_north_german_ttt
-							has_country_flag = DD_FRA_BRA_union_flag
-							event_target:north_fed_leader = {
-								has_country_flag = DD_german_war_win_flag
+						NOT = {
+							custom_trigger_tooltip = {
+								tooltip = NYDD_FRA_north_german_ttt
+								has_country_flag = DD_FRA_BRA_union_flag
+								event_target:north_fed_leader = {
+									has_country_flag = DD_german_war_win_flag
+								}
 							}
 						}
 					}
-					TT_NYDD_complete_by_dip_tt_yes = yes
-					custom_tooltip = NYDD_FRA_north_german_tt2
-					set_country_flag = DD_FRA_BRA_union_flag_continue
+					TT_NYDD_complete_by_conquer_tt_yes = yes
+					north_german_region = {
+						limit = {
+							country_or_non_sovereign_subject_holds = ROOT
+						}
+						add_nationalism = -10
+						add_local_autonomy = -20
+					}
+					custom_tooltip = " "
+					if = {
+						limit = {
+							ai = no
+						}
+						custom_tooltip = NYDD_FRA_north_german_tt
+						set_country_flag = DD_branch_gui_window_flag
+						set_country_flag = DD_branch_gui_window_flag_FRA_1
+					}
+					else = {
+						random_list = {
+							1 = { set_country_flag = DD_FRA_integrate_RHL_unlock }
+							1 = { set_country_flag = DD_FRA_release_RHL_unlock }
+						}
+					}
+				}
+				else = {
 					tooltip = {
 						TT_NYDD_complete_by_conquer_tt_no = yes
 						north_german_region = {
@@ -377,33 +481,24 @@ NYDD_FRA_mission_1_1 = {
 						}
 					}
 				}
+				if = {
+					limit = {
+						custom_trigger_tooltip = {
+							tooltip = NYDD_FRA_north_german_ttt
+							has_country_flag = DD_FRA_BRA_union_flag
+							event_target:north_fed_leader = {
+								has_country_flag = DD_german_war_win_flag
+							}
+						}
+					}
+					TT_NYDD_complete_by_dip_tt_yes = yes
+					custom_tooltip = NYDD_FRA_north_german_tt2
+					set_country_flag = DD_FRA_BRA_union_flag_continue
+				}
 				else = {
 					TT_NYDD_complete_by_dip_tt_no = yes
 					tooltip = {
 						custom_tooltip = NYDD_FRA_north_german_tt2
-					}
-					TT_NYDD_complete_by_conquer_tt_yes = yes
-					north_german_region = {
-						limit = {
-							country_or_non_sovereign_subject_holds = ROOT
-						}
-						add_nationalism = -10
-						add_local_autonomy = -20
-					}
-					custom_tooltip = " "
-					if = {
-						limit = {
-							ai = no
-						}
-						custom_tooltip = NYDD_FRA_north_german_tt
-						set_country_flag = DD_branch_gui_window_flag
-						set_country_flag = DD_branch_gui_window_flag_FRA_1
-					}
-					else = {
-						random_list = {
-							1 = { set_country_flag = DD_FRA_integrate_RHL_unlock }
-							1 = { set_country_flag = DD_FRA_release_RHL_unlock }
-						}
 					}
 				}
 			}
@@ -462,12 +557,12 @@ NYDD_FRA_mission_1_1 = {
 								event_target:north_fed_leader = {
 									trust = {
 										who = ROOT
-										value = 80
+										value = 70
 									}
 								}
 								has_spy_network_in = {
 									who = event_target:north_fed_leader
-									value = 50
+									value = 30
 								}
 							}
 						}
@@ -564,6 +659,85 @@ NYDD_FRA_mission_1_1 = {
 			country_event = {
 				id = DD_FRA.46
 			}
+			DD_event_preview = yes
+			tooltip = {
+				if = {
+					limit = {
+						has_country_flag = DD_FRA_control_BRA
+						NOT = {
+							num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+								value = 40
+								region = north_german_region
+							}
+						}
+					}
+					hidden_effect = {
+						north_german_region = {
+							limit = {
+								OR = {
+									country_or_subject_holds = event_target:north_fed_leader
+									owner = {
+										is_subject_of_type = DD_german_fed_subject
+										is_subject_of = event_target:north_fed_leader
+									}
+								}
+							}
+							add_core = SAX
+							cede_province = SAX
+						}
+					}
+					SAX = {
+						inherit = event_target:north_fed_leader
+					}
+					DD_FRA_set_subject = {
+						tag = SAX
+					}
+				}
+				else_if = {
+					limit = {
+						overlord_of = GER
+					}
+					north_german_region = {
+						limit = {
+							country_or_non_sovereign_subject_holds = ROOT
+						}
+						cede_province = GER
+						add_core = GER
+					}
+					GER = {
+						add_country_modifier = {
+							name = DD_FRA_46a_modifier
+							duration = -1
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						overlord_of = RHL
+					}
+					north_german_region = {
+						limit = {
+							country_or_non_sovereign_subject_holds = ROOT
+						}
+						cede_province = RHL
+						add_core = RHL
+					}
+					RHL = {
+						add_country_modifier = {
+							name = DD_FRA_46a_modifier
+							duration = -1
+						}
+					}
+				}
+				else = {
+					custom_tooltip = DD_FRA_46a_tt
+					set_country_flag = DD_FRA_46a_flag
+					add_country_modifier = {
+						name = DD_FRA_46a_modifier2
+						duration = 9125
+					}
+				}
+			}
 
 		}
 	}
@@ -631,12 +805,96 @@ NYDD_FRA_mission_1_1 = {
 			}
 		}
 		effect = {
+			custom_tooltip = NYDD_FRA_berlin_tt
 			#凯旋门
 			country_event = {
 				id = DD_FRA.80
 			}
-			custom_tooltip = " "
-
+			DD_event_preview = yes
+			tooltip = {
+				if = {
+					limit = {
+						overlord_of = SAX
+						has_country_flag = DD_FRA_subject_BRA_flag
+						NOT = { exists = GER }
+					}
+					custom_tooltip = DD_FRA_80a_tt1
+					set_country_flag = DD_FRA_80a_flag1
+					SAX = {
+						change_tag = GER
+						add_liberty_desire = -100
+						hidden_effect = {
+							swap_free_idea_group = yes
+							swap_non_generic_missions = yes
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						overlord_of = BAV
+						has_country_flag = DD_FRA_release_BAV
+						NOT = { exists = GER }
+					}
+					custom_tooltip = DD_FRA_80a_tt1
+					set_country_flag = DD_FRA_80a_flag1
+					BAV = {
+						change_tag = GER
+						add_liberty_desire = -100
+						hidden_effect = {
+							swap_free_idea_group = yes
+							swap_non_generic_missions = yes
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						overlord_of = GER
+						has_country_flag = DD_FRA_expand_RHL
+					}
+					custom_tooltip = DD_FRA_80a_tt2
+					set_country_flag = DD_FRA_80a_flag2
+					GER = {
+						restore_country_name = yes
+					}
+					tooltip = {
+						add_country_modifier = {
+							name = DD_FRA_80a_modifier3
+							duration = -1
+							desc = until_not_subject
+						}
+						GER = {
+							add_country_modifier = {
+								name = DD_FRA_80a_modifier2
+								duration = -1
+								desc = until_not_subject
+							}
+						}
+					}
+				}
+				else = {
+					custom_tooltip = DD_FRA_80a_tt3
+					set_country_flag = DD_FRA_80a_flag3
+					north_german_region = {
+						limit = {
+							country_or_non_sovereign_subject_holds = ROOT
+						}
+						add_province_modifier = {
+							name = DD_FRA_80a_modifier
+							duration = -1
+						}
+					}
+					south_german_region = {
+						limit = {
+							country_or_non_sovereign_subject_holds = ROOT
+						}
+						add_province_modifier = {
+							name = DD_FRA_80a_modifier
+							duration = -1
+						}
+					}
+					TT_NYDD_modifier_affect_future_province_tt = yes
+				}
+			}
 		}
 	}
 }
@@ -1522,8 +1780,7 @@ NYDD_FRA_mission_2_1 = {
 			}
 		}
 		effect = {
-			custom_tooltip = DD_FRA_39a_tt
-			set_country_flag = DD_FRA_spread_anglois_flag
+
 			custom_tooltip = NYDD_FRA_crash_union_tt
 			set_global_flag = DD_FRA_disable_union_eng_and_low_flag
 			add_country_modifier = {
@@ -1639,6 +1896,38 @@ NYDD_FRA_mission_2_1 = {
 						}
 					}
 				}
+				DD_event_preview = yes
+				tooltip = {
+					EN3 = {
+						every_subject_country = {
+							limit = {
+								OR = {
+									tag = EN1
+									tag = EN2
+									tag = EN4
+									tag = EN5
+								}
+							}
+							hidden_effect = {
+								grant_independence = yes
+							}
+							ROOT = {
+								create_subject = {
+									subject_type = appanage
+									subject = PREV
+								}
+							}
+						}
+					}
+					ROOT = {
+						create_subject = {
+							subject_type = appanage
+							subject = EN3
+						}
+					}
+					custom_tooltip = " "
+					set_estate_privilege = DD_estate_burgher_FRA_ENG_S
+				}
 			}
 		}
 	}
@@ -1736,6 +2025,8 @@ NYDD_FRA_mission_2_1 = {
 			country_event = {
 				id = DD_FRA.51
 			}
+			DD_event_preview = yes
+			custom_tooltip = NYDD_FRA_swiss_tt
 		}
 	}
 	NYDD_FRA_downfall_empire = {
@@ -1783,6 +2074,28 @@ NYDD_FRA_mission_2_1 = {
 					id = DD_FRA.601
 				}
 				custom_tooltip = " "
+				DD_event_preview = yes
+				tooltip = {
+					DD_add_ruler_personality = {
+						personality = legendary_conqueror_personality
+					}
+					DD_change_ruler_3_stat = {
+						amount = 1
+					}
+					if = {
+						limit = {
+							has_country_flag = DD_FRA_mil_path_flag
+						}
+						add_government_power = {
+							mechanic_type = DD_FRA_war_mechanic
+							power_type = DD_FRA_war_power
+							value = 10
+						}
+						custom_tooltip = " "
+						custom_tooltip = DD_FRA_unlock_S_sprit_peace_tt
+						set_country_flag = DD_FRA_unlock_S_sprit_peace_flag
+					}
+				}
 			}
 			if = {
 				limit = {
@@ -1881,7 +2194,8 @@ NYDD_FRA_mission_2_rev_branch_1= {
 			country_event = {
 				id = DD_FRA.129
 			}
-			custom_tooltip = " "
+			DD_event_preview = yes
+			custom_tooltip = NYDD_FRA_rev_win_tt
 		}
 	}
 	fra_military_reform = {
@@ -2053,6 +2367,17 @@ NYDD_FRA_mission_2_2 = {
 				}
 				country_event = {
 					id = DD_FRA.41
+				}
+				DD_event_preview = yes
+				tooltip = {
+					create_general = {
+						tradition = 100
+					}
+					add_country_modifier = {
+						name = DD_FRA_41a_modifier
+						duration = -1
+					}
+					DD_FRA_sprit_war = yes
 				}
 			}
 		}
@@ -2862,8 +3187,9 @@ NYDD_FRA_mission_3_branch_mil = {
 		effect = {
 			custom_tooltip = NYDD_FRA_education_tt
 			custom_tooltip = NYDD_FRA_education_tt2
-			custom_tooltip = NYDD_FRA_education_tt3
-			set_country_flag = hsn_prevent_leader_trait
+			#custom_tooltip = NYDD_FRA_education_tt3
+			custom_tooltip = egy_better_traits_rulers_tt
+			set_country_flag = egypt_better_traits_flag
 			hidden_effect = {
 				remove_country_modifier = DD_FRA_42a_modifier
 				remove_country_modifier = DD_FRA_42a_modifier2
@@ -3067,6 +3393,57 @@ NYDD_FRA_mission_3_branch_eng = {
 		effect = {
 			country_event = {
 				id = DD_FRA.100
+			}
+			DD_event_preview = yes
+			tooltip = {
+				236 = {
+					add_province_modifier = {
+						name = DD_FRA_100a_modifier2
+						duration = -1
+					}
+				}
+				if = {
+					limit = {
+						has_country_flag = DD_FRA_unite_english_flag
+					}
+					custom_tooltip = DD_FRA_100a_tt
+				}
+				else = {
+					custom_tooltip = DD_FRA_100a_tt2
+				}
+
+				override_country_name = UNITED_KINDOM
+				hidden_effect = {
+					every_province = {
+						limit = {
+							OR = {
+								culture = cosmopolitan_french
+								culture = english
+							}
+						}
+						change_culture = anglois
+					}
+					every_country = {
+						limit = {
+							OR = {
+								culture = cosmopolitan_french
+								culture = english
+							}
+						}
+						DD_change_primary_culture = {
+							culture = anglois
+						}
+					}
+					remove_accepted_culture = cosmopolitan_french
+					remove_accepted_culture = english
+				}
+				custom_tooltip = " "
+				add_country_modifier = {
+					name = DD_FRA_100a_modifier
+					duration = -1
+				}
+				change_government = monarchy
+				add_government_reform = NYDD_FRA_ENG_union_reform
 			}
 		}
 	}
@@ -3273,6 +3650,8 @@ NYDD_FRA_mission_3_branch_bro = {
 			}
 		}
 		effect = {
+			custom_tooltip = NYDD_FRA_ashe_to_ashe_tt
+			set_country_flag = DD_FRA_allow_make_ally_appange
 			if = {
 				limit = {
 					government = republic
@@ -3283,17 +3662,18 @@ NYDD_FRA_mission_3_branch_bro = {
 				}
 			}
 			else = {
-				change_government = monarchy
-				add_government_reform = NYDD_FRA_parliament_kingdom_reform
 				add_country_modifier = {
 					name = NYDD_FRA_ashe_to_ashe_modifier
 					duration = -1
 				}
+				change_government = monarchy
+				add_government_reform = NYDD_FRA_parliament_kingdom_reform
 			}
 			if = {
 				limit = {
 					has_estate_privilege = DD_estate_noble_super_strong
 				}
+				custom_tooltip = " "
 				remove_estate_privilege = DD_estate_noble_super_strong
 			}
 
@@ -3702,6 +4082,22 @@ NYDD_FRA_mission_3_2 = {
 			country_event = {
 				id = DD_FRA.52
 			}
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = DD_FRA_52a_tt
+				add_country_modifier = {
+					name = DD_FRA_52a_modifier2
+					duration = 9125
+				}
+				custom_tooltip = DD_FRA_52a_tt2
+				set_country_flag = DD_FRA_52a
+				tooltip = {
+					add_province_modifier = {
+						name = DD_FRA_52a_modifier
+						duration = 1825
+					}
+				}
+			}
 		}
 	}
 	NYDD_FRA_south_german = {
@@ -3817,15 +4213,78 @@ NYDD_FRA_mission_3_2 = {
 		effect = {
 			custom_tooltip = NYDD_FRA_frank_strong_tt
 			DD_allow_cb_imperial_effect = yes
-			country_event = {
-				id = DD_FRA.47
-			}
-			custom_tooltip = " "
 			europe_superregion = {
 				add_permanent_claim = ROOT
 			}
 			eastern_europe_superregion = {
 				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
+			country_event = {
+				id = DD_FRA.47
+			}
+			DD_event_preview = yes
+			if = {
+				limit = {
+					has_country_flag = DD_FRA_nrm_path_flag
+				}
+				DD_event_preview_option1 = yes
+				tooltip = {
+					add_country_modifier = {
+						name = DD_FRA_47c_modifier
+						duration = -1
+					}
+				}
+				DD_event_preview_option2 = yes
+				tooltip = {
+					DD_on_change_tag = {
+						tag = FRC
+					}
+					swap_free_idea_group = yes
+					custom_tooltip = " "
+					if = {
+						limit = {
+							has_country_flag = DD_FRA_nrm_path_flag
+						}
+						custom_tooltip = DD_FRA_unlock_S_sprit_war_tt
+						set_country_flag = DD_FRA_unlock_S_sprit_war_flag
+					}
+					custom_tooltip = " "
+					if = {
+						limit = {
+							overlord_of = GER
+						}
+						GER = {
+							change_tag = FR4
+							hidden_effect = {
+								restore_country_name = yes
+								swap_free_idea_group = yes
+							}
+						}
+						custom_tooltip = " "
+					}
+					if = {
+						limit = {
+							overlord_of = NED
+						}
+						NED = {
+							change_tag = FR5
+							hidden_effect = {
+								restore_country_name = yes
+								swap_free_idea_group = yes
+							}
+						}
+						custom_tooltip = " "
+					}
+				}
+			}
+			else = {
+				tooltip = {
+					add_country_modifier = {
+						name = DD_FRA_47c_modifier
+						duration = -1
+					}
+				}
 			}
 		}
 	}
@@ -4219,6 +4678,156 @@ NYDD_FRA_mission_4 = {
 			country_event = {
 				id = DD_FRA.33
 			}
+			DD_event_preview = yes
+			tooltip = {
+				if = {
+					limit = {
+						has_country_flag = DD_FRA_bro_path_flag
+					}
+					change_estate_land_share = {
+						estate = estate_church
+						share = -5
+					}
+					change_estate_land_share = {
+						estate = estate_burghers
+						share = -5
+					}
+					change_estate_land_share = {
+						estate = estate_nobles
+						share = 5
+					}
+					custom_tooltip = " "
+					france_region = {
+						limit = {
+							owned_by = ROOT
+						}
+						add_local_autonomy = 25
+					}
+					custom_tooltip = " "
+				}
+				else = {
+					change_estate_land_share = {
+						estate = all
+						share = -5
+					}
+				}
+				custom_tooltip = " "
+				if = {
+					limit = {
+						has_country_flag = DD_FRA_mil_path_flag
+					}
+
+					if = {
+						limit = {
+							has_estate_privilege = DD_estate_noble_FRA_paris
+						}
+						remove_estate_privilege = DD_estate_noble_FRA_paris
+					}
+					custom_tooltip = " "
+					if = {
+						limit = {
+							overlord_of = BRI
+						}
+						custom_tooltip = DD_FRA_33a_tt1
+						BRI = {
+							grant_independence = yes
+						}
+						custom_tooltip = " "
+					}
+					if = {
+						limit = {
+							ai = yes
+							NOT = {
+								any_subject_country = {
+									ai = no
+								}
+							}
+						}
+						capital_scope = {
+							infantry = ROOT
+							infantry = ROOT
+							infantry = ROOT
+							infantry = ROOT
+							infantry = ROOT
+							infantry = ROOT
+							infantry = ROOT
+							infantry = ROOT
+							infantry = ROOT
+							infantry = ROOT
+						}
+					}
+					every_subject_country = {
+						limit = {
+							NOT = {
+								tag = LOR
+							}
+							NOT = {
+								tag = BRI
+							}
+							is_subject_of_type = appanage
+						}
+						# hidden_effect = {
+						# 	create_alliance = this
+						# }
+						declare_war_with_cb = {
+							casus_belli = cb_civil_war_triggered_DD
+							who = ROOT
+						}
+						hidden_effect = {
+							NYDD_country_start_effect = yes
+							capital_scope = {
+								infantry = PREV
+								infantry = PREV
+							}
+						}
+					}
+					custom_tooltip = " "
+					if = {
+						limit = {
+							NOT = {
+								mission_completed = NYDD_FRA_deal_with_subject
+							}
+						}
+						complete_mission = NYDD_FRA_deal_with_subject
+					}
+				}
+				else_if = {
+					limit = {
+						has_country_flag = DD_FRA_bro_path_flag
+					}
+					custom_tooltip = DD_FRA_33a_tt3
+					set_estate_privilege = DD_estate_noble_super_strong
+					every_subject_country = {
+						add_trust = {
+							who = ROOT
+							value = 10
+						}
+					}
+				}
+				else = {
+					# limit = {
+					# 	has_country_flag = DD_FRA_nrm_path_flag
+					# }
+					custom_tooltip = DD_FRA_33a_tt4
+					set_country_flag = DD_FRA_allow_annex_subject_down_10_crownland_flag
+					if = {
+						limit = {
+							ai = no
+						}
+						capital_scope = {
+							noble_rebels = 3
+						}
+						random_owned_province = {
+							noble_rebels = 2
+						}
+					}
+					else = {
+						capital_scope = {
+							noble_rebels = 1
+						}
+					}
+				}
+			}
 		}
 	}
 	NYDD_FRA_chambin = {
@@ -4542,6 +5151,65 @@ NYDD_FRA_mission_4 = {
 			country_event = {
 				id = DD_FRA.35
 			}
+			DD_event_preview = yes
+			tooltip = {
+				if = {
+					limit = {
+						has_country_flag = DD_FRA_mil_path_flag
+					}
+					DD_on_change_tag = {
+						tag = FR7
+					}
+					#override_country_name = GREAT_FRA
+					custom_tooltip = " "
+					custom_tooltip = DD_FRA_35a_tt
+					hidden_effect = {
+						swap_free_idea_group = yes
+					}
+					add_country_modifier = {
+						name = DD_FRA_35a_modifier
+						duration = 9125
+					}
+					hidden_effect = {
+						change_country_color = {
+							color = {
+								20 50 150
+							}
+						}
+					}
+					DD_FRA_35_reward = yes
+				}
+				else_if = {
+					limit = {
+						has_country_flag = DD_FRA_bro_path_flag
+					}
+					change_government = monarchy
+					add_government_reform = NYDD_FRA_union_reform
+					custom_tooltip = " "
+					if = {
+						limit = {
+							OR = {
+								has_estate_privilege = DD_estate_noble_FRA_BUR_S
+								has_estate_privilege = DD_estate_noble_FRA_GUY_S
+								has_estate_privilege = DD_estate_noble_FRA_PRO_S
+								has_estate_privilege = DD_estate_noble_FRA_minor_S
+							}
+							NOT = {
+								has_country_flag = DD_FRA_35b_flag
+							}
+						}
+						custom_tooltip = DD_FRA_35b_tt2
+						set_country_flag = DD_FRA_35b_flag
+					}
+					else = {
+						DD_FRA_35_reward = yes
+					}
+					custom_tooltip = " "
+				}
+				else = {
+					DD_FRA_35_reward = yes
+				}
+			}
 		}
 	}
 	NYDD_FRA_lorrine_fort = {
@@ -4754,22 +5422,30 @@ NYDD_FRA_mission_4 = {
 				country_event = {
 					id = DD_FRA.79
 				}
-				custom_tooltip = " "
-				if = {
-					limit = {
-						crusade_target = {
-							capital_scope = {
-								region = iberia_region
+				DD_event_preview = yes
+				tooltip = {
+					custom_tooltip = DD_FRA_79a_tt
+					add_country_modifier = {
+						name = DD_FRA_79a_modifier
+						duration = 9125
+					}
+					if = {
+						limit = {
+							crusade_target = {
+								capital_scope = {
+									region = iberia_region
+								}
 							}
 						}
+						custom_tooltip = DD_FRA_79a_ttyes
+						add_yearly_manpower = 2
 					}
-					custom_tooltip = DD_FRA_79a_ttyes
-				}
-				else = {
-					custom_tooltip = DD_FRA_79a_ttno
-				}
-				tooltip = {
-					add_yearly_manpower = 2
+					else = {
+						custom_tooltip = DD_FRA_79a_ttno
+						tooltip = {
+							add_yearly_manpower = 2
+						}
+					}
 				}
 			}
 		}
@@ -4813,15 +5489,46 @@ NYDD_FRA_mission_4 = {
 
 		}
 		effect = {
+			if = {
+				limit = {
+					current_age = age_of_discovery
+				}
+				custom_tooltip = NYDD_FRA_in_the_name_of_god_tt
+			}
+			italy_region = {
+				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
 			#意大利战争
 			country_event = {
 				id = DD_FRA.74
 			}
-			custom_tooltip = " "
-			custom_tooltip = NYDD_FRA_in_the_name_of_god_tt
-			italy_region = {
-				add_permanent_claim = ROOT
+			DD_event_preview = yes
+			DD_event_preview_option1 = yes
+			tooltip = {
+				custom_tooltip = DD_FRA_74a_tt2
+				custom_tooltip = DD_FRA_74a_tt
+				set_country_flag = DD_FRA_italy_war_flag
+				add_country_modifier = {
+					name = DD_FRA_74a_modifier
+					duration = 9125
+				}
 			}
+			DD_event_preview_option2 = yes
+			tooltip = {
+				custom_tooltip = DD_FRA_74b_preview_tt
+				custom_tooltip = DD_FRA_74b_tt3
+				custom_tooltip = DD_FRA_74b_tt2
+				set_country_flag = DD_FRA_italy_dip_flag
+				if = {
+					limit = {
+						hre_leagues_enabled = yes
+					}
+					join_league = catholic
+				}
+			}
+
+
 		}
 	}
 	NYDD_FRA_lombady = {
@@ -5055,7 +5762,8 @@ NYDD_FRA_mission_4_rev_branch_1 = {
 			country_event = {
 				id = DD_FRA.132
 			}
-			custom_tooltip = " "
+			DD_event_preview = yes
+			custom_tooltip = NYDD_FRA_old_age_tt2
 			if = {
 				limit = {
 					any_country = {
@@ -5204,13 +5912,18 @@ NYDD_FRA_mission_4_2 = {
 				}
 				all_subject_country = {
 					NOT = {
-						is_subject_of_type = appanage
-					}
-					NOT = {
-						is_subject_of_type = DD_FRA_appanage2
-					}
-					NOT = {
 						liberty_desire = 25
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = NYDD_FRA_centralize_ttt
+					NOT = {
+						any_subject_country = {
+							capital_scope = {
+								region = france_region
+							}
+							is_subject_of_type = DD_FRA_appanage2
+						}
 					}
 				}
 			}
@@ -5247,6 +5960,57 @@ NYDD_FRA_mission_4_2 = {
 				custom_tooltip = NYDD_FRA_centralize_tt2
 				country_event = {
 					id = DD_FRA.83
+				}
+				DD_event_preview = yes
+				tooltip = {
+					change_estate_land_share = {
+						estate = estate_nobles
+						share = -20
+					}
+					custom_tooltip = " "
+					capital_scope = {
+						fra_noble_rebel = 4
+						fra_noble_rebel = 4
+					}
+					random_owned_province = {
+						limit = {
+							is_in_capital_area = yes
+							is_capital = no
+						}
+						fra_noble_rebel = 5
+						spawn_rebels = {
+							size = 3
+							type = fra_noble_rebel
+							should_take_capital = yes
+							win = yes
+						}
+					}
+					custom_tooltip = " "
+					if = {
+						limit = {
+							any_subject_country = {
+								capital_scope = {
+									region = france_region
+								}
+							}
+						}
+						every_subject_country = {
+							limit = {
+								capital_scope = {
+									region = france_region
+								}
+							}
+							add_liberty_desire = 100
+						}
+						custom_tooltip = " "
+					}
+					if = {
+						limit = {
+							has_country_flag = DD_FRA_bro_path_flag
+						}
+						custom_tooltip = DD_FRA_unlock_S_sprit_war_tt
+						set_country_flag = DD_FRA_unlock_S_sprit_war_flag
+					}
 				}
 			}
 			else = {
@@ -5332,6 +6096,8 @@ NYDD_FRA_mission_4_2 = {
 					id = DD_colony.11
 					days = 1
 				}
+				DD_event_preview = yes
+				custom_tooltip = NYDD_FRA_missipi_tt2
 			}
 		}
 	}
@@ -5678,6 +6444,56 @@ NYDD_FRA_mission_5_1 = {
 			country_event = {
 				id = DD_FRA.3
 			}
+			DD_event_preview = yes
+			tooltip = {
+				if = {
+					limit = {
+						has_country_flag = DD_FRA_bro_path_flag
+					}
+					DD_on_change_tag = {
+						tag = FR6
+					}
+					custom_tooltip = " "
+					#override_country_name = UNITED_FRANCE
+
+					custom_tooltip = DD_FRA_35b_tt
+					hidden_effect = {
+						swap_free_idea_group = yes
+					}
+					hidden_effect = {
+						change_country_color = {
+							color = {
+								20 100 210
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						NOT = {
+							has_country_flag = DD_FRA_mil_path_flag
+						}
+						OR = {
+							tag = FRA
+							was_tag = FRA
+						}
+					}
+					custom_tooltip = DD_FRA_3a_tt
+					set_country_flag = DD_FRA_no_more_war_tax_flag
+				}
+				add_prestige_or_monarch_power = {
+					amount = 25
+				}
+				DD_change_ruler_3_stat = {
+					amount = 1
+				}
+				if = {
+					limit = {
+						has_mission = NYDD_FRA_chaos_rule
+					}
+					DD_FRA_sprit_war = yes
+				}
+			}
 			custom_tooltip = " "
 			if = {
 				limit = {
@@ -5899,9 +6715,11 @@ NYDD_FRA_mission_5_1 = {
 							region = iberia_region
 						}
 					}
-					add_favors = {
-						who = ROOT
-						amount = 20
+					ROOT = {
+						add_favors = {
+							who = prev
+							amount = 20
+						}
 					}
 					add_manpower = 10
 					add_country_modifier = {
@@ -5991,8 +6809,47 @@ NYDD_FRA_mission_5_1 = {
 
 		}
 		effect = {
+			hidden_effect = {
+				if = {
+					limit = {
+						any_ally = {
+							culture_group = iberian
+							capital_scope = {
+								region = iberia_region
+							}
+							num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+								value = 50
+								region = iberia_region
+							}
+						}
+					}
+					random_ally = {
+						limit = {
+							culture_group = iberian
+							capital_scope = {
+								region = iberia_region
+							}
+							num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+								value = 50
+								region = iberia_region
+							}
+						}
+						save_global_event_target_as = fra_iberian_ally
+					}
+				}
+			}
 			country_event = {
 				id = DD_FRA.53
+			}
+			DD_event_preview = yes
+			if = {
+				limit = {
+					has_country_flag = DD_FRA_iberia_friend_flag
+				}
+				custom_tooltip = NYDD_FRA_iberia_tt
+			}
+			else = {
+				custom_tooltip = NYDD_FRA_iberia_tt2
 			}
 		}
 	}
@@ -6007,6 +6864,7 @@ NYDD_FRA_mission_5_1 = {
 				limit = {
 					has_country_flag = DD_FRA_italy_dip_flag
 					exists = PAP
+
 				}
 				PAP = {
 					owns_core_province = 118
@@ -6096,10 +6954,82 @@ NYDD_FRA_mission_5_1 = {
 				country_event = {
 					id = DD_FRA.98
 				}
+				DD_event_preview = yes
+				tooltip = {
+					if = {
+						limit = {
+							overlord_of = AVI
+						}
+
+						set_religion_papacy_active = {
+							religion = catholic
+							active = no
+						}
+						lazio_area = {
+							limit = {
+								country_or_non_sovereign_subject_holds = ROOT
+							}
+							cede_province = AVI
+							change_religion = ROOT
+						}
+						central_italy_area = {
+							limit = {
+								country_or_non_sovereign_subject_holds = ROOT
+							}
+							cede_province = AVI
+							change_religion = ROOT
+						}
+						AVI = {
+							inherit = PAP
+							change_tag = PAP
+							hidden_effect = {
+								swap_free_idea_group = yes
+								set_capital = 118
+								118 = {
+									change_religion = ROOT
+									add_reform_center = anglican
+								}
+							}
+						}
+						202 = {
+							cede_province = ROOT
+							add_core = ROOT
+						}
+					}
+					every_country = {
+						limit = {
+							religion = catholic
+						}
+						country_event = {
+							id = DD_FRA.99
+							days = 1
+						}
+					}
+					custom_tooltip = " "
+					if = {
+						limit = {
+							hre_leagues_enabled = yes
+							hre_heretic_religion = catholic
+							hre_religion = empire_catholic
+						}
+						custom_tooltip = DD_FRA_98a_tt
+						hidden_effect = {
+							set_hre_religion_treaty = yes
+							enable_religion = anglican
+							set_hre_religion = empire_catholic
+							set_hre_heretic_religion = anglican
+							enable_hre_leagues = yes
+						}
+					}
+				}
 			}
 			else = {
 				country_event = {
 					id = DD_FRA.77
+				}
+				DD_event_preview = yes
+				tooltip = {
+					custom_tooltip = DD_FRA_77_preview_tt
 				}
 			}
 			custom_tooltip = " "
@@ -6184,8 +7114,14 @@ NYDD_FRA_mission_5_1 = {
 			country_event = {
 				id = DD_FRA.78
 			}
-			custom_tooltip = " "
-
+			DD_event_preview = yes
+			custom_tooltip = NYDD_FRA_italy_tt
+			tooltip = {
+				add_country_modifier = {
+					name = DD_FRA_78c_modifier
+					duration = -1
+				}
+			}
 		}
 	}
 }
@@ -6337,6 +7273,31 @@ NYDD_FRA_mission_5_2 = {
 			country_event = {
 				id = flavor_fra.204
 			}
+			DD_event_preview = yes
+			tooltip = {
+				183 = {
+					if = {
+						limit = {
+							NOT = {
+								has_building = university
+							}
+						}
+						add_building = university
+					}
+					DD_add_great_project = {
+						type = DD_paris_colloge
+					}
+					add_province_modifier = {
+						name = fra_university_of_paris_modifier
+						duration = -1
+					}
+				}
+
+				if = {
+					limit = { has_dlc = "Rule Britannia" }
+					custom_tooltip = fra_inno_mana_tt
+				}
+			}
 		}
 	}
 	NYDD_FRA_law = {
@@ -6361,7 +7322,16 @@ NYDD_FRA_mission_5_2 = {
 			country_event = {
 				id = DD_FRA.38
 			}
-			custom_tooltip = " "
+			DD_event_preview = yes
+			tooltip = {
+				change_ruler_stat = {
+					type = adm
+					amount = 1
+				}
+				DD_add_ruler_personality = {
+					personality = lawgiver_personality
+				}
+			}
 			add_country_modifier = {
 				name = fra_proper_legal_systems_modifier
 				duration = 9125
@@ -6615,7 +7585,7 @@ NYDD_FRA_mission_5_2 = {
 		}
 		trigger = {
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-				value = 10
+				value = 12
 				is_city = yes
 				OR = {
 					region = guinea_region
@@ -6625,15 +7595,41 @@ NYDD_FRA_mission_5_2 = {
 			}
 		}
 		effect = {
-			country_event = {
-				id = DD_FRA.49
-			}
-			custom_tooltip = " "
 			add_country_modifier = {
 				name = fra_overseas_focus_modifier
 				duration = 9125
 			}
-			add_mercantilism = 5
+			add_mercantilism_or_monarch_power = {
+				amount = 5
+			}
+			custom_tooltip = " "
+			country_event = {
+				id = DD_FRA.49
+			}
+			DD_event_preview = yes
+			DD_event_preview_option1 = yes
+			tooltip = {
+				custom_tooltip = DD_FRA_49a_tt
+				set_country_flag = DD_FRA_49a
+				tooltip = {
+					add_province_modifier = {
+						name = DD_FRA_49a_modifier
+						duration = -1
+					}
+				}
+			}
+			DD_event_preview_option2 = yes
+			tooltip = {
+				custom_tooltip = DD_FRA_49a_tt
+				set_country_flag = DD_FRA_49b
+				tooltip = {
+					add_province_modifier = {
+						name = DD_FRA_49b_modifier
+						duration = -1
+					}
+				}
+			}
+
 		}
 	}
 	dom_fra_indian_dominance = {

@@ -2445,9 +2445,12 @@ mal_owns_provinces_in_region = {
 }
 
 province_is_or_accepts_culture = {
-	OR = {
-		has_owner_culture = yes
-		has_owner_accepted_culture = yes
+	custom_trigger_tooltip = {
+		tooltip = province_is_or_accepts_culture_ttt
+		OR = {
+			has_owner_culture = yes
+			has_owner_accepted_culture = yes
+		}
 	}
 }
 
@@ -2458,54 +2461,79 @@ province_is_buddhist_or_accepts_buddhism = {
 		custom_trigger_tooltip = {
 			tooltip = province_is_buddhist_or_accepts_buddhism_at
 			OR = {
-				AND = {
-					religion = buddhism
-					OR = {
-						has_owner_religion = yes
-						owner = { has_harmonized_with = buddhism }
-						owner = { secondary_religion = buddhism }
-					}
+				religion = buddhism
+				religion = vajrayana
+				religion = mahayana
+				owner = {
+					has_harmonized_with = ROOT
 				}
-				AND = {
-					religion = vajrayana
+			}
+			OR = {
+				has_owner_religion = yes
+				owner = {
 					OR = {
-						has_owner_religion = yes
-						owner = { has_harmonized_with = vajrayana }
-						owner = { secondary_religion = vajrayana }
-					}
-				}
-				AND = {
-					religion = mahayana
-					OR = {
-						has_owner_religion = yes
-						owner = { has_harmonized_with = mahayana }
-						owner = { secondary_religion = mahayana }
+						has_harmonized_with = buddhism
+						has_harmonized_with = vajrayana
+						has_harmonized_with = mahayana
+						has_harmonized_with = eastern_religion_group
+						secondary_religion = buddhism
+						secondary_religion = vajrayana
+						secondary_religion = mahayana
 					}
 				}
 			}
 		}
-		custom_trigger_tooltip = {
-			tooltip = province_is_buddhist_or_accepts_buddhism_bt
-			owner = {
-				OR = {
-					has_harmonized_with = buddhism
-					has_harmonized_with = vajrayana
-					has_harmonized_with = mahayana
-				}
-			}
-			has_owner_religion = yes
-		}
-		custom_trigger_tooltip = {
-			tooltip = province_is_buddhist_or_accepts_buddhism_ct
-			owner = {
-				OR = {
-					secondary_religion = buddhism
-					secondary_religion = vajrayana
-					secondary_religion = mahayana
-				}
-			}
-			has_owner_religion = yes
-		}
+		# custom_trigger_tooltip = {
+		# 	tooltip = province_is_buddhist_or_accepts_buddhism_at
+		# 	OR = {
+		# 		AND = {
+		# 			religion = buddhism
+		# 			OR = {
+		# 				has_owner_religion = yes
+		# 				owner = { has_harmonized_with = buddhism }
+		# 				owner = { secondary_religion = buddhism }
+		# 			}
+		# 		}
+		# 		AND = {
+		# 			religion = vajrayana
+		# 			OR = {
+		# 				has_owner_religion = yes
+		# 				owner = { has_harmonized_with = vajrayana }
+		# 				owner = { secondary_religion = vajrayana }
+		# 			}
+		# 		}
+		# 		AND = {
+		# 			religion = mahayana
+		# 			OR = {
+		# 				has_owner_religion = yes
+		# 				owner = { has_harmonized_with = mahayana }
+		# 				owner = { secondary_religion = mahayana }
+		# 			}
+		# 		}
+		# 	}
+		# }
+		# custom_trigger_tooltip = {
+		# 	tooltip = province_is_buddhist_or_accepts_buddhism_bt
+		# 	owner = {
+		# 		OR = {
+		# 			has_harmonized_with = buddhism
+		# 			has_harmonized_with = vajrayana
+		# 			has_harmonized_with = mahayana
+		# 		}
+		# 	}
+		# 	has_owner_religion = yes
+		# }
+		# custom_trigger_tooltip = {
+		# 	tooltip = province_is_buddhist_or_accepts_buddhism_ct
+		# 	owner = {
+		# 		OR = {
+		# 			secondary_religion = buddhism
+		# 			secondary_religion = vajrayana
+		# 			secondary_religion = mahayana
+		# 		}
+		# 	}
+		# 	has_owner_religion = yes
+		# }
 		custom_trigger_tooltip = {
 			tooltip = province_is_buddhist_or_accepts_buddhism_dt
 			religion = shinto
@@ -2523,16 +2551,17 @@ province_is_buddhist_or_accepts_buddhism = {
 		}
 		#For the case the province has a religion which the player has already harmonized with and cannot convert
 		#It's a hidden trigger because the tooltip is already super flooded and it is incredibly niche
-		hidden_trigger = {
-			owner = {
-				OR = {
-					has_harmonized_with = buddhism
-					has_harmonized_with = vajrayana
-					has_harmonized_with = mahayana
-				}
-				has_harmonized_with = ROOT
-			}
-		}
+		# hidden_trigger = {
+		# 	owner = {
+		# 		OR = {
+		# 			has_harmonized_with = buddhism
+		# 			has_harmonized_with = vajrayana
+		# 			has_harmonized_with = mahayana
+		# 			has_harmonized_with = eastern_religion_group
+		# 		}
+		# 		has_harmonized_with = ROOT
+		# 	}
+		# }
 	}
 }
 
@@ -2542,54 +2571,80 @@ province_is_buddhist_or_accepts_buddhism_or_is_dharmic = {
 		custom_trigger_tooltip = {
 			tooltip = province_is_buddhist_or_accepts_buddhism_at
 			OR = {
-				AND = {
-					religion = buddhism
-					OR = {
-						has_owner_religion = yes
-						owner = { has_harmonized_with = buddhism }
-						owner = { secondary_religion = buddhism }
-					}
+				religion = buddhism
+				religion = vajrayana
+				religion = mahayana
+				owner = {
+					has_harmonized_with = ROOT
 				}
-				AND = {
-					religion = vajrayana
+			}
+			OR = {
+				has_owner_religion = yes
+				owner = {
 					OR = {
-						has_owner_religion = yes
-						owner = { has_harmonized_with = vajrayana }
-						owner = { secondary_religion = vajrayana }
-					}
-				}
-				AND = {
-					religion = mahayana
-					OR = {
-						has_owner_religion = yes
-						owner = { has_harmonized_with = mahayana }
-						owner = { secondary_religion = mahayana }
+						has_harmonized_with = buddhism
+						has_harmonized_with = vajrayana
+						has_harmonized_with = mahayana
+						has_harmonized_with = eastern_religion_group
+						secondary_religion = buddhism
+						secondary_religion = vajrayana
+						secondary_religion = mahayana
 					}
 				}
 			}
 		}
-		custom_trigger_tooltip = {
-			tooltip = province_is_buddhist_or_accepts_buddhism_bt
-			owner = {
-				OR = {
-					has_harmonized_with = buddhism
-					has_harmonized_with = vajrayana
-					has_harmonized_with = mahayana
-				}
-			}
-			has_owner_religion = yes
-		}
-		custom_trigger_tooltip = {
-			tooltip = province_is_buddhist_or_accepts_buddhism_ct
-			owner = {
-				OR = {
-					secondary_religion = buddhism
-					secondary_religion = vajrayana
-					secondary_religion = mahayana
-				}
-			}
-			has_owner_religion = yes
-		}
+		# custom_trigger_tooltip = {
+		# 	tooltip = province_is_buddhist_or_accepts_buddhism_at
+		# 	OR = {
+		# 		AND = {
+		# 			religion = buddhism
+		# 			OR = {
+		# 				has_owner_religion = yes
+		# 				owner = { has_harmonized_with = buddhism }
+		# 				owner = { secondary_religion = buddhism }
+		# 			}
+		# 		}
+		# 		AND = {
+		# 			religion = vajrayana
+		# 			OR = {
+		# 				has_owner_religion = yes
+		# 				owner = { has_harmonized_with = vajrayana }
+		# 				owner = { secondary_religion = vajrayana }
+		# 			}
+		# 		}
+		# 		AND = {
+		# 			religion = mahayana
+		# 			OR = {
+		# 				has_owner_religion = yes
+		# 				owner = { has_harmonized_with = mahayana }
+		# 				owner = { secondary_religion = mahayana }
+		# 			}
+		# 		}
+		# 	}
+		# }
+		# custom_trigger_tooltip = {
+		# 	tooltip = province_is_buddhist_or_accepts_buddhism_bt
+		# 	owner = {
+		# 		OR = {
+		# 			has_harmonized_with = buddhism
+		# 			has_harmonized_with = vajrayana
+		# 			has_harmonized_with = mahayana
+		# 			has_harmonized_with = eastern_religion_group
+		# 		}
+		# 	}
+		# 	has_owner_religion = yes
+		# }
+		# custom_trigger_tooltip = {
+		# 	tooltip = province_is_buddhist_or_accepts_buddhism_ct
+		# 	owner = {
+		# 		OR = {
+		# 			secondary_religion = buddhism
+		# 			secondary_religion = vajrayana
+		# 			secondary_religion = mahayana
+		# 		}
+		# 	}
+		# 	has_owner_religion = yes
+		# }
 		custom_trigger_tooltip = {
 			tooltip = province_is_buddhist_or_accepts_buddhism_dt
 			religion = shinto
@@ -2607,16 +2662,17 @@ province_is_buddhist_or_accepts_buddhism_or_is_dharmic = {
 		}
 		#For the case the province has a religion which the player has already harmonized with and cannot convert
 		#It's a hidden trigger because the tooltip is already super flooded and it is incredibly niche
-		hidden_trigger = {
-			owner = {
-				OR = {
-					has_harmonized_with = buddhism
-					has_harmonized_with = vajrayana
-					has_harmonized_with = mahayana
-				}
-				has_harmonized_with = ROOT
-			}
-		}
+		# hidden_trigger = {
+		# 	owner = {
+		# 		OR = {
+		# 			has_harmonized_with = buddhism
+		# 			has_harmonized_with = vajrayana
+		# 			has_harmonized_with = mahayana
+		# 			has_harmonized_with = eastern_religion_group
+		# 		}
+		# 		has_harmonized_with = ROOT
+		# 	}
+		# }
 		province_is_or_accepts_religion_group = {
 			religion_group = dharmic
 		}

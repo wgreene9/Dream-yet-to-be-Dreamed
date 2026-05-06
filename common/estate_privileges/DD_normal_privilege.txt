@@ -113,7 +113,12 @@ DD_estate_noble_FRA_paris = {
 	influence = 0.2
 	check_valid_when_tag_switching = no
 	is_valid = {
-		has_estate_privilege = DD_estate_noble_FRA_paris
+		#has_estate_privilege = DD_estate_noble_FRA_paris
+		any_subject_country = {
+			capital_scope = {
+				region = france_region
+			}
+		}
 	}
 	can_revoke = {
 		custom_trigger_tooltip = {
@@ -365,8 +370,8 @@ DD_estate_noble_FRA_BUR_S = {
 			}
 		}
 		modifier = {
-			global_trade_goods_size_modifier = -0.05
-			production_efficiency = -0.05
+			global_trade_goods_size_modifier = 0.05
+			production_efficiency = 0.05
 		}
 	}
 	conditional_modifier = {
@@ -380,26 +385,29 @@ DD_estate_noble_FRA_BUR_S = {
 						}
 					}
 				}
-				NOT = {
-					BUR = {
-						is_subject_of_type = DD_FRA_appanage2
+				AND = {
+					NOT = {
+						BUR = {
+							is_subject_of_type = DD_FRA_appanage2
+						}
 					}
 				}
+
 			}
 		}
 		modifier = {
-			global_trade_goods_size_modifier = -0.1
-			production_efficiency = -0.1
+			global_trade_goods_size_modifier = 0.05
+			production_efficiency = 0.05
 		}
 	}
 	conditional_modifier = {
 		trigger = {
-			NOT = {
-				has_country_flag = DD_FRA_35b_flag
-			}
-			BUR = {
-				is_subject_of_type = DD_FRA_appanage2
-			}
+			# NOT = {
+			# 	has_country_flag = DD_FRA_35b_flag
+			# }
+			# BUR = {
+			# 	is_subject_of_type = DD_FRA_appanage2
+			# }
 		}
 		modifier = {
 			global_trade_goods_size_modifier = -0.15
@@ -460,8 +468,8 @@ DD_estate_noble_FRA_GUY_S = {
 			}
 		}
 		modifier = {
-			global_manpower_modifier = -0.05
-			land_forcelimit_modifier = -0.05
+			global_manpower_modifier = 0.05
+			land_forcelimit_modifier = 0.05
 		}
 	}
 	conditional_modifier = {
@@ -475,26 +483,28 @@ DD_estate_noble_FRA_GUY_S = {
 						}
 					}
 				}
-				NOT = {
-					GUY = {
-						is_subject_of_type = DD_FRA_appanage2
+				AND = {
+					NOT = {
+						GUY = {
+							is_subject_of_type = DD_FRA_appanage2
+						}
 					}
 				}
 			}
 		}
 		modifier = {
-			global_manpower_modifier = -0.1
-			land_forcelimit_modifier = -0.1
+			global_manpower_modifier = 0.05
+			land_forcelimit_modifier = 0.05
 		}
 	}
 	conditional_modifier = {
 		trigger = {
-			NOT = {
-				has_country_flag = DD_FRA_35b_flag
-			}
-			GUY = {
-				is_subject_of_type = DD_FRA_appanage2
-			}
+			# NOT = {
+			# 	has_country_flag = DD_FRA_35b_flag
+			# }
+			# GUY = {
+			# 	is_subject_of_type = DD_FRA_appanage2
+			# }
 		}
 		modifier = {
 			global_manpower_modifier = -0.15
@@ -544,8 +554,8 @@ DD_estate_noble_FRA_PRO_S = {
 			}
 		}
 		modifier = {
-			trade_efficiency = -0.05
-			global_prov_trade_power_modifier = -0.05
+			trade_efficiency = 0.05
+			global_prov_trade_power_modifier = 0.05
 		}
 	}
 	conditional_modifier = {
@@ -559,26 +569,32 @@ DD_estate_noble_FRA_PRO_S = {
 						}
 					}
 				}
-				NOT = {
-					PRO = {
-						is_subject_of_type = DD_FRA_appanage2
+				AND = {
+					NOT = {
+						PRO = {
+							is_subject_of_type = DD_FRA_appanage2
+						}
 					}
 				}
+
 			}
 		}
 		modifier = {
-			trade_efficiency = -0.1
-			global_prov_trade_power_modifier = -0.1
+			trade_efficiency = 0.05
+			global_prov_trade_power_modifier = 0.05
 		}
 	}
 	conditional_modifier = {
 		trigger = {
-			NOT = {
-				has_country_flag = DD_FRA_35b_flag
-			}
-			PRO = {
-				is_subject_of_type = DD_FRA_appanage2
-			}
+			# OR = {
+			# 	NOT = {
+			# 		has_country_flag = DD_FRA_35b_flag
+			# 	}
+			# 	liberty_desire = 25
+			# }
+			# PRO = {
+			# 	is_subject_of_type = DD_FRA_appanage2
+			# }
 		}
 		modifier = {
 			trade_efficiency = -0.15

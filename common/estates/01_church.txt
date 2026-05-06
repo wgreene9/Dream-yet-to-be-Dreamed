@@ -198,7 +198,19 @@ estate_church = {
 			has_government_attribute = has_LOM_faction
 		}
 	}
-
+	custom_name = {
+		desc = DD_estate_klirikoi
+		trigger = {
+			NOT = {
+				has_country_flag = DD_is_crusader_tag
+			}
+			OR = {
+				culture_group = byzantine
+				culture_group = ERO_rome_group
+			}
+		}
+	}
+	
 	#DD
 
 	custom_name = {

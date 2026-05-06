@@ -149,6 +149,8 @@ NYDD_ASU_mission_2 = {
 			country_event = {
 				id = DD_ASU.10
 			}
+			DD_event_preview = yes
+			custom_tooltip = NYDD_ASU_gaelicia_tt
 		}
 	}
 
@@ -191,6 +193,8 @@ NYDD_ASU_mission_3 = {
 			country_event = {
 				id = DD_ASU.2
 			}
+			DD_event_preview = yes
+			custom_tooltip = NYDD_ASU_situation_tt2
 		}
 	}
 	NYDD_ASU_clery_support = {
@@ -354,6 +358,18 @@ NYDD_ASU_mission_3 = {
 			country_event = {
 				id = DD_ASU.9
 			}
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = DD_ASU_9a_tt
+				add_prestige_or_monarch_power = {
+					amount = 25
+				}
+				add_country_modifier = {
+					name = DD_ASU_9a_modifier
+					duration = -1
+				}
+				swap_non_generic_missions = yes
+			}
 			custom_tooltip = " "
 			add_splendor = 200
 		}
@@ -398,6 +414,10 @@ NYDD_ASU_mission_4 = {
 		effect = {
 			country_event = {
 				id = DD_ASU.11
+			}
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = NYDD_ASU_brother_in_wall_tt
 			}
 		}
 	}
@@ -648,7 +668,10 @@ NYDD_ASU_mission2_1 = {
 						}
 					}
 				}
-				custom_tooltip = " "
+				DD_event_preview = yes
+				tooltip = {
+					custom_tooltip = NYDD_ASU_mountain_shadow_tt
+				}
 				if = {
 					limit = {
 						galicia_area = {
@@ -857,7 +880,16 @@ NYDD_ASU_mission2_3 = {
 			country_event = {
 				id = DD_ASU.12
 			}
-			custom_tooltip = " "
+			DD_event_preview = yes
+			tooltip = {
+				add_prestige_or_monarch_power = {
+					amount = 25
+				}
+				add_country_modifier = {
+					name = DD_ASU_12a_modifier
+					duration = 3650
+				}
+			}
 			add_splendor = 100
 			if = {
 				limit = {
@@ -903,6 +935,7 @@ NYDD_ASU_mission2_3 = {
 			country_event = {
 				id = DD_ASU.13
 			}
+			#这个已有事件预览
 			custom_tooltip = NYDD_ASU_what_is_done_is_done_tt
 			hidden_effect = {
 				country_event = {
@@ -962,6 +995,53 @@ NYDD_ASU_mission2_5 = {
 			country_event = {
 				id = DD_ASU.29
 			}
+			DD_event_preview = yes
+			DD_event_preview_option1 = yes
+			tooltip = {
+				add_country_modifier = {
+					name = NYDD_ASU_mountain_shadow_modifier
+					duration = 7300
+				}
+				catalonia_area = {
+					add_nationalism = -10
+					add_local_autonomy = -25
+					add_province_modifier = {
+						name = DD_ASU_29a_modifier
+						duration = 9125
+					}
+				}
+				add_accepted_culture_or_dip_power = {
+					culture = catalan
+					value = 100
+				}
+				213 = {
+					NYDD_add_center_of_trade_level1_effect = yes
+				}
+			}
+			custom_tooltip = " "
+			DD_event_preview_option2 = yes
+			tooltip = {
+				add_country_modifier = {
+					name = NYDD_ASU_call_of_shore_modifier
+					duration = 7300
+				}
+				valencia_area = {
+					add_nationalism = -10
+					add_local_autonomy = -25
+					add_province_modifier = {
+						name = DD_ASU_29b_modifier
+						duration = 9125
+					}
+				}
+				add_accepted_culture_or_dip_power = {
+					culture = valencian
+					value = 100
+				}
+				custom_tooltip = " "
+				220 = {
+					NYDD_add_center_of_trade_level1_effect = yes
+				}
+			}
 			custom_tooltip = " "
 			add_splendor = 100
 		}
@@ -988,7 +1068,20 @@ NYDD_ASU_mission2_5 = {
 			country_event = {
 				id = DD_ASU.28
 			}
-			custom_tooltip = " "
+			DD_event_preview = yes
+			tooltip = {
+				add_years_of_income = 1
+				baleares_area = {
+					change_religion = ROOT
+					change_culture = malueka_iberian
+					add_nationalism = -20
+					add_province_modifier = {
+						name = NYDD_ASU_srceem_of_sea_modifier
+						duration = 9125
+					}
+				}
+			}
+
 			add_splendor = 100
 		}
 	}
@@ -1044,6 +1137,19 @@ NYDD_ASU_mission2_2_branch = {
 			country_event = {
 				id = DD_ASU.25
 			}
+			DD_event_preview = yes
+			tooltip = {
+				change_ruler_stat = {
+					type = mil
+					amount = 1
+				}
+				custom_tooltip = " "
+				custom_tooltip = NYDD_ASU_doom_of_badbad_tt
+				add_province_modifier = {
+					name = NYDD_ASU_doom_of_badbad_modifier
+					duration = 9125
+				}
+			}
 		}
 	}
 	NYDD_ASU_moerren = {
@@ -1094,7 +1200,30 @@ NYDD_ASU_mission2_2_branch = {
 			country_event = {
 				id = DD_ASU.14
 			}
-			custom_tooltip = NYDD_ASU_moerren_tt
+			DD_event_preview = yes
+			DD_event_preview_option1 = yes
+			tooltip = {
+				custom_tooltip = DD_ASU_14c_tt
+				set_country_flag = DD_ASU_14c_flag
+				tooltip = {
+					add_province_modifier = {
+						name = DD_ASU_14c_modifier
+						duration = 18250
+					}
+				}
+				custom_tooltip = DD_ASU_14c_tt2
+			}
+			DD_event_preview_option2 = yes
+			tooltip = {
+				custom_tooltip = DD_ASU_14d_tt
+				set_country_flag = DD_ASU_14d_flag
+				tooltip = {
+					add_province_modifier = {
+						name = DD_ASU_14d_modifier
+						duration = 18250
+					}
+				}
+			}
 
 		}
 	}
@@ -1159,7 +1288,20 @@ NYDD_ASU_mission2_3_branch = {
 			country_event = {
 				id = DD_ASU.26
 			}
-			custom_tooltip = " "
+			DD_event_preview = yes
+			tooltip = {
+				change_ruler_stat = {
+					type = dip
+					amount = 1
+				}
+				custom_tooltip = NYDD_ASU_betral_loyaty_tt
+				tooltip = {
+					add_province_modifier = {
+						name = NYDD_ASU_betral_loyaty_modifier
+						duration = 9125
+					}
+				}
+			}
 			if = {
 				limit = {
 					has_country_flag = DD_ASU_accept_SEW_help_flag
@@ -1183,7 +1325,6 @@ NYDD_ASU_mission2_3_branch = {
 					}
 				}
 			}
-
 		}
 	}
 	NYDD_ASU_complete_recounquer = {
@@ -1272,7 +1413,27 @@ NYDD_ASU_mission2_3_branch = {
 			country_event = {
 				id = DD_ASU.15
 			}
-			custom_tooltip = NYDD_ASU_unite_iberia_tt
+			DD_event_preview = yes
+			tooltip = {
+				add_ruler_modifier = {
+					name = DD_ASU_timed_union_modifier
+				}
+				add_country_modifier = {
+					name = DD_ASU_15a_modifier
+					duration = 9125
+				}
+
+				set_government_rank = 3
+				change_government = monarchy
+				add_government_reform = NYDD_ASU_kingdom_reform_2
+				custom_tooltip = " "
+				DD_on_change_tag = {
+					tag = SPA
+				}
+				swap_free_idea_group = yes
+				set_country_flag = DD_ASU_mission3_flag
+				swap_non_generic_missions = yes
+			}
 		}
 	}
 }
@@ -1325,7 +1486,20 @@ NYDD_ASU_mission2_4_branch = {
 			country_event = {
 				id = DD_ASU.27
 			}
-
+			DD_event_preview = yes
+			tooltip = {
+				change_ruler_stat = {
+					type = adm
+					amount = 1
+				}
+				custom_tooltip = NYDD_ASU_believer_end_tt
+				tooltip = {
+					add_province_modifier = {
+						name = NYDD_ASU_believer_end_modifier
+						duration = 9125
+					}
+				}
+			}
 		}
 	}
 	NYDD_ASU_knight = {
@@ -1362,7 +1536,22 @@ NYDD_ASU_mission2_4_branch = {
 			country_event = {
 				id = DD_ASU.24
 			}
-			custom_tooltip = NYDD_ASU_knight_tt
+			DD_event_preview = yes
+			DD_event_preview_option1 = yes
+			tooltip = {
+				add_years_of_income = 1
+				custom_tooltip = DD_ASU_24a_tt
+				set_country_flag = disable_estate_knight
+				set_country_flag = DD_enbale_mil_order_flag
+			}
+			DD_event_preview_option2 = yes
+			tooltip = {
+				custom_tooltip = DD_ASU_24b_tt
+				add_country_modifier = {
+					name = DD_ASU_24b_modifier
+					duration = -1
+				}
+			}
 
 		}
 	}
@@ -1416,6 +1605,20 @@ NYDD_CAS_mission2_2_branch = {
 		effect = {
 			country_event = {
 				id = DD_ASU.25
+			}
+			DD_event_preview = yes
+			tooltip = {
+				change_ruler_stat = {
+					type = mil
+					amount = 1
+				}
+				custom_tooltip = " "
+				custom_tooltip = NYDD_ASU_doom_of_badbad_tt
+				add_devastation = 20
+				add_province_modifier = {
+					name = NYDD_CAS_doom_of_badbad_modifier
+					duration = 9125
+				}
 			}
 		}
 	}
@@ -1486,6 +1689,10 @@ NYDD_CAS_mission2_2_branch = {
 			country_event = {
 				id = DD_ASU.49
 			}
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = NYDD_CAS_moerren_tt
+			}
 		}
 	}
 
@@ -1535,6 +1742,21 @@ NYDD_CAS_mission2_3_branch = {
 			country_event = {
 				id = DD_ASU.26
 			}
+			DD_event_preview = yes
+			tooltip = {
+				change_ruler_stat = {
+					type = dip
+					amount = 1
+				}
+				custom_tooltip = NYDD_ASU_betral_loyaty_tt
+				tooltip = {
+					add_devastation = 20
+					add_province_modifier = {
+						name = NYDD_CAS_betral_loyaty_modifier
+						duration = 9125
+					}
+				}
+			}
 		}
 	}
 	NYDD_CAS_complete_recounquer = {
@@ -1579,7 +1801,18 @@ NYDD_CAS_mission2_3_branch = {
 			country_event = {
 				id = DD_ASU.14
 			}
-			custom_tooltip = NYDD_ASU_moerren_tt
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = DD_ASU_14b_tt
+				set_country_flag = DD_ASU_14b_flag
+				tooltip = {
+					add_province_modifier = {
+						name = DD_ASU_14b_modifier
+						duration = 18250
+					}
+				}
+			}
+
 		}
 	}
 	NYDD_CAS_unite_iberia = {
@@ -1611,7 +1844,26 @@ NYDD_CAS_mission2_3_branch = {
 			country_event = {
 				id = DD_ASU.17
 			}
-			custom_tooltip = NYDD_CAS_unite_iberia_tt
+			DD_event_preview = yes
+			tooltip = {
+				add_ruler_modifier = {
+					name = DD_ASU_timed_union_modifier
+				}
+				add_country_modifier = {
+					name = DD_ASU_17a_modifier
+					duration = 9125
+				}
+				set_government_rank = 3
+				change_government = monarchy
+				add_government_reform = NYDD_CAS_kingdom_reform_2
+				custom_tooltip = " "
+				DD_on_change_tag = {
+					tag = SPA
+				}
+				swap_free_idea_group = yes
+				set_country_flag = DD_ASU_mission3_flag
+				swap_non_generic_missions = yes
+			}
 		}
 	}
 }
@@ -1663,6 +1915,21 @@ NYDD_CAS_mission2_4_branch = {
 			country_event = {
 				id = DD_ASU.27
 			}
+			DD_event_preview = yes
+			tooltip = {
+				change_ruler_stat = {
+					type = adm
+					amount = 1
+				}
+				custom_tooltip = NYDD_ASU_believer_end_tt
+				tooltip = {
+					add_devastation = 20
+					add_province_modifier = {
+						name = NYDD_CAS_believer_end_modifier
+						duration = 9125
+					}
+				}
+			}
 		}
 	}
 	NYDD_CAS_knight = {
@@ -1693,7 +1960,10 @@ NYDD_CAS_mission2_4_branch = {
 			country_event = {
 				id = DD_ASU.24
 			}
-			custom_tooltip = NYDD_CAS_knight_tt
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = DD_ASU_24c_tt
+			}
 		}
 	}
 }
@@ -1747,6 +2017,20 @@ NYDD_LON_mission2_2_branch = {
 			country_event = {
 				id = DD_ASU.25
 			}
+			DD_event_preview = yes
+			tooltip = {
+				change_ruler_stat = {
+					type = mil
+					amount = 1
+				}
+				custom_tooltip = " "
+				custom_tooltip = NYDD_ASU_doom_of_badbad_tt
+				add_nationalism = -20
+				add_province_modifier = {
+					name = NYDD_LON_doom_of_badbad_modifier
+					duration = 9125
+				}
+			}
 		}
 	}
 	NYDD_LON_moerren = {
@@ -1797,7 +2081,18 @@ NYDD_LON_mission2_2_branch = {
 			country_event = {
 				id = DD_ASU.14
 			}
-			custom_tooltip = NYDD_LON_moerren_tt
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = DD_ASU_14c_tt
+				set_country_flag = DD_ASU_14c_flag
+				tooltip = {
+					add_province_modifier = {
+						name = DD_ASU_14c_modifier
+						duration = 18250
+					}
+				}
+				custom_tooltip = DD_ASU_14c_tt2
+			}
 		}
 	}
 
@@ -1866,6 +2161,17 @@ NYDD_LON_mission2_3_branch = {
 		effect = {
 			country_event = {
 				id = DD_ASU.26
+			}
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = NYDD_ASU_betral_loyaty_tt
+				tooltip = {
+					add_nationalism = -15
+					add_province_modifier = {
+						name = NYDD_LON_betral_loyaty_modifier
+						duration = 9125
+					}
+				}
 			}
 			custom_tooltip = " "
 			if = {
@@ -2066,7 +2372,26 @@ NYDD_LON_mission2_3_branch = {
 			country_event = {
 				id = DD_ASU.16
 			}
-			custom_tooltip = NYDD_LON_unite_iberia_tt
+			DD_event_preview = yes
+			tooltip = {
+				add_ruler_modifier = {
+					name = DD_ASU_timed_union_modifier
+				}
+				add_country_modifier = {
+					name = DD_ASU_16a_modifier
+					duration = 9125
+				}
+				set_government_rank = 3
+				change_government = monarchy
+				add_government_reform = NYDD_LON_kingdom_reform_2
+				custom_tooltip = " "
+				DD_on_change_tag = {
+					tag = SPA
+				}
+				swap_free_idea_group = yes
+				set_country_flag = DD_ASU_mission3_flag
+				swap_non_generic_missions = yes
+			}
 		}
 	}
 }
@@ -2137,7 +2462,21 @@ NYDD_LON_mission2_4_branch = {
 			country_event = {
 				id = DD_ASU.27
 			}
-			custom_tooltip = " "
+			DD_event_preview = yes
+			tooltip = {
+				change_ruler_stat = {
+					type = adm
+					amount = 1
+				}
+				custom_tooltip = NYDD_ASU_believer_end_tt
+				tooltip = {
+					add_nationalism = -10
+					add_province_modifier = {
+						name = NYDD_LON_believer_end_modifier
+						duration = 9125
+					}
+				}
+			}
 			if = {
 				limit = {
 					overlord_of = GRA
@@ -2218,7 +2557,16 @@ NYDD_LON_mission2_4_branch = {
 			country_event = {
 				id = DD_ASU.24
 			}
-			custom_tooltip = NYDD_LON_knight_tt
+			DD_event_preview = yes
+			tooltip = {
+				add_years_of_income = 2
+				custom_tooltip = DD_ASU_24d_tt
+				set_country_flag = disable_estate_knight
+				add_country_modifier = {
+					name = DD_ASU_24d_modifier
+					duration = 9125
+				}
+			}
 		}
 	}
 }
@@ -2303,6 +2651,10 @@ NYDD_ASU_mission3_branch_middle_common = {
 				country_event = {
 					id = DD_FRA.69
 					days = 1
+				}
+				DD_event_preview = yes
+				tooltip = {
+					custom_tooltip = NYDD_ASU_stage_3_tt_CAS
 				}
 			}
 		}
@@ -2454,8 +2806,17 @@ NYDD_ASU_mission3_branch_middle = {
 			}
 		}
 		effect = {
+			add_papal_influence = 25
+			add_church_power = 50
+			add_fervor = 25
+			custom_tooltip = " "
 			country_event = {
 				id = DD_ASU.49
+			}
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = NYDD_CAS_moerren_tt
+				set_country_flag = DD_ibe_religious_gui_flag
 			}
 		}
 	}
@@ -2478,8 +2839,17 @@ NYDD_ASU_mission3_branch_middle = {
 
 		}
 		effect = {
+			DD_halve_hegemony_effect = yes
+			custom_tooltip = " "
 			country_event = {
 				id = DD_ASU.48
+			}
+			DD_event_preview = yes
+			tooltip = {
+				add_country_modifier = {
+					name = DD_ASU_48a_modifier
+					duration = -1
+				}
 			}
 		}
 	}
@@ -2676,6 +3046,15 @@ NYDD_CAS_mission3_branch_middle = {
 		effect = {
 			country_event = {
 				id = DD_ASU.57
+			}
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = DD_ASU_57a_tt
+				set_country_flag = enabled_great_holy_war_cb
+				add_country_modifier = {
+					name = DD_ASU_57a_modifier
+					duration = -1
+				}
 			}
 			hidden_effect = {
 				set_variable = {
@@ -2922,9 +3301,18 @@ NYDD_LON_mission3_branch_middle = {
 			}
 		}
 		effect = {
-
+			DD_halve_hegemony_effect = yes
 			country_event = {
 				id = DD_ASU.56
+			}
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = NYDD_LON_old_tradition_tt
+				set_country_flag = DD_use_baxiliusi_title_flag
+				add_country_modifier = {
+					name = NYDD_LON_old_tradition_modifier
+					duration = -1
+				}
 			}
 		}
 	}
@@ -2972,6 +3360,27 @@ NYDD_ASU_mission3_branch_france_1 = {
 		effect = {
 			country_event = {
 				id = DD_ASU.41
+			}
+			DD_event_preview = yes
+			DD_event_preview_option1 = yes
+			tooltip = {
+				custom_tooltip = DD_ASU_41a_tt
+				tooltip = {
+					add_province_modifier = {
+						name = DD_ASU_41a_modifier
+						duration = -1
+					}
+				}
+			}
+			DD_event_preview_option2 = yes
+			tooltip = {
+				custom_tooltip = DD_ASU_41a_tt
+				tooltip = {
+					add_province_modifier = {
+						name = DD_ASU_41b_modifier
+						duration = -1
+					}
+				}
 			}
 			custom_tooltip = " "
 			france_region = {
@@ -3076,6 +3485,25 @@ NYDD_ASU_mission3_branch_france_1 = {
 			country_event = {
 				id = DD_ASU.42
 			}
+			DD_event_preview = yes
+			tooltip = {
+				add_ruler_modifier = {
+					name = DD_ASU_42a_modifier
+					duration = -1
+				}
+				custom_tooltip = DD_ASU_42a_tt
+				add_accepted_culture_or_dip_power = {
+					culture = cosmopolitan_french
+					value = 100
+				}
+				france_region = {
+					limit = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					add_nationalism = -10
+					add_local_autonomy = -20
+				}
+			}
 			custom_tooltip = " "
 			if = {
 				limit = {
@@ -3147,6 +3575,29 @@ NYDD_ASU_mission3_branch_france_1 = {
 		effect = {
 			country_event = {
 				id = DD_ASU.44
+			}
+			DD_event_preview = yes
+			tooltip = {
+				add_country_modifier = {
+					name = DD_ASU_44a_modifier
+					duration = -1
+				}
+				if = {
+					limit = {
+						has_country_modifier = DD_ASU_42a_modifier
+					}
+					remove_country_modifier = DD_ASU_42a_modifier
+					add_country_modifier = {
+						name = DD_ASU_42a_modifier
+						duration = -1
+					}
+				}
+				else = {
+					add_country_modifier = {
+						name = DD_ASU_44a_modifier2
+						duration = -1
+					}
+				}
 			}
 		}
 	}
@@ -3430,6 +3881,13 @@ NYDD_CAS_mission3_branch_africa_1 = {
 			country_event = {
 				id = DD_ASU.47
 			}
+			DD_event_preview = yes
+			tooltip = {
+				add_country_modifier = {
+					name = DD_ASU_47a_modifier
+					duration = 9125
+				}
+			}
 		}
 	}
 	NYDD_CAS_cross_the_deadroad = {
@@ -3524,6 +3982,17 @@ NYDD_CAS_mission3_branch_africa_2 = {
 					country_event = {
 						id = DD_ASU.43
 					}
+				}
+			}
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = DD_ASU_43a_tt
+				AFR = {
+					set_country_flag = DD_allow_march_bonus_flag
+				}
+				create_subject = {
+					subject = AFR
+					subject_type = DD_crusader_subject
 				}
 			}
 		}
@@ -3680,7 +4149,41 @@ NYDD_ASU_mission3_branch_italy_4 = {
 			country_event = {
 				id = DD_ASU.59
 			}
-
+			DD_event_preview = yes
+			tooltip = {
+				if = {
+					limit = {
+						has_country_flag = DD_ASU_LON_path_flag
+					}
+					change_ruler_stat = {
+						amount = 1
+						type = dip
+					}
+					DD_add_ruler_personality = {
+						personality = patron_of_arts_personality
+					}
+					DD_ASU_59a = yes
+				}
+				else = {
+					change_ruler_stat = {
+						amount = 1
+						type = mil
+					}
+					if = {
+						limit = {
+							ruler_has_personality = conqueror_personality
+						}
+						remove_ruler_personality = conqueror_personality
+						add_ruler_personality = legendary_conqueror_personality
+					}
+					else = {
+						DD_add_ruler_personality = {
+							personality = conqueror_personality
+						}
+					}
+					DD_ASU_59b = yes
+				}
+			}
 		}
 	}
 }
@@ -3777,7 +4280,6 @@ NYDD_ASU_mission3_branch_italy_5 = {
 					}
 				}
 				custom_tooltip = NYDD_ASU_sicily2_ttyes1
-
 			}
 			else = {
 				custom_tooltip = NYDD_ASU_sicily2_ttno1
@@ -3785,6 +4287,76 @@ NYDD_ASU_mission3_branch_italy_5 = {
 			tooltip = {
 				country_event = {
 					id = DD_ASU.58
+				}
+				DD_event_preview = yes
+				tooltip = {
+					if = {
+						limit = {
+							sicily_area = {
+								NOT = {
+									controlled_by = ROOT
+								}
+							}
+						}
+						sicily_area = {
+							limit = {
+								owner = {
+									war_with = ROOT
+								}
+							}
+							change_controller = ROOT
+							add_devastation = 25
+						}
+					}
+					if = {
+						limit = {
+							western_sicily_area = {
+								NOT = {
+									controlled_by = ROOT
+								}
+							}
+						}
+						western_sicily_area = {
+							limit = {
+								owner = {
+									war_with = ROOT
+								}
+							}
+							change_controller = ROOT
+							add_devastation = 25
+						}
+					}
+					set_country_flag = NYDD_ASU_sicily2_flag
+					sicily_area = {
+						limit = {
+							NOT = {
+								country_or_non_sovereign_subject_holds = ROOT
+							}
+							owner = {
+								war_with = ROOT
+							}
+						}
+						add_devastation = 25
+						add_province_modifier = {
+							name = NYDD_ASU_sicily2_modifier2
+							duration = -1
+						}
+					}
+					western_sicily_area = {
+						limit = {
+							NOT = {
+								country_or_non_sovereign_subject_holds = ROOT
+							}
+							owner = {
+								war_with = ROOT
+							}
+						}
+						add_devastation = 25
+						add_province_modifier = {
+							name = NYDD_ASU_sicily2_modifier2
+							duration = -1
+						}
+					}
 				}
 			}
 			custom_tooltip = " "
@@ -4017,6 +4589,40 @@ NYDD_ASU_mission3_branch_italy_5 = {
 			country_event = {
 				id = DD_ASU.60
 			}
+			DD_event_preview = yes
+			tooltip = {
+				add_country_modifier = {
+					name = DD_ASU_60a_modifier
+					duration = -1
+				}
+				set_country_flag = DD_ASU_60a
+				if = {
+					limit = {
+						has_country_modifier = NYDD_ASU_italy_ambition_modifier
+					}
+					remove_country_modifier = NYDD_ASU_italy_ambition_modifier
+					add_country_modifier = {
+						name = NYDD_ASU_italy_ambition_modifier2
+						duration = -1
+					}
+				}
+				else = {
+					add_country_modifier = {
+						name = NYDD_ASU_italy_ambition_modifier3
+						duration = -1
+					}
+				}
+				italy_region = {
+					limit = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					add_province_modifier = {
+						name = DD_ASU_60a_modifier2
+						duration = -1
+					}
+				}
+				custom_tooltip = DD_ASU_60a_tt
+			}
 		}
 	}
 }
@@ -4059,6 +4665,39 @@ NYDD_ASU_mission3_branch_africa_4 = {
 			country_event = {
 				id = DD_ASU.39
 			}
+			DD_event_preview = yes
+			tooltip = {
+				if = {
+					limit = {
+						NOT = {
+							overlord_of = AFR
+						}
+					}
+					create_subject = {
+						subject_type = personal_union
+						subject = AFR
+					}
+				}
+				else = {
+					create_subject = {
+						subject_type = integrated_personal_union
+						subject = AFR
+					}
+				}
+				AFR = {
+					add_liberty_desire = -50
+					if = {
+						limit = {
+							has_country_modifier = DD_ASU_33a_modifier
+						}
+						remove_country_modifier = DD_ASU_33a_modifier
+						add_country_modifier = {
+							name = DD_ASU_33a_modifier
+							duration = -1
+						}
+					}
+				}
+			}
 		}
 	}
 	NYDD_ASU_protecter = {
@@ -4084,6 +4723,22 @@ NYDD_ASU_mission3_branch_africa_4 = {
 		effect = {
 			country_event = {
 				id = DD_ASU.36
+			}
+			DD_event_preview = yes
+			tooltip = {
+				maghreb_region = {
+					limit = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					add_province_modifier = {
+						name = DD_ASU_35a_modifier
+						duration = 9125
+					}
+				}
+				add_country_modifier = {
+					name = DD_ASU_35a_modifier2
+					duration = 18250
+				}
 			}
 		}
 	}
@@ -4171,12 +4826,38 @@ NYDD_ASU_mission3_branch_africa_5 = {
 					}
 				}
 			}
+			DD_event_preview = yes
+			DD_event_preview_option1 = yes
+			tooltip = {
+				adm_power_cost = 50
+				dip_power_cost = 50
+				mil_power_cost = 50
+				AFR = {
+					add_historical_friend = ROOT
+				}
+				add_historical_friend = AFR
+				custom_tooltip = " "
+				AFR = {
+					add_country_modifier = {
+						name = DD_ASU_33a_modifier
+						duration = 9125
+					}
+				}
+			}
+			DD_event_preview_option2 = yes
+			tooltip = {
+				break_alliance = AFR
+				add_casus_belli = {
+					type = cb_claim_personal_union
+					target = AFR
+					months = 240
+				}
+			}
 			custom_tooltip = " "
 			if = {
 				limit = {
 					army_size = AFR
 					AFR = {
-
 						NYDD_be_insulted_trigger = yes
 					}
 				}
@@ -4292,6 +4973,24 @@ NYDD_ASU_mission3_branch_africa_5 = {
 			country_event = {
 				id = DD_ASU.35
 			}
+			DD_event_preview = yes
+			tooltip = {
+				341 = {
+					DD_add_catholic_center_effect = yes
+				}
+				if = {
+					limit = {
+						overlord_of = AFR
+					}
+					custom_tooltip = DD_ASU_35a_tt
+					add_historical_friend = AFR
+					AFR = {
+						add_historical_friend = ROOT
+						set_country_flag = DD_AFR_3rd_rebel_end_flag
+					}
+				}
+
+			}
 		}
 	}
 	NYDD_ASU_no_more = {
@@ -4333,6 +5032,31 @@ NYDD_ASU_mission3_branch_africa_5 = {
 		effect = {
 			country_event = {
 				id = DD_ASU.37
+			}
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = DD_ASU_37a_tt
+				set_country_flag = DD_ASU_maolitaniya_spread_flag
+				if = {
+					limit = {
+						overlord_of = AFR
+					}
+					country_event = {
+						id = DD_ASU.99
+						days = 1
+					}
+					custom_tooltip = " "
+				}
+				if = {
+					limit = {
+						has_country_modifier = DD_ASU_35a_modifier2
+					}
+					remove_country_modifier = DD_ASU_35a_modifier2
+					add_country_modifier = {
+						name = DD_ASU_35a_modifier2
+						duration = -1
+					}
+				}
 			}
 		}
 	}
@@ -4378,6 +5102,10 @@ NYDD_ASU_mission4_1 = {
 		effect = {
 			country_event = {
 				id = DD_ASU.80
+			}
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = DD_ASU_80a
 			}
 			custom_tooltip = " "
 
@@ -4542,6 +5270,75 @@ NYDD_ASU_mission4_2 = {
 			country_event = {
 				id = DD_ASU.84
 			}
+			DD_event_preview = yes
+			tooltip = {
+				if = {
+					limit = {
+						exists = FR2
+					}
+					if = {
+						limit = {
+							overlord_of = SP8
+
+						}
+						SP8 = {
+							inherit = FR2
+						}
+					}
+					else = {
+						inherit = FR2
+					}
+				}
+				custom_tooltip = " "
+				if = {
+					limit = {
+						NOT = {
+							num_of_ruler_traits = {
+								amount = 3
+							}
+						}
+					}
+					add_ruler_personality = cruel_personality
+				}
+				change_ruler_stat = {
+					amount = 1
+					type = mil
+				}
+				183 = {
+					add_base_manpower = -3
+					add_base_production = -3
+					add_base_tax = -3
+				}
+				custom_tooltip = " "
+				custom_tooltip = DD_ASU_84a_tt
+				languedoc_area = {
+					limit = {
+						country_or_non_sovereign_subject_holds = ROOT
+						culture_group = french
+					}
+					change_culture = tolou_iberian
+					change_original_culture = tolou_iberian
+					cede_province = ROOT
+				}
+				provence_area = {
+					limit = {
+						country_or_non_sovereign_subject_holds = ROOT
+						culture_group = french
+					}
+					change_culture = tolou_iberian
+					change_original_culture = tolou_iberian
+					cede_province = ROOT
+				}
+				pyrenees_area = {
+					limit = {
+						country_or_non_sovereign_subject_holds = ROOT
+						culture_group = french
+					}
+					change_culture = tolou_iberian
+					change_original_culture = tolou_iberian
+					cede_province = ROOT
+				}
+			}
 			custom_tooltip = " "
 			if = {
 				limit = {
@@ -4598,6 +5395,10 @@ NYDD_ASU_mission4_3 = {
 			country_event = {
 				id = DD_ASU.82
 			}
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = NYDD_ASU_after_dawn_tt
+			}
 			custom_tooltip = " "
 			custom_tooltip = fra_every_court_house_tt
 			hidden_effect = {
@@ -4632,11 +5433,18 @@ NYDD_ASU_mission4_3 = {
 				country_or_non_sovereign_subject_holds = ROOT
 			}
 			NOT = {
+				exists = FR2
+			}
+			NOT = {
 				exists = FRA
 			}
 		}
 		provinces_to_highlight = {
-			area = ile_de_france_area
+			OR = {
+				area = ile_de_france_area
+				owned_by = FR2
+				owned_by = FRA
+			}
 			NOT = {
 				country_or_non_sovereign_subject_holds = ROOT
 			}
@@ -4645,6 +5453,7 @@ NYDD_ASU_mission4_3 = {
 			country_event = {
 				id = DD_ASU.83
 			}
+			#事件预览有了
 			custom_tooltip = NYDD_ASU_prejucement_tt
 		}
 	}
@@ -4734,6 +5543,10 @@ NYDD_ASU_mission4_3 = {
 		effect = {
 			country_event = {
 				id = DD_ASU.79
+			}
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = NYDD_ASU_wuffering_wave_tt
 			}
 		}
 	}
@@ -4851,7 +5664,10 @@ NYDD_ASU_mission4_5 = {
 			country_event = {
 				id = DD_ASU.81
 			}
-
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = DD_ASU_81a
+			}
 			custom_tooltip = " "
 			custom_tooltip = NYDD_ASU_silence_africa_tt
 			custom_tooltip = NYDD_ASU_silence_africa_tt2
@@ -4980,6 +5796,21 @@ NYDD_LON_mission4_1 = {
 			country_event = {
 				id = DD_ASU.74
 			}
+			DD_event_preview = yes
+			DD_event_preview_option1 = yes
+			tooltip = {
+				add_country_modifier = {
+					name = DD_ASU_74a_modifier
+					duration = -1
+				}
+			}
+			DD_event_preview_option2 = yes
+			tooltip = {
+				add_country_modifier = {
+					name = DD_ASU_74b_modifier
+					duration = -1
+				}
+			}
 		}
 	}
 	NYDD_LON_no_heatation = {
@@ -5010,6 +5841,21 @@ NYDD_LON_mission4_1 = {
 		effect = {
 			country_event = {
 				id = DD_ASU.73
+			}
+			DD_event_preview = yes
+			DD_event_preview_option1 = yes
+			tooltip = {
+				add_country_modifier = {
+					name = DD_ASU_73a_modifier
+					duration = -1
+				}
+			}
+			DD_event_preview_option2 = yes
+			tooltip = {
+				add_country_modifier = {
+					name = DD_ASU_73b_modifier
+					duration = -1
+				}
 			}
 		}
 	}
@@ -5254,6 +6100,32 @@ NYDD_LON_mission4_3 = {
 			country_event = {
 				id = DD_ASU.75
 			}
+			DD_event_preview = yes
+			DD_event_preview_option1 = yes
+			tooltip = {
+				custom_tooltip = DD_ASU_75a_tt
+				add_accepted_culture_or_dip_power = {
+					culture = greek
+					value = 100
+				}
+				add_country_modifier = {
+					name = DD_ASU_75a_modifier
+					duration = -1
+				}
+			}
+			DD_event_preview_option2 = yes
+			tooltip = {
+				if = {
+					limit = {
+						accepted_culture = greek
+					}
+					remove_accepted_culture = greek
+				}
+				add_country_modifier = {
+					name = DD_ASU_75b_modifier
+					duration = -1
+				}
+			}
 			custom_tooltip = " "
 			custom_tooltip = NYDD_LON_new_roma_glory_tt
 			hidden_effect = {
@@ -5321,10 +6193,18 @@ NYDD_LON_mission4_3 = {
 				country_event = {
 					id = DD_ASU.77
 				}
+				DD_event_preview = yes
+				tooltip = {
+					custom_tooltip = NYDD_LON_univeral_empire_tt1
+				}
 			}
 			else = {
 				country_event = {
 					id = DD_ASU.78
+				}
+				DD_event_preview = yes
+				tooltip = {
+					custom_tooltip = NYDD_LON_univeral_empire_tt2
 				}
 			}
 		}
@@ -5503,7 +6383,21 @@ NYDD_LON_mission4_5 = {
 			country_event = {
 				id = DD_ASU.76
 			}
-			custom_tooltip = " "
+			DD_event_preview = yes
+			DD_event_preview_option1 = yes
+			tooltip = {
+				add_country_modifier = {
+					name = DD_ASU_76a_modifier
+					duration = -1
+				}
+			}
+			DD_event_preview_option2 = yes
+			tooltip = {
+				add_country_modifier = {
+					name = DD_ASU_76b_modifier
+					duration = -1
+				}
+			}
 			custom_tooltip = NYDD_LON_die_for_heart_tt
 			hidden_effect = {
 				for = {
@@ -5560,6 +6454,35 @@ NYDD_CAS_mission4_1 = {
 			country_event = {
 				id = DD_ASU.66
 			}
+			DD_event_preview = yes
+			DD_event_preview_option1 = yes
+			tooltip = {
+				add_country_modifier = {
+					name = DD_ASU_66a_modifier
+					duration = -1
+				}
+				add_adm_power = 100
+				add_dip_power = 100
+				add_mil_power = 100
+				add_treasury = 2500
+				385 = {
+					add_devastation = 1000
+					add_base_manpower = -10
+					add_base_production = -10
+					add_base_tax = -10
+					destroy_great_project = {
+						type = kaaba
+					}
+				}
+			}
+			DD_event_preview_option2 = yes
+			tooltip = {
+				add_prestige = -10
+				add_country_modifier = {
+					name = DD_ASU_66b_modifier
+					duration = -1
+				}
+			}
 		}
 	}
 	NYDD_CAS_bageda = {
@@ -5593,7 +6516,41 @@ NYDD_CAS_mission4_1 = {
 			country_event = {
 				id = DD_ASU.67
 			}
+			DD_event_preview = yes
+			DD_event_preview_option1 = yes
+			tooltip = {
+				add_country_modifier = {
+					name = DD_ASU_67a_modifier
+					duration = -1
+				}
+				add_adm_power = 100
+				add_dip_power = 100
+				add_mil_power = 100
+				add_treasury = 2500
+				410 = {
+					add_devastation = 1000
+					add_base_manpower = -10
+					add_base_production = -10
+					add_base_tax = -10
+					destroy_great_project = {
+						type = DD_wisdom_house
+					}
+				}
+			}
 			custom_tooltip = " "
+			DD_event_preview_option2 = yes
+			tooltip = {
+				custom_tooltip = DD_ASU_67b_tt
+				410 = {
+					add_devastation = 20
+					change_religion = ROOT
+					add_province_modifier = {
+						name = DD_ASU_67b_modifier
+						duration = -1
+					}
+				}
+				set_country_flag = DD_wisdom_house
+			}
 			custom_tooltip = NYDD_CAS_bageda_tt
 			set_country_flag = tatars_curch_raze_flag
 		}
@@ -5744,10 +6701,6 @@ NYDD_CAS_mission4_3 = {
 			}
 		}
 		effect = {
-			country_event = {
-				id = DD_ASU.68
-			}
-			custom_tooltip = " "
 			custom_tooltip = NYDD_CAS_clear_sryia_tt
 			add_country_modifier = {
 				name = NYDD_CAS_clear_sryia_modifier
@@ -5762,6 +6715,26 @@ NYDD_CAS_mission4_3 = {
 			caucasia_region = {
 				add_permanent_claim = ROOT
 			}
+			custom_tooltip = " "
+			country_event = {
+				id = DD_ASU.68
+			}
+			DD_event_preview = yes
+			DD_event_preview_option1 = yes
+			tooltip = {
+				add_country_modifier = {
+					name = DD_ASU_68a_modifier
+					duration = -1
+				}
+			}
+			DD_event_preview_option2 = yes
+			tooltip = {
+				add_country_modifier = {
+					name = DD_ASU_68b_modifier
+					duration = -1
+				}
+			}
+
 		}
 	}
 	NYDD_CAS_eastern_holywar = {
@@ -5795,6 +6768,7 @@ NYDD_CAS_mission4_3 = {
 			}
 		}
 		effect = {
+			DD_halve_hegemony_effect = yes
 			if = {
 				limit = {
 					has_country_modifier = NYDD_CAS_cross_the_deadroad_modifier
@@ -5836,12 +6810,18 @@ NYDD_CAS_mission4_3 = {
 				}
 			}
 		}
-		provinces_to_highlight = {
-
-		}
 		effect = {
 			country_event = {
 				id = DD_ASU.63
+			}
+			DD_event_preview = yes
+			tooltip = {
+				DD_extend_golden_age_or_reset = yes
+
+				add_country_modifier = {
+					name = DD_ASU_63a_modifier
+					duration = -1
+				}
 			}
 		}
 	}
@@ -5879,10 +6859,18 @@ NYDD_CAS_mission4_3 = {
 				country_event = {
 					id = DD_ASU.69
 				}
+				DD_event_preview = yes
+				tooltip = {
+					custom_tooltip = NYDD_CAS_dream_dreamed_tt1
+				}
 			}
 			else = {
 				country_event = {
 					id = DD_ASU.64
+				}
+				DD_event_preview = yes
+				tooltip = {
+					custom_tooltip = NYDD_CAS_dream_dreamed_tt2
 				}
 			}
 		}
@@ -5979,6 +6967,37 @@ NYDD_CAS_mission4_5 = {
 			country_event = {
 				id = DD_ASU.65
 			}
+			DD_event_preview = yes
+			DD_event_preview_option1 = yes
+			tooltip = {
+				add_estate_loyalty = {
+					estate = estate_nobles
+					loyalty = 10
+				}
+				add_estate_loyalty = {
+					estate = estate_knight
+					loyalty = 10
+				}
+				add_country_modifier = {
+					name = DD_ASU_65a_modifier
+					duration = -1
+				}
+			}
+			DD_event_preview_option2 = yes
+			tooltip = {
+				add_estate_loyalty = {
+					estate = estate_nobles
+					loyalty = -10
+				}
+				add_estate_loyalty = {
+					estate = estate_knight
+					loyalty = -10
+				}
+				add_country_modifier = {
+					name = DD_ASU_65b_modifier
+					duration = -1
+				}
+			}
 		}
 	}
 	NYDD_CAS_sword_in_road = {
@@ -6047,6 +7066,18 @@ DD_SPA_mission_common_1 = {
 		}
 		effect = {
 			country_event = { id = flavor_spa.22 }
+			DD_event_preview = yes
+			tooltip = {
+				add_country_modifier = {
+					name = spa_spanish_dollar_modifier
+					duration = 7300
+				}
+
+				change_ruler_stat = {
+					type = adm
+					amount = 1
+				}
+			}
 		}
 	}
 	spa_sevilla_port = {
@@ -6074,8 +7105,17 @@ DD_SPA_mission_common_1 = {
 		effect = {
 			set_country_flag = sevilla_trade_center_flag
 			country_event = { id = flavor_spa.6 }
-			224 = {
-				upgrade_building = { trade = yes }
+			DD_event_preview = yes
+			tooltip = {
+				224 = {
+					add_province_modifier = {
+						name = port_to_the_new_world
+						duration = -1
+					}
+				}
+				224 = {
+					upgrade_building = { trade = yes }
+				}
 			}
 		}
 	}
@@ -6133,7 +7173,14 @@ DD_SPA_mission_common_1 = {
 				}
 				set_country_flag = spa_house_of_trade_flag
 				country_event = { id = flavor_spa.5 }
-				custom_tooltip = spa_event_insight_1003_tt
+				DD_event_preview = yes
+				tooltip = {
+					add_country_modifier = {
+						name = casa_de_contratacion_DD
+						duration = -1
+					}
+				}
+
 			}
 
 		}
@@ -6156,61 +7203,29 @@ DD_SPA_mission_common_1 = {
 		}
 
 		effect = {
-			country_event = {
-				id = flavor_spa.4
-			}
-			custom_tooltip = " "
 			create_conquistador = {
 				tradition = 90
 			}
 			custom_tooltip = " "
 			upper_peru = {
-				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
 				add_permanent_claim = ROOT
 			}
 			potosi_area = {
-				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
 				add_permanent_claim = ROOT
 			}
 			antisuyu_area = {
-				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
 				add_permanent_claim = ROOT
 			}
 			kuntisuyu_area = {
-				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
 				add_permanent_claim = ROOT
 			}
 			huanuco_area = {
-				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
 				add_permanent_claim = ROOT
 			}
 			cajamarca_area = {
-				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
 				add_permanent_claim = ROOT
 			}
 			quito_area = {
-				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
 				add_permanent_claim = ROOT
 			}
 			794 = {
@@ -6235,60 +7250,27 @@ DD_SPA_mission_common_1 = {
 				add_permanent_claim = ROOT
 			}
 			guatemala_area = {
-				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
 				add_permanent_claim = ROOT
 			}
 			east_yucatan_area = {
-				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
 				add_permanent_claim = ROOT
 			}
 			yucatan_area = {
-				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
 				add_permanent_claim = ROOT
 			}
 			chiapas_area = {
-				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
 				add_permanent_claim = ROOT
 			}
 			oaxaca_area = {
-				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
 				add_permanent_claim = ROOT
 			}
-
 			eastern_mexico_area = {
-				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
 				add_permanent_claim = ROOT
 			}
 			guerrero_area = {
-				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
 				add_permanent_claim = ROOT
 			}
 			michoacan_area = {
-				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
 				add_permanent_claim = ROOT
 			}
 			2657 = {
@@ -6303,6 +7285,41 @@ DD_SPA_mission_common_1 = {
 			2642 = {
 				add_permanent_claim = ROOT
 			}
+			custom_tooltip = " "
+			country_event = {
+				id = flavor_spa.4
+			}
+			DD_event_preview = yes
+			DD_event_preview_option1 = yes
+			tooltip = {
+				if = {
+					limit = {
+						NOT = { has_completed_all_reforms_trigger = yes }
+					}
+					add_reform_progress_small_effect = yes
+				}
+				custom_tooltip = DD_SPA_colony_get_tt
+				tooltip = {
+					add_country_modifier = {
+						name = laws_of_the_burgos
+						duration = -1
+					}
+				}
+			}
+			DD_event_preview_option2 = yes
+			tooltip = {
+				add_prestige_or_monarch_power = {
+					amount = 25
+				}
+				custom_tooltip = DD_SPA_colony_get_tt
+				tooltip = {
+					add_country_modifier = {
+						name = laws_of_the_conqueror
+						duration = -1
+					}
+				}
+			}
+
 		}
 	}
 	gc_cas_spa_new_granada2 = {
@@ -6498,13 +7515,31 @@ DD_SPA_mission_common_2 = {
 		}
 
 		effect = {
-			country_event = {
-				id = flavor_spa.3
-			}
-			custom_tooltip = " "
 			add_country_modifier = {
 				name = "spa_hispaniola_discovered"
 				duration = 5475
+			}
+			country_event = {
+				id = flavor_spa.3
+			}
+			DD_event_preview = yes
+			DD_event_preview_option1 = yes
+			tooltip = {
+				define_conquistador = {
+					fire = 2
+					shock = 2
+					manuever = 5
+				}
+				add_mil_power = 50
+			}
+			DD_event_preview_option2 = yes
+			tooltip = {
+				define_explorer = {
+					fire = 2
+					shock = 2
+					manuever = 5
+				}
+				add_mil_power = 50
 			}
 		}
 	}
@@ -6585,10 +7620,7 @@ DD_SPA_mission_common_2 = {
 				duration = 9125
 			}
 			peru_region = {
-				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
+
 				add_permanent_claim = ROOT
 			}
 		}
@@ -6828,10 +7860,6 @@ DD_SPA_mission_common_3 = {
 			}
 		}
 		effect = {
-			country_event = {
-				id = DD_ASU.92
-			}
-			custom_tooltip = " "
 			if = {
 				limit = {
 					NOT = {
@@ -6856,6 +7884,17 @@ DD_SPA_mission_common_3 = {
 				}
 				custom_tooltip = gc_ara_golden_age2_tt
 			}
+			country_event = {
+				id = DD_ASU.92
+			}
+			DD_event_preview = yes
+			tooltip = {
+				add_splendor = 1000
+				add_prestige_or_monarch_power = {
+					amount = 100
+				}
+			}
+
 
 		}
 	}
@@ -6952,10 +7991,7 @@ DD_SPA_mission_common_3 = {
 			}
 
 			central_america_region = {
-				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
+
 				add_permanent_claim = ROOT
 			}
 		}
@@ -7125,6 +8161,14 @@ DD_SPA_mission_common_3 = {
 			country_event = {
 				id = DD_ASU.90
 			}
+			DD_event_preview = yes
+			tooltip = {
+				add_country_modifier = {
+					name = DD_ASU_90a_modifier
+					duration = -1
+				}
+				custom_tooltip = DD_ASU_90a_tt
+			}
 		}
 	}
 }
@@ -7173,14 +8217,27 @@ DD_SPA_mission_common_4 = {
 			country_event = {
 				id = flavor_spa.16
 			}
-			custom_tooltip = " "
-			220 = {
-				change_trade_goods = silk
-				add_province_modifier = {
-					name = "llotja_de_la_seda"
-					duration = -1
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = DD_SPA_has_wool_tt
+				tooltip = {
+					add_base_production = 1
+					add_province_modifier = {
+						name = merino_wool
+						duration = -1
+					}
 				}
+				220 = {
+					change_trade_goods = silk
+					add_province_modifier = {
+						name = "llotja_de_la_seda"
+						duration = -1
+					}
+				}
+				give_estate_land_share_medium = { estate = estate_nobles }
+				give_estate_land_share_medium = { estate = estate_church }
 			}
+
 		}
 	}
 	gc_cas_spa_plus_ultra2 = {
@@ -7211,7 +8268,10 @@ DD_SPA_mission_common_4 = {
 			country_event = {
 				id = flavor_spa.1
 			}
-			custom_tooltip = " "
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = gc_cas_spa_plus_ultra2_tt
+			}
 			add_country_modifier = {
 				name = "spa_plus_ultra"
 				duration = 7300
@@ -7247,7 +8307,34 @@ DD_SPA_mission_common_4 = {
 			}
 			custom_tooltip = " "
 			country_event = { id = flavor_spa.199 }
-
+			DD_event_preview = yes
+			DD_event_preview_option1 = yes
+			tooltip = {
+				define_explorer = {
+					name = "NAME_Magellan"
+					fire = 4
+					shock = 4
+					manuever = 6
+					siege = 1
+					trait = great_explorer_personality
+				}
+				if = {
+					limit = { has_dlc = "Rule Britannia" }
+					change_innovativeness = 2
+				}
+				else = { add_adm_power = 25 add_dip_power = 25 }
+			}
+			DD_event_preview_option2 = yes
+			tooltip = {
+				add_prestige_or_monarch_power = { amount = 15 }
+				if = {
+					limit = { has_estate = estate_church }
+					add_estate_loyalty = {
+						estate = estate_church
+						loyalty = 20
+					}
+				}
+			}
 		}
 	}
 	dom_castile_circumnavigation = {
@@ -7414,6 +8501,41 @@ DD_SPA_mission_common_4 = {
 			country_event = {
 				id = flavor_spa.11
 			}
+			DD_event_preview = yes
+			DD_event_preview_option1 = yes
+			tooltip = {
+				add_adm_power = -75
+				add_country_modifier = {
+					name = "spa_new_colonial_reforms"
+					duration = -1
+				}
+				every_subject_country = {
+					limit = {
+						is_colonial_nation_of = ROOT
+					}
+					add_country_modifier = {
+						name = "spa_new_colonial_reforms_subject"
+						duration = 7300
+					}
+					add_opinion = {
+						who = ROOT
+						modifier = "spa_colonial_reforms"
+					}
+				}
+			}
+			DD_event_preview_option2 = yes
+			tooltip = {
+				every_subject_country = {
+					limit = {
+						is_colonial_nation_of = ROOT
+					}
+					add_liberty_desire = -25
+					add_opinion = {
+						who = ROOT
+						modifier = "colonial_privileges_kept"
+					}
+				}
+			}
 		}
 	}
 	gc_cas_spa_california2 = {
@@ -7460,10 +8582,7 @@ DD_SPA_mission_common_4 = {
 			}
 			4637 = { add_center_of_trade_level = 1  add_base_production = 4 }
 			california_region = {
-				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
+
 				add_permanent_claim = ROOT
 			}
 		}
@@ -7569,7 +8688,10 @@ DD_SPA_mission_common_5 = {
 			country_event = {
 				id = flavor_spa.23
 			}
-			custom_tooltip = " "
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = spa_law_and_order_tt
+			}
 			215 = {
 				add_or_upgrade_courthouse_building = yes
 				add_province_modifier = {
@@ -7602,6 +8724,25 @@ DD_SPA_mission_common_5 = {
 		effect = {
 			country_event = {
 				id = DD_ASU.91
+			}
+			DD_event_preview = yes
+			DD_event_preview_option1 = yes
+			tooltip = {
+				custom_tooltip = DD_ASU_91a_tt
+				set_country_flag = DD_ASU_91a
+				add_country_modifier = {
+					name = DD_ASU_91a_modifier
+					duration = -1
+				}
+			}
+			DD_event_preview_option2 = yes
+			tooltip = {
+				custom_tooltip = DD_ASU_91b_tt
+				set_country_flag = DD_ASU_91b
+				add_country_modifier = {
+					name = DD_ASU_91b_modifier
+					duration = -1
+				}
 			}
 		}
 	}
@@ -7659,45 +8800,27 @@ DD_SPA_mission_common_5 = {
 				duration = 9125
 			}
 			mindanao_area = {
-				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
+
 				add_permanent_claim = ROOT
 			}
 			west_mindanao_area = {
-				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
+
 				add_permanent_claim = ROOT
 			}
 			visayas_area = {
-				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
+
 				add_permanent_claim = ROOT
 			}
 			palawan_area = {
-				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
+
 				add_permanent_claim = ROOT
 			}
 			luzon_area = {
-				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
+
 				add_permanent_claim = ROOT
 			}
 			southern_luzon_area = {
-				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
+
 				add_permanent_claim = ROOT
 			}
 		}
@@ -7807,7 +8930,13 @@ DD_SPA_mission_common_5 = {
 				}
 				set_country_flag = spa_house_of_trade_flag
 				country_event = { id = flavor_spa.5 }
-				custom_tooltip = spa_event_insight_1003_tt
+				DD_event_preview = yes
+				tooltip = {
+					add_country_modifier = {
+						name = casa_de_contratacion_DD
+						duration = -1
+					}
+				}
 			}
 			else = {
 				change_ruler_stat = {

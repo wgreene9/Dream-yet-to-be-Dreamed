@@ -1,10 +1,87 @@
 
-#世袭时解散神罗用
 
+
+#世袭时终结霍亨斯陶芬用
+custom_button = {
+	name = DD_end_SWA_button
+	tooltip = DD_HRE_end_SWA_desc
+	potential = {
+		is_part_of_hre = yes
+		NOT = {
+			has_global_flag = DD_HRE_free_election_flag
+		}
+		has_global_flag = DD_HRE_hre_inheritable_flag
+		NOT = {
+			tag = SWA
+		}
+	}
+	trigger = {
+		hidden_trigger = {
+			ai = no
+		}
+		is_elector = yes
+		is_emperor = no
+		emperor = {
+			tag = SWA
+		}
+		NOT = {
+			hre_reform_passed = emperor_imperial_estates
+		}
+		if = {
+			limit = {
+				mission_completed = NYDD_BOH_control_north
+			}
+			emperor = {
+				tag = SWA
+				is_at_war = yes
+				NOT = {
+					war_score = -50
+				}
+			}
+		}
+		else = {
+			emperor = {
+				tag = SWA
+				is_at_war = yes
+				NOT = {
+					war_score = -90
+				}
+			}
+			NOT = {
+				hre_reform_passed = emperor_imperial_estates
+			}
+		}
+
+		hre_leagues_enabled = no
+
+		emperor = {
+			NOT = {
+				is_in_war = {
+					casus_belli = cb_DD_brother_war
+				}
+			}
+		}
+		emperor = {
+			NOT = {
+				is_in_war = {
+					casus_belli = cb_religious_league
+				}
+			}
+		}
+	}
+	effect = {
+		custom_tooltip = DD_HRE_end_SWA_tt
+		country_event = {
+			id = DD_HRE.12
+		}
+	}
+}
+#世袭时解散神罗用
 custom_button = {
 	name = DD_dismantel_button
 	tooltip = DD_dismantel_button_tooltip
 	potential = {
+		is_part_of_hre = no
 		NOT = {
 			has_global_flag = DD_HRE_free_election_flag
 		}

@@ -1,3 +1,17 @@
+is_italian_war_tag = {
+	OR = {
+		has_country_flag = DD_italy_war_competitor_flag
+		has_country_flag = DD_italian_wars_interfere_flag
+		capital_scope = {
+			region = italy_region
+		}
+		any_owned_province = {
+			region = italy_region
+		}
+		is_emperor = yes
+	}
+}
+
 has_improved_25_relation = {
 	custom_trigger_tooltip = {
 		tooltip = has_improved_25_relation_ttt
@@ -327,12 +341,12 @@ DD_GER_can_integrate_a_culture = {
 				OR = {
 					culture_group = french
 				}
-				NOT = {
-					culture = anglois
-				}
-				NOT = {
-					culture = wallonian
-				}
+				# NOT = {
+				# 	culture = anglois
+				# }
+				# NOT = {
+				# 	culture = wallonian
+				# }
 			}
 		}
 		AND = {
@@ -370,6 +384,7 @@ DD_GER_can_integrate_a_culture = {
 					culture = Schweden_germanic
 					culture = Eisland_germanic
 					culture = goltland_sca
+					culture = norse
 				}
 			}
 		}
@@ -736,7 +751,7 @@ is_freekingdom_trigger = {
 will_leave_for_free_kingdom_trigger = {
 	NOT = {
 		OR = {
-			has_country_flag = reined_in_for_shadow_kingdom
+			has_country_flag = reined_in_for_free_kingdom
 			emperor = {
 				alliance_with = PREV
 			}

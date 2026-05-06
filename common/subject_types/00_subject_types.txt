@@ -980,7 +980,7 @@ appanage = {
 	can_be_co_belligerented = yes
 	can_gain_favors = yes
 	favors_cost_to_join_offensive_wars = 20
-	favors_cost_to_join_defensive_wars = 20
+	favors_cost_to_join_defensive_wars = 10
 
 	has_power_projection = yes
 	takes_diplo_slot = yes
@@ -1067,17 +1067,60 @@ appanage = {
 	modifier_overlord = {
 		modifier = NYDD_FRA_zongcan_modifier2
 		trigger = {
+			NOT = {
+				liberty_desire = 50
+			}
 			overlord = {
 				has_country_modifier = NYDD_FRA_zongcan_modifier
-				NOT = {
-					calc_true_if = {
-						amount = 10
-						all_subject_country = {
-							is_subject_of_type = appanage
-						}
-					}
-				}
 			}
+		}
+	}
+	modifier_overlord = {
+		modifier = NYDD_FRA_zongcan_modifier2
+		trigger = {
+			NOT = {
+				liberty_desire = 50
+			}
+			overlord = {
+				has_country_modifier = NYDD_FRA_zongcan_modifier
+			}
+			total_development = 50
+		}
+	}
+	modifier_overlord = {
+		modifier = NYDD_FRA_zongcan_modifier2
+		trigger = {
+			NOT = {
+				liberty_desire = 50
+			}
+			overlord = {
+				has_country_modifier = NYDD_FRA_zongcan_modifier
+			}
+			total_development = 100
+		}
+	}
+	modifier_overlord = {
+		modifier = NYDD_FRA_zongcan_modifier2
+		trigger = {
+			NOT = {
+				liberty_desire = 50
+			}
+			overlord = {
+				has_country_modifier = NYDD_FRA_zongcan_modifier
+			}
+			total_development = 150
+		}
+	}
+	modifier_overlord = {
+		modifier = NYDD_FRA_zongcan_modifier2
+		trigger = {
+			NOT = {
+				liberty_desire = 50
+			}
+			overlord = {
+				has_country_modifier = NYDD_FRA_zongcan_modifier
+			}
+			total_development = 200
 		}
 	}
 	modifier_overlord = {

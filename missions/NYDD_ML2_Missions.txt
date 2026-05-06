@@ -598,8 +598,16 @@ NYDD_ML2_mission_3 = {
 			# }
 			num_of_heavy_ship = 5
 			num_of_transport = 20
-			1293 = {
-				has_ruler_leader_from = ROOT
+			if = {
+				limit = {
+					has_government_attribute = force_admiral_leader
+				}
+				1293 = {
+					has_ruler_leader_from = ROOT
+				}
+			}
+			else = {
+				num_of_light_ship = 20
 			}
 		}
 		required_missions = {
@@ -608,6 +616,9 @@ NYDD_ML2_mission_3 = {
 		}
 		provinces_to_highlight = {
 			province_id = 1293
+			ROOT = {
+				has_government_attribute = force_admiral_leader
+			}
 		}
 		effect = {
 			country_event = {

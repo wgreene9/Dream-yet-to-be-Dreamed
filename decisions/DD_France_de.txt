@@ -1,5 +1,113 @@
 country_decisions = {
 
+	DD_FRA_seize_alsace = {
+		major = yes
+		potential = {
+			mission_completed = NYDD_FRA_berlin
+			NOT = {
+				has_country_flag = DD_FRA_seize_alsace
+			}
+		}
+		allow = {
+			mission_completed = NYDD_FRA_berlin
+			alsace_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			lower_rhineland_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			north_brabant_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			brabant_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			flanders_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			wallonia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			4767 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			1761 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			85 = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = alsace_area
+				area = lower_rhineland_area
+				area = north_brabant_area
+				area = brabant_area
+				area = flanders_area
+				area = wallonia_area
+				province_id = 4767
+				province_id = 1761
+				province_id = 85
+			}
+		}
+		effect = {
+			custom_tooltip = DD_FRA_seize_alsace_tt
+			hidden_effect = {
+				every_province = {
+					limit = {
+						NOT = {
+							owned_by = ROOT
+						}
+						OR = {
+							area = alsace_area
+							area = lower_rhineland_area
+							area = north_brabant_area
+							area = brabant_area
+							area = flanders_area
+							area = wallonia_area
+							province_id = 4767
+							province_id = 1761
+							province_id = 85
+						}
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					if = {
+						limit = {
+							is_core = owner
+						}
+						remove_core = owner
+						add_core = ROOT
+					}
+					cede_province = ROOT
+				}
+			}
+			alsace_area = {
+				limit = {
+					NOT = {
+						culture_group = ROOT
+					}
+				}
+				change_culture = lorrine_french
+			}
+			custom_tooltip = " "
+			add_accepted_culture_or_dip_power = {
+				culture = hessian
+				value = 100
+			}
+			add_accepted_culture_or_dip_power = {
+				culture = flemish
+				value = 100
+			}
+			set_country_flag = DD_FRA_seize_alsace
+		}
+	}
 	#结束法兰西内战
 	DD_FRA_end_2nd_civil_war = {
 		major = yes
@@ -220,7 +328,7 @@ country_decisions = {
 			treasury = 1000
 			has_spy_network_in = {
 				who = event_target:north_fed_leader
-				value = 5
+				value = 10
 			}
 		}
 
@@ -267,8 +375,11 @@ country_decisions = {
 			tag = NW1
 			mission_completed = NYDD_NW1_exploration3
 			is_subject = yes
-			NOT = {
-				has_country_flag = DD_FRA_NW1_buy_land
+			OR = {
+				ai = no
+				NOT = {
+					has_country_flag = DD_FRA_NW1_buy_land
+				}
 			}
 		}
 		allow = {
@@ -283,10 +394,26 @@ country_decisions = {
 						capital_scope = {
 							colonial_region = colonial_eastern_america
 						}
+						NOT = {
+							tag = ROOT
+						}
 					}
 					num_of_owned_provinces_with = {
-						value = 5
+						value = 2
+						is_city = yes
 						colonial_region = colonial_eastern_america
+					}
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = DD_FRA_NW1_buy_land_ttt
+				OR = {
+					NOT = {
+						has_country_flag = DD_FRA_NW1_buy_land_time_flag
+					}
+					had_country_flag = {
+						flag = DD_FRA_NW1_buy_land_time_flag
+						days = 3650
 					}
 				}
 			}
@@ -301,6 +428,9 @@ country_decisions = {
 				}
 			}
 			custom_tooltip = DD_FRA_NW1_buy_land_tt
+			clr_country_flag = DD_FRA_NW1_buy_land_time_flag
+			set_country_flag = DD_FRA_NW1_buy_land_time_flag
+
 		}
 	}
 	DD_FRA_release_BAV = {
@@ -786,7 +916,7 @@ country_decisions = {
 			hidden_trigger = {
 				has_country_flag = DD_FRA_iberia_gift_flag
 			}
-			alliance_with = SPA
+			alliance_with = event_target:fra_iberian_ally
 			custom_trigger_tooltip = {
 				tooltip = DD_FRA_SPA_help_ttt
 				OR = {
@@ -802,7 +932,7 @@ country_decisions = {
 			dip_power_cost = 100
 		}
 		provinces_to_highlight = {
-			owned_by = SPA
+			owned_by = event_target:fra_iberian_ally
 		}
 		effect = {
 			set_country_flag = DD_FRA_SPA_help
@@ -812,7 +942,7 @@ country_decisions = {
 				id = DD_FRA.73
 			}
 			custom_tooltip = " "
-			SPA = {
+			event_target:fra_iberian_ally = {
 				country_event = {
 					id = DD_FRA.72
 				}
@@ -826,7 +956,7 @@ country_decisions = {
 			NOT = {
 				has_country_flag = DD_FRA_SPA_subject
 			}
-			SPA = {
+			event_target:fra_iberian_ally = {
 				ai = yes
 			}
 		}
@@ -834,8 +964,8 @@ country_decisions = {
 			hidden_trigger = {
 				has_country_flag = DD_FRA_iberia_control_flag
 			}
-			alliance_with = SPA
-			SPA = {
+			alliance_with = event_target:fra_iberian_ally
+			event_target:fra_iberian_ally = {
 				has_opinion = {
 					who = ROOT
 					value = 200
@@ -845,17 +975,17 @@ country_decisions = {
 					value = 100
 				}
 			}
-			monthly_income = SPA
-			prestige = SPA
-			legitimacy = SPA
+			monthly_income = event_target:fra_iberian_ally
+			prestige = event_target:fra_iberian_ally
+			legitimacy = event_target:fra_iberian_ally
 			dip_power_cost = 100
 		}
 		provinces_to_highlight = {
-			owned_by = SPA
+			owned_by = event_target:fra_iberian_ally
 		}
 		effect = {
 			set_country_flag = DD_FRA_SPA_subject
-			SPA = {
+			event_target:fra_iberian_ally = {
 				add_trust = {
 					who = ROOT
 					value = -50
@@ -867,12 +997,12 @@ country_decisions = {
 					has_country_flag = DD_FRA_mil_path_flag
 				}
 				DD_FRA_set_mil_subject = {
-					tag = SPA
+					tag = event_target:fra_iberian_ally
 				}
 			}
 			else = {
 				DD_FRA_set_ally_subject = {
-					tag = SPA
+					tag = event_target:fra_iberian_ally
 				}
 			}
 

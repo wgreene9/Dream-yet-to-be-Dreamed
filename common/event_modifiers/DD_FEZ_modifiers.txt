@@ -14,6 +14,7 @@ DD_FEZ_1_5_b_buff = {
 
 DD_FEZ_1_9_buff = {
 	governing_capacity = 50
+	cavalry_cost = -0.1
 	cavalry_power = 0.1
 }
 
@@ -48,13 +49,15 @@ DD_FEZ_2_6_buff = {
 }
 
 DD_FEZ_2_8_buff = {
+	province_warscore_cost = -0.05
 	governing_capacity = 50
 	tolerance_heathen = 1
 }
 
 DD_FEZ_2_9_buff = {
+	num_accepted_cultures = 2
 	governing_capacity = 50
-	legitimacy = 1
+	legitimacy = 0.5
 }
 
 DD_FEZ_2_10_buff = {
@@ -63,8 +66,8 @@ DD_FEZ_2_10_buff = {
 }
 
 DD_FEZ_2_12_buff = {
-	local_development_cost_modifier = -0.1
-	local_prosperity_growth = 0.1
+	local_development_cost_modifier = -0.05
+	local_prosperity_growth = 0.5
 }
 
 DD_FEZ_2_13_buff = {
@@ -83,7 +86,7 @@ DD_FEZ_2_14_buff2 = {
 
 DD_FEZ_3_7_buff = {
 	legitimacy = 1
-	monthly_splendor = 10
+	monthly_splendor = 1
 }
 
 DD_FEZ_3_9_buff = {
@@ -138,7 +141,7 @@ DD_FEZ_5_6_chuanjiao_buff = {
 }
 
 DD_FEZ_5_6_rongren_buff = {
-	no_religion_penalty = yes
+	tolerance_of_heathens_capacity = 2
 	global_unrest = -2
 }
 
@@ -170,8 +173,9 @@ DD_FEZ_shezheng_interaction_2_2_buff = {
 
 DD_FEZ.1.a_buff = {
 	tolerance_heathen = 2
-	legitimacy = 2
+	legitimacy = 1
 	cavalry_power = 0.2
+	cavalry_cost = -0.2
 	governing_capacity = 300
 }
 
@@ -213,7 +217,7 @@ DD_FEZ.14.b_buff = {
 
 DD_FEZ.6_buff = {
 	monthly_splendor = 2
-	extra_manpower_at_religious_war = yes
+	warscore_cost_vs_other_religion = -0.2
 }
 
 DD_FEZ.18.a_buff = {
@@ -226,4 +230,8 @@ DD_FEZ.18.b_buff = {
 	religious_unity = 0.5
 	tolerance_heathen = 2
 	papal_influence = -1
+}
+DD_FEZ_3_13_modifier = {
+	trade_steering = 0.25
+	merchants = 1
 }

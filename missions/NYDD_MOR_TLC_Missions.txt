@@ -177,6 +177,27 @@ NYDD_MOR_mission_1 = {
 				country_event = {
 					id = DD_MOR.40
 				}
+				DD_event_preview = yes
+				tooltip = {
+					egypt_region = {
+						limit = {
+							owner = {
+								religion_group = christian
+								war_with = ROOT
+							}
+						}
+						cede_province = ROOT
+					}
+					custom_tooltip = " "
+					add_country_modifier = {
+						name = DD_MOR_19a_modifier
+						duration = 7300
+					}
+					add_accepted_culture_or_dip_power = {
+						culture = al_misr_arabic
+						value = 100
+					}
+				}
 			}
 			else_if = {
 				limit = {
@@ -187,6 +208,37 @@ NYDD_MOR_mission_1 = {
 				}
 				country_event = {
 					id = DD_MOR.19
+				}
+				DD_event_preview = yes
+				DD_event_preview_option1 = yes
+				tooltip = {
+					white_peace = HSN
+					egypt_region = {
+						limit = {
+							country_or_non_sovereign_subject_holds = HSN
+						}
+						cede_province = ROOT
+					}
+					custom_tooltip = " "
+					add_country_modifier = {
+						name = DD_MOR_19a_modifier
+						duration = 7300
+					}
+					add_accepted_culture_or_dip_power = {
+						culture = al_misr_arabic
+						value = 100
+					}
+				}
+				DD_event_preview_option2 = yes
+				tooltip = {
+					add_country_modifier = {
+						name = DD_MOR_19a_modifier
+						duration = 7300
+					}
+					add_accepted_culture_or_dip_power = {
+						culture = al_misr_arabic
+						value = 100
+					}
 				}
 			}
 			else = {
@@ -229,6 +281,34 @@ NYDD_MOR_mission_1 = {
 		effect = {
 			country_event = {
 				id = DD_MOR.20
+			}
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = DD_MOR_20a_tt
+				379 = {
+					change_religion = ROOT
+					if = {
+						limit = {
+							NOT = {
+								has_great_project = {
+									type = holy_city_jerusalem
+									tier = 3
+								}
+							}
+						}
+						add_great_project_tier = {
+							type = holy_city_jerusalem
+							tier = 1
+						}
+					}
+					else = {
+						add_base_tax = 5
+					}
+				}
+				add_country_modifier = {
+					name = DD_MOR_20a_modifier
+					duration = -1
+				}
 			}
 		}
 	}
@@ -305,6 +385,15 @@ NYDD_MOR_mission_1 = {
 				}
 				country_event = {
 					id = DD_MOR.22
+				}
+				DD_event_preview = yes
+				tooltip = {
+					custom_tooltip = DD_MOR_22a_tt
+					set_country_flag = allow_cb_MOR_holy_war
+					add_country_modifier = {
+						name = DD_MOR_22a_modifier
+						duration = -1
+					}
 				}
 			}
 			else = {
@@ -621,7 +710,37 @@ NYDD_MOR_mission_2 = {
 			country_event = {
 				id = DD_MOR.13
 			}
-			custom_tooltip = " "
+			DD_event_preview = yes
+			tooltip = {
+				upper_andalucia_area = {
+					add_permanent_claim = ROOT
+				}
+				lower_andalucia_area = {
+					add_permanent_claim = ROOT
+				}
+				delta_area = {
+					add_permanent_claim = ROOT
+				}
+				custom_tooltip = " "
+				if = {
+					limit = {
+						tag = TLC
+					}
+					add_adm_power = 100
+					DD_on_change_tag = {
+						tag = MGB
+					}
+					country_event = {
+						id = ideagroups.1
+					}
+				}
+				else = {
+					add_country_modifier = {
+						name = DD_MOR_13a_modifier
+						duration = -1
+					}
+				}
+			}
 			if = {
 				limit = {
 					check_variable = {
@@ -667,6 +786,18 @@ NYDD_MOR_mission_2 = {
 		effect = {
 			country_event = {
 				id = DD_MOR.24
+			}
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = NYDD_ASU_doom_of_badbad_tt
+				tooltip = {
+					add_nationalism = -10
+					add_local_autonomy = -25
+					add_province_modifier = {
+						name = DD_MOR_24a_modifier
+						duration = 9125
+					}
+				}
 			}
 		}
 	}
@@ -1152,6 +1283,10 @@ NYDD_MOR_mission_3 = {
 					id = DD_MOR.8
 				}
 			}
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = NYDD_MOR_bro_you_good_tt
+			}
 		}
 	}
 	NYDD_MOR_pacify_crusaders = {
@@ -1187,7 +1322,33 @@ NYDD_MOR_mission_3 = {
 			country_event = {
 				id = DD_MOR.36
 			}
+			DD_event_preview = yes
+			DD_event_preview_option1 = yes
+			tooltip = {
+				tunisia_area = {
+					add_territorial_core_effect = yes
+					add_local_autonomy = -50
+					change_religion = ROOT
+					change_culture = tunisian
+				}
+				kabylia_area = {
+					add_territorial_core_effect = yes
+					add_local_autonomy = -50
+					change_religion = ROOT
+				}
+			}
+			DD_event_preview_option2 = yes
+			tooltip = {
+				tunisia_area = {
+					add_nationalism = -10
+				}
+				kabylia_area = {
+					add_nationalism = -10
+				}
+				custom_tooltip = " "
+				DD_MOR_add_unity_effect = yes
 
+			}
 		}
 	}
 	NYDD_MOR_interfere_andalus = {
@@ -1219,6 +1380,11 @@ NYDD_MOR_mission_3 = {
 			create_admiral = {
 				tradition = 50
 			}
+			custom_tooltip = " "
+			iberia_region = {
+				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
 			if = {
 				limit = {
 					has_country_flag = MOR
@@ -1226,15 +1392,20 @@ NYDD_MOR_mission_3 = {
 				country_event = {
 					id = DD_MOR.14
 				}
+				DD_event_preview = yes
+				tooltip = {
+					add_country_modifier = {
+						name = DD_MOR_14a_modifier
+						duration = 7300
+					}
+					custom_tooltip = DD_MOR_14a_tt
+				}
 			}
 			else = {
 				add_country_modifier = {
 					name = NYDD_MOR_interfere_andalus_modifier
 					duration = 7300
 				}
-			}
-			iberia_region = {
-				add_permanent_claim = ROOT
 			}
 		}
 	}
@@ -1262,6 +1433,17 @@ NYDD_MOR_mission_3 = {
 		effect = {
 			country_event = {
 				id = DD_MOR.25
+			}
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = NYDD_ASU_betral_loyaty_tt
+				tooltip = {
+					add_nationalism = -20
+					add_province_modifier = {
+						name = DD_MOR_25a_modifier
+						duration = 9125
+					}
+				}
 			}
 		}
 	}
@@ -1298,6 +1480,37 @@ NYDD_MOR_mission_3 = {
 		effect = {
 			country_event = {
 				id = DD_MOR.15
+			}
+			DD_event_preview = yes
+			tooltip = {
+				if = {
+					limit = {
+						tag = MGB
+					}
+					add_country_modifier = {
+						name = DD_MOR_15a_modifier
+						duration = -1
+					}
+				}
+				else = {
+					add_accepted_culture_or_dip_power = {
+						culture = adalusi
+						free = yes
+					}
+				}
+				if = {
+					limit = {
+						NOT = {
+							any_province = {
+								culture = adalusi
+							}
+						}
+					}
+					custom_tooltip = DD_MOR_15a_tt
+				}
+				else = {
+					add_dip_power = 100
+				}
 			}
 			custom_tooltip = " "
 			if = {
@@ -1618,7 +1831,7 @@ NYDD_MOR_mission_3 = {
 			}
 		}
 		effect = {
-
+			DD_halve_hegemony_effect = yes
 			#DD_extend_golden_age_or_reset = yes
 			add_country_modifier = {
 				name = NYDD_MOR_golden_centry_modifier
@@ -1631,12 +1844,17 @@ NYDD_MOR_mission_3 = {
 				country_event = {
 					id = DD_MOR.21
 				}
+				DD_event_preview = yes
+				custom_tooltip = NYDD_MOR_golden_centry_tt2
 			}
 			else = {
 				country_event = {
 					id = DD_MOR.35
 				}
+				DD_event_preview = yes
+				custom_tooltip = NYDD_MOR_golden_centry_tt3
 			}
+
 		}
 	}
 }
@@ -1725,10 +1943,29 @@ NYDD_MOR_mission_4 = {
 				country_event = {
 					id = DD_MOR.5
 				}
+				DD_event_preview = yes
+				tooltip = {
+					inherit = FEZ
+					add_country_modifier = {
+						name = DD_MOR_5a_modifier
+						duration = 7300
+					}
+				}
 			}
 			else = {
 				country_event = {
 					id = DD_MOR.6
+				}
+				DD_event_preview = yes
+				tooltip = {
+					inherit = ALG
+					add_country_modifier = {
+						name = DD_MOR_6a_modifier
+						duration = 7300
+					}
+					2458 = {
+						change_religion = ROOT
+					}
 				}
 			}
 		}
@@ -1833,6 +2070,18 @@ NYDD_MOR_mission_4 = {
 			country_event = {
 				id = DD_MOR.26
 			}
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = NYDD_ASU_believer_end_tt
+				tooltip = {
+					add_nationalism = -10
+					add_devastation = -25
+					add_province_modifier = {
+						name = DD_MOR_26a_modifier
+						duration = 9125
+					}
+				}
+			}
 		}
 	}
 	NYDD_MOR_tuer_revege = {
@@ -1867,10 +2116,6 @@ NYDD_MOR_mission_4 = {
 			}
 		}
 		effect = {
-			country_event = {
-				id = DD_MOR.18
-			}
-			custom_tooltip = " "
 			if = {
 				limit = {
 					mission_completed = NYDD_MOR_reconquest
@@ -1893,6 +2138,17 @@ NYDD_MOR_mission_4 = {
 			}
 			custom_tooltip = NYDD_MOR_tuer_revege_tt
 			set_country_flag = cb_spread_islam_flag
+
+			country_event = {
+				id = DD_MOR.18
+			}
+			DD_event_preview = yes
+			tooltip = {
+				add_country_modifier = {
+					name = DD_MOR_18a_modifier
+					duration = -1
+				}
+			}
 		}
 	}
 	NYDD_MOR_sword_of_islam = {
@@ -1937,10 +2193,6 @@ NYDD_MOR_mission_4 = {
 			}
 		}
 		effect = {
-			country_event = {
-				id = DD_MOR.29
-			}
-			custom_tooltip = " "
 			custom_tooltip = NYDD_MOR_sword_of_islam_tt
 			add_country_modifier = {
 				name = NYDD_MOR_sword_of_islam_modifier
@@ -1950,6 +2202,29 @@ NYDD_MOR_mission_4 = {
 				type = mission_rewards_power_projection
 				amount = 50
 			}
+			custom_tooltip = " "
+			country_event = {
+				id = DD_MOR.29
+			}
+			DD_event_preview = yes
+			tooltip = {
+				add_prestige_or_monarch_power = {
+					amount = 100
+				}
+				change_ruler_stat = {
+					type = adm
+					amount = 1
+				}
+				change_ruler_stat = {
+					type = dip
+					amount = 1
+				}
+				change_ruler_stat = {
+					type = mil
+					amount = 1
+				}
+			}
+
 		}
 	}
 	NYDD_MOR_control_religion = {
@@ -2037,6 +2312,11 @@ NYDD_MOR_mission_5_1 = {
 		effect = {
 			country_event = {
 				id = DD_MOR.10
+			}
+			DD_event_preview = yes
+			tooltip = {
+				change_government = monarchy
+				add_government_reform = NYDD_MOR_mahedi_reform
 			}
 		}
 	}
@@ -2133,6 +2413,51 @@ NYDD_TLC_mission_5_1 = {
 		effect = {
 			country_event = {
 				id = DD_MOR.12
+			}
+			DD_event_preview = yes
+			tooltip = {
+				if = {
+					limit = {
+						MOR = {
+							alliance_with = ROOT
+							ai = yes
+						}
+					}
+					create_subject = {
+						subject_type = vassal
+						subject = MOR
+					}
+					custom_tooltip = " "
+				}
+				change_government = monarchy
+				add_government_reform = NYDD_TLC_union_reform
+				add_government_power = {
+					mechanic_type = DD_TLC_union_mechanic
+					power_type = DD_TLC_union_power
+					value = 50
+				}
+				change_primary_culture = algerian
+				set_ruler_culture = algerian
+				if = {
+					limit = {
+						any_owned_province = {
+							culture = berber
+						}
+					}
+					add_accepted_culture_or_dip_power = {
+						culture = berber
+						free = yes
+					}
+					every_owned_province = {
+						limit = {
+							culture = berber
+						}
+						change_culture = algerian
+						hidden_effect = {
+							change_original_culture = algerian
+						}
+					}
+				}
 			}
 		}
 	}
@@ -2294,10 +2619,6 @@ NYDD_MOR_mission_5_2 = {
 			}
 		}
 		effect = {
-			country_event = {
-				id = DD_MOR.17
-			}
-			custom_tooltip = " "
 			if = {
 				limit = {
 					mission_completed = NYDD_MOR_tuer_revege
@@ -2309,6 +2630,27 @@ NYDD_MOR_mission_5_2 = {
 			else = {
 				france_region = {
 					add_claim = ROOT
+				}
+			}
+			custom_tooltip = " "
+			country_event = {
+				id = DD_MOR.17
+			}
+			DD_event_preview = yes
+			tooltip = {
+				iberia_region = {
+					limit = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					add_province_modifier = {
+						name = DD_MOR_17a_modifier2
+						duration = -1
+					}
+				}
+				TT_NYDD_modifier_affect_future_province_tt = yes
+				add_country_modifier = {
+					name = DD_MOR_17a_modifier
+					duration = -1
 				}
 			}
 		}
@@ -2440,6 +2782,20 @@ NYDD_MOR_mission_5_2 = {
 			custom_tooltip = " "
 			country_event = {
 				id = DD_MOR.34
+			}
+			DD_event_preview = yes
+			DD_event_preview_option1 = yes
+			tooltip = {
+				disable_estate_effect = {
+					estate = estate_dhimmi
+				}
+			}
+			DD_event_preview_option2 = yes
+			tooltip = {
+				add_country_modifier = {
+					name = DD_MOR_34b_modifier
+					duration = -1
+				}
 			}
 		}
 	}
@@ -3222,13 +3578,23 @@ NYDD_MOR_mission_common_3 = {
 			}
 		}
 		effect = {
-			country_event = {
-				id = DD_MOR.45
-			}
-			custom_tooltip = " "
 			add_country_modifier = {
 				name = NYDD_MOR_set_sail_modifier
 				duration = 18250
+			}
+			country_event = {
+				id = DD_MOR.45
+			}
+			DD_event_preview = yes
+			tooltip = {
+				add_years_of_income = -0.25
+				define_explorer = {
+					name = "NAME_OSMAN"
+					shock = 3
+					fire = 3
+					manuever = 6
+					trait = great_explorer_personality
+				}
 			}
 		}
 	}
@@ -3390,7 +3756,14 @@ NYDD_MOR_mission_common_3 = {
 			country_event = {
 				id = DD_MOR.47
 			}
-
+			DD_event_preview = yes
+			tooltip = {
+				add_country_modifier = {
+					name = gbr_new_world_dominance
+					duration = -1
+				}
+				custom_tooltip = gbr_dominiate_new_world_at
+			}
 		}
 	}
 
@@ -3727,6 +4100,10 @@ NYDD_MOR_mission_common_5_MOR = {
 			country_event = {
 				id = flavor_mor.12
 			}
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = NYDD_MOR_capital_tt
+			}
 		}
 	}
 	NYDD_MOR_church = {
@@ -3807,6 +4184,19 @@ NYDD_MOR_mission_common_5_MOR = {
 		effect = {
 			country_event = {
 				id = DD_MOR.48
+			}
+			DD_event_preview = yes
+			tooltip = {
+				add_country_modifier = {
+					name = DD_MOR_48a_modifier
+					duration = 9125
+				}
+				custom_tooltip = DD_MOR_48a_tt
+				1132 = {
+					DD_add_great_project = {
+						type = sankore_madrasah
+					}
+				}
 			}
 		}
 	}

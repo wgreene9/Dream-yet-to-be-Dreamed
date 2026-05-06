@@ -66,8 +66,10 @@ VAL_spain_missions_slot_1_normal = {
 						owned_by = ARA
 					}
 				}
-				custom_tooltip = VAL_spain_missions_3_effect_d
+
 				country_event = { id = val_events.6 }
+				DD_event_preview = yes
+				custom_tooltip = VAL_spain_missions_3_effect_d
 			}
 			else = {
 				add_manpower = 5
@@ -186,7 +188,14 @@ VAL_spain_missions_slot_1_2 = {
 			}
 		}
 
-		effect = { country_event = { id = val_events.19 }  }
+		effect = {
+			country_event = { id = val_events.19 }
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = VAL_spain_missions_6_tt
+			}
+
+		}
 	}
 }
 VAL_spain_missions_slot_2 = {
@@ -260,11 +269,30 @@ VAL_spain_missions_slot_2 = {
 		}
 
 		effect = {
-			country_event = { id = val_events.13 }
-			custom_tooltip = " "
 			iberia_region = {
 				add_permanent_claim = ROOT
 			}
+			custom_tooltip = " "
+			country_event = { id = val_events.13 }
+			DD_event_preview = yes
+			DD_event_preview_option1 = yes
+			tooltip = {
+				custom_tooltip = val_events.13.aa.d
+				custom_tooltip = DD_VAL_decisions_2_desc
+				set_country_flag = val_mil_unite_spain_start
+				add_country_modifier = {
+					name = VAL_modifier_4
+					duration = -1
+				}
+			}
+			DD_event_preview_option2 = yes
+			tooltip = {
+				add_country_modifier = {
+					name = VAL_modifier_4_2
+					duration = 7300
+				}
+			}
+
 		}
 	}
 
@@ -302,7 +330,40 @@ VAL_spain_missions_slot_2 = {
 			}
 		}
 
-		effect = { country_event = { id = val_events.18 }  }
+		effect = {
+			country_event = { id = val_events.18 }
+			DD_event_preview = yes
+			DD_event_preview_option1 = yes
+			tooltip = {
+				add_accepted_culture_or_dip_power = {
+					culture = asutuliyasi
+					free = yes
+				}
+				add_accepted_culture_or_dip_power = {
+					culture = lusitania
+					free = yes
+				}
+				add_accepted_culture_or_dip_power = {
+					culture = castillian
+					free = yes
+				}
+				add_accepted_culture_or_dip_power = {
+					culture = leonese
+					free = yes
+				}
+			}
+			DD_event_preview_option2 = yes
+			tooltip = {
+				custom_tooltip = val_events.18.bb.d
+				tooltip = {
+					add_nationalism = -10
+					add_province_modifier = {
+						name = VAL_local_modifier_105
+						duration = -1
+					}
+				}
+			}
+		}
 	}
 
 	VAL_spain_missions_7 = {
@@ -328,15 +389,6 @@ VAL_spain_missions_slot_2 = {
 		}
 
 		effect = {
-			if = {
-				limit = {
-					has_country_modifier = VAL_modifier_4
-				}
-				country_event = {
-					id = val_events.16
-				}
-				custom_tooltip = " "
-			}
 			custom_tooltip = DD_VAL_MISSION_DESC_10
 			hidden_effect = {
 				every_province = {
@@ -355,6 +407,32 @@ VAL_spain_missions_slot_2 = {
 			}
 			custom_tooltip = allow_po_VAL_vassalize_iberia_tt
 			set_country_flag = allow_po_VAL_vassalize_iberia
+			if = {
+				limit = {
+					has_country_modifier = VAL_modifier_4
+				}
+				country_event = {
+					id = val_events.16
+				}
+				DD_event_preview = yes
+				tooltip = {
+					remove_country_modifier = VAL_modifier_4
+					set_ruler_flag = VAL_great_conqueror
+					DD_add_ruler_personality = {
+						personality = legendary_conqueror_personality
+					}
+					clr_country_flag = val_mil_unite_spain_start
+					set_country_flag = val_mil_unite_spain_end
+
+
+					add_government_power = {
+						mechanic_type = DD_VAL_government_stability_ability
+						power_type = DD_VAL_government_stability_power
+						value = 50
+					}
+				}
+			}
+
 		}
 	}
 }
@@ -516,6 +594,18 @@ VAL_spain_missions_slot_4 = {
 				TT_NYDD_complete_by_dip_tt_no = yes
 				custom_tooltip = DD_VAL_MISSION_DESC_11
 			}
+			DD_event_preview = yes
+			tooltip = {
+				341 = {
+					add_trade_modifier = {
+						who = ROOT
+						duration = 7300
+						power = 50
+						key = VAL_trans_trade_acpt
+					}
+				}
+			}
+
 			custom_tooltip = " "
 			if = {
 				limit = {
@@ -702,6 +792,7 @@ VAL_admin_missions_slot_4 = {
 		provinces_to_highlight = {  }
 
 		trigger = {
+			is_at_war = no
 			custom_trigger_tooltip = {
 				tooltip = DD_VAL_MISSION_DESC_7
 				OR = {
@@ -714,8 +805,28 @@ VAL_admin_missions_slot_4 = {
 		}
 
 		effect = {
-			#何意味？
+			#何意味？这个事件我是真的不知道有什么用
 			country_event = { id = val_events.44 }
+			DD_event_preview = yes
+			DD_event_preview_option1 = yes
+			tooltip = {
+				join_league = catholic
+				add_country_modifier = {
+					name = VAL_modifier_30
+					duration = 7300
+				}
+			}
+			DD_event_preview_option2 = yes
+			tooltip = {
+				add_country_modifier = {
+					name = VAL_modifier_31
+					duration = 3650
+				}
+				add_opinion = {
+					who = PAP
+					modifier = VAL_betray_papal
+				}
+			}
 			# if = {
 			# 	limit = {
 			# 		OR = {
@@ -1012,6 +1123,10 @@ VAL_rome_missions_slot_2 = {
 				}
 			}
 			country_event = { id = val_events.35 }
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = VAL_expansion_missions_4_tt
+			}
 			custom_tooltip = " "
 			hidden_effect = {
 				random_province = {
@@ -1518,7 +1633,27 @@ VAL_rome_missions_slot_3 = {
 			}
 		}
 
-		effect = { country_event = { id = val_events.43 }  }
+		effect = {
+			country_event = { id = val_events.43 }
+			DD_event_preview = yes
+			DD_event_preview_option1 = yes
+			tooltip = {
+				capital_scope = {
+					change_trade_goods = gold
+				}
+				add_country_modifier = {
+					name = VAL_modifier_27
+					duration = -1
+				}
+			}
+			DD_event_preview_option2 = yes
+			tooltip = {
+				add_country_modifier = {
+					name = VAL_modifier_28
+					duration = -1
+				}
+			}
+		}
 	}
 
 	VAL_expansion_missions_12 = {
@@ -1586,7 +1721,24 @@ VAL_rome_missions_slot_3 = {
 			monthly_mil = 13
 		}
 
-		effect = { country_event = { id = val_events.47 }  }
+		effect = {
+			country_event = { id = val_events.47 }
+			DD_event_preview = yes
+			DD_event_preview_option1 = yes
+			tooltip = {
+				add_country_modifier = {
+					name = VAL_modifier_35
+					duration = -1
+				}
+			}
+			DD_event_preview_option2 = yes
+			tooltip = {
+				add_country_modifier = {
+					name = VAL_modifier_36
+					duration = -1
+				}
+			}
+		}
 	}
 
 	VAL_admin_missions_5 = {
@@ -1930,6 +2082,28 @@ VAL_rome_missions_slot_5 = {
 				}
 			}
 			country_event = { id = val_events.48 }
+			DD_event_preview = yes
+			DD_event_preview_option1 = yes
+			tooltip = {
+				custom_tooltip = val_events.48.aa.d
+
+				change_estate_land_share = {
+					estate = all
+					share = -20
+				}
+			}
+			DD_event_preview_option2 = yes
+			tooltip = {
+				italy_region = {
+					limit = {
+						owned_by = ROOT
+					}
+					add_province_modifier = {
+						name = DD_VAL_self_govern_prov_modifier
+						duration = -1
+					}
+				}
+			}
 		}
 	}
 
@@ -1960,12 +2134,36 @@ VAL_rome_missions_slot_5 = {
 		provinces_to_highlight = {  }
 
 		trigger = {
-			land_forcelimit = 200
+			OR = {
+				army_size = 100
+				land_forcelimit = 200
+			}
 			army_tradition = 70
 			has_completed_idea_group_of_category = { mil_ideas = yes }
 		}
 
-		effect = { country_event = { id = val_events.46 }  }
+		effect = {
+			country_event = { id = val_events.46 }
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = VAL_admin_missions_4_tt
+				custom_tooltip = VAL_admin_missions_4_tt1
+				add_country_modifier = {
+					name = VAL_modifier_32
+					duration = -1
+				}
+				custom_tooltip = VAL_admin_missions_4_tt2
+				add_country_modifier = {
+					name = VAL_modifier_33
+					duration = -1
+				}
+				custom_tooltip = VAL_admin_missions_4_tt3
+				add_country_modifier = {
+					name = VAL_modifier_34
+					duration = -1
+				}
+			}
+		}
 	}
 }
 VAL_dev_missions_slot_1 = {
@@ -2047,14 +2245,19 @@ VAL_dev_missions_slot_1 = {
 		}
 
 		effect = {
-			country_event = { id = val_events.12 }
-			custom_tooltip = " "
 			liguria_area = {
-				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
 				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
+			country_event = { id = val_events.12 }
+			DD_event_preview = yes
+			tooltip = {
+				add_country_modifier = {
+					name = ara_book_consulate_sea
+					duration = 7300
+				}
+				add_government_reform = DD_VAL_consulate_of_the_sea
+
 			}
 		}
 	}
@@ -2208,7 +2411,24 @@ VAL_admin_missions_slot_5 = {
 			}
 		}
 
-		effect = { country_event = { id = val_events.27 }  }
+		effect = {
+			country_event = { id = val_events.27 }
+			DD_event_preview = yes
+			DD_event_preview_option1 = yes
+			tooltip = {
+				add_country_modifier = {
+					name = VAL_modifier_17
+					duration = -1
+				}
+			}
+			DD_event_preview_option2 = yes
+			tooltip = {
+				add_country_modifier = {
+					name = VAL_modifier_18
+					duration = -1
+				}
+			}
+		}
 	}
 
 	VAL_admin_missions_6 = {

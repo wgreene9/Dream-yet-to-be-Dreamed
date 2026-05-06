@@ -264,3 +264,2167 @@ country_event = {
 
 	}
 }
+
+
+namespace = DD_21P
+#1 21点 玩家
+country_event = {
+	id = DD_21P.1
+	title = DD_21P_1_t
+	desc = DD_21P_1_d
+	picture = CORRUPTION_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = {
+					#检查是不是第一轮随机初始值
+					NOT = {
+						1 = {
+							check_variable = {
+								which = 21p_card_1
+								value = 1
+							}
+						}
+					}
+				}
+				save_global_event_target_as = player_1
+				#初始化
+				#玩家的卡
+				1 = {
+					set_variable = {
+						which = 21p_card_1
+						value = 0
+					}
+					set_variable = {
+						which = 21p_card_2
+						value = 0
+					}
+					set_variable = {
+						which = 21p_card_3
+						value = 0
+					}
+					set_variable = {
+						which = 21p_card_4
+						value = 0
+					}
+					set_variable = {
+						which = 21p_card_5
+						value = 0
+					}
+				}
+				#对方的卡
+				1 = {
+					set_variable = {
+						which = 21p_card2_1
+						value = 0
+					}
+					set_variable = {
+						which = 21p_card2_2
+						value = 0
+					}
+					set_variable = {
+						which = 21p_card2_3
+						value = 0
+					}
+					set_variable = {
+						which = 21p_card2_4
+						value = 0
+					}
+					set_variable = {
+						which = 21p_card2_5
+						value = 0
+					}
+				}
+				#随机抽卡，初始2张和ai两张
+				random_country = {
+					limit = {
+						ai = yes
+					}
+					country_event = {
+						id = DD_21P.11
+					}
+				}
+				random_country = {
+					limit = {
+						ai = yes
+					}
+					country_event = {
+						id = DD_21P.12
+					}
+				}
+				random_country = {
+					limit = {
+						ai = yes
+					}
+					country_event = {
+						id = DD_21P.21
+					}
+				}
+				random_country = {
+					limit = {
+						ai = yes
+					}
+					country_event = {
+						id = DD_21P.22
+					}
+				}
+				#用不同的ai，否则选项会一样。
+			}
+			#估算总值
+			1 = {
+				set_variable = {
+					total_card_point = 0
+				}
+				change_variable = {
+					which = total_card_point
+					which = 21p_card_1
+				}
+				change_variable = {
+					which = total_card_point
+					which = 21p_card_2
+				}
+				change_variable = {
+					which = total_card_point
+					which = 21p_card_3
+				}
+				change_variable = {
+					which = total_card_point
+					which = 21p_card_4
+				}
+				change_variable = {
+					which = total_card_point
+					which = 21p_card_5
+				}
+			}
+		}
+	}
+	#要一张牌
+	option = {
+		name = DD_21P_1a
+		trigger = {
+			NOT = {
+				1 = {
+					check_variable = {
+						21p_card_5 = 1
+					}
+				}
+			}
+			NOT = {
+				1 = {
+					check_variable = {
+						total_card_point = 21
+					}
+				}
+			}
+		}
+		#展示当前卡组
+		DD_show_card = yes
+		custom_tooltip = DD_21P_1a_tt_show_ai
+		if = {
+			limit = {
+				1 = {
+					check_variable = {
+						21p_card_5 = 1
+					}
+				}
+			}
+			custom_tooltip = DD_21P_1a_tt_card_limit
+		}
+		else_if = {
+			limit = {
+				1 = {
+					check_variable = {
+						21p_card_4 = 1
+					}
+				}
+			}
+			custom_tooltip = DD_21P_1a_tt_card_one_more
+			hidden_effect = {
+				random_country = {
+					limit = {
+						ai = yes
+					}
+					country_event = {
+						id = DD_21P.15
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				1 = {
+					check_variable = {
+						21p_card_3 = 1
+					}
+				}
+			}
+			custom_tooltip = DD_21P_1a_tt_card_one_more
+			hidden_effect = {
+				random_country = {
+					limit = {
+						ai = yes
+					}
+					country_event = {
+						id = DD_21P.14
+					}
+				}
+			}
+		}
+		else = {
+			custom_tooltip = DD_21P_1a_tt_card_one_more
+			hidden_effect = {
+				random_country = {
+					limit = {
+						ai = yes
+					}
+					country_event = {
+						id = DD_21P.13
+					}
+				}
+			}
+		}
+	}
+	#过牌
+	option = {
+		name = DD_21P_1b
+		trigger = {
+			NOT = {
+				1 = {
+					check_variable = {
+						total_card_point = 21
+					}
+				}
+			}
+		}
+		#展示当前卡组
+		DD_show_card = yes
+		custom_tooltip = DD_21P_1a_tt_show_ai
+		if = {
+			limit = {
+				1 = {
+					check_variable = {
+						21p_card_5 = 1
+					}
+				}
+			}
+			custom_tooltip = DD_21P_1a_tt_card_limit
+		}
+		custom_tooltip = DD_21P_1a_tt_AI_turn
+		hidden_effect = {
+			country_event = {
+				id = DD_21P.3
+			}
+		}
+	}
+	#超过21点 寄咯
+	option = {
+		name = DD_21P_1_you_lose
+		trigger = {
+			1 = {
+				check_variable = {
+					total_card_point = 22
+				}
+			}
+		}
+		DD_show_card = yes
+		custom_tooltip = DD_21P_1a_tt_show_ai
+		custom_tooltip = DD_21P_1a_tt_card_boom
+		add_treasury = -10
+		clr_country_flag = DD_21P_ing
+	}
+	#21点 赢咯
+	option = {
+		name = DD_21P_1_you_win
+		trigger = {
+			1 = {
+				check_variable = {
+					total_card_point = 21
+				}
+				NOT = {
+					check_variable = {
+						total_card_point = 22
+					}
+				}
+			}
+		}
+		DD_show_card = yes
+		custom_tooltip = DD_21P_1a_tt_show_ai
+		custom_tooltip = DD_21P_1a_tt_card_win
+		add_treasury = 10
+		clr_country_flag = DD_21P_ing
+	}
+}
+#2 同上 玩家
+country_event = {
+	id = DD_21P.2
+	title = DD_21P_1_t
+	desc = DD_21P_1_d
+	picture = CORRUPTION_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = {
+					#检查是不是第一轮随机初始值
+					NOT = {
+						1 = {
+							check_variable = {
+								which = 21p_card_1
+								value = 1
+							}
+						}
+					}
+				}
+				save_global_event_target_as = player_1
+				#初始化
+				#玩家的卡
+				1 = {
+					set_variable = {
+						which = 21p_card_1
+						value = 0
+					}
+					set_variable = {
+						which = 21p_card_2
+						value = 0
+					}
+					set_variable = {
+						which = 21p_card_3
+						value = 0
+					}
+					set_variable = {
+						which = 21p_card_4
+						value = 0
+					}
+					set_variable = {
+						which = 21p_card_5
+						value = 0
+					}
+				}
+				#对方的卡
+				1 = {
+					set_variable = {
+						which = 21p_card2_1
+						value = 0
+					}
+					set_variable = {
+						which = 21p_card2_2
+						value = 0
+					}
+					set_variable = {
+						which = 21p_card2_3
+						value = 0
+					}
+					set_variable = {
+						which = 21p_card2_4
+						value = 0
+					}
+					set_variable = {
+						which = 21p_card2_5
+						value = 0
+					}
+				}
+				#随机抽卡，初始2张和ai两张
+				random_country = {
+					limit = {
+						ai = yes
+					}
+					country_event = {
+						id = DD_21P.11
+					}
+				}
+				random_country = {
+					limit = {
+						ai = yes
+					}
+					country_event = {
+						id = DD_21P.12
+					}
+				}
+				random_country = {
+					limit = {
+						ai = yes
+					}
+					country_event = {
+						id = DD_21P.21
+					}
+				}
+				random_country = {
+					limit = {
+						ai = yes
+					}
+					country_event = {
+						id = DD_21P.22
+					}
+				}
+				#用不同的ai，否则选项会一样。
+			}
+			#估算总值
+			1 = {
+				set_variable = {
+					total_card_point = 0
+				}
+				change_variable = {
+					which = total_card_point
+					which = 21p_card_1
+				}
+				change_variable = {
+					which = total_card_point
+					which = 21p_card_2
+				}
+				change_variable = {
+					which = total_card_point
+					which = 21p_card_3
+				}
+				change_variable = {
+					which = total_card_point
+					which = 21p_card_4
+				}
+				change_variable = {
+					which = total_card_point
+					which = 21p_card_5
+				}
+			}
+		}
+	}
+	#要一张牌
+	option = {
+		name = DD_21P_1a
+		trigger = {
+			NOT = {
+				1 = {
+					check_variable = {
+						21p_card_5 = 1
+					}
+				}
+			}
+			NOT = {
+				1 = {
+					check_variable = {
+						total_card_point = 21
+					}
+				}
+			}
+		}
+		#展示当前卡组
+		DD_show_card = yes
+		custom_tooltip = DD_21P_1a_tt_show_ai
+		if = {
+			limit = {
+				1 = {
+					check_variable = {
+						21p_card_5 = 1
+					}
+				}
+			}
+			custom_tooltip = DD_21P_1a_tt_card_limit
+		}
+		else_if = {
+			limit = {
+				1 = {
+					check_variable = {
+						21p_card_4 = 1
+					}
+				}
+			}
+			custom_tooltip = DD_21P_1a_tt_card_one_more
+			hidden_effect = {
+				random_country = {
+					limit = {
+						ai = yes
+					}
+					country_event = {
+						id = DD_21P.15
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				1 = {
+					check_variable = {
+						21p_card_3 = 1
+					}
+				}
+			}
+			custom_tooltip = DD_21P_1a_tt_card_one_more
+			hidden_effect = {
+				random_country = {
+					limit = {
+						ai = yes
+					}
+					country_event = {
+						id = DD_21P.14
+					}
+				}
+			}
+		}
+		else = {
+			custom_tooltip = DD_21P_1a_tt_card_one_more
+			hidden_effect = {
+				random_country = {
+					limit = {
+						ai = yes
+					}
+					country_event = {
+						id = DD_21P.13
+					}
+				}
+			}
+		}
+	}
+	#过牌
+	option = {
+		name = DD_21P_1b
+		trigger = {
+			NOT = {
+				1 = {
+					check_variable = {
+						total_card_point = 21
+					}
+				}
+			}
+		}
+		#展示当前卡组
+		DD_show_card = yes
+		custom_tooltip = DD_21P_1a_tt_show_ai
+		if = {
+			limit = {
+				1 = {
+					check_variable = {
+						21p_card_5 = 1
+					}
+				}
+			}
+			custom_tooltip = DD_21P_1a_tt_card_limit
+		}
+		custom_tooltip = DD_21P_1a_tt_AI_turn
+		hidden_effect = {
+			country_event = {
+				id = DD_21P.3
+			}
+		}
+	}
+	#超过21点 寄咯
+	option = {
+		name = DD_21P_1_you_lose
+		trigger = {
+			1 = {
+				check_variable = {
+					total_card_point = 22
+				}
+			}
+		}
+		DD_show_card = yes
+		custom_tooltip = DD_21P_1a_tt_show_ai
+		custom_tooltip = DD_21P_1a_tt_card_boom
+		add_treasury = -10
+		clr_country_flag = DD_21P_ing
+	}
+	#21点 赢咯
+	option = {
+		name = DD_21P_1_you_win
+		trigger = {
+			1 = {
+				check_variable = {
+					total_card_point = 21
+				}
+				NOT = {
+					check_variable = {
+						total_card_point = 22
+					}
+				}
+			}
+		}
+		DD_show_card = yes
+		custom_tooltip = DD_21P_1a_tt_show_ai
+		custom_tooltip = DD_21P_1a_tt_card_win
+		add_treasury = 10
+		clr_country_flag = DD_21P_ing
+	}
+}
+#3 给ai 抽卡
+country_event = {
+	id = DD_21P.3
+	title = DD_21P_3_t
+	desc = DD_21P_3_d
+	picture = CORRUPTION_eventPicture
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			#估算总值
+			1 = {
+				set_variable = {
+					total_card2_point = 0
+				}
+				change_variable = {
+					which = total_card2_point
+					which = 21p_card2_1
+				}
+				change_variable = {
+					which = total_card2_point
+					which = 21p_card2_2
+				}
+				change_variable = {
+					which = total_card2_point
+					which = 21p_card2_3
+				}
+				change_variable = {
+					which = total_card2_point
+					which = 21p_card2_4
+				}
+				change_variable = {
+					which = total_card2_point
+					which = 21p_card2_5
+				}
+			}
+			#简易AI策略，小于玩家时，只要没到21或者爆牌，就会一直抽卡。
+			if = {
+				limit = {
+					1 = {
+						NOT = {
+							check_variable = {
+								total_card2_point = 21
+							}
+						}
+						check_variable = {
+							which = total_card_point
+							which = total_card2_point
+						}
+						NOT = {
+							check_variable = {
+								21p_card2_5 = 1
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						1 = {
+							check_variable = {
+								21p_card2_5 = 1
+							}
+						}
+					}
+					custom_tooltip = DD_21P_1a_tt_card_limit
+				}
+				else_if = {
+					limit = {
+						1 = {
+							check_variable = {
+								21p_card2_4 = 1
+							}
+						}
+					}
+					custom_tooltip = DD_21P_1a_tt_card_one_more
+					hidden_effect = {
+						random_country = {
+							limit = {
+								ai = yes
+							}
+							country_event = {
+								id = DD_21P.25
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						1 = {
+							check_variable = {
+								21p_card2_3 = 1
+							}
+						}
+					}
+					custom_tooltip = DD_21P_1a_tt_card_one_more
+					hidden_effect = {
+						random_country = {
+							limit = {
+								ai = yes
+							}
+							country_event = {
+								id = DD_21P.24
+							}
+						}
+					}
+				}
+				else = {
+					custom_tooltip = DD_21P_1a_tt_card_one_more
+					hidden_effect = {
+						random_country = {
+							limit = {
+								ai = yes
+							}
+							country_event = {
+								id = DD_21P.23
+							}
+						}
+					}
+				}
+			}
+			else = {
+				set_country_flag = DD_21P_end
+			}
+		}
+	}
+	option = {
+		name = DD_21P_3a
+		trigger = {
+			NOT = {
+				has_country_flag = DD_21P_end
+			}
+		}
+		DD_show_card = yes
+		DD_show_card2 = yes
+		hidden_effect = {
+			country_event = {
+				id = DD_21P.4
+			}
+		}
+	}
+	option = {
+		name = DD_21P_3b
+		trigger = {
+			has_country_flag = DD_21P_end
+		}
+		DD_show_card = yes
+		DD_show_card2 = yes
+		clr_country_flag = DD_21P_end
+		if = {
+			limit = {
+				1 = {
+					check_variable = {
+						which = total_card2_point
+						value = 22
+					}
+				}
+			}
+			custom_tooltip = DD_21P_3_you_win
+			custom_tooltip = DD_21P_3_because_boom
+			add_treasury = 10
+		}
+		else_if = {
+			limit = {
+				1 = {
+					check_variable = {
+						which = total_card_point
+						which = total_card2_point
+					}
+				}
+			}
+			custom_tooltip = DD_21P_3_you_win
+			custom_tooltip = DD_21P_3_because_bigger
+			add_treasury = 10
+		}
+		else_if = {
+			limit = {
+				1 = {
+					check_variable = {
+						which = total_card2_point
+						which = total_card_point
+					}
+				}
+			}
+			custom_tooltip = DD_21P_3_you_lose
+			custom_tooltip = DD_21P_3_because_small
+			add_treasury = -10
+		}
+		else = {
+			custom_tooltip = DD_21P_3_you_win
+			custom_tooltip = DD_21P_3_because_idk
+			add_treasury = 10
+		}
+		clr_country_flag = DD_21P_ing
+	}
+
+}
+#4 给ai 抽卡
+country_event = {
+	id = DD_21P.4
+	title = DD_21P_3_t
+	desc = DD_21P_3_d
+	picture = CORRUPTION_eventPicture
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			#估算总值
+			1 = {
+				set_variable = {
+					total_card2_point = 0
+				}
+				change_variable = {
+					which = total_card2_point
+					which = 21p_card2_1
+				}
+				change_variable = {
+					which = total_card2_point
+					which = 21p_card2_2
+				}
+				change_variable = {
+					which = total_card2_point
+					which = 21p_card2_3
+				}
+				change_variable = {
+					which = total_card2_point
+					which = 21p_card2_4
+				}
+				change_variable = {
+					which = total_card2_point
+					which = 21p_card2_5
+				}
+			}
+			#简易AI策略，小于玩家时，只要没到21或者爆牌，就会一直抽卡。
+			if = {
+				limit = {
+					1 = {
+						NOT = {
+							check_variable = {
+								total_card2_point = 21
+							}
+						}
+						check_variable = {
+							which = total_card_point
+							which = total_card2_point
+						}
+						NOT = {
+							check_variable = {
+								21p_card2_5 = 1
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						1 = {
+							check_variable = {
+								21p_card2_5 = 1
+							}
+						}
+					}
+					custom_tooltip = DD_21P_1a_tt_card_limit
+				}
+				else_if = {
+					limit = {
+						1 = {
+							check_variable = {
+								21p_card2_4 = 1
+							}
+						}
+					}
+					custom_tooltip = DD_21P_1a_tt_card_one_more
+					hidden_effect = {
+						random_country = {
+							limit = {
+								ai = yes
+							}
+							country_event = {
+								id = DD_21P.25
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						1 = {
+							check_variable = {
+								21p_card2_3 = 1
+							}
+						}
+					}
+					custom_tooltip = DD_21P_1a_tt_card_one_more
+					hidden_effect = {
+						random_country = {
+							limit = {
+								ai = yes
+							}
+							country_event = {
+								id = DD_21P.24
+							}
+						}
+					}
+				}
+				else = {
+					custom_tooltip = DD_21P_1a_tt_card_one_more
+					hidden_effect = {
+						random_country = {
+							limit = {
+								ai = yes
+							}
+							country_event = {
+								id = DD_21P.23
+							}
+						}
+					}
+				}
+			}
+			else = {
+				set_country_flag = DD_21P_end
+			}
+
+		}
+	}
+	option = {
+		name = DD_21P_3a
+		trigger = {
+			NOT = {
+				has_country_flag = DD_21P_end
+			}
+		}
+		DD_show_card = yes
+		DD_show_card2 = yes
+		hidden_effect = {
+			country_event = {
+				id = DD_21P.3
+			}
+		}
+	}
+	option = {
+		name = DD_21P_3b
+		trigger = {
+			has_country_flag = DD_21P_end
+		}
+		DD_show_card = yes
+		DD_show_card2 = yes
+		clr_country_flag = DD_21P_end
+		if = {
+			limit = {
+				1 = {
+					check_variable = {
+						which = total_card2_point
+						value = 22
+					}
+				}
+			}
+			custom_tooltip = DD_21P_3_you_win
+			custom_tooltip = DD_21P_3_because_boom
+			add_treasury = 10
+		}
+		else_if = {
+			limit = {
+				1 = {
+					check_variable = {
+						which = total_card_point
+						which = total_card2_point
+					}
+				}
+			}
+			custom_tooltip = DD_21P_3_you_win
+			custom_tooltip = DD_21P_3_because_bigger
+			add_treasury = 10
+		}
+		else_if = {
+			limit = {
+				1 = {
+					check_variable = {
+						which = total_card2_point
+						which = total_card_point
+					}
+				}
+			}
+			custom_tooltip = DD_21P_3_you_lose
+			custom_tooltip = DD_21P_3_because_small
+			add_treasury = -10
+		}
+		else = {
+			custom_tooltip = DD_21P_3_you_win
+			custom_tooltip = DD_21P_3_because_idk
+			add_treasury = 10
+		}
+		clr_country_flag = DD_21P_ing
+	}
+}
+#玩家抽卡，1-5
+country_event = {
+	id = DD_21P.11
+	is_triggered_only = yes
+	after = {
+		1 = {
+			set_variable = {
+				total_card_point = 0
+			}
+			change_variable = {
+				which = total_card_point
+				which = 21p_card_1
+			}
+			change_variable = {
+				which = total_card_point
+				which = 21p_card_2
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_1 = 1
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_1 = 2
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_1 = 3
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_1 = 4
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_1 = 5
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_1 = 6
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_1 = 7
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_1 = 8
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_1 = 9
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_1 = 10
+			}
+		}
+	}
+	#11
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_1 = 10
+			}
+		}
+	}
+	#12
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_1 = 10
+			}
+		}
+	}
+	#13
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_1 = 10
+			}
+		}
+	}
+}
+country_event = {
+	id = DD_21P.12
+	is_triggered_only = yes
+	#因为看起来事件优先级小于变量，在这里选择的时候算一次总数。
+	after = {
+		1 = {
+			set_variable = {
+				total_card_point = 0
+			}
+			change_variable = {
+				which = total_card_point
+				which = 21p_card_1
+			}
+			change_variable = {
+				which = total_card_point
+				which = 21p_card_2
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_2 = 1
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_2 = 2
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_2 = 3
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_2 = 4
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_2 = 5
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_2 = 6
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_2 = 7
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_2 = 8
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_2 = 9
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_2 = 10
+			}
+		}
+	}
+	#11
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_2 = 10
+			}
+		}
+	}
+	#12
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_2 = 10
+			}
+		}
+	}
+	#13
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_2 = 10
+			}
+		}
+	}
+}
+country_event = {
+	id = DD_21P.13
+	is_triggered_only = yes
+	after = {
+		event_target:player_1 = {
+			country_event = {
+				id = DD_21P.2
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_3 = 1
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_3 = 2
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_3 = 3
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_3 = 4
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_3 = 5
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_3 = 6
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_3 = 7
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_3 = 8
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_3 = 9
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_3 = 10
+			}
+		}
+	}
+	#11
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_3 = 10
+			}
+		}
+	}
+	#12
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_3 = 10
+			}
+		}
+	}
+	#13
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_3 = 10
+			}
+		}
+	}
+}
+country_event = {
+	id = DD_21P.14
+	is_triggered_only = yes
+	after = {
+		event_target:player_1 = {
+			country_event = {
+				id = DD_21P.1
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_4 = 1
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_4 = 2
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_4 = 3
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_4 = 4
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_4 = 5
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_4 = 6
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_4 = 7
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_4 = 8
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_4 = 9
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_4 = 10
+			}
+		}
+	}
+	#11
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_4 = 10
+			}
+		}
+	}
+	#12
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_4 = 10
+			}
+		}
+	}
+	#13
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_4 = 10
+			}
+		}
+	}
+}
+country_event = {
+	id = DD_21P.15
+	is_triggered_only = yes
+	after = {
+		event_target:player_1 = {
+			country_event = {
+				id = DD_21P.2
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_5 = 1
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_5 = 2
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_5 = 3
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_5 = 4
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_5 = 5
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_5 = 6
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_5 = 7
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_5 = 8
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_5 = 9
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_5 = 10
+			}
+		}
+	}
+	#11
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_5 = 10
+			}
+		}
+	}
+	#12
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_5 = 10
+			}
+		}
+	}
+	#13
+	option = {
+		1 = {
+			set_variable = {
+				21p_card_5 = 10
+			}
+		}
+	}
+}
+#AI抽卡，1-5
+country_event = {
+	id = DD_21P.21
+	is_triggered_only = yes
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_1 = 1
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_1 = 2
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_1 = 3
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_1 = 4
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_1 = 5
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_1 = 6
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_1 = 7
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_1 = 8
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_1 = 9
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_1 = 10
+			}
+		}
+	}
+	#11
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_1 = 10
+			}
+		}
+	}
+	#12
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_1 = 10
+			}
+		}
+	}
+	#13
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_1 = 10
+			}
+		}
+	}
+}
+country_event = {
+	id = DD_21P.22
+	is_triggered_only = yes
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_2 = 1
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_2 = 2
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_2 = 3
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_2 = 4
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_2 = 5
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_2 = 6
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_2 = 7
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_2 = 8
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_2 = 9
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_2 = 10
+			}
+		}
+	}
+	#11
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_2 = 10
+			}
+		}
+	}
+	#12
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_2 = 10
+			}
+		}
+	}
+	#13
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_2 = 10
+			}
+		}
+	}
+}
+country_event = {
+	id = DD_21P.23
+	is_triggered_only = yes
+	after = {
+		#估算总值
+		1 = {
+			set_variable = {
+				total_card2_point = 0
+			}
+			change_variable = {
+				which = total_card2_point
+				which = 21p_card2_1
+			}
+			change_variable = {
+				which = total_card2_point
+				which = 21p_card2_2
+			}
+			change_variable = {
+				which = total_card2_point
+				which = 21p_card2_3
+			}
+			change_variable = {
+				which = total_card2_point
+				which = 21p_card2_4
+			}
+			change_variable = {
+				which = total_card2_point
+				which = 21p_card2_5
+			}
+		}
+		#及时判定
+		if = {
+			limit = {
+				1 = {
+					OR = {
+						#输了还抽什么卡
+						check_variable = {
+							total_card2_point = 21
+						}
+						#赢了还抽什么卡
+						check_variable = {
+							which = total_card2_point
+							which = total_card_point
+						}
+						#无处可逃
+						check_variable = {
+							21p_card2_5 = 1
+						}
+					}
+				}
+			}
+			FROM = {
+				set_country_flag = DD_21P_end
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_3 = 1
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_3 = 2
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_3 = 3
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_3 = 4
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_3 = 5
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_3 = 6
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_3 = 7
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_3 = 8
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_3 = 9
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_3 = 10
+			}
+		}
+	}
+	#11
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_3 = 10
+			}
+		}
+	}
+	#12
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_3 = 10
+			}
+		}
+	}
+	#13
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_3 = 10
+			}
+		}
+	}
+}
+country_event = {
+	id = DD_21P.24
+	is_triggered_only = yes
+	after = {
+		#估算总值
+		1 = {
+			set_variable = {
+				total_card2_point = 0
+			}
+			change_variable = {
+				which = total_card2_point
+				which = 21p_card2_1
+			}
+			change_variable = {
+				which = total_card2_point
+				which = 21p_card2_2
+			}
+			change_variable = {
+				which = total_card2_point
+				which = 21p_card2_3
+			}
+			change_variable = {
+				which = total_card2_point
+				which = 21p_card2_4
+			}
+			change_variable = {
+				which = total_card2_point
+				which = 21p_card2_5
+			}
+		}
+		#及时判定
+		if = {
+			limit = {
+				1 = {
+					OR = {
+						#输了还抽什么卡
+						check_variable = {
+							total_card2_point = 21
+						}
+						#赢了还抽什么卡
+						check_variable = {
+							which = total_card2_point
+							which = total_card_point
+						}
+						#无处可逃
+						check_variable = {
+							21p_card2_5 = 1
+						}
+					}
+				}
+			}
+			FROM = {
+				set_country_flag = DD_21P_end
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_4 = 1
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_4 = 2
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_4 = 3
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_4 = 4
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_4 = 5
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_4 = 6
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_4 = 7
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_4 = 8
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_4 = 9
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_4 = 10
+			}
+		}
+	}
+	#11
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_4 = 10
+			}
+		}
+	}
+	#12
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_4 = 10
+			}
+		}
+	}
+	#13
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_4 = 10
+			}
+		}
+	}
+}
+country_event = {
+	id = DD_21P.25
+	is_triggered_only = yes
+	after = {
+		#估算总值
+		1 = {
+			set_variable = {
+				total_card2_point = 0
+			}
+			change_variable = {
+				which = total_card2_point
+				which = 21p_card2_1
+			}
+			change_variable = {
+				which = total_card2_point
+				which = 21p_card2_2
+			}
+			change_variable = {
+				which = total_card2_point
+				which = 21p_card2_3
+			}
+			change_variable = {
+				which = total_card2_point
+				which = 21p_card2_4
+			}
+			change_variable = {
+				which = total_card2_point
+				which = 21p_card2_5
+			}
+		}
+		#及时判定
+		if = {
+			limit = {
+				1 = {
+					OR = {
+						#输了还抽什么卡
+						check_variable = {
+							total_card2_point = 21
+						}
+						#赢了还抽什么卡
+						check_variable = {
+							which = total_card2_point
+							which = total_card_point
+						}
+						#无处可逃
+						check_variable = {
+							21p_card2_5 = 1
+						}
+					}
+				}
+			}
+			FROM = {
+				set_country_flag = DD_21P_end
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_5 = 1
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_5 = 2
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_5 = 3
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_5 = 4
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_5 = 5
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_5 = 6
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_5 = 7
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_5 = 8
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_5 = 9
+			}
+		}
+	}
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_5 = 10
+			}
+		}
+	}
+	#11
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_5 = 10
+			}
+		}
+	}
+	#12
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_5 = 10
+			}
+		}
+	}
+	#13
+	option = {
+		1 = {
+			set_variable = {
+				21p_card2_5 = 10
+			}
+		}
+	}
+}

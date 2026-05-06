@@ -1,4 +1,46 @@
 country_decisions = {
+
+	DD_AFR_back_to_subject = {
+		major = yes
+		potential = {
+			has_country_modifier = DD_AFR_3b_modifier
+			exists = AFR
+			AFR = {
+				NOT = {
+					has_disaster = DD_AFR_2nd_rebel
+				}
+			}
+		}
+		allow = {
+			hidden_trigger = {
+				has_country_modifier = DD_AFR_3b_modifier
+			}
+			is_at_war = no
+			is_subject = no
+		}
+		effect = {
+			AFR = {
+				create_subject = {
+					subject_type = vassal
+					subject = ROOT
+				}
+			}
+			remove_country_modifier = DD_AFR_3b_modifier
+			if = {
+				limit = {
+					tag = FEZ
+				}
+				AFR = {
+					country_event = {
+						id = flavor_mor.12
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
 	DD_ALG_AFR_give_land = {
 		major = yes
 		potential = {
@@ -148,8 +190,8 @@ country_decisions = {
 					has_trade_building_trigger = yes
 				}
 			}
-			
-			
+
+
 		}
 		effect = {
 			custom_tooltip = DD_AFR_GEN_get_out_tt
@@ -346,7 +388,7 @@ country_decisions = {
 						add_claim = GEN
 					}
 				}
-				
+
 			}
 			custom_tooltip = " "
 			custom_tooltip = DD_AFR_GEN_get_out2_tt3
@@ -401,7 +443,7 @@ country_decisions = {
 				}
 			}
 			set_country_flag = DD_AFR_GEN_buy_jierba
-			
+
 		}
 		ai_will_do = {
 			factor = 1
@@ -468,6 +510,6 @@ country_decisions = {
 			factor = 0
 		}
 	}
-	
+
 
 }

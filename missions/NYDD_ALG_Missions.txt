@@ -65,6 +65,31 @@ NYDD_ALG_mission_1 = {
 			country_event = {
 				id = DD_ALG.12
 			}
+			DD_event_preview = yes
+			tooltip = {
+				exile_ruler_as = {
+					name = ALG_ruler
+				}
+				AFR = {
+					add_treasury = 500
+				}
+				add_liberty_desire = -50
+
+				tooltip = {
+					change_government = republic
+					add_government_reform = NYDD_ALG_afr_republic_reform
+				}
+				if = {
+					limit = {
+						owns = 336
+					}
+					set_capital = 336
+					336 = {
+						change_culture = ROOT
+						change_religion = ROOT
+					}
+				}
+			}
 			hidden_effect = {
 				country_event = {
 					id = DD_ALG.19
@@ -182,6 +207,36 @@ NYDD_ALG_mission_2 = {
 			country_event = {
 				id = DD_ALG.7
 			}
+			DD_event_preview = yes
+			tooltip = {
+				change_religion = catholic
+				if = {
+					limit = {
+						war_with = TLC
+					}
+					inherit = TLC
+				}
+				custom_tooltip = " "
+				custom_tooltip = DD_ALG_7a_tt
+				tooltip = {
+					add_country_modifier = {
+						name = NYDD_ALG_zhian_modifier
+						duration = -1
+					}
+					add_country_modifier = {
+						name = NYDD_ALG_taxes_modifier
+						duration = -1
+					}
+				}
+				set_country_flag = DD_ALG_7a
+				add_stability_or_adm_power = yes
+				add_years_of_income = 2
+				add_yearly_manpower = 2
+				add_country_modifier = {
+					name = DD_ALG_7a_modifier
+					duration = 9125
+				}
+			}
 		}
 	}
 	#阴影下的盟约
@@ -214,6 +269,16 @@ NYDD_ALG_mission_2 = {
 			country_event = {
 				id = DD_ALG.9
 			}
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = DD_ALG_9a_tt
+				AFR = {
+					country_event = {
+						id = DD_ALG.10
+						days = 1
+					}
+				}
+			}
 		}
 	}
 	#我们的土地，我们的血
@@ -242,6 +307,17 @@ NYDD_ALG_mission_2 = {
 		effect = {
 			country_event = {
 				id = DD_ALG.11
+			}
+			tooltip = {
+				custom_tooltip = DD_ALG_11a_tt
+				add_country_modifier = {
+					name = DD_ALG_11a_modifier
+					duration = -1
+				}
+				hidden_effect = {
+					change_religion = noreligion
+					change_religion = catholic
+				}
 			}
 		}
 	}
@@ -355,6 +431,10 @@ NYDD_ALG_mission_3 = {
 					id = DD_ALG.1
 				}
 			}
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = DD_ALG_1a_tt
+			}
 		}
 	}
 	#天赐良机
@@ -401,6 +481,7 @@ NYDD_ALG_mission_3 = {
 			NYDD_ALG_chance
 		}
 		trigger = {
+
 			custom_trigger_tooltip = {
 				tooltip = NYDD_MOR_flee_to_freedom_ttt
 				has_global_flag = DD_AFR_happen_2nd_rebel_flag
@@ -415,6 +496,7 @@ NYDD_ALG_mission_3 = {
 						NOT = {
 							has_country_flag = DD_ALG_has_fight_TLC_flag
 						}
+						ai = no
 					}
 					is_subject = no
 					war_with = TLC
@@ -448,7 +530,10 @@ NYDD_ALG_mission_3 = {
 				country_event = {
 					id = DD_ALG.4
 				}
-				custom_tooltip = " "
+				DD_event_preview = yes
+				tooltip = {
+					custom_tooltip = NYDD_ALG_forward_tt2
+				}
 				TT_NYDD_complete_by_else_tt_no = yes
 				tooltip = {
 					custom_tooltip = NYDD_ALG_forward_tt
@@ -484,7 +569,10 @@ NYDD_ALG_mission_3 = {
 						id = DD_ALG.4
 					}
 				}
-				custom_tooltip = " "
+				DD_event_preview = yes
+				tooltip = {
+					custom_tooltip = NYDD_ALG_forward_tt2
+				}
 				TT_NYDD_complete_by_else_tt_yes = yes
 				custom_tooltip = NYDD_ALG_forward_tt
 				tooltip = {
@@ -560,7 +648,7 @@ NYDD_ALG_mission_3 = {
 				country_event = {
 					id = DD_ALG.14
 				}
-				custom_tooltip = " "
+				DD_event_preview = yes
 				custom_tooltip = NYDD_ALG_our_end_tt
 			}
 			else_if = {
@@ -570,6 +658,8 @@ NYDD_ALG_mission_3 = {
 				country_event = {
 					id = DD_ALG.22
 				}
+				DD_event_preview = yes
+				custom_tooltip = NYDD_ALG_our_end_tt2
 			}
 			else = {
 				remove_country_modifier = NYDD_ALG_not_a_slave_modifier
@@ -738,6 +828,21 @@ NYDD_ALG_mission_4 = {
 			country_event = {
 				id = DD_ALG.8
 			}
+			DD_event_preview = yes
+			tooltip = {
+				change_religion = sunni
+				capital_scope = {
+					change_religion = sunni
+				}
+				custom_tooltip = " "
+				change_government = republic
+				add_government_reform = NYDD_ALG_free_republic_reform
+				add_republican_tradition = 50
+				custom_tooltip = " "
+				exile_ruler_as = {
+					name = DD_ALG_8a
+				}
+			}
 		}
 	}
 	#阳光下的土地
@@ -835,15 +940,54 @@ NYDD_ALG_mission_4 = {
 			}
 		}
 		effect = {
-			country_event = {
-				id = DD_ALG.15
-			}
-			custom_tooltip = " "
 			maghreb_region = {
 				add_permanent_claim = ROOT
 			}
 			baleares_area = {
 				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
+			country_event = {
+				id = DD_ALG.15
+			}
+			DD_event_preview = yes
+			tooltip = {
+				if = {
+					limit = {
+						war_with = AFR
+					}
+					AFR = {
+						add_stability = -3
+						kill_ruler = yes
+						set_bankruptcy = AFR
+						hidden_effect = {
+							every_ally = {
+								break_alliance = AFR
+							}
+						}
+					}
+					tunisia_area = {
+						limit = {
+							owned_by = AFR
+						}
+						cede_province = ROOT
+						add_core = ROOT
+					}
+				}
+				else = {
+					add_war_exhaustion = -10
+					add_yearly_manpower = 2
+
+					tunisia_area = {
+						add_core = ROOT
+						add_local_autonomy = -100
+						add_nationalism = -20
+					}
+				}
+				change_ruler_stat = {
+					amount = 1
+					type = mil
+				}
 			}
 		}
 	}
@@ -1302,6 +1446,8 @@ NYDD_ALG_mission_3_1 = {
 				country_event = {
 					id = DD_ALG.26
 				}
+				DD_event_preview = yes
+				custom_tooltip = NYDD_ALG_not_so_far_tt
 			}
 			else_if = {
 				limit = {
@@ -1310,13 +1456,16 @@ NYDD_ALG_mission_3_1 = {
 				country_event = {
 					id = DD_ALG.188
 				}
+				DD_event_preview = yes
+				custom_tooltip = NYDD_ALG_not_so_far_tt2
 			}
 			else = {
 				country_event = {
 					id = DD_ALG.18
 				}
+				DD_event_preview = yes
+				custom_tooltip = NYDD_ALG_not_so_far_tt3
 			}
-
 		}
 	}
 }
@@ -1366,6 +1515,8 @@ NYDD_ALG_mission_3_2_ne = {
 					id = DD_ALG.18
 				}
 			}
+			DD_event_preview = yes
+			custom_tooltip = NYDD_ALG_swordmaker_tt
 		}
 	}
 }
@@ -1401,10 +1552,6 @@ NYDD_ALG_mission_3_2_fool = {
 
 		}
 		effect = {
-			country_event = {
-				id = DD_ALG.31
-			}
-			custom_tooltip = " "
 			egypt_region = {
 				add_permanent_claim = ROOT
 			}
@@ -1416,6 +1563,14 @@ NYDD_ALG_mission_3_2_fool = {
 			}
 			iberia_region = {
 				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
+			country_event = {
+				id = DD_ALG.31
+			}
+			DD_event_preview = yes
+			tooltip = {
+				custom_tooltip = NYDD_ALG_heart_betrayer_tt
 			}
 		}
 	}
@@ -1638,9 +1793,17 @@ NYDD_ALG_mission_3_3 = {
 			NOT = {
 				great_power_rank = 4
 			}
-			num_of_estate_agendas_completed = {
-				estate = estate_dhimmi
-				value = 4
+			if = {
+				limit = {
+					has_estate = estate_dhimmi
+				}
+				num_of_estate_privileges = {
+					estate = estate_dhimmi
+					value = 4
+				}
+			}
+			else = {
+				crown_land_share = 60
 			}
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 				value = 200

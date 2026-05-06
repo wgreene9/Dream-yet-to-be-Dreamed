@@ -120,19 +120,16 @@ DD_ERO_Patriarch_Tutor_reform = { # 秩序监护者  欧罗巴之梦
 		}
 
 	}
-	conditional = {
-		allow = {
-			has_dlc = "The Cossacks"
-		}
-		raze_province = yes
-	}
 	custom_attributes = {
 
 	}
 	modifiers = {
-		harsh_treatment_cost = -0.15
-		raze_power_gain = -0.75
 		governing_capacity = 200
+		improve_relation_modifier = 0.2
+		# 负面效果
+		stability_cost_modifier = 0.25
+		min_autonomy = 25
+		min_autonomy_in_territories = 0.25
 	}
 	government_abilities = {
 		ERO_Rome_Pax_mechanic
@@ -153,23 +150,18 @@ DD_ERO_Princeps_Oecumene_reform = { # 欧罗巴之梦的奖励
 			government_reform = DD_ERO_Princeps_Oecumene_reform
 		}
 	}
-	conditional = {
-		allow = {
-			has_dlc = "The Cossacks"
-		}
-		raze_province = yes
-	}
 	custom_attributes = {
 
 	}
 	modifiers = {
-		harsh_treatment_cost = -0.15
-		raze_power_gain = -0.75
-		governing_capacity = 200
+		possible_policy = 1
+		ignore_coring_distance = yes
+		governing_capacity = 500
+		improve_relation_modifier = 0.25
 	}
-	# government_abilities = {
-	# 	# ERO_Rome_Pax_mechanic
-	# }
+	government_abilities = {
+		ERO_Rome_Pax_mechanic
+	}
 }
 #Europe_mastery
 #

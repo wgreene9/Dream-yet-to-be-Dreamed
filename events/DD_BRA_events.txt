@@ -2785,6 +2785,7 @@ country_event = {
 		hidden_effect = {
 			POL = {
 				change_religion = ROOT
+				DD_remove_subject_opinion = yes
 			}
 		}
 	}
@@ -6336,12 +6337,12 @@ country_event = {
 				OR = {
 					culture_group = french
 				}
-				NOT = {
-					culture = anglois
-				}
-				NOT = {
-					culture = wallonian
-				}
+				# NOT = {
+				# 	culture = anglois
+				# }
+				# NOT = {
+				# 	culture = wallonian
+				# }
 			}
 		}
 		DD_GER_start_integrating = { culture = frankish_germanic }
@@ -6388,6 +6389,7 @@ country_event = {
 					culture = Schweden_germanic
 					culture = Eisland_germanic
 					culture = goltland_sca
+					culture = norse
 				}
 			}
 		}

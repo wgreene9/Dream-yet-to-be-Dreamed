@@ -206,6 +206,11 @@ country_event = {
 			}
 		}
 		set_country_flag = DD_KOJ_last_crusder_flag_end
+		country_event = {
+			id = DD_KOJ.11
+			days = 100
+			random = 30
+		}
 	}
 
 }
@@ -577,5 +582,617 @@ country_event = {
 			}
 			add_nationalism = -20
 		}
+	}
+}
+
+#11 女王的婚事
+country_event = {
+	id = DD_KOJ.10
+	title = DD_KOJ_10_t
+	desc = DD_KOJ_10_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		exists = SIC
+	}
+	option = {
+		name = DD_KOJ_10a
+		if = {
+			limit = {
+				SIC = {
+					is_subject_of = SWA
+				}
+			}
+			SWA = {
+				country_event = {
+					id = DD_KOJ.11
+					days = 1
+				}
+			}
+		}
+		else = {
+			SIC = {
+				country_event = {
+					id = DD_KOJ.11
+					days = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_KOJ_10b
+		set_country_flag = DD_KOJ_choose_knight_flag
+		define_consort = {
+			age = 40
+			adm = 3
+			dip = 2
+			mil = 6
+		}
+	}
+}
+#12
+country_event = {
+	id = DD_KOJ.12
+	title = DD_KOJ_12_t
+	desc = DD_KOJ_12_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		exists = SIC
+		exists = KOJ
+		KOJ = {
+			is_subject = no
+		}
+	}
+	option = {
+		name = DD_KOJ_12a
+	}
+	option = {
+		name = DD_KOJ_12b
+	}
+}
+#13
+country_event = {
+	id = DD_KOJ.13
+	title = DD_KOJ_13_t
+	desc = DD_KOJ_13_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_KOJ_13a
+	}
+	option = {
+		name = DD_KOJ_13b
+	}
+}
+
+#14
+country_event = {
+	id = DD_KOJ.14
+	title = DD_KOJ_14_t
+	desc = DD_KOJ_14_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_KOJ_14a
+	}
+	option = {
+		name = DD_KOJ_14b
+	}
+}
+
+#15
+country_event = {
+	id = DD_KOJ.15
+	title = DD_KOJ_15_t
+	desc = DD_KOJ_15_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_KOJ_15a
+	}
+	option = {
+		name = DD_KOJ_15b
+	}
+}
+
+#16
+country_event = {
+	id = DD_KOJ.16
+	title = DD_KOJ_16_t
+	desc = DD_KOJ_16_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_KOJ_16a
+	}
+	option = {
+		name = DD_KOJ_16b
+	}
+}
+
+#17
+country_event = {
+	id = DD_KOJ.17
+	title = DD_KOJ_17_t
+	desc = DD_KOJ_17_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_KOJ_17a
+	}
+	option = {
+		name = DD_KOJ_17b
+	}
+}
+
+#18
+country_event = {
+	id = DD_KOJ.18
+	title = DD_KOJ_18_t
+	desc = DD_KOJ_18_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_KOJ_18a
+	}
+	option = {
+		name = DD_KOJ_18b
+	}
+}
+
+#19
+country_event = {
+	id = DD_KOJ.19
+	title = DD_KOJ_19_t
+	desc = DD_KOJ_19_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_KOJ_19a
+	}
+	option = {
+		name = DD_KOJ_19b
+	}
+}
+
+#20
+country_event = {
+	id = DD_KOJ.20
+	title = DD_KOJ_20_t
+	desc = DD_KOJ_20_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_KOJ_20a
+	}
+	option = {
+		name = DD_KOJ_20b
+	}
+}
+
+#21
+country_event = {
+	id = DD_KOJ.21
+	title = DD_KOJ_21_t
+	desc = DD_KOJ_21_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_KOJ_21a
+	}
+	option = {
+		name = DD_KOJ_21b
+	}
+}
+
+#22
+country_event = {
+	id = DD_KOJ.22
+	title = DD_KOJ_22_t
+	desc = DD_KOJ_22_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_KOJ_22a
+	}
+	option = {
+		name = DD_KOJ_22b
+	}
+}
+
+#23
+country_event = {
+	id = DD_KOJ.23
+	title = DD_KOJ_23_t
+	desc = DD_KOJ_23_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_KOJ_23a
+	}
+	option = {
+		name = DD_KOJ_23b
+	}
+}
+
+#24
+country_event = {
+	id = DD_KOJ.24
+	title = DD_KOJ_24_t
+	desc = DD_KOJ_24_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_KOJ_24a
+	}
+	option = {
+		name = DD_KOJ_24b
+	}
+}
+
+#25
+country_event = {
+	id = DD_KOJ.25
+	title = DD_KOJ_25_t
+	desc = DD_KOJ_25_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_KOJ_25a
+	}
+	option = {
+		name = DD_KOJ_25b
+	}
+}
+
+#26
+country_event = {
+	id = DD_KOJ.26
+	title = DD_KOJ_26_t
+	desc = DD_KOJ_26_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_KOJ_26a
+	}
+	option = {
+		name = DD_KOJ_26b
+	}
+}
+
+#27
+country_event = {
+	id = DD_KOJ.27
+	title = DD_KOJ_27_t
+	desc = DD_KOJ_27_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_KOJ_27a
+	}
+	option = {
+		name = DD_KOJ_27b
+	}
+}
+
+#28
+country_event = {
+	id = DD_KOJ.28
+	title = DD_KOJ_28_t
+	desc = DD_KOJ_28_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_KOJ_28a
+	}
+	option = {
+		name = DD_KOJ_28b
+	}
+}
+
+#29
+country_event = {
+	id = DD_KOJ.29
+	title = DD_KOJ_29_t
+	desc = DD_KOJ_29_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_KOJ_29a
+	}
+	option = {
+		name = DD_KOJ_29b
+	}
+}
+
+#30
+country_event = {
+	id = DD_KOJ.30
+	title = DD_KOJ_30_t
+	desc = DD_KOJ_30_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_KOJ_30a
+	}
+	option = {
+		name = DD_KOJ_30b
+	}
+}
+
+#31
+country_event = {
+	id = DD_KOJ.31
+	title = DD_KOJ_31_t
+	desc = DD_KOJ_31_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_KOJ_31a
+	}
+	option = {
+		name = DD_KOJ_31b
+	}
+}
+
+#32
+country_event = {
+	id = DD_KOJ.32
+	title = DD_KOJ_32_t
+	desc = DD_KOJ_32_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_KOJ_32a
+	}
+	option = {
+		name = DD_KOJ_32b
+	}
+}
+
+#33
+country_event = {
+	id = DD_KOJ.33
+	title = DD_KOJ_33_t
+	desc = DD_KOJ_33_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_KOJ_33a
+	}
+	option = {
+		name = DD_KOJ_33b
+	}
+}
+
+#34
+country_event = {
+	id = DD_KOJ.34
+	title = DD_KOJ_34_t
+	desc = DD_KOJ_34_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_KOJ_34a
+	}
+	option = {
+		name = DD_KOJ_34b
+	}
+}
+
+#35
+country_event = {
+	id = DD_KOJ.35
+	title = DD_KOJ_35_t
+	desc = DD_KOJ_35_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_KOJ_35a
+	}
+	option = {
+		name = DD_KOJ_35b
+	}
+}
+
+#36
+country_event = {
+	id = DD_KOJ.36
+	title = DD_KOJ_36_t
+	desc = DD_KOJ_36_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_KOJ_36a
+	}
+	option = {
+		name = DD_KOJ_36b
+	}
+}
+
+#37
+country_event = {
+	id = DD_KOJ.37
+	title = DD_KOJ_37_t
+	desc = DD_KOJ_37_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_KOJ_37a
+	}
+	option = {
+		name = DD_KOJ_37b
+	}
+}
+
+#38
+country_event = {
+	id = DD_KOJ.38
+	title = DD_KOJ_38_t
+	desc = DD_KOJ_38_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_KOJ_38a
+	}
+	option = {
+		name = DD_KOJ_38b
+	}
+}
+
+#39
+country_event = {
+	id = DD_KOJ.39
+	title = DD_KOJ_39_t
+	desc = DD_KOJ_39_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_KOJ_39a
+	}
+	option = {
+		name = DD_KOJ_39b
+	}
+}
+
+#40
+country_event = {
+	id = DD_KOJ.40
+	title = DD_KOJ_40_t
+	desc = DD_KOJ_40_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_KOJ_40a
+	}
+	option = {
+		name = DD_KOJ_40b
+	}
+}
+
+#41
+country_event = {
+	id = DD_KOJ.41
+	title = DD_KOJ_41_t
+	desc = DD_KOJ_41_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_KOJ_41a
+	}
+	option = {
+		name = DD_KOJ_41b
+	}
+}
+
+#42
+country_event = {
+	id = DD_KOJ.42
+	title = DD_KOJ_42_t
+	desc = DD_KOJ_42_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_KOJ_42a
+	}
+	option = {
+		name = DD_KOJ_42b
+	}
+}
+
+#43
+country_event = {
+	id = DD_KOJ.43
+	title = DD_KOJ_43_t
+	desc = DD_KOJ_43_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_KOJ_43a
+	}
+	option = {
+		name = DD_KOJ_43b
+	}
+}
+
+#44
+country_event = {
+	id = DD_KOJ.44
+	title = DD_KOJ_44_t
+	desc = DD_KOJ_44_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_KOJ_44a
+	}
+	option = {
+		name = DD_KOJ_44b
 	}
 }
