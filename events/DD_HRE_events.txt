@@ -331,6 +331,9 @@ country_event = {
 		PAP = {
 			is_subject = no
 		}
+		NOT = {
+			has_country_flag = DD_BOH_local_path_flag
+		}
 	}
 	fire_only_once = yes
 	major = yes
@@ -690,6 +693,7 @@ country_event = {
 
 	}
 }
+#15 尼德兰离开了帝国
 country_event = {
 	id = DD_HRE.15
 	title = DD_HRE_15_t
@@ -700,10 +704,109 @@ country_event = {
 
 	option = {
 		name = DD_HRE_15a
+		NED = {
+			country_event = {
+				id = DD_HRE.17
+				days = 1
+			}
+		}
+		custom_tooltip = DD_HRE_15a_tt
+		hidden_effect = {
+			every_country = {
+				limit = {
+					is_part_of_hre = yes
+				}
+				low_countries_region = {
+					add_claim = PREV
+				}
+				if = {
+					limit = {
+						government = monarchy
+					}
+					add_casus_belli = {
+						type = cb_claim_personal_union
+						target = NED
+						months = 240
+					}
+				}
+				add_casus_belli = {
+					type = cb_imperial_ban_DD
+					target = NED
+					months = 240
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_HRE_15b
+		NED = {
+			country_event = {
+				id = DD_HRE.16
+				days = 1
+			}
+		}
+		custom_tooltip = DD_HRE_15b_tt
+	}
+	option = {
+		name = DD_HRE_15c
+		add_imperial_influence = 10
+	}
+	option = {
+		name = DD_HRE_15d
 
-
+		add_casus_belli = {
+			type = cb_claim_personal_union
+			target = NED
+			months = 360
+		}
 	}
 }
+#16 帝国要求尼德兰回归
+country_event = {
+	id = DD_HRE.16
+	title = DD_HRE_16_t
+	desc = DD_HRE_16_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_HRE_16a
+		add_prestige = -50
+		set_in_empire = yes
+		set_government_rank = 1
+		every_subject_country = {
+			limit = {
+				religion_group = christian
+				capital_scope = {
+					continent = europe
+				}
+			}
+			set_in_empire = yes
+		}
+	}
+	option = {
+		name = DD_HRE_16b
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+		custom_tooltip = " "
+		custom_tooltip = DD_HRE_16b_tt
+		hidden_effect = {
+			every_country = {
+				limit = {
+					is_part_of_hre = yes
+				}
+				add_casus_belli = {
+					type = cb_imperial_ban_DD
+					target = ROOT
+					months = 240
+				}
+			}
+		}
+	}
+}
+#17 帝国要求尼德兰自爆
 country_event = {
 	id = DD_HRE.17
 	title = DD_HRE_17_t
@@ -714,6 +817,23 @@ country_event = {
 
 	option = {
 		name = DD_HRE_17a
+		add_country_modifier = {
+			name = DD_HRE_17a_modifier
+			duration = 3650
+		}
+		custom_tooltip = DD_HRE_17a_tt
+	}
+}
+country_event = {
+	id = DD_HRE.18
+	title = DD_HRE_18_t
+	desc = DD_HRE_18_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_HRE_18a
 
 
 	}
@@ -796,6 +916,7 @@ country_event = {
 					OR = {
 						is_subject = no
 						AND = {
+							is_lesser_in_union = no
 							is_subject = yes
 							overlord = {
 								is_part_of_hre = no

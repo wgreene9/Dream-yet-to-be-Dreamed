@@ -94,6 +94,32 @@ NYDD_FRA_mission_1_1 = {
 					}
 				}
 			}
+			else_if = {
+				limit = { 
+					has_country_flag = DD_FRA_mil_path_flag
+				}
+				OR = {
+					AND = {
+						custom_trigger_tooltip = {
+							tooltip = NYDD_FRA_britany_ttt
+							has_country_flag = DD_FRA_help_BRI_flag_FRA
+						}
+						BRI = {
+							alliance_with = ROOT
+							ai = yes
+						}
+					}
+					AND = {
+						NOT = {
+							exists = BRI
+						}
+						brittany_area = {
+							type = all
+							owned_by = ROOT
+						}
+					}
+				}
+			}
 			else = {
 				NOT = {
 					exists = BRI
@@ -105,48 +131,64 @@ NYDD_FRA_mission_1_1 = {
 			}
 		}
 		effect = {
-			country_event = {
-				id = DD_FRA.34
+			if = {
+				limit = { 
+					has_country_flag = DD_FRA_help_BRI_flag_FRA
+					BRI = {
+						alliance_with = ROOT
+						ai = yes
+					}
+				}
+				country_event = {
+					id = DD_FRA.111
+				}
+				DD_event_preview = yes
+				custom_tooltip = NYDD_FRA_britany_tt
 			}
-			DD_event_preview = yes
-			DD_event_preview_option1 = yes
-			tooltip = {
-				brittany_area = {
-					limit = {
-						culture = briton
-					}
-					change_culture = breton
-					add_devastation = 25
+			else = {
+				country_event = {
+					id = DD_FRA.34
 				}
-				custom_tooltip = " "
-				if = {
-					limit = {
-						has_mission = NYDD_FRA_chaos_rule
+				DD_event_preview = yes
+				DD_event_preview_option1 = yes
+				tooltip = {
+					brittany_area = {
+						limit = {
+							culture = briton
+						}
+						change_culture = breton
+						add_devastation = 25
 					}
-					custom_tooltip = DD_FRA_34a_tt
-					DD_FRA_sprit_war = yes
-				}
-			}
-			DD_event_preview_option2 = yes
-			tooltip = {
-				brittany_area = {
-					limit = {
-						culture = briton
-					}
-					add_nationalism = -10
-					add_province_modifier = {
-						name = DD_FRA_34b_modifier
-						duration = 18250
+					custom_tooltip = " "
+					if = {
+						limit = {
+							has_mission = NYDD_FRA_chaos_rule
+						}
+						custom_tooltip = DD_FRA_34a_tt
+						DD_FRA_sprit_war = yes
 					}
 				}
-				custom_tooltip = DD_FRA_34b_tt
-				custom_tooltip = " "
-				if = {
-					limit = {
-						has_mission = NYDD_FRA_chaos_rule
+				DD_event_preview_option2 = yes
+				tooltip = {
+					brittany_area = {
+						limit = {
+							culture = briton
+						}
+						add_nationalism = -10
+						add_province_modifier = {
+							name = DD_FRA_34b_modifier
+							duration = 18250
+						}
 					}
-					custom_tooltip = DD_FRA_34a_tt
-					DD_FRA_sprit_peace = yes
+					custom_tooltip = DD_FRA_34b_tt
+					custom_tooltip = " "
+					if = {
+						limit = {
+							has_mission = NYDD_FRA_chaos_rule
+						}
+						custom_tooltip = DD_FRA_34a_tt
+						DD_FRA_sprit_peace = yes
+					}
 				}
 			}
 		}
@@ -348,24 +390,72 @@ NYDD_FRA_mission_1_1 = {
 			NYDD_FRA_wallon_fort
 		}
 		trigger = {
-			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-				value = 20
-				region = low_countries_region
+			if = {
+				limit = { 
+					has_country_flag = DD_NED_FRA_ally_flag
+				}
+				any_ally = {
+					has_country_flag = DD_NED_FRA_ally_flag
+					num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+						value = 20
+						region = low_countries_region
+					}
+				}
 			}
-			NOT = {
-				exists = NED
+			else = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					value = 20
+					region = low_countries_region
+				}
+				NOT = {
+					exists = NED
+				}
 			}
 		}
 		provinces_to_highlight = {
 			region = low_countries_region
-			NOT = {
-				country_or_non_sovereign_subject_holds = ROOT
+			if = {
+				limit = { 
+					ROOT = {
+						has_country_flag = DD_NED_FRA_ally_flag
+					}
+				}
+				owner = {
+					NOT = {
+						tag = ROOT
+					}
+					NOT = {
+						has_country_flag = DD_NED_FRA_ally_flag
+					}
+				}
+			}
+			else = {
+				NOT = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
 			}
 		}
 		effect = {
-			#低地的秩序
-			country_event = {
-				id = DD_FRA.45
+			if = {
+				limit = { 
+					has_country_flag = DD_NED_FRA_ally_flag
+				}
+				add_country_modifier = {
+					name = NYDD_FRA_payback_modifier
+					duration = 9125
+				}
+				add_years_of_income = 2
+				add_mercantilism_or_monarch_power = {
+					amount = 5
+				}
+			}
+			else = {
+				#低地的秩序
+				country_event = {
+					id = DD_FRA.45
+				}
+				DD_event_preview = yes
+				custom_tooltip = NYDD_FRA_payback_tt
 			}
 		}
 	}
@@ -1101,15 +1191,37 @@ NYDD_FRA_mission_1_2 = {
 			NYDD_FRA_calai
 		}
 		trigger = {
-			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-				value = 10
-				region = low_countries_region
-				OR = {
-					num_of_times_improved = 10
-					development = 30
-					province_has_center_of_trade_of_level = 3
+			if = {
+				limit = { 
+					has_country_flag = DD_NED_FRA_ally_flag
+				}
+				calc_true_if = {
+					amount = 10
+					low_countries_region = {
+						type = all
+						owner = {
+							alliance_with = ROOT
+						}
+						OR = {
+							num_of_times_improved = 10
+							development = 30
+							province_has_center_of_trade_of_level = 3
+						}
+					}
 				}
 			}
+			else = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					value = 10
+					region = low_countries_region
+					OR = {
+						num_of_times_improved = 10
+						development = 30
+						province_has_center_of_trade_of_level = 3
+					}
+				}
+			}
+			
 		}
 		provinces_to_highlight = {
 			region = low_countries_region
@@ -1123,79 +1235,71 @@ NYDD_FRA_mission_1_2 = {
 			}
 		}
 		effect = {
-			custom_tooltip = NYDD_FRA_netherland_develop_tt
-			hidden_effect = {
-				low_countries_region = {
-					limit = {
-						country_or_non_sovereign_subject_holds = ROOT
-						OR = {
-							culture = dutch
-							culture = flemish
-							culture = netherland_germanic
-							culture = frisian
-						}
-					}
-					change_culture = dutch_french
-				}
-			}
-			add_mercantilism_or_monarch_power = {
-				amount = 5
-			}
-			custom_tooltip = " "
-			TT_NYDD_owns_province_get_tt = yes
-			tooltip = {
-				add_base_production = 1
-				add_province_modifier = {
-					name = fra_french_cloth_centers_modifier
-					duration = -1
-				}
-			}
-			hidden_effect = {
-				low_countries_region = {
-					limit = {
-						country_or_non_sovereign_subject_holds = ROOT
-						OR = {
-							num_of_times_improved = 10
-							development = 30
-							province_has_center_of_trade_of_level = 3
-						}
-					}
-					add_base_production = 1
-					add_province_modifier = {
-						name = NYDD_FRA_netherland_develop_modifier
-						duration = -1
-					}
-				}
-			}
 			if = {
-				limit = {
-					OR = {
-						overlord_of = NED
-						overlord_of = FR5
-					}
+				limit = { 
+					has_country_flag = DD_NED_FRA_ally_flag
 				}
-				custom_tooltip = NYDD_FRA_netherland_develop_ttyes
-				if = {
-					limit = {
-						overlord_of = FR5
-					}
-					FR5 = {
-						DD_change_primary_culture = {
-							culture = dutch_french
-						}
-					}
+				add_country_modifier = {
+					name = NYDD_FRA_netherland_develop_modifier3
+					duration = 18250
 				}
-				else = {
-					NED = {
-						DD_change_primary_culture = {
-							culture = dutch_french
-						}
-					}
+				add_mercantilism_or_monarch_power = {
+					amount = 5
 				}
 			}
 			else = {
-				custom_tooltip = NYDD_FRA_netherland_develop_ttno
+				custom_tooltip = NYDD_FRA_netherland_develop_tt
+				hidden_effect = {
+					low_countries_region = {
+						limit = {
+							country_or_non_sovereign_subject_holds = ROOT
+							OR = {
+								culture = dutch
+								culture = flemish
+								culture = netherland_germanic
+								culture = frisian
+							}
+						}
+						change_culture = dutch_french
+					}
+				}
+				add_mercantilism_or_monarch_power = {
+					amount = 5
+				}
+				custom_tooltip = " "
+				TT_NYDD_owns_province_get_tt = yes
 				tooltip = {
+					add_base_production = 1
+					add_province_modifier = {
+						name = fra_french_cloth_centers_modifier
+						duration = -1
+					}
+				}
+				hidden_effect = {
+					low_countries_region = {
+						limit = {
+							country_or_non_sovereign_subject_holds = ROOT
+							OR = {
+								num_of_times_improved = 10
+								development = 30
+								province_has_center_of_trade_of_level = 3
+							}
+						}
+						add_base_production = 1
+						add_province_modifier = {
+							name = NYDD_FRA_netherland_develop_modifier
+							duration = -1
+						}
+					}
+				}
+				if = {
+					limit = {
+						OR = {
+							overlord_of = NED
+							overlord_of = FR5
+						}
+					}
+					custom_tooltip = NYDD_FRA_netherland_develop_ttyes
 					if = {
 						limit = {
 							overlord_of = FR5
@@ -1210,6 +1314,28 @@ NYDD_FRA_mission_1_2 = {
 						NED = {
 							DD_change_primary_culture = {
 								culture = dutch_french
+							}
+						}
+					}
+				}
+				else = {
+					custom_tooltip = NYDD_FRA_netherland_develop_ttno
+					tooltip = {
+						if = {
+							limit = {
+								overlord_of = FR5
+							}
+							FR5 = {
+								DD_change_primary_culture = {
+									culture = dutch_french
+								}
+							}
+						}
+						else = {
+							NED = {
+								DD_change_primary_culture = {
+									culture = dutch_french
+								}
 							}
 						}
 					}

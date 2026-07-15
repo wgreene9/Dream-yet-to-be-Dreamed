@@ -66,6 +66,7 @@ country_event = {
 		capital_scope = {
 			pretender_rebels = 2
 		}
+		
 		custom_tooltip = " "
 		create_subject = {
 			subject_type = personal_union
@@ -1034,7 +1035,39 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = DD_BOH_18a
+		if = {
+			limit = {
+				is_emperor = yes
+			}
+			add_imperial_influence = -50
+			hidden_effect = {
+				set_hre_religion_treaty = yes
+				set_hre_heretic_religion = catholic
+				enable_religion = protestant
+				enable_religion = catholic
+				set_hre_religion = protestant
+			}
+			enable_hre_leagues = yes
+
+			clr_global_flag = DD_HRE_PAP_is_elcetor_flag
+			set_global_flag = evangelical_union_happened
+			hidden_effect = {
+				if = {
+					limit = {
+						PAP = {
+							is_subject = no
+						}
+					}
+					PAP = {
+						join_league = catholic
+						change_religion = catholic
+						elector = no
+					}
+				}
+			}
+		}
 		add_reform_desire = 0.1
+		enable_religion = protestant
 		change_religion = protestant
 		# capital_scope = {
 		# 	change_religion = protestant
@@ -1044,18 +1077,40 @@ country_event = {
 		custom_tooltip = NYDD_BOH_back_to_live_tt
 		set_country_flag = DD_BOH_rangna_aspect_flag
 		set_country_flag = DD_unlock_hussite_aspect_flag
-		every_owned_province = {
-			limit = {
-				OR = {
-					religion = hussite
-					culture = ROOT
-					culture = czech
-					culture = moravia_WS
-					culture = bohemia_germanic
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					OR = {
+						religion = hussite
+						culture = ROOT
+						culture = czech
+						culture = moravia_WS
+						culture = bohemia_germanic
+						culture = sorbian
+						culture = Sorben_germanic
+					}
 				}
+				change_religion = protestant
 			}
-			change_religion = protestant
+			every_subject_country = {
+				limit = {
+					religion = catholic
+				}
+				change_religion = protestant
+			}
 		}
+	}
+	option = {
+		name = DD_BOH_18b
+		ai_chance = {
+			factor = 1
+		}
+		trigger = {
+			is_emperor = yes
+		}
+		add_papal_influence = 25
+		add_imperial_influence = 50
+		custom_tooltip = DD_BOH_18b_tt
 	}
 }
 #19 他所见之日
@@ -1372,7 +1427,7 @@ country_event = {
 	id = DD_BOH.26
 	title = DD_BOH_26_t
 	desc = DD_BOH_26_d
-	picture = VILLAGE_BURNING_eventPicture
+	picture = maid_of_orleans3_eventPicture
 
 	is_triggered_only = yes
 	trigger = {
@@ -1443,7 +1498,7 @@ country_event = {
 	id = DD_BOH.28
 	title = DD_BOH_28_t
 	desc = DD_BOH_28_d
-	picture = BIG_BOOK_eventPicture
+	picture = maid_of_orleans2_eventPicture
 
 	is_triggered_only = yes
 	option = {
@@ -1470,7 +1525,7 @@ country_event = {
 	id = DD_BOH.29
 	title = DD_BOH_29_t
 	desc = DD_BOH_29_d
-	picture = wihgfx_FEMALES_eventPicture
+	picture = maid_of_orleans_eventPicture
 
 	is_triggered_only = yes
 	option = {

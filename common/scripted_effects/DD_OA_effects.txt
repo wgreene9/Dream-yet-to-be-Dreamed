@@ -203,6 +203,52 @@ DD_on_province_owner_change_effect = {
 	DD_LOM_freedom_payback_effect = yes
 	DD_LOM_owner_change_pai_set = yes
 	if = {
+		limit = { 
+			region = italy_region
+			owner = {
+				has_government_attribute = italy_prov_25_governing_cost
+			}
+		}
+		add_province_modifier = {
+			name = NYDD_LOM_reformed_freestate_reform_modifier
+			duration = -1
+		}
+	}
+	if = {
+		limit = { 
+			region = british_isles_region
+			owner = {
+				has_country_flag = DD_NED_49c
+			}
+		}
+		add_province_modifier = {
+			name = DD_NED_49c_modifier
+			duration = -1
+		}
+	}
+	if = {
+		limit = { 
+			owner = {
+				has_country_flag = HOL
+			}
+			has_province_flag = DD_NED_price_of_free_flag
+		}
+		add_local_autonomy = 50
+	}
+	if = {
+		limit = { 
+			owner = {
+				has_country_flag = NYDD_NED_great_city
+			}
+			region = low_countries_region
+			development = 30
+		}
+		add_province_modifier = {
+			name = NYDD_NED_great_city_modifier
+			duration = -1
+		}
+	}
+	if = {
 		limit = {
 			owner = {
 				OR = {
@@ -2607,6 +2653,7 @@ DD_on_colony_established_effect = {
 		}
 		if = {
 			limit = {
+				colonial_region = colonial_louisiana
 				owner = {
 					has_country_flag = DD_lousina_200_flag
 				}
@@ -3427,19 +3474,20 @@ DD_on_yearly_pulse_effect = {
 							}
 						}
 					}
-				}
-				random_country = {
-					limit = {
-						ai = no
-						capital_scope = {
-							region = low_countries_region
+					random_country = {
+						limit = {
+							ai = no
+							capital_scope = {
+								region = low_countries_region
+							}
+						}
+						country_event = {
+							id = DD_NED.29
+							days = 1
 						}
 					}
-					country_event = {
-						id = DD_NED.29
-						days = 1
-					}
 				}
+				
 			}
 		}
 
@@ -6344,6 +6392,7 @@ DD_on_mandate_of_heaven_gained_effect = {
 
 #连任
 DD_election_reelect_effect = {
+
 	if = {
 		limit = {
 			has_government_mechanic = DD_LAN_fake_republic_mechanic
@@ -6364,9 +6413,129 @@ DD_election_reelect_effect = {
 			value = 10
 		}
 	}
+	#原版
+	if = {
+		limit = {
+			is_tribal = no
+			government = republic
+			NOT = { republican_tradition = 20 }
+			NOT = { is_revolutionary_republic_trigger = yes }
+			has_dlc = "Res Publica"
+			NOT = { has_government_attribute = cannot_become_dictatorship }
+		}
+		add_government_reform = presidential_despot_reform
+	}
+	else_if = {
+		limit = {
+			government = republic
+			NOT = { republican_tradition = 20 }
+			is_revolutionary_republic_trigger = yes
+		}
+		change_government = monarchy
+		add_government_reform = revolutionary_empire_reform
+	}
+	if = {
+		limit = {
+			is_tribal = no
+			government = republic
+			NOT = { republican_tradition = 20 }
+			NOT = { has_dlc = "Res Publica" }
+			NOT = { has_government_attribute = cannot_become_dictatorship }
+		}
+		change_government = monarchy
+		#set_legacy_government = despotic_monarchy
+	}
+	if = {
+		limit = {
+			has_country_flag = strengthened_signoria_flag
+		}
+		custom_tooltip = strengthened_signoria_election_tt
+		clr_country_flag = strengthened_signoria_flag
+	}
+	else = {
+		if = {
+			limit = {
+				has_country_flag = increased_election_cost
+			}
+			add_scaled_republican_tradition = -15
+			clr_country_flag = increased_election_cost
+		}
+		else = {
+			add_scaled_republican_tradition = -10
+		}
+	}
+	random_list = {
+		10 = {
+			add_adm_power = 50
+		}
+		10 = {
+			add_dip_power = 50
+		}
+		10 = {
+			add_mil_power = 50
+		}
+	}
+	if = {
+		limit = {
+			has_government_attribute = reelection_depowers_estates
+		}
+		add_estate_influence_modifier = {
+			estate = all
+			influence = -10
+			duration = 1460
+			desc = REELCTION_DEPOWER_ESTATES
+		}
+	}
+	if = {
+		limit = { has_government_attribute = elections_influence_estates }
+		add_estate_loyalty = {
+			estate = all
+			loyalty = 5
+		}
+	}
+	if = {
+		limit = { has_government_attribute = reelection_increases_absolutism }
+		tooltip = {
+			add_absolutism = 10
+		}
+		custom_tooltip = ADD_ABSOLUTISM_BASED_ON_ELECTION_TERM
+		hidden_effect = {
+			for_variable_amount = {
+				variable = election_term
+				effect = "
+					add_absolutism = 10
+				"
+			}
+		}
+		hidden_effect = {
+			change_variable = {
+				which = election_term
+				value = 1
+			}
+		}
+	}
+	if = {
+		limit = { has_government_attribute = elections_increase_factions_influence }
+		add_influence_to_random_faction = {
+			influence = 20
+		}
+	}
+	add_karma = -5
+	if = {
+		limit = {
+			has_government_attribute = has_limited_terms
+		}
+		hidden_effect = {
+			change_variable = {
+				which = election_term
+				value = 1
+			}
+		}
+	}
 }
 #选举，候选人
 DD_election_every_new_ruler_effect = {
+	add_karma = 10
 	if = {
 		limit = {
 		  has_government_mechanic = NYAB_HMU_absulute_mechanic
@@ -6375,6 +6544,17 @@ DD_election_every_new_ruler_effect = {
 		  mechanic_type = NYAB_HMU_absulute_mechanic
 		  power_type = NYAB_HMU_absulute_mechanic_power
 		  value = -5
+		}
+	}
+	if = {
+		limit = {
+			has_government_attribute = has_limited_terms
+		}
+		hidden_effect = {
+			set_variable = {
+				which = election_term
+				value = 1
+			}
 		}
 	}
 }
@@ -6413,6 +6593,25 @@ DD_election_adm_ruler_effect = {
 			}
 		}
 	}
+	#原版的
+	if = {
+		limit = { has_government_attribute = elections_increase_factions_influence }
+		add_influence_to_adm_faction = {
+			influence = 20
+		}
+	}
+	if = {
+		limit = { has_government_attribute = elections_influence_estates }
+		add_estate_loyalty_by_class_adm = {
+			loyalty = 10
+		}
+	}
+	if = {
+		limit = { has_government_attribute = has_candidate_bonus }
+		assign_ruler_focus = {
+			type = adm
+		}
+	}
 }
 DD_election_dip_ruler_effect = {
 	DD_election_every_new_ruler_effect = yes
@@ -6448,6 +6647,26 @@ DD_election_dip_ruler_effect = {
 			}
 		}
 	}
+	#原版的
+	if = {
+		limit = { has_government_attribute = elections_increase_factions_influence }
+		add_influence_to_dip_faction = {
+			influence = 20
+		}
+	}
+	if = {
+		limit = { has_government_attribute = elections_influence_estates }
+		add_estate_loyalty_by_class_dip = {
+			loyalty = 10
+		}
+	}
+	if = {
+		limit = { has_government_attribute = has_candidate_bonus }
+		assign_ruler_focus = {
+			type = dip
+		}
+	}
+
 }
 DD_election_mil_ruler_effect = {
 	DD_election_every_new_ruler_effect = yes
@@ -6483,6 +6702,26 @@ DD_election_mil_ruler_effect = {
 			}
 		}
 	}
+	#原版的
+	if = {
+		limit = { has_government_attribute = elections_increase_factions_influence }
+		add_influence_to_mil_faction = {
+			influence = 20
+		}
+	}
+	if = {
+		limit = { has_government_attribute = elections_influence_estates }
+		add_estate_loyalty_by_class_mil = {
+			loyalty = 10
+		}
+	}
+	if = {
+		limit = { has_government_attribute = has_candidate_bonus }
+		assign_ruler_focus = {
+			type = mil
+		}
+	}
+
 }
 DD_election_rng_ruler_effect = {
 	DD_election_every_new_ruler_effect = yes

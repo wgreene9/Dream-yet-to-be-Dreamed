@@ -127,6 +127,25 @@ NYDD_BRA_navy_reform = {
 		factor = 0.5 #generic
 	}
 }
+#联盟国属国
+NYDD_GER_subject_reform = {
+	icon = "prussian_monarchy"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		is_subject_of_type = DD_german_ally_subject
+	}
+	modifiers = {
+		fort_maintenance_modifier = -0.2
+		defensiveness = 0.1
+		land_forcelimit_modifier = 0.1
+		governing_capacity = 100
+	}
+	maintain_dynasty = yes
+	ai = {
+		factor = 0.5 #generic
+	}
+}
 #2
 #凯撒联盟
 NYDD_BRA_kaiser_union_reform = {

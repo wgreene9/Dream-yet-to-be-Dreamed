@@ -1,5 +1,82 @@
 country_decisions = {
 
+	DD_FRA_give_up_england_claim = {
+		major = yes
+		potential = {
+			ai = no
+			has_mission = NYDD_FRA_pacify_angloi
+			NOT = {
+				mission_completed = NYDD_FRA_pacify_angloi
+			}
+			NOT = {
+				has_country_flag = DD_FRA_give_up_england_claim
+			}
+		}
+		allow = {
+			has_mission = NYDD_FRA_pacify_angloi
+			NOT = {
+				mission_completed = NYDD_FRA_pacify_angloi
+			}
+			british_isles_region = {
+				type = any
+				owner = {
+					NOT = {
+						tag = ROOT
+					}
+					ai = no
+				}
+			}
+		}
+		provinces_to_highlight = {
+			region = british_isles_region
+		}
+		effect = {
+			set_country_flag = DD_FRA_give_up_england_claim
+			complete_mission = NYDD_FRA_pacify_angloi
+			complete_mission = NYDD_FRA_crash_union
+			complete_mission = NYDD_FRA_england
+			complete_mission = NYDD_FRA_rule_enland
+			complete_mission = NYDD_FRA_ireland
+			complete_mission = NYDD_FRA_develop_england
+			custom_tooltip = " "
+			british_isles_region = {
+				remove_claim = ROOT
+			}
+		}
+	}
+	#加入第二次南北战争
+	DD_FRA_join_german_war = {
+		major = yes
+		potential = {
+			has_country_flag = DD_FRA_BRA_union_flag
+			has_global_flag = DD_german_war_start_flag
+			NOT = {
+				war_with = emperor
+			}
+			NOT = {
+				has_global_flag = DD_german_war_end_flag
+			}
+		}
+		allow = {
+			hidden_trigger = {
+				has_country_flag = DD_FRA_BRA_union_flag
+			}
+			event_target:north_fed_leader = {
+				is_in_war = {
+					casus_belli = cb_DD_brother_war
+				}
+			}
+			NOT = {
+				truce_with = emperor
+			}
+		}
+		provinces_to_highlight = {
+		}
+		effect = {
+			join_all_offensive_wars_of = event_target:north_fed_leader
+		}
+	}
+	#天然边界
 	DD_FRA_seize_alsace = {
 		major = yes
 		potential = {
@@ -324,6 +401,9 @@ country_decisions = {
 		allow = {
 			hidden_trigger = {
 				has_country_flag = DD_FRA_BRA_union_flag_continue
+			}
+			event_target:north_fed_leader = {
+				ai = yes
 			}
 			treasury = 1000
 			has_spy_network_in = {

@@ -20,7 +20,10 @@ po_fra_crash_public_union = {
 	is_make_subject = yes
 	requires_is_allowed = yes
 	is_allowed = {
-		tag = FRA
+		is_in_war = {
+			attacker_leader = ROOT
+			casus_belli = cb_FRA_public_war_DD
+		}
 		FROM = {
 			has_country_flag = DD_FRA_part_of_public_union_flag
 		}
@@ -32,7 +35,7 @@ po_fra_crash_public_union = {
 				has_country_flag = DD_FRA_part_of_public_union_flag
 			}
 			add_liberty_desire = -50
-			ROOT = {
+			FRA = {
 				create_subject = {
 					subject_type = appanage
 					subject = prev

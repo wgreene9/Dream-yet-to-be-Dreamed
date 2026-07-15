@@ -329,6 +329,9 @@ cb_LON_stop_the_sun = {
 cb_claim_personal_union = {
 	valid_for_subject = no
 	is_triggered_only = yes
+	prerequisites_self = {
+		government = monarchy
+	}
 
 	war_goal = cb_claim_personal_union_wg
 }
@@ -372,6 +375,7 @@ cb_untie_france_DD = {
 
 	prerequisites = {
 		has_global_flag = DD_FRA_untie_war_flag
+		current_age = age_of_discovery
 		OR = {
 			AND = {
 				capital_scope = {

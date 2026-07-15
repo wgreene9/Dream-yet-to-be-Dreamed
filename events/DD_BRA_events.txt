@@ -2239,6 +2239,11 @@ country_event = {
 			days = 10
 			random = 10
 		}
+		every_country = {
+			country_event = {
+				id = DD_BRA.102
+			}
+		}
 	}
 	option = {
 		name = DD_BRA_36a
@@ -3876,8 +3881,8 @@ country_event = {
 	}
 	option = {
 		name = DD_BRA_66b
-		custom_tooltip = NYDD_BRA_low_countries_tt
-		set_country_flag = DD_GER_allow_integrate_netherland_germanic
+		# custom_tooltip = NYDD_BRA_low_countries_tt
+		# set_country_flag = DD_GER_allow_integrate_netherland_germanic
 		low_countries_region = {
 			limit = {
 				country_or_subject_holds = ROOT
@@ -5472,7 +5477,7 @@ country_event = {
 
 	}
 }
-#102
+#102 超事件，德意志统一
 country_event = {
 	id = DD_BRA.102
 	title = DD_BRA_102_t
@@ -5480,6 +5485,11 @@ country_event = {
 	picture = BATTLE_eventPicture
 
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			play_sound = GER_unite
+		}
+	}
 	option = {
 		name = DD_BRA_102a
 

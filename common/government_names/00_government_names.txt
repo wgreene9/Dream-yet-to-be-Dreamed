@@ -5774,7 +5774,16 @@ dutch_colonial_government = {
 	}
 
 	trigger = {
-		primary_culture = dutch
+		overlord = {
+			OR = {
+				primary_culture = dutch
+				primary_culture = flemish
+				primary_culture = frisian
+				primary_culture = friso_saxon_germanic
+				primary_culture = netherland_germanic
+				primary_culture = dutch_french
+			}
+		}
 		OR = {
 			has_reform = colonial_government
 			has_reform = crown_colony_government

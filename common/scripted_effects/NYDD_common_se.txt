@@ -1,6 +1,241 @@
 
-DD_NED_on_rebel_start = {
+DD_NED_remove_SWA_modifier_when_free = {
 
+	hidden_effect = {
+		remove_country_modifier = DD_NED_14b_modifier
+		SWA = {
+			remove_country_modifier = NYDD_NED_treathen_freedom_modifier2
+			remove_country_modifier = DD_SWA_2a_modifier
+		}
+	}
+}
+DD_NED_tax_calc = {
+	#定义
+	set_variable = {
+		which = ned_tax_total
+		value = 0
+	}
+	set_variable = {
+		which = ned_dev_total
+		value = 0
+	}
+	#导出总发展度
+	export_to_variable = {
+		which = ned_dev_total
+		value = trigger_value:total_development
+	}
+	#发展度
+	change_variable = {
+		which = ned_tax_total
+		which = ned_dev_total
+	}
+	multiply_variable = {
+		which = ned_tax_total
+		value = 0.1
+	}
+	#显示用
+	set_variable = {
+		which = ned_tax_total_show
+		which = ned_tax_total
+	}
+}
+
+DD_NED_clear_revolt_modifier = {
+	remove_country_modifier = NYDD_BRB_victory_so_easy_modifier
+	remove_country_modifier = DD_NED_16a_modifier
+	remove_country_modifier = NYDD_HOL_not_the_worst_time_modifier
+	remove_country_modifier = NYDD_HOL_not_the_worst_time_modifier2
+	remove_country_modifier = DD_NED_38a_modifier
+	remove_country_modifier = DD_NED_10a_modifier
+	remove_country_modifier = NYDD_NED_army2_modifier2
+	remove_country_modifier = DD_NED_12a_modifier
+	remove_country_modifier = NYDD_NED_integrate_power_modifier_HOL5
+	remove_country_modifier = NYDD_NED_integrate_power_modifier_HOL4
+	remove_country_modifier = NYDD_NED_integrate_power_modifier_HOL3
+	remove_country_modifier = NYDD_NED_integrate_power_modifier_HOL2
+	remove_country_modifier = NYDD_NED_integrate_power_modifier_HOL1
+	remove_country_modifier = NYDD_NED_integrate_power_modifier2
+	remove_country_modifier = NYDD_NED_stablitze_modifier
+	remove_country_modifier = NYDD_NED_form_gov_modifier
+	remove_country_modifier = NYDD_NED_army2_modifier
+	remove_country_modifier = DD_NED_reforming_modifier1
+	remove_country_modifier = DD_NED_reforming_modifier2
+	remove_country_modifier = DD_NED_reforming_modifier3
+	remove_country_modifier = DD_NED_reforming_modifier4
+	remove_country_modifier = DD_NED_reforming_modifier5
+	remove_country_modifier = DD_NED_5a_modifier
+	remove_country_modifier = DD_NED_5a_modifier2
+	# remove_country_modifier =
+	# remove_country_modifier =
+	# remove_country_modifier =
+	# remove_country_modifier =
+	# remove_country_modifier =
+	# remove_country_modifier =
+	# remove_country_modifier =
+	# remove_country_modifier =
+	# remove_country_modifier =
+}
+DD_NED_complete_1_mission = {
+	complete_mission = NYDD_NED_army
+	complete_mission = NYDD_NED_army2
+	complete_mission = NYDD_NED_contact_bishop
+	complete_mission = NYDD_NED_english_ally
+	complete_mission = NYDD_NED_fame
+	complete_mission = NYDD_NED_convince
+	complete_mission = NYDD_NED_integrate_power
+	complete_mission = NYDD_NED_help_fame
+	complete_mission = NYDD_NED_seek_help
+	complete_mission = NYDD_NED_form_gov
+	complete_mission = NYDD_NED_stablitze
+	complete_mission = NYDD_NED_new_law
+	complete_mission = NYDD_NED_first_at_strike
+}
+
+DD_NED_on_rebel_start_tooltip = {
+
+	#呼叫支持者
+	if = {
+		limit = {
+			tag = HOL
+		}
+		every_country = {
+			limit = {
+				capital_scope = {
+					region = low_countries_region
+				}
+				NOT = {
+					AND = {
+						tag = HOL
+						tag = BRB
+					}
+				}
+				has_country_flag = DD_NED_choose_support_HOL
+			}
+			custom_tooltip = DD_NED_our_ally_tt
+		}
+		every_country = {
+			limit = {
+				capital_scope = {
+					region = low_countries_region
+				}
+				NOT = {
+					AND = {
+						tag = HOL
+						tag = BRB
+					}
+				}
+				has_country_flag = DD_NED_choose_support_BRB
+			}
+			custom_tooltip = DD_NED_our_enemy_tt
+		}
+	}
+	if = {
+		limit = {
+			tag = BRB
+		}
+		every_country = {
+			limit = {
+				capital_scope = {
+					region = low_countries_region
+				}
+				NOT = {
+					AND = {
+						tag = HOL
+						tag = BRB
+					}
+				}
+				has_country_flag = DD_NED_choose_support_BRB
+			}
+			custom_tooltip = DD_NED_our_ally_tt
+		}
+		every_country = {
+			limit = {
+				capital_scope = {
+					region = low_countries_region
+				}
+				NOT = {
+					AND = {
+						tag = HOL
+						tag = BRB
+					}
+				}
+				has_country_flag = DD_NED_choose_support_HOL
+			}
+			custom_tooltip = DD_NED_our_enemy_tt
+		}
+	}
+	#任务 海峡密友 NYDD_NED_english_ally
+	if = {
+		limit = {
+			BRB = {
+				has_country_flag = NYDD_NED_english_ally
+			}
+		}
+		DD_NED_two_side_text = {
+			name = NYDD_NED_english_ally_no
+		}
+		if = {
+			limit = {
+				tag = BRB
+			}
+			BRB = {
+				add_treasury = 100
+			}
+			custom_tooltip = " "
+		}
+	}
+	if = {
+		limit = {
+			HOL = {
+				has_country_flag = NYDD_NED_english_ally
+			}
+		}
+		DD_NED_two_side_text = {
+			name = NYDD_NED_english_ally
+		}
+		every_country = {
+			limit = {
+				has_country_flag = NYDD_NED_english_ally
+			}
+			join_all_offensive_wars_of = HOL
+		}
+		custom_tooltip = " "
+	}
+	#任务 整合省督 NYDD_NED_integrate_power
+	if = {
+		limit = {
+			BRB = {
+				has_country_flag = NYDD_NED_integrate_power
+			}
+		}
+		DD_NED_two_side_text = {
+			name = NYDD_NED_integrate_power
+		}
+	}
+	#海牙争夺战
+	if = {
+		limit = {
+			NOT = {
+				HOL = {
+					has_country_flag = DD_NED_control_haiya_flag
+				}
+			}
+		}
+		DD_NED_two_side_text = {
+			name = DD_NED_control_haiya
+		}
+	}
+	if = {
+		limit = {
+			HOL = {
+				has_country_flag = DD_NED_control_haiya_flag
+			}
+		}
+		DD_NED_two_side_text = {
+			name = DD_NED_control_haiya_no
+		}
+	}
+	#任务 稳定国家 NYDD_NED_stablitze
 	if = {
 		limit = {
 			tag = HOL
@@ -8,11 +243,12 @@ DD_NED_on_rebel_start = {
 		if = {
 			limit = {
 				NOT = {
-					mission_completed = NYDD_NED_stablitze
+					has_country_flag = NYDD_NED_stablitze
 				}
 			}
 			custom_tooltip = NYDD_NED_stablitze_tt_no_complete_HOL
 			add_stability = -1
+			custom_tooltip = " "
 		}
 	}
 	else_if = {
@@ -22,17 +258,86 @@ DD_NED_on_rebel_start = {
 		if = {
 			limit = {
 				NOT = {
-					mission_completed = NYDD_NED_stablitze
+					has_country_flag = NYDD_NED_stablitze
 				}
 			}
 			custom_tooltip = NYDD_NED_stablitze_tt_no_complete_BRB
 			capital_scope = {
 				add_devastation = 25
 			}
+			custom_tooltip = " "
+		}
+	}
+	#任务 训练联军 NYDD_NED_army2
+	if = {
+		limit = {
+			NOT = {
+				has_country_flag = NYDD_NED_army2
+			}
+		}
+		custom_tooltip = NYDD_NED_army2_tt3
+		add_country_modifier = {
+			name = NYDD_NED_army2_modifier2
+			duration = 365
 		}
 	}
 }
+DD_NED_two_side_text = {
+	if = {
+		limit = {
+			tag = HOL
+		}
+		custom_tooltip = $name$_HOL
+	}
+	else_if = {
+		limit = {
+			tag = BRB
+		}
+		custom_tooltip = $name$_BRB
+	}
+}
+DD_unite_ENG_culture = {
+	custom_tooltip = DD_FRA_unite_english_tt
+	set_global_flag = unite_english_culture
+	hidden_effect = {
+		every_province = {
+			limit = {
+				region = british_isles_region
+				OR = {
+					culture = northumbria_british
+					culture = anglish_british
+					culture = mercia_british
+				}
+			}
+			change_culture = english
+			change_original_culture = english
+		}
+		every_country = {
+			limit = {
+				NOT = {
+					OR = {
+						tag = MJO
+						was_tag = MJO
+					}
+				}
+				OR = {
+					primary_culture = northumbria_british
+					primary_culture = anglish_british
+					primary_culture = mercia_british
+				}
+			}
+			DD_change_primary_culture = {
+				culture = english
+			}
 
+		}
+		every_country = {
+			remove_accepted_culture = northumbria_british
+			remove_accepted_culture = anglish_british
+			remove_accepted_culture = mercia_british
+		}
+	}
+}
 DD_show_card = {
 	#抽了几张卡就显示几张卡
 	if = {
@@ -3632,6 +3937,13 @@ DD_BRA_set_german_ally_subject = {
 		subject_type = DD_german_ally_subject
 		subject = $tag$
 	}
+	hidden_effect = {
+		$tag$ = {
+			change_government = monarchy
+			add_government_reform = NYDD_GER_subject_reform
+			change_religion = ROOT
+		}
+	}
 }
 DD_BRA_set_german_fed_subject = {
 	hidden_effect = {
@@ -4236,9 +4548,7 @@ DD_FRA_set_app_subject = {
 		#add_historical_friend = $tag$
 		$tag$ = {
 			#add_historical_friend = ROOT
-			hidden_effect = {
-				add_government_reform = appanage_reform
-			}
+			add_government_reform = appanage_reform
 			NYDD_country_start_effect = yes
 			change_religion = ROOT
 			add_liberty_desire = -25
@@ -4676,6 +4986,7 @@ DD_ADU_release_zongdu = {
 			add_republican_tradition = 100
 			NYDD_country_start_effect = yes
 			change_religion = ROOT
+			kill_ruler = yes
 		}
 		every_owned_province = {
 			limit = {
@@ -6411,9 +6722,30 @@ NYDD_country_start_effect = {
 		create_general = {
 			tradition = 50
 		}
-		add_adm_power = 100
-		add_mil_power = 100
-		add_dip_power = 100
+		while = {
+			limit = {
+				NOT = {
+					adm_power = 100
+				}
+			}
+			add_adm_power = 1
+		}
+		while = {
+			limit = {
+				NOT = {
+					dip_power = 100
+				}
+			}
+			add_dip_power = 1
+		}
+		while = {
+			limit = {
+				NOT = {
+					mil_power = 100
+				}
+			}
+			add_mil_power = 1
+		}
 		add_treasury = 100
 		add_manpower = 10
 		random_owned_province = {

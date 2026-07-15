@@ -1311,7 +1311,9 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = DD_FRA_24a
-		kill_ruler = yes
+		tooltip = {
+			kill_ruler = yes
+		}
 		country_event = {
 			id = DD_FRA.25
 			days = 1
@@ -1351,6 +1353,11 @@ country_event = {
 		clr_country_flag = DD_FRA_mil_path_flag
 		custom_tooltip = DD_FRA_25a_tt
 		DD_FRA_25a = yes
+		hidden_effect = {
+			remove_heir = {
+				allow_new_heir = no
+			}
+		}
 	}
 	option = {
 		name = DD_FRA_25b
@@ -1678,8 +1685,8 @@ country_event = {
 			}
 			country_event = {
 				id = DD_FRA.12
-				days = 60
-				random = 60
+				days = 30
+				random = 30
 			}
 		}
 		if = {
@@ -5877,6 +5884,18 @@ country_event = {
 	}
 	after = {
 		clr_country_flag = DD_FRA_inherit_appanage_unlock
+		if = {
+			limit = {
+				mission_completed = NYDD_FRA_berlin
+				mission_completed = NYDD_FRA_frank_strong
+				mission_completed = NYDD_FRA_italy
+			}
+			country_event = {
+				id = DD_FRA.105
+				days = 90
+				random = 90
+			}
+		}
 	}
 	option = {
 		name = DD_FRA_78a
@@ -6125,21 +6144,6 @@ country_event = {
 		add_country_modifier = {
 			name = DD_FRA_78c_modifier
 			duration = -1
-		}
-	}
-
-	after = {
-		if = {
-			limit = {
-				mission_completed = NYDD_FRA_berlin
-				mission_completed = NYDD_FRA_frank_strong
-				mission_completed = NYDD_FRA_italy
-			}
-			country_event = {
-				id = DD_FRA.105
-				days = 90
-				random = 90
-			}
 		}
 	}
 }
@@ -7531,7 +7535,8 @@ country_event = {
 		trigger = {
 			manpower = 2
 		}
-		add_manpower = -2
+		add_manpower = -4
+		add_treasury = -50
 		set_country_flag = DD_FRA_help_BRI_flag_FRA
 		BRI = {
 			grant_independence = yes
@@ -7570,6 +7575,11 @@ country_event = {
 	picture = MILITARISTICALLY_TALENTED_RULER_eventPicture
 
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			set_country_flag = DD_BRI_end_event_chain_flag
+		}
+	}
 	option = {
 		name = DD_FRA_111a
 		if = {
@@ -7590,6 +7600,29 @@ country_event = {
 		complete_mission = NYDD_FRA_britany
 		custom_tooltip = " "
 		DD_FRA_sprit_war = yes
+	}
+	option = {
+		name = DD_FRA_111b
+		if = {
+			limit = {
+				BRI = {
+					ai = yes
+				}
+			}
+			create_subject = {
+				subject_type = EDG_BRI_march
+				subject = BRI
+			}
+		}
+		else = {
+			add_prestige_or_monarch_power = {
+				amount = 10
+			}
+		}
+		custom_tooltip = " "
+		complete_mission = NYDD_FRA_britany
+		custom_tooltip = " "
+		DD_FRA_sprit_peace = yes
 	}
 }
 #112 选择国名

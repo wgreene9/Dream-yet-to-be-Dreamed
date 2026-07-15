@@ -2721,6 +2721,7 @@ country_event = {
 		NOT = {
 			has_country_flag = DD_LOM_empire_pai_path_flag
 		}
+		has_country_flag = DD_LOM_LOM_path_flag
 	}
 
 	option = {
@@ -4987,189 +4988,331 @@ country_event = {
 
 	option = {
 		name = DD_LOM_115a
-		iberia_region = {
-			change_culture = BYZ_iberia
+		hidden_effect = {
+			iberia_region = {
+				change_culture = BYZ_iberia
+			}
+			france_region = {
+				change_culture = BYZ_keltike
+			}
+			british_isles_region = {
+				change_culture = BYZ_prettanike
+			}
+			south_german_region = {
+				change_culture = BYZ_herkynia
+			}
+			carpathia_region = {
+				change_culture = BYZ_karpathia
+			}
+			mashriq_region = {
+				change_culture = BYZ_assyria
+			}
+			caucasia_region = {
+				change_culture = BYZ_colchis
+			}
+			egypt_region = {
+				change_culture = BYZ_aigyptos
+			}
+			maghreb_region = {
+				change_culture = BYZ_libya
+			}
+			arabia_region = {
+				change_culture = BYZ_arabia
+			}
+			crimea_region = {
+				change_culture = BYZ_bosphorus
+			}
+			hidden_effect = {
+				every_province = {
+					if = {
+						limit = {
+							culture = albanian
+						}
+						change_culture = Arvanites
+					}
+					else_if = {
+						limit = {
+							OR = {
+								area = croatia_area
+								area = east_adriatic_coast_area
+								area = bosnia_area
+								area = serbia_area
+								area = rascia_area
+								area = slavonia_area
+							}
+						}
+						change_culture = BYZ_yililiya
+					}
+					else_if = {
+						limit = {
+							culture = bulgarian
+						}
+						change_culture = BYZ_moxiya
+					}
+					else_if = {
+						limit = {
+							OR = {
+								area = venetia_area
+								area = lombardy_area
+								area = piedmont_area
+								area = tuscany_area
+								area = liguria_area
+								area = emilia_romagna_area
+								area = central_italy_area
+								area = lazio_area
+								area = po_valley_area
+							}
+						}
+						change_culture = BYZ_eridania
+					}
+					else_if = {
+						limit = {
+							OR = {
+								region = poland_region
+								region = ruthenia_region
+								region = baltic_region
+							}
+						}
+						change_culture = BYZ_vistulinia
+					}
+					else_if = {
+						limit = {
+							OR = {
+								region = north_german_region
+								region = low_countries_region
+							}
+						}
+						change_culture = BYZ_cimbria
+					}
+					else_if = {
+						limit = {
+							OR = {
+								region = persia_region
+								region = khorasan_region
+							}
+						}
+						change_culture = BYZ_persis
+					}
+					else_if = {
+						limit = {
+							OR = {
+								area = naples_area
+								area = sicily_area
+								area = western_sicily_area
+								area = calabria_area
+								area = apulia_area
+								area = corsica_sardinia_area
+							}
+						}
+						change_culture = griko
+					}
+					else_if = {
+						limit = {
+							region = scandinavia_region
+						}
+						change_culture = BYZ_scania
+					}
+					else_if = {
+						limit = {
+							OR = {
+								region = russia_region
+								region = ural_region
+							}
+						}
+						change_culture = BYZ_hyperborea
+					}
+					russia_region = {
+						change_culture = BYZ_hyperborea
+					}
+				}
+				niger_region = {
+					change_culture = DD_ELY_culture
+				}
+				sahel_region = {
+					change_culture = DD_ELY_culture
+				}
+				guinea_region = {
+					change_culture = DD_ELY_culture
+				}
+				anatolia_region = {
+					if = {
+						limit = {
+							OR = {
+								area = erzurum_area
+								area = kastamonu_area
+							}
+						}
+						change_culture = pontic_greek
+					}
+					else_if = {
+						limit = {
+							area = karaman_area
+						}
+						change_culture = cappadocian_greek
+					}
+					else = {
+						change_culture = greek
+					}
+				}
+			}
+			DD_change_primary_culture = {
+				culture = greek
+			}
+			every_province = {
+				limit = {
+					OR = {
+						culture = BYZ_thrace
+						culture = BYZ_macadon
+						culture = BYZ_sesali
+						culture = BYZ_yibilusi
+						culture = BYZ_yagaiya
+						culture = BYZ_agean
+						culture = BYZ_krete
+					}
+				}
+				change_culture = greek
+				change_original_culture = greek
+			}
 		}
-		france_region = {
-			change_culture = BYZ_keltike
-		}
-		british_isles_region = {
-			change_culture = BYZ_prettanike
-		}
-		south_german_region = {
-			change_culture = BYZ_herkynia
-		}
-		carpathia_region = {
-			change_culture = BYZ_karpathia
-		}
-		mashriq_region = {
-			change_culture = BYZ_assyria
-		}
-		caucasia_region = {
-			change_culture = BYZ_colchis
-		}
-		egypt_region = {
-			change_culture = BYZ_aigyptos
-		}
-		maghreb_region = {
-			change_culture = BYZ_libya
-		}
-		arabia_region = {
-			change_culture = BYZ_arabia
-		}
-		crimea_region = {
-			change_culture = BYZ_bosphorus
-		}
+	}
+	option = {
 		hidden_effect = {
 			every_province = {
-				if = {
-					limit = {
+                limit = {
+                    culture_group = maghrebi
+                }
+                change_culture = ERO_maghrebi
+            }
+			every_province = {
+                limit = {
+                    culture_group = carpathian
+                }
+                change_culture = ERO_carpathian
+            }
+			every_province = {
+                limit = {
+                    OR = {
+                        culture = turkish
+                        culture = armenian
+                    }
+                }
+                change_culture = ERO_turk
+            }
+			every_province = {
+                limit = {
+                    OR = {
+                        culture = gulf_arabic
+                        culture = bedouin_arabic
+                        culture = mahri_culture
+                        culture = hejazi_culture
+                        culture = omani_culture
+                        culture = yemeni_culture
+                    }
+                }
+                change_culture = ERO_arab
+            }
+			every_province = {
+                limit = {
+                    OR = {
+                        culture = kurdish
+                        culture = al_suryah_arabic
+                        culture = al_iraqiya_arabic
+                        culture_group = DD_haiwai_cg
+                    }
+                }
+                change_culture = ERO_mashriq
+            }
+			every_province = {
+                limit = {
+                    culture = al_misr_arabic
+                }
+                change_culture = ERO_egyptian
+            }
+			every_province = {
+                limit = {
+                    culture_group = south_slavic
+                    NOT = { culture = bulgarian }
+					NOT = { culture = albanian }
+                }
+                change_culture = ERO_south_slavic
+            }
+			every_province = {
+                limit = {
+                    culture = bulgarian
+                }
+                change_culture = ERO_bulgarian
+            }
+			every_province = {
+                limit = {
+                    culture_group = germanic
+                }
+                change_culture = ERO_germanic
+            }
+			every_province = {
+                limit = {
+                    OR = {
+                        culture_group = iberian
+                        culture_group = adulusian_cg
+                    }
+                }
+                change_culture = ERO_iberian
+            }
+			every_province = {
+                limit = {
+                    culture_group = french
+                }
+                change_culture = ERO_french
+            }
+			every_province = {
+                limit = {
+                    OR = {
+                        culture_group = british
+                        culture_group = gaelic
+                    }
+                }
+                change_culture = ERO_british
+            }
+			every_province = {
+                limit = {
+                    culture_group = latin
+                }
+                change_culture = ERO_latin
+            }
+			every_province = {
+                limit = {
+                    culture_group = byzantine
+                }
+                change_culture = ERO_greek
+            }
+			every_province = {
+				limit = {
+					OR = {
+						area = naples_area
+						area = sicily_area
+						area = western_sicily_area
+						area = calabria_area
+						area = apulia_area
+						area = corsica_sardinia_area
+					}
+				}
+				change_culture = ERO_greek
+			}
+			every_province = {
+				limit = {
+					OR = {
+						culture = BYZ_thrace
+						culture = BYZ_macadon
+						culture = BYZ_sesali
+						culture = BYZ_yibilusi
+						culture = BYZ_yagaiya
+						culture = BYZ_agean
+						culture = BYZ_krete
 						culture = albanian
 					}
-					change_culture = Arvanites
 				}
-				else_if = {
-					limit = {
-						OR = {
-							area = croatia_area
-							area = east_adriatic_coast_area
-							area = bosnia_area
-							area = serbia_area
-							area = rascia_area
-							area = slavonia_area
-						}
-					}
-					change_culture = BYZ_yililiya
-				}
-				else_if = {
-					limit = {
-						culture = bulgarian
-					}
-					change_culture = BYZ_moxiya
-				}
-				else_if = {
-					limit = {
-						OR = {
-							area = venetia_area
-							area = lombardy_area
-							area = piedmont_area
-							area = tuscany_area
-							area = liguria_area
-							area = emilia_romagna_area
-							area = central_italy_area
-							area = lazio_area
-							area = po_valley_area
-						}
-					}
-					change_culture = BYZ_eridania
-				}
-				else_if = {
-					limit = {
-						OR = {
-							region = poland_region
-							region = ruthenia_region
-							region = baltic_region
-						}
-					}
-					change_culture = BYZ_vistulinia
-				}
-				else_if = {
-					limit = {
-						OR = {
-							region = north_german_region
-							region = low_countries_region
-						}
-					}
-					change_culture = BYZ_cimbria
-				}
-				else_if = {
-					limit = {
-						OR = {
-							region = persia_region
-							region = khorasan_region
-						}
-					}
-					change_culture = BYZ_persis
-				}
-				else_if = {
-					limit = {
-						OR = {
-							area = naples_area
-							area = sicily_area
-							area = western_sicily_area
-							area = calabria_area
-							area = apulia_area
-							area = corsica_sardinia_area
-						}
-					}
-					change_culture = griko
-				}
-				else_if = {
-					limit = {
-						region = scandinavia_region
-					}
-					change_culture = BYZ_scania
-				}
-				else_if = {
-					limit = {
-						OR = {
-							region = russia_region
-							region = ural_region
-						}
-					}
-					change_culture = BYZ_hyperborea
-				}
-				russia_region = {
-					change_culture = BYZ_hyperborea
-				}
+				change_culture = ERO_greek
+				change_original_culture = ERO_greek
 			}
-			niger_region = {
-				change_culture = DD_ELY_culture
-			}
-			sahel_region = {
-				change_culture = DD_ELY_culture
-			}
-			guinea_region = {
-				change_culture = DD_ELY_culture
-			}
-			anatolia_region = {
-				if = {
-					limit = {
-						OR = {
-							area = erzurum_area
-							area = kastamonu_area
-						}
-					}
-					change_culture = pontic_greek
-				}
-				else_if = {
-					limit = {
-						area = karaman_area
-					}
-					change_culture = cappadocian_greek
-				}
-				else = {
-					change_culture = greek
-				}
-			}
-		}
-		DD_change_primary_culture = {
-			culture = greek
-		}
-		every_province = {
-			limit = {
-				OR = {
-					culture = BYZ_thrace
-					culture = BYZ_macadon
-					culture = BYZ_sesali
-					culture = BYZ_yibilusi
-					culture = BYZ_yagaiya
-					culture = BYZ_agean
-					culture = BYZ_krete
-				}
-			}
-			change_culture = greek
-			change_original_culture = greek
 		}
 	}
 }

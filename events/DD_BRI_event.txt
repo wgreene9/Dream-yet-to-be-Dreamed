@@ -108,7 +108,6 @@ country_event = {#宫廷文化认同
 			custom_tooltip = DD_BRI_choose_branch_tt1
 			set_country_flag = DD_branch_gui_window_flag
 			set_country_flag = DD_BRI_choose_branch_flag1
-
 		}
 		else = {
 			random_list = {
@@ -120,6 +119,13 @@ country_event = {#宫廷文化认同
 					}
 					capital_scope = {
 						change_culture = gaul
+					}
+					modifier = {
+						factor = 0
+						is_subject = yes
+						overlord = {
+							culture_group = french
+						}
 					}
 				}
 				1 = {
@@ -1375,6 +1381,9 @@ country_event = {#弗朗索瓦的阴谋
 				flag = EDG_flavor_BRI_mission_30_a_flag
 				days = 3650
 			}
+		}
+		NOT = {
+			has_country_flag = DD_BRI_end_event_chain_flag
 		}
 	}
 	option = {#「帮我复仇，我的孩子。」

@@ -553,7 +553,10 @@ annexationaction = {
 		potential = {
 			has_estate_privilege = DD_estate_noble_super_strong
 			FROM = {
-				is_subject_of_type = appanage
+				OR = {
+					is_subject_of_type = appanage
+					is_subject_of_type = DD_FRA_appanage2
+				}
 			}
 		}
 		allow = {
@@ -643,6 +646,66 @@ annexationaction = {
 				which = can_annex_appanages_points
 				value = 1
 			}
+		}
+	}
+}
+integrationaction = {
+	condition = {
+		tooltip = INTEGRATETOOLOWDESC
+		potential = {
+			OR = {
+				senior_union_with = FROM
+				FROM = {
+					is_subject_of = ROOT
+					is_subject_of_type = mongol_brother_realm
+				}
+			}
+		}
+		allow = {
+			FROM = {
+				has_opinion = {
+					who = ROOT
+					value = 190
+				}
+			}
+		}
+	}
+	condition = {
+		tooltip = PUINTEGRATIONIMPOSSIBLE
+		potential = {
+			senior_union_with = FROM
+			has_government_attribute = cannot_integrate_personal_unions
+		}
+		allow = {
+			NOT = { has_government_attribute = cannot_integrate_personal_unions }
+		}
+	}
+	condition = {
+		tooltip = CANNOT_ANNEX
+		potential = {
+			FROM = {
+				has_country_modifier = tur_mamlukian_administration
+			}
+		}
+		allow = {
+			FROM = {
+				NOT = { has_country_modifier = tur_mamlukian_administration }
+			}
+		}
+	}
+	condition = {
+		tooltip = CANNOT_ANNEX
+		potential = {
+			has_estate_privilege = DD_estate_noble_super_strong
+			FROM = {
+				OR = {
+					is_subject_of_type = appanage
+					is_subject_of_type = DD_FRA_appanage2
+				}
+			}
+		}
+		allow = {
+			always = no
 		}
 	}
 }

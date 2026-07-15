@@ -3444,6 +3444,7 @@ country_event = { # 整合文化事件
 				NOT = {
 					culture = bulgarian
 				}
+				NOT = { culture = albanian }
             }
         }
         set_country_flag = ERO_integrating_south_slavic
@@ -3632,7 +3633,9 @@ country_event = { # 多元路线 失败结局 巴别塔的倒塌
 
     option = { #
         name = DD_SAN.63.a
-
+		trigger = {
+			has_country_flag = DD_SAN_63b_flag
+		}
         add_prestige = -100
         add_stability = -6
         add_adm_power = -300
@@ -3647,6 +3650,28 @@ country_event = { # 多元路线 失败结局 巴别塔的倒塌
             factor = 5
         }
     }
+	option = {
+		name = DD_SAN.63.b
+		trigger = {
+			NOT = {
+				has_country_flag = DD_SAN_63b_flag
+			}
+		}
+		set_country_flag = DD_SAN_63b_flag
+		add_prestige = -100
+        add_stability = -3
+        add_adm_power = -300
+        add_dip_power = -300
+        add_mil_power = -300
+		custom_tooltip = " "
+		set_government_power = {
+			mechanic_type = ERO_Rome_Pax_mechanic
+			power_type = DD_ERO_Rome_Pax_power
+			value = 50
+		}
+		custom_tooltip = " "
+		custom_tooltip = DD_SAN_63b_tt
+	}
 }
 
 
@@ -4042,6 +4067,7 @@ country_event = { #融合文化组 事件 6 南斯拉夫（5%步兵作战 人力
             every_province = {
                 limit = {
                     culture_group = south_slavic
+					NOT = { culture = albanian }
                     NOT = { culture = bulgarian }
                     country_or_non_sovereign_subject_holds = ROOT
                 }
@@ -5973,7 +5999,7 @@ country_event = {
 		}
 	}
 	option = {
-		name = DD_SAN_202b
+		name = DD_SAN_202a2
 		trigger = {
 			any_owned_province = {
 				OR = {
@@ -6016,7 +6042,7 @@ country_event = {
 		}
 	}
 	option = {
-		name = DD_SAN_202a2
+		name = DD_SAN_202b
 		trigger = {
 			any_owned_province = {
 				OR = {

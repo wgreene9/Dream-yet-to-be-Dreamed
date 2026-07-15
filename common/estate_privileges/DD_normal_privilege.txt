@@ -114,9 +114,16 @@ DD_estate_noble_FRA_paris = {
 	check_valid_when_tag_switching = no
 	is_valid = {
 		#has_estate_privilege = DD_estate_noble_FRA_paris
+		has_mission = NYDD_FRA_chaos_rule
 		any_subject_country = {
 			capital_scope = {
 				region = france_region
+			}
+		}
+		NOT = {
+			check_variable = {
+				which = fra_annex_app
+				value = 5
 			}
 		}
 	}

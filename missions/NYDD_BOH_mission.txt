@@ -1956,12 +1956,25 @@ NYDD_BOH_mission_5_branch_monarchy = {
 					}
 					amount = 4
 				}
-				custom_trigger_tooltip = {
-					tooltip = NYDD_BOH_empire_ttt
-					NOT = {
-						any_country = {
-							is_part_of_hre = yes
-							prestige = ROOT
+
+				if = {
+					limit = {
+						has_country_flag = DD_BOH_local_path_flag
+					}
+					OR = {
+						reform_desire = 0.75
+						is_year = 1480
+						imperial_influence = 50
+					}
+				}
+				else = {
+					custom_trigger_tooltip = {
+						tooltip = NYDD_BOH_empire_ttt
+						NOT = {
+							any_country = {
+								is_part_of_hre = yes
+								prestige = ROOT
+							}
 						}
 					}
 				}
@@ -2017,6 +2030,16 @@ NYDD_BOH_mission_5_branch_monarchy = {
 					has_government_mechanic = DD_BOH_LUX_mechanic
 				}
 				custom_tooltip = NYDD_BOH_empire_tt
+			}
+			if = {
+				limit = {
+					has_country_flag = DD_BOH_local_path_flag
+					is_emperor = yes
+					religion = catholic
+				}
+				country_event = {
+					id = DD_BOH.18
+				}
 			}
 		}
 	}

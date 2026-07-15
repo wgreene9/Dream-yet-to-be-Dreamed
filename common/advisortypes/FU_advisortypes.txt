@@ -7,10 +7,10 @@ fu_city_planner = {
 
 	skill_scaled_modifier = {
 		trigger = {
-			has_country_flag = fu_city_planner_5_development_cost
+			has_country_flag = fu_city_planner_2_development_cost
 		}
 		modifier = {
-			build_time = -0.05
+			development_cost = -0.02
 		}
 	}
 
@@ -122,8 +122,17 @@ fu_city_planner = {
 		}
 	}
 	chance = {
-		factor = 0
-
+		factor = 1
+		modifier = {
+			factor = 0
+			NOT = {
+				OR = {
+					owner = {
+						mission_completed = NYDD_NED_water_power
+					}
+				}
+			}
+		}
 	}
 
 	ai_will_do = {

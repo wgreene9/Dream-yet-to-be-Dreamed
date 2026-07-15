@@ -2060,13 +2060,19 @@ NYDD_ADU_mission_3 = {
 			is_hegemon = yes
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 				value = 300
-				religion = ROOT
+				OR = {
+					religion = ROOT
+					has_province_modifier = estate_dhimmi_guaranteed_autonomy_mod
+				}
 			}
 		}
 		provinces_to_highlight = {
 			country_or_non_sovereign_subject_holds = ROOT
 			NOT = {
 				religion = ROOT
+			}
+			NOT = {
+				has_province_modifier = estate_dhimmi_guaranteed_autonomy_mod
 			}
 		}
 		effect = {
