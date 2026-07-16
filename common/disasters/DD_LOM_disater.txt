@@ -235,7 +235,7 @@ DD_LOM_republic_pai_angry_disater = {
 				}
 				NOT = {
 					estate_loyalty = {
-						estate = estate_church
+						estate = estate_burghers
 						loyalty = 30
 					}
 				}
@@ -255,12 +255,12 @@ DD_LOM_republic_pai_angry_disater = {
 				}
 				NOT = {
 					estate_loyalty = {
-						estate = estate_church
+						estate = estate_burghers
 						loyalty = 50
 					}
 				}
 				estate_loyalty = {
-					estate = estate_church
+					estate = estate_burghers
 					higher_than_influence = no
 				}
 			}
@@ -278,7 +278,7 @@ DD_LOM_republic_pai_angry_disater = {
 					has_country_flag = DD_LOM_common_mission_flag_1
 				}
 				NOT = {
-					army_size_percentage = 0.5
+					navy_size_percentage = 0.5
 				}
 			}
 			else = {
@@ -296,7 +296,7 @@ DD_LOM_republic_pai_angry_disater = {
 				}
 				NOT = {
 					num_of_estate_privileges = {
-						estate = estate_church
+						estate = estate_burghers
 						value = 2
 					}
 				}
@@ -316,7 +316,7 @@ DD_LOM_republic_pai_angry_disater = {
 					has_country_flag = DD_LOM_common_mission_flag_1
 				}
 				estate_loyalty = {
-					estate = estate_church
+					estate = estate_burghers
 					loyalty = 60
 				}
 			}
@@ -333,7 +333,7 @@ DD_LOM_republic_pai_angry_disater = {
 				limit = {
 					has_country_flag = DD_LOM_common_mission_flag_1
 				}
-				army_size_percentage = 0.75
+				navy_size_percentage = 0.75
 			}
 			else = {
 				custom_trigger_tooltip = {
@@ -408,7 +408,7 @@ DD_LOM_holy_pai_angry_disater = {
 				}
 				NOT = {
 					estate_loyalty = {
-						estate = estate_burghers
+						estate = estate_church
 						loyalty = 30
 					}
 				}
@@ -428,7 +428,7 @@ DD_LOM_holy_pai_angry_disater = {
 				}
 				NOT = {
 					estate_loyalty = {
-						estate = estate_burghers
+						estate = estate_church
 						loyalty = 50
 					}
 				}
@@ -451,7 +451,7 @@ DD_LOM_holy_pai_angry_disater = {
 					has_country_flag = DD_LOM_common_mission_flag_1
 				}
 				NOT = {
-					army_size_percentage = 0.5
+					religious_unity = 0.9
 				}
 			}
 			else = {
@@ -469,7 +469,7 @@ DD_LOM_holy_pai_angry_disater = {
 				}
 				NOT = {
 					num_of_estate_privileges = {
-						estate = estate_burghers
+						estate = estate_church
 						value = 2
 					}
 				}
@@ -489,7 +489,7 @@ DD_LOM_holy_pai_angry_disater = {
 					has_country_flag = DD_LOM_common_mission_flag_1
 				}
 				estate_loyalty = {
-					estate = estate_burghers
+					estate = estate_church
 					loyalty = 60
 				}
 			}
@@ -506,7 +506,10 @@ DD_LOM_holy_pai_angry_disater = {
 				limit = {
 					has_country_flag = DD_LOM_common_mission_flag_1
 				}
-				army_size_percentage = 0.75
+				OR = {
+					theologian = 1
+					inquisitor = 1
+				}
 			}
 			else = {
 				custom_trigger_tooltip = {

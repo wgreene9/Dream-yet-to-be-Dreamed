@@ -34,8 +34,14 @@ custom_button = {
 			emperor = {
 				tag = SWA
 				is_at_war = yes
-				NOT = {
-					war_score = -50
+				custom_trigger_tooltip = {
+					tooltip = DD_end_SWA_button_ttt1
+					any_war_enemy_country = {
+						war_score_against = {
+							who = emperor
+							value = 50
+						}
+					}
 				}
 			}
 		}
@@ -43,8 +49,14 @@ custom_button = {
 			emperor = {
 				tag = SWA
 				is_at_war = yes
-				NOT = {
-					war_score = -90
+				custom_trigger_tooltip = {
+					tooltip = DD_end_SWA_button_ttt2
+					any_war_enemy_country = {
+						war_score_against = {
+							who = emperor
+							value = 90
+						}
+					}
 				}
 			}
 			NOT = {
@@ -159,7 +171,7 @@ custom_icon = {
 	tooltip = DD_german_nervous_icon_tt
 	potential = {
 		has_global_flag = DD_HRE_enable_german_nervous_flag
-		DD_germaen_war_or_northfed_exist = yes
+		DD_german_war_or_northfed_exist = yes
 	}
 }
 custom_icon = {
@@ -167,7 +179,7 @@ custom_icon = {
 	tooltip = DD_german_nervous_icon_tt
 	potential = {
 		has_global_flag = DD_HRE_enable_german_nervous_flag
-		DD_germaen_war_or_northfed_exist = yes
+		DD_german_war_or_northfed_exist = yes
 	}
 	#from pf
 	frame = {

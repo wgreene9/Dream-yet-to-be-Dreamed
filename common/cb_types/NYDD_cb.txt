@@ -1,5 +1,48 @@
 
 
+cb_heretic_BOH_DD = {
+	valid_for_subject = no
+
+	prerequisites_self = {
+		is_revolutionary = no
+		NOT = {
+			has_government_attribute = no_religious_cb
+		}
+	}
+
+	prerequisites = {
+		has_country_flag = DD_BOH_set_holy_war_target_flag
+		is_neighbor_of = FROM
+		FROM = {
+			tag = event_target:boh_target
+			NOT = {
+				religion = ROOT
+			}
+		}
+	}
+
+	war_goal = cb_heretic_BOH_DD_wg
+}
+cb_imperial_reclaim_emperor_DD = {
+	valid_for_subject = no
+	prerequisites = {
+		OR = {
+			has_country_modifier = DD_NED_14b_modifier3
+		}
+		hre_size = 1
+		from = {
+			is_emperor = yes
+		}
+	}
+
+	war_goal = cb_imperial_reclaim_emperor_DD_wg
+}
+cb_imperial_ban_DD = {
+	valid_for_subject = no
+	is_triggered_only = yes
+
+	war_goal = cb_imperial_ban_DD_wg
+}
 cb_LOM_spread_republic_DD = {
 	valid_for_subject = no
 
@@ -214,7 +257,7 @@ cb_great_conqust_DD = {
 	prerequisites = {
 
 	}
-	ai_peace_desire = -100
+	#ai_peace_desire = -100
 	war_goal = cb_great_conqust_wg
 }
 cb_DD_ARA_falanke = { #法兰克征服

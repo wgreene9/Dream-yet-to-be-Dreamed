@@ -1621,7 +1621,6 @@ NYDD_FRA_mission_2_1 = {
 				type = all
 				country_or_non_sovereign_subject_holds = ROOT
 				num_of_times_improved = 1
-
 				NOT = {
 					controlled_by = REB
 				}
@@ -1918,6 +1917,16 @@ NYDD_FRA_mission_2_1 = {
 			}
 			custom_tooltip = " "
 			hidden_effect = {
+				if = {
+					limit = { 
+						has_ruler_flag = DD_FRA_eng_path_flag_ruler
+					}
+					country_event = {
+						id = DD_FRA.148
+						days = 3
+						random = 7
+					}
+				}
 				every_country = {
 					limit = {
 						culture_group = british
@@ -5283,25 +5292,30 @@ NYDD_FRA_mission_4 = {
 					limit = {
 						has_country_flag = DD_FRA_mil_path_flag
 					}
-					DD_on_change_tag = {
-						tag = FR7
-					}
-					#override_country_name = GREAT_FRA
-					custom_tooltip = " "
-					custom_tooltip = DD_FRA_35a_tt
-					hidden_effect = {
-						swap_free_idea_group = yes
-					}
+					#防止战争时变身造成的bug
+					# DD_on_change_tag = {
+					# 	tag = FR7
+					# }
+					# #override_country_name = GREAT_FRA
+					# custom_tooltip = " "
+					# custom_tooltip = DD_FRA_35a_tt
+					# hidden_effect = {
+					# 	swap_free_idea_group = yes
+					# }
+					# add_country_modifier = {
+					# 	name = DD_FRA_35a_modifier
+					# 	duration = 9125
+					# }
+					# hidden_effect = {
+					# 	change_country_color = {
+					# 		color = {
+					# 			20 50 150
+					# 		}
+					# 	}
+					# }
 					add_country_modifier = {
 						name = DD_FRA_35a_modifier
 						duration = 9125
-					}
-					hidden_effect = {
-						change_country_color = {
-							color = {
-								20 50 150
-							}
-						}
 					}
 					DD_FRA_35_reward = yes
 				}
@@ -6555,6 +6569,7 @@ NYDD_FRA_mission_5_1 = {
 			#NYDD_FRA_lorrine_delimma
 		}
 		trigger = {
+			is_at_war = no
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 				value = 60
 				region = france_region
@@ -6606,6 +6621,26 @@ NYDD_FRA_mission_5_1 = {
 					}
 					custom_tooltip = DD_FRA_3a_tt
 					set_country_flag = DD_FRA_no_more_war_tax_flag
+					DD_on_change_tag = {
+						tag = FR7
+					}
+					#override_country_name = GREAT_FRA
+					custom_tooltip = " "
+					custom_tooltip = DD_FRA_35a_tt
+					hidden_effect = {
+						swap_free_idea_group = yes
+					}
+					add_country_modifier = {
+						name = DD_FRA_35a_modifier
+						duration = 9125
+					}
+					hidden_effect = {
+						change_country_color = {
+							color = {
+								20 50 150
+							}
+						}
+					}
 				}
 				add_prestige_or_monarch_power = {
 					amount = 25

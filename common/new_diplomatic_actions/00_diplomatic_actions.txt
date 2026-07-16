@@ -890,6 +890,12 @@ offer_protectorate = {
 		FROM = { is_subject = no }
 	}
 	is_allowed = {
+		hidden_trigger = {
+			OR = {
+				has_government_attribute = can_establish_trade_protectorates
+				has_country_flag = DD_allow_establish_trade_protectorate_flag
+			}
+		}
 		if = {
 			limit = {
 				NOT = {

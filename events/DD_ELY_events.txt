@@ -102,18 +102,34 @@ country_event = {
 		custom_tooltip = DD_ELY_3a_tt
 	}
 }
-#4
+#4 希腊再发现
 country_event = {
 	id = DD_ELY.4
 	title = DD_ELY_4_t
 	desc = DD_ELY_4_d
-	picture = BATTLE_eventPicture
+	picture = SHIP_SAILING_eventPicture
 
 	is_triggered_only = yes
+	fire_only_once = yes
+	major = yes
+	major_trigger = {
+		religion_group = christian
+	}
 
 	option = {
 		name = DD_ELY_4a
-
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+		from = {
+			owner = {
+				add_manpower = 5
+				add_country_modifier = {
+					name = DD_ELY_4a_modifier
+					duration = 3650
+				}
+			}
+		}
 	}
 }
 #5

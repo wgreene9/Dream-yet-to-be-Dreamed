@@ -567,7 +567,7 @@ country_event = {
 			name = DD_AFR_8a_modifier
 			duration = -1
 		}
-		capital_scope = {
+		341 = {
 			add_trade_modifier = {
 				who = GEN
 				duration = -1
@@ -978,20 +978,25 @@ country_event = {
 				nationalist_rebels = 3
 				#sunni_rebels = 3
 			}
-			random_owned_area = {
+			if = {
 				limit = {
-					OR = {
-						area = algiers_area
-						area = barbary_coast_area
-						area = tafilalt_area
-						area = hautes_plaines_area
-						area = north_saharan_area
-					}
+					ai = no
 				}
-				change_religion = sunni
-				change_culture = moroccan
-				nationalist_rebels = 3
-				#sunni_rebels = 3
+				random_owned_area = {
+					limit = {
+						OR = {
+							area = algiers_area
+							area = barbary_coast_area
+							area = tafilalt_area
+							area = hautes_plaines_area
+							area = north_saharan_area
+						}
+					}
+					change_religion = sunni
+					change_culture = moroccan
+					nationalist_rebels = 3
+					#sunni_rebels = 3
+				}
 			}
 		}
 	}

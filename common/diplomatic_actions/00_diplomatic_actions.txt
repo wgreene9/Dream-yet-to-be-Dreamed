@@ -147,18 +147,18 @@ declarewar = {
 	condition = {
 		tooltip = CANNOT_DECLARE_WARS_TEUTONS_HRE
 		potential = {
-			ai = yes 
+			ai = yes
 			has_country_flag = teu_joined_the_hre
 			FROM = { is_part_of_hre = yes }
 		}
-		allow = { 
+		allow = {
 			FROM = { is_part_of_hre = no }
 		}
 	}
 	effect = {
 		on_war_declaration_effect = yes
 		if = {
-			limit = { 
+			limit = {
 				mission_completed = hun_the_anatolian_threat
 				NOT = {
 					has_country_flag = hun_declared_first_war_against_tur
@@ -172,7 +172,7 @@ declarewar = {
 			set_country_flag = hun_declared_first_war_against_tur
 		}
 		if = {
-			limit = { 
+			limit = {
 				has_country_flag = nor_norwegian_independence_modifier
 				FROM = { tag = DAN }
 			}
@@ -221,7 +221,7 @@ declarewar = {
             set_global_flag = flavor_ita_7_fired
             every_elector = {
                 limit = {
-                    NOT = { 
+                    NOT = {
                         OR = {
                             alliance_with = ROOT
                             is_subject_of = ROOT
@@ -298,9 +298,9 @@ allianceaction = {
 		allow = {
 			OR = {
 				NOT = { has_government_attribute = cannot_ally_non_republics_or_non_rev }
-				FROM = { 
+				FROM = {
 					OR = {
-						government = republic 
+						government = republic
 						is_revolutionary = yes
 					}
 				}
@@ -318,7 +318,7 @@ allianceaction = {
 		}
 		allow = {
 			OR = {
-				government = republic 
+				government = republic
 				is_revolutionary = yes
 				NOT = { FROM = { has_government_attribute = cannot_ally_non_republics_or_non_rev } }
 			}
@@ -451,7 +451,7 @@ takeondebt = {
 influence_nation = {
 	effect = {
 		change_asha_vahishta = { value = 2 }
-		
+
 		if = {
 			limit = {
 				has_country_flag = GER_buff_influence_nation_flag
@@ -466,7 +466,7 @@ influence_nation = {
 intervene_in_war = {
 	effect = {
 		change_asha_vahishta = { value = 50 }
-		
+
 		if = {
 			limit = {
 				has_country_flag = GER_buff_great_power_interactions_flag
@@ -658,13 +658,13 @@ abandon_union = {
 form_coalition = {
 	condition = {
 		tooltip = MINAGGRESSIVEEXPANSION
-		potential = {	
+		potential = {
 		}
 		allow = {
 			has_opinion_modifier = {
 				modifier = aggressive_expansion
 				who = FROM
-			}		
+			}
 			NOT = {
 				has_opinion_modifier = {
 					modifier = aggressive_expansion

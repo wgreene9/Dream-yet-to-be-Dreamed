@@ -48,7 +48,7 @@
  mechanic_republican_subject_gain_republican_yes:"§YqQŒT6R^SýV§!·ƒ—V §G+1.00§! qQŒT.Oßu"
  mechanic_no_religious_cb_yes:"§Ry(u§!±Rbt1u0§Y1Wb§!0ŒT0§Ynd–Vïz§!0"
  mechanic_has_special_tax_for_overlord_yes:"—‰šRgTvQ—RINýV4³uzK"
- mechanic__yes:""
+ mechanic_min_autonomy_10_in_new_world_yes:"»lN§Y°e'YF–§!wýN·ƒ—V §G-10.0§! ,g0Wê»l¦^"
  mechanic__yes:""
  mechanic__yes:""
 
@@ -58,14 +58,6 @@
  desc_gov_coastal_government_DD:"Ù=fN*Nwm¸SwýNÿ1uŽNbìN„v?eœ^:g6RÏQS†Né`Z0"
  republican_subject_gain_republican_modifier:"^SýVqQŒT.Oßu"
  desc_republican_subject_gain_republican_modifier:"YNbìN—RINýV„vàeÁycüRÿbìNŒRhQtã‰†NqQŒT0"
-
- MAHDI_COUNTRY:"lškêýV"
- MAHDI:"lškê"
- TLC_union:"ÈTjSœÉbTwßv"
- EMIR_OF_EMIR:"I`ÃWs|S"
-
- FED_EMPIRE:"Tw¦^ýV"
- GER_MINISTER:"–™øv"
 
  #?eœ^:g6R
  ability_DD_AFR_holy_war_mechanic:"§O1WbípÅ`§!"
@@ -278,21 +270,31 @@
  monthly_DD_ALG_humanity_power:"g¦^Î‘'`"
  DD_ALG_humanity_power_gain_modifier:"Î‘'`·ƒÖSîOck"
 
+ DD_NED_republican_vs_monarchy_gain_modifier:"Cg›Rs^aˆîOck"
+ monthly_DD_NED_republican_vs_monarchy:"g¦^Cg›Rs^aˆ"
  ability_DD_NED_election_mechanic:"§Y<S·VpQCg›Rs^aˆ§!"
  DD_NED_republican_vs_monarchy:"gb?evs®‹•"
- DD_NED_republican_vs_monarchy_desc:"<S·VpQ„vCg›R-NÃVËYÈu(Wgb?ežRlQ²RN'Y®‹OKNô•>PœeÿTwTw„v?eœ^1SÏPN*NÍSYØS¨R„v)Yäy0Ç˜RXTûNMQÿ?e»lÞz‰NN®‹O©º‹ÿgb?eN®‹•ý(WN­eÕ‹þVqVÍTte*N?eœ^0Nº‹=fÐcTTIN>mb=fqQŒT>m„v®‹•ÿØ=fûN‹T-N.Y>mb=f0W¹e>m„vwcwÿNO0W„vËhKbìNýêS	gN*Nîv„v:Œcµc<S·VpQ„v¸uLrKS0\n\nSV§YCg›Rs^aˆ§!NOŽN§O0§!öeÿNMO§Yÿbšš§!‹sg„v§Ygb?e§!Sb:Nßu»lwv^ôv0R‰k¡NMbOÛLˆ	>N0\n\nSV§YCg›Rs^aˆ§!'YŽNIrŽN§M0§!öeÿNMO§YqQŒT>m§!„v§Y®‹•§!Sb:Nßu»lwv^§Y4§!t^NJSÛLˆ	>N0\n\nÏk§O-20§!Cg›Rs^aˆÙuˆNÿ\nF–›QÄ‰!jNP–: §G+5.0%§!\n3zšR¦^±‚9îOck: §G-5.0%§!\nTYuQXTîOck: §G+5.0§!\nt^¦^ckßu'`: §G+0.5§!\n\nÏk§M+20§!Cg›Rs^aˆÙuˆNÿ\nwm›QÄ‰!jNP–: §G+5.0%§!\nuµNHe‡s: §G+5.0%§!\n8fHe‡s: §G+5.0§!\nhQNS8fÞz‰N›R: §G+5.0%§!\nt^¦^ckßu'`: §R-0.25§!\n "
+ DD_NED_republican_vs_monarchy_desc:"<S·VpQ„vCg›R-NÃVËYÈu(Wgb?ežRlQ²RN'Y®‹OKNô•>PœeÿTwTw„v?eœ^1SÏPN*NÍSYØS¨R„v)Yäy0Ç˜RXTûNMQÿ?e»lÞz‰NN®‹O©º‹ÿgb?eN®‹•ý(WN­eÕ‹þVqVÍTte*N?eœ^0Nº‹=fÐcTTIN>mb=fqQŒT>m„v®‹•ÿØ=fûN‹T-N.Y>mb=f0W¹e>m„vwcwÿNO0W„vËhKbìNýêS	gN*Nîv„v:Œcµc<S·VpQ„v¸uLrKS0\n\nSV§YCg›Rs^aˆ§!NOŽN§O0§!öeÿNMO§Yÿbšš§!‹sg„v§Ygb?e§!Sb:Nßu»lwv^ôv0R‰k¡NMbOÛLˆ	>N0\n\nSV§YCg›Rs^aˆ§!'YŽNIrŽN§M0§!öeÿNMO§YqQŒT>m§!„v§Y®‹•§!Sb:Nßu»lwv^§Y4§!t^NJSÛLˆ	>N0\n\nÏk§O-20§!Cg›Rs^aˆÙuˆNÿ\nF–›QÄ‰!jNP–: §G+5.0%§!\n3zšR¦^±‚9îOck: §G-5.0%§!\nTYuQXTîOck: §G+5.0%§!\nt^¦^ckßu'`: §G+0.50§!\n\nÏk§M+20§!Cg›Rs^aˆÙuˆNÿ\nwm›QÄ‰!jNP–: §G+5.0%§!\nuµNHe‡s: §G+5.0%§!\n8fHe‡s: §G+5.0%§!\nhQNS8fÞz‰N›R: §G+5.0%§!\nt^¦^ckßu'`: §R-0.25§!\n "
 
  ability_NYAB_NED_colony_mechanic:"§Y<S·VpQ–klè§!"
+ monthly_NYAB_NED_colony_power:"g¦^–kl¨PY"
+ NYAB_NED_colony_power_gain_modifier:"–kl¨PYîOck"
  NYAB_NED_colony_power:"–kl¨PY"
- NYAB_NED_colony_power_desc:"SV§Y–kl¨PY§!'YŽN§G100§!£icon_colonial_growth£öeÿÏk!k–klw:N–kl0W&^»SšRESwöeÿS˜YžX R§G100§!£icon_colonial_growth£ÿøv”^„vpe<PSÎN§Y–kl¨PY§!-Ncbd–0§Y–kl¨PY§!§RNán§!§G100§!£icon_colonial_growth£öeÿdk:g6RNuHe0\n\nåNNLˆ:NïSåNžX R§Y–kl¨PY§!ÿ\n-eRJR§Y^—wmYwýN§!„vÑSUS¦^öeÿwýNÏk§Y10§!ÑSUS¦^ÙuˆN§G50§!£icon_colonial_growth£ÿóY§R250§!£icon_colonial_growth£0N³§Y10§!ÑSUS¦^„vwýNêSÙuˆN§G25§!£icon_colonial_growth£0\n"
- NYAB_NED_colony_fever_title:"@NED<S·VpQ–kl¡‹RI`NS£icon_colonial_growth£"
- NYAB_NED_colony_fever_desc:""
- NYAB_NED_colony_fever_tt:"–kl¨PYÿ§G[Root.ned_colonize_expansion_value.GetValue]§!£icon_colonial_growth£\n"
- ned_colonize_expansion_value:"–kl¨PY"
- NYAB_NED_colony_fever_tt1:"îvMRbìN„v–kl¨PYO(uÅ`µQÿ§G=T(u§!\n"
- NYAB_NED_colony_fever_tt2:"îvMRbìN„v–kl¨PYO(uÅ`µQÿ§Ry(u§!\n"
+ NYAB_NED_colony_power_desc:"–kl¨PY=fbìNýV¶R:N–kl0WÆQY„v¡‹R0N,‚egô‹YYÊv„U0\n\nåNNLˆ:NïSåNžX R§Y–kl¨PY§!ÿ\n-ÑSUS¦^ óY§G+5.0§!\n-eRJR§Y^—wmYwýN§!„vÑSUS¦^öeÿwýNÏk§Y10§!ÑSUS¦^ÙuˆN§G50§!–kl¨PYÿóY§R250§!–kl¨PY0N³§Y10§!ÑSUS¦^„vwýNêSÙuˆN§G25§!–kl¨PY0\n\nÇ§YwýN–kl§!Lub—óSNÒ‰„v	c®”ÿbìNïSåN±‚9§R500§!–kl¨PYú^Ëz§YÓbRƒ:S§!0\n "
  NYAB_NED_colony_fever_tt3:"SV§Y–kl¨PY§!§G=T(u§!öeÿÏk!k–klw:N–kl0W&^»SšRESwöeÿS˜YžX R§G100§!£icon_colonial_growth£ÿøv”^„vpe<PSÎN§Y–kl¨PY§!-Ncbd–0§Y–kl¨PY§!§RNán§!§G100§!£icon_colonial_growth£öeÿdk:g6RNuHe0\n\nåNNLˆ:NïSåNžX R§Y–kl¨PY§!ÿ\n-eRJRÑSUS¦^öeÿwýNÏk§Y10§!ÑSUS¦^ÙuˆN§G50§!£icon_colonial_growth£ÿóY§R250§!£icon_colonial_growth£0N³§Y10§!ÑSUS¦^„vwýNêSÙuˆN§G25§!£icon_colonial_growth£0\n"
-
+ DD_NED_buy_colony_1:"VÓb±R.O"
+ DD_NED_buy_colony_1_desc:"Ÿ±RºNìNúQwmÿMRŽV*gåw„vÜ¹e0SV6qÙïSýw‰±‚NN¹p±R.ODÑ‘0\n "
+ DD_NED_colonial_growth_2:"–klžX•"
+ DD_NED_colonial_growth_2_desc:"–klNýwÅNíQê?aÿ	göePmNïSåNSV0W˜R¹ecüRNN0\n "
+ DD_NED_colonial_growth_2_tt:"êS‰§Y–kl¨PY§!	góS§G+200§!ÿÏkg§Y–klw§!:N–kl0WVeQûylöe1SO·ƒ—V˜Y„v§G+100§!ûylÿv^ûyd–ùR”^„v§Y–kl¨PY§!0§gÿå‹:g6RùRÓbRƒ:SNuHeÿàV:NyY¡l	g–klw&^eg„vûyl0	ÿ§!\n"
+ DD_NED_colonial_growth_2_tt_clr:"îvMR§M–klžX•§!:g6Rÿ§G=T(u§!\n"
+ DD_NED_colonial_growth_2_tt_set:"îvMR§M–klžX•§!:g6Rÿ§Ry(u§!\n"
+ DD_NED_anto_colonize_3:"ê¨R–kl"
+ DD_NED_anto_colonize_3_desc:"ÇSú^Ëz–kl0W„vCg›RˆcCgÙuÁyºNØR¢clQøSÿbòTÏuïSåN„˜Á‰–kl0WO‚YTè–T%fr,‚nnN­e0W’QúQeg†N0\n "
+ DD_NED_anto_colonize_3_tt:"SV§Y–kl¨PY§!	góS§G+500§!öeÿÏkt^N!kÿbìNO±‚9§R-500§!–kl¨PYÿ–:g(W§Y–klÝ»y…Q§!„v§Y*g–klwýN§!ú^Ëz§YÓbRƒ:S§!ÿNO…Ç–klwpeÏ‘	ÿóY§G10§!*N0‚YœgòTÏu¾0R–kl0WNP–ÿRO9e:N:N–:g–kl0WžX R§G+100§!ûyl0\n\nå‹HeœguHegô•ÿ§Rybk–kl§!ÿÏk*N–klw˜YÙuˆN§G+5§!g¦^–kl¨PY0\n"
+ DD_NED_anto_colonize_3_ttt:"gÑ5t^¡l	g9eØSÇê¨R–kl"
+ DD_NED_anto_colonize_3_tt_clr:"îvMR§Oê¨R–kl§!:g6Rÿ§G=T(u§!\n"
+ DD_NED_anto_colonize_3_tt_set:"îvMR§Oê¨R–kl§!:g6Rÿ§Ry(u§!\n"
 
  #?eœ^9ei—
 
@@ -440,10 +442,10 @@
 
  DD_NED_united_province_reform:"<S·VpQTwTw"
  DD_NED_united_province_reform_desc:"(W'k2m„vNOTINýV-Nÿ<S·VpQ=fN*Nt^‰ÈSGYyr„vyr‹O0(WÕl‹Vag‡eNÿ<S·VpQ=f1uNO0Wø‹wqQTÄub„vTwTSOÿwãNhˆTwNwcw„v<S·VpQ'Y®‹O=fTwTw„vgØšCg›R:g„g01uŽNÿbšš²N‹sŒTÖN„vTçuwìNùRŽNNO0WìrËz„vzúQ!.sÿ†˜üR<S·VpQ„vgb?eNLw1u†SãNÿbšš²N‹sN­ˆÅbûN0te*N<S·VpQTwTw„v?e»lýôVÕuNwgb?eN®‹•„vTjONÞz‰NUSVÿbVb†NNÍyìryr„v-N.YN0W¹e0TINNqQŒTøv’N6R¦u„v?e»lSOû|0"
- DD_NED_empire_subject_reform:"<S·VpQ^ýVI`cw–:S"
- DD_NED_empire_subject_reform_desc:""
+ DD_NED_empire_subject_reform:"<S·VpQ^ýVNXT–:S"
+ DD_NED_empire_subject_reform_desc:"NO0WNXT–:S=fôv^SŽN‡v^ÿmN1S=f—¨NËev–¬‚¶RÏe„v‹s²R†˜0W0(W.OßuNÿN,‚1u‡v^ûN‹T„vSV0WI`cwNegê‹s²R„v‹s²RNXTÿsSDd?e	ÿßu»l0(W<S·VpQwINTÿI`cwn¦l:NZ†LwÿLwCg«ˆDd?eŒTôVÕuÖN„vÔYXTOÖSãNÿãNhˆ‹s²Rßu»lNO0W0"
  DD_NED_kingdom_reform:"<S·VpQ‹sýV"
- DD_NED_kingdom_reform_desc:""
+ DD_NED_kingdom_reform_desc:"(W«ˆûN‹T:N<S·VpQoR‹sTÿ¦u?–‰ÆY‹sPRMbwckb:N†N<S·VpQ„vTÕl†˜IN0KS¡r(WÙ›Nt^Ì‘<S·VpQNôv=f^ýV„vàV¬rÿFO¦u?–‰ÆYmN(W—f0WÌ‘N­e R:VêñTùRNO0W„vŒcµcÿÖN„vTÔˆNãNåNoR‹s„v«ŽýNßu»lÙÌ‘0àVdkÿ(W±R^ìrËzTÿ<S·VpQËzIRb:N†NN*N-N.YÆ–Cg„vN6RTINýVÿwþfÏuHeàVŽN‡v^„v^ýV‘šëXâVÿvQ(WNO0W„vRâV	ébß–NO0WTINÿb:N†N<S·VpQ‹sýV?eœ^-N„vÍ‘‰qVÍT›RÏ‘0"
 
  #T2
  NYDD_ML1_equal_reform:"O¯epQs^IrŸSR"
@@ -497,6 +499,12 @@
  NYDD_MLO_renaissance_reform_desc:"jO:N‡ez‚YtQwn0W„vbìNÿ	gÅV‰'Y›R¨cLˆ^©R‡ez‚YtQ„vAmLˆ0ÙùRbìNêS	g‹YY0"
  NYDD_MLO_praliament_rev_reform:"i—‹T®‹O"
  NYDD_MLO_praliament_rev_reform_desc:"jO:Ni—‹T„vn4Yÿa'Y)R'Y®‹O«ˆ9eÄu:Ni—‹T®‹Oÿ ReQ†NôfYãNhˆs^lŒTFUºN„v-^MO0bìN=f(WºNl„v.^©RN·ƒ—V„vÜw)Rÿê6q”^å‹ÝO²bºNl0"
+
+ NYDD_NED_german_noble_reform:"·Va×VfkËR"
+ NYDD_NED_german_noble_reform_desc:"–NwDd?e„vÜw)RÿôfY„v·Va×V5Ïev˜ÿf†NÍSÛS<S·VpQ5Ïe„vMOnÿ·ƒS<S·VpQ„vW0W0Ù›N·Va×V°e5'YY=f`—›QŸR—V0RVYO„vfkËR5ÏeÿOVœQNNW0W0ÖNìN„vTãNOçeTS›Q–ÿàVÚ‹ŽNTINÿ=fbìN›Q–„v-NZW›RÏ‘0wvQÖN<S·VpQ„vN­ˆ5ÏeÇHeàVŽNbìN„v?eœ^ÿmN«N	gT7hØš5ws^Ir„v0WMOÿEQSVDd?e?eœ^„v‰Lw0¸‹Y<S·VpQ5ÏeïygÂSN–klNwmY8fÿl‹W:N°eFUN5ÏeÿÂSNTÍyµNN•bD0·Va×VfkËRN<S·VpQN­ˆ5ÏeâVÓuNô„vTjOÿÅVSO—VbìN„výV¶Rôf RØšHew:V'Y0"
+ NYDD_NED_republic_legacy_reform:"'YTßvWµN"
+ NYDD_NED_republic_legacy_reform_desc:"KS¡rqQŒTTßv‚YTf±‚N°sÿ(W<S·VpQìrËzi—‹TÜw)RT1SÅã‰SOÿFOƒROçeÙubìNYuN†NNïSýVÆ‰„vWµN0<S·VpQ„vTï5ÏeìNòT`Nï`ŽN(WýVO-N±bâVÖS–fÿRS:NN*N*Nøv’NÓußv„v?e»lâVSOÿâVÓu(Wgb?eÿ®‹•ÿbvQÖN„vÀNHN†˜üRºNir„v^N0ÙNÅNÐcØš†NbìN?eœ^„v³QVr(Ï‘ÿØýwYSO°sv^án³T¹eÉ‹Bl0w(WýV¶R—‰„vöePÿ<S·VpQ„v5ÏeìNmNýwâVÓu(WNwÿÍ‘°sSVt^'YTßv„vTjO¾|^y0"
+
  #t3
  NYDD_ASU_autonomy_reform:"0W:Sê»l6R¦^"
  NYDD_ASU_autonomy_reform_desc:"KS¡r(WTINNbìN=fN*NßuN„v^ýVÿhQOÔk)RšN„v†˜WýHeàVŽNNMOTINÿFOJS›S5Ïeåb	gèT'Y„v0ÌRÿW0WNqVÍT›RÿÇ»S.Oßu„v(„)RKQÕlN?–Éb=OºN„veQµOO—VT*N0W:S¿R›Røv’NR”–ìrËz0NdkTöeÿôT¯eKQºNÿ RðlW<SšNºNÿidSºNN¿lwm…QF–„vÛwþvmNüRôøv’NKNô•²QzN­e0àVdkbìN	ébÇ‘(u0W:Sê»l6R¦^ÿÙuˆNT0Wê»lCgÿS0W¹eÛwþvlûy0RT*Nê»l0W:SKNô•ÿO—VÖNìNøv’NÞz‰Nw^—LeÆ‰-N.Y?eœ^0ÙSýw	gHeM–NOT0WùR-N.Y„vÍS—bÈp¦^v^ R:VRV^Saÿ0W¹e?eœ^S(Wz6eÿ8fÿËzÕlÿøSÕlNåb	gNšR„vìrËzCg›Rÿv^ÝuùRàVÚ‹ŽN^ýV?eœ^0"
@@ -534,6 +542,11 @@
  NYDD_MLO_expand_parliament_reform:"lÏeãNhˆâV"
  NYDD_MLO_expand_parliament_reform_desc:"–NwbìNýV¶R†ußW„vib'YÿŸSHQÅNÅNêS	ga'Y)RºN„v®‹OòTÏuNýwán³—‰0bìNSHeÿN·^¯efW(ƒlQO®‹„vbŸRÏuŒšÿS®‹OmNRR:NlÏeãNhˆâVÿÐcGS®‹O„vHe‡s0"
 
+ NYDD_NED_colonial_reform:"<S·VpQ–klè"
+ NYDD_NED_colonial_reform_desc:"–Nw°e*‚ï„vVŸÿbìN„v–klIm¨RŠegŠImÃÿuónb:N†NbìN„vIN‰îvhN¹eT0àVdkÿþfÏu¾‹Ëz(W8fèN„v–klžR‹NYŠegŠ×S0RÍ‘Æ‰ÿÈuŽN«ˆGS<h:NN*N°e„vckVèè•<S·VpQwmY–klè0å‹èè•1<S·VpQ„v–kl0ºNãS0wmYFUN0†˜WVÓbŒT–kl›Q‹NIrÿèe(W:N<S·VpQ„vyIywªR›RÑSUS0¡rt0ib.VNR–kløvsQµNNN‹N¡Rÿv^N8fèŒTwm›QTwû|ÆRR0"
+ NYDD_NED_colonial_reform_modifier:"–klè¡rt"
+ desc_NYDD_NED_colonial_reform_modifier:"°e'YF–w=fNGrÎ˜4lR0W0"
+
  #t4
  NYDD_ASU_religion_happy_reform:"—RYeÁˆ2RNb"
  NYDD_ASU_religion_happy_reform_desc:"—RYeÁˆ2RNbgée:NYe—R<hÌ‘Øš)RkNNˆcaÿ1uYfbOR¾‹„v—RYeÕl­^ÿ¡R2RVïzNn^yLˆ„V0(WQVgÐ¨RÜw)RTÿ‹sýV„vOÔk)RšN—RYeÁˆ2RNbjO:N°e„v¡R2R:g„g:N‹s²Rg¡RÿŒågÿ¡R2RÿYZVïzÿôu²bYeOCgZv^S)YIN„vYeINñmeQ=‰V0R°e6eY„vW0W0NYýV±R.O„vIRgpSaŒNTÿžRE–N„v—RYeÁˆ2RNbåNz^%Nfÿ¡R2RlQckNYtºNSwû•T0"
@@ -552,6 +565,9 @@
  #1.1
  NYDD_BOH_sub_utraque_specie_reform:"—RYeŒTã‰"
  NYDD_BOH_sub_utraque_specie_reform_desc:"ÉbNí‹0sub utraque specie0\na:NºNºNs^Irÿ=fW„Táw¯e1Wog>mÿutraque	ÿ„vwn0(Wlb·áw¯e»SNTÿý–ÖN„v1Wog>mnb:Nâl‰s|šN„vINüR—RYe>m+RÿýBlYeO9ei—0–Nwáw¯eb‰NJTNµkK„ÿbìNmNå‹%VTýV¶R…Qè„vRÂˆÿçuíuÝOcNWlš„vqQÆ‹ŒTTjOÿsS2NÍybVVN„v1W™ÿê1u.O­dyó—ÿJRÏQYeOW0WNYeO^yLwÄ‰ƒIr9ei—…Q¹R0"
+
+ NYAB_NED_humanist_reform:"¥c³uºN‡eININ"
+ NYAB_NED_humanist_reform_desc:"êÎNO'Y„vòTfR¶ROÉb¯eŒåNegÿNO0WýV¶R1Sb:N†NºN‡eININòTfR„vGdîr0=föeP©‹ºN‡eININòTfRb:NýV¶RNïSRrR„vNèR†N0"
 
  #t5
  NYDD_ASU_morran_army_reform:"VìSidSºN"
@@ -575,6 +591,8 @@
 
  NYDD_BOH_hussite_order_reform:"áw¯e‘šëXâV"
  NYDD_BOH_hussite_order_reform_desc:"åNlb·áw¯eKNTú^Ëz„v‘šëXâVÿgR=f:N†NQe‰kvb2Oÿ°s(Wnb:N¨‹OVïzVYe„vfkÅˆîOO0"
+ NYDD_BRB_empire_knight_reform:"^ýV‘šëXâV"
+ NYDD_BRB_empire_knight_reform_desc:"^ýV‘šëXâV=fôv^SŽN‡v^,gºN„v‡v¶R‘šëXâVÿ1ug¾|•àVÚ‹„v5Ïe‘šëXÄubÿHeàVŽNÌS4YpžKN Q„vINºN0(W–:Sßu»lRgÿ:N†Nôf‹Y„vßu»lŒTµc6RNO0WÿèR‘šëXâV«ˆ‡v^c>m»S.^©RôucNO0Wéy^ÿTöejO:N‡v²R‰RÒc(WNO0W„v<wiw0FO(W•t^=tg„vqVÍTNÿ^ýV‘šëXâV„vNO0WRèòTÏub:N†NNO0W–:SgÍ‘‰„v›Q‹N¾|ñ‚ÿàV:NI`è¾‹(W—g!X„v?–S‰v·ÔkîhÎW!XÿmN«ˆðy:N?–S‰v‘šëXâV0"
 
  #t6 T®‹âVSO
  NYDD_ASU_zixunhui_good_reform:"KCg¨T®‹O"
@@ -608,6 +626,12 @@
  NYDD_LAN_13_persons_reform:"AS	NºN®‹‹NO"
  NYDD_LAN_13_persons_reform_desc:"nêŽN0O'Yw0m&OPO··V·Ž,rGY0W¹e»ltSO6R„vAS	NºN®‹‹NO(WgVËYêS=fN*N¡rtÎW^N0W:S„v'Y®‹Oÿ«ˆðyKN:NNASºNÔYXTO0w–NwŽ,rGY¶RÏe„vÑSUSÿÙNSO6R«ˆ9eÛTb:N†Na'Y)R„v0qVPR…Q–00ºNpe«ˆ)ÏQ:NAS	NºNÿ1uNMOYe—RyrOÿASŒNMOegêT'YTjOw¶RÏeSV6qSìbŽ,rGY„v0qVPRè•0ìNÄubÿjO:Nfb—N?eœ^ŒT®‹O„vU^T®‹‹NOeg…©Rgb?e0"
 
+
+ NYAB_NED_staten:"<S·VpQ	Nµu®‹O"
+ NYAB_NED_staten_desc:"<S·VpQ	Nµu®‹OÿStaten-Generaal	ÿ=f<S·VpQƒX…QNb	g†˜0W„v'YOÿ1uTw…Q„v5ÏeÿYeëXÿ^lãNhˆÂS Rÿèe(WŽrSz6eÿ2SvQ=fÇ3zšRŒTOSŒwµu'^0¢RÂ‰N²‹ÿ<S·VpQ„v	NµuO®‹ÃOÛ†N<S·VpQ„vÝQZw›Rÿ©‹Tw„vºNlaÆ‹0R<S·VpQjO:NN*NýV¶R„v‚iõVbVb0N,‚egô‹ÿ	Nµu®‹OS1uTw„vwcwOSFUìSVÿ6qTNTw„vT6–µuOSFUŒ2Rø‹‚YVz0ËzÕlIrýV‹N0"
+ NYAB_NED_staten2:"<S·VpQýV¡RÔYXTO"
+ NYAB_NED_staten2_desc:"(WÏu†Sø‹Y‹N¡RAuÙVTÿýV¡RÔYXTOÿde Raad van State	ÿnÑSUSweg0\nÖN„vMR«Ž=f8^‰šãNhˆâV>NžR„v	NµuO®‹0N	NµuO®‹‰|<Oÿ8^‰š	NµuO®‹ÍN6q1uTw„vãNhˆLˆ‹N01uŽN‹N¡R„v'të'`NöeHe'`ÿÖNìN	gôf'Y„vzzô•¿OœRLˆ‹NÿÖNìNžRE–NmNO:N†NÅZPúQ³QšRw(WÁy•^NÛLˆôfY„vOSFUŒT¥YOS0®‹OÏkhT1uNTNT0W:S„vãNhˆINcÿv^N	gNTžR‹NXT(W:W°‹UV0àeº‹úQ-^„vãNhˆºNpe‚YUOÿKS¡r-^MOpeÏ‘	gP–ÿFOTwïSåN–ÃVNb2k0W>múQãNhˆ	ÿÿÏk*N0W:SýêS	gNhy0ýV¡RÔYXTOS	úQ<S·VpQT*N¹eb—„v?eVrÿSìb›Q‹N0ÏuNm0ib.VIrv^ûN‹Tøv”^„vè•0"
+
  #7 Lˆ?e
  #1.1
  NYDD_FRA_zongcan_reform:"I`ÂSŒY"
@@ -619,12 +643,18 @@
  NYDD_LOM_reformed_freestate_reform:"9eÄuê1u¦"
  NYDD_LOM_reformed_freestate_reform_desc:"þfÏuºNìNÙ7hÄ‹÷NåNMR„vê1u¦SOû|0âeNÿmNNÿØN0FO°s(Wÿ9‚°e„vê1u¦SOû|—¼dRVeg0yYS&^Ùua'Y)RºNCNóNb	gºNàewz„vÊ`œUãSYr0"
 
+ NYDD_NED_office_reform:"ýV¡RØyfN"
+ NYDD_NED_office_reform_desc:"NN,‚„v0W¹e˜RÚPŒT?eœ^˜RXTNTÿ<S·VpQýV¡RØyfN=fN²ôv¥cT<S·VpQgØš-N.Y?eœ^1„vLwN¾|ñ‚˜RÚP0ÖNìN„vûNMQÿKfGSNŒûN1uýV¡RÔYXTO1ÿvQ…Q¹RµmÖvT?eœ^èè•„vgØš³QVråTjOÿåN…©RTèè•–™uó=fýV¶RCQ–™0(W0W¹eTwÿÖNìNT7h=f¡rtžRE–?e¡R„v8hÃV˜RÚPÿ10W¹eT‰|?eœ^‹N¡R»ltåTjOv^T-N.Y¥bJT0"
+
 
  #8 ÏuNm
 
  #1.1
  NYDD_BOH_invite_german_reform:"Ž÷‹·Va×Vûyl"
  NYDD_BOH_invite_german_reform_desc:"âl‰s|šNýV…QÍN6q	g'YÏ‘àeºNESOO„vîh—gŒTïSVÑS„vw0W0bìN”^å‹Ž÷‹±›N¡l	gW0W„v·Va×VœQleg0Râl‰s|šN„vW0WNVÑS0ÙS	g©RŽNVÑSâl‰s|šN^²ˆ„vW0WÿibEQSú^DnNºN›R0TöebìNØïSåNfR`N·Va×VåT.S„vŽb=gÿz˜¿O6eÖNìNN›NØš˜„vz0"
+
+ NYAB_NED_state_govern:"4l¡RÔYXTO"
+ NYAB_NED_state_govern_desc:"–NwNO0W«ˆ’cr^(uŽNœQNÿ¡rt4l¡R„vû|ßuÄuÇu4l¡RÔYXTOÿwaterschap0heemraadschap	ÿúQ°s†N02X2–ŒT)W0u1uôv¥c×SÊvwú^.ŒTôu²bÿIN‰=fœQlŒTW0WNb	gw0N8n„vœQlN—VNØNúQØšf„vôu²b9ÿw…QF–„vESlŽVŽVÒbÝuôu²bÐc2–ÿàVdkTeg9e:N†NSV0W5ÏeûN‹TINüR04l¡RÔYXTO«ˆˆcˆNgbÕlCgÿïSåNùRZÁwÐ³l„vºNÛLˆYZÿl‹‚YZ>kuó‰kR0,rN*N4l¡RÔYXTObËzŽN12Nªuÿ8^µc6RN*NUSìr„v)W0ub2XkW0"
 
  #9 TÕl'`
  NYDD_FRA_sunking_reform:"*Y3–‹s"
@@ -644,6 +674,11 @@
  #10
 
  #4YTˆ0?eœ^TWR
+ MAHDI_COUNTRY:"lškêýV"
+ MAHDI:"lškê"
+ TLC_union:"ÈTjSœÉbTwßv"
+ EMIR_OF_EMIR:"I`ÃWs|S"
+
  LOM_UNION:"Twßv"
  LOM_ADM_RULER:"Lˆ?e˜R"
  LOM_GREAT_ADM_RULER:"'YLˆ?e˜R"
@@ -652,6 +687,13 @@
  DD_SILING:"^ýVøSäN"
  HOLY_FEM:"1WsY"
 
+ FED_EMPIRE:"Tw¦^ýV"
+ GER_MINISTER:"–™øv"
+ 
+ EMPIRE_kommissariat:"^ýVNXT–:S"
+ NED_REGENT:"Dd?e"
+ NED_ZONGDU:"I`cw"
+ NED_VICEKING:"oR‹s"
  NED_ZHIZHENG:"gb?e"
  NED_ZHIZHENG_fem:"sYgb?e"
  NED_YIZHANG:"®‹•"
@@ -688,6 +730,17 @@
  NYDD_biansai_reform:"¹^Xé…‹s"
  NYDD_biansai_reform_desc:""
 
+ NYDD_nantian_xuanzhen_reform:"±R?eb–"
+ NYDD_nantian_xuanzhen_reform_desc:""
+ NYDD_nantian_warlord_reform:"WS)Y›Q–"
+ NYDD_nantian_warlord_reform_desc:""
+
+ NYDD_heishui_zongbing_reform:"Ñž4lI`uQœ^"
+ NYDD_heishui_zongbing_reform_desc:""
+ NYDD_heishui_dubo_reform:"Ñž4lý=O"
+ NYDD_heishui_dubo_reform_desc:""
+
+
  NYDD_shogunate:"*Y?eTwTU^œ^"
  NYDD_shogunate_desc:""
  NYDD_suwo_reform:"Ï‚b‹sg"
@@ -711,6 +764,14 @@
  TIANZI: ")YPR"
  HUANGCHAO:"‡vg"
  HUANGDI:"‡v^"
+ XUANZHENGSHI:"±R?eO"
+ DAXUANZHENGSHI:"'Y±R?eO"
+ ZONGBINGFU:"I`uQœ^"
+ ZONGBING:"I`uQ"
+ GUZHEN:"úVG•"
+ DUBO:"ý=O"
+ DADUFU:"'Yýœ^"
+ DADUBO:"'Yý=O"
 
  DAIJIN:"'Yã"
  KANPAKU:"sQ‹v"

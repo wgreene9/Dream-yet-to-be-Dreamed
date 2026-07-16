@@ -273,6 +273,7 @@ barracks = {
 	}
 	on_built = {
 		DD_on_any_built_effect = yes
+		DD_on_barracks_built_effect = yes
 		if = {
 			limit = {
 				FROM = {
@@ -317,6 +318,7 @@ barracks = {
 	}
 	on_destroyed = {
 		DD_on_any_destoryed_effect = yes
+		DD_on_barracks_destoryed_effect = yes
 		if = {
 			limit = {
 				FROM = {
@@ -889,6 +891,7 @@ regimental_camp = {
 #	}
 	on_built = {
 		DD_on_any_built_effect = yes
+		DD_on_regimental_camp_built_effect = yes
 		add_development_from_building = {
 			building = regimental_camp
 			type = manpower
@@ -923,6 +926,7 @@ regimental_camp = {
 	}
 	on_destroyed = {
 		DD_on_any_destoryed_effect = yes
+		DD_on_regimental_camp_destoryed_effect = yes
 		remove_development_from_building = {
 			building = regimental_camp
 			type = manpower
@@ -1511,6 +1515,7 @@ training_fields = {
 
 	on_built = {
 		DD_on_any_built_effect = yes
+		DD_on_barracks_built_effect = yes
 		if = {
 			limit = {
 				FROM = {
@@ -1557,6 +1562,7 @@ training_fields = {
 	}
 	on_destroyed = {
 		DD_on_any_destoryed_effect = yes
+		DD_on_barracks_destoryed_effect = yes
 		if = {
 			limit = {
 				FROM = {
@@ -2066,6 +2072,7 @@ conscription_center = {
 	}
 	on_built = {
 		DD_on_any_built_effect = yes
+		DD_on_regimental_camp_built_effect = yes
 		add_development_from_upgrading_or_building = {
 			building = conscription_center
 			obsolete_building = regimental_camp
@@ -2102,6 +2109,7 @@ conscription_center = {
 	}
 	on_destroyed = {
 		DD_on_any_destoryed_effect = yes
+		DD_on_regimental_camp_destoryed_effect = yes
 		remove_development_from_building = {
 			building = conscription_center
 			type = manpower

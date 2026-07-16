@@ -210,5 +210,34 @@ country_event = {
 			# }
 		}
 	}
+	after = {
+		if = {
+			limit = { 
+				any_country = {
+					is_emperor = no
+					OR = {
+						has_country_flag = HOL
+						has_country_flag = BRB
+						has_country_flag = NED
+					}
+				}
+			}
+			every_country = {
+				limit = {
+					is_emperor = no
+					OR = {
+						has_country_flag = HOL
+						has_country_flag = BRB
+						has_country_flag = NED
+					}
+				}
+				country_event = {
+					id = DD_NED.59
+					days = 365
+					random = 365
+				}
+			}
+		}
+	}
 }
 

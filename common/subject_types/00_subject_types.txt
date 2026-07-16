@@ -204,24 +204,31 @@ default = {
 	modifier_subject = clear # Use this to clear after copy_from.
 
 	#subject
-
+	
 	modifier_subject = { # Otherwise, this only adds modifiers, and doesn't remove previously added.
 		trigger = {
 			hidden_trigger = {
-				OR = {
-					overlord = {
-						NOT = {
-							has_government_attribute = DD_remove_subject_debuff_ca
-						}
-						NOT = {
-							has_country_flag = DD_no_subject_debuff_flag
-						}
+				overlord = {
+					NOT = {
+						has_government_attribute = DD_remove_subject_debuff_ca
 					}
+					NOT = {
+						has_country_flag = DD_no_subject_debuff_flag
+					}
+				}
+				NOT = {
 					has_country_flag = DD_no_subject_debuff_flag_subject
 				}
 			}
 		}
 		modifier = subject_nation
+	}
+	modifier_overlord = {
+		modifier = DD_NED_49b_modifier
+		trigger = {
+			has_country_flag = DD_NED_english_trader_modifier_flag
+			tag = ENG
+		}
 	}
 	modifier_subject = {
 		modifier = DD_FRA_80a_modifier2
@@ -667,6 +674,36 @@ default = {
 		}
 	}
 
+	modifier_overlord = {
+		trigger = {
+			overlord = {
+				has_country_flag = DD_NED_50c
+			}
+			owns = 183 
+			183 = {
+				has_great_project = {
+					type = versailles
+					tier = 2
+				}
+			}
+		}
+		modifier = DD_NED_50c_modifier3
+	}
+	modifier_overlord = {
+		trigger = {
+			overlord = {
+				has_country_flag = DD_NED_50c
+			}
+			owns = 183 
+			183 = {
+				has_great_project = {
+					type = versailles
+					tier = 3
+				}
+			}
+		}
+		modifier = DD_NED_50c_modifier3
+	}
 
 	overlord_opinion_modifier = null # If not "null" it will look for a modifier with that name in 00_opinion_modifiers.txt and other files in that directory.
 	subject_opinion_modifier = null
@@ -741,6 +778,21 @@ vassal = {
 		}
 	}
 	modifier_subject = {
+		trigger = {
+			hidden_trigger = {
+				overlord = {
+					NOT = {
+						has_government_attribute = DD_remove_subject_debuff_ca
+					}
+					NOT = {
+						has_country_flag = DD_no_subject_debuff_flag
+					}
+				}
+				NOT = {
+					has_country_flag = DD_no_subject_debuff_flag_subject
+				}
+			}
+		}
 		modifier = vassal_nation
 	}
 	modifier_overlord = {
@@ -823,6 +875,9 @@ march = {
 					NOT = {
 						has_country_flag = DD_no_subject_debuff_flag
 					}
+				}
+				NOT = {
+					has_country_flag = DD_no_subject_debuff_flag_subject
 				}
 			}
 		}
@@ -911,7 +966,6 @@ daimyo_vassal = {
 	gets_help_with_rebels = no
 	separatists_become_subjects = yes
 	allows_taking_land_without_independence = yes
-	can_use_claims = no
 	forms_trade_companies = no
 	can_concentrate_development = no
 	can_send_tribute = yes
@@ -1042,6 +1096,21 @@ appanage = {
 	modifier_subject = clear #Ditto
 
 	modifier_subject = {
+		trigger = {
+			hidden_trigger = {
+				overlord = {
+					NOT = {
+						has_government_attribute = DD_remove_subject_debuff_ca
+					}
+					NOT = {
+						has_country_flag = DD_no_subject_debuff_flag
+					}
+				}
+				NOT = {
+					has_country_flag = DD_no_subject_debuff_flag_subject
+				}
+			}
+		}
 		modifier = vassal_nation
 	}
 	modifier_subject = {
@@ -1566,6 +1635,9 @@ crown_colony = {
 						has_country_flag = DD_no_subject_debuff_flag
 					}
 				}
+				NOT = {
+					has_country_flag = DD_no_subject_debuff_flag_subject
+				}
 			}
 		}
 		modifier = subject_nation
@@ -2058,6 +2130,107 @@ commercial_enterprise = {
 
 	# Modifiers:
 	modifier_overlord = {
+		modifier = DD_NED_89a_modifier2
+		trigger = {
+			has_country_modifier = DD_NED_89a_modifier
+			num_of_owned_provinces_with = {
+				value = 10
+				superregion = china_superregion
+			}
+		}
+	}
+	modifier_overlord = {
+		modifier = DD_NED_89a_modifier2
+		trigger = {
+			has_country_modifier = DD_NED_89a_modifier
+			num_of_owned_provinces_with = {
+				value = 20
+				superregion = china_superregion
+			}
+		}
+	}
+	modifier_overlord = {
+		modifier = DD_NED_89a_modifier2
+		trigger = {
+			has_country_modifier = DD_NED_89a_modifier
+			num_of_owned_provinces_with = {
+				value = 30
+				superregion = china_superregion
+			}
+		}
+	}
+	modifier_overlord = {
+		modifier = DD_NED_89a_modifier2
+		trigger = {
+			has_country_modifier = DD_NED_89a_modifier
+			num_of_owned_provinces_with = {
+				value = 40
+				superregion = china_superregion
+			}
+		}
+	}
+	modifier_overlord = {
+		modifier = DD_NED_89a_modifier2
+		trigger = {
+			has_country_modifier = DD_NED_89a_modifier
+			num_of_owned_provinces_with = {
+				value = 50
+				superregion = china_superregion
+			}
+		}
+	}
+	modifier_overlord = {
+		modifier = DD_NED_89a_modifier2
+		trigger = {
+			has_country_modifier = DD_NED_89a_modifier
+			num_of_owned_provinces_with = {
+				value = 60
+				superregion = china_superregion
+			}
+		}
+	}
+	modifier_overlord = {
+		modifier = DD_NED_89a_modifier2
+		trigger = {
+			has_country_modifier = DD_NED_89a_modifier
+			num_of_owned_provinces_with = {
+				value = 70
+				superregion = china_superregion
+			}
+		}
+	}
+	modifier_overlord = {
+		modifier = DD_NED_89a_modifier2
+		trigger = {
+			has_country_modifier = DD_NED_89a_modifier
+			num_of_owned_provinces_with = {
+				value = 80
+				superregion = china_superregion
+			}
+		}
+	}
+	modifier_overlord = {
+		modifier = DD_NED_89a_modifier2
+		trigger = {
+			has_country_modifier = DD_NED_89a_modifier
+			num_of_owned_provinces_with = {
+				value = 90
+				superregion = china_superregion
+			}
+		}
+	}
+	modifier_overlord = {
+		modifier = DD_NED_89a_modifier2
+		trigger = {
+			has_country_modifier = DD_NED_89a_modifier
+			num_of_owned_provinces_with = {
+				value = 100
+				superregion = china_superregion
+			}
+		}
+	}
+
+	modifier_overlord = {
 		modifier = large_colonial_nation
 		trigger = {
 			num_of_cities = 10
@@ -2076,7 +2249,6 @@ commercial_enterprise = {
 			overlord = {
 				OR = {
 					has_country_modifier = gbr_emperor_of_india
-
 				}
 			}
 		}
@@ -2087,7 +2259,6 @@ commercial_enterprise = {
 			overlord = {
 				OR = {
 					has_country_modifier = gbr_emperor_of_india
-
 				}
 			}
 		}
@@ -2178,6 +2349,17 @@ trade_protectorate = {
 
 	# Modifiers:
 	modifier_subject = clear # Trade Protectorate don't get the ordinary subject_nation penalty
+	modifier_subject = {
+		modifier = DD_NED_89b_modifier
+		trigger = {
+			overlord = {
+				has_country_flag = DD_NED_89b
+			}
+			capital_scope = {
+				superregion = china_superregion
+			}
+		}
+	}
 	modifier_subject = {
 		modifier = trade_protectorate_subject_modifier
 	}
@@ -2513,6 +2695,21 @@ nahuatl_tributary = {
 	embargo_rivals = no
 
 	modifier_subject = {
+		trigger = {
+			hidden_trigger = {
+				overlord = {
+					NOT = {
+						has_government_attribute = DD_remove_subject_debuff_ca
+					}
+					NOT = {
+						has_country_flag = DD_no_subject_debuff_flag
+					}
+				}
+				NOT = {
+					has_country_flag = DD_no_subject_debuff_flag_subject
+				}
+			}
+		}
 		modifier = subject_nation
 	}
 	modifier_overlord = {

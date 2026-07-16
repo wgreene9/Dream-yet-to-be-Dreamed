@@ -5290,9 +5290,9 @@ SP7_lading_ex_1_branch = {
 					}
 				}
 			}
-			country_event = {
-				id = flavor_swe.112
-			}
+			# country_event = {
+			# 	id = flavor_swe.112
+			# }
 		}
 	}
 
@@ -5335,9 +5335,9 @@ SP7_lading_ex_1_branch = {
 				name = DD_SP7_lading_ex_1_15_buff
 				duration = -1
 			}
-			country_event = {
-				id = flavor_nor.48
-			}
+			# country_event = {
+			# 	id = flavor_nor.48
+			# }
 		}
 	}
 }
@@ -5367,11 +5367,10 @@ SP7_lading_ex_2_branch = {
 			OR = {
 				custom_trigger_tooltip = {
 					tooltip = DD_SP7_lading_ex_2_1_ttt1
-					any_country = {
+					any_ally = {
 						capital_scope = {
 							region = france_region
 						}
-						alliance_with = SP7
 						has_opinion = {
 							who = ROOT
 							value = 150
@@ -5558,21 +5557,41 @@ SP7_lading_ex_2_branch = {
 			DD_SP7_lading_ex_1_2
 		}
 		provinces_to_highlight = {
-			OR = {
-				owned_by = FRA
+			region = france_region
+			owner = {
+				capital_scope = {
+					region = france_region
+				}
+				army_size = ROOT
+				NOT = {
+					tag = ROOT
+				}
+				NOT = {
+					is_subject_of = ROOT
+				}
 			}
 		}
 
 		trigger = {
-			OR = {
-				AND = {
-					total_development = FRA
-					diplomatic_reputation = FRA
-					army_size = SPA
-					legitimacy = FRA
-				}
-				NOT = {
-					exists = FRA
+			custom_trigger_tooltip = {
+				tooltip = DD_SP7_lading_ex_2_3_ttt
+				france_region = {
+					type = all
+					OR = {
+						owner = {
+							OR = {
+								NOT = {
+									capital_scope = {
+										region = france_region
+									}
+								}
+								NOT = {
+									army_size = ROOT
+								}
+							}
+						}
+						country_or_non_sovereign_subject_holds = ROOT
+					}
 				}
 			}
 		}
@@ -5580,16 +5599,24 @@ SP7_lading_ex_2_branch = {
 		effect = {
 			NYDD_subject_cb_effect = {
 				TAG = BRI
-				MONTH = 120
+				MONTH = 240
 			}
+
 			if = {
 				limit = {
-					exists = FRA
+					183 = {
+						owner = {
+							culture_group = french
+							is_subject = no
+						}
+					}
 				}
-				FRA = {
-					country_event_with_insight = {
-						id = DD_ARA.65
-						insight_tooltip = DD_ARA.65_shijianqianzhanwenben
+				183 = {
+					owner = {
+						country_event_with_insight = {
+							id = DD_ARA.65
+							insight_tooltip = DD_ARA.65_shijianqianzhanwenben
+						}
 					}
 				}
 			}
@@ -5608,31 +5635,28 @@ SP7_lading_ex_2_branch = {
 						country_or_non_sovereign_subject_holds = ROOT
 					}
 				}
-				AND = {
-					owned_by = FRA
-					region = france_region
-				}
+				# AND = {
+				# 	owned_by = FRA
+				# 	region = france_region
+				# }
 			}
 		}
 
 		trigger = {
 			OR = {
-				war_score_against = {
-					who = FRA
-					value = 75
-				}
-				AND = {
-					ile_de_france_area = {
-						type = all
-						country_or_non_sovereign_subject_holds = ROOT
-					}
-					FRA = {
-						NOT = {
-							any_owned_province = {
-								region = france_region
+				183 = {
+					owner = {
+						ROOT = {
+							war_score_against = {
+								who = PREV
+								value = 75
 							}
 						}
 					}
+				}
+				ile_de_france_area = {
+					type = all
+					country_or_non_sovereign_subject_holds = ROOT
 				}
 			}
 		}
@@ -5640,29 +5664,45 @@ SP7_lading_ex_2_branch = {
 		effect = {
 			if = {
 				limit = {
+					183 = {
+						owner = {
+							ROOT = {
+								war_score_against = {
+									who = PREV
+									value = 75
+								}
+							}
+						}
+					}
 					NOT = {
 						has_country_flag = DD_ARA.65.a.flag
 					}
 				}
-				white_peace = FRA
+				183 = {
+					owner = {
+						white_peace = ROOT
+					}
+				}
 				custom_tooltip = DD_SP7_lading_2_4.t
 				hidden_effect = {
-					FRA = {
-						every_subject_country = {
-							limit = {
-								is_subject_of_type = appanage
-							}
-							ROOT = {
-								create_subject = {
-									subject_type = appanage
-									subject = PREV
+					183 = {
+						owner = {
+							every_subject_country = {
+								limit = {
+									is_subject_of_type = appanage
+								}
+								ROOT = {
+									create_subject = {
+										subject_type = appanage
+										subject = PREV
+									}
 								}
 							}
-						}
-						release_all_possible_countries = yes
-						every_subject_country = {
-							grant_independence = yes
-
+							release_all_possible_countries = yes
+							every_subject_country = {
+								grant_independence = yes
+	
+							}
 						}
 					}
 				}
@@ -5696,7 +5736,7 @@ SP7_lading_ex_2_branch = {
 		}
 
 		trigger = {
-			legitimacy = 100
+			legitimacy_equivalent = 100
 			france_region = {
 				type = all
 				country_or_non_sovereign_subject_holds = ROOT
@@ -7289,7 +7329,7 @@ SP7_lading_ex_4_branch = {
 					}
 				}
 			}
-			country_event = { id = flavor_pol.28 }
+			#country_event = { id = flavor_pol.28 }
 		}
 	}
 

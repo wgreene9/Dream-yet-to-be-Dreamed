@@ -48,7 +48,22 @@ country_event = {
 		}
 	}
 
-
+	after = {
+		every_country = {
+			limit = {
+				OR = {
+					has_country_flag = HOL
+					has_country_flag = NED
+					has_country_flag = BRB
+				}
+			}
+			country_event = {
+				id = DD_NED.68
+				days = 3650
+				random = 3650
+			}
+		}
+	}
 }
 #2 殖民地规范化
 country_event = {
@@ -120,6 +135,11 @@ province_event = {
 	picture = BATTLE_eventPicture
 
 	is_triggered_only = yes
+	trigger = {
+		owner = {
+			has_country_flag = DD_colony_2a
+		}
+	}
 
 	hidden = yes
 	immediate = {
@@ -142,14 +162,21 @@ country_event = {
 	picture = COLONIZATION_eventPicture
 
 	is_triggered_only = yes
-	fire_only_once = yes
 	trigger = {
-		full_idea_group = exploration_ideas
-		full_idea_group = expansion_ideas
 		has_country_flag = DD_colony_2a
-		had_country_flag = {
-			flag = DD_colony_2a
-			days = 18250
+		NOT = {
+			has_country_flag = DD_colony_4a
+		}
+		OR = {
+			has_country_flag = DD_colony_4a_allow
+			AND = {
+				had_country_flag = {
+					flag = DD_colony_2a
+					days = 18250
+				}
+				full_idea_group = exploration_ideas
+				full_idea_group = expansion_ideas
+			}
 		}
 	}
 	after = {
@@ -1065,6 +1092,20 @@ country_event = {#殖民地特色修正——这个用来播报修正
 			tooltip = {
 				add_province_modifier = {
 					name = NYCE_colony_dreamland_modifier
+					duration = -1
+				}
+			}
+		}
+
+		if = {
+			limit = {
+				from = {
+					has_province_modifier = ned_colonial_outpost_modifier
+				}
+			}
+			tooltip = {
+				add_province_modifier = {
+					name = ned_colonial_outpost_modifier
 					duration = -1
 				}
 			}

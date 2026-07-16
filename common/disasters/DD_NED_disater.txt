@@ -1,0 +1,65 @@
+#尼德兰起义
+DD_NED_revolt_disater = {
+	potential = {
+		has_mission = NYDD_NED_fame
+		NOT = {
+			has_country_flag = DD_NED_mission2_flag
+		}
+	}
+
+	can_start = {
+		always = yes
+	}
+
+	can_stop = {
+		always = no
+	}
+
+	progress = {
+		modifier = {
+			factor = 1
+			always = yes
+		}
+		modifier = {
+			factor = 2
+			if = {
+				limit = { 
+					has_global_flag = DD_NED_assassination_flag
+				}
+				custom_trigger_tooltip = {
+					tooltip = DD_NED_revolt_disater_ttt2
+					always = yes
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = DD_NED_revolt_disater_ttt
+					always = no
+				}
+			}
+		}
+		modifier = {
+			factor = 2
+			HOL = {
+				mission_completed = NYDD_NED_new_law
+			}
+		}
+		modifier = {
+			factor = 100
+			BRB = {
+				mission_completed = NYDD_NED_first_at_strike
+			}
+		}
+	}
+
+	can_end = {
+		always = yes
+	}
+
+	modifier = {
+		stability_cost_modifier = 0.1
+	}
+
+	on_start = DD_NED.12
+	#on_end = DD_ADU.51
+}

@@ -4,7 +4,7 @@ country_decisions = {
 			has_global_flag = DD_HRE_enable_german_nervous_flag
 			has_country_flag = DD_german_nervous_time_up
 			hre_size = 1
-			DD_germaen_war_or_northfed_exist = yes
+			DD_german_war_or_northfed_exist = yes
 		}
 		color = { 75  130  135 }
 		major = yes
@@ -23,6 +23,7 @@ country_decisions = {
 				amount = 100
 			}
 			clr_country_flag = DD_german_nervous_time_up
+			
 		}
 	}
 	DD_GER_build_fort = {
@@ -58,7 +59,7 @@ country_decisions = {
 				is_emperor = yes
 			}
 			hre_size = 1
-			DD_germaen_war_or_northfed_exist = yes
+			DD_german_war_or_northfed_exist = yes
 		}
 		color = { 75  130  135 }
 		major = yes
@@ -147,32 +148,7 @@ country_decisions = {
 				who = emperor
 			}
 			custom_tooltip = " "
-			every_country = {
-				limit = {
-					OR = {
-						is_subject_of_type = DD_german_fed_subject
-						is_part_of_hre = yes
-					}
-					NOT = {
-						tag = event_target:north_fed_leader
-					}
-					is_emperor = no
-				}
-				country_event = {
-					id = DD_BRA.19
-					days = 1
-				}
-			}
-			every_country = {
-				limit = {
-					has_country_flag = DD_FRA_BRA_union_flag
-					has_mission = NYDD_FRA_chaos_rule
-				}
-				country_event = {
-					id = DD_BRA.92
-					days = 1
-				}
-			}
+			DD_on_2nd_german_war_effect = yes
 		}
 	}
 	DD_GER_establish_central_africa = {

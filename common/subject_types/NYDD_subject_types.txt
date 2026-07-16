@@ -1,3 +1,70 @@
+
+DD_NED_subject = {
+	copy_from = DD_FRA_ally_subject
+
+	# Graphics:
+	sprite = GFX_icon_DD_NED_subject
+	diplomacy_overlord_sprite = GFX_icon_DD_NED_subject_lead
+	diplomacy_subject_sprite = GFX_icon_DD_NED_subject_am
+
+	# Properties:
+
+	joins_overlords_wars = yes
+	must_accept_cta_from_overlord = yes
+	favors_cost_to_join_defensive_wars = 20
+	favors_cost_to_join_offensive_wars = 20
+	can_gain_favors = yes
+	divert_trade = yes
+
+	# Subject Interactions:
+	subsidize_armies = yes
+	can_release_in_peace = yes
+	send_officers = yes
+
+	can_send_tribute = yes
+
+	# Modifiers:
+	modifier_overlord = {
+		trigger = {
+			has_country_flag = DD_NED_FRA_subject_flag
+		}
+		modifier = DD_NED_50b_modifier
+	}
+	modifier_overlord = {
+		trigger = {
+			has_country_flag = DD_NED_FRA_subject_flag
+			num_of_owned_provinces_with = {
+				value = 40
+				region = france_region
+			}
+		}
+		modifier = DD_NED_50b_modifier
+	}
+	modifier_overlord = {
+		trigger = {
+			overlord = {
+				has_country_flag = DD_NED_50a
+			}
+			capital_scope = {
+				region = france_region
+			}
+		}
+		modifier = DD_NED_50a_modifier
+	}
+	modifier_overlord = {
+		trigger = {
+			overlord = {
+				has_country_flag = DD_NED_50a
+			}
+			capital_scope = {
+				region = france_region
+			}
+			total_development = 50
+		}
+		modifier = DD_NED_50a_modifier
+	}
+}
+
 NYDD_pirate_subject = {
 	copy_from = vassal
 
@@ -7,7 +74,6 @@ NYDD_pirate_subject = {
 	diplomacy_subject_sprite = GFX_icon_pirate_subject
 
 	# Properties:
-	transfer_trade_power = yes
 	joins_overlords_wars = yes
 	has_power_projection = no
 	gets_help_with_rebels = yes
@@ -59,6 +125,21 @@ NYDD_pirate_subject = {
 	modifier_subject = clear # Use this to clear after copy_from.
 	modifier_overlord = clear
 	modifier_subject = {
+		trigger = {
+			hidden_trigger = {
+				overlord = {
+					NOT = {
+						has_government_attribute = DD_remove_subject_debuff_ca
+					}
+					NOT = {
+						has_country_flag = DD_no_subject_debuff_flag
+					}
+				}
+				NOT = {
+					has_country_flag = DD_no_subject_debuff_flag_subject
+				}
+			}
+		}
 		modifier = vassal_nation
 	}
 
@@ -226,18 +307,35 @@ NYAB_dao_subject = {
 	subject_opinion_modifier = is_vassal
 }
 
-DD_kommissariat_subject = {
+DD_commissaris_subject = {
 	copy_from = vassal
 
 	# Graphics:
-	sprite = GFX_icon_german_ally_subject
-	diplomacy_overlord_sprite = GFX_icon_german_ally_subject
-	diplomacy_subject_sprite = GFX_icon_german_ally_subject
+	sprite = GFX_icon_DD_commissaris_subject
+	diplomacy_overlord_sprite = GFX_icon_DD_commissaris_subject_lead
+	diplomacy_subject_sprite = GFX_icon_DD_commissaris_subject_am
 
 	# Properties:
-	pays_overlord = 1
+	pays_overlord = 0.5
+	manpower_to_overlord = 0.1
+	sailors_to_overlord = 0.1
+	forcelimit_to_overlord = 0.1
+
+	can_send_tribute = yes
+	can_have_subjects_of_other_types = yes
+	overlord_protects_external = yes
+	place_relative_on_throne = no
+
+	relative_power_class = 1
 
 	# Subject Interactions:
+
+	can_fight = {
+		independent_nations = yes
+	}
+	# can_ally = {
+	# 	independent_nations = yes
+	# }
 
 	# Modifiers:
 	modifier_subject = {
@@ -699,9 +797,9 @@ DD_FRA_appanage2 = {
 	copy_from = appanage
 
 	# Graphics:
-	sprite = GFX_icon_appanage
-	diplomacy_overlord_sprite = GFX_icon_diplomacy_lead_appanage
-	diplomacy_subject_sprite = GFX_icon_diplomacy_am_appanage
+	sprite = GFX_icon_DD_FRA_appanage2
+	diplomacy_overlord_sprite = GFX_icon_DD_FRA_appanage2_lead
+	diplomacy_subject_sprite = GFX_icon_DD_FRA_appanage2_am
 
 	# Properties:
 
@@ -717,7 +815,7 @@ DD_FRA_appanage2 = {
 	can_be_integrated = yes
 
 	favors_cost_to_join_offensive_wars = 50
-	favors_cost_to_join_offensive_wars = 25
+	favors_cost_to_join_defensive_wars = 25
 
 	# Subject Interactions:
 	seize_court_resources = no
@@ -749,6 +847,21 @@ DD_FRA_appanage2 = {
 	modifier_overlord = clear #We don't want to duplicate the ones inherited from vassal
 	modifier_subject = clear #Ditto
 	modifier_subject = {
+		trigger = {
+			hidden_trigger = {
+				overlord = {
+					NOT = {
+						has_government_attribute = DD_remove_subject_debuff_ca
+					}
+					NOT = {
+						has_country_flag = DD_no_subject_debuff_flag
+					}
+				}
+				NOT = {
+					has_country_flag = DD_no_subject_debuff_flag_subject
+				}
+			}
+		}
 		modifier = vassal_nation
 	}
 	modifier_subject = {

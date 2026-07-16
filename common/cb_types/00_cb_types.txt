@@ -324,6 +324,13 @@ cb_change_government_great_peasants_war = {
 	valid_for_subject = no
 
 	prerequisites_self = {
+	}
+
+	prerequisites = {
+		FROM = {
+			has_government_attribute = is_peasants_republic
+			is_part_of_hre = yes
+		}
 		OR = {
 			has_global_flag = condemned_peasant_republics
 			AND = {
@@ -338,13 +345,6 @@ cb_change_government_great_peasants_war = {
 			is_neighbor_of = FROM
 		}
 		NOT = { government = republic }
-	}
-
-	prerequisites = {
-		FROM = {
-			has_government_attribute = is_peasants_republic
-			is_part_of_hre = yes
-		}
 	}
 
 	war_goal = war_goal_change_government
@@ -758,6 +758,11 @@ cb_crusade = {
 	}
 
 	prerequisites = {
+		NOT = {
+			FROM = {
+				tag = event_target:boh_target
+			}
+		}
 		OR = {
 			is_neighbor_of = FROM
 			has_country_flag = DD_no_limit_holy_war_flag
@@ -769,7 +774,8 @@ cb_crusade = {
 				crusade_target = { tag = FROM }
 				OR = {
 					religion = catholic
-					religion = empire_catholic
+					#religion = empire_catholic
+					#???????????
 				}
 			}
 			AND = {
@@ -816,6 +822,11 @@ cb_crusade_pheasants = {
 		NOT = {	has_matching_religion = FROM }
 		NOT = {
 			has_government_attribute = no_religious_cb
+		}
+		NOT = {
+			FROM = {
+				tag = event_target:boh_target
+			}
 		}
 	}
 
@@ -873,6 +884,11 @@ cb_heretic = {
 			capital_scope = { is_part_of_hre = no }
 			FROM = { capital_scope = { is_part_of_hre = no } }
 		}
+		NOT = {
+			FROM = {
+				tag = event_target:boh_target
+			}
+		}
 	}
 
 	war_goal = superiority_heretic
@@ -899,6 +915,11 @@ cb_external_perfectionism = {
 	prerequisites = {
 		is_neighbor_of = FROM
 		FROM = { NOT = { religion = ROOT } }
+		NOT = {
+			FROM = {
+				tag = event_target:boh_target
+			}
+		}
 	}
 
 	war_goal = superiority_crusade
@@ -1648,6 +1669,11 @@ cb_war_against_heresy = {
 		religion_group = FROM
 		NOT = { religion = FROM }
 		NOT = {	has_matching_religion = FROM }
+		NOT = {
+			FROM = {
+				tag = event_target:boh_target
+			}
+		}
 	}
 
 	war_goal = superiority_world_crusade
@@ -1993,6 +2019,10 @@ cb_spread_islam = {
 			AND = {
 				mission_completed = NYDD_MOR_tuer_revege
 				mission_completed = NYDD_MOR_islamnize_iberia
+			}
+			AND = {
+				mission_completed = NYDD_ADU_sword_of_islam
+				mission_completed = NYDD_ADU_revenge
 			}
 		}
 		NOT = {

@@ -277,8 +277,15 @@ emperor_hofgericht = {
 		# NOT = {
 		# 	has_global_flag = DD_HRE_free_election_flag
 		# }
-		NOT = {
-			has_global_flag = DD_HRE_religious_edict_pass_modify
+		if = {
+			limit = { 
+				NOT = {
+					has_country_flag = DD_HRE_allow_centralize_path_flag
+				}
+			}
+			NOT = {
+				has_global_flag = DD_HRE_religious_edict_pass_modify
+			}
 		}
 	}
 	disables_hre_badboy_points = yes
@@ -304,8 +311,15 @@ emperor_imperial_estates = {
 		# NOT = {
 		# 	has_global_flag = DD_HRE_free_election_flag
 		# }
-		NOT = {
-			has_global_flag = DD_HRE_religious_edict_pass_modify
+		if = {
+			limit = { 
+				NOT = {
+					has_country_flag = DD_HRE_allow_centralize_path_flag
+				}
+			}
+			NOT = {
+				has_global_flag = DD_HRE_religious_edict_pass_modify
+			}
 		}
 	}
 	emperor_per_prince = {
@@ -326,8 +340,15 @@ emperor_erbkaisertum = {
 		# NOT = {
 		# 	has_global_flag = DD_HRE_free_election_flag
 		# }
-		NOT = {
-			has_global_flag = DD_HRE_religious_edict_pass_modify
+		if = {
+			limit = { 
+				NOT = {
+					has_country_flag = DD_HRE_allow_centralize_path_flag
+				}
+			}
+			NOT = {
+				has_global_flag = DD_HRE_religious_edict_pass_modify
+			}
 		}
 	}
 	emperor = {
@@ -360,8 +381,15 @@ emperor_privilegia_de_non_appelando = {
 		# NOT = {
 		# 	has_global_flag = DD_HRE_free_election_flag
 		# }
-		NOT = {
-			has_global_flag = DD_HRE_religious_edict_pass_modify
+		if = {
+			limit = { 
+				NOT = {
+					has_country_flag = DD_HRE_allow_centralize_path_flag
+				}
+			}
+			NOT = {
+				has_global_flag = DD_HRE_religious_edict_pass_modify
+			}
 		}
 	}
 	emperor = {
@@ -403,8 +431,15 @@ emperor_landfriede = {
 		# NOT = {
 		# 	has_global_flag = DD_HRE_free_election_flag
 		# }
-		NOT = {
-			has_global_flag = DD_HRE_religious_edict_pass_modify
+		if = {
+			limit = { 
+				NOT = {
+					has_country_flag = DD_HRE_allow_centralize_path_flag
+				}
+			}
+			NOT = {
+				has_global_flag = DD_HRE_religious_edict_pass_modify
+			}
 		}
 	}
 	all = {

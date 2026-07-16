@@ -1224,49 +1224,49 @@ country_decisions = {
 		}
 	}
 
-	norse_restore_the_uppsala_temple = {
-		potential = {
-			has_dlc = "Lions of the North"
-			religion = norse_pagan_reformed
-			#The Scandinavian countries get unique missions for restoring the Uppsala Temple
-			# NOT = { tag = SWE }
-			# NOT = { tag = DAN }
-			# NOT = { tag = NOR }
-			# NOT = { tag = SCA }
-			1 = { NOT = { has_province_flag = has_uppsala_temple_flag } }
-		}
-		provinces_to_highlight = {
-			province_id = 1
-			OR = {
-				NOT = { owned_by = ROOT }
-				NOT = { is_core = ROOT }
-				NOT = { religion = ROOT }
-				NOT = { has_tax_building_trigger = yes }
-				NOT = { development = 20 }
-				NOT = { controlled_by = ROOT }
-			}
-		}
-		allow = {
-			1 = {
-				owned_by = ROOT
-				is_core = ROOT
-				religion = ROOT
-				has_tax_building_trigger = yes
-				controlled_by = ROOT
-				development = 20
-			}
-			stability = 1
-		}
-		major = yes
-		effect = {
-			country_event = {
-				id = norse_events.6
-			}
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
+	# norse_restore_the_uppsala_temple = {
+	# 	potential = {
+	# 		has_dlc = "Lions of the North"
+	# 		religion = norse_pagan_reformed
+	# 		#The Scandinavian countries get unique missions for restoring the Uppsala Temple
+	# 		# NOT = { tag = SWE }
+	# 		# NOT = { tag = DAN }
+	# 		# NOT = { tag = NOR }
+	# 		# NOT = { tag = SCA }
+	# 		1 = { NOT = { has_province_flag = has_uppsala_temple_flag } }
+	# 	}
+	# 	provinces_to_highlight = {
+	# 		province_id = 1
+	# 		OR = {
+	# 			NOT = { owned_by = ROOT }
+	# 			NOT = { is_core = ROOT }
+	# 			NOT = { religion = ROOT }
+	# 			NOT = { has_tax_building_trigger = yes }
+	# 			NOT = { development = 20 }
+	# 			NOT = { controlled_by = ROOT }
+	# 		}
+	# 	}
+	# 	allow = {
+	# 		1 = {
+	# 			owned_by = ROOT
+	# 			is_core = ROOT
+	# 			religion = ROOT
+	# 			has_tax_building_trigger = yes
+	# 			controlled_by = ROOT
+	# 			development = 20
+	# 		}
+	# 		stability = 1
+	# 	}
+	# 	major = yes
+	# 	effect = {
+	# 		country_event = {
+	# 			id = norse_events.6
+	# 		}
+	# 	}
+	# 	ai_will_do = {
+	# 		factor = 1
+	# 	}
+	# }
 
 	norse_gain_norse_missions = {
 		potential = {

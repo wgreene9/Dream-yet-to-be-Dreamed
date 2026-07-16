@@ -152,6 +152,23 @@ country_event = {
 			}
 			custom_tooltip = DD_FRA_3a_tt
 			set_country_flag = DD_FRA_no_more_war_tax_flag
+			DD_on_change_tag = {
+				tag = FR7
+			}
+			#override_country_name = GREAT_FRA
+			custom_tooltip = " "
+			custom_tooltip = DD_FRA_35a_tt
+			hidden_effect = {
+				swap_free_idea_group = yes
+			}
+			hidden_effect = {
+				change_country_color = {
+					color = {
+						20 50 150
+					}
+				}
+				
+			}
 		}
 		add_prestige_or_monarch_power = {
 			amount = 25
@@ -164,6 +181,38 @@ country_event = {
 				has_mission = NYDD_FRA_chaos_rule
 			}
 			DD_FRA_sprit_war = yes
+		}
+		hidden_effect = {
+			if = {
+				limit = { 
+					has_ruler_flag = DD_FRA_mil_path_flag_ruler
+				}
+				country_event = {
+					id = DD_FRA.149
+					days = 3
+					random = 7
+				}
+			}
+			if = {
+				limit = { 
+					has_ruler_flag = DD_FRA_bro_path_flag_ruler
+				}
+				country_event = {
+					id = DD_FRA.151
+					days = 3
+					random = 7
+				}
+			}
+			if = {
+				limit = { 
+					has_ruler_flag = DD_FRA_nrm_path_flag_ruler
+				}
+				country_event = {
+					id = DD_FRA.152
+					days = 3
+					random = 7
+				}
+			}
 		}
 	}
 }
@@ -233,6 +282,7 @@ country_event = {
 		set_country_flag = DD_FRA_5b_flag
 	}
 	after = {
+		set_global_flag = DD_FRA_lorrine_happen_flag
 		if = {
 			limit = {
 				ai = yes
@@ -1091,88 +1141,95 @@ country_event = {
 	}
 	after = {
 		if = {
-			limit = {
-				BUR = {
-					exists = yes
-					is_subject = no
+			limit = { 
+				france_region = {
+					country_or_subject_holds = FRA
 				}
 			}
-			BUR = {
-				country_event = {
-					id = DD_FRA.17
-					days = 1
-				}
-			}
-		}
-		else_if = {
-			limit = {
-				GUY = {
-					exists = yes
-					is_subject = no
-				}
-			}
-			GUY = {
-				country_event = {
-					id = DD_FRA.17
-					days = 1
-				}
-			}
-		}
-		else_if = {
-			limit = {
-				PRO = {
-					exists = yes
-					is_subject = no
-				}
-			}
-			PRO = {
-				country_event = {
-					id = DD_FRA.17
-					days = 1
-				}
-			}
-		}
-		else_if = {
-			limit = {
-				any_country = {
-					culture_group = french
-					is_subject = no
-					capital_scope = {
-						OR = {
-							area = guyenne_area
-							area = languedoc_area
-							area = provence_area
-							area = poitou_area
-							area = bourgogne_area
-							area = west_burgundy_area
-							area = massif_central_area
-							area = savoy_dauphine_area
-							area = pyrenees_area
-						}
-					}
-				}
-			}
-			random_country = {
+			if = {
 				limit = {
-					culture_group = french
-					is_subject = no
-					capital_scope = {
-						OR = {
-							area = guyenne_area
-							area = languedoc_area
-							area = provence_area
-							area = poitou_area
-							area = bourgogne_area
-							area = west_burgundy_area
-							area = massif_central_area
-							area = savoy_dauphine_area
-							area = pyrenees_area
+					BUR = {
+						exists = yes
+						is_subject = no
+					}
+				}
+				BUR = {
+					country_event = {
+						id = DD_FRA.17
+						days = 1
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					GUY = {
+						exists = yes
+						is_subject = no
+					}
+				}
+				GUY = {
+					country_event = {
+						id = DD_FRA.17
+						days = 1
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					PRO = {
+						exists = yes
+						is_subject = no
+					}
+				}
+				PRO = {
+					country_event = {
+						id = DD_FRA.17
+						days = 1
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					any_country = {
+						culture_group = french
+						is_subject = no
+						capital_scope = {
+							OR = {
+								area = guyenne_area
+								area = languedoc_area
+								area = provence_area
+								area = poitou_area
+								area = bourgogne_area
+								area = west_burgundy_area
+								area = massif_central_area
+								area = savoy_dauphine_area
+								area = pyrenees_area
+							}
 						}
 					}
 				}
-				country_event = {
-					id = DD_FRA.17
-					days = 1
+				random_country = {
+					limit = {
+						culture_group = french
+						is_subject = no
+						capital_scope = {
+							OR = {
+								area = guyenne_area
+								area = languedoc_area
+								area = provence_area
+								area = poitou_area
+								area = bourgogne_area
+								area = west_burgundy_area
+								area = massif_central_area
+								area = savoy_dauphine_area
+								area = pyrenees_area
+							}
+						}
+					}
+					country_event = {
+						id = DD_FRA.17
+						days = 1
+					}
 				}
 			}
 		}
@@ -1464,6 +1521,7 @@ country_event = {
 			has_country_flag = DD_FRA_nrm_path_flag
 		}
 		add_legitimacy = -15
+		set_ruler_flag = DD_FRA_nrm_path_flag_ruler
 	}
 	option = {
 		name = DD_FRA_26b
@@ -1471,6 +1529,7 @@ country_event = {
 			has_country_flag = DD_FRA_eng_path_flag
 		}
 		add_legitimacy = -30
+		set_ruler_flag = DD_FRA_eng_path_flag_ruler
 	}
 	option = {
 		name = DD_FRA_26c
@@ -1479,6 +1538,7 @@ country_event = {
 		}
 		add_legitimacy = -10
 		DD_FRA_28a = yes
+		set_ruler_flag = DD_FRA_bro_path_flag_ruler
 	}
 	option = {
 		name = DD_FRA_26d
@@ -1491,6 +1551,7 @@ country_event = {
 			id = DD_FRA.30
 			days = 3
 		}
+		set_ruler_flag = DD_FRA_mil_path_flag_ruler
 	}
 	after = {
 		country_event = {
@@ -2099,27 +2160,27 @@ country_event = {
 		trigger = {
 			has_country_flag = DD_FRA_mil_path_flag
 		}
-		DD_on_change_tag = {
-			tag = FR7
-		}
+		# DD_on_change_tag = {
+		# 	tag = FR7
+		# }
 
-		#override_country_name = GREAT_FRA
-		custom_tooltip = " "
-		custom_tooltip = DD_FRA_35a_tt
-		hidden_effect = {
-			swap_free_idea_group = yes
-		}
+		# #override_country_name = GREAT_FRA
+		# custom_tooltip = " "
+		# custom_tooltip = DD_FRA_35a_tt
+		# hidden_effect = {
+		# 	swap_free_idea_group = yes
+		# }
 		add_country_modifier = {
 			name = DD_FRA_35a_modifier
 			duration = 9125
 		}
-		hidden_effect = {
-			change_country_color = {
-				color = {
-					20 50 150
-				}
-			}
-		}
+		# hidden_effect = {
+		# 	change_country_color = {
+		# 		color = {
+		# 			20 50 150
+		# 		}
+		# 	}
+		# }
 		DD_FRA_35_reward = yes
 	}
 	option = {
@@ -4716,7 +4777,7 @@ country_event = {
 
 	is_triggered_only = yes
 	trigger = {
-		DD_germaen_war_or_northfed_exist = yes
+		DD_german_war_or_northfed_exist = yes
 	}
 	option = {
 		name = DD_FRA_59a
@@ -4754,7 +4815,7 @@ country_event = {
 	is_triggered_only = yes
 	major = yes
 	trigger = {
-		DD_germaen_war_or_northfed_exist = yes
+		DD_german_war_or_northfed_exist = yes
 	}
 	option = {
 		name = DD_FRA_599a
@@ -5633,7 +5694,6 @@ country_event = {
 				}
 				capital_scope = {
 					change_religion = anglican
-
 					area = {
 						limit = {
 							owned_by = ROOT
@@ -5644,6 +5704,9 @@ country_event = {
 				random_owned_area = {
 					limit = {
 						region = france_region
+						NOT = {
+							religion = anglican
+						}
 					}
 					change_religion = anglican
 				}
@@ -6522,6 +6585,24 @@ country_event = {
 					capital_scope = {
 						change_religion = anglican
 					}
+				}
+				capital_scope = {
+					change_religion = anglican
+					area = {
+						limit = {
+							owned_by = ROOT
+						}
+						change_religion = anglican
+					}
+				}
+				random_owned_area = {
+					limit = {
+						region = france_region
+						NOT = {
+							religion = anglican
+						}
+					}
+					change_religion = anglican
 				}
 			}
 		}
@@ -9244,8 +9325,6 @@ country_event = {
 #147 洗瑞士文化
 province_event = {
 	id = DD_FRA.147
-	title = DD_FRA_147_t
-	desc = DD_FRA_147_d
 	picture = POPE_PREACHING_eventPicture
 
 	is_triggered_only = yes
@@ -9261,30 +9340,36 @@ province_event = {
 		change_culture = swiss_french
 	}
 }
-#148
+#148 恍如隔世
 country_event = {
 	id = DD_FRA.148
 	title = DD_FRA_148_t
 	desc = DD_FRA_148_d
-	picture = POPE_PREACHING_eventPicture
+	picture = FARMING_eventPicture
 
 	is_triggered_only = yes
 	option = {
 		name = DD_FRA_148a
-
+		change_ruler_stat = {
+			amount = 1
+			type = dip
+		}
 	}
 }
-#149
+#149 突然的自我
 country_event = {
 	id = DD_FRA.149
 	title = DD_FRA_149_t
 	desc = DD_FRA_149_d
-	picture = POPE_PREACHING_eventPicture
+	picture = GOOD_WITH_MONARCH_eventPicture
 
 	is_triggered_only = yes
 	option = {
 		name = DD_FRA_149a
-
+		change_ruler_stat = {
+			amount = 1
+			type = adm
+		}
 	}
 }
 #150 风暴降临
@@ -9310,6 +9395,37 @@ country_event = {
 	option = {
 		name = DD_FRA_150d
 		switch_tag = FR8
+	}
+}
+#151 无名男人的告别
+country_event = {
+	id = DD_FRA.151
+	title = DD_FRA_151_t
+	desc = DD_FRA_151_d
+	picture = REVOLUTION_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_151a
+		change_ruler_stat = {
+			amount = 1
+			type = dip
+		}
+	}
+}
+#152 夜
+country_event = {
+	id = DD_FRA.152
+	title = DD_FRA_152_t
+	desc = DD_FRA_152_d
+	picture = COMET_SIGHTED_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_FRA_152a
+		DD_change_ruler_3_stat = {
+			amount = 1
+		}
 	}
 }
 namespace = flavor_fra

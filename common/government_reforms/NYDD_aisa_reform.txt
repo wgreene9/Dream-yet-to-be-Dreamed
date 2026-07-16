@@ -184,3 +184,100 @@ NYDD_MG0_hening_reform = {
 	}
 
 }
+#南天诸国
+NYDD_nantian_warlord_reform = {
+	icon = "chinese_palace"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		OR = {
+			has_reform = NYDD_nantian_warlord_reform
+			AND = {
+				culture_group = east_asian
+				capital_scope = {
+					superregion = east_indies_superregion
+				}
+			}
+		}
+	}
+	modifiers = {
+		trade_efficiency = 0.1
+		governing_capacity = 100
+		num_accepted_cultures = 2
+		tolerance_heathen = 1
+	}
+	maintain_dynasty = yes
+	custom_attributes = {
+		
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#南天宣政院
+NYDD_nantian_xuanzhen_reform = {
+	icon = "chinese_palace"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_nantian_xuanzhen_reform
+	}
+	modifiers = {
+		trade_efficiency = 0.1
+		governing_capacity = 200
+		num_accepted_cultures = 2
+		tolerance_heathen = 2
+		core_creation = -0.1
+	}
+	custom_attributes = {
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#黑水都伯
+NYDD_heishui_dubo_reform = {
+	icon = "chinese_palace"
+	allow_normal_conversion = yes
+	#lock_level_when_selected = yes
+	potential = {
+		OR = {
+			has_reform = NYDD_heishui_dubo_reform
+		}
+	}
+	modifiers = {
+		governing_capacity = 100
+		global_manpower_modifier = 0.1
+	}
+	maintain_dynasty = yes
+	custom_attributes = {
+		
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#黑水总兵
+NYDD_heishui_zongbing_reform = {
+	icon = "chinese_palace"
+	allow_normal_conversion = yes
+	#lock_level_when_selected = yes
+	potential = {
+		OR = {
+			has_reform = NYDD_heishui_zongbing_reform
+		}
+	}
+	modifiers = {
+		governing_capacity = 200
+		global_manpower_modifier = 0.2
+		land_forcelimit_modifier = 0.2
+		discipline = 0.05
+	}
+	maintain_dynasty = yes
+	custom_attributes = {
+		
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}

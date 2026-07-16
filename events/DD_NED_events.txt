@@ -1,0 +1,5670 @@
+namespace = DD_NED
+
+#1 帝国辖区的温和派
+country_event = {
+	id = DD_NED.1
+	title = DD_NED_1_t
+	desc = DD_NED_1_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			every_country = {
+				limit = {
+					NOT = {
+						OR = {
+							tag = FRI
+							tag = EFR
+						}
+					}
+					is_part_of_hre = yes
+					capital_scope = {
+						region = low_countries_region
+					}
+				}
+				add_country_modifier = {
+					name = DD_NED_1a_modifier
+					duration = -1
+				}
+			}
+			BRB = {
+				set_country_flag = BRB
+                country_event = {
+                    id = DD_NED.112
+                    days = 20440
+                    random = 1460
+                }
+			}
+			HOL = {
+				set_country_flag = HOL
+			}
+			country_event = {
+				id = DD_NED.3
+				days = 52
+			}
+		}
+	}
+
+	option = {
+		name = DD_NED_1a
+		trigger = {
+			tag = HOL
+		}
+		custom_tooltip = DD_NED_1a_tt
+		tooltip = {
+			add_country_modifier = {
+				name = DD_NED_1a_modifier
+				duration = -1
+			}
+			SWA = {
+				add_country_modifier = {
+					name = DD_SWA_2a_modifier
+					duration = -1
+				}
+			}
+		}
+
+		country_event = {
+			id = DD_NED.2
+			days = 3
+		}
+	}
+
+	option = {
+		name = DD_NED_1b
+		trigger = {
+			tag = BRB
+		}
+		custom_tooltip = DD_NED_1a_tt
+		tooltip = {
+			add_country_modifier = {
+				name = DD_NED_1a_modifier
+				duration = -1
+			}
+			SWA = {
+				add_country_modifier = {
+					name = DD_SWA_2a_modifier
+					duration = -1
+				}
+			}
+		}
+		country_event = {
+			id = DD_NED.2
+			days = 3
+		}
+	}
+
+    after = {
+		if = {
+			limit = {
+				tag = BRB
+			}
+			country_event = {
+				id = DD_NED.56
+				days = 730
+				random = 365
+			}
+		}
+    }
+}
+#2 共和同盟
+country_event = {
+	id = DD_NED.2
+	title = DD_NED_2_t
+	desc = DD_NED_2_d
+	picture = NOBLE_ESTATE_DEMANDS_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_NED_2a
+		add_country_modifier = {
+			name = DD_NED_2a_modifier
+			duration = -1
+		}
+
+	}
+}
+#3 1445年饥荒
+country_event = {
+	id = DD_NED.3
+	title = DD_NED_3_t
+	desc = DD_NED_3_d
+	picture = FAMINE_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		capital_scope = {
+			OR = {
+				is_part_of_hre = yes
+				region = france_region
+				region = british_isles_region
+				region = north_german_region
+			}
+		}
+	}
+
+	option = {
+		name = DD_NED_3a
+		low_countries_region = {
+			add_permanent_province_modifier = {
+				name = DD_NED_3a_modifier
+				duration = -1
+			}
+			# random = {
+			# 	chance = 25
+			# 	anti_tax_rebels = 0.5
+			# }
+		}
+		hidden_effect = {
+			set_global_flag = DD_NED_fame_start_flag
+			1 = {
+				set_variable = {
+					which = ned_fame_time_var
+					value = 25
+				}
+			}
+		}
+		custom_tooltip = DD_NED_3a_tt
+		country_event = {
+			id = DD_NED.4
+			days = 3
+		}
+		custom_tooltip = " "
+
+		if = {
+			limit = {
+				NOT = {
+					has_global_flag = DD_NED_3a
+				}
+			}
+			set_global_flag = DD_NED_3a
+			if = {
+				limit = {
+					NOT = {
+						active_imperial_incident = any
+					}
+				}
+				set_imperial_incident = incident_netherlands_famine
+			}
+			else = {
+				emperor = {
+					country_event = {
+						id = DD_HRE.13
+						days = 3
+					}
+				}
+			}
+            custom_tooltip = " "
+		}
+        complete_mission = NYDD_NED_fame
+
+	}
+}
+#4 逐火之蛾
+country_event = {
+	id = DD_NED.4
+	title = DD_NED_4_t
+	desc = DD_NED_4_d
+	picture = PARLIAMENT_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_NED_4a
+		custom_tooltip = DD_NED_4a_tt
+		if = {
+			limit = {
+				tag = HOL
+			}
+			hidden_effect = {
+				#grant_independence = yes
+			}
+			
+			SWA = {
+				create_subject = {
+					subject_type = DD_commissaris_subject
+					subject = HOL
+					keep_liberty_desire = yes
+				}
+			}
+			DD_NED_4a = yes
+            hidden_effect = {
+                remove_heir = {
+                    allow_new_heir = no
+                }
+            }
+		}
+		else = {
+			tooltip = {
+				HOL = {
+					SWA = {
+						create_subject = {
+							subject_type = DD_commissaris_subject
+							subject = HOL
+							keep_liberty_desire = yes
+						}
+					}
+					DD_NED_4a = yes
+				}
+			}
+		}
+		custom_tooltip = " "
+		country_event = {
+			id = DD_NED.5
+			days = 3
+		}
+	}
+	after = {
+		SWA = {
+			country_event = {
+				id = DD_NED.30
+				days = 1
+			}
+		}
+		#预设AI阵营
+		if = {
+			limit = {
+				HOL = {
+					ai = yes
+				}
+			}
+			UTR = {
+				set_country_flag = DD_NED_already_choose_side
+				set_country_flag = DD_NED_choose_support_HOL
+			}
+			FRI = {
+				set_country_flag = DD_NED_already_choose_side
+				set_country_flag = DD_NED_choose_support_HOL
+			}
+			random_country = {
+				limit = {
+					culture = wallonian
+					is_part_of_hre = yes
+					capital_scope = {
+						region = low_countries_region
+					}
+					NOT = {
+						tag = LIE
+					}
+					NOT = {
+						tag = LUX
+					}
+				}
+				set_country_flag = DD_NED_already_choose_side
+				set_country_flag = DD_NED_choose_support_HOL
+			}
+            random_country = {
+				limit = {
+					culture = wallonian
+					is_part_of_hre = yes
+					capital_scope = {
+						region = low_countries_region
+					}
+					NOT = {
+						tag = LIE
+					}
+					NOT = {
+						tag = LUX
+					}
+				}
+				set_country_flag = DD_NED_already_choose_side
+				set_country_flag = DD_NED_choose_support_HOL
+			}
+		}
+		if = {
+			limit = {
+				BRB = {
+					ai = yes
+				}
+			}
+			EFR = {
+				set_country_flag = DD_NED_already_choose_side
+				set_country_flag = DD_NED_choose_support_BRB
+			}
+			LIE = {
+				set_country_flag = DD_NED_already_choose_side
+				set_country_flag = DD_NED_choose_support_BRB
+			}
+		}
+	}
+}
+#5 怒火
+country_event = {
+	id = DD_NED.5
+	title = DD_NED_5_t
+	desc = DD_NED_5_d
+	picture = BAD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_5a
+		HOL = {
+			add_country_modifier = {
+				name = DD_NED_5a_modifier2
+				duration = -1
+			}
+		}
+		BRB = {
+			add_country_modifier = {
+				name = DD_NED_5a_modifier
+				duration = -1
+			}
+		}
+		if = {
+			limit = {
+				tag = BRB
+			}
+			SWA = {
+				create_subject = {
+					subject_type = DD_commissaris_subject
+					subject = ROOT
+					keep_liberty_desire = yes
+				}
+			}
+			DD_NED_5a = yes
+            hidden_effect = {
+                remove_heir = {
+                    allow_new_heir = no
+                }
+				set_country_flag = DD_NED_yaxm_country
+				set_ruler_flag = DD_NED_yaxm
+				add_ruler_personality = cruel_personality
+				add_ruler_personality = just_personality
+				add_ruler_personality = naive_personality
+				FLA = {
+					grant_independence = yes
+				}
+				create_subject = {
+					subject_type = vassal
+					subject = FLA
+				}
+            }
+		}
+		else = {
+			tooltip = {
+				BRB = {
+					SWA = {
+						create_subject = {
+							subject_type = DD_commissaris_subject
+							subject = BRB
+							keep_liberty_desire = yes
+						}
+					}
+					DD_NED_5a = yes
+					create_subject = {
+						subject_type = vassal
+						subject = FLA
+					}
+				}
+			}
+		}
+      
+	}
+}
+#6 铸造方舟
+country_event = {
+	id = DD_NED.6
+	title = DD_NED_6_t
+	desc = DD_NED_6_d
+	picture = RELIGION_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = {
+					NOT = {
+						mission_completed = NYDD_NED_contact_bishop
+					}
+				}
+				complete_mission = NYDD_NED_contact_bishop
+			}
+		}
+	}
+
+	option = {
+		name = DD_NED_6a
+        add_accepted_culture_or_dip_power = {
+            culture = wallonian
+            value = 100
+        }
+        add_country_modifier = {
+			name = DD_NED_7a_modiifer
+			duration = -1
+		}
+		add_papal_influence = 25
+		custom_tooltip = DD_NED_6a_tt
+
+		UTR = {
+			set_country_flag = DD_NED_already_choose_side
+			set_country_flag = DD_NED_choose_support_HOL
+		}
+		if = {
+			limit = {
+				NOT = {
+					mission_completed = NYDD_NED_contact_bishop
+				}
+			}
+			complete_mission = NYDD_NED_contact_bishop
+		}
+	}
+}
+#7 总督家书
+country_event = {
+	id = DD_NED.7
+	title = DD_NED_7_t
+	desc = DD_NED_7_d
+	picture = BIG_BOOK_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_7a
+		DD_NED_update_reforming_modifier = yes
+		
+		
+		country_event = {
+			id = DD_NED.8
+			days = 30
+		}
+	}
+}
+#8 莱茵来信
+country_event = {
+	id = DD_NED.8
+	title = DD_NED_8_t
+	desc = DD_NED_8_d
+	picture = BIG_BOOK_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_8a
+		DD_NED_update_reforming_modifier = yes
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+		custom_tooltip = " "
+		country_event = {
+			id = DD_NED.9
+			days = 30
+		}
+	}
+}
+#9 命令
+country_event = {
+	id = DD_NED.9
+	title = DD_NED_9_t
+	desc = DD_NED_9_d
+	picture = BIG_BOOK_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_9a
+        add_country_modifier = {
+            name = DD_NED_9a_modifier
+            duration = 3650
+        }
+		set_country_flag = DD_NED_9a
+	}
+}
+#10 答复
+country_event = {
+	id = DD_NED.10
+	title = DD_NED_10_t
+	desc = DD_NED_10_d
+	picture = BIG_BOOK_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_10a
+		custom_tooltip = DD_NED_10a_tt
+		set_country_flag = DD_NED_control_haiya_flag
+		add_country_modifier = {
+			name = DD_NED_10a_modifier
+			duration = 3650
+		}
+	}
+}
+#11 根特宪法
+country_event = {
+	id = DD_NED.11
+	title = DD_NED_11_t
+	desc = DD_NED_11_d
+	picture = BIG_BOOK_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		capital_scope = {
+			region = low_countries_region
+		}
+	}
+
+	option = {
+		name = DD_NED_11a
+		custom_tooltip = DD_NED_11a_tt
+		hidden_effect = {
+			remove_country_modifier = DD_NED_reforming_modifier1
+			remove_country_modifier = DD_NED_reforming_modifier2
+			remove_country_modifier = DD_NED_reforming_modifier3
+			remove_country_modifier = DD_NED_reforming_modifier4
+			remove_country_modifier = DD_NED_reforming_modifier5
+		}
+		add_country_modifier = {
+			name = DD_NED_11a_modifier
+			duration = -1
+		}
+	}
+}
+#尼德兰起义开始事件
+#12 飞蛾怎会献身于火
+country_event = {
+	id = DD_NED.12
+	title = DD_NED_12_t
+	desc = DD_NED_12_d
+	picture = VILLAGE_BURNING_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			set_variable = {
+				ned_war_win = 0
+			}
+			
+			if = {
+				limit = {
+					NOT = {
+						has_global_flag = DD_NED_revolt_effect
+					}
+				}
+				HOL = {
+					grant_independence = yes
+				}
+				BRB = {
+					grant_independence = yes
+				}
+				FLA = {
+                    grant_independence = yes
+					set_country_flag = DD_NED_choose_support_BRB
+					add_country_modifier = {
+						name = DD_NED_12a_modifier
+						duration = 3650
+					}
+				}
+				NE6 = {
+                    grant_independence = yes
+					set_country_flag = DD_NED_choose_support_HOL
+					add_country_modifier = {
+						name = DD_NED_12a_modifier
+						duration = 3650
+					}
+				}
+				HOL = {
+					declare_war_with_cb = {
+						casus_belli = cb_civil_war_triggered_DD
+						who = BRB
+					}
+				}
+
+				every_country = {
+					limit = {
+						capital_scope = {
+							region = low_countries_region
+						}
+						is_part_of_hre = yes
+						NOT = {
+							tag = LUX
+						}
+						is_subject = no
+					}
+					#grant_independence = yes
+					add_country_modifier = {
+						name = DD_NED_12a_modifier
+						duration = 3650
+					}
+                    if = {
+                        limit = { 
+                            has_reform = free_city
+                            NOT = {
+                                has_country_flag = DD_NED_choose_support_ntr
+                            }
+                            NOT = {
+                                has_country_flag = DD_NED_choose_support_HOL
+                            }
+                        }
+                        set_country_flag = DD_NED_choose_support_BRB
+                    }
+					if = {
+						limit = {
+							BRB = {
+								has_country_flag = NYDD_NED_integrate_power
+							}
+							NOT = {
+								OR = {
+									tag = BRB
+									tag = HOL
+								}
+							}
+						}
+						add_country_modifier = {
+							name = NYDD_NED_integrate_power_modifier2
+							duration = 3650
+						}
+					}
+					if = {
+						limit = {
+							has_country_flag = DD_NED_choose_support_HOL
+						}
+						join_all_offensive_wars_of = HOL
+						join_all_defensive_wars_of = HOL
+						if = {
+							limit = {
+								HOL = {
+									has_country_flag = NYDD_NED_integrate_power
+								}
+							}
+							HOL = {
+								if = {
+									limit = {
+										has_country_modifier = NYDD_NED_integrate_power_modifier_HOL4
+									}
+									add_country_modifier = {
+										name = NYDD_NED_integrate_power_modifier_HOL5
+										duration = 3650
+									}
+								}
+								else_if = {
+									limit = {
+										has_country_modifier = NYDD_NED_integrate_power_modifier_HOL3
+									}
+									add_country_modifier = {
+										name = NYDD_NED_integrate_power_modifier_HOL4
+										duration = 3650
+									}
+								}
+								else_if = {
+									limit = {
+										has_country_modifier = NYDD_NED_integrate_power_modifier_HOL2
+									}
+									add_country_modifier = {
+										name = NYDD_NED_integrate_power_modifier_HOL3
+										duration = 3650
+									}
+								}
+								else_if = {
+									limit = {
+										has_country_modifier = NYDD_NED_integrate_power_modifier_HOL1
+									}
+									add_country_modifier = {
+										name = NYDD_NED_integrate_power_modifier_HOL2
+										duration = 3650
+									}
+								}
+								else = {
+									add_country_modifier = {
+										name = NYDD_NED_integrate_power_modifier_HOL1
+										duration = 3650
+									}
+								}
+							}
+						}
+					}
+					else_if = {
+						limit = {
+							has_country_flag = DD_NED_choose_support_BRB
+						}
+						join_all_defensive_wars_of = BRB
+						join_all_offensive_wars_of = BRB
+					}
+					else_if = {
+						limit = {
+							NOT = {
+								has_country_flag = DD_NED_choose_support_ntr
+							}
+							NOT = {
+								culture = wallonian
+							}
+                            NOT = {
+                                OR = {
+                                    tag = HOL
+                                    tag = BRB
+                                }
+                            }
+						}
+						country_event = {
+							id = DD_NED.39
+						}
+					}
+				}
+				if = {
+					limit = {
+						NOT = {
+							HOL = {
+								has_country_flag = DD_NED_control_haiya_flag
+							}
+						}
+					}
+					4383 = {
+						change_controller = BRB
+					}
+					#迁都阿姆斯特丹
+					HOL = {
+						set_capital = 97
+					}
+				}
+				set_global_flag = DD_NED_revolt_effect
+			}
+			set_country_flag = DD_NED_mission2_flag
+			swap_non_generic_missions = yes
+			DD_NED_complete_1_mission = yes
+			# HOL = {
+			# 	set_country_flag = DD_NED_mission2_flag
+			# 	swap_non_generic_missions = yes
+			# 	DD_NED_complete_1_mission = yes
+			# }
+			every_country = {
+				limit = {
+					has_country_modifier = DD_NED_1a_modifier
+				}
+				remove_country_modifier = DD_NED_1a_modifier
+				# every_neighbor_country = {
+				# 	add_truce_with = PREV
+				# }
+			}
+		}
+	}
+	option = {
+		name = DD_NED_12a
+		DD_NED_on_rebel_start_tooltip = yes
+		add_country_modifier = {
+			name = DD_NED_12a_modifier
+			duration = 3650
+		}
+		if = {
+			limit = {
+				tag = HOL
+			}
+			custom_tooltip = DD_NED_12a_tt_HOL
+		}
+		if = {
+			limit = {
+				tag = BRB
+			}
+			custom_tooltip = DD_NED_12a_tt_BRB
+		}
+	}
+	after = {
+		if = {
+			limit = {
+				tag = HOL
+			}
+			country_event = {
+				id = DD_NED.13
+				days = 1
+			}
+		}
+		if = {
+			limit = { 
+				ai = yes
+			}
+			capital_scope = {
+				build_to_forcelimit = {
+					infantry = 0.8
+				}
+			}
+		}
+	}
+}
+#13 狂怒之潮
+country_event = {
+	id = DD_NED.13
+	title = DD_NED_13_t
+	desc = DD_NED_13_d
+	picture = VILLAGE_BURNING_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		capital_scope = {
+			region = low_countries_region
+		}
+	}
+	option = {
+		name = DD_NED_13a
+		DD_NED_13a = yes
+		capital_scope = {
+			infantry = ROOT
+			infantry = ROOT
+			hidden_effect = {
+				if = {
+					limit = { 
+						ROOT = {
+							ai = yes
+						}
+					}
+					infantry = ROOT
+					infantry = ROOT
+				}
+			}
+		}
+		set_ruler_flag = DD_NED_hdlk
+        set_ruler_flag = DD_NED_nassau_ruler
+
+		hidden_effect = {
+			add_ruler_personality = DD_NED_forever_personality
+			add_ruler_personality = inspiring_leader_personality
+			add_ruler_personality = bold_fighter_personality
+		}
+	}
+}
+#14 遗物
+country_event = {
+	id = DD_NED.14
+	title = DD_NED_14_t
+	desc = {
+		trigger = {
+			tag = BRB
+		}
+		desc = DD_NED_14_d2
+	}
+	desc = DD_NED_14_d
+	picture = GREAT_BUILDING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_14a
+		trigger = {
+			has_country_flag = HOL
+		}
+		#如果玩家的亨德里克不小心死翘翘了，这里给他补一个。
+		DD_on_change_tag = {
+			tag = NE8
+		}
+		swap_free_idea_group = yes
+		custom_tooltip = " "
+		if = {
+			limit = {
+				NOT = {
+					has_ruler_flag = DD_NED_hdlk
+				}
+			}
+			DD_NED_13a = yes
+			set_ruler_flag = DD_NED_hdlk
+            set_ruler_flag = DD_NED_nassau_ruler
+			hidden_effect = {
+				add_ruler_personality = DD_NED_forever_personality
+				add_ruler_personality = inspiring_leader_personality
+				add_ruler_personality = bold_fighter_personality
+			}
+		}
+		set_country_flag = DD_NED_hdlk_country
+		change_government = monarchy
+		add_government_reform = DD_NED_united_province_reform
+		hidden_effect = {
+			#防止有人赖着不死
+			country_event = {
+				id = DD_NED.17
+				days = 3650
+				random = 3650
+			}
+			freeze_government_power = {
+				mechanic_type = DD_NED_election_mechanic
+				power_type = DD_NED_republican_vs_monarchy
+			}
+		}
+	}
+	option = {
+		name = DD_NED_14b
+		trigger = {
+			has_country_flag = BRB
+		}
+		remove_ruler_personality = naive_personality
+		add_ruler_personality = DD_ambitiou_personality
+		DD_on_change_tag = {
+			tag = NE9
+		}
+		swap_free_idea_group = yes
+		custom_tooltip = " "
+		hidden_effect = {
+            change_country_color = {
+                color = {
+					225 237 85
+				}
+            }
+		}
+		if = {
+			limit = { 
+				SWA = {
+					is_emperor = yes
+				}
+			}
+			add_country_modifier = {
+				name = DD_NED_14b_modifier
+				duration = -1
+			}
+			SWA = {
+				add_country_modifier = {
+					name = DD_SWA_2a_modifier
+					duration = -1
+				}
+				create_subject = {
+					subject_type = DD_commissaris_subject
+					subject = ROOT
+				}
+			}
+			custom_tooltip = " "
+			#custom_tooltip = DD_NED_14b_tt2
+            add_government_reform = DD_NED_empire_subject_reform
+		}
+		else = {
+			custom_tooltip = DD_NED_14b_tt
+			if = {
+				limit = { 
+					hre_size = 1
+				}
+				add_country_modifier = {
+					name = DD_NED_14b_modifier3
+					duration = 9125
+				}
+				custom_tooltip = DD_NED_14b_tt2
+			}
+			else = {
+				south_german_region = {
+					add_permanent_claim = ROOT
+				}
+			}
+		}
+		
+	}
+}
+#15 幕后人
+country_event = {
+	id = DD_NED.15
+	title = DD_NED_15_t
+	desc = DD_NED_15_d
+	picture = COMET_SIGHTED_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_15a
+		low_countries_region = {
+			limit = {
+				country_or_subject_holds = ROOT
+			}
+			add_devastation = 20
+		}
+		custom_tooltip = " "
+		set_in_empire = no
+		add_country_modifier = {
+			name = DD_NED_15a_modifier
+			duration = 9125
+		}
+		every_subject_country = {
+			set_in_empire = no
+		}
+		custom_tooltip = " "
+		if = {
+			limit = {
+				hre_size = 1
+			}
+			add_historical_rival = emperor
+			emperor = {
+				add_historical_rival = ROOT
+			}
+			if = {
+				limit = {
+					active_imperial_incident = any
+				}
+				emperor = {
+					country_event = {
+						id = DD_HRE.16
+					}
+				}
+			}
+			else = {
+				set_imperial_incident = incident_netherlands_left
+			}
+		}
+	}
+}
+#16 破碎的天平
+country_event = {
+	id = DD_NED.16
+	title = DD_NED_16_t
+	desc = DD_NED_16_d
+	picture = BAD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_16a
+		
+		remove_country_modifier = DD_NED_2a_modifier
+		add_country_modifier = {
+			name = DD_NED_16a_modifier
+			duration = -1
+		}
+		if = {
+			limit = {
+				any_subject_country = {
+					has_country_flag = DD_NED_choose_support_HOL
+				}
+			}
+			custom_tooltip = DD_NED_16a_tt
+			tooltip = {
+				add_province_modifier = {
+					name = DD_NED_42a_modifier
+					duration = 1825
+				}
+			}
+			hidden_effect = {
+				every_subject_country = {
+					limit = {
+						has_country_flag = DD_NED_choose_support_HOL
+					}
+					every_owned_province = {
+						cede_province = ROOT
+						hidden_effect = {
+							add_province_modifier = {
+								name = DD_NED_42a_modifier
+								duration = 1825
+							}
+						}
+					}
+				}
+			}
+		}
+		else = {
+			add_adm_power = 100
+			custom_tooltip = " "
+		}
+		custom_tooltip = DD_NED_16a_tt2
+		hidden_effect = {
+			unfreeze_government_power = {
+				mechanic_type = DD_NED_election_mechanic
+				power_type = DD_NED_republican_vs_monarchy
+			}
+			set_government_power = {
+				mechanic_type = DD_NED_election_mechanic
+				power_type = DD_NED_republican_vs_monarchy
+				value = -100
+			}
+			freeze_government_power = {
+				mechanic_type = DD_NED_election_mechanic
+				power_type = DD_NED_republican_vs_monarchy
+			}
+		}
+	}
+}
+#17 癫狂之终
+country_event = {
+	id = DD_NED.17
+	title = DD_NED_17_t
+	desc = DD_NED_17_d
+	picture = KING_SICK_IN_BED_eventPicture
+
+	is_triggered_only = yes
+    trigger = {
+        has_ruler_flag = DD_NED_hdlk
+    }
+	option = {
+		name = DD_NED_17a
+		
+		if = {
+			limit = {
+				has_ruler_flag = DD_NED_hdlk
+			}
+			tooltip = {
+				kill_ruler = yes
+			}
+			define_ruler = {
+				change_adm = 1
+				change_dip = 1
+				change_mil = 1
+			}
+		}
+		add_stability = -1
+		set_ruler_flag = DD_NED_republic_ruler
+		hidden_effect = {
+			DD_NED_define_nassau_ruler_exiled = yes
+			unfreeze_government_power = {
+				mechanic_type = DD_NED_election_mechanic
+				power_type = DD_NED_republican_vs_monarchy
+			}
+			set_government_power = {
+				mechanic_type = DD_NED_election_mechanic
+				power_type = DD_NED_republican_vs_monarchy
+				value = 1
+			}
+		}
+		remove_country_modifier = DD_NED_16a_modifier
+		if = {
+			limit = {
+				mission_completed = NYDD_HOL_end_of_crazy
+			}
+			set_country_flag = DD_NED_mission3_flag
+			DD_use_mul_mission_gui = {
+				3 = yes
+			}
+		}
+		# if = {
+		# 	limit = {
+		# 		NOT = {
+		# 			has_reform = DD_NED_united_province_reform
+		# 		}
+		# 	}
+		# 	change_government = monarchy
+		# 	add_government_reform = DD_NED_united_province_reform
+		# }
+		country_event = {
+			id = DD_NED.18
+			days = 30
+		}
+	}
+}
+#18 共和同盟的遗产
+country_event = {
+	id = DD_NED.18
+	title = DD_NED_18_t
+	desc = DD_NED_18_d
+	picture = REFORM_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_18a
+		add_prestige_or_monarch_power = {
+			amount = 25
+		}
+		DD_NED_clear_revolt_modifier = yes
+		custom_tooltip = " "
+		custom_tooltip = DD_NED_18a_tt
+		add_country_modifier = {
+			name = DD_NED_18a_modifier
+			duration = -1
+		}
+        custom_tooltip = DD_NED_18a_tt2
+	}
+}
+#19 雨中曲
+country_event = {
+	id = DD_NED.19
+	title = DD_NED_19_t
+	desc = DD_NED_19_d
+	picture = COMET_SIGHTED_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_19a
+		low_countries_region = {
+			limit = {
+				country_or_subject_holds = ROOT
+			}
+			add_devastation = 20
+		}
+		custom_tooltip = " "
+		add_treasury = 250
+		remove_country_modifier = DD_NED_2a_modifier
+		add_country_modifier = {
+			name = DD_NED_15a_modifier
+			duration = 9125
+		}
+		if = {
+			limit = {
+				any_subject_country = {
+					has_country_flag = DD_NED_choose_support_BRB
+				}
+			}
+            every_subject_country = {
+				limit = {
+					has_country_flag = DD_NED_choose_support_BRB
+				}
+				every_owned_province = {
+					cede_province = ROOT
+					hidden_effect = {
+						add_province_modifier = {
+							name = DD_NED_42a_modifier
+							duration = 1825
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+#20 黄昏下的救世主
+country_event = {
+	id = DD_NED.20
+	title = DD_NED_20_t
+	desc = DD_NED_20_d
+	picture = BAD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_20a
+		add_country_modifier = {
+			name = DD_NED_20a_modifier
+			duration = 9125
+		}
+	}
+}
+#21 布鲁塞尔宪法
+country_event = {
+	id = DD_NED.21
+	title = DD_NED_21_t
+	desc = DD_NED_21_d
+	picture = REFORM_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_21a
+		change_government_reform_progress = 100
+		add_country_modifier = {
+			name = DD_NED_21a_modifier
+			duration = -1
+		}
+		
+	}
+}
+#22 帝国骑士团
+country_event = {
+	id = DD_NED.22
+	title = DD_NED_22_t
+	desc = DD_NED_22_d
+	picture = KNIGHTS_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_22a
+		if = {
+			limit = { 
+				has_dlc = "Lions of the North"
+			}
+			add_country_modifier = {
+				name = DD_NED_22a_modifier
+				duration = -1
+			}
+		}
+		else = {
+			add_country_modifier = {
+				name = DD_NED_22a_modifier2
+				duration = -1
+			}
+		}
+		change_government_reform_progress = 50
+		custom_tooltip = " "
+		custom_tooltip = DD_NED_22a_tt
+		tooltip = {
+			add_government_reform = NYDD_BRB_empire_knight_reform
+		}
+	}
+}
+#23 自省
+country_event = {
+	id = DD_NED.23
+	title = DD_NED_23_t
+	desc = DD_NED_23_d
+	picture = BIG_BOOK_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_23a
+		SWA = {
+			country_event = {
+				id = DD_NED.24
+				days = 1
+			}
+		}
+		custom_tooltip = DD_NED_23a_tt
+		tooltip = {
+			capital_scope = {
+				create_units_of_type_in_province = {
+					amount = 4
+					unit_type = hussars_cavalry
+					who = ROOT
+				}
+			}
+		}
+		custom_tooltip = " "
+	}
+	option = {
+		name = DD_NED_23b
+		custom_tooltip = DD_NED_23b_tt
+		set_country_flag = DD_NED_unlock_empire_knight_merc
+	}
+}
+#24 求援信
+country_event = {
+	id = DD_NED.24
+	title = DD_NED_24_t
+	desc = DD_NED_24_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_24a
+		ai_chance = {
+			factor = 3
+			modifier = {
+				factor = 100
+				from = {
+					ai = no
+				}
+			}
+		}
+		add_treasury = -100
+		mil_power_cost = 100
+		custom_tooltip = " "
+		FROM = {
+			set_country_flag = DD_NED_24a
+		}
+		tooltip = {
+			FROM = {
+				capital_scope = {
+					create_units_of_type_in_province = {
+						amount = 4
+						unit_type = hussars_cavalry
+						who = PREV
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_NED_24b
+		ai_chance = {
+			factor = 1
+		}
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+		custom_tooltip = " "
+		FROM = {
+			add_opinion = {
+				who = ROOT
+				modifier = insulted
+			}
+		}
+		add_opinion = {
+			who = FROM
+			modifier = insulted
+		}
+	}
+	after = {
+		FROM = {
+			country_event = {
+				id = DD_NED.25
+				days = 1
+			}
+		}
+	}
+}
+#25 答复
+country_event = {
+	id = DD_NED.25
+	title = DD_NED_25_t
+	desc = {
+		trigger = {
+			has_country_flag = DD_NED_24a
+		}
+		desc = DD_NED_25_d
+	}
+	desc = DD_NED_25_d2
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_25a
+		if = {
+			limit = {
+				has_country_flag = DD_NED_24a
+			}
+			capital_scope = {
+				create_units_of_type_in_province = {
+					amount = 4
+					unit_type = hussars_cavalry
+					who = ROOT
+				}
+			}
+		}
+		else = {
+			custom_tooltip = DD_NED_23b_tt
+			set_country_flag = DD_NED_unlock_empire_knight_merc
+		}
+	}
+}
+#26 低地饥荒
+country_event = {
+	id = DD_NED.26
+	title = DD_NED_26_t
+	desc = DD_NED_26_d
+	picture = FARMING_WIFE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_26a
+		ai_chance = {
+			factor = 9
+			modifier = {
+				factor = 2
+				treasury = 100
+				from = {
+					ai = no
+				}
+			}
+		}
+		add_treasury = -100
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+		custom_tooltip = DD_NED_26a_tt
+		from = {
+			add_opinion = {
+				who = ROOT
+				modifier = DD_NED_help_us_in_fame
+			}
+			custom_tooltip = " "
+			country_event = {
+				id = DD_NED.27
+				days = 1
+				random = 3
+			}
+		}
+	}
+	option = {
+		name = DD_NED_26b
+		ai_chance = {
+			factor = 1
+		}
+		from = {
+			country_event = {
+				id = DD_NED.28
+				days = 1
+				random = 3
+			}
+			add_opinion = {
+				who = ROOT
+				modifier = DD_NED_help_us_in_fame2
+			}
+		}
+	}
+}
+#27 同意
+country_event = {
+	id = DD_NED.27
+	title = DD_NED_27_t
+	desc = DD_NED_27_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_27a
+		custom_tooltip = NYDD_NED_faster_recover_5
+		hidden_effect = {
+			1 = {
+				change_variable = {
+					which = ned_fame_time_var
+					value = -5
+				}
+			}
+		}
+	}
+}
+#28 拒绝
+country_event = {
+	id = DD_NED.28
+	title = DD_NED_28_t
+	desc = DD_NED_28_d
+	picture = BAD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_28a
+
+	}
+}
+#29 饥荒结束
+country_event = {
+	id = DD_NED.29
+	title = DD_NED_29_t
+	desc = DD_NED_29_d
+	picture = FARMING_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		NOT = {
+			has_global_flag = DD_NED_fame_end_flag
+		}
+	}
+	option = {
+		name = DD_NED_29a
+		set_global_flag = DD_NED_fame_end_flag
+		low_countries_region = {
+			add_devastation = -25
+			remove_province_modifier = DD_NED_3a_modifier
+			add_province_modifier = {
+				name = DD_NED_29a_modifier
+				duration = 3650
+			}
+		}
+	}
+}
+
+
+#30 低地之乱
+country_event = {
+	id = DD_NED.30
+	title = DD_NED_30_t
+	desc = DD_NED_30_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_30a
+		custom_tooltip = DD_NED_30a_tt
+		# every_country = {
+		# 	if = {
+		# 		limit = {
+		# 			OR = {
+		# 				tag = UTR
+		# 				tag = FRI
+		# 				culture = wallonian
+		# 			}
+		# 			NOT = {
+		# 				tag = LIE
+		# 			}
+		# 		}
+		# 		set_country_flag = DD_NED_choose_support_HOL
+		# 	}
+		# 	if = {
+		# 		limit = {
+		# 			OR = {
+		# 				tag = LIE
+		# 				tag = EFR
+		# 				tag = GEL
+		# 			}
+		# 		}
+		# 		set_country_flag = DD_NED_choose_support_BRB
+		# 	}
+		# }
+		# set_country_flag = NYDD_NED_english_ally
+		# set_country_flag = NYDD_NED_integrate_power
+	}
+}
+#31 弗里斯兰和自由
+country_event = {
+	id = DD_NED.31
+	title = DD_NED_31_t
+	desc = DD_NED_31_d
+	picture = FARMING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_31a
+		custom_tooltip = DD_NED_31a_tt
+		custom_tooltip = DD_NED_support_us_tt
+		set_country_flag = DD_NED_support_FRI
+		FRI = {
+			set_country_flag = DD_NED_already_choose_side
+			set_country_flag = DD_NED_choose_support_HOL
+		}
+		hidden_effect = {
+			country_event = {
+				id = DD_NED.37
+				days = 9125
+			}
+		}
+	}
+	option = {
+		name = DD_NED_31b
+		add_dip_power = 50
+	}
+}
+#32 海尔雷的尊贵者
+country_event = {
+	id = DD_NED.32
+	title = DD_NED_32_t
+	desc = DD_NED_32_d
+	picture = COURT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_32a
+		trigger = {
+			tag = HOL
+		}
+		custom_tooltip = DD_NED_support_us_tt
+		set_country_flag = DD_NED_support_GEL
+		GEL = {
+			set_country_flag = DD_NED_already_choose_side
+			set_country_flag = DD_NED_choose_support_HOL
+		}
+	}
+	option = {
+		name = DD_NED_32b
+		trigger = {
+			tag = BRB
+		}
+		custom_tooltip = DD_NED_support_us_tt
+		set_country_flag = DD_NED_support_GEL
+		GEL = {
+			set_country_flag = DD_NED_already_choose_side
+			set_country_flag = DD_NED_choose_support_BRB
+		}
+	}
+	option = {
+		name = DD_NED_32c
+		add_dip_power = 50
+	}
+}
+#33 列日主教的野心
+country_event = {
+	id = DD_NED.33
+	title = DD_NED_33_t
+	desc = DD_NED_33_d
+	picture = RELIGION_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_33a
+		custom_tooltip = DD_NED_33a_tt
+		LIE = {
+			set_country_flag = DD_NED_already_choose_side
+			set_country_flag = DD_NED_choose_support_BRB
+		}
+		custom_tooltip = " "
+		if = {
+			limit = {
+				NOT = {
+					mission_completed = NYDD_NED_contact_bishop
+				}
+			}
+			complete_mission = NYDD_NED_contact_bishop
+		}
+	}
+}
+#34 自由市的价码
+country_event = {
+	id = DD_NED.34
+	title = DD_NED_34_t
+	desc = DD_NED_34_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_34a
+		custom_tooltip = DD_NED_34a_tt
+		custom_tooltip = DD_NED_choose_ntr_tt
+		set_country_flag = DD_NED_accept_free_city_flag
+		event_target:ned_ally_temp = {
+			set_country_flag = DD_NED_already_choose_side
+			set_country_flag = DD_NED_choose_support_ntr
+			every_owned_province = {
+				set_permanent_province_flag = DD_NED_price_of_free_flag
+			}
+		}
+	}
+	option = {
+		name = DD_NED_34b
+		add_dip_power = 50
+	}
+}
+#35 瓦隆的呼喊
+country_event = {
+	id = DD_NED.35
+	title = DD_NED_35_t
+	desc = DD_NED_35_d
+	picture = FARMING_WIFE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_35a
+		custom_tooltip = DD_NED_support_us_tt
+		event_target:ned_ally_temp = {
+			set_country_flag = DD_NED_already_choose_side
+			set_country_flag = DD_NED_choose_support_HOL
+		}
+	}
+}
+#36 东弗里斯兰的攫升
+country_event = {
+	id = DD_NED.36
+	title = DD_NED_36_t
+	desc = DD_NED_36_d
+	picture = CITY_DEVELOPMENT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_36a
+		custom_tooltip = DD_NED_36a_tt
+		EFR = {
+			change_government = monarchy
+			add_government_reform = feudalism_reform
+			set_country_flag = DD_NED_choose_support_BRB
+			set_country_flag = DD_NED_already_choose_side
+		}
+	}
+}
+#37 弗里斯兰的愤怒
+country_event = {
+	id = DD_NED.37
+	title = DD_NED_37_t
+	desc = DD_NED_37_d
+	picture = ANGRY_MOB_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = DD_NED_support_FRI
+		NOT = {
+			has_country_flag = NYDD_NED_develop_swamp
+		}
+		any_owned_province = {
+			OR = {
+				province_id = 100
+				province_id = 4382
+				province_id = 1983
+			}
+		}
+	}
+	option = {
+		name = DD_NED_37a
+		add_legitimacy_equivalent = {
+			amount = -10
+		}
+		every_owned_province = {
+			limit = {
+				OR = {
+					province_id = 100
+					province_id = 4382
+					province_id = 1983
+				}
+			}
+			add_nationalism = 20
+			add_devastation = 25
+			nationalist_rebels = 2
+		}
+	}
+}
+#38 先发制人
+country_event = {
+	id = DD_NED.38
+	title = DD_NED_38_t
+	desc = DD_NED_38_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_38a
+		add_country_modifier = {
+			name = DD_NED_38a_modifier
+			duration = 3650
+		}
+		add_spy_network_in = {
+			who = HOL
+			value = 50
+		}
+		add_disaster_progress = {
+			value = 100
+			disaster = DD_NED_revolt_disater
+		}
+		hidden_effect = {
+			HOL = {
+				add_disaster_progress = {
+					value = 100
+					disaster = DD_NED_revolt_disater
+				}
+				if = {
+					limit = { 
+						ai = yes
+					}
+					country_event = {
+						id = DD_NED.11
+						days = 1
+					}
+				}
+			}
+			
+		}
+	}
+}
+#39 支持谁尼德兰起义？
+country_event = {
+	id = DD_NED.39
+	title = DD_NED_39_t
+	desc = DD_NED_39_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_39a
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 2
+				has_opinion = {
+					who = HOL
+					value = 100
+				}
+			}
+			modifier = {
+				factor = 2
+				HOL = {
+					diplomat = 1
+				}
+			}
+			modifier = {
+				factor = 0.001
+				has_reform = free_city
+			}
+			modifier = {
+				factor = 2
+				culture = wallonian
+			}
+		}
+		# trigger = {
+		# 	has_opinion = {
+		# 		who = HOL
+		# 		value = 0
+		# 	}
+		# }
+		set_country_flag = DD_NED_choose_support_HOL
+		join_all_offensive_wars_of = HOL
+	}
+	option = {
+		name = DD_NED_39b
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 2
+				has_opinion = {
+					who = BRB
+					value = 100
+				}
+			}
+			modifier = {
+				factor = 2
+				BRB = {
+					diplomat = 1
+				}
+			}
+			modifier = {
+				factor = 200
+				has_reform = free_city
+			}
+			modifier = {
+				factor = 0.5
+				culture = wallonian
+				NOT = {
+					has_reform = free_city
+				}
+			}
+		}
+		# trigger = {
+		# 	has_opinion = {
+		# 		who = BRB
+		# 		value = 0
+		# 	}
+		# }
+		set_country_flag = DD_NED_choose_support_BRB
+		join_all_offensive_wars_of = BRB
+	}
+	option = {
+		name = DD_NED_39c
+		ai_chance = {
+			factor = 1
+		}
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+	}
+}
+
+#完成任务的提示
+#40
+country_event = {
+	id = DD_NED.40
+	title = DD_NED_40_t
+	desc = DD_NED_40_d
+	picture = BAD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			complete_mission = NYDD_NED_seek_help
+		}
+	}
+	option = {
+		name = DD_NED_40a
+		custom_tooltip = DD_NED_40_d
+		tooltip = {
+			complete_mission = NYDD_NED_seek_help
+		}
+	}
+}
+#41 棋差一着
+country_event = {
+	id = DD_NED.41
+	title = DD_NED_41_t
+	desc = DD_NED_41_d
+	picture = BAD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			complete_mission = NYDD_NED_english_ally
+		}
+	}
+	option = {
+		name = DD_NED_41a
+		custom_tooltip = DD_NED_41_d
+		tooltip = {
+			complete_mission = NYDD_NED_english_ally
+		}
+	}
+}
+#42 共和凯旋
+country_event = {
+	id = DD_NED.42
+	title = DD_NED_42_t
+	desc = DD_NED_42_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_NED_42a
+		custom_tooltip = DD_NED_42a_tt
+		tooltip = {
+			add_province_modifier = {
+				name = DD_NED_42a_modifier
+				duration = 1825
+			}
+		}
+		hidden_effect = {
+            if = {
+                limit = { 
+                    war_with = FLA
+                }
+                FLA = {
+                    every_owned_province = {
+                        cede_province = ROOT
+                        add_province_modifier = {
+                            name = DD_NED_42a_modifier
+                            duration = 1825
+                        }
+                    }
+                }
+            }
+			every_country = {
+				limit = {
+					war_with = ROOT
+					OR = {
+						has_country_flag = DD_NED_choose_support_BRB
+						#tag = BRB
+					}
+				}
+				every_owned_province = {
+					cede_province = ROOT
+					add_province_modifier = {
+						name = DD_NED_42a_modifier
+						duration = 1825
+					}
+				}
+			}
+            BRB = {
+				every_owned_province = {
+					cede_province = ROOT
+					add_province_modifier = {
+						name = DD_NED_42a_modifier
+						duration = 1825
+					}
+				}
+			}
+            while = {
+                limit = { 
+                    any_war_enemy_country = {
+                        OR = {
+                            has_country_flag = DD_NED_choose_support_BRB
+                            tag = BRB
+                        }
+                    }
+                }
+                every_country = {
+                    limit = {
+                        war_with = ROOT
+                        OR = {
+                            has_country_flag = DD_NED_choose_support_BRB
+                            tag = BRB
+                        }
+                    }
+                    every_owned_province = {
+                        cede_province = ROOT
+                        add_province_modifier = {
+                            name = DD_NED_42a_modifier
+                            duration = 1825
+                        }
+                    }
+                }
+            }
+			every_country = {
+				limit = {
+					has_country_flag = DD_NED_choose_support_HOL
+				}
+				ROOT = {
+					create_subject = {
+						subject_type = incorporated_vassal
+						subject = PREV
+					}
+				}
+				add_liberty_desire = -50
+			}
+		}
+		custom_tooltip = DD_NED_42a_tt2
+		country_event = {
+			id = DD_NED.14
+			days = 30
+		}
+	}
+}
+#43 帝国奏凯
+country_event = {
+	id = DD_NED.43
+	title = DD_NED_43_t
+	desc = DD_NED_43_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_43a
+		custom_tooltip = DD_NED_42a_tt
+		tooltip = {
+			add_province_modifier = {
+				name = DD_NED_42a_modifier
+				duration = 1825
+			}
+		}
+		hidden_effect = {
+			every_country = {
+				limit = {
+					war_with = ROOT
+					OR = {
+						has_country_flag = DD_NED_choose_support_HOL
+						#tag = HOL
+					}
+				}
+				every_owned_province = {
+					cede_province = ROOT
+					add_province_modifier = {
+						name = DD_NED_42a_modifier
+						duration = 1825
+					}
+				}
+			}
+            HOL = {
+                every_owned_province = {
+					cede_province = ROOT
+					add_province_modifier = {
+						name = DD_NED_42a_modifier
+						duration = 1825
+					}
+				}
+            }
+            while = {
+                limit = { 
+                    any_war_enemy_country = {
+                        OR = {
+                            has_country_flag = DD_NED_choose_support_HOL
+                            tag = HOL
+                        }
+                    }
+                }
+                every_country = {
+                    limit = {
+                        war_with = ROOT
+                        OR = {
+                            has_country_flag = DD_NED_choose_support_HOL
+                            tag = HOL
+                        }
+                    }
+                    every_owned_province = {
+                        cede_province = ROOT
+                        add_province_modifier = {
+                            name = DD_NED_42a_modifier
+                            duration = 1825
+                        }
+                    }
+                }
+            }
+			every_country = {
+				limit = {
+					has_country_flag = DD_NED_choose_support_BRB
+				}
+				ROOT = {
+					create_subject = {
+						subject_type = incorporated_vassal
+						subject = PREV
+					}
+				}
+				add_liberty_desire = -50
+			}
+		}
+		custom_tooltip = DD_NED_42a_tt2
+		country_event = {
+			id = DD_NED.14
+			days = 30
+		}
+	}
+}
+#44 执杖人
+country_event = {
+	id = DD_NED.44
+	title = DD_NED_44_t
+	desc = DD_NED_44_d
+	picture = PARLIAMENT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_44a
+		add_ruler_modifier = {
+			name = DD_NED_44a_modifier
+		}
+		DD_change_ruler_3_stat = {
+			amount = 1
+		}
+	}
+}
+#45 画外人
+country_event = {
+	id = DD_NED.45
+	title = DD_NED_45_t
+	desc = DD_NED_45_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_45a
+		add_ruler_modifier = {
+			name = DD_NED_45a_modifier
+		}
+		DD_change_ruler_3_stat = {
+			amount = 1
+		}
+	}
+}
+#46 不期之王
+country_event = {
+	id = DD_NED.46
+	title = DD_NED_46_t
+	desc = DD_NED_46_d
+	picture = BAD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_46a
+		add_prestige_or_monarch_power = {
+			amount = 25
+		}
+		DD_NED_clear_revolt_modifier = yes
+		custom_tooltip = " "
+		DD_change_ruler_3_stat = {
+			amount = 1
+		}
+		set_country_flag = DD_NED_mission3_flag
+		DD_use_mul_mission_gui = {
+			3 = yes
+		}
+	}
+}
+#47 帝室的囚徒
+country_event = {
+	id = DD_NED.47
+	title = DD_NED_47_t
+	desc = DD_NED_47_d
+	picture = KING_SICK_IN_BED_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_47a
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+	}
+}
+#48 堤坝升级修正
+province_event = {
+	id = DD_NED.48
+	picture = CITY_DEVELOPMENT_eventPicture
+
+	hidden = yes
+	is_triggered_only = yes
+	trigger = {
+		has_province_modifier = NYDD_NED_water_power_modifier
+		OR = {
+			has_great_project = {
+				type = fu_brugge_dike
+				tier = 3
+			}
+			has_great_project = {
+				type = fu_gent_dike
+				tier = 3
+			}
+			has_great_project = {
+				type = fu_antwerp_dike
+				tier = 3
+			}
+			has_great_project = {
+				type = fu_zeeland_dike
+				tier = 3
+			}
+			has_great_project = {
+				type = fu_den_haag_dike
+				tier = 3
+			}
+			has_great_project = {
+				type = fu_amsterdam_dike
+				tier = 3
+			}
+		}
+	}
+
+	immediate = {
+		remove_province_modifier = NYDD_NED_water_power_modifier
+		add_province_modifier = {
+			name = NYDD_NED_water_power_modifier
+			duration = -1
+		}
+	}
+	option = {
+		name = DD_NED_48a
+
+	}
+}
+#49 英格兰的命运
+country_event = {
+	id = DD_NED.49
+	title = DD_NED_49_t
+	desc = DD_NED_49_d
+	picture = BAD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_49a
+		trigger = {
+			overlord_of = EN3
+			NOT = {
+				exists = ENG
+			}
+		}
+		EN3 = {
+			change_tag = ENG
+			add_historical_friend = ROOT
+			DD_remove_subject_opinion = yes
+		}
+		create_subject = {
+			subject_type = incorporated_vassal
+			subject = ENG
+		}
+		ENG = {
+			set_country_flag = DD_NED_english_trader_modifier_flag
+			DD_change_primary_culture = {
+				culture = english
+			}
+		}
+		hidden_effect = {
+			every_province = {
+				limit = {
+					country_or_subject_holds = ROOT
+					OR = {
+						area = home_counties_area
+						area = east_anglia_area
+						area = east_midlands_area
+						area = west_midlands_area
+						area = scottish_marches_area
+						area = yorkshire_area
+						area = wessex_area
+					}
+					NOT = {
+						owned_by = ENG
+					}
+				}
+				cede_province = ENG
+				add_core = ENG
+				remove_core = ROOT
+			}
+		}
+		custom_tooltip = DD_NED_49b_tt
+		tooltip = {
+			add_country_modifier = {
+				name = DD_NED_49b_modifier
+				duration = -1
+			}
+		}
+	}
+	option = {
+		name = DD_NED_49b
+		trigger = {
+			OR = {
+				overlord_of = ENG
+				AND = {
+					NOT = {
+						exists = ENG
+					}
+					NOT = {
+						overlord_of = EN3
+					}
+				}
+			}
+		}
+		if = {
+			limit = { 
+				NOT = {
+					overlord_of = ENG
+				}
+			}
+			hidden_effect = {
+				every_province = {
+					limit = {
+						country_or_subject_holds = ROOT
+						OR = {
+							area = home_counties_area
+							area = east_anglia_area
+							area = east_midlands_area
+							area = west_midlands_area
+							area = scottish_marches_area
+							area = yorkshire_area
+							area = wessex_area
+						}
+					}
+					cede_province = ROOT
+					add_core = ENG
+				}
+			}
+			release = ENG
+			hidden_effect = {
+				ENG = {
+					NYDD_country_start_effect = yes
+				}
+			}
+		}
+		ENG = {
+			add_historical_friend = ROOT
+			DD_remove_subject_opinion = yes
+		}
+		create_subject = {
+			subject_type = incorporated_vassal
+			subject = ENG
+		}
+		hidden_effect = {
+			every_province = {
+				limit = {
+					country_or_subject_holds = ROOT
+					OR = {
+						area = home_counties_area
+						area = east_anglia_area
+						area = east_midlands_area
+						area = west_midlands_area
+						area = scottish_marches_area
+						area = yorkshire_area
+						area = wessex_area
+					}
+					NOT = {
+						owned_by = ENG
+					}
+				}
+				cede_province = ENG
+				add_core = ENG
+				remove_core = ROOT
+			}
+		}
+		# if = {
+		# 	limit = { 
+		# 		overlord_of = ENG
+		# 	}
+		# 	create_subject = {
+		# 		subject_type = incorporated_vassal
+		# 		subject = ENG
+		# 	}
+		# }
+		# else = {
+		# 	create_subject = {
+		# 		subject_type = vassal
+		# 		subject = ENG
+		# 	}
+		# }
+		ENG = {
+			set_country_flag = DD_NED_english_trader_modifier_flag
+			DD_change_primary_culture = {
+				culture = english
+			}	
+		}
+		custom_tooltip = DD_NED_49b_tt
+		tooltip = {
+			add_country_modifier = {
+				name = DD_NED_49b_modifier
+				duration = -1
+			}
+		}
+	}
+	option = {
+		name = DD_NED_49c
+		set_country_flag = DD_NED_49c
+		british_isles_region = {
+			limit = {
+				country_or_subject_holds = ROOT
+			}
+			add_province_modifier = {
+				name = DD_NED_49c_modifier
+				duration = -1
+			}
+		}
+		TT_NYDD_modifier_affect_future_province_tt = yes
+	}
+	option = {
+		name = DD_NED_49d
+		add_country_modifier = {
+			name = DD_NED_49d_modifier
+			duration = -1
+		}
+	}
+}
+
+
+#50 瓦隆胜者
+country_event = {
+	id = DD_NED.50
+	title = DD_NED_50_t
+	desc = DD_NED_50_d
+	picture = GREAT_BUILDING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_50a
+		set_country_flag = DD_NED_50a
+		custom_tooltip = DD_NED_50a_tt
+		
+		every_subject_country = {
+			limit = {
+				capital_scope = {
+					region = france_region
+				}
+				NOT = {
+					is_subject_of_type = DD_commissaris_subject
+				}
+				NOT = {
+					is_subject_of_type = DD_NED_subject
+				}
+			}
+			DD_NED_release_subject = {
+				tag = PREV
+			}
+		}
+        NYDD_release_a_country_effect = {
+            tag = ORL
+            plus = "
+            DD_NED_release_subject = {
+				tag = ORL
+			}
+            "
+        }
+        NYDD_release_a_country_effect = {
+            tag = CHP
+            plus = "
+			DD_NED_release_subject = {
+				tag = CHP
+			}
+            "
+        }
+        NYDD_release_a_country_effect = {
+            tag = LOR
+            plus = "
+            DD_NED_release_subject = {
+				tag = LOR
+			}
+            "
+        }
+        NYDD_release_a_country_effect = {
+            tag = PTU
+            plus = "
+            DD_NED_release_subject = {
+				tag = PTU
+			}
+            "
+        }
+        NYDD_release_a_country_effect = {
+            tag = BER
+            plus = "
+            DD_NED_release_subject = {
+				tag = BER
+			}
+            "
+        }
+        NYDD_release_a_country_effect = {
+            tag = NEV
+            plus = "
+			DD_NED_release_subject = {
+				tag = NEV
+			}
+            "
+        }
+        NYDD_release_a_country_effect = {
+            tag = BOU
+            plus = "
+			DD_NED_release_subject = {
+				tag = BOU
+			}
+            "
+        }
+		
+	}
+	option = {
+		name = DD_NED_50b
+		trigger = {
+            any_owned_province = {
+				region = france_region
+            }
+            OR = {
+                overlord_of = FR2
+                NOT = { exists = FR2 }
+            }
+        }
+        france_region = {
+            add_core = FR2
+        }
+		if = {
+			limit = { 
+				has_country_flag = DD_NED_annxe_NRM
+			}
+			normandy_area = {
+				remove_core = FR2
+			}
+		}
+		if = {
+			limit = { 
+				has_country_flag = DD_NED_annxe_BRI
+			}
+			brittany_area = {
+				remove_core = FR2
+			}
+		}
+		if = {
+			limit = { 
+				has_country_flag = DD_NED_annxe_PIC
+			}
+			picardy_area = {
+				remove_core = FR2
+			}
+		}
+        if = {
+            limit = {
+                NOT = {
+                    exists = FR2
+                }
+            }
+            NYDD_release_a_country_effect = {
+                tag = FR2
+            }
+        }
+        else = {
+            FR2 = {
+                add_liberty_desire = -25
+            }
+        }
+        DD_NED_release_subject = {
+			tag = FR2
+		}
+		FR2 = {
+			set_country_flag = DD_NED_FRA_subject_flag
+            add_historical_friend = ROOT
+		}
+        add_historical_friend = FR2
+		custom_tooltip = " "
+		custom_tooltip = DD_NED_50b_tt
+		tooltip = {
+			add_country_modifier = {
+				name = DD_NED_50b_modifier
+				duration = -1
+			}
+		}
+		custom_tooltip = DD_NED_50b_tt2
+	}
+	option = {
+		name = DD_NED_50c
+		set_country_flag = DD_NED_50c
+		add_country_modifier = {
+			name = DD_NED_50c_modifier2
+			duration = -1
+		}
+		add_accepted_culture_or_dip_power = {
+			culture = cosmopolitan_french
+			free = yes
+		}
+		custom_tooltip = " "
+		custom_tooltip = DD_NED_50c_tt
+		183 = {
+			if = {
+				limit = { 
+					NOT = {
+						owned_by = ROOT
+					}
+				}
+				cede_province = ROOT
+			}
+			add_core = ROOT
+			add_province_modifier = {
+				name = DD_NED_50c_modifier
+				duration = -1
+			}
+		}
+	}
+}
+#51 鸢尾花和平
+country_event = {
+	id = DD_NED.51
+	title = DD_NED_51_t
+	desc = DD_NED_51_d
+	picture = DIPLOMACY_SIGNING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_51a
+		highlight = yes
+		trigger = {
+			hidden_trigger = {
+				has_country_flag = NYDD_NED_normandy_dip_flag
+				has_country_flag = NYDD_NED_wallonia_dip_flag
+				183 = {
+					owner = {
+						has_country_flag = NYDD_NED_normandy_dip_flag
+						has_country_flag = NYDD_NED_wallonia_dip_flag
+					}
+					owner = {
+						culture_group = french
+						is_subject = no
+						has_opinion = {
+							who = ROOT
+							value = 125
+						}
+					}
+				}
+			}
+		}
+        if = {
+            limit = { 
+                183 = {
+                    owner = {
+                        ai = no
+                    }
+                }
+            }
+            183 = {
+                owner = {
+                    country_event = {
+                        id = DD_NED.52
+                    }
+                }
+            }
+            custom_tooltip = DD_NED_51a_tt_yes
+            tooltip = {
+                183 = {
+                    owner = {
+                        create_alliance = ROOT
+                        add_historical_friend = ROOT
+                        ROOT = {
+                            add_historical_friend = PREV
+                        }
+                        add_country_modifier = {
+                            name = DD_NED_52a_modifier
+                            duration = -1
+                        }
+                    }
+                }
+                add_country_modifier = {
+                    name = DD_NED_51a_modifier
+                    duration = -1
+                }
+            }
+        }
+        else = {
+            183 = {
+                owner = {
+                    create_alliance = ROOT
+                    add_historical_friend = ROOT
+                    ROOT = {
+                        add_historical_friend = PREV
+                    }
+                    set_country_flag = DD_NED_FRA_ally_flag
+                    add_country_modifier = {
+                        name = DD_NED_52a_modifier
+                        duration = -1
+                    }
+                }
+            }
+            add_country_modifier = {
+                name = DD_NED_51a_modifier
+                duration = -1
+            }
+            set_country_flag = DD_NED_FRA_ally_flag
+            #custom_tooltip = DD_NED_51a_tt
+        }
+	}
+	option = {
+		name = DD_NED_51b
+		add_country_modifier = {
+			name = DD_NED_51b_modifier
+			duration = -1
+		}
+		183 = {
+			owner = {
+				add_historical_friend = ROOT
+				ROOT = {
+					add_historical_friend = PREV
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_NED_51c
+		trigger = {
+			government = monarchy
+		}
+		add_country_modifier = {
+			name = DD_NED_51c_modifier
+			duration = 9125
+		}
+		183 = {
+			owner = {
+				if = {
+					limit = { 
+						alliance_with = ROOT
+					}
+					break_alliance = ROOT
+				}
+				reverse_add_casus_belli = {
+					type = cb_claim_personal_union
+					target = ROOT
+					months = 600
+				}
+			}
+		}
+	}
+}
+#52 我们时代的和平
+country_event = {
+	id = DD_NED.52
+	title = DD_NED_52_t
+	desc = DD_NED_52_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_52a
+        custom_tooltip = DD_NED_52a_tt
+        set_country_flag = DD_NED_FRA_ally_flag
+        create_alliance = FROM
+        add_historical_friend = FROM
+        FROM = {
+            add_historical_friend = ROOT
+            add_country_modifier = {
+                name = DD_NED_51a_modifier
+                duration = -1
+            }
+            set_country_flag = DD_NED_FRA_ally_flag
+        }
+        add_country_modifier = {
+            name = DD_NED_52a_modifier
+            duration = -1
+        }
+        complete_mission = NYDD_FRA_wallon_fort
+	}
+    option = {
+		name = DD_NED_52b
+        FROM = {
+            add_opinion = {
+                who = ROOT
+                modifier = insulted_tribe
+            }
+        }
+	}
+}
+#53 征服诺曼底
+country_event = {
+	id = DD_NED.53
+	title = DD_NED_53_t
+	desc = DD_NED_53_d
+	picture = CULTURE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_NED_53a
+		
+		trigger = {
+            OR = {
+                NOT = {
+                    exists = NRM
+                }
+                overlord_of = NRM
+            }
+        }
+        normandy_area = {
+            add_core = NRM
+        }
+        if = {
+            limit = { 
+                NOT = {
+                    exists = NRM
+                }
+            }
+            hidden_effect = {
+                normandy_area = {
+                    cede_province = ROOT
+                }
+            }
+            release = NRM
+            NRM = {
+                NYDD_country_start_effect = yes
+            }
+        }
+        else = {
+            normandy_area = {
+                limit = {
+                    NOT = {
+                        owned_by = NRM
+                    }
+                    owned_by = ROOT
+                }
+                cede_province = NRM
+            }
+        }
+        NRM = {
+            change_religion = ROOT
+        }
+        DD_NED_release_subject = {
+			tag = NRM
+		}
+        DD_NED_what_is_NED_subject = yes
+	}
+    option = {
+		name = DD_NED_53b
+        every_owned_province = {
+            limit = {
+                culture = normand
+            }
+            add_local_autonomy = -25
+            add_nationalism = -20
+        }  
+        add_accepted_culture_or_dip_power = {
+            culture = normand
+            free = yes
+        }
+		set_country_flag = DD_NED_annxe_NRM
+	}
+	option = {
+		name = DD_NED_55e
+		highlight = yes
+        trigger = {
+            overlord_of = BRI
+            overlord_of = PIC
+        }
+		DD_create_great_normandy = yes
+    }
+}
+#54 示好小不列颠
+country_event = {
+	id = DD_NED.54
+	title = DD_NED_54_t
+	desc = DD_NED_54_d
+	picture = SHIP_SAILING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_54a
+        trigger = {
+            OR = {
+                NOT = {
+                    exists = BRI
+                }
+                overlord_of = BRI
+            }
+        }
+        brittany_area = {
+            add_core = BRI
+        }
+        if = {
+            limit = { 
+                NOT = {
+                    exists = BRI
+                }
+            }
+            hidden_effect = {
+                brittany_area = {
+                    cede_province = ROOT
+                }
+            }
+            release = BRI
+            BRI = {
+                NYDD_country_start_effect = yes
+            }
+        }
+        else = {
+            brittany_area = {
+                limit = {
+                    NOT = {
+                        owned_by = BRI
+                    }
+                    owned_by = ROOT
+                }
+                cede_province = BRI
+            }
+        }
+        BRI = {
+            change_religion = ROOT
+        }
+        DD_NED_release_subject = {
+			tag = BRI
+		}
+        DD_NED_what_is_NED_subject = yes
+	}
+    option = {
+		name = DD_NED_54b
+        brittany_area = {
+            add_local_autonomy = -25
+            add_nationalism = -20
+        }
+        add_accepted_culture_or_dip_power = {
+            culture = breton
+            free = yes
+        }
+        add_accepted_culture_or_dip_power = {
+            culture = briton
+            free = yes
+        }
+		set_country_flag = DD_NED_annxe_BRI
+    }
+    option = {
+		name = DD_NED_55e
+		highlight = yes
+        trigger = {
+            overlord_of = NRM
+            overlord_of = PIC
+        }
+		DD_create_great_normandy = yes
+    }
+}
+#55 吞并皮卡第
+country_event = {
+	id = DD_NED.55
+	title = DD_NED_55_t
+	desc = DD_NED_55_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_55a
+		trigger = {
+            OR = {
+                NOT = {
+                    exists = PIC
+                }
+                overlord_of = PIC
+            }
+        }
+        picardy_area = {
+            add_core = PIC
+        }
+        if = {
+            limit = { 
+                NOT = {
+                    exists = PIC
+                }
+            }
+            hidden_effect = {
+                picardy_area = {
+                    cede_province = ROOT
+                }
+            }
+            release = PIC
+            PIC = {
+                NYDD_country_start_effect = yes
+            }
+        }
+        else = {
+            picardy_area = {
+                limit = {
+                    NOT = {
+                        owned_by = PIC
+                    }
+                    owned_by = ROOT
+                }
+                cede_province = PIC
+            }
+        }
+        PIC = {
+            change_religion = ROOT
+        }
+		DD_NED_release_subject = {
+			tag = PIC
+		}
+        DD_NED_what_is_NED_subject = yes
+	}
+    option = {
+		name = DD_NED_55b
+        every_owned_province = {
+            limit = {
+                culture = picard_french
+            }
+            add_local_autonomy = -25
+            add_nationalism = -20
+        }  
+        add_accepted_culture_or_dip_power = {
+            culture = picard_french
+            free = yes
+        }
+	}
+    option = {
+		name = DD_NED_55c
+        every_province = {
+            limit = {
+                culture = picard_french
+            }
+            change_culture = flemish
+        }  
+		set_country_flag = DD_NED_annxe_PIC
+	}
+	option = {
+		name = DD_NED_55d
+        every_province = {
+            limit = {
+                culture = picard_french
+            }
+            change_culture = wallonian
+        }  
+		set_country_flag = DD_NED_annxe_PIC
+	}
+	option = {
+		name = DD_NED_55e
+		highlight = yes
+        trigger = {
+            overlord_of = NRM
+            overlord_of = BRI
+        }
+		DD_create_great_normandy = yes
+    }
+}
+#56 刺杀未遂
+country_event = {
+	id = DD_NED.56
+	title = DD_NED_56_t
+	desc = DD_NED_56_d
+	picture = ASSASSINATION_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		capital_scope = {
+			region = low_countries_region
+		}
+	}
+    trigger = {
+        NOT = {
+            has_global_flag = DD_NED_revolt_effect
+        }
+    }
+    immediate = {
+        hidden_effect = {
+            set_global_flag = DD_NED_assassination_flag
+            #防止懂哥天天卡事件不点
+        }
+    }
+	option = {
+		name = DD_NED_56a
+        custom_tooltip = DD_NED_56a_tt
+        set_global_flag = DD_NED_assassination_flag
+        random_list = {
+            1 = {
+                add_stability = -1
+                modifier = {
+                    factor = 3
+                    tag = BRB
+                }
+            }
+            3 = {}
+        }
+		HOL = {
+			random_list = {
+				1 = {
+					add_stability = -1
+				}
+				3 = {}
+			}
+		}
+	}
+}
+#57 海外商栈
+country_event = {
+	id = DD_NED.57
+	title = DD_NED_57_t
+	desc = DD_NED_57_d
+	picture = MERCHANTS_TALKING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_57a
+        set_country_flag = DD_NED_57a
+        custom_tooltip = DD_NED_57a_tt
+		tooltip = {
+            add_province_modifier = {
+                name = DD_NED_57a_modifier
+                duration = -1
+            }
+		}
+        custom_tooltip = DD_NED_57a_tt2
+		hidden_effect = {
+            every_owned_province = {
+                limit = {
+                    NOT = {
+                        region = low_countries_region
+                    }
+                    province_has_center_of_trade_of_level = 1
+                }
+                if = {
+                    limit = { 
+                        is_owned_by_trade_company = yes
+                    }
+                    add_province_modifier = {
+                        name = DD_NED_57a_modifier2
+                        duration = -1
+                    }
+                }
+                else = {
+                    add_province_modifier = {
+                        name = DD_NED_57a_modifier
+                        duration = -1
+                    }
+                }
+            }
+		}
+	}
+	option = {
+		name = DD_NED_57b
+        add_country_modifier = {
+            name = DD_NED_57b_modifier
+            duration = -1
+        }
+        add_mercantilism_or_monarch_power = {
+            amount = 10
+        }
+	}
+}
+#58 安特卫普钻石业
+country_event = {
+	id = DD_NED.58
+	title = DD_NED_58_t
+	desc = DD_NED_58_d
+	picture = TRADE_GOODS_METALS_AND_MINING_EQUIPENT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_58a
+        1744 = {
+            change_trade_goods = gems
+            add_province_modifier = {
+                name = DD_NED_58a_modifier
+                duration = -1
+            }
+        }
+        change_price = {
+			trade_goods = gems
+			key = DD_NED_58a_modifier
+			value = 0.15
+			duration = 18250
+		}
+	}
+    option = {
+		name = DD_NED_58b
+        1744 = {
+            change_trade_goods = glass
+			add_province_modifier = {
+                name = DD_NED_58b_modifier
+                duration = -1
+            }
+			NYDD_set_COT_l2_effect = yes
+        }
+	}
+}
+#59 加尔文的宗教改革
+country_event = {
+	id = DD_NED.59
+	title = DD_NED_59_t
+	desc = {
+		trigger = {
+			has_country_flag = BRB
+		}
+		desc = DD_NED_59_d2
+	}
+	desc = DD_NED_59_d
+	picture = {	
+		trigger = {
+			is_part_of_hre = yes
+		}
+		picture = HRE_eventPicture
+	}
+	picture = LUTHER_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+	major = yes
+	major_trigger = {
+		capital_scope = {
+			continent = europe
+		}
+	}
+	option = {
+		name = DD_NED_59a
+		ai_chance = {
+			factor = 3
+		}
+		enable_religion = reformed
+		hidden_effect = {
+			capital_scope = {
+				change_religion = reformed
+				area = {
+					limit = {
+						owned_by = ROOT
+					}
+					change_religion = reformed
+				}
+			}
+			#先首都改教，让改革中心可能触发。
+		}
+		change_religion = reformed
+		add_fervor = 50
+		#应该会自动生成一个改革宗中心，就不给了。
+		if = {
+			limit = { 
+				is_subject = yes
+			}
+			custom_tooltip = DD_NED_59a_tt
+			add_stability = -1
+			add_liberty_desire = 50
+		}
+		hidden_effect = {
+			every_subject_country = {
+				limit = {
+					OR = {
+						religion = catholic
+						religion = empire_catholic
+					}
+				}
+				change_religion = reformed
+				capital_scope = {
+					change_religion = reformed
+				}
+			}
+		}
+		add_years_of_income = 5
+	}
+	option = {
+		name = DD_NED_59b
+		ai_chance = {
+			factor = 1
+		}
+		enable_religion = reformed
+		random_owned_province = {
+			limit = {
+				region = low_countries_region
+				is_capital = no
+			}
+			change_religion = reformed
+			add_unrest = 4
+		}
+	}
+}
+
+#政府机制，选举
+# 独特的选举，代替原版的。
+#60 共和派选举
+country_event = {
+	id = DD_NED.60
+	title = DD_NED_60_t
+	desc = DD_NED_60_d
+	picture = DEBATE_REPUBLICAN_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		has_government_mechanic = DD_NED_election_mechanic
+		NOT = {
+			has_country_flag = DD_not_election
+		}
+		NOT = {
+			has_ruler_flag = DD_NED_hdlk
+		}
+		NOT = {
+			has_ruler_flag = DD_NED_nassau_ruler
+		}
+	}
+	option = {
+		name = "EVTOPTA700"	# Current ruler stays
+		trigger = {
+			has_regency = no
+			NOT = { has_ruler_flag = leader_has_been_pushed_out }
+			OR = {
+				NOT = { has_government_attribute = has_limited_terms }
+				check_variable = {
+					which = max_election_term
+					which = election_term
+				}
+			}
+		}
+		ai_chance = {
+			factor = 60
+		}
+		custom_tooltip = remains_ruler
+		if = {
+			limit = { has_government_attribute = has_limited_terms }
+			custom_tooltip = current_term_tt
+			custom_tooltip = " "
+		}
+		DD_change_ruler_3_stat = {
+			amount = 1
+		}
+		DD_election_reelect_effect = yes
+	}
+	option = {
+		name = "EVTOPTB700"	# An administrator type
+		ai_chance = { factor = 40 }
+		#先留在这，记得后面改成加1属性
+		if = {
+			limit = { republic_with_female_rulers_trigger = yes }
+			define_ruler = {
+				mil = 1
+				adm = 4
+				dip = 1
+				random_gender = yes # Allows random gender for republics
+			}
+		}
+		else = {
+			define_ruler = {
+				mil = 1
+				adm = 4
+				dip = 1
+			}
+		}
+		DD_election_adm_ruler_effect = yes
+	}
+	option = {
+		name = "EVTOPTC700"	# A diplomat
+		ai_chance = { factor = 30 }
+		if = {
+			limit = { republic_with_female_rulers_trigger = yes }
+			define_ruler = {
+				dip = 4
+				adm = 1
+				mil = 1
+				random_gender = yes # Allows random gender for republics
+			}
+		}
+		else = {
+			define_ruler = {
+				dip = 4
+				adm = 1
+				mil = 1
+			}
+		}
+
+		DD_election_dip_ruler_effect = yes
+	}
+	option = {
+		name = "EVTOPTD700"	# A military man
+		ai_chance = { factor = 30 }
+		if = {
+			limit = { republic_with_female_rulers_trigger = yes }
+			define_ruler = {
+				mil = 4
+				adm = 1
+				dip = 1
+				random_gender = yes # Allows random gender for republics
+			}
+		}
+		else = {
+			define_ruler = {
+				mil = 4
+				adm = 1
+				dip = 1
+			}
+		}
+
+		DD_election_mil_ruler_effect = yes
+	}
+}
+#61
+country_event = {
+	id = DD_NED.61
+	title = DD_NED_61_t
+	desc = DD_NED_61_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_61a
+
+	}
+	option = {
+		name = DD_NED_61b
+
+	}
+}
+#62 切换执政和议长
+country_event = {
+	id = DD_NED.62
+	title = DD_NED_62_t
+	desc = DD_NED_62_d
+	picture = LIBERUM_VETO_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		has_government_mechanic = DD_NED_election_mechanic
+		#双重保险
+		OR = {
+			AND = {
+				has_ruler_flag = DD_NED_nassau_ruler
+				has_government_power = {
+					mechanic_type = DD_NED_election_mechanic
+					power_type = DD_NED_republican_vs_monarchy
+					value = 0.1
+				}
+			}
+			AND = {
+				has_ruler_flag = DD_NED_republic_ruler
+				NOT = {
+					has_government_power = {
+						mechanic_type = DD_NED_election_mechanic
+						power_type = DD_NED_republican_vs_monarchy
+						value = 0
+					}
+				}
+			}
+		}
+	}
+	#防止过程中诡异的新统治者事件导致bug
+	immediate = {
+		hidden_effect = {
+			set_country_flag = DD_not_election
+		}
+	}
+	after = {
+		clr_country_flag = DD_not_election
+	}
+	#此处无需提前预设两个统治者，只需要让拿骚派的预设就行了。因为事件走完会先上一个议长。后续让系统自己运行应该可以吧？
+	option = {
+		name = DD_NED_62a
+		if = {
+			limit = {
+				has_ruler_flag = DD_NED_nassau_ruler
+			}
+			hidden_effect = {
+				exile_ruler_as = {
+					name = DD_NED_nassau_ruler
+				}
+			}
+			set_ruler = DD_NED_republic_ruler
+			set_ruler_flag = DD_NED_republic_ruler
+			#防止左右横跳导致bug
+			add_government_power = {
+				mechanic_type = DD_NED_election_mechanic
+				power_type = DD_NED_republican_vs_monarchy
+				value = 20
+			}
+		}
+		else_if = {
+			limit = {
+				has_ruler_flag = DD_NED_republic_ruler
+			}
+			hidden_effect = {
+				exile_ruler_as = {
+					name = DD_NED_republic_ruler
+				}
+			}
+			set_ruler = DD_NED_nassau_ruler
+			set_ruler_flag = DD_NED_nassau_ruler
+			#防止左右横跳导致bug
+			add_government_power = {
+				mechanic_type = DD_NED_election_mechanic
+				power_type = DD_NED_republican_vs_monarchy
+				value = -20
+			}
+		}
+		else = {
+			custom_tooltip = " "
+		}
+	}
+}
+#63 死亡选举
+country_event = {
+	id = DD_NED.63
+	title = DD_NED_63_t
+	desc = DD_NED_63_d
+	picture = DEBATE_REPUBLICAN_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		has_government_mechanic = DD_NED_election_mechanic
+		NOT = {
+			has_country_flag = DD_not_election
+		}
+		NOT = {
+			has_ruler_flag = DD_NED_hdlk
+		}
+	}
+	#议长，共和派
+	option = {
+		name = DD_NED_63a
+		trigger = {
+			has_government_power = {
+				mechanic_type = DD_NED_election_mechanic
+				power_type = DD_NED_republican_vs_monarchy
+				value = 0
+			}
+		}
+		define_ruler = {
+			dynasty = "historic_dynasty"
+			change_dip = 1
+			min_age = 30
+			max_age = 50
+		}
+		set_ruler_flag = DD_NED_republic_ruler
+        custom_tooltip = " "
+        add_government_power = {
+            mechanic_type = DD_NED_election_mechanic
+			power_type = DD_NED_republican_vs_monarchy
+            value = 10
+        }
+	}
+	#共和派掌权，但是转向执政
+	option = {
+		name = DD_NED_63a2
+		trigger = {
+			has_government_power = {
+				mechanic_type = DD_NED_election_mechanic
+				power_type = DD_NED_republican_vs_monarchy
+				value = 0
+			}
+		}
+		add_stability = -1
+		hidden_effect = {
+			while = {
+				limit = {
+					has_government_power = {
+						mechanic_type = DD_NED_election_mechanic
+						power_type = DD_NED_republican_vs_monarchy
+						value = -10
+					}
+				}
+				add_government_power = {
+					mechanic_type = DD_NED_election_mechanic
+					power_type = DD_NED_republican_vs_monarchy
+					value = -1
+				}
+				ROOT = {
+					add_adm_power = -1
+					add_dip_power = -1
+					add_mil_power = -1
+				}
+			}
+			set_government_power = {
+				mechanic_type = DD_NED_election_mechanic
+				power_type = DD_NED_republican_vs_monarchy
+				value = -10
+			}
+		}
+		hidden_effect = {
+			define_exiled_ruler = {
+				exiled_as = DD_NED_republic_ruler
+				change_dip = 1
+				min_age = 30
+				max_age = 50
+			}
+		}
+		custom_tooltip = DD_NED_63a2_tt
+		set_ruler = DD_NED_nassau_ruler
+		set_ruler_flag = DD_NED_nassau_ruler
+	}
+	#执政，君主派
+	option = {
+		name = DD_NED_63b
+		trigger = {
+			NOT = {
+				has_government_power = {
+					mechanic_type = DD_NED_election_mechanic
+					power_type = DD_NED_republican_vs_monarchy
+					value = 0
+				}
+			}
+		}
+		DD_NED_define_nassau_ruler = yes
+		set_ruler_flag = DD_NED_nassau_ruler
+        add_government_power = {
+            mechanic_type = DD_NED_election_mechanic
+			power_type = DD_NED_republican_vs_monarchy
+            value = -10
+        }
+	}
+	#君主派，共和上位
+	option = {
+		name = DD_NED_63b2
+		trigger = {
+			NOT = {
+				has_government_power = {
+					mechanic_type = DD_NED_election_mechanic
+					power_type = DD_NED_republican_vs_monarchy
+					value = 0
+				}
+			}
+		}
+		add_stability = -1
+		hidden_effect = {
+			while = {
+				limit = {
+					NOT = {
+						has_government_power = {
+							mechanic_type = DD_NED_election_mechanic
+							power_type = DD_NED_republican_vs_monarchy
+							value = 10
+						}
+					}
+				}
+				add_government_power = {
+					mechanic_type = DD_NED_election_mechanic
+					power_type = DD_NED_republican_vs_monarchy
+					value = 1
+				}
+				ROOT = {
+					add_adm_power = -1
+					add_dip_power = -1
+					add_mil_power = -1
+				}
+			}
+		}
+		hidden_effect = {
+			DD_NED_define_nassau_ruler_exiled = yes
+		}
+		define_ruler = {
+			dynasty = "historic_dynasty"
+			change_dip = 1
+			min_age = 30
+			max_age = 50
+		}
+		set_ruler_flag = DD_NED_republic_ruler
+	}
+}
+#64 支付帝国税赋
+country_event = {
+	id = DD_NED.64
+	title = DD_NED_64_t
+	desc = DD_NED_64_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+    immediate = {
+        hidden_effect = {
+            DD_NED_tax_calc = yes
+        }
+    }
+	option = {
+		name = DD_NED_64a
+        custom_tooltip = DD_NED_64a_tt
+        hidden_effect = {
+            while = {
+                limit = { 
+                    check_variable = {
+                        ned_tax_total = 0.1
+                    }
+                }
+                add_treasury = -0.1
+                overlord = {
+                    add_treasury = 0.1
+                }
+                subtract_variable = {
+                    ned_tax_total = 0.1
+                }
+            }
+        }
+        overlord = {
+            add_trust = {
+                who = ROOT
+                value = 1
+            }
+            add_truce_with = ROOT
+        }
+	}
+}
+#65 第二次南北战争
+country_event = {
+	id = DD_NED.65
+	title = DD_NED_66_t
+	desc = DD_NED_66_d2
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_66a
+		trigger = {
+			has_country_flag = BRB
+			is_subject = yes
+		}
+		if = {
+			limit = { 
+				is_subject = yes
+			}
+			if = {
+                limit = { 
+                    has_country_flag = DD_NED_due_to_religious_war_flag
+                }
+                custom_tooltip = DD_NED_66a_tt2
+            }
+            else = {
+                custom_tooltip = DD_NED_66a_tt
+            }
+			overlord = {
+				add_casus_belli = {
+					type = cb_claim_personal_union
+					target = ROOT
+					months = 240
+				}
+			}
+			custom_tooltip = " "
+			add_stability = -1
+			grant_independence = yes
+			every_war_enemy_country = {
+				limit = {
+					NOT = {
+						is_in_war = {
+							attacker_leader = ROOT
+						}
+					}
+					NOT = {
+						is_in_war = {
+							defender_leader = ROOT
+						}
+					}
+				}
+				white_peace = ROOT
+			}
+            change_government = monarchy
+            add_government_reform = DD_NED_kingdom_reform
+		}
+		else = {
+			DD_join_2nd_german_war = yes
+		}
+	}	
+	option = {
+		name = DD_NED_65b
+		trigger = {
+			ai = no
+		}
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+	}
+}
+#66 加入第二次南北战争
+country_event = {
+	id = DD_NED.66
+	title = DD_NED_66_t
+	# desc = {
+	# 	trigger = {
+	# 		has_country_flag = BRB
+	# 		is_subject = yes
+	# 	}
+	# 	desc = DD_NED_66_d2
+	# }
+	desc = DD_NED_66_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+
+	# option = {
+	# 	name = DD_NED_66a
+	# 	trigger = {
+	# 		has_country_flag = BRB
+	# 		is_subject = yes
+	# 	}
+	# 	if = {
+	# 		limit = { 
+	# 			is_subject = yes
+	# 		}
+	# 		custom_tooltip = DD_NED_66a_tt
+	# 		overlord = {
+	# 			add_casus_belli = {
+	# 				type = cb_claim_personal_union
+	# 				target = ROOT
+	# 				months = 240
+	# 			}
+	# 		}
+	# 		custom_tooltip = " "
+	# 		add_stability = -1
+	# 		grant_independence = yes
+	# 		every_war_enemy_country = {
+	# 			limit = {
+	# 				NOT = {
+	# 					is_in_war = {
+	# 						attacker_leader = ROOT
+	# 					}
+	# 				}
+	# 				NOT = {
+	# 					is_in_war = {
+	# 						defender_leader = ROOT
+	# 					}
+	# 				}
+	# 			}
+	# 			white_peace = ROOT
+	# 		}
+	# 	}
+	# 	else = {
+	# 		DD_join_2nd_german_war = yes
+	# 	}
+	# }	
+	option = {
+		name = DD_NED_66b
+		trigger = {
+			is_subject = no
+		}
+		DD_join_2nd_german_war = yes
+		create_alliance = event_target:north_fed_leader
+	}
+	option = {
+		name = DD_NED_66c
+		trigger = {
+			is_subject = no
+		}
+		add_stability = -1
+		clr_country_flag = DD_NED_war_with_north_fed_leader_flag
+	}
+}
+#67 修正效果翻倍
+country_event = {
+	id = DD_NED.67
+	title = DD_NED_67_t
+	desc = DD_NED_67_d
+	picture = TRADE_GOODS_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_67a
+		remove_country_modifier = NYDD_NED_conact_north_grain_modifier2
+		remove_country_modifier = NYDD_NED_conact_north_grain_modifier
+		add_country_modifier = {
+			name = NYDD_NED_conact_north_grain_modifier3
+			duration = -1
+		}
+	}
+}
+#68 立足东印度
+country_event = {
+	id = DD_NED.68
+	title = DD_NED_68_t
+	desc = DD_NED_68_d
+	picture = SHIP_SAILING_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		NOT = {
+			has_country_modifier = DD_NED_68a_modifier
+		}
+	}
+	option = {
+		name = DD_NED_68a
+		add_country_modifier = {
+			name = DD_NED_68a_modifier
+			duration = -1
+		}
+		random_owned_province = {
+			limit = {
+				region = low_countries_region
+				has_port = yes
+			}
+			voc_indiamen_light = ROOT
+			voc_indiamen_light = ROOT
+			voc_indiamen_light = ROOT
+		}
+		custom_tooltip = " "
+		country_event = {
+			id = DD_NED.76
+			days = 365
+			random = 365
+		}
+	}
+}
+#69 授予公司特权
+country_event = {
+	id = DD_NED.69
+	title = DD_NED_69_t
+	desc = DD_NED_69_d
+	picture = HARBOUR_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_69a
+		trigger = {
+			NOT = {
+				has_country_modifier = DD_NED_69a_modifier
+			}
+			NOT = {
+				has_country_modifier = DD_NED_69b_modifier2
+			}
+		}
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					OR = {
+						# region = south_africa_region
+						# region = east_africa_region
+						# region = deccan_region
+						# region = coromandel_region
+						region = malaya_region
+						region = indonesia_region
+					}
+				}
+				add_core = VOC
+				remove_core = ROOT
+			}
+		}
+		release = VOC
+		create_subject = {
+			subject_type = commercial_enterprise
+			subject = VOC
+		}
+		VOC = {
+			NYAB_NED_event_20a = yes
+			if = {
+				limit = { has_dlc = "Rights of Man" }
+				add_ruler_personality = expansionist_personality
+			}
+			change_government_reform_progress = 250
+			if = {
+				limit = {
+					adm_tech = 5
+				}
+				add_idea_group = exploration_ideas
+			}
+			if = {
+				limit = {
+					adm_tech = 7
+				}
+				add_idea_group = expansion_ideas
+			}
+			if = {
+				limit = {
+					adm_tech = 10
+				}
+				add_idea_group = economic_ideas
+			}
+			add_historical_friend = ROOT
+			add_liberty_desire = -25
+			change_primary_culture = ROOT
+			hidden_effect = {
+				swap_non_generic_missions = yes
+				change_government = republic
+				add_government_reform = trade_company_government
+				add_adm_power = 250
+				add_dip_power = 250
+				add_mil_power = 250
+				add_treasury = 1000
+				add_country_modifier = {
+					name = voc_newfound_voc_modifier
+					duration = 10950
+				}
+				capital_scope = {
+					light_ship = VOC
+					light_ship = VOC
+					light_ship = VOC
+					light_ship = VOC
+					heavy_ship = VOC
+					build_to_forcelimit = {
+						heavy_ship = 0.3
+						light_ship = 0.5
+						transport = 0.2
+					}
+				}
+				create_explorer = { tradition = 60 }
+				adopt_technology_group_from_target = { target = root }
+			}
+		}
+		add_historical_friend = VOC
+		banten_area = {
+			cede_province = VOC
+			add_core = VOC
+			remove_core = ROOT
+		}
+		VOC = {
+			set_capital = 630
+		}
+		add_trust = {
+			who = VOC
+			value = 25
+			mutual = yes
+		}
+		dip_power_cost = 100
+		custom_tooltip = DD_NED_69a_tt
+		add_country_modifier = {
+			name = DD_NED_69a_modifier
+			duration = -1
+		}
+	}
+	option = {
+		name = DD_NED_69b
+		trigger = {
+			NOT = {
+				has_country_modifier = DD_NED_69a_modifier
+			}
+			NOT = {
+				has_country_modifier = DD_NED_69b_modifier2
+			}
+		}
+		add_country_modifier = {
+			name = DD_NED_69b_modifier2
+			duration = -1
+		}
+		malaya_region = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			add_province_modifier = {
+				name = DD_NED_69b_modifier
+				duration = -1
+			}
+		}
+		indonesia_region = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			add_province_modifier = {
+				name = DD_NED_69b_modifier
+				duration = -1
+			}
+		}
+		TT_NYDD_modifier_affect_future_province_tt = yes
+	}
+	option = {
+		name = DD_NED_69c
+		trigger = {
+			OR = {
+				has_country_modifier = DD_NED_69a_modifier
+				has_country_modifier = DD_NED_69b_modifier2
+			}
+		}
+	}
+}
+
+
+#70 西印度公司
+country_event = {
+	id = DD_NED.70
+	title = DD_NED_70_t
+	desc = DD_NED_70_d
+	picture = HARBOUR_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = DD_NED_70a
+		custom_tooltip = DD_NED_70a_tt
+		set_country_flag = DD_NED_unlock_WIC_company_flag
+		add_mercantilism_or_monarch_power = {
+			amount = 1
+		}
+		hidden_effect = {
+			set_variable = {
+				ned_wic_com_power = 0
+			}
+		}
+	}
+}
+#71 北方航运公司
+country_event = {
+	id = DD_NED.71
+	title = DD_NED_71_t
+	desc = DD_NED_71_d
+	picture = SHIP_SAILING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_71a
+		custom_tooltip = DD_NED_71a_tt
+		set_country_flag = DD_NED_unlock_north_company_flag
+		add_mercantilism_or_monarch_power = {
+			amount = 1
+		}
+		hidden_effect = {
+			set_variable = {
+				ned_north_com_power = 0
+			}
+		}
+	}
+}
+#72 国家贸易公司
+country_event = {
+	id = DD_NED.72
+	title = DD_NED_72_t
+	desc = DD_NED_72_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = HOL
+	}
+	option = {
+		name = DD_NED_72a
+		custom_tooltip = DD_NED_72a_tt
+		set_country_flag = DD_NED_unlock_republic_company_flag
+		add_mercantilism_or_monarch_power = {
+			amount = 1
+		}
+		hidden_effect = {
+			set_variable = {
+				ned_republic_com_power = 0
+			}
+		}
+	}
+}
+#73 皇家贸易公司
+country_event = {
+	id = DD_NED.73
+	title = DD_NED_73_t
+	desc = DD_NED_73_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = BRB
+	}
+	option = {
+		name = DD_NED_73a
+		custom_tooltip = DD_NED_73a_tt
+		set_country_flag = DD_NED_unlock_royal_company_flag
+		add_mercantilism_or_monarch_power = {
+			amount = 1
+		}
+		hidden_effect = {
+			set_variable = {
+				ned_royal_com_power = 0
+			}
+		}
+	}
+}
+#74 东印度公司
+country_event = {
+	id = DD_NED.74
+	title = DD_NED_74_t
+	desc = DD_NED_74_d
+	picture = HARBOUR_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_74a
+		custom_tooltip = DD_NED_74a_tt
+		set_country_flag = DD_NED_unlock_VOC_company_flag
+		add_mercantilism_or_monarch_power = {
+			amount = 1
+		}
+		hidden_effect = {
+			set_variable = {
+				ned_voc_com_power = 0
+			}
+			country_event = {
+				id = DD_NED.71
+				days = 365
+			}
+			country_event = {
+				id = DD_NED.72
+				days = 365
+			}
+			country_event = {
+				id = DD_NED.73
+				days = 365
+			}
+		}
+	}
+}
+#75 殖民储备建立拓荒区
+country_event = {
+	id = DD_NED.75
+	hidden = yes
+
+	is_triggered_only = yes
+	option = {
+		from = {
+			add_siberian_construction = 1
+		}
+		add_government_power = {
+			mechanic_type = NYAB_NED_colony_mechanic
+			power_type = NYAB_NED_colony_power
+			value = -500
+		}
+	}
+}
+#76 似曾相识
+country_event = {
+	id = DD_NED.76
+	title = DD_NED_76_t
+	desc = DD_NED_76_d
+	picture = SHIP_SAILING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_76a
+		add_treasury = 500
+	}
+}
+#77 意外之喜
+country_event = {
+	id = DD_NED.77
+	title = DD_NED_77_t
+	desc = DD_NED_77_d
+	picture = TRADE_GOODS_METALS_AND_MINING_EQUIPENT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_77a
+		add_years_of_income = 2
+		1177 = {
+			change_trade_goods = gems
+			add_base_production = 3
+			add_permanent_province_modifier = {
+				name = DD_NED_77a_modifier
+				duration = -1
+			}
+		}
+		change_price = {
+			trade_goods = gems
+			key = DD_NED_77a_modifier
+			value = 0.1
+			duration = -1
+		}
+	}
+}
+#78 郑成功和海盗集团
+country_event = {
+	id = DD_NED.78
+	title = DD_NED_78_t
+	desc = DD_NED_78_d
+	picture = PIRATE_CAPTAINS_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_78a
+		add_treasury = -1000
+		taiwan_area = {
+			limit = {
+				OR = {
+					is_empty = yes
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				NOT = {
+					province_id = 738
+				}
+			}
+			cede_province = FRM
+			add_core = FRM
+		}
+		create_subject = {
+			subject_type = commercial_enterprise
+			subject = FRM
+		}
+		NYAB_NED_ZCG_conquistador = yes
+		custom_tooltip = " "
+		FRM = {
+			change_government = republic
+			add_government_reform = pirate_republic_reform
+			NYAB_NED_ZCG_ruler = yes
+			override_country_name = NED_FRM_NAME
+		}
+
+
+	}
+	option = {
+		name = DD_NED_78b
+		add_treasury = -1000
+		taiwan_area = {
+			limit = {
+				OR = {
+					is_empty = yes
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				NOT = {
+					province_id = 738
+				}
+			}
+			cede_province = FRM
+			add_core = FRM
+		}
+		create_subject = {
+			subject_type = commercial_enterprise
+			subject = FRM
+		}
+		NYAB_NED_ZCG_admiral = yes
+		custom_tooltip = " "
+		FRM = {
+			change_government = republic
+			add_government_reform = pirate_republic_reform
+			NYAB_NED_ZCG_ruler = yes
+            override_country_name = NED_FRM_NAME
+		}
+	}
+	option = {
+		name = DD_NED_78c
+		add_treasury = 100
+		add_prestige_or_monarch_power = {
+			amount = 25
+		}
+	}
+}
+#79 兰学
+country_event = {
+	id = DD_NED.79
+	title = DD_NED_79_t
+	desc = DD_NED_79_d
+	picture = MERCHANTS_TALKING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_79a
+        1020 = {
+			owner = {
+				add_historical_friend = ROOT
+                add_country_modifier = {
+                    name = ned_trade_japan_modifier2
+                    duration = 9125
+                }
+			}
+		}
+		add_country_modifier = {
+			name = ned_trade_japan_modifier
+			duration = 9125
+		}
+	}
+}
+
+#80 初次接触
+country_event = {
+	id = DD_NED.80
+	title = DD_NED_80_t
+	desc = DD_NED_80_d
+	picture = SHIP_SAILING_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		NOT = {
+			has_country_flag = DD_NED_had_event80_flag
+		}
+	}
+	
+	option = {
+		name = DD_NED_80a
+		country_event = {
+			id = DD_NED.81
+			days = 30
+		}
+	}
+	after = {
+		set_country_flag = DD_NED_had_event80_flag
+	}
+}
+#81 印度洋补给站
+country_event = {
+	id = DD_NED.81
+	title = DD_NED_81_t
+	desc = DD_NED_81_d
+	picture = SHIP_SAILING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_81a
+		country_event = {
+			id = DD_NED.82
+			days = 30
+		}
+	}
+}
+#82 初抵墨莱
+country_event = {
+	id = DD_NED.82
+	title = DD_NED_82_t
+	desc = DD_NED_82_d
+	picture = MERCHANTS_TALKING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_82a
+		add_treasury = 500
+		country_event = {
+			id = DD_NED.85
+			days = 30
+		}
+	}
+}
+#83 写不出来了
+country_event = {
+	id = DD_NED.83
+	title = DD_NED_83_t
+	desc = DD_NED_83_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_83a
+
+	}
+}
+#84 写不出来了
+country_event = {
+	id = DD_NED.84
+	title = DD_NED_84_t
+	desc = DD_NED_84_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_84a
+
+	}
+}
+#85 东方战略
+country_event = {
+	id = DD_NED.85
+	title = DD_NED_85_t
+	desc = DD_NED_85_d
+	picture = TRADE_GOODS_PLANTATION_GOODS_IN_WAREHOUSE_eventPicture
+
+	is_triggered_only = yes
+    after = {
+        set_country_flag = DD_NED_colony_mission_flag2
+    }
+	option = {
+		name = DD_NED_85a
+        custom_tooltip = DD_NED_85a_tt
+        set_country_flag = DD_NED_colony_friendly_path_flag
+	}
+    option = {
+		name = DD_NED_85b
+        custom_tooltip = DD_NED_85b_tt
+        set_country_flag = DD_NED_colony_hostile_path_flag
+	}
+}
+#86 收效甚微 投机者的胜利
+country_event = {
+	id = DD_NED.86
+	title = DD_NED_86_t
+	desc = DD_NED_86_d
+	picture = ADVISOR_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_86a
+		add_years_of_income = 1
+		change_price = {
+			trade_goods = cloves
+			key = DD_NED_86a_TRADE
+			value = -0.25
+			duration = -1
+		}
+	}
+}
+#87 丁香泡沫
+country_event = {
+	id = DD_NED.87
+	title = DD_NED_87_t
+	desc = DD_NED_87_d
+	picture = BANKRUPTCY_eventPicture
+
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			change_price = {
+				trade_goods = cloves
+				key = DD_NED_87a_TRADE
+				value = -0.5
+				duration = -1
+			}
+		}
+	}
+	option = {
+		name = DD_NED_87a
+		add_stability = -2
+		add_country_modifier = {
+			name = DD_NED_87a_modifier
+			duration = 3650
+		}
+	}
+	option = {
+		name = DD_NED_87b
+		add_years_of_income = -1
+		adm_power_cost = 200
+		dip_power_cost = 200
+		mil_power_cost = 200
+		add_stability = -1
+		add_country_modifier = {
+			name = DD_NED_87b_modifier
+			duration = 3650
+		}
+	}
+}
+#88 丁香热潮
+country_event = {
+	id = DD_NED.88
+	title = DD_NED_88_t
+	desc = DD_NED_88_d
+	picture = TRADEGOODS_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_88a
+		custom_tooltip = DD_NED_88a_tt
+        spice_islands_area = {
+			add_province_modifier = {
+				name = ned_spice_trade_modifier_prov
+				duration = -1
+			}
+		}
+		change_price = {
+			trade_goods = cloves
+			key = DD_NED_88b_TRADE
+			value = 0.5
+			duration = -1
+		}
+		hidden_effect = {
+			random_list = {
+				1 = {
+					country_event = {
+						id = DD_NED.86
+						days = 365
+						random = 730
+					}
+				}
+				4 = {
+					country_event = {
+						id = DD_NED.87
+						days = 365
+						random = 730
+					}
+				}
+			}
+			country_event = {
+				id = DD_NED.113
+				days = 3650
+				random = 365
+			}
+		}
+	}
+	option = {
+		name = DD_NED_88b
+		custom_tooltip = DD_NED_88a_tt2
+		spice_islands_area = {
+			add_province_modifier = {
+				name = ned_spice_trade_modifier_prov2
+				duration = -1
+			}
+		}
+		change_price = {
+			trade_goods = cloves
+			key = DD_NED_88b_TRADE
+			value = 0.25
+			duration = 9125
+		}
+	}
+
+}
+#89 东亚理事会
+country_event = {
+	id = DD_NED.89
+	title = DD_NED_89_t
+	desc = DD_NED_89_d
+	picture = GIFTS_TO_EMPEROR_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_89a
+		DD_NED_89a = yes
+		custom_tooltip = " "
+        1822 = {
+            add_core = VO0
+        }
+        release = VO0
+        create_subject = {
+            subject_type = commercial_enterprise
+            subject = VO0
+        }
+		custom_tooltip = " "
+        custom_tooltip = DD_NED_89a_tt
+        VO0 = {
+            add_country_modifier = {
+                name = DD_NED_89a_modifier
+                duration = -1
+            }
+        }
+        custom_tooltip = DD_NED_89a_tt2
+        hidden_effect = {
+            china_superregion = {
+                limit = {
+                    country_or_non_sovereign_subject_holds = ROOT
+                    NOT = {
+                        area = taiwan_area
+                    }
+                }
+                cede_province = VO0
+                add_core = VO0
+            }
+			VO0 = {
+				change_religion = ROOT
+				change_government = republic
+				add_government_reform = trade_company_government
+				kill_ruler = yes
+			}
+        }
+	}
+    option = {
+		name = DD_NED_89b
+        custom_tooltip = DD_NED_89b_tt1
+        custom_tooltip = DD_NED_89b_tt2
+        set_country_flag = DD_NED_89b
+        hidden_effect = {
+            every_subject_country = {
+                limit = {
+                    OR = {
+                        is_subject_of_type = vassal
+                        is_subject_of_type = client_vassal
+                    }
+                    capital_scope = {
+                        superregion = china_superregion
+                    }
+                }
+                ROOT = {
+                    create_subject = {
+                        subject_type = trade_protectorate
+                        subject = PREV
+                    }
+                }
+            }
+        }
+    }
+    option = {
+		name = DD_NED_89c
+		china_superregion = {
+            limit = {
+                owned_by = ROOT
+            }
+            add_nationalism = -10
+        }
+		custom_tooltip = " "
+		set_country_flag = DD_NED_89c
+        add_country_modifier = {
+            name = DD_NED_89c_modifier2
+            duration = -1
+        }
+        custom_tooltip = DD_NED_89c_tt
+        tooltip = {
+            add_nationalism = -10
+            add_province_modifier = {
+                name = DD_NED_89c_modifier
+                duration = -1
+            }
+        }
+    }
+}
+
+#90 价高者得
+country_event = {
+	id = DD_NED.90
+	title = DD_NED_90_t
+	desc = DD_NED_90_d
+	picture = TRADE_GOODS_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_90a
+		custom_tooltip = DD_NED_90a_tt
+		event_target:DD_NED_buy_prov = {
+			owner = {
+				if = {
+					limit = { 
+						is_subject = yes
+					}
+					overlord = {
+						country_event = {
+							id = DD_NED.91
+							days = 1
+						}
+					}
+				}
+				else = {
+					country_event = {
+						id = DD_NED.91
+						days = 1
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = DD_NED_90b
+		event_target:DD_NED_buy_prov = {
+			add_trade_modifier = {
+				who = ROOT
+				duration = -1
+				power = 50
+				key = DD_NED_90b_TRADE
+			}
+		}
+	}
+}
+#91 购买
+country_event = {
+	id = DD_NED.91
+	title = DD_NED_91_t
+	desc = DD_NED_91_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_91a
+		add_treasury = 2000
+		from = {
+			add_treasury = -2000
+		}
+        event_target:DD_NED_buy_prov = {
+            cede_province = FROM
+            remove_core = ROOT
+            add_core = FROM
+        }
+        FROM = {
+            country_event = {
+                id = DD_NED.92
+                days = 1
+            }
+        }
+	}
+	option = {
+		name = DD_NED_91b
+        add_treasury = 200
+		event_target:DD_NED_buy_prov = {
+			add_trade_modifier = {
+				who = FROM
+				duration = -1
+				power = 50
+				key = DD_NED_90b_TRADE
+			}
+            add_permanent_claim = FROM
+		}
+        FROM = {
+            country_event = {
+                id = DD_NED.93
+                days = 1
+            }
+        }
+	}
+}
+#92 提议接受
+country_event = {
+	id = DD_NED.92
+	title = DD_NED_92_t
+	desc = DD_NED_92_d
+	picture = DIPLOMACY_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_92a
+	}
+    after = {
+        clear_global_event_target = DD_NED_buy_prov
+    }
+}
+#93 提议被拒
+country_event = {
+	id = DD_NED.93
+	title = DD_NED_93_t
+	desc = DD_NED_93_d
+	picture = DIPLOMACY_SIGNING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_93a
+	}
+    after = {
+        clear_global_event_target = DD_NED_buy_prov
+    }
+}
+#94
+country_event = {
+	id = DD_NED.94
+	title = DD_NED_94_t
+	desc = DD_NED_94_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_94a
+		grant_independence = yes
+		change_tag = NE8
+		southeast_america_region = {
+			cede_province = VO2
+			add_core = VO2
+		}
+		northeast_america_region = {
+			cede_province = VO2
+			add_core = VO2
+		}
+		carribeans_region = {
+			cede_province = WIC
+			add_core = WIC
+		}
+		canada_region = {
+			cede_province = VO3
+			add_core = VO3
+		}
+		east_africa_region = {
+			cede_province = VO1
+			add_core = VO1
+		}
+		malaya_region = {
+			cede_province = VOC
+			add_core = VOC
+		}
+		indonesia_region = {
+			cede_province = VOC
+			add_core = VOC
+		}
+		china_superregion = {
+			cede_province = VO0
+			add_core = VO0
+		}
+		create_subject = {
+			subject_type = commercial_enterprise
+			subject = VO2
+		}
+		create_subject = {
+			subject_type = commercial_enterprise
+			subject = VO1
+		}
+		create_subject = {
+			subject_type = commercial_enterprise
+			subject = VO3
+		}
+		create_subject = {
+			subject_type = commercial_enterprise
+			subject = VO0
+		}
+		create_subject = {
+			subject_type = commercial_enterprise
+			subject = WIC
+		}
+		create_subject = {
+			subject_type = commercial_enterprise
+			subject = VOC
+		}
+	}
+} 
+#95 告别往日的血
+country_event = {
+	id = DD_NED.95
+	title = DD_NED_95_t
+	desc = DD_NED_95_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_95a
+		if = {
+			limit = { 
+				has_country_modifier = ned_sun_never_sets_modifier
+			}
+			custom_tooltip = DD_NED_96a_tt
+		}
+		add_country_modifier = {
+			name = DD_NED_95a_modifier
+			duration = -1
+		}
+		change_ruler_stat = {
+			type = adm
+			amount = 1
+		}
+	}
+}
+#96 追浪
+country_event = {
+	id = DD_NED.96
+	title = DD_NED_96_t
+	desc = DD_NED_96_d
+	picture = SHIP_SAILING_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_96a
+		if = {
+			limit = { 
+				has_country_modifier = DD_NED_95a_modifier
+			}
+			custom_tooltip = DD_NED_96a_tt
+		}
+		add_country_modifier = {
+			name = ned_sun_never_sets_modifier
+			duration = -1
+		}
+		change_ruler_stat = {
+			type = dip
+			amount = 2
+		}
+	}
+}
+#97 一如往日的血
+country_event = { 
+	id = DD_NED.97
+	title = DD_NED_97_t
+	desc = DD_NED_97_d
+	picture = GOOD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_97a
+		if = {
+			limit = { 
+				has_country_modifier = ned_sun_never_sets_modifier
+			}
+			custom_tooltip = DD_NED_96a_tt
+		}
+		add_country_modifier = {
+			name = DD_NED_95a_modifier
+			duration = -1
+		}
+		change_ruler_stat = {
+			type = adm
+			amount = 1
+		}
+	}
+}
+#98 自动殖民
+country_event = {
+	id = DD_NED.98
+	is_triggered_only = yes
+	hidden = yes
+	trigger = {
+		has_country_flag = DD_NED_anto_colonize_3_flag
+		has_government_power = {
+			mechanic_type = NYAB_NED_colony_mechanic
+			power_type = NYAB_NED_colony_power
+			value = 500
+		}
+		any_province = {
+			range = ROOT
+			has_discovered = ROOT
+			is_empty = yes
+		}
+	}
+	immediate = {
+		if = {
+			limit = { 
+				OR = {
+					AND = {
+						num_of_colonists = 1
+						NOT = {
+							num_of_colonies = 1
+						}
+					}
+					AND = {
+						num_of_colonists = 2
+						NOT = {
+							num_of_colonies = 2
+						}
+					}
+					AND = {
+						num_of_colonists = 3
+						NOT = {
+							num_of_colonies = 3
+						}
+					}
+					AND = {
+						num_of_colonists = 4
+						NOT = {
+							num_of_colonies = 4
+						}
+					}
+					AND = {
+						num_of_colonists = 5
+						NOT = {
+							num_of_colonies = 5
+						}
+					}
+					AND = {
+						num_of_colonists = 6
+						NOT = {
+							num_of_colonies = 6
+						}
+					}
+					AND = {
+						num_of_colonists = 7
+						NOT = {
+							num_of_colonies = 7
+						}
+					}
+					AND = {
+						num_of_colonists = 8
+						NOT = {
+							num_of_colonies = 8
+						}
+					}
+					AND = {
+						num_of_colonists = 9
+						NOT = {
+							num_of_colonies = 9
+						}
+					}
+					AND = {
+						num_of_colonists = 10
+						NOT = {
+							num_of_colonies = 10
+						}
+					}
+				}
+			}
+			random_province = {
+				limit = {
+					is_empty = yes
+					range = ROOT
+					has_discovered = ROOT
+				}
+				add_siberian_construction = 1
+			}
+		}
+		else = {
+			random_owned_province = {
+				limit = {
+					is_city = no
+				}
+				add_colonysize = 100
+			}
+		}
+		add_government_power = {
+			mechanic_type = NYAB_NED_colony_mechanic
+			power_type = NYAB_NED_colony_power
+			value = -500
+		}
+	}
+	option = {
+	}
+}
+#99 阿非利卡文化
+country_event = {
+	id = DD_NED.99
+	title = DD_NED_99_t
+	desc = DD_NED_99_d
+	picture = CULTURE_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		calc_true_if = {
+			amount = 5
+			africa = {
+				type = all
+				culture_group = germanic
+			}
+		}
+	}
+
+	option = {
+		name = DD_NED_99a
+		custom_tooltip = DD_NED_99a_tt
+		hidden_effect = {
+			every_province = {
+				limit = {
+					continent = africa
+					culture_group = germanic
+				}
+				change_culture = afrika_germanic
+			}
+		}
+		set_global_flag = DD_afrika_germanic_appear_flag
+	}
+}
+#100
+country_event = {
+	id = DD_NED.100
+	title = DD_NED_100_t
+	desc = DD_NED_100_d
+	picture = PARLIAMENT_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_100a
+		add_government_reform = NYAB_NED_staten2
+	}
+	option = {
+		name = DD_NED_100a
+		add_stability_or_adm_power = yes
+	}
+}
+
+#101 执政和议长的冲突
+country_event = {
+	id = DD_NED.101
+	title = DD_NED_101_t
+	desc = DD_NED_101_d
+	picture = NOBLE_ESTATE_DEMANDS_eventPicture
+
+	is_triggered_only = yes
+    trigger = {
+        has_government_mechanic = DD_NED_election_mechanic
+    }
+	option = {
+		name = DD_NED_101a
+        add_government_power = {
+            mechanic_type = DD_NED_election_mechanic
+            power_type = DD_NED_republican_vs_monarchy
+            value = -10
+        }
+	}
+    option = {
+		name = DD_NED_101b
+        add_government_power = {
+            mechanic_type = DD_NED_election_mechanic
+            power_type = DD_NED_republican_vs_monarchy
+            value = 10
+        }
+	}
+}
+
+#102 军备争论
+country_event = {
+	id = DD_NED.102
+	title = DD_NED_102_t
+	desc = DD_NED_102_d
+	picture = NOBLE_ESTATE_eventPicture
+
+	is_triggered_only = yes
+    trigger = {
+        has_government_mechanic = DD_NED_election_mechanic
+    }
+	option = {
+		name = DD_NED_102a
+        add_country_modifier = {
+            name = DD_NED_102a_modifier
+            duration = 3650
+        }
+        add_government_power = {
+            mechanic_type = DD_NED_election_mechanic
+            power_type = DD_NED_republican_vs_monarchy
+            value = -10
+        }
+	}
+    option = {
+		name = DD_NED_102b
+        add_country_modifier = {
+            name = DD_NED_102b_modifier
+            duration = 3650
+        }
+        add_government_power = {
+            mechanic_type = DD_NED_election_mechanic
+            power_type = DD_NED_republican_vs_monarchy
+            value = 10
+        }
+	}
+}
+
+#103 共和辩论
+country_event = {
+	id = DD_NED.103
+	title = DD_NED_103_t
+	desc = DD_NED_103_d
+	picture = DEBATE_REPUBLICAN_eventPicture
+
+	is_triggered_only = yes
+    trigger = {
+        has_government_mechanic = DD_NED_election_mechanic
+    }
+	option = {
+		name = DD_NED_103a
+        add_country_modifier = {
+            name = DD_NED_103a_modifier
+            duration = 3650
+        }
+        add_government_power = {
+            mechanic_type = DD_NED_election_mechanic
+            power_type = DD_NED_republican_vs_monarchy
+            value = -10
+        }
+	}
+    option = {
+		name = DD_NED_103b
+        add_country_modifier = {
+            name = DD_NED_103b_modifier
+            duration = 3650
+        }
+        add_government_power = {
+            mechanic_type = DD_NED_election_mechanic
+            power_type = DD_NED_republican_vs_monarchy
+            value = 10
+        }
+	}
+}
+
+#104 商人逃亡
+country_event = {
+	id = DD_NED.104
+	title = DD_NED_104_t
+	desc = DD_NED_104_d
+	picture = BURGHER_ESTATE_eventPicture
+
+	is_triggered_only = yes
+    trigger = {
+        has_government_mechanic = DD_NED_election_mechanic
+    }
+	option = {
+		name = DD_NED_104a
+        add_treasury = 100
+        add_government_power = {
+            mechanic_type = DD_NED_election_mechanic
+            power_type = DD_NED_republican_vs_monarchy
+            value = -10
+        }
+	}
+    option = {
+		name = DD_NED_104b
+        add_legitimacy = 10
+        add_government_power = {
+            mechanic_type = DD_NED_election_mechanic
+            power_type = DD_NED_republican_vs_monarchy
+            value = 10
+        }
+	}
+}
+
+#105 意见分歧
+country_event = {
+	id = DD_NED.105
+	title = DD_NED_105_t
+	desc = DD_NED_105_d
+	picture = PARLIAMENT_eventPicture
+
+	is_triggered_only = yes
+    trigger = {
+        has_government_mechanic = DD_NED_election_mechanic
+    }
+	option = {
+		name = DD_NED_105a
+        mil_power_cost = 50
+        add_government_power = {
+            mechanic_type = DD_NED_election_mechanic
+            power_type = DD_NED_republican_vs_monarchy
+            value = -20
+        }
+	}
+    option = {
+		name = DD_NED_105a
+        dip_power_cost = 50
+        add_government_power = {
+            mechanic_type = DD_NED_election_mechanic
+            power_type = DD_NED_republican_vs_monarchy
+            value = 20
+        }
+	}
+}
+
+#106 顾问支持当权派系
+country_event = {
+	id = DD_NED.106
+	title = DD_NED_106_t
+	desc = DD_NED_106_d
+	picture = ADVISOR_eventPicture
+
+	is_triggered_only = yes
+    trigger = {
+        has_government_mechanic = DD_NED_election_mechanic
+    }
+	option = {
+		name = DD_NED_106a
+        add_prestige_or_monarch_power = {
+            amount = 10
+        }
+        if = {
+            limit = { 
+                has_ruler_flag = DD_NED_nassau_ruler
+            }
+            add_government_power = {
+                mechanic_type = DD_NED_election_mechanic
+                power_type = DD_NED_republican_vs_monarchy
+                value = -10
+            }
+        }
+        else = {
+            add_government_power = {
+                mechanic_type = DD_NED_election_mechanic
+                power_type = DD_NED_republican_vs_monarchy
+                value = 10
+            }
+        }
+	}
+}
+
+#107 失望
+country_event = {
+	id = DD_NED.107
+	title = DD_NED_107_t
+	desc = DD_NED_107_d
+	picture = FARMING_WIFE_eventPicture
+
+	is_triggered_only = yes
+    trigger = {
+        has_government_attribute = has_special_tax_for_overlord
+    }
+	option = {
+		name = DD_NED_107a
+        add_yearly_manpower = -0.5
+	}
+}
+
+#108 死亡与税赋
+country_event = {
+	id = DD_NED.108
+	title = DD_NED_108_t
+	desc = DD_NED_108_d
+	picture = ANGRY_MOB_eventPicture
+
+	is_triggered_only = yes
+    trigger = {
+        has_government_attribute = has_special_tax_for_overlord
+    }
+	option = {
+		name = DD_NED_108a
+        random_owned_province = {
+            limit = {
+                region = low_countries_region
+            }
+            anti_tax_rebels = 1
+        }
+	}
+}
+
+#109 泪
+country_event = {
+	id = DD_NED.109
+	title = DD_NED_109_t
+	desc = DD_NED_109_d
+	picture = WOUNDED_SOLDIERS_eventPicture
+
+	is_triggered_only = yes
+    trigger = {
+        has_government_attribute = has_special_tax_for_overlord
+    }
+	option = {
+		name = DD_NED_109a
+        add_war_exhaustion = 2
+	}
+}
+
+#110 
+country_event = {
+	id = DD_NED.110
+	title = DD_NED_110_t
+	desc = DD_NED_110_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_110a
+        if = {
+            limit = { 
+                hre_size = 1
+            }
+            add_country_modifier = {
+                name = DD_NED_14b_modifier3
+                duration = 18250
+            }
+            custom_tooltip = DD_NED_14b_tt2
+        }
+        else = {
+            south_german_region = {
+                add_permanent_claim = ROOT
+            }
+			custom_tooltip = " "
+        }
+		if = {
+			limit = { 
+				any_subject_country = {
+					is_subject_of_type = DD_NED_subject
+				}
+			}
+			every_subject_country = {
+				limit = {
+					is_subject_of_type = DD_NED_subject
+				}
+				ROOT = {
+					create_subject = {
+						subject_type = DD_commissaris_subject
+						keep_liberty_desire = yes
+						subject = PREV
+					}
+				}
+			}
+		}
+	}
+}
+
+#111 成为皇帝
+country_event = {
+	id = DD_NED.111
+	title = DD_NED_111_t
+	desc = DD_NED_111_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_111a
+		custom_tooltip = DD_NED_111a_tt
+		set_country_flag = DD_HRE_allow_centralize_path_flag
+		add_imperial_influence = 50
+	}
+}
+
+#112 沃尔特·冯·克伦伯格
+country_event = {
+	id = DD_NED.112
+	title = DD_NED_112_t
+	desc = DD_NED_112_d
+	picture = MILITARISTICALLY_TALENTED_RULER_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_112a
+        DD_NED_112a = yes
+        
+	}
+    option = {
+		name = DD_NED_112b
+        DD_NED_112b = yes
+
+    }
+}
+
+#113
+country_event = {
+	id = DD_NED.113
+	title = DD_NED_113_t
+	desc = DD_NED_113_d
+	picture = PLAGUE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_113a
+		spice_islands_area = {
+			remove_province_modifier = ned_spice_trade_modifier_prov
+			add_permanent_province_modifier = {
+				name = DD_NED_113a_modifier
+				duration = 18250
+			}
+		}
+		change_price = {
+			trade_goods = cloves
+			key = DD_NED_113a_modifier
+			value = -0.25
+			duration = 18250
+		}
+	}
+	option = {
+		name = DD_NED_113b
+		spice_islands_area = {
+			remove_province_modifier = ned_spice_trade_modifier_prov
+		}
+		add_years_of_income = -1
+	}
+}
+
+#114 
+country_event = {
+	id = DD_NED.114
+	is_triggered_only = yes
+	hidden = yes
+	option = {
+		ai_chance = {
+			factor = 1
+		}
+		FROM = {
+			country_event = {
+				id = DD_NED.101
+			}
+			country_event = {
+				id = DD_NED.107
+			}
+		}
+	}
+	option = {
+		ai_chance = {
+			factor = 1
+		}
+		FROM = {
+			country_event = {
+				id = DD_NED.103
+			}
+			country_event = {
+				id = DD_NED.108
+			}
+		}
+	}
+	option = {
+		ai_chance = {
+			factor = 1
+		}
+		FROM = {
+			country_event = {
+				id = DD_NED.104
+			}
+			country_event = {
+				id = DD_NED.109
+			}
+		}
+	}
+	option = {
+		ai_chance = {
+			factor = 1
+		}
+		FROM = {
+			country_event = {
+				id = DD_NED.105
+			}
+		}
+	}
+	option = {
+		ai_chance = {
+			factor = 1
+		}
+		FROM = {
+			country_event = {
+				id = DD_NED.102
+			}
+		}
+	}
+	option = {
+		ai_chance = {
+			factor = 5
+		}
+
+	}
+}
+
+#115
+country_event = {
+	id = DD_NED.115
+	title = DD_NED_115_t
+	desc = DD_NED_115_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_115a
+	}
+}
+
+#116
+country_event = {
+	id = DD_NED.116
+	title = DD_NED_116_t
+	desc = DD_NED_116_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_116a
+	}
+}
+
+#117
+country_event = {
+	id = DD_NED.117
+	title = DD_NED_117_t
+	desc = DD_NED_117_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_117a
+	}
+}
+
+#118
+country_event = {
+	id = DD_NED.118
+	title = DD_NED_118_t
+	desc = DD_NED_118_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_118a
+	}
+}
+
+#119
+country_event = {
+	id = DD_NED.119
+	title = DD_NED_119_t
+	desc = DD_NED_119_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_119a
+	}
+}
+
+#120
+country_event = {
+	id = DD_NED.120
+	title = DD_NED_120_t
+	desc = DD_NED_120_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_NED_120a
+	}
+}

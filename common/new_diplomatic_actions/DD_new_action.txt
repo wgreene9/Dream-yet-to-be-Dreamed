@@ -1,3 +1,382 @@
+
+
+#暂不使用
+# DD_BOH_set_holy_war_target = {
+# 	category = influence
+# 	require_acceptance = no
+
+# 	alert_index = 4
+# 	alert_tooltip = DD_BOH_set_holy_war_target_tooltip
+
+# 	is_visible = {
+# 		OR = {
+# 			has_country_flag = DD_BOH_set_holy_war_target_flag
+# 		}
+# 		FROM = {
+# 			NOT = {
+# 				religion = ROOT
+# 			}
+# 		}
+# 	}
+# 	is_allowed = {
+# 		hidden_trigger = {
+# 			has_country_flag = DD_BOH_set_holy_war_target_flag
+# 		}
+# 		if = {
+# 			limit = { 
+# 				NOT = {
+# 					FROM = {
+# 						tag = event_target:boh_target
+# 					}
+# 				}
+# 				event_target:boh_target = {
+# 					exists = yes
+# 					NOT = {
+# 						religion = ROOT
+# 					}
+# 				}
+# 				has_country_flag = DD_BOH_set_holy_war_target_flag_recently
+# 			}
+# 			custom_trigger_tooltip = {
+# 				tooltip = DD_BOH_set_holy_war_target_ttt2
+# 				OR = {
+# 					NOT = {
+# 						has_country_flag = DD_BOH_set_holy_war_target_flag_recently
+# 					}
+# 					had_country_flag = {
+# 						flag = DD_BOH_set_holy_war_target_flag_recently
+# 						days = 9125
+# 					}
+# 				}
+# 			}
+# 		}
+# 		else_if = {
+# 			limit = { 
+# 				has_country_flag = DD_BOH_set_holy_war_target_flag_recently
+# 			}
+# 			custom_trigger_tooltip = {
+# 				tooltip = DD_BOH_set_holy_war_target_ttt
+# 				OR = {
+# 					NOT = {
+# 						has_country_flag = DD_BOH_set_holy_war_target_flag_recently
+# 					}
+# 					had_country_flag = {
+# 						flag = DD_BOH_set_holy_war_target_flag_recently
+# 						days = 9125
+# 					}
+# 				}
+# 			}
+# 		}
+# 		if = {
+# 			limit = { 
+# 				FROM = {
+# 					tag = event_target:boh_target
+# 				}
+# 			}
+# 			custom_trigger_tooltip = {
+# 				tooltip = DD_BOH_set_holy_war_target_ttt3
+# 				always = no
+# 			}
+# 		}
+# 	}
+# 	on_accept = {
+# 		clr_country_flag = DD_BOH_set_holy_war_target_flag_recently
+# 		set_country_flag = DD_BOH_set_holy_war_target_flag_recently
+# 		FROM = {
+# 			save_global_event_target_as = boh_target
+# 			add_opinion = {
+# 				who = ROOT
+# 				modifier = DD_BOH_target_on_us
+# 			}
+# 		}
+# 	}
+# 	on_decline = {
+# 	}
+	
+# 	ai_will_do = { # this is a trigger
+# 		always = yes
+# 	}
+# }
+
+DD_NED_offer_protectorate = {
+	category = influence
+	require_acceptance = no
+
+	alert_index = 4
+	alert_tooltip = offer_protectorate_alert_tooltip
+
+	is_visible = {
+		OR = {
+			has_country_flag = DD_NED_89b
+		}
+		FROM = {
+			vassal_of = ROOT
+			capital_scope = {
+				superregion = china_superregion
+			}
+		}
+	}
+	is_allowed = {
+		hidden_trigger = {
+			has_country_flag = DD_NED_89b
+		}
+		from = {
+			NOT = {
+				total_development = 300
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					FROM = {
+						capital_scope = {
+							trade_range = ROOT
+						}
+					}
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = REQUIRES_CAPITAL_IN_TRADE_RANGE_TT
+				FROM = {
+					capital_scope = {
+						trade_range = ROOT
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				FROM = { is_at_war = yes }
+			}
+			custom_trigger_tooltip = {
+				tooltip = FROM_IS_AT_WAR_TT
+				FROM = { is_at_war = no }
+			}
+		}
+		if = {
+			limit = {
+				is_at_war = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = ROOT_IS_AT_WAR_TT
+				is_at_war = no
+			}
+		}
+		if = {
+			limit = {
+				FROM = {
+					OR = {
+						has_reform = steppe_horde
+						has_reform = great_mongol_state_reform
+					}
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = FROM_IS_A_HORDE_TT
+				FROM = {
+					NOT = { has_reform = steppe_horde }
+					NOT = { has_reform = great_mongol_state_reform }
+				}
+			}
+		}
+		if = {
+			limit = {
+				FROM = {
+					same_continent = ROOT
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = FROM_IS_ON_ROOT_CONTINENT_TT
+				FROM = {
+					NOT = { same_continent = ROOT }
+				}
+			}
+		}
+	}
+	on_accept = {
+		dip_power_cost = 50
+		create_subject = {
+			subject_type = trade_protectorate
+			subject = FROM
+		}
+	}
+	on_decline = {
+	}
+
+	ai_will_do = { # this is a trigger
+		always = no
+	}
+
+}
+
+DD_NED_annex_free_city_dip = {
+	category = influence
+	require_acceptance = yes
+
+	alert_index = 4
+	alert_tooltip = DD_NED_annex_free_city_dip_tooltip
+
+	is_visible = {
+		OR = {
+			has_country_flag = DD_BRB_can_annex_free_city_dip_flag
+		}
+		FROM = {
+			has_reform = free_city
+			ai = yes
+			is_subject = no
+		}
+	}
+	is_allowed = {
+		hidden_trigger = {
+			has_country_flag = DD_BRB_can_annex_free_city_dip_flag
+		}
+		FROM = {
+			has_opinion = {
+				who = ROOT
+				value = 100
+			}
+		}
+	}
+	on_accept = {
+		dip_power_cost = 50
+		inherit = FROM
+	}
+	on_decline = {
+	}
+	
+	ai_will_do = { # this is a trigger
+		always = yes
+	}
+	ai_acceptance = {
+        add_entry = {
+            name = DIPLO_OPPINION
+			export_to_variable = {
+				variable_name = ai_value
+				value = opinion
+				who = FROM
+				with = ROOT
+			}
+			multiply_variable = {
+				which = ai_value
+				value = 0.125
+			}
+        }
+		add_entry = {
+			name = AI_TRUST_TOWARDS_ROOT
+			export_to_variable = {
+				variable_name = ai_value
+				value = trust
+				who = FROM
+				with = ROOT
+			}
+			subtract_variable = {
+				which = ai_value
+				value = 50
+			}
+			#1 trust = +4 ai points
+			multiply_variable = {
+				which = ai_value
+				value = 0.4
+			}
+		}
+		add_entry = {
+			name = AI_DIPLOMATIC_REPUTATION
+			export_to_variable = {
+				variable_name = ai_value
+				value = trigger_value:diplomatic_reputation
+			}
+			#1 rep = 3
+			multiply_variable = {
+				which = ai_value
+				value = 3
+			}
+		}
+		add_entry = {
+			name = AI_TOTAL_DEVELOPMENT
+			export_to_variable = {
+				variable_name = ai_value
+				value = total_development
+				who = FROM
+			}
+			#4 dev = -1
+			multiply_variable = {
+				which = ai_value
+				value = -0.25
+			}
+		}
+		add_entry = {
+			name = DIPLO_HAS_AI_HAS_OWN_SUBJECTS_TT
+			limit = {
+				FROM = { num_of_subjects = 1 }
+			}
+			export_to_variable = {
+				variable_name = ai_value
+				value = 1
+			}
+			multiply_variable = {
+				which = ai_value
+				value = -1000
+			}
+		}
+		add_entry = {
+			name = attitude_neutral_DIPLO_ATTITUDE_TT
+			limit = { FROM = { ai_attitude = { who = ROOT attitude = attitude_neutral } } }
+			export_to_variable = { variable_name = ai_value value = 1 }
+			multiply_variable = { which = ai_value value = -20 }
+		}
+		add_entry = {
+			name = attitude_rivalry_DIPLO_ATTITUDE_TT
+			limit = { FROM = { ai_attitude = { who = ROOT attitude = attitude_rivalry } } }
+			export_to_variable = { variable_name = ai_value value = 1 }
+			multiply_variable = { which = ai_value value = -1000 }
+		}
+		add_entry = {
+			name = attitude_hostile_DIPLO_ATTITUDE_TT
+			limit = { FROM = { ai_attitude = { who = ROOT attitude = attitude_hostile } } }
+			export_to_variable = { variable_name = ai_value value = 1 }
+			multiply_variable = { which = ai_value value = -1000 }
+		}
+		add_entry = {
+			name = attitude_friendly_DIPLO_ATTITUDE_TT
+			limit = { FROM = { ai_attitude = { who = ROOT attitude = attitude_friendly } } }
+			export_to_variable = { variable_name = ai_value value = 1 }
+			multiply_variable = { which = ai_value value = 10 }
+		}
+		add_entry = {
+			name = attitude_threatened_DIPLO_ATTITUDE_TT
+			limit = { FROM = { ai_attitude = { who = ROOT attitude = attitude_threatened } } }
+			export_to_variable = { variable_name = ai_value value = 1 }
+			multiply_variable = { which = ai_value value = 10 }
+		}
+		add_entry = {
+			name = attitude_outraged_DIPLO_ATTITUDE_TT
+			limit = { FROM = { ai_attitude = { who = ROOT attitude = attitude_outraged } } }
+			export_to_variable = { variable_name = ai_value value = 1 }
+			multiply_variable = { which = ai_value value = -1000 }
+		}
+		add_entry = {
+			name = attitude_domineering_DIPLO_ATTITUDE_TT
+			limit = { FROM = { ai_attitude = { who = ROOT attitude = attitude_domineering } } }
+			export_to_variable = { variable_name = ai_value value = 1 }
+			multiply_variable = { which = ai_value value = -1000 }
+		}
+		add_entry = {
+			name = DIPLO_BORDER_DISTANCE_TT
+			export_to_variable = {
+				variable_name = ai_value
+				value = border_distance
+				who = FROM
+				with = ROOT
+			}
+			#2 units = -1
+			multiply_variable = {
+				which = ai_value
+				value = -0.5
+			}
+		}
+	}
+}
+
 DD_NED_influ_ally_action = {
 	category = influence
 
@@ -6,6 +385,9 @@ DD_NED_influ_ally_action = {
 	is_visible = {
 		hidden_trigger = {
 			has_country_flag = DD_NED_can_influ_ally_flag
+			NOT = {
+				has_global_flag = DD_NED_revolt_effect
+			}
 		}
 		from = {
 			capital_scope = {
@@ -123,6 +505,7 @@ DD_NED_influ_ally_action = {
 							tag = NE2
 							tag = NE3
 							tag = NE4
+							has_reform = free_city
 						}
 					}
 				}
@@ -156,7 +539,7 @@ DD_NED_influ_ally_action = {
 		dip_power_cost = 50
 		FROM = {
 			set_country_flag = DD_NED_alread_try_flag
-			save_event_target_as = NED_ally_temp
+			save_event_target_as = ned_ally_temp
 		}
 		if = {
 			limit = {
@@ -238,21 +621,6 @@ DD_NED_influ_ally_action = {
 			limit = {
 				FROM = {
 					OR = {
-						tag = NE1
-						tag = NE2
-						tag = NE3
-						tag = NE4
-					}
-				}
-			}
-			country_event = {
-				id = DD_NED.34
-			}
-		}
-		else_if = {
-			limit = {
-				FROM = {
-					OR = {
 						tag = HAI
 						tag = NE3
 					}
@@ -260,6 +628,21 @@ DD_NED_influ_ally_action = {
 			}
 			country_event = {
 				id = DD_NED.35
+			}
+		}
+		else_if = {
+			limit = {
+				FROM = {
+					OR = {
+						tag = NE1
+						tag = NE2
+						tag = NE4
+						has_reform = free_city
+					}
+				}
+			}
+			country_event = {
+				id = DD_NED.34
 			}
 		}
 	}

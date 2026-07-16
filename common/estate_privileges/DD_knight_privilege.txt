@@ -59,6 +59,27 @@ DD_estate_knight_happy = {
 		}
 	}
 }
+DD_estate_knight_cavarly_main = {
+	icon = privilege_raise_host
+	land_share = 0
+	max_absolutism = -5
+	loyalty = 0.1
+	influence = 0.1
+	can_select = {
+	}
+	on_granted = {
+	}
+	penalties = {
+		land_forcelimit_modifier = -0.1
+	}
+	benefits = {
+		cav_to_inf_ratio = 0.25
+		cavalry_power = 0.1
+	}
+	ai_will_do = {
+		factor = 0
+	}
+}
 DD_estate_knight_recuit_knight = {
 	icon = privilege_royal_authority
 	land_share = 5
@@ -105,9 +126,10 @@ DD_estate_knight_empower_knight = {
 	penalties = {
 	}
 	modifier_by_land_ownership = {
+		amount_of_hussars = 10
 	}
 	benefits = {
-		cav_to_inf_ratio = 0.1
+		cav_to_inf_ratio = 0.25
 		cavalry_cost = -0.1
 	}
 	ai_will_do = {
@@ -130,8 +152,15 @@ DD_estate_knight_training_knight = {
 			duration = -1
 		}
 	}
+	
 	on_revoked = {
 		remove_country_modifier = DD_estate_knight_training_knight_modifier
+	}
+	modifier_by_land_ownership = {
+		amount_of_hussars = 10
+	}
+	benefits = {
+		cavalry_shock = 0.25
 	}
 	ai_will_do = {
 		factor = 1
@@ -159,10 +188,11 @@ DD_estate_knight_more_knight = {
 	penalties = {
 	}
 	modifier_by_land_ownership = {
-		amount_of_hussars = 5
+		amount_of_hussars = 10
 	}
 	benefits = {
-		cav_to_inf_ratio = 0.15
+		cav_to_inf_ratio = 0.25
+		cavalry_flanking = 0.5
 	}
 	ai_will_do = {
 		factor = 1
@@ -191,10 +221,10 @@ DD_estate_knight_new_gun_knight = {
 		remove_country_modifier = DD_estate_knight_new_gun_knight_modifier
 	}
 	penalties = {
-		cavalry_fire = 0.25
+		cavalry_cost = 0.1
 	}
 	benefits = {
-		cavalry_cost = 0.25
+		cavalry_fire = 0.25
 	}
 	ai_will_do = {
 		factor = 1

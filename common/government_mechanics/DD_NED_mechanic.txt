@@ -1,0 +1,605 @@
+DD_NED_election_mechanic = {
+	alert_icon_gfx = GFX_alerticons_government_mechanics
+	alert_icon_index = 13
+	available = {
+		#has_dlc = "Domination"
+	}
+
+	powers = {
+		DD_NED_republican_vs_monarchy = {
+			gui = DD_NED_power_gui
+			min = -100
+			max = 100
+			#鹿神说没必要
+			# on_max_reached = {
+			# 	if = {
+			# 		limit = {
+			# 			NOT = {
+			# 				has_ruler_flag = DD_NED_hdlk
+			# 			}
+			# 		}
+			# 		add_stability = -1
+			# 	}
+			# }
+			# on_min_reached = {
+			# 	if = {
+			# 		limit = {
+			# 			NOT = {
+			# 				has_ruler_flag = DD_NED_hdlk
+			# 			}
+			# 		}
+			# 	}
+			# }
+			scaled_modifier = {
+				modifier = { 
+					global_unrest = 5
+				}
+				start_value = 0
+				end_value = 100
+				trigger = {
+					has_government_power = {
+						mechanic_type = DD_NED_election_mechanic
+						power_type = DD_NED_republican_vs_monarchy
+						value = 60
+					}
+					NOT = {
+						has_country_flag = NYDD_NED_free_debate
+					}
+				}
+			}
+			reverse_scaled_modifier = {
+				modifier = { 
+					global_unrest = 5
+				}
+				start_value = -100
+				end_value = 0
+				trigger = {
+					NOT = {
+						has_government_power = {
+							mechanic_type = DD_NED_election_mechanic
+							power_type = DD_NED_republican_vs_monarchy
+							value = -60
+						}
+					}
+					NOT = {
+						has_country_flag = NYDD_NED_free_debate
+					}
+				}
+			}
+			scaled_modifier = {
+				modifier = { 
+					global_unrest = -2.5
+				}
+				start_value = 0
+				end_value = 100
+				trigger = {
+					has_government_power = {
+						mechanic_type = DD_NED_election_mechanic
+						power_type = DD_NED_republican_vs_monarchy
+						value = 60
+					}
+					NOT = {
+						has_country_flag = NYDD_NED_free_debate
+					}
+					has_country_flag = NYDD_NED_gov_power
+				}
+			}
+			reverse_scaled_modifier = {
+				modifier = { 
+					global_unrest = -2.5
+				}
+				start_value = -100
+				end_value = 0
+				trigger = {
+					NOT = {
+						has_government_power = {
+							mechanic_type = DD_NED_election_mechanic
+							power_type = DD_NED_republican_vs_monarchy
+							value = -60
+						}
+					}
+					NOT = {
+						has_country_flag = NYDD_NED_free_debate
+					}
+					has_country_flag = NYDD_NED_gov_power
+				}
+			}
+			# scaled_modifier = {
+			# 	modifier = {
+			# 		naval_forcelimit_modifier = 0.10
+			# 		global_trade_power = 0.05
+			# 		legitimacy = -1
+			# 	}
+			# 	start_value = 0
+			# 	end_value = 100
+			# }
+			range_modifier = {
+				trigger = {
+					has_government_power = {
+						mechanic_type = DD_NED_election_mechanic
+						power_type = DD_NED_republican_vs_monarchy
+						value = 0.1
+					}
+				}
+				modifier = {
+					naval_forcelimit_modifier = 0.05
+					global_trade_power = 0.05
+					trade_efficiency = 0.05
+					production_efficiency = 0.05
+					legitimacy = -0.25
+				}
+			}
+			range_modifier = {
+				trigger = {
+					has_government_power = {
+						mechanic_type = DD_NED_election_mechanic
+						power_type = DD_NED_republican_vs_monarchy
+						value = 0.1
+					}
+					OR = {
+						has_government_power = {
+							mechanic_type = DD_NED_election_mechanic
+							power_type = DD_NED_republican_vs_monarchy
+							value = 20
+						}
+						has_country_flag = NYDD_NED_gov_power
+					}
+				}
+				modifier = {
+					naval_forcelimit_modifier = 0.05
+					global_trade_power = 0.05
+					trade_efficiency = 0.05
+					production_efficiency = 0.05
+					legitimacy = -0.25
+				}
+			}
+			range_modifier = {
+				trigger = {
+					OR = {
+						has_government_power = {
+							mechanic_type = DD_NED_election_mechanic
+							power_type = DD_NED_republican_vs_monarchy
+							value = 40
+						}
+						AND = {
+							has_government_power = {
+								mechanic_type = DD_NED_election_mechanic
+								power_type = DD_NED_republican_vs_monarchy
+								value = 20
+							}
+							has_country_flag = NYDD_NED_gov_power
+						}
+					}
+				}
+				modifier = {
+					naval_forcelimit_modifier = 0.05
+					global_trade_power = 0.05
+					trade_efficiency = 0.05
+					production_efficiency = 0.05
+					legitimacy = -0.25
+				}
+			}
+			range_modifier = {
+				trigger = {
+					OR = {
+						has_government_power = {
+							mechanic_type = DD_NED_election_mechanic
+							power_type = DD_NED_republican_vs_monarchy
+							value = 60
+						}
+						AND = {
+							has_government_power = {
+								mechanic_type = DD_NED_election_mechanic
+								power_type = DD_NED_republican_vs_monarchy
+								value = 40
+							}
+							has_country_flag = NYDD_NED_gov_power
+						}
+					}
+				}
+				modifier = {
+					naval_forcelimit_modifier = 0.05
+					global_trade_power = 0.05
+					trade_efficiency = 0.05
+					production_efficiency = 0.05
+					legitimacy = -0.25
+				}
+			}
+			range_modifier = {
+				trigger = {
+					OR = {
+						has_government_power = {
+							mechanic_type = DD_NED_election_mechanic
+							power_type = DD_NED_republican_vs_monarchy
+							value = 80
+						}
+						AND = {
+							has_government_power = {
+								mechanic_type = DD_NED_election_mechanic
+								power_type = DD_NED_republican_vs_monarchy
+								value = 60
+							}
+							has_country_flag = NYDD_NED_gov_power
+						}
+					}
+				}
+				modifier = {
+					naval_forcelimit_modifier = 0.05
+					global_trade_power = 0.05
+					trade_efficiency = 0.05
+					production_efficiency = 0.05
+					legitimacy = -0.25
+				}
+			}
+			range_modifier = {
+				trigger = {
+					NOT = {
+						has_government_power = {
+							mechanic_type = DD_NED_election_mechanic
+							power_type = DD_NED_republican_vs_monarchy
+							value = 0
+						}
+					}
+				}
+				modifier = {
+					land_forcelimit_modifier = 0.05
+					stability_cost_modifier = -0.05
+					global_manpower_modifier = 0.05
+					legitimacy = 0.5
+				}
+			}
+			range_modifier = {
+				trigger = {
+					NOT = {
+						has_government_power = {
+							mechanic_type = DD_NED_election_mechanic
+							power_type = DD_NED_republican_vs_monarchy
+							value = 0
+						}
+					}
+					OR = {
+						NOT = {
+							has_government_power = {
+								mechanic_type = DD_NED_election_mechanic
+								power_type = DD_NED_republican_vs_monarchy
+								value = -20
+							}
+						}
+						has_country_flag = NYDD_NED_gov_power
+					}
+				}
+				modifier = {
+					land_forcelimit_modifier = 0.05
+					stability_cost_modifier = -0.05
+					global_manpower_modifier = 0.05
+					legitimacy = 0.5
+				}
+			}
+			range_modifier = {
+				trigger = {
+					
+					OR = {
+						NOT = {
+							has_government_power = {
+								mechanic_type = DD_NED_election_mechanic
+								power_type = DD_NED_republican_vs_monarchy
+								value = -40
+							}
+						}
+						AND = {
+							NOT = {
+								has_government_power = {
+									mechanic_type = DD_NED_election_mechanic
+									power_type = DD_NED_republican_vs_monarchy
+									value = -20
+								}
+							}
+							has_country_flag = NYDD_NED_gov_power
+						}
+					}
+				}
+				modifier = {
+					land_forcelimit_modifier = 0.05
+					stability_cost_modifier = -0.05
+					global_manpower_modifier = 0.05
+					legitimacy = 0.5
+				}
+			}
+			range_modifier = {
+				trigger = {
+					OR = {
+						NOT = {
+							has_government_power = {
+								mechanic_type = DD_NED_election_mechanic
+								power_type = DD_NED_republican_vs_monarchy
+								value = -60
+							}
+						}
+						AND = {
+							NOT = {
+								has_government_power = {
+									mechanic_type = DD_NED_election_mechanic
+									power_type = DD_NED_republican_vs_monarchy
+									value = -40
+								}
+							}
+							has_country_flag = NYDD_NED_gov_power
+						}
+					}
+				}
+				modifier = {
+					land_forcelimit_modifier = 0.05
+					stability_cost_modifier = -0.05
+					global_manpower_modifier = 0.05
+					legitimacy = 0.5
+				}
+			}
+			range_modifier = {
+				trigger = {
+					OR = {
+						NOT = {
+							has_government_power = {
+								mechanic_type = DD_NED_election_mechanic
+								power_type = DD_NED_republican_vs_monarchy
+								value = -80
+							}
+						}
+						AND = {
+							NOT = {
+								has_government_power = {
+									mechanic_type = DD_NED_election_mechanic
+									power_type = DD_NED_republican_vs_monarchy
+									value = -60
+								}
+							}
+							has_country_flag = NYDD_NED_gov_power
+						}
+					}
+				}
+				modifier = {
+					land_forcelimit_modifier = 0.05
+					stability_cost_modifier = -0.05
+					global_manpower_modifier = 0.05
+					legitimacy = 0.5
+				}
+			}
+			# reverse_scaled_modifier = {
+			# 	modifier = {
+			# 		land_forcelimit_modifier = 0.1
+			# 		stability_cost_modifier = -0.1
+			# 		global_manpower_modifier = 0.1
+			# 		legitimacy = 1
+			# 	}
+			# 	start_value = -100
+			# 	end_value = 0
+			# }
+		}
+	}
+
+}
+NYAB_NED_colony_mechanic = {
+	available = {
+	}
+
+	powers = {
+		NYAB_NED_colony_power = {
+			gui = NYAB_NED_colony_mechanic_gui
+			max = 10000
+			min = 0
+			show_before_interactions = yes
+			#development_scale_cap = 1
+			development_scaled_capped_monthly_growth = 5
+			base_monthly_growth = 1
+			scaled_modifier = {
+				modifier = {
+					#global_manpower_modifier = -1
+				}
+			}
+			range_modifier = {
+				trigger = {
+					has_country_flag = DD_NED_anto_colonize_3_flag
+				}
+				modifier = { 
+					can_not_build_colonies = yes
+				}
+				start_value = 0
+				end_value = 10000
+			}
+			range_modifier = {
+				trigger = {
+					num_of_colonists = 1
+					has_country_flag = DD_NED_anto_colonize_3_flag
+				}
+				modifier = { 
+					monthly_NYAB_NED_colony_power = 5
+				}
+				start_value = 0
+				end_value = 10000
+			}
+			range_modifier = {
+				trigger = {
+					num_of_colonists = 2
+					has_country_flag = DD_NED_anto_colonize_3_flag
+				}
+				modifier = { 
+					monthly_NYAB_NED_colony_power = 5
+				}
+				start_value = 0
+				end_value = 10000
+			}
+			range_modifier = {
+				trigger = {
+					num_of_colonists = 3
+					has_country_flag = DD_NED_anto_colonize_3_flag
+				}
+				modifier = { 
+					monthly_NYAB_NED_colony_power = 5
+				}
+				start_value = 0
+				end_value = 10000
+			}
+			range_modifier = {
+				trigger = {
+					num_of_colonists = 4
+					has_country_flag = DD_NED_anto_colonize_3_flag
+				}
+				modifier = { 
+					monthly_NYAB_NED_colony_power = 5
+				}
+				start_value = 0
+				end_value = 10000
+			}
+			range_modifier = {
+				trigger = {
+					num_of_colonists = 5
+					has_country_flag = DD_NED_anto_colonize_3_flag
+				}
+				modifier = { 
+					monthly_NYAB_NED_colony_power = 5
+				}
+				start_value = 0
+				end_value = 10000
+			}
+			range_modifier = {
+				trigger = {
+					num_of_colonists = 6
+					has_country_flag = DD_NED_anto_colonize_3_flag
+				}
+				modifier = { 
+					monthly_NYAB_NED_colony_power = 5
+				}
+				start_value = 0
+				end_value = 10000
+			}
+			range_modifier = {
+				trigger = {
+					num_of_colonists = 7
+					has_country_flag = DD_NED_anto_colonize_3_flag
+				}
+				modifier = { 
+					monthly_NYAB_NED_colony_power = 5
+				}
+				start_value = 0
+				end_value = 10000
+			}
+			range_modifier = {
+				trigger = {
+					num_of_colonists = 8
+					has_country_flag = DD_NED_anto_colonize_3_flag
+				}
+				modifier = { 
+					monthly_NYAB_NED_colony_power = 5
+				}
+				start_value = 0
+				end_value = 10000
+			}
+			range_modifier = {
+				trigger = {
+					num_of_colonists = 9
+					has_country_flag = DD_NED_anto_colonize_3_flag
+				}
+				modifier = { 
+					monthly_NYAB_NED_colony_power = 5
+				}
+				start_value = 0
+				end_value = 10000
+			}
+			range_modifier = {
+				trigger = {
+					num_of_colonists = 10
+					has_country_flag = DD_NED_anto_colonize_3_flag
+				}
+				modifier = { 
+					monthly_NYAB_NED_colony_power = 5
+				}
+				start_value = 0
+				end_value = 10000
+			}
+		}
+	}
+	interactions = {
+		DD_NED_buy_colony_1 = {
+			gui = DD_NED_colony_interaction_gui
+			icon = GFX_DD_NED_buy_colony_1
+			cooldown_years = 0
+			center = no
+			trigger = {
+				manpower = 2
+				treasury = 50
+				NOT = {
+					has_government_power = {
+						mechanic_type = NYAB_NED_colony_mechanic
+						power_type = NYAB_NED_colony_power
+						value = 9900
+					}
+				}
+			}
+			effect = {
+				add_manpower = -2
+				add_treasury = -50
+				add_government_power = {
+					mechanic_type = NYAB_NED_colony_mechanic
+					power_type = NYAB_NED_colony_power
+					value = 100
+				}
+			}
+		}
+		DD_NED_colonial_growth_2 = {
+			gui = DD_NED_colony_interaction_gui
+			icon = GFX_DD_NED_colonial_growth_2
+			cooldown_years = 0
+			center = no
+			trigger = {
+				always = yes
+			}
+			effect = {
+				custom_tooltip = DD_NED_colonial_growth_2_tt
+				if = {
+					limit = { 
+						has_country_flag = DD_NED_colonial_growth_2_flag
+					}
+					custom_tooltip = DD_NED_colonial_growth_2_tt_clr
+					clr_country_flag = DD_NED_colonial_growth_2_flag
+				}
+				else = {
+					custom_tooltip = DD_NED_colonial_growth_2_tt_set
+					set_country_flag = DD_NED_colonial_growth_2_flag
+				}
+			}
+		}
+		DD_NED_anto_colonize_3 = {
+			gui = DD_NED_colony_interaction_gui
+			icon = GFX_DD_NED_anto_colonize_3
+			cooldown_years = 0
+			center = no
+			trigger = {
+				custom_trigger_tooltip = {
+					tooltip = DD_NED_anto_colonize_3_ttt
+					OR = {
+						NOT = {
+							has_country_flag = DD_NED_anto_colonize_3_flag
+						}
+						had_country_flag = {
+							flag = DD_NED_anto_colonize_3_flag
+							days = 1825
+						}
+					}
+				}
+			}
+			effect = {
+				custom_tooltip = DD_NED_anto_colonize_3_tt
+				if = {
+					limit = { 
+						has_country_flag = DD_NED_anto_colonize_3_flag
+					}
+					custom_tooltip = DD_NED_anto_colonize_3_tt_clr
+					clr_country_flag = DD_NED_anto_colonize_3_flag
+				}
+				else = {
+					custom_tooltip = DD_NED_anto_colonize_3_tt_set
+					set_country_flag = DD_NED_anto_colonize_3_flag
+				}
+			}
+		}
+	}
+}

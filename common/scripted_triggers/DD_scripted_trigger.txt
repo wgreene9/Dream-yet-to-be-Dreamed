@@ -1,9 +1,18 @@
 
+is_NED_tag = {
+	hidden_trigger = {
+		OR = {
+			has_country_flag = NED
+			has_country_flag = HOL
+			has_country_flag = BRB
+		}
+	}
+}
 is_english_5_prov = {
 	OR = {
-		province_id = 1820
+		province_id = 236
 		province_id = 238
-		province_id = 246
+		province_id = 1860
 		province_id = 235
 		province_id = 4371
 	}
@@ -143,7 +152,7 @@ DD_culture_target_and_prov_every = {
 		}
 	}
 }
-DD_germaen_war_or_northfed_exist = {
+DD_german_war_or_northfed_exist = {
 	NOT = {
 		has_global_flag = DD_german_war_start_flag
 	}

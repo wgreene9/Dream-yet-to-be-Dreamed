@@ -316,3 +316,127 @@ custom_button = {
 		}
 	}
 }
+
+#检查殖民等级
+#考虑到比起写更多按钮，还是采用if的可能更节省运存
+#尚未殖民时
+custom_button = {
+	name = DD_show_colony_level_gui
+	tooltip = DD_show_colony_level_gui_tooltip
+	potential = { 
+		ai = no
+		is_colonial_nation = no
+		num_of_colonists = 1
+	}
+	trigger = { 
+		hidden_trigger = {
+			ai = no
+		}
+		custom_trigger_tooltip = {
+			tooltip = DD_show_colony_level_gui_ttt0
+			always = no
+		}
+		if = {
+			limit = { 
+				has_country_flag = DD_colony_2a
+			}
+			custom_trigger_tooltip = {
+				tooltip = DD_show_colony_level_gui_ttt3
+				had_country_flag = {
+					flag = DD_colony_2a
+					days = 18250
+				}
+			}
+			if = {
+				limit = { 
+					NOT = {
+						has_country_flag = DD_colony_4a_allow
+					}
+				}
+				full_idea_group = exploration_ideas
+				full_idea_group = expansion_ideas
+			}
+		}
+		else_if = {
+			limit = { 
+				OR = {
+					has_country_flag = DD_colony_1a
+					has_institution = new_world_i
+				}
+			}
+			has_institution = new_world_i
+		}
+		else_if = {
+			limit = { 
+				NOT = {
+					has_country_flag = DD_colony_1a
+				}
+				NOT = {
+					has_institution = new_world_i
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = DD_show_colony_level_gui_ttt1
+				always = no
+			}
+			NOT = {
+				has_institution = new_world_i
+			}
+			custom_trigger_tooltip = {
+				tooltip = DD_show_colony_level_gui_ttt2
+				has_institution = new_world_i
+			}
+		}
+	}
+	effect = { 
+		
+		if = {
+			limit = { 
+				has_country_flag = DD_colony_2a
+				NOT = {
+					has_country_flag = DD_colony_4a
+				}
+			}
+			tooltip = {
+				country_event = {
+					id = DD_colony.4
+				}
+				DD_event_preview = yes
+				custom_tooltip = DD_colony_4a_tt
+			}
+		}
+		else_if = {
+			limit = { 
+				OR = {
+					has_country_flag = DD_colony_1a
+					has_institution = new_world_i
+				}
+			}
+			tooltip = {
+				country_event = {
+					id = DD_colony.2
+				}
+				DD_event_preview = yes
+				custom_tooltip = DD_colony_tips_tt2
+				custom_tooltip = DD_colony_tips
+			}
+		}
+		else_if = {
+			limit = { 
+				NOT = {
+					has_country_flag = DD_colony_1a
+				}
+				NOT = {
+					has_institution = new_world_i
+				}
+			}
+			tooltip = {
+				country_event = {
+					id = DD_colony.1
+				}
+				DD_event_preview = yes
+				custom_tooltip = DD_colony_1a_tt
+			}
+		}
+	}
+}

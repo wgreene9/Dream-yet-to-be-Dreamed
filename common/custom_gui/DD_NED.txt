@@ -1,0 +1,953 @@
+
+#使用殖民储备进行拓荒区殖民
+custom_button = {
+	name = DD_NED_set_colony_gui
+	tooltip = DD_NED_set_colony_gui_tooltip
+	potential = { 
+		FROM = {
+			ai = no
+			has_government_mechanic = NYAB_NED_colony_mechanic
+		}
+		is_empty = yes
+	}
+	trigger = { 
+		FROM = {
+			ai = no
+			has_government_power = {
+				mechanic_type = NYAB_NED_colony_mechanic
+				power_type = NYAB_NED_colony_power
+				value = 500
+			}
+			NOT = {
+				num_of_colonies = 10
+			}
+		}
+		has_discovered = FROM
+		range = FROM
+		FROM = {
+			custom_trigger_tooltip = {
+				tooltip = DD_NED_set_colony_gui_ttt
+				OR = {
+					AND = {
+						num_of_colonists = 1
+						NOT = {
+							num_of_colonies = 1
+						}
+					}
+					AND = {
+						num_of_colonists = 2
+						NOT = {
+							num_of_colonies = 2
+						}
+					}
+					AND = {
+						num_of_colonists = 3
+						NOT = {
+							num_of_colonies = 3
+						}
+					}
+					AND = {
+						num_of_colonists = 4
+						NOT = {
+							num_of_colonies = 4
+						}
+					}
+					AND = {
+						num_of_colonists = 5
+						NOT = {
+							num_of_colonies = 5
+						}
+					}
+					AND = {
+						num_of_colonists = 6
+						NOT = {
+							num_of_colonies = 6
+						}
+					}
+					AND = {
+						num_of_colonists = 7
+						NOT = {
+							num_of_colonies = 7
+						}
+					}
+					AND = {
+						num_of_colonists = 8
+						NOT = {
+							num_of_colonies = 8
+						}
+					}
+					AND = {
+						num_of_colonists = 9
+						NOT = {
+							num_of_colonies = 9
+						}
+					}
+					AND = {
+						num_of_colonists = 10
+						NOT = {
+							num_of_colonies = 10
+						}
+					}
+				}
+			}
+		}
+	}
+	effect = { 
+		custom_tooltip = DD_NED_set_colony_gui_tt
+		hidden_effect = {
+			from = {
+				country_event = {
+					id = DD_NED.75
+				}
+			}
+		}
+		add_province_modifier = {
+			name = DD_NED_75a_modifier
+			duration = 1825
+		}
+	}
+}
+
+#设立公司
+# custom_window = {
+# 	name = DD_NED_set_company_gui_window
+# 	potential = { 
+# 		# FROM = {
+# 		# 	ai = no
+# 		# }
+# 	}
+# }
+#设立东印度公司
+custom_button = {
+	name = DD_NED_VOC_company_button
+	tooltip = DD_NED_VOC_company_button_tooltip
+	potential = { 
+		FROM = {
+			ai = no
+            has_country_flag = DD_NED_unlock_VOC_company_flag
+		}
+        owned_by = FROM
+        NOT = {
+            OR = {
+				has_province_modifier = DD_NED_VOC_company_modifier
+                has_province_modifier = DD_NED_WIC_company_modifier
+                has_province_modifier = DD_NED_north_company_modifier
+                has_province_modifier = DD_NED_royal_company_modifier
+                has_province_modifier = DD_NED_republic_company_modifier
+            }
+        }
+	}
+	trigger = { 
+		FROM = {
+			dip_power_cost = 50
+		}
+		is_overseas = yes
+	}
+	effect = { 
+		FROM = {
+			dip_power_cost = 50
+			add_estate_loyalty = {
+				estate = estate_burghers
+				loyalty = 2
+			}
+			hidden_effect = {
+				change_variable = {
+					ned_voc_com_power = 1
+				}
+			}
+		}
+        custom_tooltip = " "
+		add_province_modifier = {
+			name = DD_NED_VOC_company_modifier
+			duration = -1
+		}
+	}
+}
+#设立西印度公司
+custom_button = {
+	name = DD_NED_WIC_company_button
+	tooltip = DD_NED_WIC_company_button_tooltip
+	potential = { 
+		FROM = {
+			ai = no
+            has_country_flag = DD_NED_unlock_WIC_company_flag
+		}
+        owned_by = FROM
+        NOT = {
+            OR = {
+                has_province_modifier = DD_NED_VOC_company_modifier
+				has_province_modifier = DD_NED_WIC_company_modifier
+                has_province_modifier = DD_NED_north_company_modifier
+                has_province_modifier = DD_NED_royal_company_modifier
+                has_province_modifier = DD_NED_republic_company_modifier
+            }
+        }
+	}
+	trigger = { 
+		FROM = {
+			dip_power_cost = 50
+		}
+		is_overseas = yes
+	}
+	effect = { 
+		FROM = {
+			dip_power_cost = 50
+			add_estate_loyalty = {
+				estate = estate_burghers
+				loyalty = 2
+			}
+			hidden_effect = {
+				change_variable = {
+					ned_wic_com_power = 1
+				}
+			}
+		}
+        custom_tooltip = " "
+		add_province_modifier = {
+			name = DD_NED_WIC_company_modifier
+			duration = -1
+		}
+	}
+}
+#设立北方航运公司
+custom_button = {
+	name = DD_NED_north_company_button
+	tooltip = DD_NED_north_company_button_tooltip
+	potential = { 
+		FROM = {
+			ai = no
+            has_country_flag = DD_NED_unlock_north_company_flag
+		}
+        owned_by = FROM
+        NOT = {
+            OR = {
+                has_province_modifier = DD_NED_VOC_company_modifier
+                has_province_modifier = DD_NED_WIC_company_modifier
+				has_province_modifier = DD_NED_north_company_modifier
+                has_province_modifier = DD_NED_royal_company_modifier
+                has_province_modifier = DD_NED_republic_company_modifier
+            }
+        }
+	}
+	trigger = { 
+		FROM = {
+			dip_power_cost = 50
+		}
+	}
+	effect = { 
+		FROM = {
+			dip_power_cost = 50
+			add_estate_loyalty = {
+				estate = estate_burghers
+				loyalty = 2
+			}
+			hidden_effect = {
+				change_variable = {
+					ned_north_com_power = 1
+				}
+			}
+		}
+        custom_tooltip = " "
+		add_province_modifier = {
+			name = DD_NED_north_company_modifier
+			duration = -1
+		}
+	}
+}
+#设立皇家贸易公司
+custom_button = {
+	name = DD_NED_royal_company_button
+	tooltip = DD_NED_royal_company_button_tooltip
+	potential = { 
+		FROM = {
+			ai = no
+            has_country_flag = DD_NED_unlock_royal_company_flag
+		}
+        owned_by = FROM
+        NOT = {
+            OR = {
+                has_province_modifier = DD_NED_VOC_company_modifier
+                has_province_modifier = DD_NED_WIC_company_modifier
+                has_province_modifier = DD_NED_north_company_modifier
+                has_province_modifier = DD_NED_republic_company_modifier
+				has_province_modifier = DD_NED_royal_company_modifier
+			}
+
+        }
+	}
+	trigger = { 
+		FROM = {
+			dip_power_cost = 50
+		}
+	}
+	effect = { 
+		FROM = {
+			dip_power_cost = 50
+			add_estate_loyalty = {
+				estate = estate_burghers
+				loyalty = 2
+			}
+			hidden_effect = {
+				change_variable = {
+					ned_royal_com_power = 1
+				}
+			}
+		}
+        custom_tooltip = " "
+		add_province_modifier = {
+			name = DD_NED_royal_company_modifier
+			duration = -1
+		}
+	}
+}
+#设立共和时代公司
+custom_button = {
+	name = DD_NED_republic_company_button
+	tooltip = DD_NED_republic_company_button_tooltip
+	potential = { 
+		FROM = {
+			ai = no
+            has_country_flag = DD_NED_unlock_republic_company_flag
+		}
+        owned_by = FROM
+        NOT = {
+            OR = {
+                has_province_modifier = DD_NED_VOC_company_modifier
+                has_province_modifier = DD_NED_WIC_company_modifier
+                has_province_modifier = DD_NED_north_company_modifier
+                has_province_modifier = DD_NED_royal_company_modifier
+				has_province_modifier = DD_NED_republic_company_modifier
+			}
+        }
+	}
+	trigger = { 
+		FROM = {
+			dip_power_cost = 50
+		}
+	}
+	effect = { 
+		FROM = {
+			dip_power_cost = 50
+			add_estate_loyalty = {
+				estate = estate_burghers
+				loyalty = 2
+			}
+			hidden_effect = {
+				change_variable = {
+					ned_republic_com_power = 1
+				}
+			}
+		}
+        custom_tooltip = " "
+		add_province_modifier = {
+			name = DD_NED_republic_company_modifier
+			duration = -1
+		}
+	}
+}
+
+#移除公司
+custom_button = {
+	name = DD_NED_company_cancel_button
+	tooltip = DD_NED_company_cancel_button_tooltip
+	potential = { 
+		FROM = {
+			ai = no
+		}
+        OR = {
+            has_province_modifier = DD_NED_VOC_company_modifier
+            has_province_modifier = DD_NED_WIC_company_modifier
+            has_province_modifier = DD_NED_north_company_modifier
+            has_province_modifier = DD_NED_royal_company_modifier
+            has_province_modifier = DD_NED_republic_company_modifier
+        }
+	}
+	trigger = { 
+		FROM = {
+			adm_power_cost = 25
+		}
+	}
+	effect = { 
+        FROM = {
+			adm_power_cost = 25
+		}
+        custom_tooltip = " "
+		custom_tooltip = DD_NED_company_cancel_button_tt
+        DD_NED_remove_com_effect = yes
+	}
+}
+
+#展示当前公司用
+custom_icon = {
+	name = DD_NED_VOC_company_show
+    tooltip = DD_NED_VOC_company_show_tt
+	potential = { 
+		from = {
+			ai = no
+		}
+        has_province_modifier = DD_NED_VOC_company_modifier
+	}
+}
+custom_icon = {
+	name = DD_NED_WIC_company_show
+    tooltip = DD_NED_WIC_company_show_tt
+	potential = { 
+		from = {
+			ai = no
+		}
+        has_province_modifier = DD_NED_WIC_company_modifier
+	}
+}
+custom_icon = {
+	name = DD_NED_north_company_show
+    tooltip = DD_NED_north_company_show_tt
+	potential = { 
+		from = {
+			ai = no
+		}
+        has_province_modifier = DD_NED_north_company_modifier
+	}
+}
+custom_icon = {
+	name = DD_NED_royal_company_show
+    tooltip = DD_NED_royal_company_show_tt
+	potential = { 
+		from = {
+			ai = no
+		}
+        has_province_modifier = DD_NED_royal_company_modifier
+	}
+}
+custom_icon = {
+	name = DD_NED_republic_company_show
+    tooltip = DD_NED_republic_company_show_tt
+	potential = { 
+		from = {
+			ai = no
+		}
+        has_province_modifier = DD_NED_republic_company_modifier
+	}
+    
+}
+
+custom_icon = {
+	name = DD_NED_VOC_company_yes
+	potential = { 
+		from = {
+			ai = no
+		}
+        OR = {
+            has_province_modifier = DD_NED_VOC_company_modifier
+            has_province_modifier = DD_NED_WIC_company_modifier
+            has_province_modifier = DD_NED_north_company_modifier
+            has_province_modifier = DD_NED_royal_company_modifier
+            has_province_modifier = DD_NED_republic_company_modifier
+        }
+	}
+}
+# custom_icon = {
+# 	name = DD_NED_WIC_company_yes
+# 	potential = { 
+# 		from = {
+# 			ai = no
+# 		}
+# 	}
+# }
+# custom_icon = {
+# 	name = DD_NED_north_company_yes
+# 	potential = { 
+# 		from = {
+# 			ai = no
+# 		}
+# 	}
+# }
+# custom_icon = {
+# 	name = DD_NED_royal_company_yes
+# 	potential = { 
+# 		from = {
+# 			ai = no
+# 		}
+# 	}
+# }
+
+
+#东印度公司 扩大种植园 加固要塞防卫 拓展贸易中心 征召雇佣兵
+#西印度公司 吸引更多移民 加固要塞防卫 拓展贸易中心 征召雇佣兵
+#北方航运公司 扩大造船厂 贿赂当地官员 修建基础设施 促进本地发展 
+#国家/共和公司 安抚当地人 国家投资 修建基础设施 促进本地发展 
+
+#扩大种植园
+custom_button = {
+	name = DD_NED_com_expand_plantation_button
+	tooltip = DD_NED_com_expand_plantation_button_tooltip
+	potential = { 
+		FROM = {
+			ai = no
+		}
+        has_province_modifier = DD_NED_VOC_company_modifier
+	}
+	trigger = { 
+		FROM = {
+			treasury = 250
+		}
+        NOT = {
+            has_province_modifier = DD_NED_com_more_setter_button_modifier
+        }
+	}
+	effect = { 
+		FROM = {
+			add_treasury = -250
+		}
+        custom_tooltip = " "
+        add_base_production = 1
+		tooltip = {
+            add_province_modifier = {
+                name = DD_NED_com_expand_plantation_button_modifier
+                duration = -1
+            }
+        }
+        if = {
+            limit = { 
+                OR = {
+                    has_plantation_trade_goods = yes
+                }
+            }
+            custom_tooltip = DD_has_plantation_trade_goods_ttyes
+            hidden_effect = {
+                remove_province_modifier = DD_NED_com_expand_plantation_button_modifier
+                add_province_modifier = {
+                    name = DD_NED_com_expand_plantation_button_modifier2
+                    duration = -1
+                }
+            }
+        }
+        else = {
+            custom_tooltip = DD_has_plantation_trade_goods_ttno
+        }
+	}
+}
+#吸引更多移民
+custom_button = {
+	name = DD_NED_com_more_setter_button
+	tooltip = DD_NED_com_more_setter_button_tooltip
+	potential = { 
+		FROM = {
+			ai = no
+		}
+        has_province_modifier = DD_NED_VOC_company_modifier
+	}
+	trigger = { 
+		FROM = {
+			treasury = 250
+		}
+        NOT = {
+            has_province_modifier = DD_NED_com_more_setter_button_modifier
+        }
+	}
+	effect = { 
+		FROM = {
+			add_treasury = -250
+		}
+        custom_tooltip = " "
+        add_base_manpower = 1
+		add_province_modifier = {
+			name = DD_NED_com_more_setter_button_modifier
+			duration = -1
+		}
+        custom_tooltip = DD_NED_com_more_setter_button_tt
+	}
+}
+#加固要塞防卫
+custom_button = {
+	name = DD_NED_com_improve_fort_button
+	tooltip = DD_NED_com_improve_fort_button_tooltip
+	potential = { 
+		FROM = {
+			ai = no
+		}
+        has_province_modifier = DD_NED_VOC_company_modifier
+	}
+	trigger = { 
+		FROM = {
+			treasury = 250
+		}
+        NOT = {
+            has_province_modifier = DD_NED_com_improve_fort_button_modifier
+        }
+	}
+	effect = { 
+        FROM = {
+            add_treasury = -250
+        }
+        custom_tooltip = " "
+		add_base_manpower = 1
+		add_province_modifier = {
+			name = DD_NED_com_improve_fort_button_modifier
+			duration = -1
+		}
+	}
+}
+#拓展贸易中心
+custom_button = {
+	name = DD_NED_com_trade_center_button
+	tooltip = DD_NED_com_trade_center_button_tooltip
+    potential = { 
+		FROM = {
+			ai = no
+		}
+        has_province_modifier = DD_NED_VOC_company_modifier
+	}
+	trigger = { 
+		
+        if = {
+            limit = { 
+                province_has_center_of_trade_of_level = 2
+                NOT = {
+                    province_has_center_of_trade_of_level = 3
+                }
+            }
+            FROM = {
+                treasury = 1000
+            }
+        }
+        else_if = {
+            limit = { 
+                province_has_center_of_trade_of_level = 1
+            }
+            FROM = {
+                treasury = 350
+            }
+        }
+        else = {
+            FROM = {
+                treasury = 250
+            }
+        }
+        NOT = {
+            has_province_modifier = DD_NED_com_improve_fort_button_modifier
+        }
+	}
+	effect = { 
+        FROM = {
+            add_treasury = -250
+        }
+        custom_tooltip = " "
+		add_province_modifier = {
+			name = DD_NED_com_trade_center_button_modifier
+			duration = -1
+		}
+        if = {
+            limit = { 
+                province_has_center_of_trade_of_level = 3
+            }
+            add_base_production = 2
+        }
+        else_if = {
+            limit = { 
+                province_has_center_of_trade_of_level = 2
+            }
+            FROM = {
+                add_treasury = -800
+            }
+            add_center_of_trade_level = 1
+            add_base_production = 1
+        }
+        else_if = {
+            limit = { 
+                province_has_center_of_trade_of_level = 1
+            }
+            FROM = {
+                add_treasury = -100
+            }
+            add_center_of_trade_level = 1
+            add_base_production = 1
+        }
+        else = {
+            if = {
+                limit = { 
+                    province_trade_power = 25
+                }
+                custom_tooltip = DD_NED_com_trade_center_button_ttyes
+                center_of_trade = 1
+            }
+            else = {
+                custom_tooltip = DD_NED_com_trade_center_button_ttno
+                tooltip = {
+                    center_of_trade = 1
+                }
+            }
+        }
+	}
+}
+#征召雇佣兵
+custom_button = {
+	name = DD_NED_com_merc_button
+	tooltip = DD_NED_com_merc_button_tooltip
+	potential = { 
+		FROM = {
+			ai = no
+		}
+        OR = {
+            has_province_modifier = DD_NED_VOC_company_modifier
+            has_province_modifier = DD_NED_WIC_company_modifier
+        }
+	}
+	trigger = { 
+		FROM = {
+			treasury = -50
+		}
+        custom_trigger_tooltip = {
+            tooltip = DD_NED_com_merc_button_ttt
+            NOT = {
+                has_province_flag = DD_NED_com_had_merc_here_flag
+            }
+        }
+        NOT = {
+            has_province_modifier = DD_NED_com_merc_button_modifier
+        }
+	}
+	effect = { 
+		FROM = {
+            add_treasury = -50
+		}
+        custom_tooltip = " "
+		mercenary_infantry = owner
+        mercenary_infantry = owner
+        set_permanent_province_flag = DD_NED_com_had_merc_here_flag
+        add_province_modifier = {
+            name = DD_NED_com_merc_button_modifier
+            duration = -1
+        }
+	}
+}
+
+#扩大造船厂
+custom_button = {
+	name = DD_NED_com_shipyard_button
+	tooltip = DD_NED_com_shipyard_button_tooltip
+	potential = { 
+		FROM = {
+			ai = no
+		}
+        has_province_modifier = DD_NED_north_company_modifier
+	}
+	trigger = { 
+		FROM = {
+			treasury = 250
+		}
+        NOT = {
+            has_province_modifier = DD_NED_com_shipyard_button_modifier
+        }
+        has_port = yes
+	}
+	effect = { 
+		FROM = {
+			add_treasury = -250
+		}
+        custom_tooltip = " "
+        add_base_production = 1
+		add_province_modifier = {
+			name = DD_NED_com_shipyard_button_modifier
+			duration = -1
+		}
+        if = {
+            limit = { 
+                FROM = {
+                    NOT = {
+                        navy_size_percentage = 1
+                    }
+                }
+            }
+            voc_indiamen_light = FROM
+        }
+	}
+}
+#贿赂官员
+custom_button = {
+	name = DD_NED_com_corrution_button
+	tooltip = DD_NED_com_corrution_button_tooltip
+	potential = { 
+		FROM = {
+			ai = no
+		}
+        has_province_modifier = DD_NED_north_company_modifier
+	}
+	trigger = { 
+		FROM = {
+			treasury = 250
+		}
+        NOT = {
+            has_province_modifier = DD_NED_com_corrution_button_modifier
+        }
+	}
+	effect = { 
+		FROM = {
+			add_treasury = -250
+		}
+        custom_tooltip = " "
+		add_province_modifier = {
+			name = DD_NED_com_corrution_button_modifier
+			duration = -1
+		}
+	}
+}
+#国家投资
+custom_button = {
+	name = DD_NED_com_invest_button
+	tooltip = DD_NED_com_invest_button_tooltip
+	potential = { 
+		FROM = {
+			ai = no
+		}
+        OR = {
+            has_province_modifier = DD_NED_royal_company_modifier
+            has_province_modifier = DD_NED_republic_company_modifier
+        }
+	}
+	trigger = { 
+		FROM = {
+			treasury = 250
+		}
+        NOT = {
+            has_province_modifier = DD_NED_com_invest_button_modifier
+        }
+	}
+	effect = { 
+		FROM = {
+			add_treasury = -250
+		}
+        custom_tooltip = " "
+        add_prosperity = 25
+		add_province_modifier = {
+			name = DD_NED_com_invest_button_modifier
+			duration = -1
+		}
+        custom_tooltip = DD_NED_com_invest_button_tt
+	}
+}
+#安抚当地人
+custom_button = {
+	name = DD_NED_com_care_local_button
+	tooltip = DD_NED_com_care_local_button_tooltip
+	potential = { 
+		FROM = {
+			ai = no
+		}
+        OR = {
+            has_province_modifier = DD_NED_royal_company_modifier
+            has_province_modifier = DD_NED_republic_company_modifier
+        }
+	}
+	trigger = { 
+		FROM = {
+			treasury = 250
+		}
+        NOT = {
+            has_province_modifier = DD_NED_com_care_local_button_modifier
+        }
+	}
+	effect = { 
+		FROM = {
+			add_treasury = -250
+		}
+        custom_tooltip = " "
+        add_unrest = -4
+        add_nationalism = -10
+		add_province_modifier = {
+			name = DD_NED_com_care_local_button_modifier
+			duration = -1
+		}
+	}
+}
+
+#建设基础设施
+custom_button = {
+	name = DD_NED_com_improve_state_button
+	tooltip = DD_NED_com_improve_state_button_tooltip
+	potential = { 
+		FROM = {
+			ai = no
+		}
+        OR = {
+            has_province_modifier = DD_NED_north_company_modifier
+            has_province_modifier = DD_NED_royal_company_modifier
+            has_province_modifier = DD_NED_republic_company_modifier
+        }
+	}
+	trigger = { 
+		FROM = {
+			treasury = 250
+		}
+        NOT = {
+            has_province_modifier = DD_NED_com_improve_state_button_modifier
+        }
+	}
+	effect = { 
+		FROM = {
+			add_treasury = -250
+		}
+        custom_tooltip = " "
+        add_base_tax = 1
+		add_province_modifier = {
+			name = DD_NED_com_improve_state_button_modifier
+			duration = -1
+		}
+	}
+}
+#促进本地发展
+custom_button = {
+	name = DD_NED_com_support_dev_button
+	tooltip = DD_NED_com_support_dev_button_tooltip
+	potential = { 
+		FROM = {
+			ai = no
+		}
+        OR = {
+            has_province_modifier = DD_NED_north_company_modifier
+            has_province_modifier = DD_NED_royal_company_modifier
+            has_province_modifier = DD_NED_republic_company_modifier
+        }
+	}
+	trigger = { 
+		FROM = {
+			treasury = 250
+		}
+        NOT = {
+            has_province_modifier = DD_NED_com_support_dev_button_modifier
+        }
+	}
+	effect = { 
+		FROM = {
+			add_treasury = -250
+		}
+        custom_tooltip = " "
+        add_base_tax = 1
+		add_province_modifier = {
+			name = DD_NED_com_support_dev_button_modifier
+			duration = -1
+		}
+	}
+}
+# custom_button = {
+# 	name = DD_NED_com_merc_button
+# 	tooltip = _tooltip
+# 	potential = { 
+# 		FROM = {
+# 			ai = no
+# 		}
+# 	}
+# 	trigger = { 
+# 		FROM = {
+			
+# 		}
+# 	}
+# 	effect = { 
+# 		FROM = {
+			
+# 		}
+# 		add_province_modifier = {
+# 			name = _modifier
+# 			duration = -1
+# 		}
+# 	}
+# }

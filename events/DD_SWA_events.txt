@@ -20,48 +20,68 @@ country_event = {
 			SIC = {
 				set_in_empire = no
 				grant_independence = yes
-				DD_SWA_1a = yes
-
-			}
-		}
-		BRB = {
-			grant_independence = yes
-			DD_SWA_1a = yes
-		}
-		if = {
-			limit = {
-				overlord_of = HOL
-			}
-			HOL = {
-				grant_independence = yes
-			}
-			BRB = {
-				create_subject = {
-					subject_type = personal_union
-					subject = HOL
+				tooltip = {
+					DD_SWA_1a = yes
+				}
+				hidden_effect = {
+					DD_SWA_1a2 = yes
+					kill_ruler = yes
 				}
 			}
-			HOL = {
-				add_liberty_desire = -75
-			}
-		}
-		if = {
-			limit = {
-				overlord_of = FLA
-			}
-			FLA = {
-				grant_independence = yes
-			}
-			BRB = {
-				create_subject = {
-					subject_type = personal_union
-					subject = FLA
+			if = {
+				limit = { 
+					has_country_flag = DD_KOJ_choose_SWA_flag
+					exists = KOJ
+					exists = SIC
+				}
+				custom_tooltip = " "
+				KOJ = {
+					country_event = {
+						id = DD_KOJ.13
+						days = 1
+					}
 				}
 			}
-			FLA = {
-				add_liberty_desire = -75
-			}
 		}
+		# 因为尼德兰设计，这里无需独立了。
+		# BRB = {
+		# 	grant_independence = yes
+		# 	DD_SWA_1a = yes
+		# }
+		# if = {
+		# 	limit = {
+		# 		overlord_of = HOL
+		# 	}
+		# 	HOL = {
+		# 		grant_independence = yes
+		# 	}
+		# 	BRB = {
+		# 		create_subject = {
+		# 			subject_type = personal_union
+		# 			subject = HOL
+		# 		}
+		# 	}
+		# 	HOL = {
+		# 		add_liberty_desire = -75
+		# 	}
+		# }
+		# if = {
+		# 	limit = {
+		# 		overlord_of = FLA
+		# 	}
+		# 	FLA = {
+		# 		grant_independence = yes
+		# 	}
+		# 	BRB = {
+		# 		create_subject = {
+		# 			subject_type = personal_union
+		# 			subject = FLA
+		# 		}
+		# 	}
+		# 	FLA = {
+		# 		add_liberty_desire = -75
+		# 	}
+		# }
 
 	}
 

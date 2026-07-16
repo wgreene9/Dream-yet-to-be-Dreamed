@@ -1,18 +1,116 @@
+
+#第二次南北战争爆发后效果
+DD_on_2nd_german_war_effect = {
+	#所有可能的成员选边站
+	every_country = {
+		limit = {
+			OR = {
+				is_subject_of_type = DD_german_fed_subject
+				is_part_of_hre = yes
+			}
+			OR = {
+				is_subject = no
+				is_subject_of_type = DD_german_fed_subject
+			}
+			NOT = {
+				tag = event_target:north_fed_leader
+			}
+			is_emperor = no
+		}
+		country_event = {
+			id = DD_BRA.19
+			days = 1
+		}
+	}
+	#法兰西入战，如果结盟了
+	every_country = {
+		limit = {
+			has_country_flag = DD_FRA_BRA_union_flag
+			has_mission = NYDD_FRA_chaos_rule
+		}
+		country_event = {
+			id = DD_BRA.92
+			days = 1
+		}
+	}
+	#尼德兰入战
+	every_country = {
+		limit = {
+			has_country_flag = DD_NED_war_with_north_fed_leader_flag
+		}
+		country_event = {
+			id = DD_NED.66
+			days = 1
+		}
+	}
+	#尼德兰帝国辖区独立
+	every_country = {
+		limit = {
+			has_country_flag = BRB
+			is_subject = yes
+		}
+		country_event = {
+			id = DD_NED.65
+			days = 30
+		}
+	}
+}
+
 #选举
 DD_on_new_term_election_effect = {
 	country_event = { id = DD_MOR.27 }
 	country_event = { id = DD_MJO.11 }
 	country_event = { id = DD_ALG.27 }
 	country_event = { id = DD_BRA.17 }
+	country_event = { id = DD_NED.60 }
 }
 DD_on_death_election_effect = {
 	country_event = { id = DD_MOR.277 }
 	country_event = { id = DD_MJO.111 }
 	country_event = { id = DD_ALG.28 }
 	country_event = { id = DD_BRA.18 }
+	country_event = { id = DD_NED.63 }
 }
 #阶层用的
 DD_estate_on_action_effect = {
+	#异教徒特权，传教使命
+	if = {
+		limit = {
+			owner = {
+				has_estate_privilege = DD_estate_muslim_mission
+			}
+			religion_group = muslim
+		}
+		add_province_modifier = {
+			name = DD_estate_muslim_mission_modifier
+			duration = -1
+		}
+	}
+	else_if = {
+		limit = {
+			has_province_modifier = DD_estate_muslim_mission_modifier
+		}
+		remove_province_modifier = DD_estate_muslim_mission_modifier
+	}
+	#异教徒特权，征召异教徒
+	if = {
+		limit = {
+			owner = {
+				has_estate_privilege = DD_estate_muslim_higher_manpower
+			}
+			religion_group = muslim
+		}
+		add_province_modifier = {
+			name = DD_estate_muslim_higher_manpower_modifier
+			duration = -1
+		}
+	}
+	else_if = {
+		limit = {
+			has_province_modifier = DD_estate_muslim_higher_manpower_modifier
+		}
+		remove_province_modifier = DD_estate_muslim_higher_manpower_modifier
+	}
 	#骑士特权，授予要塞
 	if = {
 		limit = {
@@ -76,6 +174,18 @@ DD_estate_on_action_effect = {
 #省份宗教改变时
 DD_on_province_religion_converted_effect = {
 	DD_estate_on_action_effect = yes
+	if = {
+		limit = { 
+			owner = {
+				religion = ROOT
+				has_country_flag = DD_BOH_religion_before_culture_flag
+			}
+		}
+		add_province_modifier = {
+			name = DD_BOH_religion_before_culture_modifier
+			duration = -1
+		}
+	}
 	remove_province_modifier = NYDD_BOH_death_alive_modifier3
 	remove_province_modifier = NYDD_ML2_union_of_island_modifier2
 	if = {
@@ -114,11 +224,24 @@ DD_remove_culture_modifier_effect = {
 	remove_province_modifier = NYDD_BRA_eastern_land_modifier
 	remove_province_modifier = NYDD_BRA_eastern_land_modifier2
 	remove_province_modifier = NYDD_BRA_eastern_land_modifier3
-	remove_province_modifier = NYDD_BRA_nationist_reform_modifier
+	#remove_province_modifier = NYDD_BRA_nationist_reform_modifier
 	remove_province_modifier = NYDD_ML2_union_of_island_modifier2
 }
 #省份文化改变时
 DD_on_province_culture_converted_effect = {
+	if = {
+		limit = { 
+			continent = africa
+			owner = {
+				culture_group = germanic
+			}
+		}
+		owner = {
+			country_event = {
+				id = DD_NED.99
+			}
+		}
+	}
 	if = {
 		limit = {
 			culture_group = germanic
@@ -135,6 +258,9 @@ DD_on_province_culture_converted_effect = {
 			name = NYDD_BRA_nationist_reform_modifier
 			duration = -1
 		}
+	}
+	else = {
+		remove_province_modifier = NYDD_BRA_nationist_reform_modifier
 	}
 	if = {
 		limit = {
@@ -202,6 +328,137 @@ DD_on_province_culture_converted_effect = {
 DD_on_province_owner_change_effect = {
 	DD_LOM_freedom_payback_effect = yes
 	DD_LOM_owner_change_pai_set = yes
+	NYDD_NED_city_graud_reward = yes 
+	if = {
+		limit = { 
+			owner = {
+				religion = ROOT
+				has_country_flag = DD_BOH_religion_before_culture_flag
+			}
+		}
+		add_province_modifier = {
+			name = DD_BOH_religion_before_culture_modifier
+			duration = -1
+		}
+	}
+	if = {
+		limit = { 
+			OR = {
+				region = malaya_region
+				region = indonesia_region
+			}
+			owner = {
+				has_country_modifier = DD_NED_69b_modifier2
+			}
+		}
+		add_province_modifier = {
+			name = DD_NED_69b_modifier
+			duration = -1
+		}
+	}
+	if = {
+		limit = { 
+			superregion = india_superregion
+			owner = {
+				has_country_modifier = NYAB_NED_india1_modifier
+			}
+		}
+		add_province_modifier = {
+			name = NYAB_NED_india1_modifier2
+			duration = 1825
+		}
+	}
+	if = {
+		limit = { 
+			superregion = china_superregion
+			owner = {
+				has_country_flag = DD_NED_89c
+			}
+			NOT = {
+				has_province_modifier = DD_NED_89c_modifier
+			}
+		}
+		add_nationalism = -10
+		add_province_modifier = {
+			name = DD_NED_89c_modifier
+			duration = -1
+		}
+	}
+	if = {
+        limit = { 
+            OR = {
+                superregion = india_superregion
+                superregion = east_indies_superregion
+            }
+        }
+        owner = {
+            country_event = {
+                id = prices.8
+                days = 30
+                random = 30
+            }
+        }
+    }
+	if = {
+		limit = { 
+			owner = {
+				has_government_attribute = min_autonomy_10_in_new_world
+			}
+			OR = {
+				continent = new_world
+				continent = north_america
+				continent = south_america
+			}
+		}
+		add_province_modifier = {
+			name = NYDD_NED_colonial_reform_modifier
+			duration = -1
+		}
+	}
+	if = {
+		limit = { 
+			region = brazil_region
+			province_has_center_of_trade_of_level = 1
+			owner = {
+				OR = {
+					mission_completed = ned_grand_design
+					overlord = {
+						mission_completed = ned_grand_design
+					}
+				}
+			}
+		}
+		add_province_modifier = {
+			name = ned_colonial_outpost_modifier
+			duration = -1
+		}
+	}
+	if = {
+		limit = { 
+			owner = {
+				has_country_flag = DD_NED_57a
+			}
+			NOT = {
+				region = low_countries_region
+			}
+			province_has_center_of_trade_of_level = 1
+		}
+		add_province_modifier = {
+			name = DD_NED_57a_modifier
+			duration = -1
+		}
+	}
+	if = {
+		limit = { 
+			province_id = 341
+		}
+		341 = {
+			remove_trade_modifier = {
+				who = GEN
+				name = DD_AFR_8a_modifier
+			}
+		}
+	}
 	if = {
 		limit = { 
 			region = italy_region
@@ -1389,9 +1646,28 @@ DD_on_province_owner_change_effect = {
 #统治者，君主，死亡
 DD_on_monarch_death_effect = {
 	if = {
+		limit = { 
+			has_country_flag = DD_NED_yaxm_country
+		}
+		clr_country_flag = DD_NED_yaxm_country
+		country_event = {
+			id = DD_NED.47
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = DD_NED_hdlk_country
+		}
+		clr_country_flag = DD_NED_hdlk_country
+		country_event = {
+			id = DD_NED.17
+		}
+	}
+	if = {
 		limit = {
 			tag = HUN
 			has_country_flag = DD_start_ruler_country
+			is_subject = no
 		}
 		country_event = {
 			id = DD_HUN.2
@@ -1816,7 +2092,7 @@ DD_on_new_monarch_effect = {
 			name = NYDD_AFR_east_africa_modifier2
 		}
 	}
-
+	clr_country_flag = DD_start_ruler_country
 }
 #新继承人登场
 DD_on_new_heir_effect = {
@@ -1833,6 +2109,38 @@ DD_on_new_heir_effect = {
 }
 #懒得改历史文件，用OA
 DD_change_history = {
+	every_country = {
+		limit = {
+			culture = turkish
+			
+		}
+		if = {
+			limit = { 
+				capital_scope = {
+					culture = ottoman_turkish
+				}
+			}
+			DD_change_primary_culture = {
+				culture = ottoman_turkish
+			}
+		}
+		if = {
+			limit = { 
+				capital_scope = {
+					culture = seljuk_turkish
+				}
+			}
+			DD_change_primary_culture = {
+				culture = seljuk_turkish
+			}
+		}
+	}
+	DLI = {
+		change_religion = muslim_confucianism
+	}
+	KED = {
+		change_religion = muslim_confucianism
+	}
 	HAI = {
 		define_ruler = {
 		}
@@ -1987,11 +2295,106 @@ DD_change_history = {
 		DD_change_primary_culture = { culture = champine_french }
 		set_country_flag = CHP_start_ruler_flag
 	}
+	#中华科技组视野
+	every_country = {
+		limit = {
+			technology_group = chinese
+		}
+		every_province = {
+			limit = {
+				OR = {
+					superregion = persia_superregion
+					superregion = near_east_superregion
+					region = central_asia_region
+					province_id = 1326
+					province_id = 2334
+					province_id = 1335
+					province_id = 4247
+					province_id = 1334
+					province_id = 1332
+					province_id = 1336
+					province_id = 4328
+					province_id = 2200
+					province_id = 4170
+					province_id = 4172
+					province_id = 4177
+					province_id = 4179
+					province_id = 4276
+					province_id = 1779
+					province_id = 1320
+					province_id = 151
+					province_id = 149
+					province_id = 1324
+					province_id = 1323
+					province_id = 1322
+					province_id = 1321
+					province_id = 1319
+					province_id = 1317
+					province_id = 1932
+					province_id = 1316
+					province_id = 1315
+					province_id = 1314
+					province_id = 163
+					area = tannu_uriankhai_area
+					area = buryatia_area
+					area = irkutsk_area
+					owned_by = SHY
+					owned_by = NOG
+					owned_by = KAZ
+					owned_by = SIB
+					owned_by = PRM
+					owned_by = AST
+					owned_by = GOL
+					owned_by = CRI
+
+				}
+			}
+			discover_country = PREV
+		}
+	}
 }
 #全局，开局一次
 DD_on_startup_effect_once = {
 	DD_start_prov_name_change = yes
 	DD_change_history = yes
+	
+	#非推荐国
+	country_event = {
+		id = DD_common.2
+	}
+	CN4 = {
+		set_country_flag = DD_ban_common_chinese_mission_flag
+		swap_non_generic_missions = yes
+	}
+	#沼泽激战（确信）
+	100 = {
+		add_permanent_province_modifier = {
+            name = NYDD_NED_swamp_terrain_modifier
+            duration = -1
+        }	
+	}
+	4382 = {
+		add_permanent_province_modifier = {
+            name = NYDD_NED_swamp_terrain_modifier
+            duration = -1
+        }	
+	}
+	1983 = {
+		add_permanent_province_modifier = {
+            name = NYDD_NED_swamp_terrain_modifier
+            duration = -1
+        }	
+	}
+	HOL = {
+		country_event = {
+			id = DD_NED.1
+		}
+	}
+	BRB = {
+		country_event = {
+			id = DD_NED.1
+		}
+	}
 	every_country = {
 		limit = {
 			OR = {
@@ -2311,61 +2714,7 @@ DD_on_startup_effect_once = {
 			add_nationalism = 15
 		}
 	}
-	every_country = {
-		limit = {
-			technology_group = chinese
-		}
-		every_province = {
-			limit = {
-				OR = {
-					superregion = persia_superregion
-					superregion = near_east_superregion
-					region = central_asia_region
-					province_id = 1326
-					province_id = 2334
-					province_id = 1335
-					province_id = 4247
-					province_id = 1334
-					province_id = 1332
-					province_id = 1336
-					province_id = 4328
-					province_id = 2200
-					province_id = 4170
-					province_id = 4172
-					province_id = 4177
-					province_id = 4179
-					province_id = 4276
-					province_id = 1779
-					province_id = 1320
-					province_id = 151
-					province_id = 149
-					province_id = 1324
-					province_id = 1323
-					province_id = 1322
-					province_id = 1321
-					province_id = 1319
-					province_id = 1317
-					province_id = 1932
-					province_id = 1316
-					province_id = 1315
-					province_id = 1314
-					province_id = 163
-					area = tannu_uriankhai_area
-					area = buryatia_area
-					area = irkutsk_area
-					owned_by = SHY
-					owned_by = NOG
-					owned_by = KAZ
-					owned_by = SIB
-					owned_by = PRM
-					owned_by = AST
-					owned_by = GOL
-					owned_by = CRI
-
-				}
-			}
-		}
-	}
+	
 	1127 = {
 		add_permanent_province_modifier = {
 			name = DD_sahara_route_modifier
@@ -2479,7 +2828,17 @@ DD_on_startup_effect_once = {
 }
 #游戏开始时。开局
 DD_on_startup_effect = {
-
+	if = {
+		limit = { 
+			NOT = {
+				has_country_flag = DD_NED_colony_mission_flag2
+			}
+			mission_completed = ned_beyond_cape
+		}
+		country_event = {
+			id = DD_NED.80
+		}
+	}
 	if = {
 		limit = {
 			has_country_flag = DD_FRA_116a
@@ -2611,10 +2970,100 @@ DD_colony_modernize = {
 		}
 	}
 }
+#优化价格事件的写法
+DD_on_prices_change_effect = {
+	if = {
+		limit = { 
+			NOT = { has_global_flag = triangle_happened }
+            is_institution_enabled = new_world_i
+			OR = {
+				continent = north_america 
+				continent = south_america
+				continent = new_world
+			}
+			owner = {
+				OR = {
+					tobacco = 4
+					sugar = 4
+					cotton = 4
+				}
+				OR = {
+					is_colonial_nation = yes
+					NOT = {
+						OR = {
+							capital_scope = { continent = north_america }
+							capital_scope = { continent = south_america }
+							capital_scope = { continent = new_world }
+						}
+					}
+				}
+			}
+		}
+		owner = {
+			if = {
+				limit = { 
+					is_subject = yes
+				}
+				overlord = {
+					country_event = {
+						id = prices.1
+					}
+				}
+			}
+			else = {
+				country_event = {
+					id = prices.1
+				}
+			}
+		}
+	}
+    if = {
+		limit = { 
+			NOT = { has_global_flag = tea_and_sugar_happened }
+            is_institution_enabled = new_world_i
+		}
+		owner = {
+			if = {
+				limit = { 
+					is_subject = yes
+				}
+				overlord = {
+					country_event = {
+						id = prices.1
+					}
+				}
+			}
+			else = {
+				country_event = {
+					id = prices.1
+				}
+			}
+		}
+	}
+}
 #殖民地建立时
 DD_on_colony_established_effect = {
 	hidden_effect = {
 		DD_colony_modernize = yes
+		
+		if = {
+			limit = { 
+				owner = {
+					has_country_flag = DD_NED_unlock_WIC_company_flag
+				}
+			}
+			region =  {
+				limit = {
+					has_province_modifier = DD_NED_com_more_setter_button_modifier
+					owner = {
+						owns = ROOT
+					}
+				}
+				ROOT = {
+					add_colonysize = 10
+				}
+			}
+		}
 		if = {
 			limit = {
 				province_id = 953
@@ -2637,7 +3086,7 @@ DD_on_colony_established_effect = {
 			limit = {
 				region = carribeans_region
 				owner = {
-					mission_completed = NYDD_ML2_uncharted_island
+					mission_completed = NYDD_ML2_never_imagine
 				}
 			}
 			add_colonysize = 100
@@ -2845,6 +3294,29 @@ DD_on_colony_finished_effect = {
 DD_on_colonist_boosting_colony_effect = {
 	province_event = {
 		id = DD_colony.20
+	}
+	hidden_effect = {
+		if = {
+			limit = {
+				FROM = {
+					#has_country_flag = NYAB_NED_enable_colony_fever_flag
+					has_country_flag = DD_NED_colonial_growth_2_flag
+					has_government_power = {
+						mechanic_type = NYAB_NED_colony_mechanic
+						power_type = NYAB_NED_colony_power
+						value = 200
+					}
+				}
+			}
+			add_colonysize = 100
+			FROM = {
+				add_government_power = {
+					mechanic_type = NYAB_NED_colony_mechanic
+					power_type = NYAB_NED_colony_power
+					value = -200
+				}
+			}
+		}
 	}
 }
 #授予议席时
@@ -3058,6 +3530,21 @@ DD_on_flagship_captured_effect = {
 }
 #围城胜利，省份，占领，踩地
 DD_on_siege_won_province_effect = {
+	if = {
+		limit = { 
+			superregion = india_superregion
+			controller = {
+				has_country_modifier = NYAB_NED_india1_modifier
+				NOT = {
+					owns = ROOT
+				}
+			}
+		}
+		add_province_modifier = {
+			name = NYAB_NED_india1_modifier2
+			duration = 1825
+		}
+	}
 	if = {
 		limit = {
 			has_global_flag = DD_ENG_support_CRN_rebel_flag
@@ -3428,22 +3915,33 @@ DD_on_monthly_pulse_effect = {
 		DD_north_fed_unity_add_effect = yes
 		if = {
 			limit = {
-				DD_germaen_war_or_northfed_exist = yes
+				DD_german_war_or_northfed_exist = yes
 			}
 			DD_german_nervous_calc_effect = yes
 		}
 	}
 
 }
-#一年脉冲，用来触发趣味事件。
+#一年脉冲，年度脉冲
 DD_on_yearly_pulse_effect = {
 	if = {
-		limit = {
-			owns = 341
+		limit = { 
+			has_government_attribute = has_special_tax_for_overlord
 		}
 		country_event = {
-			id = DD_AFR.56
+			id = DD_NED.64
 		}
+	}
+	if = {
+		limit = { 
+			has_country_flag = DD_NED_anto_colonize_3_flag
+		}
+		country_event = {
+			id = DD_NED.98
+		}
+	}
+	country_event = {
+		id = DD_AFR.56
 	}
 	if = {
 		limit = {
@@ -3460,9 +3958,11 @@ DD_on_yearly_pulse_effect = {
 			}
 			if = {
 				limit = {
-					check_variable = {
-						which = ned_fame_time_var
-						value = -1
+					NOT = {
+						check_variable = {
+							which = ned_fame_time_var
+							value = 1
+						}
 					}
 				}
 				if = {
@@ -3487,7 +3987,19 @@ DD_on_yearly_pulse_effect = {
 						}
 					}
 				}
-				
+				else = {
+					random_country = {
+						limit = {
+							any_owned_province = {
+								region = low_countries_region
+							} 
+						}
+						country_event = {
+							id = DD_NED.29
+							days = 1
+						}
+					}
+				}
 			}
 		}
 
@@ -3771,6 +4283,22 @@ DD_on_yearly_pulse_5_effect = {
 }
 #二年脉冲
 DD_on_bi_yearly_pulse_effect = {
+	if = {
+		limit = { 
+			OR = {
+				has_government_mechanic = DD_NED_election_mechanic
+				has_government_attribute = has_special_tax_for_overlord
+			}
+		}
+		random_country = {
+			limit = {
+				ai = yes
+			}
+			country_event = {
+				id = DD_NED.114
+			}
+		}
+	}
 	#塞萨洛尼基，洗意大利
 	if = {
 		limit = {
@@ -4453,7 +4981,30 @@ DD_on_dependency_gained_effect = {
 }
 #失去附属国
 DD_on_dependency_lost_effect = {
-
+	if = {
+		limit = { 
+			FROM = {
+				has_country_flag = BRB
+			}
+		}
+		DD_NED_remove_SWA_modifier_when_free = yes
+		if = {
+			limit = { 
+				FROM = {
+					government = monarchy
+					has_country_flag = DD_NED_mission3_flag
+				}
+			}
+			FROM = {
+				add_government_reform = DD_NED_kingdom_reform
+			}
+			FROM = {
+				country_event = {
+					id = DD_NED.110
+				}
+			}
+		}
+	}
 	if = {
 		limit = {
 			NOT = {
@@ -4707,6 +5258,83 @@ DD_on_concentrate_development_effect = {
 DD_on_dev_exploited_effect = {
 	if = {
 		limit = {
+			is_overseas = no
+			owner = {
+				has_government_mechanic = NYAB_NED_colony_mechanic
+			}
+		}
+		if = {
+			limit = {
+				development = 50
+			}
+			owner = {
+				add_government_power = {
+					mechanic_type = NYAB_NED_colony_mechanic
+					power_type = NYAB_NED_colony_power
+					value = 250
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				development = 40
+			}
+			owner = {
+				add_government_power = {
+					mechanic_type = NYAB_NED_colony_mechanic
+					power_type = NYAB_NED_colony_power
+					value = 200
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				development = 30
+			}
+			owner = {
+				add_government_power = {
+					mechanic_type = NYAB_NED_colony_mechanic
+					power_type = NYAB_NED_colony_power
+					value = 150
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				development = 20
+			}
+			owner = {
+				add_government_power = {
+					mechanic_type = NYAB_NED_colony_mechanic
+					power_type = NYAB_NED_colony_power
+					value = 100
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				development = 10
+			}
+			owner = {
+				add_government_power = {
+					mechanic_type = NYAB_NED_colony_mechanic
+					power_type = NYAB_NED_colony_power
+					value = 50
+				}
+			}
+		}
+		else = {
+			owner = {
+				add_government_power = {
+					mechanic_type = NYAB_NED_colony_mechanic
+					power_type = NYAB_NED_colony_power
+					value = 25
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
 			owner = {
 				has_country_modifier = NYDD_GAL_perpare_modifier
 			}
@@ -4772,9 +5400,184 @@ DD_on_mil_exploited_effect = {
 
 	}
 }
+NYAB_develop_prov_get_a_development_effect = {
+	#种地修正
+	if = {
+		limit = {
+			owner = {
+				has_global_modifier_value = {
+					which = $which$
+					value = 0.1
+				}
+			}
+		}
+		random_list = {
+			10 = {
+				add_base_$type$ = 1
+			}
+			10 = {
+				if = {
+					limit = {
+						owner = {
+							has_global_modifier_value = {
+								which = $which$
+								value = 0.2
+							}
+						}
+					}
+				}
+				add_base_$type$ = 1
+			}
+			10 = {
+				if = {
+					limit = {
+						owner = {
+							has_global_modifier_value = {
+								which = $which$
+								value = 0.3
+							}
+						}
+					}
+				}
+				add_base_$type$ = 1
+			}
+			10 = {
+				if = {
+					limit = {
+						owner = {
+							has_global_modifier_value = {
+								which = $which$
+								value = 0.4
+							}
+						}
+					}
+				}
+				add_base_$type$ = 1
+			}
+			10 = {
+				if = {
+					limit = {
+						owner = {
+							has_global_modifier_value = {
+								which = $which$
+								value = 0.5
+							}
+						}
+					}
+				}
+				add_base_$type$ = 1
+			}
+			10 = {
+				if = {
+					limit = {
+						owner = {
+							has_global_modifier_value = {
+								which = $which$
+								value = 0.6
+							}
+						}
+					}
+				}
+				add_base_$type$ = 1
+			}
+			10 = {
+				if = {
+					limit = {
+						owner = {
+							has_global_modifier_value = {
+								which = $which$
+								value = 0.7
+							}
+						}
+					}
+				}
+				add_base_$type$ = 1
+			}
+			10 = {
+				if = {
+					limit = {
+						owner = {
+							has_global_modifier_value = {
+								which = $which$
+								value = 0.8
+							}
+						}
+					}
+				}
+				add_base_$type$ = 1
+			}
+			10 = {
+				if = {
+					limit = {
+						owner = {
+							has_global_modifier_value = {
+								which = $which$
+								value = 0.9
+							}
+						}
+					}
+				}
+				add_base_$type$ = 1
+			}
+			10 = {
+				if = {
+					limit = {
+						owner = {
+							has_global_modifier_value = {
+								which = $which$
+								value = 1
+							}
+						}
+					}
+				}
+				add_base_$type$ = 1
+			}
+		}
+	}
+}
 #当发展度提升时
 #总集
 DD_on_each_development_effect = {
+	NYAB_develop_prov_get_a_development_effect = {
+		which = develop_prov_get_1_development_modifier
+	}
+    if = {
+        limit = { 
+            has_province_modifier = NYDD_NED_swamp_terrain_modifier
+            development = 10
+        }
+		if = {
+			limit = {
+				has_province_flag = NYDD_NED_swamp_terrain_flag1
+			}
+			remove_province_modifier = NYDD_NED_swamp_terrain_modifier
+		}
+		else = {
+			set_permanent_province_flag = NYDD_NED_swamp_terrain_flag1
+		}
+    }
+	if = {
+		limit = { 
+			owner = {
+				has_country_flag = NYDD_NED_great_city
+			}
+			region = low_countries_region
+			development = 30
+		}
+		add_province_modifier = {
+			name = NYDD_NED_great_city_modifier
+			duration = -1
+		}
+	}
+	if = {
+		limit = { 
+			has_province_modifier = NYDD_NED_great_city_modifier
+		}
+		random = {
+			chance = 20
+			add_base_$type$ = 1
+		}
+	}
 	if = {
 		limit = {
 			has_province_modifier = DD_NED_3a_modifier
@@ -4862,6 +5665,15 @@ DD_on_each_development_effect = {
 					lom_empire_investment = 1
 				}
 			}
+		}
+	}
+	if = {
+		limit = {
+			has_province_modifier = DD_NED_com_support_dev_button_modifier
+		}
+		random = {
+			chance = 25
+			add_base_$type$ = 1
 		}
 	}
 	if = {
@@ -5963,6 +6775,27 @@ DD_on_barrage_effect = {
 #任意建筑建造或者摧毁
 DD_on_any_built_effect = {
 	if = {
+		limit = { 
+			owner = {
+				has_country_flag = NYDD_NED_great_city
+			}
+			region = low_countries_region
+			OR = {
+				NOT = {
+					has_province_flag = NYDD_NED_great_city_prov
+				}
+				had_province_flag = {
+					flag = NYDD_NED_great_city_prov
+					days = 1825
+				}
+			}
+		}
+		add_prosperity = 20
+		add_random_development = 1
+		clr_province_flag = NYDD_NED_great_city
+		set_permanent_province_flag = NYDD_NED_great_city_prov
+	}
+	if = {
 		limit = {
 			owner = {
 				has_government_attribute = has_LOM_faction
@@ -6081,10 +6914,55 @@ DD_temple_destroyed_effect = {
 		add_nationalism = 5
 	}
 }
+#兵营 （人力）
+DD_on_barracks_built_effect = {
+	NYDD_NED_city_graud_reward = yes
+}
+DD_on_barracks_destoryed_effect = {
+	NYDD_NED_city_graud_reward = yes
+}
+#军营 （上限）
+DD_on_regimental_camp_built_effect = {
+	NYDD_NED_city_graud_reward = yes
+}
+DD_on_regimental_camp_destoryed_effect = {
+	NYDD_NED_city_graud_reward = yes
+}
 # El Dorado
 # FROM = country doing the exploring, ROOT = province discovered
 #探索海岸
 DD_on_explore_coast_effect = {
+	if = {
+		limit = { 
+			from = {
+				religion_group = christian
+				capital_scope = {
+					continent = europe
+				}
+			}
+			owner = {
+				OR = {
+					culture = DD_ELY_culture
+					culture = DD_NMC_culture
+					culture = DD_acadia_culture
+				}
+			}
+		}
+		from = {
+			
+		}
+	}
+	if = {
+		limit = { 
+			FROM = {
+				has_country_flag = DD_on_explore_coast_get_claim_flag
+			}
+		}
+		random = {
+			chance = 50
+			add_claim = FROM
+		}
+	}
 	if = {
 		limit = {
 			FROM = {
@@ -6131,6 +7009,7 @@ DD_on_new_age_effect = {
 	remove_country_modifier = ab_musketeer_ability
 	remove_country_modifier = ab_BRA_ability
 	remove_country_modifier = ab_gual_ability
+	remove_country_modifier = ab_NED_ability
 
 	#时代修正
 	remove_country_modifier = NYDD_FRA_unite_army_modifier
@@ -6169,7 +7048,37 @@ DD_on_new_age_effect = {
 		id = DD_FRA.113
 	}
 }
+#接纳思潮
 DD_on_institution_embracement_effect = {
+	if = {
+		limit = { 
+			OR = {
+				has_country_flag = HOL
+				has_country_flag = BRB
+				has_country_flag = NED
+			}
+			has_institution = printing_press
+		}
+		country_event = {
+			id = flavor_hol.7
+		}
+	}
+    if = {
+        limit = { 
+            NOT = { has_global_flag = printing_paper_prices_rise }
+        }
+        country_event = {
+            id = prices.33
+        }
+    }
+    if = {
+        limit = { 
+            NOT = { has_global_flag = hollender_beater_flag }
+        }
+        country_event = {
+            id = prices.34
+        }
+    }
 	if = {
 		limit = {
 			has_country_flag = DD_colony_1a
@@ -6204,6 +7113,26 @@ DD_on_capital_moved_effect = {
 }
 #建造工厂，工场
 DD_on_manufactory_built_effect = {
+    if = {
+        limit = { 
+            NOT = { has_global_flag = hollender_beater_flag }
+        }
+        owner = {
+            country_event = {
+                id = prices.34
+            }
+        }
+    }
+    if = {
+        limit = { 
+            NOT = { has_global_flag = mocha_killed }
+        }
+        owner = {
+            country_event = {
+                id = prices.31
+            }
+        }
+    }
 	if = {
 		limit = {
 			owner = {
@@ -6298,28 +7227,51 @@ DD_on_hre_dismantled_effect = {
 
 #贸易中心升级时
 DD_on_center_of_trade_upgrade_effect = {
+    if = {
+        limit = { 
+            owner = {
+                has_country_modifier = NYDD_NED_king_of_channel_modifier
+            }
+        }
+        add_base_production = 1
+    }
 	if = {
 		limit = { owner = { has_country_modifier = NYDD_FRA_blue_sea_modiifer } }
 		add_base_production = 1
 	}
 }
 DD_on_center_of_trade_downgrade_effect = {
+    if = {
+        limit = { 
+            owner = {
+                has_country_modifier = NYDD_NED_king_of_channel_modifier
+            }
+        }
+        add_base_production = -1
+    }
 	if = {
 		limit = { owner = { has_country_modifier = NYDD_FRA_blue_sea_modiifer } }
 		add_base_production = -1
 	}
 }
-DD_on_reduce_war_exhaustion_effect = {
-	if = {
-		limit = {
-			has_country_modifier = DD_FRA_37b_modifier1
-		}
-		add_war_exhaustion = -0.5
-	}
-	add_war_exhaustion = -0.5
-}
 #加入贸易公司
 DD_on_added_to_trade_company_effect = {
+	if = {
+		limit = { 
+			owner = {
+				has_country_flag = DD_NED_57a
+			}
+			NOT = {
+				region = low_countries_region
+			}
+			province_has_center_of_trade_of_level = 1
+		}
+		remove_province_modifier = DD_NED_57a_modifier
+		add_province_modifier = {
+			name = DD_NED_57a_modifier2
+			duration = -1
+		}
+	}
 	if = {
 		limit = {
 			owner = {
@@ -6351,6 +7303,7 @@ DD_on_added_to_trade_company_effect = {
 }
 #移除贸易公司
 DD_on_removed_from_company_effect = {
+	remove_province_modifier = DD_NED_57a_modifier2
 	remove_province_modifier = DD_FRA_49a_modifier
 	remove_province_modifier = DD_FRA_49b_modifier
 }
@@ -6818,6 +7771,18 @@ DD_on_raze_effect = {
 		change_religion = owner
 	}
 }
+#成为皇帝
+DD_on_emperor_elected_effect = {
+	if = {
+		limit = { 
+			has_country_flag = BRB
+		}
+		country_event = {
+			id = DD_NED.111
+			days = 1
+		}
+	}
+}
 #连任皇帝
 DD_on_successive_emperor_effect = {
 	add_government_power = {
@@ -6950,4 +7915,24 @@ DD_on_parliament_seat_given_effect = {
 #议会议席失去，
 DD_on_parliament_seat_lost_effect = {
 
+}
+#出售头衔时
+DD_on_sale_of_titles_effect = {
+
+}
+#召开议事会
+DD_on_summon_the_diet_effect = {
+	
+}
+#没收阶层领地时
+DD_on_seize_land_effect = {
+	if = {
+		limit = { 
+			has_country_modifier = NYDD_NED_pubulic_land_modifier
+		}
+		change_estate_land_share = {
+			estate = all
+			share = -1
+		}
+	}
 }

@@ -147,7 +147,9 @@ NYDD_BOH_bishopric_reform = {
 		monthly_fervor_increase = 0.25
 		church_loyalty_modifier = 0.1
 		manpower_in_true_faith_provinces = 0.1
+        num_accepted_cultures = -100
 	}
+    has_cultural_union = no
 	rulers_can_be_generals = yes
 	heirs_can_be_generals = yes
 	# conditional = {
@@ -192,7 +194,9 @@ NYDD_BOH_bishopric_reform_mil = {
 		manpower_in_true_faith_provinces = 0.1
 		manpower_recovery_speed = 0.2
 		army_tradition_from_battle = 1
+        num_accepted_cultures = -100
 	}
+    has_cultural_union = no
 	monastic = yes
 	custom_attributes = {
 		monastic_order = yes
@@ -219,7 +223,9 @@ NYDD_BOH_bishopric_reform_theo = {
 		tolerance_own = 2
 		global_missionary_strength = 0.02
 		devotion = 0.5
+        num_accepted_cultures = -100
 	}
+    has_cultural_union = no
 	rulers_can_be_generals = yes
 	heirs_can_be_generals = yes
 
@@ -287,6 +293,108 @@ NYDD_BOH_elective_reform_decen = {
 		DD_BOH_nationalism_mechanic_decen
 	}
 }
+#尼德兰联省
+DD_NED_united_province_reform = {
+	icon = "dutch_republic"
+	allow_normal_conversion = yes
+	potential = {
+		has_reform = DD_NED_united_province_reform
+	}
+	trigger = {
+		is_lesser_in_union = no
+	}
+	modifiers = {
+		heavy_ship_power = 0.1
+		trade_efficiency = 0.1
+		# has_voc_indiamen = yes
+		# allowed_voc_indiamen_fraction = 0.2
+		no_stability_loss_on_monarch_death = yes
+	}
+	custom_attributes = {
+		enables_plutocratic_idea_group = yes
+		enables_aristocratic_idea_group = yes
+		has_unique_election = yes
+		#has_dutch_election = yes
+	}
+	conditional = {
+		allow = {
+		}
+		queen = no
+		heir = no
+		duration = 4
+		has_term_election = yes
+		is_eligible_for_hre_emperor = no
+		has_parliament = yes
+	}
+	government_abilities = {
+		DD_NED_election_mechanic
+	}
+	ai = {
+		factor = 1
+	}
+}
+#尼德兰帝国总督辖区
+DD_NED_empire_subject_reform = {
+	icon = "holy_roman_emperor"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = DD_NED_empire_subject_reform
+	}
+	trigger = {
+		is_subject = yes
+	}
+	maintain_dynasty = yes
+	modifiers = {
+		heavy_ship_power = 0.1
+		trade_efficiency = 0.1
+		reduced_liberty_desire_on_other_continent = 10
+		liberty_desire = -50
+		# has_voc_indiamen = yes
+		# allowed_voc_indiamen_fraction = 0.2
+		no_stability_loss_on_monarch_death = yes
+	}
+	custom_attributes = {
+		has_special_tax_for_overlord = yes
+		#has_dutch_election = yes
+	}
+	ai = {
+		factor = 1
+	}
+}
+#尼德兰王国
+DD_NED_kingdom_reform = {
+	icon = "holy_roman_emperor"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_country_flag = BRB
+	}
+	trigger = {
+		OR = {
+			has_reform = DD_NED_kingdom_reform
+			is_subject = no
+		}
+	}
+	maintain_dynasty = yes
+	modifiers = {
+		heavy_ship_power = 0.1
+		trade_efficiency = 0.1
+		reduced_liberty_desire_on_other_continent = 10
+		global_tax_modifier = 0.1
+		global_autonomy = -0.1
+		# has_voc_indiamen = yes
+		# allowed_voc_indiamen_fraction = 0.2
+		#no_stability_loss_on_monarch_death = yes
+	}
+	custom_attributes = {
+		#has_special_tax_for_overlord = yes
+		#has_dutch_election = yes
+	}
+	ai = {
+		factor = 1
+	}
+}
 #2
 #推行德意志贵族法
 NYDD_BOH_form_german_noble_reform = {
@@ -335,6 +443,51 @@ NYDD_BOH_mantain_tradition_reform = {
 		factor = 1
 	}
 }
+#德意志武勋
+NYDD_NED_german_noble_reform = {
+	icon = "generic_people"
+	allow_normal_conversion = yes
+	potential = {
+		has_country_flag = BRB
+	}
+	trigger = {
+		mission_completed = NYDD_NED_deal_with_stanholder
+	}
+	modifiers = {
+		nobles_influence_modifier = 0.05
+		army_tradition = 1
+		manpower_recovery_speed = 0.15
+	}
+	custom_attributes = {
+		no_crownland_money_loss_to_age = yes
+	}
+	ai = {
+		factor = 1
+	}
+}
+#大同盟遗产
+NYDD_NED_republic_legacy_reform = {
+	icon = "elective_monarchy"
+	allow_normal_conversion = yes
+	potential = {
+		has_country_flag = HOL
+	}
+	trigger = {
+		mission_completed = NYDD_NED_deal_with_stanholder
+	}
+	modifiers = {
+		nobles_influence_modifier = 0.05
+		min_autonomy = -5
+		parliament_backing_chance = 0.25
+		estate_interaction_cooldown_modifier = -0.25
+	}
+	custom_attributes = {
+		no_crownland_money_loss_to_age = yes
+	}
+	ai = {
+		factor = 1
+	}
+}
 #3
 #皇家财政委员会 Radu komory královské
 NYDD_BOH_royal_ecomic_reform = {
@@ -354,6 +507,60 @@ NYDD_BOH_royal_ecomic_reform = {
 	}
 	custom_attributes = {
 
+	}
+	ai = {
+		factor = 1
+	}
+}
+#尼德兰殖民公司
+NYDD_NED_colonial_reform = {
+	icon = "paper_money_map"
+	allow_normal_conversion = yes
+	potential = {
+		is_NED_tag = yes
+	}
+	modifiers = {
+		colonist_placement_chance = 0.1
+		colonial_subject_type_upgrade_cost_modifier = -0.25
+		
+		reduced_liberty_desire_on_other_continent = 10
+	}
+	custom_attributes = {
+		min_autonomy_10_in_new_world = yes
+	}
+	government_abilities = {
+		NYAB_NED_colony_mechanic
+	}
+	effect = {
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					OR = {
+						continent = new_world
+						continent = north_america
+						continent = south_america
+					}
+				}
+				add_province_modifier = {
+					name = NYDD_NED_colonial_reform_modifier
+					duration = -1
+				}
+			}
+		}
+	}
+	removed_effect = {
+		hidden_effect = {
+			every_owned_province = {
+				remove_province_modifier = NYDD_NED_colonial_reform_modifier
+			}
+		}
+	}
+	post_removed_effect = {
+		hidden_effect = {
+			every_owned_province = {
+				remove_province_modifier = NYDD_NED_colonial_reform_modifier
+			}
+		}
 	}
 	ai = {
 		factor = 1
@@ -379,6 +586,32 @@ NYDD_BOH_sub_utraque_specie_reform = {
 		factor = 1
 	}
 }
+#人文主义
+NYAB_NED_humanist_reform = {
+	allow_normal_conversion = yes
+	icon = "clergyman"
+	potential = {
+		OR = {
+			culture = dutch
+			culture = frisian
+			culture = flemish
+			culture = netherland_germanic
+		}
+	}
+	modifiers = {
+		tolerance_of_heathens_capacity = 1
+		tolerance_of_heretics_capacity = 1
+		tolerance_heathen = 1
+		tolerance_heretic = 2
+	}
+	custom_attributes = {
+		may_not_reduce_tax_on_foreign_exploitation = yes
+		may_not_reduce_tax_on_own_exploitation = yes
+	}
+	ai = {
+		factor = 10000
+	}
+}
 #5
 #胡斯骑士团
 NYDD_BOH_hussite_order_reform = {
@@ -395,6 +628,32 @@ NYDD_BOH_hussite_order_reform = {
 		can_recruit_hussars = yes
 		amount_of_hussars = 10
 		cav_to_inf_ratio = 0.25
+		fire_damage = 0.1
+	}
+	ai = {
+		factor = 1
+	}
+}
+#帝国骑士团
+NYDD_BRB_empire_knight_reform = {
+	icon = "soldiers_6"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		OR = {
+			has_country_flag = BRB
+		}
+		#has_dlc = "Lions of the North"
+	}
+	trigger = {
+		mission_completed = NYDD_BRB_order
+	}
+	modifiers = {
+		cav_to_inf_ratio = 0.25
+		cavalry_power = 0.25
+	}
+	custom_attributes = {
+		enables_estate_knights = yes
 	}
 	ai = {
 		factor = 1
@@ -429,6 +688,85 @@ NYDD_BOH_general_snemu_reform = {
 		factor = 1
 	}
 }
+#尼德兰三级议会
+NYAB_NED_staten = {
+	lock_level_when_selected = yes
+	allow_normal_conversion = yes
+	icon = "generic_people"
+	potential = {
+		OR = {
+			culture = dutch
+			culture = frisian
+			culture = flemish
+			culture = netherland_germanic
+		}
+		NOT = {
+			OR = {
+				has_reform = NYAB_NED_staten2
+				have_had_reform = NYAB_NED_staten2
+			}
+		}
+	}
+	conditional = {
+		allow = { }
+		has_parliament = yes
+	}
+	custom_attributes = {
+		parliament_seat_bonus = yes
+	}
+	modifiers = {
+		production_efficiency = 0.1
+		parliament_chance_of_decision = 0.25
+		max_possible_parliament_seats = 17
+	}
+	effect = {
+		hidden_effect = {
+			country_event = {
+				id = DD_NED.100
+				days = 3650
+			}
+		}
+	}
+	ai = {
+		factor = 10000
+	}
+}
+#尼德兰国务院
+NYAB_NED_staten2 = {
+	lock_level_when_selected = yes
+	allow_normal_conversion = yes
+	icon = "government_for_people_reform"
+	potential = {
+		OR = {
+			has_reform = NYAB_NED_staten2
+			have_had_reform = NYAB_NED_staten2
+		}
+	}
+	trigger = {
+		OR = {
+			has_reform = NYAB_NED_staten2
+			have_had_reform = NYAB_NED_staten2
+		}
+	}
+	conditional = {
+		allow = { }
+		has_parliament = yes
+	}
+	custom_attributes = {
+		parliament_seat_bonus = yes
+	}
+	modifiers = {
+		production_efficiency = 0.1
+		reform_progress_growth_building = 0.2
+		max_possible_parliament_seats = 17
+		can_revoke_parliament_seats = yes
+		max_absolutism = 10
+	}
+	ai = {
+		factor = 10000
+	}
+}
+
 #7
 #捷克皇家办公室 Czech Royal Office
 NYDD_BOH_royal_office_reform = {
@@ -446,6 +784,30 @@ NYDD_BOH_royal_office_reform = {
 		possible_mil_policy = 1
 		governing_capacity_modifier = 0.1
 		centralize_state_cost = -0.25
+	}
+	ai = {
+		factor = 1
+	}
+}
+#国务秘书
+NYDD_NED_office_reform = {
+	icon = "judge"
+	allow_normal_conversion = yes
+	potential = {
+		OR = {
+			culture = dutch
+			culture = frisian
+			culture = flemish
+			culture = netherland_germanic
+		}
+	}
+	modifiers = {
+		state_maintenance_modifier = -0.5
+		max_absolutism = 15
+		administrative_efficiency = 0.05
+	}
+	custom_attributes = {
+		unlock_special_state_edicts = yes
 	}
 	ai = {
 		factor = 1
@@ -471,6 +833,28 @@ NYDD_BOH_invite_german_reform = {
 	}
 	ai = {
 		factor = 1
+	}
+}
+#水利局
+NYAB_NED_state_govern = {
+	lock_level_when_selected = yes
+	allow_normal_conversion = yes
+	icon = "dutch_flag"
+	potential = {
+		OR = {
+			culture = dutch
+			culture = frisian
+			culture = flemish
+			culture = netherland_germanic
+		}
+	}
+	modifiers = {
+		develop_prov_get_1_development_modifier = 0.2
+		state_maintenance_modifier = -0.25
+		development_cost = -0.1
+	}
+	ai = {
+		factor = 10000
 	}
 }
 # #改革采矿法

@@ -11,7 +11,7 @@ DD_estate_knight_empower_knight_modifier = {
 }
 DD_estate_knight_training_knight_modifier = {
 	discipline = 0.05
-	land_maintenance_modifier = 0.5
+	land_maintenance_modifier = 0.25
 	is_hussars_modifier = yes
 }
 DD_estate_knight_more_knight_modifier = {
@@ -20,7 +20,7 @@ DD_estate_knight_more_knight_modifier = {
 }
 DD_estate_knight_new_gun_knight_modifier = {
 	cavalry_fire = 0.5
-	land_maintenance_modifier = 0.5
+	land_maintenance_modifier = 0.25
 	is_hussars_modifier = yes
 }
 DD_estate_knight_give_a_castle_modifier_prov = {
@@ -32,10 +32,20 @@ DD_estate_knight_give_a_castle_modifier_prov = {
 DD_estate_muslim_work_together_modifier_prov = {
 	local_religious_unity_contribution = -1
 	local_missionary_strength = -1
+	local_tolerance_of_heathens = 2
 }
-
 DD_estate_muslim_higher_tax_modifier = {
 	religion = yes
-	local_tax_modifier = 0.25
-	local_tolerance_of_heathens = -2
+	local_tax_modifier = 0.33
+	local_tolerance_of_heathens = -1
+}
+DD_estate_muslim_higher_manpower_modifier = {
+	religion = yes
+	local_tolerance_of_heathens = -1
+	local_manpower_modifier = 0.33
+}
+DD_estate_muslim_mission_modifier = {
+	religion = yes
+	local_tolerance_of_heathens = -1
+	local_missionary_strength = 0.05
 }

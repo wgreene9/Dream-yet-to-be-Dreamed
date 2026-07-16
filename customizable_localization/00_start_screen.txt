@@ -538,6 +538,26 @@ defined_text = {
 	}
 	#Country Specific:
 	text = {
+        localisation_key = string_start_DD_heishui
+        trigger = {
+			OR = {
+				capital_scope = {
+					region = manchuria_region
+				}
+			}
+        }
+    }
+	text = {
+        localisation_key = string_start_DD_nantian
+        trigger = {
+			OR = {
+				capital_scope = {
+					superregion = east_indies_superregion
+				}
+			}
+        }
+    }
+	text = {
         localisation_key = string_start_DD_japan
         trigger = {
 			OR = {
@@ -698,6 +718,10 @@ defined_text = {
 			OR = {
 				tag = FRA
 				tag = BRI
+				tag = PIC
+				capital_scope = {
+					region = france_region
+				}
 			}
         }
     }

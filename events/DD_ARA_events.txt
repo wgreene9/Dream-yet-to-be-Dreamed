@@ -2436,7 +2436,7 @@ country_event = { #臣服或倒下
     option = {
         name = DD_ARA.65.a
 
-		SP7 = {
+		FROM = {
 			set_country_flag = DD_ARA.65.a.flag
 		}
 		custom_tooltip = DD_ARA.65.a.t
@@ -2445,7 +2445,8 @@ country_event = { #臣服或倒下
 				limit = {
 					is_subject_of_type = appanage
 				}
-				SP7 = {
+				grant_independence = yes
+				FROM = {
 					create_subject = {
 						subject_type = appanage
 						subject = PREV
@@ -2460,7 +2461,7 @@ country_event = { #臣服或倒下
 	option = {
         name = DD_ARA.65.b
 		declare_war_with_cb = {
-			who = SP7
+			who = FROM
 			casus_belli = cb_untie_france_DD
 		}
 		ai_chance = {

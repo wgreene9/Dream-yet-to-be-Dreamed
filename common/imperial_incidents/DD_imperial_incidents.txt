@@ -33,6 +33,7 @@ incident_pope_ask_for_elector = {
 			factor = 4
 			alliance_with = PAP
 		}
+
 	}
 
 	1 = {
@@ -44,6 +45,7 @@ incident_pope_ask_for_elector = {
 				is_elector = yes
 			}
 		}
+
 	}
 
 }
@@ -88,7 +90,6 @@ incident_religious_edict = {
 			factor = 100
 			tag = PAP
 		}
-
 	}
 
 }
@@ -119,4 +120,100 @@ incident_religious_edict_modify = {
 		}
 	}
 
+}
+#低地大饥荒
+incident_netherlands_famine = {
+    event = DD_HRE.13
+	default_option = 1
+
+	can_stop = {
+		always = no
+	}
+
+	0 = {
+		factor = 1
+		modifier = {
+			factor = 0
+			NOT = {
+				low_countries_region = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+			}
+			NOT = {
+				any_ally = {
+					capital_scope = {
+						region = low_countries_region
+					}
+				}
+			}
+		}
+		modifier = {
+			factor = 2
+			any_ally = {
+				capital_scope = {
+					region = low_countries_region
+				}
+			}
+		}
+	}
+
+
+	1 = {
+		factor = 1
+		modifier = {
+			factor = 1
+		}
+	}
+
+}
+#尼德兰离开了帝国
+incident_netherlands_left = {
+    event = DD_HRE.15
+	default_option = 1
+
+	can_stop = {
+		always = no
+	}
+
+	0 = {
+		factor = 1
+		modifier = {
+			factor = 0
+			capital_scope = {
+				region = low_countries_region
+			}
+		}
+	}
+
+
+	1 = {
+		factor = 1
+		modifier = {
+			factor = 1
+		}
+		modifier = {
+			factor = 0
+			capital_scope = {
+				region = low_countries_region
+			}
+		}
+	}
+	2 = {
+		factor = 1
+		modifier = {
+			factor = 10
+			capital_scope = {
+				region = low_countries_region
+			}
+		}
+	}
+	3 = {
+		factor = 1
+		modifier = {
+			factor = 0
+			capital_scope = {
+				region = low_countries_region
+			}
+		}
+	}
 }

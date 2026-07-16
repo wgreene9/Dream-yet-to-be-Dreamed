@@ -1,0 +1,417 @@
+country_decisions = {
+	DD_NED_form_WIC = {
+		potential = {
+			mission_completed = ned_tame_western_seas
+			NOT = {
+				has_country_flag = DD_NED_form_WIC
+			}
+		}
+
+		allow = {
+			mission_completed = ned_tame_western_seas
+			has_institution = new_world_i
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+				region = carribeans_region
+				is_city = yes
+			}
+			NOT = {
+				exists = VO4
+			}
+		}
+		provinces_to_highlight = {
+			region = carribeans_region
+			OR = {
+				is_city = no
+				NOT = {
+					country_or_subject_holds = ROOT
+				}
+			}
+		}
+
+		effect = {
+			set_country_flag = DD_NED_form_WIC
+			hidden_effect = {
+				carribeans_region = {
+					limit = {
+						country_or_subject_holds = ROOT
+					}
+					add_core = VO4
+					remove_core = ROOT
+				}
+			}
+			if = {
+				limit = { 
+					any_subject_country = {
+						capital_scope = {
+							region = carribeans_region
+						}
+					}
+				}
+				random_subject_country = {
+					limit = {
+						capital_scope = {
+							region = carribeans_region
+						}
+					}
+					change_tag = VO4
+					hidden_effect = {
+						swap_free_idea_group = yes
+						swap_non_generic_missions = yes
+						carribeans_region = {
+							limit = {
+								country_or_subject_holds = ROOT
+								NOT = {
+									owned_by = VO4
+								}
+							}
+							cede_province = VO4
+						}
+					}
+				}
+			}
+			else = {
+				release = VO4
+				VO4 = {
+					NYDD_country_start_effect = yes
+					change_religion = ROOT
+					change_primary_culture = ROOT
+				}
+			}
+			create_subject = {
+				subject_type = commercial_enterprise
+				subject = VO4
+			}
+			hidden_effect = {
+				VO4 = {
+					change_government = republic
+					add_government_reform = trade_company_government
+					kill_ruler = yes
+					add_republican_tradition = 100
+				}
+			}
+			if = {
+                limit = { 
+                    NOT = {
+                        has_country_flag = DD_NED_unlock_WIC_company_flag
+                    }
+                }
+			    custom_tooltip = " "
+                country_event = {
+                    id = DD_NED.70
+                }
+                DD_event_preview = yes
+                tooltip = {
+                    custom_tooltip = DD_NED_70a_tt
+                    add_mercantilism_or_monarch_power = {
+                        amount = 1
+                    }
+                }
+            }
+		}
+	}
+	DD_NED_form_new_ams = {
+		potential = {
+			mission_completed = ned_new_amsterdam
+			NOT = {
+				has_country_flag = DD_NED_form_new_ams
+			}
+		}
+
+		allow = {
+			mission_completed = ned_new_amsterdam
+			has_institution = new_world_i
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+				region = northeast_america_region
+				is_city = yes
+			}
+			NOT = {
+				exists = VO2
+			}
+		}
+		provinces_to_highlight = {
+			region = northeast_america_region
+			OR = {
+				is_city = no
+				NOT = {
+					country_or_subject_holds = ROOT
+				}
+			}
+		}
+
+		effect = {
+			set_country_flag = DD_NED_form_new_ams
+			hidden_effect = {
+				northeast_america_region = {
+					limit = {
+						country_or_subject_holds = ROOT
+					}
+					add_core = VO2
+					remove_core = ROOT
+				}
+			}
+			if = {
+				limit = { 
+					any_subject_country = {
+						capital_scope = {
+							region = northeast_america_region
+						}
+					}
+				}
+				random_subject_country = {
+					limit = {
+						capital_scope = {
+							region = northeast_america_region
+						}
+					}
+					change_tag = VO2
+					hidden_effect = {
+						swap_free_idea_group = yes
+						swap_non_generic_missions = yes
+						northeast_america_region = {
+							limit = {
+								country_or_subject_holds = ROOT
+								NOT = {
+									owned_by = VO2
+								}
+							}
+							cede_province = VO2
+						}
+					}
+				}
+			}
+			else = {
+				release = VO2
+				VO2 = {
+					NYDD_country_start_effect = yes
+					change_religion = ROOT
+					change_primary_culture = ROOT
+				}
+			}
+			create_subject = {
+				subject_type = crown_colony
+				subject = VO2
+			}
+			hidden_effect = {
+				VO2 = {
+					change_government = republic
+					add_government_reform = crown_colony_government
+				}
+			}
+			custom_tooltip = " "
+			VO2 = {
+				add_country_modifier = {
+					name = DD_NED_form_new_ams_modifier
+					duration = -1
+				}
+			}
+		}
+	}
+	DD_NED_form_afrika = {
+		potential = {
+			mission_completed = ned_beyond_cape
+			NOT = {
+				has_country_flag = DD_NED_form_afrika
+			}
+		}
+
+		allow = {
+			mission_completed = ned_beyond_cape
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+				region = east_africa_region
+				is_city = yes
+			}
+			NOT = {
+				exists = VO1	
+			}
+		}
+		provinces_to_highlight = {
+			region = east_africa_region
+			OR = {
+				is_city = no
+				NOT = {
+					country_or_subject_holds = ROOT
+				}
+			}
+		}
+
+		effect = {
+			set_country_flag = DD_NED_form_afrika
+			hidden_effect = {
+				east_africa_region = {
+					limit = {
+						country_or_subject_holds = ROOT
+					}
+					add_core = VO1
+					remove_core = ROOT
+				}
+			}
+			if = {
+				limit = { 
+					any_subject_country = {
+						capital_scope = {
+							region = east_africa_region
+						}
+					}
+				}
+				random_subject_country = {
+					limit = {
+						capital_scope = {
+							region = east_africa_region
+						}
+					}
+					change_tag = VO1
+					hidden_effect = {
+						swap_non_generic_missions = yes
+						east_africa_region = {
+							limit = {
+								country_or_subject_holds = ROOT
+								NOT = {
+									owned_by = VO1
+								}
+							}
+							cede_province = VO1
+						}
+					}
+				}
+			}
+			else = {
+				release = VO1
+				VO1 = {
+					NYDD_country_start_effect = yes
+					change_religion = ROOT
+					change_primary_culture = afrika_germanic
+				}
+			}
+			hidden_effect = {
+				every_province = {
+					limit = {
+						country_or_subject_holds = ROOT
+						OR = {
+							area = butua_area
+							area = zimbabwe_area
+							area = quelimane_area
+						}
+					}
+					add_core = VO1
+					cede_province = VO1
+				}
+			}
+			DD_NED_release_subject = {
+				tag = VO1
+			}
+		}
+	}
+	DD_NED_form_north_com = {
+		potential = {
+			mission_completed = ned_unite_americas
+			NOT = {
+				has_country_flag = DD_NED_form_north_com
+			}
+		}
+		allow = {
+			mission_completed = ned_unite_americas
+			has_institution = new_world_i
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 10
+				region = canada_region
+				is_city = yes
+			}
+			NOT = {
+				exists = VO3
+			}
+		}
+		provinces_to_highlight = {
+			region = canada_region
+			OR = {
+				is_city = no
+				NOT = {
+					country_or_subject_holds = ROOT
+				}
+			}
+		}
+
+		effect = {
+			set_country_flag = DD_NED_form_north_com
+			hidden_effect = {
+				canada_region = {
+					limit = {
+						country_or_subject_holds = ROOT
+					}
+					add_core = VO3
+					remove_core = ROOT
+				}
+			}
+			if = {
+				limit = { 
+					any_subject_country = {
+						capital_scope = {
+							region = canada_region
+						}
+					}
+				}
+				random_subject_country = {
+					limit = {
+						capital_scope = {
+							region = canada_region
+						}
+					}
+					change_tag = VO3
+					hidden_effect = {
+						swap_free_idea_group = yes
+						swap_non_generic_missions = yes
+						canada_region = {
+							limit = {
+								country_or_subject_holds = ROOT
+								NOT = {
+									owned_by = VO3
+								}
+							}
+							cede_province = VO3
+						}
+					}
+				}
+			}
+			else = {
+				release = VO3
+				VO3 = {
+					NYDD_country_start_effect = yes
+					change_religion = ROOT
+					change_primary_culture = ROOT
+				}
+			}
+			create_subject = {
+				subject_type = commercial_enterprise
+				subject = VO3
+			}
+			hidden_effect = {
+				VO3 = {
+					change_government = republic
+					add_government_reform = trade_company_government
+					kill_ruler = yes
+					add_republican_tradition = 100
+				}
+			}
+			if = {
+                limit = { 
+                    NOT = {
+                        has_country_flag = DD_NED_unlock_north_company_flag
+                    }
+                }
+			    custom_tooltip = " "
+                country_event = {
+                    id = DD_NED.71
+                }
+                DD_event_preview = yes
+                tooltip = {
+                    custom_tooltip = DD_NED_71a_tt
+                    add_mercantilism_or_monarch_power = {
+                        amount = 1
+                    }
+                }
+            }
+		}
+	}
+}

@@ -209,7 +209,6 @@ country_event = {
 		country_event = {
 			id = DD_KOJ.11
 			days = 100
-			random = 30
 		}
 	}
 
@@ -587,17 +586,21 @@ country_event = {
 
 #11 女王的婚事
 country_event = {
-	id = DD_KOJ.10
-	title = DD_KOJ_10_t
-	desc = DD_KOJ_10_d
+	id = DD_KOJ.11
+	title = DD_KOJ_11_t
+	desc = DD_KOJ_11_d
 	picture = GOOD_WITH_MONARCH_eventPicture
 
 	is_triggered_only = yes
 	trigger = {
 		exists = SIC
+		exists = KOJ
+		is_subject = no
 	}
+	major = yes
 	option = {
-		name = DD_KOJ_10a
+		name = DD_KOJ_11a
+		custom_tooltip = DD_KOJ_11a_tt
 		if = {
 			limit = {
 				SIC = {
@@ -606,7 +609,7 @@ country_event = {
 			}
 			SWA = {
 				country_event = {
-					id = DD_KOJ.11
+					id = DD_KOJ.12
 					days = 1
 				}
 			}
@@ -614,24 +617,20 @@ country_event = {
 		else = {
 			SIC = {
 				country_event = {
-					id = DD_KOJ.11
+					id = DD_KOJ.12
 					days = 1
 				}
 			}
 		}
 	}
 	option = {
-		name = DD_KOJ_10b
+		name = DD_KOJ_11b
+		custom_tooltip = DD_KOJ_11b_tt
 		set_country_flag = DD_KOJ_choose_knight_flag
-		define_consort = {
-			age = 40
-			adm = 3
-			dip = 2
-			mil = 6
-		}
+		DD_KOJ_11b = yes
 	}
 }
-#12
+#12 [From.GetName]的联姻请求
 country_event = {
 	id = DD_KOJ.12
 	title = DD_KOJ_12_t
@@ -648,12 +647,40 @@ country_event = {
 	}
 	option = {
 		name = DD_KOJ_12a
+		set_country_flag = DD_KOJ_choose_SWA_flag
+		if = {
+			limit = { 
+				tag = SIC
+			}
+			from = {
+				set_country_flag = DD_KOJ_choose_SWA_flag
+				country_event = {
+					id = DD_KOJ.13
+					days = 1
+				}
+			}
+		}
+		else = {
+			from = {
+				set_country_flag = DD_KOJ_choose_SWA_flag
+				country_event = {
+					id = DD_KOJ.14
+					days = 1
+				}
+			}
+		}
 	}
 	option = {
 		name = DD_KOJ_12b
+		from = {
+			country_event = {
+				id = DD_KOJ.15
+				days = 1
+			}
+		}
 	}
 }
-#13
+#13 伟大同盟
 country_event = {
 	id = DD_KOJ.13
 	title = DD_KOJ_13_t
@@ -661,16 +688,44 @@ country_event = {
 	picture = GOOD_WITH_MONARCH_eventPicture
 
 	is_triggered_only = yes
+	major = yes
 
 	option = {
 		name = DD_KOJ_13a
+		if = {
+			limit = { 
+				ai = no
+			}
+			create_subject = {
+				subject_type = personal_union
+				subject = SIC
+			}
+			DD_KOJ_13a1 = yes
+			hidden_effect = {
+                add_queen_personality = careful_personality
+            }
+		}
+		else = {
+			SIC = {
+				create_subject = {
+					subject_type = personal_union
+					subject = ROOT
+				}
+				DD_KOJ_13a2 = yes
+                hidden_effect = {
+                    add_queen_personality = zealot_personality
+                }
+			}
+		}
+		SIC = {
+			add_historical_friend = ROOT
+		}
+		add_historical_friend = SIC
 	}
-	option = {
-		name = DD_KOJ_13b
-	}
+	
 }
 
-#14
+#14 霍亨斯陶芬的接受
 country_event = {
 	id = DD_KOJ.14
 	title = DD_KOJ_14_t
@@ -681,13 +736,14 @@ country_event = {
 
 	option = {
 		name = DD_KOJ_14a
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
 	}
-	option = {
-		name = DD_KOJ_14b
-	}
+	
 }
 
-#15
+#15 霍亨斯陶芬的回绝
 country_event = {
 	id = DD_KOJ.15
 	title = DD_KOJ_15_t
@@ -698,9 +754,8 @@ country_event = {
 
 	option = {
 		name = DD_KOJ_15a
-	}
-	option = {
-		name = DD_KOJ_15b
+		DD_KOJ_11b = yes
+		set_country_flag = DD_KOJ_choose_knight_flag
 	}
 }
 

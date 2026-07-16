@@ -15,17 +15,54 @@ country_event = {
 	}
 
 }
-#2
+#2 检测到非推荐国
 country_event = {
 	id = DD_common.2
 	title = DD_common_2_t
 	desc = DD_common_2_d
-	picture = SIEGE_PRAGUE_CASTLE_eventPicture
+	picture = BAD_WITH_MONARCH_eventPicture
 
 	is_triggered_only = yes
+	trigger = {
+		NOT = {
+			OR = {
+				#其实威尼斯有任务
+				tag = VEN
+				#1.0
+				tag = ASU
+				tag = AFR
+				tag = ARA
+				tag = FEZ
+				tag = ALG
+				tag = BDH
+				tag = SEW
+				tag = GRA
+				tag = VAL
+				tag = MJO
+				tag = ML1
+				tag = ML2
+				#1.1
+				tag = FRA
+				tag = BRA
+				tag = LOM
+				tag = BOH
+				tag = BRI
+				tag = SSL
+				tag = ML2
+				tag = SAN
+				tag = BRB
+				tag = HOL
+				#mini update
+				tag = CN4
+				tag = PIC
+				tag = ALG
+			}
+		}
+	}
 
 	option = {
 		name = DD_common_2a
+		add_prestige = 1
 	}
 }
 #3

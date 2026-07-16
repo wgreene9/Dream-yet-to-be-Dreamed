@@ -2002,7 +2002,7 @@ FR2_BRI_ideas = {
 		naval_forcelimit_modifier = 0.25
 	}
 	trigger = {
-		tag = FR2
+		tag = BR1
 		was_tag = BRI
 	}
 	free = yes
@@ -2042,9 +2042,6 @@ FR2_ideas = {
 	}
 	trigger = {
 		tag = FR2
-		NOT = {
-			was_tag = BRI
-		}
 	}
 	free = yes
 	EDG_FR2_1_2 = {
@@ -3527,17 +3524,150 @@ DD_AAA_ideas = {
 	}
 }
 
-DD_BG_ideas = {
+DD_NED_ideas = {
 	start = {
-
+		global_sailors_modifier = 0.33
+		naval_forcelimit_modifier = 0.33
 	}
 	bonus = {
-
+		trade_efficiency = 0.2
 	}
 	trigger = {
-		always = no
+		OR = {
+			tag = NED
+			tag = NE8
+		}
 	}
 	free = yes		#will be added at load.
+
+	DD_NED_ideas_1 = {
+		trade_steering = 0.2
+		inflation_reduction = 0.1
+	}
+	DD_NED_ideas_2 = {
+		merchants = 1
+		placed_merchant_power_modifier = 0.2
+	}
+	DD_NED_ideas_3 = {
+		development_cost = -0.1
+		production_efficiency = 0.1
+	}
+	DD_NED_ideas_4 = {
+		tolerance_heretic = 3
+		monthly_fervor_increase = 0.25
+		church_power_modifier = 0.2
+		papal_influence = 0.5
+	}
+	#尼德兰海军部
+	DD_NED_ideas_5 = {
+		leader_naval_fire = 2
+		allowed_marine_fraction = 0.25
+	}
+	#尼德兰工程学
+	DD_NED_ideas_6 = {
+		siege_ability = 0.10
+		build_time = -0.1
+	}
+	#排枪
+	DD_NED_ideas_7 = {
+		fire_damage = 0.1
+		infantry_fire = 0.25
+	}
+}
+DD_NE9_ideas = {
+	start = {
+		global_tax_modifier = 0.25
+		stability_cost_modifier = -0.25
+	}
+	bonus = {
+		land_morale = 0.15
+	}
+	trigger = {
+		tag = NE9
+	}
+	free = yes		#will be added at load.
+
+	#帝国之治
+	DD_NE9_ideas_1 = {
+		global_unrest = -2
+	}
+	#帝国骑士团
+	DD_NE9_ideas_2 = {
+		leader_land_shock = 1
+		leader_land_manuever = 1
+	}
+	#模范辖区
+	DD_NE9_ideas_3 = {
+		global_autonomy = -0.2
+		autonomy_change_time = -0.25
+	}
+	#帝国明珠
+	DD_NE9_ideas_4 = {
+		global_allowed_num_of_buildings = 1
+		global_prosperity_growth = 1
+	}
+	#安特卫普银行
+	DD_NE9_ideas_5 = {
+		trade_steering = 0.2
+		interest = -1
+	}
+	#独立教会
+	DD_NE9_ideas_6 = {
+		tolerance_own = 3
+	}
+	#王室领土
+	DD_NE9_ideas_7 = {
+		governing_capacity_modifier = 0.25
+		state_maintenance_modifier = -0.25
+	}
+}
+
+DD_TIM_ideas = {
+	start = {
+        diplomatic_upkeep = 1
+		leader_land_shock = 1
+	}
+	bonus = {
+		discipline = 0.05
+	}
+	trigger = {
+		tag = TIM
+	}
+	free = yes		#will be added at load.
+
+	DD_TIM_ideas_1 = {
+        technology_cost = -0.1
+	}
+	DD_TIM_ideas_2 = {
+        land_morale = 0.1
+	}
+	DD_TIM_ideas_3 = {
+        shock_damage = 0.1
+	}
+	DD_TIM_ideas_4 = {
+        yearly_harmony = 0.5
+        tolerance_own = 1
+	}
+	DD_TIM_ideas_5 = {
+        war_exhaustion = -0.1
+	}
+	DD_TIM_ideas_6 = {
+        global_own_trade_power = 0.25
+	}
+	DD_TIM_ideas_7 = {
+        yearly_corruption = -0.1
+	}
+}
+
+DD_BG_ideas = {
+    start = {
+	}
+	bonus = {
+	}
+	trigger = {
+        always = no
+	}
+	free = yes
 
 	DD_BG_ideas_1 = {
 	}
@@ -3553,4 +3683,45 @@ DD_BG_ideas = {
 	}
 	DD_BG_ideas_7 = {
 	}
+}
+TIM_ideas = {
+	start = {
+		diplomatic_upkeep = 1
+		leader_land_shock = 1
+	}
+
+	bonus = {
+		discipline = 0.05
+	}
+
+	trigger = {
+		tag = TIM
+	}
+	free = yes
+
+	timurid_architecture = {
+		prestige = 1
+	}
+	the_mantle_of_the_great_khan = {
+		land_morale = 0.1
+	}
+	unleash_the_tiger = {
+		shock_damage = 0.1
+	}
+	chagatai_literature = {
+		legitimacy = 1
+		devotion = 1
+		republican_tradition = 0.3
+		meritocracy = 1	#For completion's sake
+		horde_unity = 1
+	}
+	timurid_renaissance = {
+		technology_cost = -0.05
+	}
+	riches_of_the_silk_road = {
+		global_own_trade_power = 0.25
+	}
+	reform_the_diwan = {
+		yearly_corruption = -0.1
+ 	}
 }

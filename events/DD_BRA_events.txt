@@ -285,7 +285,7 @@ country_event = {
 	is_triggered_only = yes
 	hidden = yes
 	trigger = {
-		DD_germaen_war_or_northfed_exist = yes
+		DD_german_war_or_northfed_exist = yes
 	}
 	immediate = {
 		if = {
@@ -455,7 +455,7 @@ country_event = {
 	fire_only_once = yes
 	trigger = {
 		tag = event_target:north_fed_leader
-		DD_germaen_war_or_northfed_exist = yes
+		DD_german_war_or_northfed_exist = yes
 		check_german_nervous = {
 			amount = 100
 		}
@@ -483,35 +483,7 @@ country_event = {
 				who = emperor
 			}
 			custom_tooltip = " "
-			every_country = {
-				limit = {
-					OR = {
-						is_subject_of_type = DD_german_fed_subject
-						AND = {
-							is_part_of_hre = yes
-							is_subject = no
-						}
-					}
-					NOT = {
-						tag = event_target:north_fed_leader
-					}
-					is_emperor = no
-				}
-				country_event = {
-					id = DD_BRA.19
-					days = 1
-				}
-			}
-			every_country = {
-				limit = {
-					has_country_flag = DD_FRA_BRA_union_flag
-					has_mission = NYDD_FRA_chaos_rule
-				}
-				country_event = {
-					id = DD_BRA.92
-					days = 1
-				}
-			}
+			DD_on_2nd_german_war_effect = yes
 		}
 	}
 }
@@ -1002,7 +974,7 @@ country_event = {
 				has_global_flag = DD_HRE_enable_german_nervous_flag
 
 				hre_size = 1
-				DD_germaen_war_or_northfed_exist = yes
+				DD_german_war_or_northfed_exist = yes
 			}
 			custom_tooltip = DD_BRA_16a_tt
 			set_country_flag = DD_german_nervous_time_up
@@ -2716,6 +2688,7 @@ country_event = {
 				define_ruler = {
 					change_adm = 1
 				}
+				#change_primary_culture = frankish_germanic
 			}
 		}
 		create_subject = {
@@ -3862,7 +3835,7 @@ country_event = {
 			}
 		}
 		create_subject = {
-			subject_type = DD_kommissariat_subject
+			subject_type = DD_commissaris_subject
 			subject = NED
 		}
 		NED = {
@@ -4812,6 +4785,7 @@ country_event = {
 	is_triggered_only = yes
 	trigger = {
 		government = monarchy
+		is_lesser_in_union = no
 	}
 	option = {
 		name = DD_BRA_84a
@@ -5061,7 +5035,7 @@ country_event = {
 		tag = BRA
 		hre_size = 1
 		has_global_flag = DD_HRE_enable_german_nervous_flag
-		DD_germaen_war_or_northfed_exist = yes
+		DD_german_war_or_northfed_exist = yes
 		any_subject_country = {
 			is_subject_of_type = personal_union
 			is_part_of_hre = yes

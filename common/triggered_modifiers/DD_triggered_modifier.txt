@@ -1,3 +1,39 @@
+
+DD_NED_english_friend_trade_modifier = {
+	potential = {
+		has_country_flag = NYDD_NED_united_kingdom_dip_flag
+	}
+	trigger = {
+		hidden_trigger = {
+			has_country_flag = NYDD_NED_united_kingdom_dip_flag
+		}
+		236 = {
+			trade_share = {
+				country = event_target:NED_english_ally
+				share = 50
+			}
+		}
+	}
+	trade_efficiency = 0.25
+}
+DD_NED_english_friend_trade_modifier_ENG = {
+	potential = {
+		has_country_flag = NYDD_NED_united_kingdom_dip_flag
+	}
+	trigger = {
+		hidden_trigger = {
+			has_country_flag = NYDD_NED_united_kingdom_dip_flag
+		}
+		236 = {
+			trade_share = {
+				country = event_target:NED_english_ally2
+				share = 50
+			}
+		}
+	}
+	trade_efficiency = 0.25
+}
+
 DD_holy_war_for_eastern_religion_modifier = {
 	potential = {
 		has_country_flag = DD_holy_war_for_eastern_religion_flag

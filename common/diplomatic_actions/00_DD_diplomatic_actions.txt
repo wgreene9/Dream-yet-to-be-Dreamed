@@ -129,6 +129,32 @@ declarewar = {
 			always = no
 		}
 	}
+	condition = {
+		tooltip = CANNOT_DECLARE_WARS_TO_OVERLORD_ALLY
+		potential = {
+			is_subject = yes
+			overlord = {
+				alliance_with = FROM
+			}
+		}
+		allow = {
+			always = no
+		}
+	}
+	condition = {
+		tooltip = CANT_NOT_WAR_SUBJECT
+		potential = {
+			FROM = {
+				is_subject = yes
+				OR = {
+					is_subject_of_type = DD_commissaris_subject
+				}
+			}
+		}
+		allow = {
+			always = no
+		}
+	}
 
 	condition = {
 		tooltip = CANNOT_DECLARE_WARS_OTHER_THAN_INDEPENDENCE_WARS
@@ -297,8 +323,37 @@ requestpeace = {
 			always = no
 		}
 	}
+	condition = {
+		tooltip = DD_NED_12a_tt_nono
+		potential = {
+			AND = {
+				has_country_modifier = DD_NED_12a_modifier
+				FROM = {
+					has_country_modifier = DD_NED_12a_modifier
+				}
+			}
+		}
+		allow = {
+			always = no
+		}
+	}
 }
 allianceaction = {
+	condition = {
+		potential = { 
+			ai = yes
+			is_emperor = yes
+			tag = SWA
+			FROM = {
+				capital_scope = {
+					region = low_countries_region
+				}
+			}
+		}
+		allow = { 
+			always = no
+		}
+	}
 	condition = {
 		tooltip = PIRATE_DENIED_ALLIANCE
 		potential = {
@@ -791,6 +846,33 @@ callaction = {
 				is_subject_of = ROOT
 			}
 			has_country_modifier = DD_LOM_94a_modifier2
+		}
+		allow = {
+			always = no
+		}
+	}
+	condition = {
+		potential = {
+			FROM = {
+				is_subject_of_type = ERO_Autocephaly_vassal
+			}
+			NOT = {
+				overlord_of = FROM
+			}
+		}
+		allow = {
+			always = no
+		}
+	}
+	condition = {
+		potential = {
+			FROM = {
+				is_subject_of = ROOT
+			}
+			has_country_flag = DD_FRA_part_of_public_union_flag
+			any_war_enemy_country = {
+				has_country_flag = DD_FRA_part_of_public_union_flag
+			}
 		}
 		allow = {
 			always = no

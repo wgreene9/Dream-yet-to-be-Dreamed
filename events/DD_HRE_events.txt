@@ -86,6 +86,9 @@ country_event = {
 			if = {
 				limit = {
 					exists = FRA
+					183 = {
+						country_or_subject_holds = FRA
+					}
 				}
 				FRA = {
 					country_event = {
@@ -704,6 +707,9 @@ country_event = {
 
 	option = {
 		name = DD_HRE_15a
+		ai_chance = {
+			factor = 2
+		}
 		NED = {
 			country_event = {
 				id = DD_HRE.17
@@ -739,6 +745,9 @@ country_event = {
 	}
 	option = {
 		name = DD_HRE_15b
+		ai_chance = {
+			factor = 2
+		}
 		NED = {
 			country_event = {
 				id = DD_HRE.16
@@ -749,11 +758,16 @@ country_event = {
 	}
 	option = {
 		name = DD_HRE_15c
+		ai_chance = {
+			factor = 1
+		}
 		add_imperial_influence = 10
 	}
 	option = {
 		name = DD_HRE_15d
-
+		ai_chance = {
+			factor = 0
+		}
 		add_casus_belli = {
 			type = cb_claim_personal_union
 			target = NED
@@ -975,6 +989,44 @@ country_event = {
 						add_reform_center = catholic
 					}
 				}
+			}
+		}
+		if = {
+			limit = { 
+				any_country = {
+					is_emperor = no
+					OR = {
+						has_country_flag = HOL
+						has_country_flag = BRB
+						has_country_flag = NED
+					}
+				}
+			}
+			every_country = {
+				limit = {
+					is_emperor = no
+					OR = {
+						has_country_flag = HOL
+						has_country_flag = BRB
+						has_country_flag = NED
+					}
+				}
+				country_event = {
+					id = DD_NED.59
+					days = 180
+					random = 180
+				}
+			}
+		}
+		every_country = {
+			limit = {
+				has_country_flag = BRB
+				is_subject_of = SWA
+			}
+			set_country_flag = DD_NED_due_to_religious_war_flag
+			country_event = {
+				id = DD_NED.65
+				days = 30
 			}
 		}
 	}
@@ -1212,6 +1264,7 @@ country_event = {
 			NOT = {
 				OR = {
 					tag = FRA
+					was_tag = FRA
 					tag = FR1
 					tag = FRC
 				}

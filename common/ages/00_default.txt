@@ -241,7 +241,7 @@ age_of_discovery = {
 				}
 			}
 			modifier = {
-				warscore_cost_vs_other_religion = -0.1
+				province_warscore_cost = -0.2
 				num_of_age_rewards = 1
 			}
 			effect = {
@@ -521,14 +521,22 @@ age_of_reformation = {
 					trade_goods = silk
 					value = yes
 				}
+				trading_bonus = {
+					trade_goods = tea
+					value = yes
+				}
 			}
-
-
 		}
 
 		obj_unify_culture = {
 			is_subject = no
-			has_unified_culture_group = yes
+			OR = {
+				has_unified_culture_group = yes
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					value = 60
+					culture_group = ROOT
+				}
+			}
 		}
 	}
 
@@ -693,7 +701,7 @@ age_of_reformation = {
 				}
 			}
 			modifier = {
-				leader_land_fire = 1
+				leader_land_fire = 2
 				num_of_age_rewards = 1
 			}
 			ai_will_do = {
@@ -781,6 +789,27 @@ age_of_reformation = {
 						desc = until_end_of_age_of_reformation_desc
 					}
 				}
+				if = {
+					limit = {
+						OR = {
+							has_country_flag = BRB
+							has_country_flag = HOL
+							has_country_flag = NED
+						}
+					}
+					add_country_modifier = {
+						name = ab_NED_ability
+						duration = -1
+						desc = until_end_of_age_of_reformation_desc
+					}
+					custom_tooltip = ab_NED_ability_tt
+					tooltip = {
+						add_province_modifier = {
+							name = ned_colonial_outpost_modifier
+							duration = -1
+						}
+					}
+				}
 			}
 			allow = {
 				custom_trigger_tooltip = {
@@ -788,10 +817,16 @@ age_of_reformation = {
 					OR = {
 						tag = FRA
 						was_tag = FRA
+
 						tag = BRA
 						was_tag = BRA
+
 						tag = FR2
 						tag = FR3
+
+						has_country_flag = BRB
+						has_country_flag = HOL
+						has_country_flag = NED
 					}
 				}
 			}

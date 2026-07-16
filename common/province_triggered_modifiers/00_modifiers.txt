@@ -1004,22 +1004,22 @@ sound_toll_protection_modifier = {
 	mercantilism_cost = -0.05
 }
 
-imperial_prussian_capital = {
-	potential = {
-		owner = { has_country_flag = pru_imperial_capital }
-	}
-	trigger = {
-		owner = {
-			OR = {
-				has_reform = prussian_monarchy
-				has_reform = prussian_monarchy_base
-				has_reform = prussian_republic_reform
-				has_reform = prussian_theocratic_reform
-			}
-		}
-	}
-	governing_capacity_modifier = 0.1
-}
+# imperial_prussian_capital = {
+# 	potential = {
+# 		owner = { has_country_flag = pru_imperial_capital }
+# 	}
+# 	trigger = {
+# 		owner = {
+# 			OR = {
+# 				has_reform = prussian_monarchy
+# 				has_reform = prussian_monarchy_base
+# 				has_reform = prussian_republic_reform
+# 				has_reform = prussian_theocratic_reform
+# 			}
+# 		}
+# 	}
+# 	governing_capacity_modifier = 0.1
+# }
 
 holy_horde_capital = {
 	potential = {
@@ -1372,37 +1372,37 @@ fra_roi_palace_triggered_modifier = {
 	# diplomatic_annexation_cost = -0.2
 # }
 
-gol_the_tatar_yoke = {
-	potential = {
-		has_dlc = "Domination"
-		NOT = { has_global_flag = end_of_the_tatar_yoke }
-	}
-	trigger = {
-		owner = {
-			OR = {
-				has_reform = steppe_horde
-				has_reform = great_mongol_state_reform
-			}
-			is_subject = no
-			num_of_cities = 4
-		}
-		custom_trigger_tooltip = {
-			tooltip = gol_the_tatar_yoke_tt
-			NOT = { has_global_flag = end_of_the_tatar_yoke }
-		}
-	}
-	on_deactivation = {
-		hidden_effect = {
-			set_global_flag = end_of_the_tatar_yoke
-		}
-		owner = {
-			country_event = {
-				id = flavor_mos.2
-			}
-		}
-	}
-	global_tax_income = 24
-}
+# gol_the_tatar_yoke = {
+# 	potential = {
+# 		has_dlc = "Domination"
+# 		NOT = { has_global_flag = end_of_the_tatar_yoke }
+# 	}
+# 	trigger = {
+# 		owner = {
+# 			OR = {
+# 				has_reform = steppe_horde
+# 				has_reform = great_mongol_state_reform
+# 			}
+# 			is_subject = no
+# 			num_of_cities = 4
+# 		}
+# 		custom_trigger_tooltip = {
+# 			tooltip = gol_the_tatar_yoke_tt
+# 			NOT = { has_global_flag = end_of_the_tatar_yoke }
+# 		}
+# 	}
+# 	on_deactivation = {
+# 		hidden_effect = {
+# 			set_global_flag = end_of_the_tatar_yoke
+# 		}
+# 		owner = {
+# 			country_event = {
+# 				id = flavor_mos.2
+# 			}
+# 		}
+# 	}
+# 	global_tax_income = 24
+# }
 
 eng_globe_theatre = {
 	potential = {

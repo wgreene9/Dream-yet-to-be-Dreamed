@@ -131,7 +131,11 @@ fu_brugge_dike = {
 		}
 
 		on_upgraded = {
-
+			hidden_effect = {
+				province_event = {
+					id = DD_NED.48
+				}
+			}
 		}
 	}
 }
@@ -270,7 +274,11 @@ fu_gent_dike = {
 		}
 
 		on_upgraded = {
-
+			hidden_effect = {
+				province_event = {
+					id = DD_NED.48
+				}
+			}
 		}
 	}
 
@@ -410,7 +418,11 @@ fu_antwerp_dike = {
 		}
 
 		on_upgraded = {
-
+			hidden_effect = {
+				province_event = {
+					id = DD_NED.48
+				}
+			}
 		}
 	}
 }
@@ -548,7 +560,11 @@ fu_zeeland_dike = {
 		}
 
 		on_upgraded = {
-
+			hidden_effect = {
+				province_event = {
+					id = DD_NED.48
+				}
+			}
 		}
 	}
 }
@@ -687,7 +703,11 @@ fu_den_haag_dike = {
 		}
 
 		on_upgraded = {
-
+			hidden_effect = {
+				province_event = {
+					id = DD_NED.48
+				}
+			}
 		}
 	}
 }
@@ -826,7 +846,317 @@ fu_amsterdam_dike = {
 		}
 
 		on_upgraded = {
+			hidden_effect = {
+				province_event = {
+					id = DD_NED.48
+				}
+			}
+		}
+	}
+}
 
+NYAB_NED_red_house = {
+	start = 596
+	date = 1600.01.01 #Late 1700s
+	time = {
+		months = 120
+	}
+	build_cost = 500
+	can_be_moved = no
+	move_days_per_unit_distance = 2
+	starting_tier = 0
+
+	type = monument
+
+	build_trigger = {
+		owner = {
+			OR = {
+				mission_completed = ned_stadthuys
+				overlord = {
+					mission_completed = ned_stadthuys
+				}
+			}
+		}
+	}
+
+	can_use_modifiers_trigger = {
+	}
+
+	can_upgrade_trigger = {
+	}
+
+	keep_trigger = {
+	}
+
+	tier_0 = {
+		upgrade_time = {
+			months = 0
+		}
+
+		cost_to_upgrade = {
+			factor = 0
+		}
+
+		province_modifiers = {
+		}
+
+		area_modifier = {
+		}
+
+		country_modifiers = {
+		}
+	}
+
+	tier_1 = {
+		upgrade_time = {
+			months = 120
+		}
+
+		cost_to_upgrade = {
+			factor = 750
+		}
+
+		province_modifiers = {
+			trade_value_modifier = 0.1
+			province_trade_power_modifier = 0.1
+		}
+		region_modifier = {
+		}
+		area_modifier = {
+			local_governing_cost = -0.1
+		}
+
+		country_modifiers = {
+		}
+
+		on_upgraded = {
+			owner = {
+				add_mercantilism = 1
+				if = {
+					limit = {
+						is_subject = yes
+					}
+					overlord = {
+						add_mercantilism = 1
+					}
+				}
+			}
+		}
+	}
+
+	tier_2 = {
+		upgrade_time = {
+			months = 120
+		}
+
+		cost_to_upgrade = {
+			factor = 2000
+		}
+
+		province_modifiers = {
+		}
+		region_modifier = {
+			local_governing_cost = -0.05
+			local_missionary_strength = 0.01
+		}
+		area_modifier = {
+			trade_value_modifier = 0.1
+			province_trade_power_modifier = 0.1
+		}
+
+		country_modifiers = {
+		}
+
+		on_upgraded = {
+			owner = {
+				add_mercantilism = 3
+				if = {
+					limit = {
+						is_subject = yes
+					}
+					overlord = {
+						add_mercantilism = 3
+					}
+				}
+			}
+		}
+	}
+
+	tier_3 = {
+		upgrade_time = {
+			months = 120
+		}
+
+		cost_to_upgrade = {
+			factor = 4000
+		}
+		province_modifiers = {
+
+		}
+		region_modifier = {
+			local_governing_cost = -0.1
+			local_missionary_strength = 0.01
+			min_local_autonomy = -10
+		}
+		area_modifier = {
+			trade_value_modifier = 0.1
+			province_trade_power_modifier = 0.1
+		}
+		country_modifiers = {
+		}
+
+		on_upgraded = {
+			owner = {
+				add_mercantilism = 5
+				if = {
+					limit = {
+						is_subject = yes
+					}
+					overlord = {
+						add_mercantilism = 5
+					}
+				}
+			}
+		}
+	}
+}
+NYAB_NED_zeelandia = {
+	start = 738
+
+	date = 1648.01.01 #Late 1700s
+
+	time = {
+		months = 120
+	}
+
+	build_cost = 100
+
+	can_be_moved = no
+
+	move_days_per_unit_distance = 2
+
+	starting_tier = 0
+
+	type = monument
+
+	build_trigger = {
+		owner = {
+			OR = {
+				mission_completed = ned_formosa
+				overlord = {
+					mission_completed = ned_formosa
+				}
+			}
+		}
+	}
+
+	can_use_modifiers_trigger = {
+	}
+
+	can_upgrade_trigger = {
+	}
+
+	keep_trigger = {
+	}
+
+	tier_0 = {
+		upgrade_time = {
+			months = 0
+		}
+
+		cost_to_upgrade = {
+			factor = 0
+		}
+
+		province_modifiers = {
+		}
+
+		area_modifier = {
+		}
+
+		country_modifiers = {
+		}
+	}
+
+	tier_1 = {
+		upgrade_time = {
+			months = 120
+		}
+
+		cost_to_upgrade = {
+			factor = 500
+		}
+
+		province_modifiers = {
+			local_fort_maintenance_modifier = -0.5
+			local_defensiveness = 0.15
+			fort_level = 1
+		}
+
+		area_modifier = {
+		}
+
+		country_modifiers = {
+		}
+
+		on_upgraded = {
+		}
+	}
+
+	tier_2 = {
+		upgrade_time = {
+			months = 120
+		}
+
+		cost_to_upgrade = {
+			factor = 1000
+		}
+
+		province_modifiers = {
+			local_fort_maintenance_modifier = -0.75
+			local_defensiveness = 0.33
+			fort_level = 2
+			hostile_attrition = 3
+			local_own_coast_naval_combat_bonus = 1
+		}
+
+		area_modifier = {
+		}
+
+		country_modifiers = {
+		}
+
+		on_upgraded = {
+		}
+	}
+
+	tier_3 = {
+		upgrade_time = {
+			months = 120
+		}
+
+		cost_to_upgrade = {
+			factor = 2000
+		}
+		province_modifiers = {
+			local_fort_maintenance_modifier = -1
+			local_defensiveness = 0.5
+			fort_level = 3
+			hostile_attrition = 3
+			local_own_coast_naval_combat_bonus = 1
+			local_ship_repair = 0.5
+			ship_recruit_speed = -0.5
+		}
+
+		area_modifier = {
+		}
+
+		country_modifiers = {
+			defensiveness = 0.1
+			garrison_size = 0.1
+		}
+
+		on_upgraded = {
 		}
 	}
 }

@@ -26,19 +26,15 @@ country_decisions = {
 				}
 			}
 			remove_country_modifier = DD_AFR_3b_modifier
-			if = {
-				limit = {
-					tag = FEZ
-				}
-				AFR = {
-					country_event = {
-						id = flavor_mor.12
-					}
+			custom_tooltip = " "
+			AFR = {
+				country_event = {
+					id = DD_AFR.61
 				}
 			}
 		}
 		ai_will_do = {
-			factor = 0
+			factor = 1
 		}
 	}
 	DD_ALG_AFR_give_land = {
@@ -402,6 +398,12 @@ country_decisions = {
 				remove_country_modifier = DD_AFR_GEN_trade_port_modifier2
 				remove_country_modifier = DD_AFR_GEN_get_out_modifier1
 				remove_country_modifier = DD_AFR_8a_modifier
+				341 = {
+					remove_trade_modifier = {
+						who = GEN
+						name = DD_AFR_8a_modifier
+					}
+				}
 			}
 		}
 		ai_will_do = {

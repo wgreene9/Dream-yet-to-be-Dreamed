@@ -7103,7 +7103,7 @@ pyramid_of_cheops = {
 					culture_group = turko_semitic
 					culture = roman
 				}
-				ce_is_or_accepts_culture = yes
+				province_is_or_accepts_culture = yes
 			}
 		}
 	}
@@ -7129,7 +7129,7 @@ pyramid_of_cheops = {
 					culture_group = turko_semitic
 					culture = roman
 				}
-				ce_is_or_accepts_culture = yes
+				province_is_or_accepts_culture = yes
 			}
 			custom_trigger_tooltip = {
 				tooltip = DD_has_enable_ttt
@@ -7151,7 +7151,7 @@ pyramid_of_cheops = {
 					culture_group = turko_semitic
 					culture = roman
 				}
-				ce_is_or_accepts_culture = yes
+				province_is_or_accepts_culture = yes
 			}
 			custom_trigger_tooltip = {
 				tooltip = DD_has_enable_ttt
@@ -9306,6 +9306,7 @@ versailles = {
 		#what effects happen when this tier is achieved
 		on_upgraded = {
 		}
+		
 	}
 
 	tier_2 = {
@@ -9352,6 +9353,17 @@ versailles = {
 		}
 		#what effects happen when this tier is achieved
 		on_upgraded = {
+		}
+		conditional_modifier = {
+			tooltip_potential = {
+				has_province_modifier = DD_NED_50c_modifier
+			}
+			trigger = { 
+				has_province_modifier = DD_NED_50c_modifier
+			}
+			modifier = { 
+				administrative_efficiency = 0.025
+			}
 		}
 	}
 
@@ -9400,6 +9412,17 @@ versailles = {
 		}
 		#what effects happen when this tier is achieved
 		on_upgraded = {
+		}
+		conditional_modifier = {
+			tooltip_potential = {
+				has_province_modifier = DD_NED_50c_modifier
+			}
+			trigger = { 
+				has_province_modifier = DD_NED_50c_modifier
+			}
+			modifier = { 
+				administrative_efficiency = 0.05
+			}
 		}
 	}
 }
@@ -10304,6 +10327,11 @@ holy_city_jerusalem = {
 			province_is_or_accepts_religion = {
 				religion = jewish
 			}
+			hidden_trigger = {
+				owner = {
+					has_country_flag = DD_ALG_38a
+				}
+			}
 		}
 	}
 
@@ -10329,6 +10357,11 @@ holy_city_jerusalem = {
 			province_is_or_accepts_religion = {
 				religion = jewish
 			}
+			hidden_trigger = {
+				owner = {
+					has_country_flag = DD_ALG_38a
+				}
+			}
 		}
 	}
 
@@ -10343,6 +10376,11 @@ holy_city_jerusalem = {
 			}
 			province_is_or_accepts_religion = {
 				religion = jewish
+			}
+			hidden_trigger = {
+				owner = {
+					has_country_flag = DD_ALG_38a
+				}
 			}
 		}
 	}
@@ -12526,6 +12564,22 @@ dutch_polders = {
 				development = 30
 			}
 			modifier = {
+				global_trade_goods_size_modifier = 0.05
+				global_prov_trade_power_modifier = 0.2
+			}
+		}
+		conditional_modifier = {
+			tooltip_potential = {
+				owner = {
+					has_mission = NYDD_NED_make_sea_land
+				}
+			}
+			trigger = { 
+				owner = {
+					mission_completed = NYDD_NED_make_sea_land
+				}
+			}
+			modifier = { 
 				global_trade_goods_size_modifier = 0.05
 				global_prov_trade_power_modifier = 0.2
 			}
@@ -21139,6 +21193,22 @@ amsterdam_bourse = {
 				}
 				development = 30
 				has_trade_building_trigger = yes
+			}
+			modifier = {
+				trade_steering = 0.25
+				inflation_reduction = 0.1
+			}
+		}
+		conditional_modifier = {
+			tooltip_potential = {
+				owner = {
+					has_mission = NYDD_NED_amsterdam_port
+				}
+			}
+			trigger = {
+				owner = {
+					mission_completed = NYDD_NED_amsterdam_port
+				}
 			}
 			modifier = {
 				trade_steering = 0.25
