@@ -758,11 +758,11 @@ cb_crusade = {
 	}
 
 	prerequisites = {
-		NOT = {
-			FROM = {
-				tag = event_target:boh_target
-			}
-		}
+		# NOT = {
+		# 	FROM = {
+		# 		tag = event_target:boh_target
+		# 	}
+		# }
 		OR = {
 			is_neighbor_of = FROM
 			has_country_flag = DD_no_limit_holy_war_flag
@@ -823,11 +823,11 @@ cb_crusade_pheasants = {
 		NOT = {
 			has_government_attribute = no_religious_cb
 		}
-		NOT = {
-			FROM = {
-				tag = event_target:boh_target
-			}
-		}
+		# NOT = {
+		# 	FROM = {
+		# 		tag = event_target:boh_target
+		# 	}
+		# }
 	}
 
 	war_goal = superiority_crusade
@@ -884,11 +884,11 @@ cb_heretic = {
 			capital_scope = { is_part_of_hre = no }
 			FROM = { capital_scope = { is_part_of_hre = no } }
 		}
-		NOT = {
-			FROM = {
-				tag = event_target:boh_target
-			}
-		}
+		# NOT = {
+		# 	FROM = {
+		# 		tag = event_target:boh_target
+		# 	}
+		# }
 	}
 
 	war_goal = superiority_heretic
@@ -915,11 +915,11 @@ cb_external_perfectionism = {
 	prerequisites = {
 		is_neighbor_of = FROM
 		FROM = { NOT = { religion = ROOT } }
-		NOT = {
-			FROM = {
-				tag = event_target:boh_target
-			}
-		}
+		# NOT = {
+		# 	FROM = {
+		# 		tag = event_target:boh_target
+		# 	}
+		# }
 	}
 
 	war_goal = superiority_crusade
@@ -1669,11 +1669,11 @@ cb_war_against_heresy = {
 		religion_group = FROM
 		NOT = { religion = FROM }
 		NOT = {	has_matching_religion = FROM }
-		NOT = {
-			FROM = {
-				tag = event_target:boh_target
-			}
-		}
+		# NOT = {
+		# 	FROM = {
+		# 		tag = event_target:boh_target
+		# 	}
+		# }
 	}
 
 	war_goal = superiority_world_crusade

@@ -5001,6 +5001,7 @@ DD_on_dependency_lost_effect = {
 			FROM = {
 				country_event = {
 					id = DD_NED.110
+					days = 1
 				}
 			}
 		}
@@ -7416,6 +7417,7 @@ DD_election_reelect_effect = {
 		else = {
 			add_scaled_republican_tradition = -10
 		}
+		add_legitimacy = -10
 	}
 	random_list = {
 		10 = {
@@ -7461,9 +7463,16 @@ DD_election_reelect_effect = {
 			}
 		}
 		hidden_effect = {
-			change_variable = {
-				which = election_term
-				value = 1
+			if = {
+				limit = { 
+					NOT = {
+						has_government_attribute = has_limited_terms
+					}
+				}
+				change_variable = {
+					which = election_term
+					value = 1
+				}
 			}
 		}
 	}

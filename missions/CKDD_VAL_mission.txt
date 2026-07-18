@@ -1166,7 +1166,10 @@ VAL_rome_missions_slot_2 = {
 						has_country_flag = DD_VAL_cooperate_with_muslim
 					}
 					owner = {
-						culture = turkish
+						OR = {
+							culture = turkish
+							culture_group = turkish_cg
+						}
 					}
 				}
 				AND = {
@@ -1208,7 +1211,10 @@ VAL_rome_missions_slot_2 = {
 						has_country_flag = DD_VAL_cooperate_with_muslim
 					}
 					any_country = {
-						culture = turkish
+						OR = {
+							culture = turkish
+							culture_group = turkish_cg
+						}
 						has_opinion = {
 							who = root
 							value = 100
@@ -1256,7 +1262,12 @@ VAL_rome_missions_slot_2 = {
 				custom_tooltip = BONUS_REWARD_NO
 				tooltip = {
 					every_ally = {
-						limit = { culture = turkish }
+						limit = { 
+							OR = {
+								culture = turkish
+								culture_group = turkish_cg
+							} 
+						}
 						add_historical_friend = root
 					}
 				}
@@ -1297,7 +1308,12 @@ VAL_rome_missions_slot_2 = {
 				custom_tooltip = DD_VAL_chose_cooperate_with_muslim
 				custom_tooltip = BONUS_REWARD_YES
 				every_ally = {
-					limit = { culture = turkish }
+					limit = {  
+						OR = {
+							culture = turkish
+							culture_group = turkish_cg
+						} 
+					}
 					add_historical_friend = root
 				}
 				custom_tooltip = DD_VAL_able_to_trade_turkish
@@ -1338,7 +1354,12 @@ VAL_rome_missions_slot_2 = {
 				custom_tooltip = BONUS_REWARD_NO
 				tooltip = {
 					every_ally = {
-						limit = { culture = turkish }
+						limit = { 
+							OR = {
+								culture = turkish
+								culture_group = turkish_cg
+							} 
+						}
 						add_historical_friend = root
 					}
 				}
@@ -1396,7 +1417,12 @@ VAL_rome_missions_slot_2 = {
 				custom_tooltip = BONUS_REWARD_NO
 				tooltip = {
 					every_ally = {
-						limit = { culture = turkish }
+						limit = { 
+							OR = {
+								culture = turkish
+								culture_group = turkish_cg
+							} 
+						}
 						add_historical_friend = root
 					}
 				}
@@ -1436,7 +1462,12 @@ VAL_rome_missions_slot_2 = {
 				custom_tooltip = DD_VAL_chose_cooperate_with_muslim
 				custom_tooltip = BONUS_REWARD_YES
 				every_ally = {
-					limit = { culture = turkish }
+					limit = { 
+						OR = {
+							culture = turkish
+							culture_group = turkish_cg
+						} 
+					}
 					add_historical_friend = root
 				}
 				custom_tooltip = DD_VAL_able_to_trade_crimea
@@ -1475,7 +1506,12 @@ VAL_rome_missions_slot_2 = {
 				custom_tooltip = BONUS_REWARD_NO
 				tooltip = {
 					every_ally = {
-						limit = { culture = turkish }
+						limit = { 
+							OR = {
+								culture = turkish
+								culture_group = turkish_cg
+							} 
+						}
 						add_historical_friend = root
 					}
 				}

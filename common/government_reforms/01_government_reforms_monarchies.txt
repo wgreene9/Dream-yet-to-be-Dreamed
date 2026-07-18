@@ -2193,13 +2193,19 @@ beylik_government = {
 	allow_normal_conversion = yes
 	potential = {
 		religion_group = muslim
-		primary_culture = turkish
+		OR = {
+			primary_culture = turkish
+			culture_group = turkish_cg
+		}
 	}
 	valid_for_nation_designer = yes
 	nation_designer_cost = 5
 	nation_designer_trigger = {
 		religion_group = muslim
-		primary_culture = turkish
+		OR = {
+			primary_culture = turkish
+			culture_group = turkish_cg
+		}
 	}
 	modifiers = {
 		fabricate_claims_cost = -0.5

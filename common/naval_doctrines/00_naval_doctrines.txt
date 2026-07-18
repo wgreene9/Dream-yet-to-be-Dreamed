@@ -454,7 +454,10 @@ ottoman_great_navy = {
 	can_select = {
 		is_primitive = no
 		#NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
-		primary_culture = turkish
+		OR = {
+			primary_culture = turkish
+			culture_group = turkish_cg
+		}
 	}
 
 	cost = 0.1

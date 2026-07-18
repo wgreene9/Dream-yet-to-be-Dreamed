@@ -2484,6 +2484,25 @@ country_event = {
 	}
 	option = {
 		name = DD_ADU_45c
+		custom_tooltip = DD_SEL_rise_tt
+		hidden_effect = {
+			every_country = {
+				limit = {
+					culture_group = turkish_cg
+
+				}
+				DD_change_primary_culture = {
+					culture = turkish
+				}
+			}
+			every_province = {
+				limit = {
+					culture_group = turkish_cg
+				}
+				change_culture = turkish
+				change_original_culture = turkish
+			}
+		}
 		add_accepted_culture_or_dip_power = {
 			culture = turkish
 			free = yes

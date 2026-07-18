@@ -1211,7 +1211,10 @@ ottoman_marches = {
 		is_march = yes
 		religion_group = muslim
 		overlord = {
-			primary_culture = turkish
+			OR = {
+				primary_culture = turkish
+				culture_group = turkish_cg
+			}
 		}
 	}
 }
@@ -1253,7 +1256,10 @@ ottoman_vassals = {
 		NOT = { has_reform = eyalet_government }
 		NOT = { has_reform = barbary_eyalet_government }
 		overlord = {
-			primary_culture = turkish
+			OR = {
+				primary_culture = turkish
+				culture_group = turkish_cg
+			}
 		}
 	}
 }
@@ -2778,7 +2784,10 @@ turkish_monarchy = {
 
 	trigger = {
 		government = monarchy
-		primary_culture = turkish
+        OR = {
+            primary_culture = turkish
+            culture_group = turkish_cg
+        }
 	}
 }
 

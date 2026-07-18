@@ -1255,16 +1255,28 @@ NYDD_ADU_mission_2 = {
 		}
 		trigger = {
 			OR = {
+				overlord_of = TUR
 				overlord_of = RUM
 				overlord_of = SEL
 				accepted_culture = turkish
+				accepted_culture = ottoman_turkish
+				accepted_culture = seljuk_turkish
 			}
 			owns_all_provinces = {
-				culture = turkish
+				OR = {
+					culture = turkish
+					culture_group = turkish_cg
+				} 
 			}
 		}
 		provinces_to_highlight = {
-			culture = turkish
+			OR = {
+				culture = turkish
+				culture_group = turkish_cg
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
 		}
 		effect = {
 			country_event = {

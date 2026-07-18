@@ -91,14 +91,20 @@ country_decisions = {
 	#神秘突厥人的崛起
 	DD_SEL_rise = {
 		potential = {
-			culture = turkish
+			OR = {
+				culture = turkish
+				culture_group = turkish_cg
+			}
 			NOT = {
 				has_global_flag = DD_SEL_rise
 			}
 		}
 		major = yes
 		allow = {
-			culture = turkish
+			OR = {
+				culture = turkish
+				culture_group = turkish_cg
+			}
 			num_of_owned_provinces_with = {
 				value = 30
 				region = anatolia_region
@@ -110,9 +116,56 @@ country_decisions = {
 			country_event = {
 				id = DD_SEL.1
 			}
+			if = {
+				limit = {
+					religion_group = muslim
+				}
+                custom_tooltip = DD_SEL_rise_tt
+                hidden_effect = {
+                    every_country = {
+                        limit = {
+                            culture_group = turkish_cg
+
+                        }
+                        DD_change_primary_culture = {
+                            culture = turkish
+                        }
+                    }
+                    every_province = {
+                        limit = {
+                            culture_group = turkish_cg
+                        }
+                        change_culture = turkish
+                        change_original_culture = turkish
+                    }
+                }
+			}
+            else = {
+                custom_tooltip = DD_SEL_rise_tt2
+                hidden_effect = {
+                    every_country = {
+                        limit = {
+                            culture_group = turkish_cg
+                        }
+                        DD_change_primary_culture = {
+                            culture = unite_turkish
+                        }
+                    }
+                    every_province = {
+                        limit = {
+                            culture_group = turkish_cg
+                        }
+                        change_culture = unite_turkish
+                        change_original_culture = unite_turkish
+                    }
+                }
+            }
 			every_province = {
 				limit = {
-					culture = turkish
+					OR = {
+						culture = turkish
+						culture_group = turkish_cg
+					}
 					NOT = {
 						is_core = ROOT
 					}
@@ -124,7 +177,10 @@ country_decisions = {
 	#突厥人迁都
 	DD_SEL_151_capital = {
 		potential = {
-			culture = turkish
+			OR = {
+                culture = turkish
+                culture_group = turkish_cg
+            }
 			NOT = {
 				has_country_flag = DD_SEL_151_capital
 			}
@@ -132,7 +188,10 @@ country_decisions = {
 
 		major = yes
 		allow = {
-			culture = turkish
+			OR = {
+                culture = turkish
+                culture_group = turkish_cg
+            }
 			owns = 151
 			is_at_war = no
 		}

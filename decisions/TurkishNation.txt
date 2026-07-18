@@ -3,7 +3,10 @@ country_decisions = {
 	turkish_nation = {
 		major = yes
 		potential = {
-			primary_culture = turkish
+			OR = {
+                culture = turkish
+                culture_group = turkish_cg
+            }
 			NOT = { has_country_flag = formed_rum_flag }
 			OR = {
 				ai = no

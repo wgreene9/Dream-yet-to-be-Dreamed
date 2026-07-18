@@ -721,9 +721,17 @@ country_event = {
 			every_country = {
 				limit = {
 					is_part_of_hre = yes
+					
 				}
-				low_countries_region = {
-					add_claim = PREV
+				if = {
+					limit = { 
+						any_neighbor_province = {
+							region = low_countries_region
+						}
+					}
+					low_countries_region = {
+						add_claim = PREV
+					}
 				}
 				if = {
 					limit = {

@@ -3548,6 +3548,7 @@ country_event = { # 整合文化事件
                 OR = {
                     culture = turkish
                     culture = armenian
+					culture_group = turkish_cg
                 }
             }
         }
@@ -4275,6 +4276,7 @@ country_event = { #融合文化组 事件 10 土耳其/亚美尼亚（5%骑兵�
                     OR = {
                         culture = turkish
                         culture = armenian
+						culture_group = turkish_cg
                     }
                     country_or_non_sovereign_subject_holds = ROOT
                 }
@@ -8029,7 +8031,7 @@ country_event = { #
 
         event_target:ero_wolve_pack_leader_target_1 = {
 			hidden_effect = {
-				save_global_event_target_as = ero_wolve_pack_leader_target
+				set_country_flag = DD_ERO_wolve_pack_leader_target
 			}
 			country_event = {
                 id = DD_ERO_Feast_of_Wolve_Pack_event.1
@@ -8173,19 +8175,22 @@ country_event = { #开战
 
 	immediate = {
         hidden_effect = {
-            event_target:ero_wolve_pack_leader_target = {
-                declare_war_with_cb = {
+			every_country = {
+				limit = {
+					has_country_flag = DD_ERO_wolve_pack_leader_target
+				}
+				declare_war_with_cb = {
                     who = ROOT
                     casus_belli = cb_Anti_ERO_Roman_Hegemony_War
                 }
-            }
-
-            every_country = {
-                limit = {
-                    has_country_flag = potential_ERO_Wolve_Pack_member
-                }
-                join_all_offensive_wars_of = event_target:ero_wolve_pack_leader_target
-            }
+				every_country = {
+					limit = {
+						has_country_flag = potential_ERO_Wolve_Pack_member
+					}
+					
+					join_all_offensive_wars_of = PREV
+				}
+			}
             clr_country_flag = ERO_Feast_of_Wolve_Pack_dis_ongoing_flag #灾难进程中（标志清除）
         }
 	}
@@ -8194,12 +8199,15 @@ country_event = { #开战
 
 
         tooltip = {
-            event_target:ero_wolve_pack_leader_target = {
-                declare_war_with_cb = {
+            every_country = {
+				limit = {
+					has_country_flag = DD_ERO_wolve_pack_leader_target
+				}
+				declare_war_with_cb = {
                     who = ROOT
                     casus_belli = cb_Anti_ERO_Roman_Hegemony_War
                 }
-            }
+			}
         }
 
         custom_tooltip = ERO_end_Feast_of_Wolve_Pack_dis_tip
@@ -8221,9 +8229,14 @@ country_event = { #胜利
 	fire_only_once = yes
 	trigger = {
 		has_country_flag = DD_ERO_Feast_of_Wolve_Pack_event_3a_flag
-		war_score_against = {
-			who = event_target:ero_wolve_pack_leader_target
-			value = 80
+		any_war_enemy_country = {
+			has_country_flag = DD_ERO_wolve_pack_leader_target
+			ROOT = {
+				war_score_against = {
+					who = PREV
+					value = 80
+				}
+			}
 		}
 	}
 	mean_time_to_happen = {
@@ -8231,7 +8244,12 @@ country_event = { #胜利
 	}
     option = {
         name = DD_ERO_Feast_of_Wolve_Pack_event.4.a
-		white_peace = event_target:ero_wolve_pack_leader_target
+		every_country = {
+			limit = {
+				has_country_flag = DD_ERO_wolve_pack_leader_target
+			}
+			white_peace = ROOT
+		}
 		custom_tooltip = " "
         add_prestige_or_monarch_power = {
             amount = 100
@@ -8262,9 +8280,9 @@ country_event = { #胜利
             }
             random_country = {
                 limit = {
-                    has_saved_global_event_target = ero_wolve_pack_leader_target
+                    has_country_flag = DD_ERO_wolve_pack_leader_target
                 }
-                clear_global_event_target = ero_wolve_pack_leader_target
+                clr_country_flag = DD_ERO_wolve_pack_leader_target
             }
             every_country = {
                 limit = {
@@ -8302,10 +8320,11 @@ country_event = { #失败
     major = yes
 	trigger = {
 		has_country_flag = DD_ERO_Feast_of_Wolve_Pack_event_3a_flag
-		NOT = {
+		any_war_enemy_country = {
+			has_country_flag = DD_ERO_wolve_pack_leader_target
 			war_score_against = {
-				who = event_target:ero_wolve_pack_leader_target
-				value = -80
+				who = ROOT
+				value = 80
 			}
 		}
 	}
@@ -8315,7 +8334,12 @@ country_event = { #失败
 	}
     option = {
         name = DD_ERO_Feast_of_Wolve_Pack_event.5.a
-		white_peace = event_target:ero_wolve_pack_leader_target
+		every_country = {
+			limit = {
+				has_country_flag = DD_ERO_wolve_pack_leader_target
+			}
+			white_peace = ROOT
+		}
 		custom_tooltip = " "
         add_prestige = -100
 
@@ -8342,9 +8366,9 @@ country_event = { #失败
             }
             random_country = {
                 limit = {
-                    has_saved_global_event_target = ero_wolve_pack_leader_target
+                    has_country_flag = DD_ERO_wolve_pack_leader_target
                 }
-                clear_global_event_target = ero_wolve_pack_leader_target
+                clr_country_flag = DD_ERO_wolve_pack_leader_target
             }
             every_country = {
                 limit = {
@@ -8413,9 +8437,9 @@ country_event = {
             }
             random_country = {
                 limit = {
-                    has_saved_global_event_target = ero_wolve_pack_leader_target
+                    has_country_flag = DD_ERO_wolve_pack_leader_target
                 }
-                clear_global_event_target = ero_wolve_pack_leader_target
+                clr_country_flag = DD_ERO_wolve_pack_leader_target
             }
             every_country = {
                 limit = {

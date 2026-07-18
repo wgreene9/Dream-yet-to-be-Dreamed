@@ -18,8 +18,14 @@ custom_button = {
 				power_type = NYAB_NED_colony_power
 				value = 500
 			}
-			NOT = {
-				num_of_colonies = 10
+			custom_trigger_tooltip = {
+				tooltip = DD_NED_set_colony_gui_ttt2
+				NOT = {
+					num_of_owned_provinces_with = {
+						value = 10
+						is_city = no
+					}
+				}
 			}
 		}
 		has_discovered = FROM
@@ -31,61 +37,91 @@ custom_button = {
 					AND = {
 						num_of_colonists = 1
 						NOT = {
-							num_of_colonies = 1
+							num_of_owned_provinces_with = {
+								value = 2
+								is_city = no
+							}
 						}
 					}
 					AND = {
 						num_of_colonists = 2
 						NOT = {
-							num_of_colonies = 2
+							num_of_owned_provinces_with = {
+								value = 3
+								is_city = no
+							}
 						}
 					}
 					AND = {
 						num_of_colonists = 3
 						NOT = {
-							num_of_colonies = 3
+							num_of_owned_provinces_with = {
+								value = 4
+								is_city = no
+							}
 						}
 					}
 					AND = {
 						num_of_colonists = 4
 						NOT = {
-							num_of_colonies = 4
+							num_of_owned_provinces_with = {
+								value = 5
+								is_city = no
+							}
 						}
 					}
 					AND = {
 						num_of_colonists = 5
 						NOT = {
-							num_of_colonies = 5
+							num_of_owned_provinces_with = {
+								value = 6
+								is_city = no
+							}
 						}
 					}
 					AND = {
 						num_of_colonists = 6
 						NOT = {
-							num_of_colonies = 6
+							num_of_owned_provinces_with = {
+								value = 7
+								is_city = no
+							}
 						}
 					}
 					AND = {
 						num_of_colonists = 7
 						NOT = {
-							num_of_colonies = 7
+							num_of_owned_provinces_with = {
+								value = 8
+								is_city = no
+							}
 						}
 					}
 					AND = {
 						num_of_colonists = 8
 						NOT = {
-							num_of_colonies = 8
+							num_of_owned_provinces_with = {
+								value = 9
+								is_city = no
+							}
 						}
 					}
 					AND = {
 						num_of_colonists = 9
 						NOT = {
-							num_of_colonies = 9
+							num_of_owned_provinces_with = {
+								value = 10
+								is_city = no
+							}
 						}
 					}
 					AND = {
 						num_of_colonists = 10
 						NOT = {
-							num_of_colonies = 10
+							num_of_owned_provinces_with = {
+								value = 11
+								is_city = no
+							}
 						}
 					}
 				}
@@ -100,10 +136,6 @@ custom_button = {
 					id = DD_NED.75
 				}
 			}
-		}
-		add_province_modifier = {
-			name = DD_NED_75a_modifier
-			duration = 1825
 		}
 	}
 }

@@ -30,11 +30,7 @@ country_event = {
 			}
 			BRB = {
 				set_country_flag = BRB
-                country_event = {
-                    id = DD_NED.112
-                    days = 20440
-                    random = 1460
-                }
+                
 			}
 			HOL = {
 				set_country_flag = HOL
@@ -104,6 +100,11 @@ country_event = {
 				id = DD_NED.56
 				days = 730
 				random = 365
+			}
+			country_event = {
+				id = DD_NED.112
+				days = 20440
+				random = 1460
 			}
 		}
     }
@@ -2729,10 +2730,23 @@ country_event = {
         else = {
             183 = {
                 owner = {
+					add_opinion = {
+						who = ROOT
+						modifier = DD_NED_FRA_Friend_op
+					}
+					add_trust = {
+						who = ROOT
+						value = 25
+						mutual = yes
+					}
                     create_alliance = ROOT
                     add_historical_friend = ROOT
                     ROOT = {
                         add_historical_friend = PREV
+						add_opinion = {
+							who = PREV
+							modifier = DD_NED_FRA_Friend_op
+						}
                     }
                     set_country_flag = DD_NED_FRA_ally_flag
                     add_country_modifier = {
@@ -3062,6 +3076,7 @@ country_event = {
             culture = picard_french
             free = yes
         }
+		set_country_flag = DD_NED_annxe_PIC
 	}
     option = {
 		name = DD_NED_55c
@@ -3345,6 +3360,19 @@ country_event = {
 			has_ruler_flag = DD_NED_nassau_ruler
 		}
 	}
+	immediate = {
+		hidden_effect = {
+			pre_select_possible_ruler_focus = yes
+			if = {
+				limit = { has_government_attribute = has_limited_terms }
+				export_to_variable = {
+					which = max_election_term
+					value = modifier:max_terms
+				}
+			}
+			DD_NED_define_nassau_ruler_exiled = yes
+		}
+	}
 	option = {
 		name = "EVTOPTA700"	# Current ruler stays
 		trigger = {
@@ -3367,6 +3395,11 @@ country_event = {
 			custom_tooltip = current_term_tt
 			custom_tooltip = " "
 		}
+        add_government_power = {
+            mechanic_type = DD_NED_election_mechanic
+            power_type = DD_NED_republican_vs_monarchy
+            value = 10
+        }
 		DD_change_ruler_3_stat = {
 			amount = 1
 		}
@@ -3392,6 +3425,12 @@ country_event = {
 				dip = 1
 			}
 		}
+        add_government_power = {
+            mechanic_type = DD_NED_election_mechanic
+            power_type = DD_NED_republican_vs_monarchy
+            value = 5
+        }
+        custom_tooltip = " "
 		DD_election_adm_ruler_effect = yes
 	}
 	option = {
@@ -3413,7 +3452,12 @@ country_event = {
 				mil = 1
 			}
 		}
-
+        add_government_power = {
+            mechanic_type = DD_NED_election_mechanic
+            power_type = DD_NED_republican_vs_monarchy
+            value = 5
+        }
+        custom_tooltip = " "
 		DD_election_dip_ruler_effect = yes
 	}
 	option = {
@@ -3435,8 +3479,63 @@ country_event = {
 				dip = 1
 			}
 		}
-
+        add_government_power = {
+            mechanic_type = DD_NED_election_mechanic
+            power_type = DD_NED_republican_vs_monarchy
+            value = 5
+        }
+        custom_tooltip = " "
 		DD_election_mil_ruler_effect = yes
+	}
+
+    #共和派掌权，但是转向执政
+	option = {
+		name = DD_NED_63a2
+		trigger = {
+			has_government_power = {
+				mechanic_type = DD_NED_election_mechanic
+				power_type = DD_NED_republican_vs_monarchy
+				value = 0
+			}
+		}
+        add_legitimacy = 20
+		hidden_effect = {
+			while = {
+				limit = {
+					has_government_power = {
+						mechanic_type = DD_NED_election_mechanic
+						power_type = DD_NED_republican_vs_monarchy
+						value = -10
+					}
+				}
+				add_government_power = {
+					mechanic_type = DD_NED_election_mechanic
+					power_type = DD_NED_republican_vs_monarchy
+					value = -1
+				}
+				ROOT = {
+					add_adm_power = -1
+					add_dip_power = -1
+					add_mil_power = -1
+				}
+			}
+			set_government_power = {
+				mechanic_type = DD_NED_election_mechanic
+				power_type = DD_NED_republican_vs_monarchy
+				value = -10
+			}
+		}
+		hidden_effect = {
+			define_exiled_ruler = {
+				exiled_as = DD_NED_republic_ruler
+				change_dip = 1
+				min_age = 30
+				max_age = 50
+			}
+		}
+		custom_tooltip = DD_NED_63a2_tt
+		set_ruler = DD_NED_nassau_ruler
+		set_ruler_flag = DD_NED_nassau_ruler
 	}
 }
 #61
@@ -3517,6 +3616,7 @@ country_event = {
 				power_type = DD_NED_republican_vs_monarchy
 				value = 20
 			}
+			DD_election_every_new_ruler_effect = yes
 		}
 		else_if = {
 			limit = {
@@ -3558,6 +3658,11 @@ country_event = {
 			has_ruler_flag = DD_NED_hdlk
 		}
 	}
+	immediate = {
+		hidden_effect = {
+			DD_NED_define_nassau_ruler_exiled = yes
+		}
+	}
 	#议长，共和派
 	option = {
 		name = DD_NED_63a
@@ -3581,8 +3686,9 @@ country_event = {
 			power_type = DD_NED_republican_vs_monarchy
             value = 10
         }
+		DD_election_every_new_ruler_effect = yes
 	}
-	#共和派掌权，但是转向执政
+	#议长，但是转向执政
 	option = {
 		name = DD_NED_63a2
 		trigger = {
@@ -3651,7 +3757,7 @@ country_event = {
             value = -10
         }
 	}
-	#君主派，共和上位
+	#执政，共和派上位
 	option = {
 		name = DD_NED_63b2
 		trigger = {
@@ -3697,6 +3803,7 @@ country_event = {
 			max_age = 50
 		}
 		set_ruler_flag = DD_NED_republic_ruler
+		DD_election_every_new_ruler_effect = yes
 	}
 }
 #64 支付帝国税赋
@@ -3736,7 +3843,7 @@ country_event = {
                 who = ROOT
                 value = 1
             }
-            add_truce_with = ROOT
+            #add_truce_with = ROOT
         }
 	}
 }
@@ -4237,6 +4344,10 @@ country_event = {
 	option = {
 		from = {
 			add_siberian_construction = 1
+			add_province_modifier = {
+				name = DD_NED_75a_modifier
+				duration = 1825
+			}
 		}
 		add_government_power = {
 			mechanic_type = NYAB_NED_colony_mechanic
@@ -5008,61 +5119,91 @@ country_event = {
 					AND = {
 						num_of_colonists = 1
 						NOT = {
-							num_of_colonies = 1
+							num_of_owned_provinces_with = {
+								value = 2
+								is_city = no
+							}
 						}
 					}
 					AND = {
 						num_of_colonists = 2
 						NOT = {
-							num_of_colonies = 2
+							num_of_owned_provinces_with = {
+								value = 3
+								is_city = no
+							}
 						}
 					}
 					AND = {
 						num_of_colonists = 3
 						NOT = {
-							num_of_colonies = 3
+							num_of_owned_provinces_with = {
+								value = 4
+								is_city = no
+							}
 						}
 					}
 					AND = {
 						num_of_colonists = 4
 						NOT = {
-							num_of_colonies = 4
+							num_of_owned_provinces_with = {
+								value = 5
+								is_city = no
+							}
 						}
 					}
 					AND = {
 						num_of_colonists = 5
 						NOT = {
-							num_of_colonies = 5
+							num_of_owned_provinces_with = {
+								value = 6
+								is_city = no
+							}
 						}
 					}
 					AND = {
 						num_of_colonists = 6
 						NOT = {
-							num_of_colonies = 6
+							num_of_owned_provinces_with = {
+								value = 7
+								is_city = no
+							}
 						}
 					}
 					AND = {
 						num_of_colonists = 7
 						NOT = {
-							num_of_colonies = 7
+							num_of_owned_provinces_with = {
+								value = 8
+								is_city = no
+							}
 						}
 					}
 					AND = {
 						num_of_colonists = 8
 						NOT = {
-							num_of_colonies = 8
+							num_of_owned_provinces_with = {
+								value = 9
+								is_city = no
+							}
 						}
 					}
 					AND = {
 						num_of_colonists = 9
 						NOT = {
-							num_of_colonies = 9
+							num_of_owned_provinces_with = {
+								value = 10
+								is_city = no
+							}
 						}
 					}
 					AND = {
 						num_of_colonists = 10
 						NOT = {
-							num_of_colonies = 10
+							num_of_owned_provinces_with = {
+								value = 11
+								is_city = no
+							}
 						}
 					}
 				}
@@ -5300,7 +5441,7 @@ country_event = {
         }
 	}
     option = {
-		name = DD_NED_105a
+		name = DD_NED_105b
         dip_power_cost = 50
         add_government_power = {
             mechanic_type = DD_NED_election_mechanic
@@ -5412,6 +5553,7 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = DD_NED_110a
+		DD_NED_remove_SWA_modifier_when_free = yes
         if = {
             limit = { 
                 hre_size = 1
@@ -5482,7 +5624,6 @@ country_event = {
     option = {
 		name = DD_NED_112b
         DD_NED_112b = yes
-
     }
 }
 
@@ -5599,6 +5740,7 @@ country_event = {
 	picture = BATTLE_eventPicture
 
 	is_triggered_only = yes
+	
 	option = {
 		name = DD_NED_115a
 	}
