@@ -33,22 +33,23 @@ DD_AFR_2nd_rebel = {
 	
 	can_end = {
 		stability = 1
-		if = {
-			limit = {
-				has_country_flag = DD_AFR_support_FEZ_flag
-			}
-			NOT = { 
-				exists = MOR
-			}
-		}
-		if = {
-			limit = {
-				has_country_flag = DD_AFR_support_ALG_flag
-			}
-			NOT = { 
-				exists = TLC
-			}
-		}
+		is_at_war = no
+		# if = {
+		# 	limit = {
+		# 		has_country_flag = DD_AFR_support_FEZ_flag
+		# 	}
+		# 	NOT = { 
+		# 		exists = MOR
+		# 	}
+		# }
+		# if = {
+		# 	limit = {
+		# 		has_country_flag = DD_AFR_support_ALG_flag
+		# 	}
+		# 	NOT = { 
+		# 		exists = TLC
+		# 	}
+		# }
 		NOT = {
 			num_of_rebel_armies = 1
 		}
@@ -205,6 +206,7 @@ DD_AFR_3rd_rebel = {
 	
 	can_end = {
 		stability = 1
+		is_at_war = no
 		NOT = {
 			num_of_rebel_armies = 1
 		}
@@ -217,13 +219,12 @@ DD_AFR_3rd_rebel = {
 				flag = DD_AFR_3rd_rebel_happen_flag
 				days = 730
 			}
-			
 		}
 	}
 	
 	modifier = {
 		global_unrest = 10
-		tolerance_heathen = -5
+		tolerance_heathen = -6
 		stability_cost_modifier = 0.25
 	}
 	

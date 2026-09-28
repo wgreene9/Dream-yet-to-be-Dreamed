@@ -15,6 +15,20 @@
 ######################################################
 philosopher = {
 	monarch_power = ADM
+	
+    
+	
+	skill_scaled_modifier = {
+		trigger = {
+            culture_group = scandinavian
+			owner = {
+				mission_completed = NYDD_ENG_accept_norse
+			}
+		}
+		modifier = {
+			adm_advisor_cost = -0.05
+		}
+	}
 	skill_scaled_modifier = {
 		trigger = {
 			owner = {
@@ -141,6 +155,17 @@ natural_scientist = {
 	monarch_power = ADM
 	skill_scaled_modifier = {
 		trigger = {
+            culture_group = scandinavian
+			owner = {
+				mission_completed = NYDD_ENG_accept_norse
+			}
+		}
+		modifier = {
+			adm_advisor_cost = -0.05
+		}
+	}
+	skill_scaled_modifier = {
+		trigger = {
 			owner = {
 				has_country_flag = ven_splendor_flag
 			}
@@ -265,6 +290,17 @@ natural_scientist = {
 ######################################################
 artist = {
 	monarch_power = ADM
+	skill_scaled_modifier = {
+		trigger = {
+            culture_group = scandinavian
+			owner = {
+				mission_completed = NYDD_ENG_accept_norse
+			}
+		}
+		modifier = {
+			adm_advisor_cost = -0.05
+		}
+	}
 	skill_scaled_modifier = {
 		trigger = {
 			owner = {
@@ -413,6 +449,27 @@ treasurer = {
 	skill_scaled_modifier = {
 		trigger = {
 			owner = {
+				has_country_flag = NYDD_ENG_economic_master
+			}
+		}
+		modifier = { 
+			inflation_reduction = 0.06
+		}
+	}
+	skill_scaled_modifier = {
+		trigger = {
+            culture_group = scandinavian
+			owner = {
+				mission_completed = NYDD_ENG_accept_norse
+			}
+		}
+		modifier = {
+			adm_advisor_cost = -0.05
+		}
+	}
+	skill_scaled_modifier = {
+		trigger = {
+			owner = {
 				has_country_flag = ven_splendor_flag
 			}
 		}
@@ -547,6 +604,17 @@ treasurer = {
 ######################################################
 theologian = {
 	monarch_power = ADM
+	skill_scaled_modifier = {
+		trigger = {
+            culture_group = scandinavian
+			owner = {
+				mission_completed = NYDD_ENG_accept_norse
+			}
+		}
+		modifier = {
+			adm_advisor_cost = -0.05
+		}
+	}
 	skill_scaled_modifier = {
 		trigger = {
 			owner = {
@@ -707,6 +775,27 @@ master_of_mint = {
 	skill_scaled_modifier = {
 		trigger = {
 			owner = {
+				has_country_flag = NYDD_ENG_economic_master
+			}
+		}
+		modifier = { 
+			trade_efficiency = 0.04
+		}
+	}
+	skill_scaled_modifier = {
+		trigger = {
+            culture_group = scandinavian
+			owner = {
+				mission_completed = NYDD_ENG_accept_norse
+			}
+		}
+		modifier = {
+			adm_advisor_cost = -0.05
+		}
+	}
+	skill_scaled_modifier = {
+		trigger = {
+			owner = {
 				has_country_flag = ven_splendor_flag
 			}
 		}
@@ -844,6 +933,17 @@ master_of_mint = {
 ######################################################
 inquisitor = {
 	monarch_power = ADM
+	skill_scaled_modifier = {
+		trigger = {
+            culture_group = scandinavian
+			owner = {
+				mission_completed = NYDD_ENG_accept_norse
+			}
+		}
+		modifier = {
+			adm_advisor_cost = -0.05
+		}
+	}
 	skill_scaled_modifier = {
 		trigger = {
 			owner = {
@@ -1018,6 +1118,39 @@ statesman = {
 	skill_scaled_modifier = {
 		trigger = {
 			owner = {
+				has_country_flag = NYDD_ENG_hre_dip_flag
+			}
+		}
+		modifier = { 
+			reasons_to_elect = 10
+		}
+	}
+
+	skill_scaled_modifier = {
+		trigger = {
+			owner = {
+				has_country_flag = dip_advisor_grant_diplomatic_reputation
+			}
+		}
+		modifier = {
+			diplomatic_reputation = 0.5
+		}
+	}
+    skill_scaled_modifier = {
+		trigger = {
+            culture_group = scandinavian
+			owner = {
+				mission_completed = NYDD_ENG_accept_norse
+			}
+		}
+		modifier = {
+			dip_advisor_cost = -0.05
+		}
+	}
+
+	skill_scaled_modifier = {
+		trigger = {
+			owner = {
 				has_country_flag = DD_statesman_give_2_min_autonomy_in_territories
 			}
 		}
@@ -1155,6 +1288,40 @@ statesman = {
 ######################################################
 naval_reformer = {
 	monarch_power = DIP
+
+	skill_scaled_modifier = {
+		trigger = {
+			owner = {
+				has_country_flag = NYDD_ENG_hre_dip_flag
+			}
+		}
+		modifier = { 
+			reasons_to_elect = 10
+		}
+	}
+
+	skill_scaled_modifier = {
+		trigger = {
+			owner = {
+				has_country_flag = dip_advisor_grant_diplomatic_reputation
+			}
+		}
+		modifier = {
+			diplomatic_reputation = 0.5
+		}
+	}
+
+    skill_scaled_modifier = {
+		trigger = {
+            culture_group = scandinavian
+			owner = {
+				mission_completed = NYDD_ENG_accept_norse
+			}
+		}
+		modifier = {
+			dip_advisor_cost = -0.05
+		}
+	}
 	skill_scaled_modifier = {
 		trigger = {
 			owner = {
@@ -1265,6 +1432,49 @@ naval_reformer = {
 ######################################################
 trader = {
 	monarch_power = DIP
+
+	skill_scaled_modifier = {
+		trigger = {
+			owner = {
+				has_country_flag = NYDD_ENG_hre_dip_flag
+			}
+		}
+		modifier = { 
+			reasons_to_elect = 10
+		}
+	}
+
+	skill_scaled_modifier = {
+		trigger = {
+			owner = {
+				has_country_flag = dip_advisor_grant_diplomatic_reputation
+			}
+		}
+		modifier = {
+			diplomatic_reputation = 0.5
+		}
+	}
+	skill_scaled_modifier = {
+		trigger = {
+			owner = {
+				has_country_flag = NYDD_ENG_economic_master
+			}
+		}
+		modifier = { 
+			global_tax_modifier = 0.04
+		}
+	}
+    skill_scaled_modifier = {
+		trigger = {
+            culture_group = scandinavian
+			owner = {
+				mission_completed = NYDD_ENG_accept_norse
+			}
+		}
+		modifier = {
+			dip_advisor_cost = -0.05
+		}
+	}
 	skill_scaled_modifier = {
 		trigger = {
 			owner = {
@@ -1412,6 +1622,40 @@ trader = {
 ######################################################
 spymaster = {
 	monarch_power = DIP
+
+	skill_scaled_modifier = {
+		trigger = {
+			owner = {
+				has_country_flag = NYDD_ENG_hre_dip_flag
+			}
+		}
+		modifier = { 
+			reasons_to_elect = 10
+		}
+	}
+
+	skill_scaled_modifier = {
+		trigger = {
+			owner = {
+				has_country_flag = dip_advisor_grant_diplomatic_reputation
+			}
+		}
+		modifier = {
+			diplomatic_reputation = 0.5
+		}
+	}
+
+    skill_scaled_modifier = {
+		trigger = {
+            culture_group = scandinavian
+			owner = {
+				mission_completed = NYDD_ENG_accept_norse
+			}
+		}
+		modifier = {
+			dip_advisor_cost = -0.05
+		}
+	}
 	skill_scaled_modifier = {
 		trigger = {
 			owner = {
@@ -1492,6 +1736,40 @@ spymaster = {
 ######################################################
 colonial_governor = {
 	monarch_power = DIP
+
+	skill_scaled_modifier = {
+		trigger = {
+			owner = {
+				has_country_flag = NYDD_ENG_hre_dip_flag
+			}
+		}
+		modifier = { 
+			reasons_to_elect = 10
+		}
+	}
+
+	skill_scaled_modifier = {
+		trigger = {
+			owner = {
+				has_country_flag = dip_advisor_grant_diplomatic_reputation
+			}
+		}
+		modifier = {
+			diplomatic_reputation = 0.5
+		}
+	}
+
+    skill_scaled_modifier = {
+		trigger = {
+            culture_group = scandinavian
+			owner = {
+				mission_completed = NYDD_ENG_accept_norse
+			}
+		}
+		modifier = {
+			dip_advisor_cost = -0.05
+		}
+	}
 	skill_scaled_modifier = {
 		trigger = {
 			owner = {
@@ -1580,6 +1858,41 @@ colonial_governor = {
 ######################################################
 diplomat = {
 	monarch_power = DIP
+
+	skill_scaled_modifier = {
+		trigger = {
+			owner = {
+				has_country_flag = NYDD_ENG_hre_dip_flag
+			}
+		}
+		modifier = { 
+			reasons_to_elect = 10
+		}
+	}
+
+	
+	skill_scaled_modifier = {
+		trigger = {
+			owner = {
+				has_country_flag = dip_advisor_grant_diplomatic_reputation
+			}
+		}
+		modifier = {
+			diplomatic_reputation = 0.5
+		}
+	}
+
+    skill_scaled_modifier = {
+		trigger = {
+            culture_group = scandinavian
+			owner = {
+				mission_completed = NYDD_ENG_accept_norse
+			}
+		}
+		modifier = {
+			dip_advisor_cost = -0.05
+		}
+	}
 	skill_scaled_modifier = {
 		trigger = {
 			owner = {
@@ -1684,6 +1997,40 @@ diplomat = {
 ######################################################
 navigator = {
 	monarch_power = DIP
+
+	skill_scaled_modifier = {
+		trigger = {
+			owner = {
+				has_country_flag = NYDD_ENG_hre_dip_flag
+			}
+		}
+		modifier = { 
+			reasons_to_elect = 10
+		}
+	}
+
+	skill_scaled_modifier = {
+		trigger = {
+			owner = {
+				has_country_flag = dip_advisor_grant_diplomatic_reputation
+			}
+		}
+		modifier = {
+			diplomatic_reputation = 0.5
+		}
+	}
+
+    skill_scaled_modifier = {
+		trigger = {
+            culture_group = scandinavian
+			owner = {
+				mission_completed = NYDD_ENG_accept_norse
+			}
+		}
+		modifier = {
+			dip_advisor_cost = -0.05
+		}
+	}
 	skill_scaled_modifier = {
 		trigger = {
 			owner = {
@@ -1784,6 +2131,18 @@ navigator = {
 ######################################################
 army_reformer = {
 	monarch_power = MIL
+
+    skill_scaled_modifier = {
+		trigger = {
+            culture_group = scandinavian
+			owner = {
+				mission_completed = NYDD_ENG_accept_norse
+			}
+		}
+		modifier = {
+			mil_advisor_cost = -0.05
+		}
+	}
 	skill_scaled_modifier = {
 		trigger = {
 			owner = {
@@ -1864,6 +2223,18 @@ army_reformer = {
 ######################################################
 army_organiser = {
 	monarch_power = MIL
+
+    skill_scaled_modifier = {
+		trigger = {
+            culture_group = scandinavian
+			owner = {
+				mission_completed = NYDD_ENG_accept_norse
+			}
+		}
+		modifier = {
+			mil_advisor_cost = -0.05
+		}
+	}
 	skill_scaled_modifier = {
 		trigger = {
 			owner = {
@@ -1964,6 +2335,18 @@ army_organiser = {
 ######################################################
 commandant = {
 	monarch_power = MIL
+
+    skill_scaled_modifier = {
+		trigger = {
+            culture_group = scandinavian
+			owner = {
+				mission_completed = NYDD_ENG_accept_norse
+			}
+		}
+		modifier = {
+			mil_advisor_cost = -0.05
+		}
+	}
 	skill_scaled_modifier = {
 		trigger = {
 			owner = {
@@ -2044,6 +2427,18 @@ commandant = {
 ######################################################
 quartermaster = {
 	monarch_power = MIL
+
+    skill_scaled_modifier = {
+		trigger = {
+            culture_group = scandinavian
+			owner = {
+				mission_completed = NYDD_ENG_accept_norse
+			}
+		}
+		modifier = {
+			mil_advisor_cost = -0.05
+		}
+	}
 	skill_scaled_modifier = {
 		trigger = {
 			owner = {
@@ -2126,6 +2521,18 @@ quartermaster = {
 ######################################################
 recruitmaster = {
 	monarch_power = MIL
+
+    skill_scaled_modifier = {
+		trigger = {
+            culture_group = scandinavian
+			owner = {
+				mission_completed = NYDD_ENG_accept_norse
+			}
+		}
+		modifier = {
+			mil_advisor_cost = -0.05
+		}
+	}
 	skill_scaled_modifier = {
 		trigger = {
 			owner = {
@@ -2209,6 +2616,18 @@ recruitmaster = {
 ######################################################
 fortification_expert = {
 	monarch_power = MIL
+
+    skill_scaled_modifier = {
+		trigger = {
+            culture_group = scandinavian
+			owner = {
+				mission_completed = NYDD_ENG_accept_norse
+			}
+		}
+		modifier = {
+			mil_advisor_cost = -0.05
+		}
+	}
 	skill_scaled_modifier = {
 		trigger = {
 			owner = {
@@ -2288,6 +2707,18 @@ fortification_expert = {
 ######################################################
 grand_captain = {
 	monarch_power = MIL
+
+    skill_scaled_modifier = {
+		trigger = {
+            culture_group = scandinavian
+			owner = {
+				mission_completed = NYDD_ENG_accept_norse
+			}
+		}
+		modifier = {
+			mil_advisor_cost = -0.05
+		}
+	}
 	skill_scaled_modifier = {
 		trigger = {
 			owner = {

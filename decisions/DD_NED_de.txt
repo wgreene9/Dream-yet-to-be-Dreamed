@@ -1,4 +1,85 @@
 country_decisions = {
+	DD_NED_grant_independence = {
+		potential = {
+			tag = NE9
+			is_subject_of = SWA
+			is_subject_of_type = DD_commissaris_subject
+		}
+		major = yes
+		color = {
+			225 237 85
+		}
+		allow = {
+			tag = NE9
+			is_subject_of = SWA
+			emperor = {
+				tag = SWA
+				is_at_war = yes
+				custom_trigger_tooltip = {
+					tooltip = DD_end_SWA_button_ttt1
+					any_war_enemy_country = {
+						war_score_against = {
+							who = emperor
+							value = 50
+						}
+					}
+				}
+			}
+			stability = 1
+			if = {
+				limit = { 
+					ai = yes
+				}
+				liberty_desire = 75
+			}
+		}
+
+		effect = {
+			overlord = {
+				add_casus_belli = {
+					type = cb_claim_personal_union
+					target = ROOT
+					months = 240
+				}
+			}
+			custom_tooltip = " "
+			add_stability = -1
+			grant_independence = yes
+			custom_tooltip = " "
+			every_war_enemy_country = {
+				limit = {
+					NOT = {
+						is_in_war = {
+							attacker_leader = ROOT
+						}
+					}
+					NOT = {
+						is_in_war = {
+							defender_leader = ROOT
+						}
+					}
+				}
+				white_peace = ROOT
+			}
+            hidden_effect = {
+                ROOT = {
+                    if = {
+                        limit = { 
+                            NOT = {
+                                prestige = 0
+                            }
+                        }
+                        set_prestige_to_zero = yes
+                    }
+                }
+            }
+            change_government = monarchy
+            add_government_reform = DD_NED_kingdom_reform
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
 	DD_NED_form_WIC = {
 		potential = {
 			mission_completed = ned_tame_western_seas
@@ -6,7 +87,10 @@ country_decisions = {
 				has_country_flag = DD_NED_form_WIC
 			}
 		}
-
+		color = {
+			225 237 85
+		}
+		major = yes
 		allow = {
 			mission_completed = ned_tame_western_seas
 			has_institution = new_world_i
@@ -43,34 +127,54 @@ country_decisions = {
 			if = {
 				limit = { 
 					any_subject_country = {
+						is_colonial_nation = yes
 						capital_scope = {
 							region = carribeans_region
 						}
 					}
 				}
-				random_subject_country = {
+				every_subject_country = {
 					limit = {
+						is_colonial_nation = yes
 						capital_scope = {
 							region = carribeans_region
 						}
 					}
-					change_tag = VO4
-					hidden_effect = {
-						swap_free_idea_group = yes
-						swap_non_generic_missions = yes
-						carribeans_region = {
-							limit = {
-								country_or_subject_holds = ROOT
-								NOT = {
-									owned_by = VO4
-								}
+					if = {
+						limit = { 
+							NOT = {
+								exists = VO4
 							}
-							cede_province = VO4
+						}
+						change_tag = VO4
+						hidden_effect = {
+							swap_free_idea_group = yes
+							swap_non_generic_missions = yes
+							carribeans_region = {
+								limit = {
+									country_or_subject_holds = ROOT
+									NOT = {
+										owned_by = VO4
+									}
+								}
+								cede_province = VO4
+							}
 						}
 					}
 				}
 			}
 			else = {
+				hidden_effect = {
+					carribeans_region = {
+						limit = {
+							country_or_subject_holds = ROOT
+							NOT = {
+								owned_by = VO4
+							}
+						}
+						cede_province = ROOT
+					}
+				}
 				release = VO4
 				VO4 = {
 					NYDD_country_start_effect = yes
@@ -117,7 +221,10 @@ country_decisions = {
 				has_country_flag = DD_NED_form_new_ams
 			}
 		}
-
+		color = {
+			225 237 85
+		}
+		major = yes
 		allow = {
 			mission_completed = ned_new_amsterdam
 			has_institution = new_world_i
@@ -154,34 +261,51 @@ country_decisions = {
 			if = {
 				limit = { 
 					any_subject_country = {
+						is_colonial_nation = yes
 						capital_scope = {
 							region = northeast_america_region
 						}
 					}
 				}
-				random_subject_country = {
+				every_subject_country = {
 					limit = {
+						is_colonial_nation = yes
 						capital_scope = {
 							region = northeast_america_region
 						}
 					}
-					change_tag = VO2
-					hidden_effect = {
-						swap_free_idea_group = yes
-						swap_non_generic_missions = yes
-						northeast_america_region = {
-							limit = {
-								country_or_subject_holds = ROOT
-								NOT = {
-									owned_by = VO2
-								}
+					if = {
+						limit = { 
+							NOT = {
+								exists = VO2
 							}
-							cede_province = VO2
+						}
+						change_tag = VO2
+						hidden_effect = {
+							swap_free_idea_group = yes
+							swap_non_generic_missions = yes
+							northeast_america_region = {
+								limit = {
+									country_or_subject_holds = ROOT
+									NOT = {
+										owned_by = VO2
+									}
+								}
+								cede_province = VO2
+							}
 						}
 					}
 				}
 			}
 			else = {
+				hidden_effect = {
+					northeast_america_region = {
+						limit = {
+							country_or_subject_holds = ROOT
+						}
+						cede_province = ROOT
+					}
+				}
 				release = VO2
 				VO2 = {
 					NYDD_country_start_effect = yes
@@ -215,7 +339,10 @@ country_decisions = {
 				has_country_flag = DD_NED_form_afrika
 			}
 		}
-
+		color = {
+			225 237 85
+		}
+		major = yes
 		allow = {
 			mission_completed = ned_beyond_cape
 			num_of_provinces_owned_or_owned_by_subjects_with = {
@@ -311,6 +438,10 @@ country_decisions = {
 				has_country_flag = DD_NED_form_north_com
 			}
 		}
+		color = {
+			225 237 85
+		}
+		major = yes
 		allow = {
 			mission_completed = ned_unite_americas
 			has_institution = new_world_i
@@ -347,34 +478,54 @@ country_decisions = {
 			if = {
 				limit = { 
 					any_subject_country = {
+						is_colonial_nation = yes
 						capital_scope = {
 							region = canada_region
 						}
 					}
 				}
-				random_subject_country = {
+				every_subject_country = {
 					limit = {
+						is_colonial_nation = yes
 						capital_scope = {
 							region = canada_region
 						}
 					}
-					change_tag = VO3
-					hidden_effect = {
-						swap_free_idea_group = yes
-						swap_non_generic_missions = yes
-						canada_region = {
-							limit = {
-								country_or_subject_holds = ROOT
-								NOT = {
-									owned_by = VO3
-								}
+					if = {
+						limit = { 
+							NOT = {
+								exists = VO3
 							}
-							cede_province = VO3
+						}
+						change_tag = VO3
+						hidden_effect = {
+							swap_free_idea_group = yes
+							swap_non_generic_missions = yes
+							canada_region = {
+								limit = {
+									country_or_subject_holds = ROOT
+									NOT = {
+										owned_by = VO3
+									}
+								}
+								cede_province = VO3
+							}
 						}
 					}
 				}
 			}
 			else = {
+				hidden_effect = {
+					canada_region = {
+						limit = {
+							country_or_subject_holds = ROOT
+							NOT = {
+								owned_by = VO3
+							}
+						}
+						cede_province = ROOT
+					}
+				}
 				release = VO3
 				VO3 = {
 					NYDD_country_start_effect = yes

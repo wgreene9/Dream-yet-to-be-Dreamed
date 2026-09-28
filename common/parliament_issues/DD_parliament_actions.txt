@@ -1,4 +1,38 @@
 
+
+the_bank_charter_act = {
+	category = 4
+
+	allow = {
+		has_government_attribute = english_parliament
+		has_mission = NYDD_ENG_english_bank		
+		has_not_enacted_parliament_action = {
+			parliament_action = the_bank_charter_act
+		}
+	}
+	
+	effect = {
+		set_parliament_action_flag = {
+			parliament_action = the_bank_charter_act
+		}
+		add_adm_power = -150
+		add_stability = -1
+	}
+	
+	modifier = {
+		global_tax_modifier = 0.25
+		inflation_reduction = 0.15
+		interest = -1
+	}
+	
+	chance = {
+		factor = 10000
+	}
+
+	ai_will_do = {
+		factor = 1
+	}
+}
 #米兰
 DD_MLO_britain_acts = {
 	category = 1

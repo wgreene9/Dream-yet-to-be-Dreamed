@@ -1,5 +1,71 @@
 country_decisions = {
-
+	#瑞典人统一文化
+	DD_SWE_unite_culture = {
+		potential = {
+			#考虑到我们没有加其他的瑞典tag，绑定瑞典tag可以节省运算。
+			tag = SWE
+			culture_group = scandinavian
+			NOT = {
+				has_global_flag = DD_SWE_unite_culture
+			}
+		}
+		major = yes
+		allow = {
+			tag = SWE
+			culture_group = scandinavian
+			num_of_owned_provinces_with = {
+				value = 40
+				region = scandinavia_region
+			}
+			owns_all_provinces = {
+				OR = {
+					culture = swedish
+					culture = svea_sca
+					culture = gota_sca
+					culture = norrland_sca
+				}
+			}
+			dip_power_cost = 100
+			OR = {
+				total_development = 400
+				is_great_power = yes
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				culture = swedish
+				culture = svea_sca
+				culture = gota_sca
+				culture = norrland_sca
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			dip_power_cost = 100
+			set_global_flag = DD_SWE_unite_culture
+			custom_tooltip = DD_SWE_unite_culture_tt
+			hidden_effect = {
+				DD_culture_integrate_effect = {
+					old = "
+					OR = {
+						culture = svea_sca
+						culture = gota_sca
+						culture = norrland_sca
+					}
+					"
+					new = swedish
+				}
+				every_province = {
+					limit = {
+						culture = swedish
+					}
+					change_original_culture = swedish
+				}
+			}
+		}
+	}
 	DD_21_test = {
 		major = yes
 		potential = {

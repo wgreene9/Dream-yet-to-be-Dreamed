@@ -6611,9 +6611,7 @@ NYDD_FRA_mission_5_1 = {
 				}
 				if = {
 					limit = {
-						NOT = {
-							has_country_flag = DD_FRA_mil_path_flag
-						}
+						has_country_flag = DD_FRA_mil_path_flag
 						OR = {
 							tag = FRA
 							was_tag = FRA
@@ -6629,10 +6627,6 @@ NYDD_FRA_mission_5_1 = {
 					custom_tooltip = DD_FRA_35a_tt
 					hidden_effect = {
 						swap_free_idea_group = yes
-					}
-					add_country_modifier = {
-						name = DD_FRA_35a_modifier
-						duration = 9125
 					}
 					hidden_effect = {
 						change_country_color = {
@@ -7148,7 +7142,7 @@ NYDD_FRA_mission_5_1 = {
 								set_capital = 118
 								118 = {
 									change_religion = ROOT
-									add_reform_center = anglican
+									add_reform_center = french_catholic
 								}
 							}
 						}
@@ -7176,9 +7170,9 @@ NYDD_FRA_mission_5_1 = {
 						custom_tooltip = DD_FRA_98a_tt
 						hidden_effect = {
 							set_hre_religion_treaty = yes
-							enable_religion = anglican
+							enable_religion = french_catholic
 							set_hre_religion = empire_catholic
-							set_hre_heretic_religion = anglican
+							set_hre_heretic_religion = french_catholic
 							enable_hre_leagues = yes
 						}
 					}

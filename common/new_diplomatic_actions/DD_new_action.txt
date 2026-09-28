@@ -97,7 +97,551 @@
 # 		always = yes
 # 	}
 # }
+DD_ENG_set_british_subject = {
+	category = influence
+	require_acceptance = no
 
+	alert_index = 4
+	alert_tooltip = DD_ENG_set_northsea_subject_alert_tooltip
+
+	is_visible = {
+		OR = {
+			has_country_modifier = NYDD_ENG_salvation_modifier
+		}
+		FROM = {
+			OR = {
+				vassal_of = ROOT
+			}
+			NOT = {
+				is_subject_of_type = DD_english_subject2
+			}
+		}
+	}
+	is_allowed = {
+		hidden_trigger = {
+			has_country_modifier = NYDD_ENG_salvation_modifier
+		}
+		dip_power_cost = 50
+		from = {
+			vassal_of = ROOT
+		}
+		from = {
+			NOT = {
+				liberty_desire = 10
+			}
+		}
+		if = {
+			limit = {
+				FROM = { is_at_war = yes }
+			}
+			custom_trigger_tooltip = {
+				tooltip = FROM_IS_AT_WAR_TT
+				FROM = { is_at_war = no }
+			}
+		}
+		if = {
+			limit = {
+				is_at_war = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = ROOT_IS_AT_WAR_TT
+				is_at_war = no
+			}
+		}
+		
+		custom_trigger_tooltip = {
+			tooltip = DD_ENG_set_british_subject_ttt
+			OR = {
+				AND = {
+					has_global_modifier_value = {
+						which = num_of_british_subject
+						value = 4
+					}
+					NOT = {
+						calc_true_if = {
+							amount = 4
+							all_subject_country = {
+								is_subject_of_type = DD_english_subject2
+							}
+						}
+					}
+				}
+				AND = {
+					has_global_modifier_value = {
+						which = num_of_british_subject
+						value = 8
+					}
+					NOT = {
+						calc_true_if = {
+							amount = 8
+							all_subject_country = {
+								is_subject_of_type = DD_english_subject2
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	on_accept = {
+		dip_power_cost = 50
+		create_subject = {
+			subject_type = DD_english_subject2
+			subject = FROM
+			keep_liberty_desire = yes
+		}
+		FROM = {
+			NYDD_change_goverment_to_ROOT_effect = yes
+		}
+	}
+	on_decline = {
+	}
+
+	ai_will_do = { # this is a trigger
+		always = yes
+	}
+
+}
+DD_ENG_clear_ae_dip = {
+	category = influence
+	require_acceptance = no
+
+	alert_index = 4
+	alert_tooltip = DD_ENG_clear_ae_dip_tooltip
+
+	is_visible = {
+		OR = {
+			has_country_flag = NYDD_ENG_beloved
+		}
+		FROM = {
+		}
+	}
+	is_allowed = {
+		hidden_trigger = {
+			has_country_flag = NYDD_ENG_beloved
+		}
+		dip_power_cost = 25
+		custom_trigger_tooltip = {
+			tooltip = DD_ENG_clear_ae_dip_ttt2
+			OR = {
+				had_country_flag = {
+					flag = DD_ENG_clear_ae_dip
+					days = 365
+				}
+				NOT = {
+					has_country_flag = DD_ENG_clear_ae_dip
+				}
+			}
+		}
+		FROM = {
+			has_opinion_modifier = {
+				who = ROOT
+				modifier = aggressive_expansion
+			}
+		}
+		variable_arithmetic_trigger = {
+			custom_tooltip = DD_ENG_clear_ae_dip_ttt
+			export_to_variable = {
+				variable_name = from_income_var
+				value = monthly_income
+				who = FROM
+			}
+			multiply_variable = {
+				which = from_income_var
+				value = 12
+			}
+			export_to_variable = {
+				variable_name = root_income_var
+				value = treasury
+				who = ROOT
+			}
+			check_variable = {
+				which = root_income_var
+				which = from_income_var
+			}
+		}
+	}
+	on_accept = {
+		dip_power_cost = 25
+		set_country_flag = DD_ENG_clear_ae_dip
+		set_variable = {
+			which = from_income_var
+			value = 0
+		}
+		export_to_variable = {
+			variable_name = from_income_var
+			value = monthly_income
+			who = FROM
+		}
+		multiply_variable = {
+			which = from_income_var
+			value = 12
+		}
+		while = {
+			limit = { 
+				check_variable = {
+					from_income_var = 1
+				}
+			}
+			add_treasury = -1
+			from = {
+				add_treasury = 1
+			}
+			subtract_variable = {
+				from_income_var = 1
+			}
+		}
+		FROM = {
+			remove_opinion = {
+				who = ROOT
+				modifier = aggressive_expansion
+			}
+		}
+		set_variable = {
+			which = from_income_var
+			value = 0
+		}
+	}
+	on_decline = {
+	}
+
+	ai_will_do = { # this is a trigger
+		always = yes
+	}
+
+}
+DD_ENG_spy_in_france = {
+	category = covert
+	require_acceptance = no
+
+	alert_index = 4
+	alert_tooltip = DD_ENG_spy_in_france_alert_tooltip
+
+	is_visible = {
+		OR = {
+			has_country_flag = NYDD_ENG_rebel_subject
+		}
+		FROM = {
+			OR = {
+				is_subject_of_type = appanage
+				is_subject_of_type = DD_FRA_appanage2
+			}
+		}
+	}
+	is_allowed = {
+		hidden_trigger = {
+			has_country_flag = NYDD_ENG_rebel_subject
+		}
+		FROM = {
+			has_opinion = {
+				who = ROOT
+				value = 0
+			}
+		}
+		FROM = {
+			overlord = {
+				has_spy_network_from = {
+					who = ROOT
+					value = 20
+				}
+			}
+		}
+	}
+	on_accept = {
+		FROM = {
+			add_liberty_desire = 25
+			overlord = {
+				add_spy_network_from = {
+					who = ROOT
+					value = -20
+				}
+			}
+		}
+		
+	}
+	on_decline = {
+	}
+
+	ai_will_do = { # this is a trigger
+		always = no
+	}
+}
+DD_ENG_spy_in_ireland = {
+	category = covert
+	require_acceptance = yes
+
+	alert_index = 4
+	alert_tooltip = DD_ENG_spy_in_ireland_alert_tooltip
+
+	is_visible = {
+		OR = {
+			has_country_flag = DD_ENG_stand_with_ireland_flag
+		}
+		FROM = {
+			capital_scope = {
+				is_ireland_province_group = yes
+			}
+			is_subject_of_type = tributary_state
+			is_subject_of = LOI
+		}
+	}
+	is_allowed = {
+		hidden_trigger = {
+			has_country_flag = DD_ENG_stand_with_ireland_flag
+		}
+		dip_power_cost = 25
+		
+		has_spy_network_in = {
+			who = FROM
+			value = 10
+		}
+		if = {
+			limit = {
+				FROM = { is_at_war = yes }
+			}
+			custom_trigger_tooltip = {
+				tooltip = FROM_IS_AT_WAR_TT
+				FROM = { is_at_war = no }
+			}
+		}
+		if = {
+			limit = {
+				is_at_war = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = ROOT_IS_AT_WAR_TT
+				is_at_war = no
+			}
+		}
+	}
+	on_accept = {
+		dip_power_cost = 25
+		FROM = {
+			overlord = {
+				country_event = {
+					id = DD_ENG.27
+				}
+			}	
+			grant_independence = yes
+		}
+		set_country_flag = forced_tributary_state
+		create_subject = {
+			subject_type = tributary_state
+			subject = FROM
+		}
+		clr_country_flag = forced_tributary_state
+		add_spy_network_in = {
+			who = FROM
+			value = -100
+		}
+	}
+	on_decline = {
+	}
+
+	ai_will_do = { # this is a trigger
+		always = no
+	}
+	ai_acceptance = {
+		add_entry = {
+			name = liberty_desire
+			export_to_variable = {
+				variable_name = ai_value
+				who = from
+				value = liberty_desire
+			}
+			change_variable = {
+				which = ai_value
+				value = -50
+			}
+		}
+        add_entry = {
+            name = DIPLO_OPPINION
+			export_to_variable = {
+				variable_name = ai_value
+				value = opinion
+				who = FROM
+				with = ROOT
+			}
+			multiply_variable = {
+				which = ai_value
+				value = 0.25
+			}
+        }
+		add_entry = {
+            name = DIPLO_OPPINION_LOI
+			export_to_variable = {
+				variable_name = ai_value
+				value = opinion
+				who = FROM
+				with = LOI
+			}
+			multiply_variable = {
+				which = ai_value
+				value = 0.25
+			}
+        }
+		add_entry = {
+			name = BASE
+			export_to_variable = {
+				variable_name = ai_value
+				value = 1
+			}
+			multiply_variable = {
+				which = ai_value
+				value = -25
+			}
+		}
+	}
+}
+DD_ENG_set_northsea_subject = {
+	category = influence
+	require_acceptance = no
+
+	alert_index = 4
+	alert_tooltip = DD_ENG_set_northsea_subject_alert_tooltip
+
+	is_visible = {
+		OR = {
+			has_country_flag = DD_ENG_DAN_and_NOR_is_part_of_union_flag
+		}
+		FROM = {
+			OR = {
+				tag = DAN
+				tag = NOR
+				tag = SW1
+				is_subject_of_type = DD_english_subject2
+			}
+			NOT = {
+				is_subject_of_type = DD_english_subject3
+			}
+		}
+	}
+	is_allowed = {
+		hidden_trigger = {
+			has_country_flag = DD_ENG_DAN_and_NOR_is_part_of_union_flag
+		}
+		dip_power_cost = 25
+		from = {
+			is_subject_of = ROOT
+		}
+		from = {
+			NOT = {
+				liberty_desire = 10
+			}
+		}
+		if = {
+			limit = {
+				FROM = { is_at_war = yes }
+			}
+			custom_trigger_tooltip = {
+				tooltip = FROM_IS_AT_WAR_TT
+				FROM = { is_at_war = no }
+			}
+		}
+		if = {
+			limit = {
+				is_at_war = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = ROOT_IS_AT_WAR_TT
+				is_at_war = no
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = DD_ENG_set_northsea_subject_ttt
+			NOT = {
+				calc_true_if = {
+					amount = 4
+					all_subject_country = {
+						is_subject_of_type = DD_english_subject3
+					}
+				}
+			}
+		}
+	}
+	on_accept = {
+		dip_power_cost = 25
+		create_subject = {
+			subject_type = DD_english_subject3
+			subject = FROM
+			keep_liberty_desire = yes
+		}
+	}
+	on_decline = {
+	}
+
+	ai_will_do = { # this is a trigger
+		always = yes
+	}
+
+}
+DD_NED_set_france_subject = {
+	category = influence
+	require_acceptance = no
+
+	alert_index = 4
+	alert_tooltip = DD_NED_set_france_subject_alert_tooltip
+
+	is_visible = {
+		OR = {
+			has_country_flag = DD_NED_50a
+		}
+		FROM = {
+			vassal_of = ROOT
+			capital_scope = {
+				region = france_region
+			}
+		}
+	}
+	is_allowed = {
+		hidden_trigger = {
+			has_country_flag = DD_NED_50a
+		}
+		dip_power_cost = 25
+		from = {
+			NOT = {
+				total_development = 100
+			}
+		}
+		from = {
+			NOT = {
+				liberty_desire = 10
+			}
+		}
+		if = {
+			limit = {
+				FROM = { is_at_war = yes }
+			}
+			custom_trigger_tooltip = {
+				tooltip = FROM_IS_AT_WAR_TT
+				FROM = { is_at_war = no }
+			}
+		}
+		if = {
+			limit = {
+				is_at_war = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = ROOT_IS_AT_WAR_TT
+				is_at_war = no
+			}
+		}
+		
+	}
+	on_accept = {
+		dip_power_cost = 25
+		DD_NED_release_subject = {
+			tag = FROM
+		}
+	}
+	on_decline = {
+	}
+
+	ai_will_do = { # this is a trigger
+		always = yes
+	}
+
+}
 DD_NED_offer_protectorate = {
 	category = influence
 	require_acceptance = no
@@ -395,11 +939,7 @@ DD_NED_influ_ally_action = {
 			}
 			is_subject = no
 		}
-		FROM = {
-			NOT = {
-				tag = LUX
-			}
-		}
+		
 	}
 	is_allowed = {
 		hidden_trigger = {
@@ -420,6 +960,17 @@ DD_NED_influ_ally_action = {
 				NOT = {
 					has_country_flag = DD_NED_alread_try_flag
 				}
+			}
+		}
+		if = {
+			limit = { 
+				FROM = {
+					tag = LUX
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = DD_NED_influ_ally_action_ttt_NO_LUX
+				always = no
 			}
 		}
 		if = {
@@ -524,6 +1075,7 @@ DD_NED_influ_ally_action = {
 								tag = NE2
 								tag = NE3
 								tag = NE4
+								tag = LUX
 							}
 						}
 					}
@@ -1179,6 +1731,7 @@ DD_FRA_make_vassal_to_appanage = {
 			has_country_flag = DD_FRA_allow_change_subject_flag
 		}
 		from = {
+			is_subject_of = ROOT
 			is_subject_of_type = vassal
 		}
 	}
@@ -1224,6 +1777,7 @@ DD_FRA_make_appanage_to_vassal = {
 			has_country_flag = DD_FRA_allow_change_subject_flag
 		}
 		from = {
+			is_subject_of = ROOT
 			is_subject_of_type = appanage
 		}
 	}
@@ -1292,6 +1846,7 @@ DD_FRA_make_appanage_to_S_appanage = {
 			has_country_flag = DD_FRA_allow_change_subject_flag
 		}
 		from = {
+			is_subject_of = ROOT
 			is_subject_of_type = appanage
 		}
 	}
@@ -1339,6 +1894,7 @@ DD_FRA_make_S_appanage_to_appanage = {
 			has_country_flag = DD_FRA_allow_change_subject_flag
 		}
 		from = {
+			is_subject_of = ROOT
 			is_subject_of_type = DD_FRA_appanage2
 		}
 	}
@@ -1394,6 +1950,7 @@ DD_FRA_make_ally_to_appanage = {
 			has_country_flag = DD_FRA_allow_make_ally_appange
 		}
 		from = {
+			is_subject_of = ROOT
 			is_subject_of_type = DD_FRA_ally_subject
 		}
 	}
@@ -2020,5 +2577,82 @@ DD_make_raid_cb = {
 	}
 	ai_will_do = {
 		always = yes
+	}
+}
+
+
+
+
+
+
+#属国互动
+DD_give_subject_region_province = {
+	category = subject
+	alert_tooltip = DD_give_subject_region_province_tooltip
+
+	require_acceptance = no
+
+	is_visible = {
+		ai = no
+		overlord_of = FROM
+	}
+	is_allowed = {
+		hidden_trigger = {
+			ai = no
+			overlord_of = FROM
+		}
+		is_at_war = no
+		from = {
+			is_at_war = no
+		}
+	}
+	on_accept = {
+		from = {
+			capital_scope = {
+				region = {
+					limit = {
+						is_capital = no
+						#防止紫砂
+						owned_by = ROOT
+					}
+					if = {
+						limit = { 
+							is_state_core = ROOT
+						}
+						add_core = FROM
+					}
+					else_if = {
+						limit = { 
+							is_territorial_core = ROOT
+							NOT = {
+								is_core = FROM
+							}
+						}
+						add_territorial_core = FROM
+					}
+					else_if = {
+						limit = { 
+							is_permanent_claim = ROOT
+						}
+						add_permanent_claim = FROM
+					}
+					else_if = {
+						limit = { 
+							is_claim = ROOT
+						}
+						add_claim = FROM
+					}
+					remove_core = ROOT
+					remove_claim = ROOT
+					cede_province = FROM
+					FROM = {
+						add_liberty_desire = -1
+					}
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		always = no
 	}
 }

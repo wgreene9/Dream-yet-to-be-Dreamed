@@ -16,7 +16,7 @@ ERO_restoring_enthusiasm_mechanic = {
 			development_scale_cap = 1
             scaled_modifier = {
 				modifier = {
-					land_morale = 0.15
+					land_morale = 0.1
 					prestige_from_land = 0.5
 				}
 			}
@@ -46,12 +46,12 @@ ERO_restoring_enthusiasm_mechanic = {
 			effect = {
 				add_estate_loyalty = {
 					estate = all
-					loyalty = 10
+					loyalty = 5
 				}
 				add_stability_or_adm_power = yes
 				# change_government_reform_progress = 25
 			}
-			cooldown_years = 3
+			cooldown_years = 5
 			cooldown_token = ERO_restoring_enthusiasm_mechanic
 			ai_chance = {
 				factor = 20
@@ -68,7 +68,7 @@ ERO_restoring_enthusiasm_mechanic = {
 			effect = {
 				add_inflation = -2
 				add_years_of_owned_provinces_production_income = {
-					years = 6
+					years = 4
 					trigger = {
 						OR = {
 							is_capital = yes
@@ -78,7 +78,7 @@ ERO_restoring_enthusiasm_mechanic = {
 					custom_tooltip = SAN_FROM_GREEK_PROVINCES
 				}
 			}
-			cooldown_years = 3
+			cooldown_years = 5
 			cooldown_token = ERO_restoring_enthusiasm_mechanic
 			ai_chance = {
 				factor = 20
@@ -138,7 +138,7 @@ ERO_restoring_enthusiasm_mechanic = {
 				custom_tooltip = ERO_restoring_enthusiasm_interactions_1_effect
 
 			}
-			cooldown_years = 3
+			cooldown_years = 5
 			cooldown_token = ERO_restoring_enthusiasm_mechanic
 			ai_chance = {
 				factor = 20
@@ -178,8 +178,8 @@ ERO_revanchism_power_mechanic = {
 					has_country_flag = revanchism_power_update_level1_flag # 强化神罚之焰1
 				}
 				modifier = {
-					manpower_in_own_culture_provinces = 0.1
-					manpower_in_true_faith_provinces = 0.1
+					manpower_in_own_culture_provinces = 0.05
+					manpower_in_true_faith_provinces = 0.05
 					ae_impact = 0.1
 					raze_power_gain = 0.25
 					#monthly_DD_ERO_Flame_of_Divine = 0.5
@@ -216,8 +216,8 @@ ERO_revanchism_power_mechanic = {
 					has_country_flag = revanchism_power_update_level4_flag # 强化神罚之焰4
 				}
 				modifier = {
-					manpower_in_own_culture_provinces = 0.1
-					manpower_in_true_faith_provinces = 0.1
+					manpower_in_own_culture_provinces = 0.05
+					manpower_in_true_faith_provinces = 0.05
 					ae_impact = 0.1
 					fire_damage_received = -0.10
 					reverse_relation_with_heretic_religion = -10
@@ -294,7 +294,7 @@ ERO_revanchism_power_mechanic = {
 
 						add_province_modifier = {
 							name = SAN_revanchism_power_modifier2_level2
-							duration = 5475
+							duration = 3650
 						}
 					}
 					hidden_effect = {
@@ -302,10 +302,9 @@ ERO_revanchism_power_mechanic = {
 							limit = {
 								culture_group = root
 							}
-
 							add_province_modifier = {
 								name = SAN_revanchism_power_modifier2_level2
-								duration = 5475
+								duration = 3650
 							}
 						}
 					}
@@ -315,7 +314,7 @@ ERO_revanchism_power_mechanic = {
 
 						add_province_modifier = {
 							name = SAN_revanchism_power_modifier2_level1
-							duration = 5475
+							duration = 3650
 						}
 					}
 					hidden_effect = {
@@ -326,13 +325,13 @@ ERO_revanchism_power_mechanic = {
 
 							add_province_modifier = {
 								name = SAN_revanchism_power_modifier2_level1
-								duration = 5475
+								duration = 3650
 							}
 						}
 					}
 				}
 			}
-			cooldown_years = 15
+			cooldown_years = 10
 			ai_chance = {
 				factor = 20
 			}
@@ -386,10 +385,10 @@ ERO_revanchism_power_mechanic = {
 						has_country_flag = revanchism_power_update_level3_flag # 强化神罚之焰3  政府互动效果 翻倍
 					}
 					tooltip = {
-						add_nationalism = -10
+						add_nationalism = -5
 						add_province_modifier  = {
 							name = SAN_revanchism_power_modifier1_level2
-							duration = 5475
+							duration = 3650
 						}
 					}
 					hidden_effect = {
@@ -399,20 +398,20 @@ ERO_revanchism_power_mechanic = {
 									culture_group = root
 								}
 							}
-							add_nationalism = -10
+							add_nationalism = -5
 							add_province_modifier = {
 								name = SAN_revanchism_power_modifier1_level2
-								duration = 5475
+								duration = 3650
 							}
 						}
 					}
 				}
 				else = {
 					tooltip = {
-						add_nationalism = -10
+						add_nationalism = -5
 						add_province_modifier  = {
 							name = SAN_revanchism_power_modifier1_level1
-							duration = 5475
+							duration = 3650
 						}
 					}
 					hidden_effect = {
@@ -422,10 +421,10 @@ ERO_revanchism_power_mechanic = {
 									culture_group = root
 								}
 							}
-							add_nationalism = -10
+							add_nationalism = -5
 							add_province_modifier  = {
 								name = SAN_revanchism_power_modifier1_level1
-								duration = 5475
+								duration = 3650
 							}
 						}
 					}

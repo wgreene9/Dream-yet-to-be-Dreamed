@@ -440,8 +440,10 @@ country_event = {
 		capital_scope = {
 			region = british_isles_region
 		}
-		current_age = age_of_reformation
-		has_institution = new_world_i
+		OR = {
+			current_age = age_of_reformation
+			has_institution = new_world_i
+		}
 		NOT = {
 			has_global_flag = NW2
 		}
@@ -496,6 +498,7 @@ country_event = {
 						discover_country = NW2
 					}
 				}
+				DD_colony_12a = yes
 			}
 		}
 	}

@@ -827,38 +827,159 @@ country_event = {
 	}
 }
 
-#20
+#20 海外基督教
 country_event = {
 	id = DD_KOJ.20
 	title = DD_KOJ_20_t
 	desc = DD_KOJ_20_d
-	picture = GOOD_WITH_MONARCH_eventPicture
+	picture = POPE_PREACHING_eventPicture
 
 	is_triggered_only = yes
 
 	option = {
 		name = DD_KOJ_20a
+		ai_chance = {
+			factor = 3
+		}
+		change_religion = oversea_catholic
+		capital_scope = {
+			area = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				change_religion = oversea_catholic
+			}
+		}
+		palestine_area = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			change_religion = oversea_catholic
+		}
+		hidden_effect = {
+			every_subject_country = {
+				limit = {
+					religion = catholic
+				}
+				change_religion = oversea_catholic
+				capital_scope = {
+					area = {
+						limit = {
+							country_or_non_sovereign_subject_holds = ROOT
+						}
+						change_religion = oversea_catholic
+					}
+				}
+			}
+		}
+		if = {
+			limit = { 
+				owns = 379
+			}
+			379 = {
+				change_religion = oversea_catholic
+				add_reform_center = oversea_catholic
+			}
+		}
+		else = {
+			random_owned_province = {
+				change_religion = oversea_catholic
+				add_reform_center = oversea_catholic
+			}
+		}
+		custom_tooltip = " "
+		every_country = {
+			limit = {
+				religion = catholic
+				capital_scope = {
+					OR = {
+						continent = africa
+						continent = asia
+						region = anatolia_region
+					}
+				}
+			}
+			country_event = {
+				id = DD_KOJ.21
+				days = 1
+			}
+		}
 	}
 	option = {
 		name = DD_KOJ_20b
+		ai_chance = {
+			factor = 1
+		}
+		add_papal_influence = 10
 	}
 }
 
-#21
+#21 海外教会
 country_event = {
 	id = DD_KOJ.21
 	title = DD_KOJ_21_t
 	desc = DD_KOJ_21_d
-	picture = GOOD_WITH_MONARCH_eventPicture
+	picture = POPE_PREACHING_eventPicture
 
 	is_triggered_only = yes
+	trigger = {
+		religion = catholic
+	}
 
 	option = {
 		name = DD_KOJ_21a
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 2
+				OR = {
+					has_country_flag = DD_is_crusader_tag
+					is_cursader_tag = yes
+				}
+			}
+		}
+		change_religion = oversea_catholic
+		capital_scope = {
+			area = {
+				limit = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				change_religion = oversea_catholic
+			}
+		}
+		palestine_area = {
+			limit = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			change_religion = oversea_catholic
+		}
+		hidden_effect = {
+			every_subject_country = {
+				limit = {
+					religion = catholic
+				}
+				change_religion = oversea_catholic
+				capital_scope = {
+					area = {
+						limit = {
+							country_or_non_sovereign_subject_holds = ROOT
+						}
+						change_religion = oversea_catholic
+					}
+				}
+			}
+		}
 	}
 	option = {
 		name = DD_KOJ_21b
+		ai_chance = {
+			factor = 1
+		}
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
 	}
+	
 }
 
 #22

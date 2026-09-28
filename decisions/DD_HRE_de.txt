@@ -1,4 +1,55 @@
 country_decisions = {
+	DD_empire_catholic_call_council = {
+		major = yes
+		potential = {
+			religion = empire_catholic
+			ai = yes
+		}
+		allow = {
+			religion = empire_catholic
+			ai = yes
+			if = {
+				limit = { 
+					hre_size = 1
+				}
+				is_emperor = yes
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = DD_HRE_call_council_gui_ttt
+					NOT = {
+						any_country = {
+							religion = empire_catholic
+							total_development = ROOT
+						}
+					}
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = DD_HRE_call_council_gui_ttt2
+				OR = {
+					NOT = {
+						has_global_flag = DD_empire_catholic_council_flag
+					}
+					had_global_flag = {
+						flag = DD_empire_catholic_council_flag
+						days = 3650
+					}
+				}
+			}	
+		}
+		effect = {
+			custom_tooltip = DD_HRE_call_council_gui_tt
+			country_event = {
+				id = DD_HRE.19
+			}
+			set_global_flag = DD_empire_catholic_council_flag
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
 	DD_HRE_end_SWA = {
 		major = yes
 		potential = {
@@ -117,6 +168,9 @@ country_decisions = {
 		major = yes
 		potential = {
 			has_country_flag = DD_allow_form_HRE_flag
+			NOT = {
+				has_country_flag = DD_form_HRE
+			}
 			NOT = { tag = HLR }
 			NOT = { tag = ROM }
 			NOT = { tag = PAP }
@@ -158,6 +212,7 @@ country_decisions = {
 			}
 		}
 		effect = {
+			set_country_flag = DD_form_HRE
 			DD_on_change_tag = {
 				tag = HLR
 			}

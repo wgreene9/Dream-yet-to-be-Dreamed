@@ -968,6 +968,7 @@ printing_press = {
 			trade_goods = paper
 		}
 		OR = {
+			religion = empire_catholic
 			religion = protestant
 			religion = reformed
 			region = north_german_region
@@ -1072,33 +1073,15 @@ printing_press = {
 					religion_group = christian
 				}
 			}
-			if = {
-				limit = { has_dlc = "Rule Britannia" }
-				custom_trigger_tooltip = {
-					tooltip = tooltip_owner_protestant
-					is_owned_by_trade_company = no
-					owner = {
-						OR = {
-							religion = protestant
-							religion = reformed
-							religion = anglican
-							religion = hussite
-						}
-					}
-				}
-			}
-			else = {
-				custom_trigger_tooltip = {
-					tooltip = tooltip_owner_protestant
-					is_owned_by_trade_company = no
-					owner = {
-						OR = {
-							religion = protestant
-							religion = reformed
-							religion = anglican
-							religion = hussite
-						}
-					}
+			is_owned_by_trade_company = no
+			owner = {
+				OR = {
+					religion = protestant
+					religion = reformed
+					religion = anglican
+					religion = hussite
+					religion = french_catholic
+					religion = empire_catholic
 				}
 			}
 		}

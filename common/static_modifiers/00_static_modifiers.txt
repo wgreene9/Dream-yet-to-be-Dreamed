@@ -120,6 +120,7 @@ in_capital_state = {
 	local_state_maintenance_modifier = -0.5
 	local_governing_cost = -1.0
 	local_has_qizilbash = yes
+	local_has_carolean = yes
 }
 
 coastal = {
@@ -248,6 +249,7 @@ provincial_tax_income = {
 	local_build_time = -0.01
 	local_institution_spread = 0.02
 	land_forcelimit	= 0.05
+	trade_goods_size = 0.05
 }
 
 provincial_production_size = {
@@ -797,7 +799,7 @@ peace = {
 	monthly_DD_FRA_war_power = -0.25
 	monthly_DD_ML2_infarmy_power = -0.1
 	monthly_ERO_Rome_cultural_unity = 0.1
-	monthly_DD_ERO_Rome_Pax_power = 0.15
+	monthly_DD_ERO_Rome_Pax_power = 0.1
 }
 
 unconditional_surrender = {
@@ -1413,6 +1415,7 @@ is_great_power = {						#Only works with Rights of Man DLC enabled
 
 	monthly_EDG_FR3_Monarchy_power = 0.05
 	monthly_DD_ML2_infarmy_power = 0.1
+	monthly_DD_ENG_iron_fist_power = 0.05
 }
 
 in_golden_era = {
@@ -1431,6 +1434,7 @@ absolutism = {
 	core_decay_on_your_own = -0.5
 	monthly_ottoman_decadence = -0.5
 	monthly_EDG_FR3_Monarchy_power = 0.1
+	monthly_DD_ENG_iron_fist_power = 0.1
 }
 
 low_army_professionalism = {
@@ -1502,6 +1506,7 @@ power_projection = {
 	monthly_DD_ADU_caliph_power = 0.1
 	monthly_EDG_FR3_Monarchy_power = 0.1
 	monthly_DD_ML2_infarmy_power = 0.1
+	monthly_DD_ENG_iron_fist_power = 0.1
 }
 
 power_projection_25 = {
@@ -2181,14 +2186,15 @@ mamluks_regiment = {
 }
 
 geobukseon_ship = {
-	ship_durability = 0.1
+	ship_durability = 0.05
 	galley_power = 0.1
 }
 
 man_of_war_ship = {
 	#engagement_cost = -1
-	#naval_maintenance_modifier = 0.5
+	naval_maintenance_modifier = 0.25
 	naval_morale_damage = 0.15
+	ship_durability = 0.1
 }
 
 galleon_ship = {
@@ -2233,6 +2239,7 @@ innovativeness = {
 	all_power_cost	= -0.1
 	army_tradition_decay = -0.01
 	navy_tradition_decay = -0.01
+	monthly_DD_ERO_Rome_Pax_power = 0.2
 }
 
 rajput_regiment = {
@@ -2284,6 +2291,7 @@ over_governing_capacity_modifier = {
 	administrative_efficiency = -0.5
 	monthly_ottoman_decadence = 2
 	monthly_authority_power = 0.5
+	monthly_DD_ERO_Rome_Pax_power = -0.5
 }
 
 #Scales with used capacity, being at full capacity means 100% of the modifier
@@ -2333,7 +2341,7 @@ centralize_state = {
 
 # Applied once for each guru teaching
 guru_teaching = {
-	global_missionary_strength = -0.01
+	#global_missionary_strength = -0.01
 }
 
 diplomatic_reputation = {

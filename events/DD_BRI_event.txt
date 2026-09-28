@@ -1312,7 +1312,7 @@ country_event = {#情投意合
 		custom_tooltip = EDG_flavor_BRI_mission_27_a_tt
 		EDG_flavor_BRI_mission_28_a_consert_effect = yes
 		hidden_effect = {
-			country_event = { id = EDG_flavor_BRI_mission.29 days = 270 }
+			country_event = { id = EDG_flavor_BRI_mission.29 days = 100 }
 		}
 	}
 }
@@ -1359,10 +1359,10 @@ country_event = {#小让娜
 		custom_tooltip = EDG_flavor_BRI_mission_27_a_tt
 		EDG_flavor_BRI_mission_30_a_heir_effect = yes
 		hidden_effect = {
-			country_event = { id = EDG_flavor_BRI_mission.31 days = 3650 }
-			country_event = { id = EDG_flavor_BRI_mission.33 days = 1800 }
-			country_event = { id = EDG_flavor_BRI_mission.38 days = 2000 }
-			country_event = { id = EDG_flavor_BRI_mission.34 days = 2300 }
+			country_event = { id = EDG_flavor_BRI_mission.31 days = 1460 }
+			country_event = { id = EDG_flavor_BRI_mission.33 days = 365 }
+			country_event = { id = EDG_flavor_BRI_mission.38 days = 730 }
+			country_event = { id = EDG_flavor_BRI_mission.34 days = 1095 }
 		}
 	}
 }
@@ -1404,8 +1404,8 @@ country_event = {#弗朗索瓦的阴谋
 		country_event = { id = EDG_flavor_BRI_mission.32 }
 		hidden_effect = {
 			country_event = { id = EDG_flavor_BRI_mission.45 days = 200 }
-			country_event = { id = EDG_flavor_BRI_mission.45 days = 700 }
-			country_event = { id = EDG_flavor_BRI_mission.45 days = 1200 }
+			country_event = { id = EDG_flavor_BRI_mission.45 days = 600 }
+			country_event = { id = EDG_flavor_BRI_mission.45 days = 900 }
 		}
 	}
 	option = {
@@ -1425,12 +1425,18 @@ country_event = {#弗朗索瓦的阴谋
 		set_country_flag = DD_BRI_normal_world_flag
 		if = {
 			limit = {
-				FRA = {
+				any_country = {
+					has_country_flag = FRA
 					has_country_flag = DD_FRA_help_BRI_flag_FRA
 					ai = no
 				}
 			}
-			FRA = {
+			every_country = {
+				limit = {
+					has_country_flag = FRA
+					has_country_flag = DD_FRA_help_BRI_flag_FRA
+					ai = no
+				}
 				country_event = {
 					id = DD_FRA.111
 					days = 1
@@ -1473,7 +1479,7 @@ country_event = {#希望
 		}
 		EDG_flavor_BRI_mission_31_a_regency_effect = yes
 		hidden_effect = {
-			country_event = { id = EDG_flavor_BRI_mission.35 days = 300 }
+			country_event = { id = EDG_flavor_BRI_mission.35 days = 150 }
 		}
 		set_global_flag = DD_BRI_rangna_regency
 		DD_change_primary_culture = {
@@ -1565,7 +1571,7 @@ country_event = {#密友
 			change_heir_dip = 1
 		}
 		hidden_effect = {
-			country_event = { id = EDG_flavor_BRI_mission.36 days = 300 }
+			country_event = { id = EDG_flavor_BRI_mission.36 days = 150 }
 		}
 	}
 }
@@ -1637,7 +1643,7 @@ country_event = {#莱奥·德·雷恩
 		}
 		else = { add_prestige_or_monarch_power = { amount = 5 } }
 		hidden_effect = {
-			country_event = { id = EDG_flavor_BRI_mission.39 days = 1600 }
+			country_event = { id = EDG_flavor_BRI_mission.39 days = 150 }
 		}
 	}
 }
@@ -1673,7 +1679,10 @@ country_event = {#「我回来了，我的小松鸦。」
 		ai_chance = { factor = 10 }
 		custom_tooltip = EDG_BRI_black_rangna_live_tt
 		hidden_effect = {
-			country_event = { id = EDG_flavor_BRI_mission.41 }
+			country_event = { 
+				id = EDG_flavor_BRI_mission.41 
+				days = 30
+			}
 		}
 	}
 }
@@ -1698,6 +1707,12 @@ country_event = {#机遇
 			}
 			custom_tooltip = EDG_flavor_BRI_mission_black_rangna_adm_tt
 			change_heir_adm = 1
+		}
+	}
+	after = {
+		country_event = {
+			id = EDG_flavor_BRI_mission.42
+			days = 150
 		}
 	}
 }
@@ -1778,15 +1793,18 @@ country_event = {#结局
 		ai_chance = { factor = 10 }
 		custom_tooltip = EDG_flavor_BRI_mission.44.a_tt
 		add_stability_or_adm_power = yes
-		change_adm = 1
-		change_dip = 1
-		change_mil = 1
 		EDG_flavor_BRI_mission_44_a_consert_effect = yes
 		country_event = {
 			id = EDG_flavor_BRI_mission.1
 			days = 3
 		}
 		set_country_flag = DD_BRI_range_win_flag
+		hidden_effect = {
+			add_ruler_personality = EDG_personality_BRI_white_rangna
+			remove_heir = {
+				allow_new_heir = yes
+			}
+		}
 	}
 }
 country_event = {#弗朗索瓦的暴政

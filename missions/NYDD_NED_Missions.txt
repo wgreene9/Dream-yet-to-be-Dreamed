@@ -265,10 +265,16 @@ NYDD_NED_mission1_2 = {
 		icon = the_london_steelyard
 		position = 4
 		trigger = {
+			
 			if = {
 				limit = {
 					exists = EN3
 					ai = no
+				}
+				hidden_trigger = {
+					EN3 = {
+						ai = yes
+					}
 				}
 				EN3 = {
 					OR = {
@@ -697,6 +703,7 @@ NYDD_NED_mission1_4 = {
 				}
 				treasury = 250
 			}
+			
 		}
 		provinces_to_highlight = {
 			owner = {
@@ -751,7 +758,7 @@ NYDD_NED_mission1_4 = {
 							}
 						}
 						country_event = {
-							id = DD_NED.27
+							id = DD_NED.26
 						}
 					}
 				}
@@ -1440,6 +1447,13 @@ NYDD_NED_mission2_3_HOL = {
 		icon = mission_devastate_christianity
 		position = 5
 		trigger = {
+			tag = NE8
+			if = {
+				limit = { 
+					has_ruler_flag = DD_NED_hdlk
+				}
+				has_country_modifier = DD_NED_16a_modifier
+			}
 			is_at_war = no
 			OR = {
 				ruler_age = 40
@@ -2109,6 +2123,7 @@ NYDD_NED_mission2_3_BRB = {
 		icon = generality_lands
 		position = 5
 		trigger = {
+			tag = NE9
 			stability = 1
 			all_owned_province = {
 				is_core = ROOT
@@ -2776,7 +2791,7 @@ NYDD_NED_mission3_1_conquer = {
 						}
 						AND = {
 							alliance_with = EN3
-							ENG = {
+							EN3 = {
 								trust = {
 									who = ROOT
 									value = 60
@@ -2871,6 +2886,7 @@ NYDD_NED_mission3_1_conquer = {
 								alliance_with = ENG
 							}
 							ENG = {
+								set_country_flag = ned_english_ally_target
 								save_global_event_target_as = ned_english_ally
 							}
 						}
@@ -2879,6 +2895,7 @@ NYDD_NED_mission3_1_conquer = {
 								alliance_with = EN3
 							}
 							EN3 = {
+								set_country_flag = ned_english_ally_target
 								save_global_event_target_as = ned_english_ally
 							}
 						}
@@ -2935,7 +2952,8 @@ NYDD_NED_mission3_1_conquer = {
 			if = {
 				limit = { 
 					has_country_flag = NYDD_NED_rise_up_eng_union_dip_flag
-					event_target:ned_english_ally = {
+					any_country = {
+						has_country_flag = ned_english_ally_target
 						exists = yes
 					}
 				}
@@ -2964,14 +2982,14 @@ NYDD_NED_mission3_1_conquer = {
 									AND = {
 										alliance_with = ROOT
 										culture_group = british
-										tag = event_target:ned_english_ally
+										has_country_flag = ned_english_ally_target
 									}
 									AND = {
 										is_subject = yes
 										overlord = {
 											alliance_with = ROOT
 											culture_group = british
-											tag = event_target:ned_english_ally
+											has_country_flag = ned_english_ally_target
 										}
 									}
 								}
@@ -2988,12 +3006,12 @@ NYDD_NED_mission3_1_conquer = {
 						exists = ENG
 					}
 				}
-				OR = {
-					overlord_of = EN3
-					NOT = {
-						exists = EN3
-					}
-				}
+				# OR = {
+				# 	overlord_of = EN3
+				# 	NOT = {
+				# 		exists = EN3
+				# 	}
+				# }
 				num_of_provinces_owned_or_owned_by_subjects_with = {
 					value = 20
 					OR = {
@@ -3015,7 +3033,8 @@ NYDD_NED_mission3_1_conquer = {
 				}
 				if = {
 					limit = { 
-						event_target:ned_english_ally = {
+						any_ally = {
+							has_country_flag = ned_english_ally_target
 							culture_group = british
 							num_of_cities = 10
 							num_of_owned_provinces_with = {
@@ -3027,7 +3046,10 @@ NYDD_NED_mission3_1_conquer = {
 					custom_tooltip = NYDD_NED_united_kingdom_ttyes
 					custom_tooltip = NYDD_NED_united_kingdom_tt2
 					set_country_flag = NYDD_NED_united_kingdom_dip_flag
-					event_target:ned_english_ally = {
+					every_country = {
+						limit = {
+							has_country_flag = ned_english_ally_target
+						}
 						add_trust = {
 							who = ROOT
 							value = 20
@@ -3035,8 +3057,13 @@ NYDD_NED_mission3_1_conquer = {
 						}
 						set_country_flag = NYDD_NED_united_kingdom_dip_flag
 						add_historical_friend = ROOT
+						ROOT = {
+							add_historical_friend = prev
+						}
+						hidden_effect = {
+							save_global_event_target_as = ned_english_ally
+						}
 					}
-					add_historical_friend = event_target:ned_english_ally
 					hidden_effect = {
 						save_global_event_target_as = ned_english_ally2
 					}
@@ -3048,12 +3075,21 @@ NYDD_NED_mission3_1_conquer = {
 							power = 50
 							key = NYDD_NED_united_kingdom_dip_TRADE
 						}
-						add_trade_modifier = {
-							who = event_target:ned_english_ally
-							duration = -1
-							power = 50
-							key = NYDD_NED_united_kingdom_dip_TRADE
+					
+						every_country = {
+							limit = {
+								has_country_flag = ned_english_ally_target
+							}
+							236 = {
+								add_trade_modifier = {
+									who = PREV
+									duration = -1
+									power = 50
+									key = NYDD_NED_united_kingdom_dip_TRADE
+								}
+							}
 						}
+						
 					}
 					custom_tooltip = " "
 					tooltip = {
@@ -3079,7 +3115,10 @@ NYDD_NED_mission3_1_conquer = {
 						custom_tooltip = NYDD_NED_united_kingdom_ttno
 						custom_tooltip = NYDD_NED_united_kingdom_tt2
 						set_country_flag = NYDD_NED_united_kingdom_dip_flag
-						event_target:ned_english_ally = {
+						every_country = {
+							limit = {
+								has_country_flag = ned_english_ally_target
+							}
 							add_trust = {
 								who = ROOT
 								value = 20
@@ -3087,10 +3126,9 @@ NYDD_NED_mission3_1_conquer = {
 							}
 							set_country_flag = NYDD_NED_united_kingdom_dip_flag
 							add_historical_friend = ROOT
-						}
-						add_historical_friend = event_target:ned_english_ally
-						hidden_effect = {
-							save_global_event_target_as = ned_english_ally2
+							ROOT = {
+								add_historical_friend = PREV
+							}
 						}
 						custom_tooltip = " "
 						236 = {
@@ -3100,12 +3138,21 @@ NYDD_NED_mission3_1_conquer = {
 								power = 50
 								key = NYDD_NED_united_kingdom_dip_TRADE
 							}
-							add_trade_modifier = {
-								who = event_target:ned_english_ally
-								duration = -1
-								power = 50
-								key = NYDD_NED_united_kingdom_dip_TRADE
+						
+							every_country = {
+								limit = {
+									has_country_flag = ned_english_ally_target
+								}
+								236 = {
+									add_trade_modifier = {
+										who = PREV
+										duration = -1
+										power = 50
+										key = NYDD_NED_united_kingdom_dip_TRADE
+									}
+								}
 							}
+							
 						}
 					}
 					custom_tooltip = " "
@@ -6716,12 +6763,20 @@ NYDD_NED_mission3_4_inside = {
 				limit = { 
 					has_country_flag = BRB
 				}
+				add_country_modifier = {
+					name = NYDD_NED_free_debate_modifier
+					duration = -1
+				}
 				custom_tooltip = NED_BUFF_GOVERNING_CAPACITY_PRIVILEGES
 				set_country_flag = ned_land_rights_buff_flag
 			}
 			else_if = {
 				limit = { 
 					has_country_flag = HOL
+				}
+				add_country_modifier = {
+					name = NYDD_NED_free_debate_modifier2
+					duration = -1
 				}
 				custom_tooltip = NYDD_NED_free_debate_tt2
 				set_country_flag = NYDD_NED_free_debate
@@ -8689,6 +8744,10 @@ NYDD_NED_mission3_5_colonial = {
 			}
 		}
 		effect = {
+			east_indies_superregion = {
+				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
             NYAB_NED_630_name = yes
 			630 = {
 				add_province_modifier = {

@@ -1,6 +1,7 @@
 #1
+#英格兰自治市
 NYDD_ENG_union_reform = {
-	icon = "rioting_burning"
+	icon = "fiqh_laws"
 	allow_normal_conversion = yes
 	lock_level_when_selected = yes
 	potential = {
@@ -20,6 +21,7 @@ NYDD_ENG_union_reform = {
 		cannot_become_dictatorship = yes
 		locked_government_type = yes
 		enables_plutocratic_idea_group = yes
+		can_not_lottery_reform = yes
 	}
 	conditional = {
 		allow = { }
@@ -30,3 +32,645 @@ NYDD_ENG_union_reform = {
 		factor = 0.5 #generic
 	}
 }
+#英格兰共和制
+NYDD_ENG_republic_reform = {
+	icon = "ballot_box"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_ENG_republic_reform
+	}
+	modifiers = {
+		trade_efficiency = 0.1
+		trade_steering = 0.1
+		merchants = 1
+		max_absolutism = -10
+		max_possible_parliament_seats = 32
+	}
+	republican_name = no
+	has_term_election = yes
+	duration = 4
+	custom_attributes = {
+		cannot_become_dictatorship = yes
+		locked_government_type = yes
+		enables_plutocratic_idea_group = yes
+		english_parliament = yes
+		can_not_lottery_reform = yes
+	}
+	conditional = {
+		allow = { }
+		can_use_trade_post = yes
+		has_parliament = yes
+	}
+	can_form_trade_league = yes
+	government_abilities = {
+		DD_ENG_iron_fist_mechanic
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#不列颠联盟
+NYDD_ENG_union_reform2 = {
+	icon = "ballot_box"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_ENG_union_reform2
+	}
+	modifiers = {
+		trade_efficiency = 0.1
+		trade_steering = 0.1
+		merchants = 1
+		max_possible_parliament_seats = 32
+	}
+	republican_name = no
+	has_term_election = yes
+	duration = 4
+	custom_attributes = {
+		cannot_become_dictatorship = yes
+		locked_government_type = yes
+		enables_plutocratic_idea_group = yes
+		english_parliament = yes
+		can_not_lottery_reform = yes
+	}
+	conditional = {
+		allow = { }
+		can_use_trade_post = yes
+		has_parliament = yes
+	}
+	can_form_trade_league = yes
+	government_abilities = {
+		DD_ENG_iron_fist_mechanic
+	}
+	assimilation_cultures = {
+		british = {
+			merchants = 1
+		}
+		scandinavian = {
+			has_carolean = yes
+			amount_of_carolean = 0.1
+			effect = {
+				if = {
+					limit = { 
+						has_dlc = "Lions of the North"
+					}
+					custom_tooltip = NYDD_ENG_union_reform2_tt
+					set_country_flag = DD_ENG_unlock_carolean_reform_flag
+				}
+			}
+		}
+		french = {
+			cavalry_shock = 0.25
+		}
+		gaelic = {
+			infantry_shock = 0.25
+		}
+		germanic = {
+			infantry_fire = 0.25
+		}
+		iberian = {
+			heavy_ship_power = 0.15
+		}
+		latin = {
+			administrative_efficiency = 0.05
+		}
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#英格兰君主制
+NYDD_ENG_monarchy_reform = {
+	icon = "elective_monarchy"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_ENG_monarchy_reform
+	}
+	modifiers = {
+		nobles_influence_modifier = 0.1
+		nobles_loyalty_modifier = 0.1
+		legitimacy = 1
+		same_culture_advisor_cost = -0.2
+		global_manpower_modifier = 0.1
+		max_possible_parliament_seats = 32
+	}
+	maintain_dynasty = yes
+	custom_attributes = {
+		english_parliament = yes
+	}
+	conditional = {
+		allow = { }
+		has_parliament = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#英法联合王国
+NYDD_ENG_french_unite_kindom_reform = {
+	icon = "feudal_france_reform"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_ENG_french_unite_kindom_reform
+	}
+	modifiers = {
+		nobles_influence_modifier = 0.05
+		nobles_loyalty_modifier = 0.1
+		legitimacy = 1
+		same_culture_advisor_cost = -0.2
+		global_manpower_modifier = 0.2
+		land_forcelimit_modifier = 0.2
+		max_possible_parliament_seats = 64
+	}
+	custom_attributes = {
+		english_parliament = yes
+		buffed_strong_duchies = yes
+		can_force_issue_through = yes
+	}
+	conditional = {
+		allow = { }
+		has_parliament = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#新北海帝国
+NYDD_ENG_northsea_kindom_reform = {
+	icon = "ENG_northsea"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_ENG_northsea_kindom_reform
+	}
+	modifiers = {
+		nobles_influence_modifier = 0.05
+		nobles_loyalty_modifier = 0.1
+		legitimacy = 1
+		same_culture_advisor_cost = -0.2
+		heavy_ship_power = 0.1
+		heavy_ship_cost = -0.2
+		max_possible_parliament_seats = 64
+	}
+	custom_attributes = {
+		english_parliament = yes
+		can_force_issue_through = yes
+	}
+	conditional = {
+		allow = { }
+		has_parliament = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#联合王国
+NYDD_ENG_unite_kindom_reform = {
+	icon = "ENG_unite"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_ENG_unite_kindom_reform
+	}
+	modifiers = {
+		nobles_loyalty_modifier = 0.1
+		legitimacy = 1
+		same_culture_advisor_cost = -0.2
+		num_accepted_cultures = 2
+		promote_culture_cost = -0.75
+		manpower_in_accepted_culture_provinces = 0.20
+		max_possible_parliament_seats = 32
+	}
+	custom_attributes = {
+		english_parliament = yes
+		accept_culture_2_unrest_nationlism = yes
+		can_force_issue_through = yes
+	}
+	conditional = {
+		allow = { }
+		has_parliament = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#大不列颠王国
+NYDD_ENG_british_kindom_reform = {
+	icon = "british_monarchy"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_ENG_british_kindom_reform
+	}
+	modifiers = {
+		nobles_loyalty_modifier = 0.1
+		legitimacy = 1
+		same_culture_advisor_cost = -0.2
+		manpower_in_own_culture_provinces = 0.25
+		culture_conversion_time = -0.1
+		culture_conversion_cost = -0.1
+		max_possible_parliament_seats = 32
+	}
+	custom_attributes = {
+		english_parliament = yes
+		increase_nobles_loyalty_per_culture_conversion = yes
+		free_religious_culture = yes
+		can_force_issue_through = yes
+	}
+	conditional = {
+		allow = { }
+		has_parliament = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#神圣不列颠尼亚帝国
+NYDD_ENG_HRE_reform = {
+	icon = "holy_roman_emperor"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_ENG_HRE_reform
+	}
+	modifiers = {
+		nobles_influence_modifier = 0.1
+		nobles_loyalty_modifier = 0.1
+		legitimacy = 1
+		max_possible_parliament_seats = 32
+		imperial_authority = 0.25
+		diplomatic_reputation = 2
+	}
+	maintain_dynasty = yes
+	custom_attributes = {
+		english_parliament = yes
+		can_force_issue_through = yes
+	}
+	conditional = {
+		allow = { }
+		has_parliament = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#不列颠影子王国
+NYDD_ENG_shadow_reform = {
+	icon = "rioting_burning_2"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_ENG_shadow_reform
+	}
+	modifiers = {
+		legitimacy = 1
+		max_possible_parliament_seats = 32
+		monarch_lifespan = 0.5
+		advisor_pool = 3
+		free_policy = 3
+	}
+	maintain_dynasty = yes
+	custom_attributes = {
+		english_parliament = yes
+		can_force_issue_through = yes
+	}
+	conditional = {
+		allow = { }
+		has_parliament = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#2
+# 两英勋贵
+NYDD_ENG_old_noble_reform = {
+	icon = "tribal_centralize_power"
+	allow_normal_conversion = yes
+	potential = {
+		has_country_flag = EN3
+	}
+	modifiers = {
+		nobles_loyalty_modifier = 0.1
+		nobles_influence_modifier = 0.1
+		global_manpower_modifier = 0.1
+		army_tradition = 1
+	}
+	
+	custom_attributes = {
+		seizing_land_no_rebels_from_estate_nobles = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+# 联合王庭
+NYDD_ENG_french_noble_reform = {
+	icon = "paper_with_seal"
+	allow_normal_conversion = yes
+	potential = {
+		has_country_flag = EN3
+		has_country_flag = DD_ENG_anjou_path_flag
+	}
+	modifiers = {
+		nobles_loyalty_modifier = 0.1
+		nobles_influence_modifier = 0.1
+		global_tax_modifier = 0.1
+		manpower_recovery_speed = 0.1
+	}
+	
+	custom_attributes = {
+		free_noble_levies = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+# 承认维京贵族
+NYDD_ENG_viking_noble_reform = {
+	icon = "blackmailing"
+	allow_normal_conversion = yes
+	potential = {
+		has_country_flag = EN3
+		has_country_flag = DD_ENG_northsea_path_flag
+		NOT = {
+			tag = GB4
+		}
+	}
+	modifiers = {
+		shock_damage = 0.05
+		nobles_loyalty_modifier = 0.05
+		possible_mil_policy = 1
+		num_accepted_cultures = 1
+	}
+	effect = {
+		add_accepted_culture_or_dip_power = {
+			culture = yovik_sca
+			value = 100
+		}
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+# 英丹集团
+NYDD_ENG_viking_noble_reform2 = {
+	icon = "allotment_system"
+	allow_normal_conversion = yes
+	potential = {
+		has_country_flag = EN3
+		has_country_flag = DD_ENG_northsea_path_flag
+		tag = GB4
+	}
+	modifiers = {
+		shock_damage = 0.1
+		nobles_loyalty_modifier = 0.1
+		possible_mil_policy = 1
+		free_mil_policy = 1
+	}
+	custom_attributes = {
+		viking_warrior_20_manpower = yes
+	}
+	effect = {
+		hidden_effect = {
+			add_country_modifier = {
+				name = viking_warrior_20_manpower_modifier
+				duration = -1
+			}
+		}
+	}
+	removed_effect = {
+		remove_country_modifier = viking_warrior_20_manpower_modifier
+	}
+	post_removed_effect = {
+		remove_country_modifier = viking_warrior_20_manpower_modifier
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+# 贵胄议员
+NYDD_ENG_old_noble_rep_reform = {
+	icon = "soldiers_2"
+	allow_normal_conversion = yes
+	potential = {
+		has_country_flag = EN3
+		government = republic
+	}
+	modifiers = {
+		nobles_loyalty_modifier = 0.1
+		nobles_influence_modifier = 0.1
+		global_manpower_modifier = 0.15
+		parliament_backing_chance = 0.25
+	}
+	
+	custom_attributes = {
+		
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#3
+# 不列颠至上
+NYDD_ENG_centralize_reform = {
+	icon = "king"
+	allow_normal_conversion = yes
+	potential = {
+		has_country_flag = EN3
+	}
+	modifiers = {
+		centralize_state_cost = -0.5
+		governing_capacity_modifier = 0.1
+		state_governing_cost = -0.05
+	}
+	custom_attributes = {
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+# 不列颠团结
+NYDD_ENG_decentralize_reform = {
+	icon = "judge"
+	allow_normal_conversion = yes
+	potential = {
+		has_country_flag = EN3
+	}
+	modifiers = {
+		num_accepted_cultures = 2
+		manpower_in_accepted_culture_provinces = 0.1
+		possible_policy = 1
+		all_estate_loyalty_equilibrium = 0.05
+	}
+	
+	custom_attributes = {
+		
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#5
+# 重组瓦兰吉卫队
+NYDD_ENG_viking_guard_reform = {
+	icon = "musketeers_reform"
+	allow_normal_conversion = yes
+	potential = {
+		has_country_flag = EN3
+		OR = {
+			has_country_flag = DD_ENG_northsea_path_flag
+			has_country_flag = DD_ENG_unlock_carolean_reform_flag
+		}
+		has_dlc = "Lions of the North"
+	}
+	modifiers = {
+		has_carolean = yes
+		amount_of_carolean = 0.1
+		shock_damage = 0.1
+	}
+	
+	custom_attributes = {
+		viking_warrior_5_discipline = yes
+	}
+	effect = {
+		hidden_effect = {
+			add_country_modifier = {
+				name = viking_warrior_5_discipline_modifier
+				duration = -1
+			}
+			every_owned_province = {
+				limit = {
+					region = british_isles_region
+				}
+				add_permanent_province_modifier = {
+					name = NYDD_ENG_understand_norse_modifier2
+					duration = -1
+					hidden = yes
+				}
+			}
+		}
+	}
+	removed_effect = {
+		remove_country_modifier = viking_warrior_5_discipline_modifier
+	}
+	post_removed_effect = {
+		remove_country_modifier = viking_warrior_5_discipline_modifier
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+# 北海帝国海军
+NYDD_ENG_viking_navy_reform = {
+	icon = "great_sea"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_country_flag = EN3
+		has_country_flag = DD_ENG_northsea_path_flag
+	}
+	modifiers = {
+		naval_forcelimit_modifier = 0.2
+		max_flagships = 2
+		flagship_durability = 1
+		naval_maintenance_modifier = -0.5
+	}
+	allow_draft_transport_ships = yes
+	
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+# 长弓训练
+NYDD_ENG_longbow_reform = {
+	icon = "soldiers_3"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_country_flag = EN3
+		NOT = {
+			has_country_flag = DD_ENG_northsea_path_flag
+		}
+	}
+	modifiers = {
+		fire_damage = 0.1
+		infantry_cost = -0.1
+		land_maintenance_modifier = -0.1
+	}
+	
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#6
+# 巡回王庭
+NYDD_ENG_kingcourt_reform = {
+	icon = "assembly_hall"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_country_flag = EN3
+	}
+	modifiers = {
+        yearly_corruption = -0.1
+		state_maintenance_modifier = -0.33
+        move_capital_cost_modifier = -0.5
+	}
+	
+	custom_attributes = {
+		can_force_issue_through = yes
+		unlock_special_state_edicts = yes
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+# 王家内阁
+NYDD_ENG_neige_reform = {
+	icon = "national_constituent_reform"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_country_flag = EN3
+		has_country_flag = DD_ENG_medici_path_flag
+	}
+	modifiers = {
+		advisor_pool = 1
+		advisor_cost = -0.1
+		reform_progress_growth = 0.25
+	}
+	
+	custom_attributes = {
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#9
+# 欧洲之主
+NYDD_ENG_master_of_eu_reform = {
+	icon = "holy_roman_emperor"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_country_flag = EN3
+		has_country_flag = DD_ENG_german_path_flag
+	}
+	modifiers = {
+		max_absolutism_effect = 0.2
+		max_absolutism = 20
+		yearly_absolutism = 1
+		imperial_authority = 0.25
+	}
+	
+	custom_attributes = {
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+

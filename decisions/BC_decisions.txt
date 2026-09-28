@@ -1,4 +1,60 @@
 country_decisions = {
+	ERO_stop_culture_integrate = {
+		major = yes
+		color = { 130 90 170 }
+		potential = {
+			has_government_mechanic = ERO_revanchism_power_mechanic
+			has_country_flag = ERO_integrating_flag
+		}
+		allow = {
+			hidden_trigger = {
+				has_government_mechanic = ERO_revanchism_power_mechanic
+			}
+			is_at_war = no
+			stability = 1
+		}
+		effect = {
+			custom_tooltip = ERO_stop_culture_integrate_tt
+			add_stability = -2
+			set_country_flag = ERO_stop_culture_integrate_flag
+			custom_tooltip = " "
+			freeze_government_power = {
+				mechanic_type = ERO_Rome_cultural_unity_mechanic
+				power_type = ERO_Rome_cultural_unity
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	ERO_continue_culture_integrate = {
+		major = yes
+		color = { 130 90 170 }
+		potential = {
+			has_government_mechanic = ERO_revanchism_power_mechanic
+			has_country_flag = ERO_stop_culture_integrate_flag
+		}
+		allow = {
+			hidden_trigger = {
+				has_government_mechanic = ERO_revanchism_power_mechanic
+			}
+			is_at_war = no
+			stability = 1
+		}
+		effect = {
+			custom_tooltip = ERO_continue_culture_integrate_tt
+			add_stability = -1
+			clr_country_flag = ERO_stop_culture_integrate_flag
+			custom_tooltip = " "
+			unfreeze_government_power = {
+				mechanic_type = ERO_Rome_cultural_unity_mechanic
+				power_type = ERO_Rome_cultural_unity
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
 	ERO_show_culture_can_greek = {
 		major = yes
 		color = { 130 90 170 }
@@ -625,6 +681,7 @@ country_decisions = {
 			}
 		}
 		effect = {
+			set_country_flag = ERO_integrating_flag
 			country_event = { id = DD_SAN.62 }
 			custom_tooltip = ERO_pick_culture_to_integrate_tt
 			if = {
@@ -735,7 +792,7 @@ country_decisions = {
 			else = {
 				custom_tooltip = ERO_integrated_maghreb_no
 			}
-
+			
 		}
 	}
 }

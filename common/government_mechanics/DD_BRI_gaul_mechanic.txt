@@ -11,45 +11,55 @@ EDG_FR3_Monarchy_ability = {
 			reset_on_new_ruler = no
 			scaled_modifier = {
 				modifier = {
-					manpower_in_own_culture_provinces = 0.5
+					manpower_in_own_culture_provinces = 0.25
 					special_unit_forcelimit = 0.2
 					development_cost_in_primary_culture = -0.2
 					same_culture_advisor_cost = -0.25
-					culture_conversion_cost = -0.25
-					culture_conversion_time = -0.25
-					
 				}
 			}
 		}
-
-
  	}
 
  	interactions = {
 		EDG_FR3_Monarchy_interactions_1 = {#开展节日庆典
 			icon = GFX_mechanic_EDG_FR3_government_1
 			cost_type = EDG_FR3_Monarchy_power
-			cost = 10
+			cost = 25
 			cooldown_years = 10
  			trigger = {
-
+				adm_power_cost = 50
  			}
  			effect = {
-				add_adm_power = -50
-				random_owned_province = {
-					limit = { not = { culture = root } }
-					change_culture = root
-				}
+				adm_power_cost = 50
 				custom_tooltip = EDG_FR3_Monarchy_interactions_1_tt
 				tooltip = {
 					add_devastation = -10
 					add_local_autonomy = -10
 				}
+				custom_tooltip = EDG_FR3_Monarchy_interactions_1_tt2
+				tooltip = {
+					add_province_modifier = {
+						name = EDG_FR3_Monarchy_interactions_1_modifier
+						duration = 3650
+					}
+				}
 				hidden_effect = {
 					every_owned_province = {
-						limit = { culture = briton }
+						limit = { culture = ROOT }
 						add_devastation = -10
 						add_local_autonomy = -10
+					}
+					every_owned_province = {
+						limit = {
+							NOT = {
+								culture_group = ROOT
+							}
+						}
+						remove_province_modifier = EDG_FR3_Monarchy_interactions_1_modifier
+						add_province_modifier = {
+							name = EDG_FR3_Monarchy_interactions_1_modifier
+							duration = 3650
+						}
 					}
 				}
  			}
@@ -60,13 +70,13 @@ EDG_FR3_Monarchy_ability = {
 		EDG_FR3_Monarchy_interactions_2 = {#开展国际商贸
 			icon = GFX_mechanic_EDG_FR3_government_2
 			cost_type = EDG_FR3_Monarchy_power
-			cost = 10
+			cost = 25
 			cooldown_years = 10
 			trigger = {
-
+				dip_power_cost = 50
 			}
 			effect = {
-				add_dip_power = -50
+				dip_power_cost = 50
 
 				custom_tooltip = EDG_SPACE_TT
 				custom_tooltip = EDG_FR3_Monarchy_interactions_2_tt
@@ -99,7 +109,7 @@ EDG_FR3_Monarchy_ability = {
 			cost = 10
 			cooldown_years = 10
 			trigger = {
-
+				mil_power = 50
 			}
 			effect = {
 				add_mil_power = -50
@@ -141,6 +151,6 @@ EDG_FR3_Monarchy_ability = {
 			}
 		}
  	}
- }
+}
 
 

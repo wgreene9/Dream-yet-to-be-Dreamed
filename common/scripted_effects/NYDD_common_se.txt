@@ -1,3 +1,231 @@
+
+# DD_apply_join_empire_effect = {
+# 	if = {
+# 		limit = { 
+# 			hre_size = 1
+# 			is_part_of_hre = no
+# 		}
+# 		hidden_effect = {
+# 			save_global_event_target_as = hre_join_country
+# 		}
+# 		if = {
+# 			limit = { 
+# 				active_imperial_incident = any
+# 			}
+# 			emperor = {
+# 				country_event = {
+# 					id = DD_HRE.21
+# 				}
+# 			}
+# 		}
+# 		else = {
+# 			set_imperial_incident = incident_join_empire
+# 		}
+# 	}
+# }
+DD_unite_orthodox_effect = {
+	change_religion = orthodox
+	hidden_effect = {
+		set_ruler_religion = orthodox
+		if = {
+			limit = {
+				has_heir = yes
+				heir_religion = this
+			}
+			set_heir_religion = orthodox
+		}
+		if = {
+			limit = {
+				has_consort = yes
+				consort_religion = this
+			}
+			set_consort_religion = orthodox
+		}
+		every_province = {
+			limit = {
+				OR = {
+					religion = rus_orthodox
+					religion = greek_orthodox
+				}
+			}
+			change_religion = orthodox
+		}
+		every_country = {
+			limit = {
+				OR = {
+					religion = rus_orthodox
+					religion = greek_orthodox
+				}
+			}
+			change_religion = orthodox
+			set_ruler_religion = orthodox
+			set_heir_religion = orthodox
+			set_consort_religion = orthodox
+		}
+		every_country = {
+			limit = {
+				OR = {
+					ruler_religion = rus_orthodox
+					ruler_religion = greek_orthodox
+				}
+			}
+			set_ruler_religion = orthodox
+		}
+		every_country = {
+			limit = {
+				OR = {
+					heir_religion = rus_orthodox
+					heir_religion = greek_orthodox
+				}
+			}
+			set_heir_religion = orthodox
+		}
+		every_country = {
+			limit = {
+				OR = {
+					consort_religion = rus_orthodox
+					consort_religion = greek_orthodox
+				}
+			}
+			set_consort_religion = orthodox
+		}
+	}
+}
+DD_release_subject = {
+	hidden_effect = {
+		if = {
+			limit = {
+				NOT = {
+					exists = $tag$
+				}
+			}
+			every_province = {
+				remove_core = $tag$
+			}
+			random_province = {
+				limit = {
+					country_or_subject_holds = ROOT
+					$scope$
+				}
+				cede_province = ROOT
+				add_core = $tag$
+				remove_core = ROOT
+			}
+			release = $tag$
+			$tag$ = {
+				NYDD_country_start_effect = yes
+				change_religion = ROOT
+			}
+		}
+		every_province = {
+			limit = {
+				country_or_subject_holds = ROOT
+				$scope$
+			}
+			cede_province = $tag$
+			add_core = $tag$
+			remove_core = ROOT
+		}
+	}
+	create_subject = {
+		subject_type = $subject$
+		subject = $tag$
+	}
+	hidden_effect = {
+		$tag$ = {
+			change_religion = ROOT
+			$plus$
+		}
+	}
+}
+DD_HRE_council_effect = {
+	custom_tooltip = DD_HRE_19_every
+	add_country_modifier = {
+		name = DD_HRE_19$num$_modifier
+		duration = 3650
+	}
+	hidden_effect = {
+		every_country = {
+			limit = {
+				religion = empire_catholic
+			}
+			add_country_modifier = {
+				name = DD_HRE_19$num$_modifier
+				duration = 3650
+			}
+		}
+		1 = {
+			set_variable = {
+				which = 19$num$_modifier
+				value = 4
+			}
+		}
+	}
+	[[type]
+	set_country_flag = DD_choose_council_modifier_$type$
+	custom_tooltip = DD_HRE_19_tt_$type$
+	]
+}
+DD_HRE_council_effect_after = {
+	1 = { subtract_variable = { 19a1_modifier = 1 } }
+	1 = { subtract_variable = { 19a2_modifier = 1 } }
+	1 = { subtract_variable = { 19a3_modifier = 1 } }
+	1 = { subtract_variable = { 19b1_modifier = 1 } }
+	1 = { subtract_variable = { 19b2_modifier = 1 } }
+	1 = { subtract_variable = { 19c1_modifier = 1 } }
+	1 = { subtract_variable = { 19c2_modifier = 1 } }
+	1 = { subtract_variable = { 19c3_modifier = 1 } }
+	1 = { subtract_variable = { 19d1_modifier = 1 } }
+	1 = { subtract_variable = { 19d2_modifier = 1 } }
+	1 = { subtract_variable = { 19d3_modifier = 1 } }
+	1 = { subtract_variable = { 19e1_modifier = 1 } }
+	1 = { subtract_variable = { 19e2_modifier = 1 } }
+	1 = { subtract_variable = { 19e3_modifier = 1 } }
+}
+DD_HRE_council_effect_after2 = {
+	clr_country_flag = DD_choose_council_modifier_a
+	clr_country_flag = DD_choose_council_modifier_b
+	clr_country_flag = DD_choose_council_modifier_c
+	clr_country_flag = DD_choose_council_modifier_d
+	clr_country_flag = DD_choose_council_modifier_e
+}
+DD_seize_colony = {
+	if = {
+		limit = { 
+			is_empty = yes
+		}
+		if = {
+			limit = { 
+				NOT = { native_size = 1 }
+			}
+			cede_province = ROOT
+			add_core = ROOT
+			change_religion = ROOT
+			change_culture = ROOT
+		}
+		else = {
+			add_siberian_construction = 1
+		}
+	}
+	else_if = {
+		limit = { 
+			owned_by = ROOT
+		}
+		if = {
+			limit = { 
+				is_city = no
+			}
+			add_colonysize = 400
+		}
+		else = {
+			add_random_development = 2
+		}
+	}
+	else = {
+		add_permanent_claim = ROOT
+	}
+}
+
 NYDD_NED_city_graud_reward = {
 	if = {
 		limit = { 
@@ -10,7 +238,6 @@ NYDD_NED_city_graud_reward = {
         	    has_forcelimit_building_trigger = yes
 			}
 		}
-		
 		if = {
 			limit = { 
 				has_manpower_building_trigger = yes
@@ -45,16 +272,30 @@ DD_NED_release_subject = {
 				subject_type = DD_commissaris_subject
 				subject = $tag$
 			}
+			hidden_effect = {
+				$tag$ = {
+					change_government = republic
+					add_government_reform = DD_NED_subject_reform2
+				}
+			}
 		}
 		else = {
 			create_subject = {
 				subject_type = DD_NED_subject
 				subject = $tag$
 			}
+			hidden_effect = {
+				$tag$ = {
+					change_government = republic
+					add_government_reform = DD_NED_subject_reform
+				}
+			}
 		}
+		
 	}
 }
 DD_NED_remove_com_effect = {
+	
 	if = {
 		limit = { 
 			OR = {
@@ -139,13 +380,13 @@ DD_join_2nd_german_war = {
 		tooltip = {
 			add_treasury = -100
 			add_manpower = -10
-			event_target:north_fed_leader = {
+			BRA = {
 				add_manpower = 10
 				add_treasury = 100
 			}
 		}
 		hidden_effect = {
-			event_target:north_fed_leader = {
+			BRA = {
 				country_event = {
 					id = DD_BRA.95
 				}
@@ -153,7 +394,12 @@ DD_join_2nd_german_war = {
 		}
 	}
 	else = {
-		join_all_offensive_wars_of = event_target:north_fed_leader
+		if = {
+			limit = { 
+				is_subject = no
+			}
+			join_all_offensive_wars_of = BRA
+		}
 	}
 }
 DD_create_great_normandy = {
@@ -218,6 +464,7 @@ DD_create_great_normandy = {
 		inherit = PIC
 		inherit = BRI
 		override_country_name = GREAT_NRM_NAME
+		set_government_rank = 2
 	}
 	if = {
 		limit = { 
@@ -248,15 +495,42 @@ DD_NED_what_is_NED_subject = {
 			NOT = {
 				has_country_flag = DD_NED_what_is_NED_subject
 			}
+			OR = {
+				is_subject = yes
+				NOT = {
+					has_country_flag = BRB
+				}
+			}
 		}
 		custom_tooltip = " "
 		custom_tooltip = DD_NED_subject_long_desc
 		set_country_flag = DD_NED_what_is_NED_subject
+		if = {
+			limit = { 
+				has_country_flag = BRB
+				is_subject = yes
+			}
+			custom_tooltip = DD_NED_subject_tips_BRB
+		}
+	}
+	if = {
+		limit = { 
+			NOT = {
+				has_country_flag = DD_NED_what_is_BRB_subject
+			}
+			has_country_flag = BRB
+			is_subject = no
+		}
+		custom_tooltip = " "
+		custom_tooltip = DD_NED_subject_long_desc
+		set_country_flag = DD_NED_what_is_BRB_subject
 	}
 }
 DD_NED_remove_SWA_modifier_when_free = {
 
 	hidden_effect = {
+		remove_country_modifier = DD_NED_14b_modifier
+		remove_country_modifier = DD_NED_1a_modifier
 		every_country = {
 			remove_country_modifier = DD_NED_14b_modifier
 			remove_country_modifier = DD_NED_1a_modifier
@@ -439,7 +713,32 @@ DD_NED_on_rebel_start_tooltip = {
 			BRB = {
 				add_treasury = 100
 			}
+			hidden_effect = {
+				every_country = {
+					limit = {
+						has_country_flag = DD_NED_english_ally_flag
+					}
+					reverse_add_opinion = {
+						who = BRB
+						modifier = DD_support_us_in_ned_rebel_op
+					}
+				}
+			}
 			custom_tooltip = " "
+		}
+		#英格兰玩家干涉
+		if = {
+			limit = { 
+				any_country = {
+					has_country_flag = DD_ENG_help_BRB_flag
+				}
+			}
+			every_country = {
+				limit = {
+					has_country_flag = DD_NED_english_ally_flag
+				}
+				join_all_defensive_wars_of = BRB
+			}
 		}
 	}
 	if = {
@@ -456,6 +755,12 @@ DD_NED_on_rebel_start_tooltip = {
 				has_country_flag = DD_NED_english_ally_flag
 			}
 			join_all_offensive_wars_of = HOL
+			hidden_effect = {
+				reverse_add_opinion = {
+					who = HOL
+					modifier = DD_support_us_in_ned_rebel_op
+				}
+			}
 		}
 		custom_tooltip = " "
 	}
@@ -806,6 +1111,10 @@ DD_remove_subject_opinion = {
 	remove_opinion = {
 		who = ROOT
 		modifier = they_force_unioned_us
+	}
+	remove_opinion = {
+		who = ROOT
+		modifier = aggressive_expansion
 	}
 }
 DD_NED_update_reforming_modifier = {
@@ -3296,16 +3605,6 @@ DD_GER_inside_modifier_effect = {
 DD_german_nervous_calc_effect = {
 	if = {
 		limit = {
-			any_war_enemy_country = {
-				is_part_of_hre = yes
-			}
-		}
-		DD_change_german_nervous = {
-			amount = 0.1
-		}
-	}
-	if = {
-		limit = {
 			1 = {
 				NOT = {
 					check_variable = {
@@ -3320,7 +3619,22 @@ DD_german_nervous_calc_effect = {
 			}
 		}
 	}
-
+	if = {
+		limit = {
+			any_war_enemy_country = {
+				is_part_of_hre = yes
+			}
+		}
+		DD_change_german_nervous = {
+			amount = 0.1
+		}
+	}
+	1 = {
+		change_variable = {
+			which = german_nervous_var
+			which = german_nervous_var_monthly
+		}
+	}
 }
 DD_BRA_monarch = {
 	hidden_effect = {
@@ -4109,7 +4423,13 @@ DD_germanize_effect = {
 	}
 	else_if = {
 		limit = {
-			culture = swedish
+			OR = {
+				culture = swedish
+				culture = svea_sca
+				culture = skane_sca
+				culture = gota_sca
+				culture = norrland_sca
+			}
 		}
 		change_culture = Schweden_germanic
 	}
@@ -4178,11 +4498,6 @@ DD_BRA_set_german_ally_subject = {
 			cede_province = $tag$
 			add_core = $tag$
 			remove_core = ROOT
-		}
-		$tag$ = {
-			change_religion = ROOT
-			change_government = monarchy
-			add_government_reform = feudalism_reform
 		}
 		every_province = {
 			limit = {
@@ -5657,22 +5972,26 @@ DD_EN9_electon_effect = {
 			}
 			has_owner_accepted_culture = yes
 		}
+		change_variable = {
+			wnd_vote = 2
+		}
+		#机制已经重置，现在新英格兰不可成为文化母国来接纳。
 		#帝国级时由于全接纳，所以削弱成1
-		if = {
-			limit = {
-				owner = {
-					government_rank = 3
-				}
-			}
-			change_variable = {
-				wnd_vote = 1
-			}
-		}
-		else = {
-			change_variable = {
-				wnd_vote = 2
-			}
-		}
+		# if = {
+		# 	limit = {
+		# 		owner = {
+		# 			government_rank = 3
+		# 		}
+		# 	}
+		# 	change_variable = {
+		# 		wnd_vote = 1
+		# 	}
+		# }
+		# else = {
+		# 	change_variable = {
+		# 		wnd_vote = 2
+		# 	}
+		# }
 	}
 	#摩尔人和异教徒宁愿支持新英格兰人也不支持伊比利亚人
 	if = {
@@ -6139,6 +6458,7 @@ DD_extend_golden_age_or_reset = {
 		}
 		reset_golden_age = yes
 	}
+	custom_tooltip = " "
 }
 
 
@@ -6887,13 +7207,7 @@ NYDD_release_a_country_as_subject_effect = {
 		}
 	}
 	$tag$ = {
-		capital_scope = {
-			hidden_effect = {
-				$tag$ = {
-					change_religion = PREV
-				}
-			}
-		}
+		change_religion = ROOT
 		NYDD_country_start_effect = yes
 	}
 }
@@ -7179,7 +7493,7 @@ NYDD_KSA_burn_city_effect = {
 		}
 	}
 }
-
+#殖民动态理念
 NYCE_colony_S_modifier_effect = {
 	random_list = {
 		5 = {
@@ -7229,7 +7543,7 @@ NYCE_colony_S_modifier_effect = {
 			}
 			modifier = {
 				factor = 2
-				ROOT = {
+				owner = {
 					any_owned_province = {
 						unrest = 1
 					}
@@ -7301,7 +7615,7 @@ NYCE_colony_S_modifier_effect = {
 			}
 			modifier = {
 				factor = 2
-				ROOT = {
+				owner = {
 					any_owned_province = {
 						continent = africa
 					}
@@ -7309,7 +7623,7 @@ NYCE_colony_S_modifier_effect = {
 			}
 			modifier = {
 				factor = 3
-				ROOT = {
+				owner = {
 					any_owned_province = {
 						trade_goods = slaves
 					}
@@ -7364,20 +7678,20 @@ NYCE_colony_S_modifier_effect = {
 		10 = {
 			set_province_flag = NYCE_colony_nothinghere
 		}
-		5 = {
-			add_permanent_province_modifier = {
-				name = ned_colonial_outpost_modifier
-				duration = -1
-			}
-			modifier = {
-				factor = 0
-				NOT = {
-					OR = {
-						has_country_flag = NED
-						has_country_flag = HOL
-						has_country_flag = BRB
+		10 = {
+			if = {
+				limit = { 
+					owner = {
+						has_country_modifier = ab_NED_ability
 					}
 				}
+				add_permanent_province_modifier = {
+					name = ned_colonial_outpost_modifier
+					duration = -1
+				}
+			}
+			else = {
+				set_province_flag = NYCE_colony_nothinghere
 			}
 		}
 	}

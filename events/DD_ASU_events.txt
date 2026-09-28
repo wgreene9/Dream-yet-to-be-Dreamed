@@ -1321,6 +1321,7 @@ country_event = {
 	picture = GOOD_WITH_MONARCH_eventPicture
 
 	is_triggered_only = yes
+	fire_only_once = yes
 	trigger = {
 		has_country_flag = DD_ASU_normal_path_flag
 	}
@@ -1375,6 +1376,7 @@ country_event = {
 	picture = GOOD_WITH_MONARCH_eventPicture
 
 	is_triggered_only = yes
+	fire_only_once = yes
 	major = yes
 	trigger = {
 		has_country_flag = DD_ASU_LON_path_flag
@@ -1427,6 +1429,7 @@ country_event = {
 	picture = RELIGIOUS_WARS_eventPicture
 
 	is_triggered_only = yes
+	fire_only_once = yes
 	major = yes
 	trigger = {
 		has_country_flag = DD_ASU_CAS_path_flag
@@ -4636,10 +4639,13 @@ country_event = {
 	picture = CULTURE_eventPicture
 
 	is_triggered_only = yes
+	trigger = {
+		ai = no
+	}
 	option = {
 		name = DD_ASU_89a
 
-	}
+	} 
 	option = {
 		name = DD_ASU_89b
 		restore_country_color = yes

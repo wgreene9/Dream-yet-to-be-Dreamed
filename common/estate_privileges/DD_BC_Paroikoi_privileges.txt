@@ -123,8 +123,13 @@ estate_Paroikoi_ban_on_minority_enlistment = { #参军禁令
 			NOT = { culture_group = byzantine }
 		}
 	}
+	can_select = {
+		NOT = {
+			has_estate_privilege = estate_Paroikoi_manpower
+		}
+	}
 	can_revoke = {
-		always = no
+		#always = no
 	} 	#国家是否可以撤销特权的条件
 	on_granted = {
 		custom_tooltip = estate_Paroikoi_minority_gt
@@ -262,6 +267,11 @@ estate_Paroikoi_manpower = { #特许参军
 	is_valid = {
 		any_owned_province = {
 			NOT = { culture_group = byzantine }
+		}
+	}
+	can_select = {
+		NOT = {
+			has_estate_privilege = estate_Paroikoi_ban_on_minority_enlistment
 		}
 	}
 

@@ -1,5 +1,202 @@
 
 
+#高卢教会
+#ADM aspect
+#国王任命
+DD_franch_aspect_adm_1_king = {	
+	cost = 100
+	modifier = {
+		global_unrest = -1
+	}
+	effect = {
+		hidden_effect = {
+			every_known_country = {
+				limit = {
+					religion = catholic
+				}
+				remove_opinion = {
+					who = ROOT
+					modifier = DD_franch_aspect_adm_2_roma_op
+				}
+				reverse_remove_opinion = {
+					who = ROOT
+					modifier = DD_franch_aspect_adm_2_roma_op
+				}
+			}
+		}
+	}
+	monarch_power = adm
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 2
+			NOT = { religious_unity = 0.8 }
+		}
+		modifier = {
+			factor = 2
+			average_unrest = 4
+		}
+	}
+}
+#顺从罗马
+DD_franch_aspect_adm_2_roma = {	
+	cost = 100
+	modifier = {
+		tolerance_own = 2
+	}
+	trigger = {
+		NOT = {
+			has_church_aspect = DD_franch_aspect_dip_2_reform
+		}
+	}
+	effect = {
+		hidden_effect = {
+			every_known_country = {
+				limit = {
+					religion = catholic
+				}
+				add_opinion = {
+					who = ROOT
+					modifier = DD_franch_aspect_adm_2_roma_op
+				}
+				reverse_add_opinion = {
+					who = ROOT
+					modifier = DD_franch_aspect_adm_2_roma_op
+				}
+			}
+		}
+	}
+	monarch_power = adm
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 2
+			NOT = { religious_unity = 0.8 }
+		}
+		modifier = {
+			factor = 2
+			average_unrest = 4
+		}
+	}
+}
+#主教选举
+DD_franch_aspect_adm_3_election = {	
+	cost = 100
+	modifier = {
+		stability_cost_modifier = -0.1
+	}
+	effect = {
+		hidden_effect = {
+			every_known_country = {
+				limit = {
+					religion = catholic
+				}
+				remove_opinion = {
+					who = ROOT
+					modifier = DD_franch_aspect_adm_2_roma_op
+				}
+				reverse_remove_opinion = {
+					who = ROOT
+					modifier = DD_franch_aspect_adm_2_roma_op
+				}
+			}
+		}
+	}
+	monarch_power = adm
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 2
+			NOT = { religious_unity = 0.8 }
+		}
+		modifier = {
+			factor = 2
+			NOT = { stability = 1 }
+		}
+	}
+}
+#DIP
+#赞助修道院
+DD_franch_aspect_dip_1_expand = {	
+	cost = 100
+	modifier = {
+		diplomats = 1
+	}
+	monarch_power = dip
+	ai_will_do = {
+		factor = 10
+	}
+}
+#宗教改革外交
+DD_franch_aspect_dip_2_reform = {	
+	cost = 100
+	modifier = {
+		improve_relation_modifier = 0.15
+	}
+	trigger = {
+		NOT = {
+			has_church_aspect = DD_franch_aspect_adm_2_roma
+		}
+	}
+	
+	monarch_power = dip
+	ai_will_do = {
+		factor = 10
+	}
+}
+#信仰自由
+DD_franch_aspect_dip_3_free = {	
+	cost = 100
+	modifier = {
+		tolerance_heretic = 2
+	}
+	monarch_power = dip
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 2
+			NOT = { religious_unity = 0.8 }
+		}
+	}
+}
+#mil
+#铲除异端
+DD_franch_aspect_mil_1_holywar = {	
+	cost = 100
+	modifier = {
+		war_exhaustion = -0.1
+	}
+	monarch_power = mil
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 0.5
+			is_at_war = no
+		}
+	}
+}
+#赞助骑士团
+DD_franch_aspect_mil_2_kinght = {	
+	cost = 100
+	modifier = {
+		cavalry_cost = -0.15
+	}
+	monarch_power = mil
+	ai_will_do = {
+		factor = 10
+	}
+}
+#战争许可
+DD_franch_aspect_mil_3_free = {	
+	cost = 100
+	modifier = {
+		war_taxes_cost_modifier = -1
+	}
+	monarch_power = mil
+	ai_will_do = {
+		factor = 10
+	}
+}
 #波西米亚新增
 #贞德的激励
 DD_BOH_rangna_aspect = {

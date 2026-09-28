@@ -1,3 +1,40 @@
+cb_ENG_conquer_ireland_DD_wg = {
+	type = take_province
+
+	attacker = {
+		badboy_factor = 0.5
+		prestige_factor = 1.0
+		peace_cost_factor = 0.75
+
+		allowed_provinces = {
+			is_ireland_province_group = yes
+		}
+		peace_options = {
+			po_demand_provinces
+		}
+		country_desc = ALL_COUNTRIES
+		prov_desc = is_ireland_province_group_ttt
+	}
+
+	defender = {
+		badboy_factor = 0.5
+		prestige_factor = 1.0
+		peace_cost_factor = 0.75
+
+		allowed_provinces = {
+			is_ireland_province_group = yes
+		}
+
+		peace_options = {
+			po_demand_provinces
+		}
+
+		country_desc = ALL_COUNTRIES
+		prov_desc = is_ireland_province_group_ttt
+	}
+	war_name = CONQUEST_WAR_NAME
+}
+
 cb_heretic_BOH_DD_wg = {
 	type = superiority
 

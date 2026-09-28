@@ -12,8 +12,8 @@ ERO_Rome_Pax_mechanic = { #罗马秩序 机制
 			default = 75
 			reset_on_new_ruler = no #统治者死后不重置
 			base_monthly_growth = 0.25
-			development_scaled_capped_monthly_growth = -0.25 #达到600时 -0.1
-			development_scale_cap = 1
+			development_scaled_capped_monthly_growth = -0.25 #达到600时 -0.25
+			development_scale_cap = 2 #1200
 
             scaled_modifier = {
 				modifier = {
@@ -100,9 +100,12 @@ ERO_Rome_Pax_mechanic = { #罗马秩序 机制
 			range_modifier = { #正在吸纳文化
 				trigger = {
 					ERO_integrating_a_culture = yes
+					NOT = {
+						has_country_flag = ERO_stop_culture_integrate_flag
+					}
 				}
 				modifier = {
-					monthly_DD_ERO_Rome_Pax_power = -1.5
+					monthly_DD_ERO_Rome_Pax_power = -1.0
 				}
 				start_value = 0
 				end_value = 100
@@ -122,7 +125,7 @@ ERO_Rome_Pax_mechanic = { #罗马秩序 机制
 					full_idea_group = humanist_ideas
 				}
 				modifier = {
-					monthly_DD_ERO_Rome_Pax_power = 0.3
+					monthly_DD_ERO_Rome_Pax_power = 0.15
 				}
 				start_value = 0
 				end_value = 100
@@ -132,7 +135,7 @@ ERO_Rome_Pax_mechanic = { #罗马秩序 机制
 					full_idea_group = infrastructure_ideas
 				}
 				modifier = {
-					monthly_DD_ERO_Rome_Pax_power = 0.3
+					monthly_DD_ERO_Rome_Pax_power = 0.15
 				}
 				start_value = 0
 				end_value = 100
@@ -142,7 +145,7 @@ ERO_Rome_Pax_mechanic = { #罗马秩序 机制
 					full_idea_group = religious_ideas
 				}
 				modifier = {
-					monthly_DD_ERO_Rome_Pax_power = 0.2
+					monthly_DD_ERO_Rome_Pax_power = 0.1
 				}
 				start_value = 0
 				end_value = 100
@@ -152,7 +155,7 @@ ERO_Rome_Pax_mechanic = { #罗马秩序 机制
 					full_idea_group = court_ideas
 				}
 				modifier = {
-					monthly_DD_ERO_Rome_Pax_power = 0.2
+					monthly_DD_ERO_Rome_Pax_power = 0.1
 				}
 				start_value = 0
 				end_value = 100
@@ -162,6 +165,16 @@ ERO_Rome_Pax_mechanic = { #罗马秩序 机制
 					NOT = {
 						manpower_percentage = 0.50
 					}
+				}
+				modifier = {
+					monthly_DD_ERO_Rome_Pax_power = -0.15
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = { #灾难
+				trigger = {
+					has_any_disaster = yes
 				}
 				modifier = {
 					monthly_DD_ERO_Rome_Pax_power = -0.25
@@ -337,7 +350,7 @@ ERO_Rome_Pax_mechanic = { #罗马秩序 机制
 						power_type = DD_ERO_Rome_Pax_power
 						value = -10
 					}
-					add_yearly_manpower = 2
+					add_yearly_manpower = 1
 					add_country_modifier = {
 						name = ERO_Rome_Pax_interaction_mod3
 						duration = 3650
@@ -361,7 +374,7 @@ ERO_Rome_Pax_mechanic = { #罗马秩序 机制
 							power_type = DD_ERO_Rome_Pax_power
 							value = -10
 						}
-						add_yearly_manpower = 2
+						add_yearly_manpower = 1
 						add_country_modifier = {
 							name = ERO_Rome_Pax_interaction_mod3
 							duration = 3650
@@ -555,6 +568,8 @@ ERO_Rome_cultural_unity_mechanic = {  #罗马文化融合
 				end_value = 100
 			}
 			on_max_reached = {
+
+				clr_country_flag = ERO_integrating_flag
 				if = {
 					limit = {
 						has_country_flag = ERO_integrating_latin

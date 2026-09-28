@@ -1661,7 +1661,10 @@ cb_war_against_heresy = {
 	valid_for_subject = no
 
 	prerequisites_self = {
-		has_country_flag = war_against_heresy_flag
+		OR = {
+			has_country_flag = war_against_heresy_flag
+			has_church_aspect = DD_franch_aspect_mil_1_holywar
+		}
 		is_revolutionary = no
 	}
 

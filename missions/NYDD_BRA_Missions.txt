@@ -134,6 +134,9 @@ NYDD_BRA_mission_1 = {
 					subject_type = integrated_personal_union
 					subject = POL
 				}
+                POL = {
+                    add_liberty_desire = -50
+                }
 				hidden_effect = {
 					POL = {
 						change_religion = ROOT
@@ -155,6 +158,9 @@ NYDD_BRA_mission_1 = {
 						subject_type = integrated_personal_union
 						subject = POL
 					}
+                    POL = {
+                        add_liberty_desire = -50
+                    }
 				}
 				custom_tooltip = " "
 				TT_NYDD_complete_by_else_tt_yes = yes
@@ -988,6 +994,7 @@ NYDD_BRA_mission_3 = {
 			NYDD_BRA_dream
 		}
 		trigger = {
+			mission_completed = NYDD_BRA_north_fed
 			north_german_region = {
 				type = all
 				OR = {

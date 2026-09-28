@@ -11,7 +11,7 @@ NYDD_latin_empire_reform = {
 		advisor_pool = 1
 		advisor_cost = -0.1
 		has_carolean = yes
-		amount_of_carolean = 0.5
+		amount_of_carolean = 0.25
 	}
 	custom_attributes = {
 		enables_estate_knights = yes
@@ -20,4 +20,22 @@ NYDD_latin_empire_reform = {
 		factor = 0.5 #generic
 	}
 }
-
+DD_CRO_union_reform = {
+	icon = "holy_state_reform"
+	allow_normal_conversion = yes
+	potential = {
+		has_reform = DD_CRO_union_reform
+	}
+	modifiers = {
+		legitimacy = 1
+		global_manpower_modifier = 0.2
+		land_forcelimit_modifier = 0.2
+		governing_capacity = 100
+	}
+	has_cultural_union = yes
+	custom_attributes = {
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}

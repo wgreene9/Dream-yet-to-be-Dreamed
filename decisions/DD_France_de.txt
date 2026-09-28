@@ -1,7 +1,62 @@
 country_decisions = {
 
-	DD_FRA_give_up_england_claim = {
+	#重返法兰西
+	DD_FRA_back_to_motherland = {
 		major = yes
+		potential = {
+			has_country_flag = FRA_ANGLOS_NAME
+		}
+		allow = {
+			hidden_trigger = {
+				has_country_flag = FRA_ANGLOS_NAME
+			}
+			num_of_owned_provinces_with = {
+				value = 10
+				region = france_region
+				is_core = ROOT
+			}
+			owns_core_province = 183
+			is_subject = no
+		}
+		provinces_to_highlight = {
+			region = france_region
+			OR = {
+				NOT = {
+					owned_by = ROOT
+				}
+				NOT = {
+					is_core = ROOT
+				}
+			}
+		}
+		effect = {
+			restore_country_name = yes
+			clr_country_flag = FRA_ANGLOS_NAME
+			add_country_modifier = {
+				name = DD_FRA_back_to_motherland_modifier
+				duration = 9125
+			}
+			france_region = {
+				add_core = ROOT
+			}
+			if = {
+				limit = { 
+					has_country_flag = DD_FRA_accept_english_help_flag
+				}
+				british_isles_region = {
+					limit = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					cede_province = EN3
+					add_core = EN3
+				}
+			}
+			
+		}
+	}
+	#放弃英格兰宣称
+	DD_FRA_give_up_england_claim = {
+		#major = yes
 		potential = {
 			ai = no
 			has_mission = NYDD_FRA_pacify_angloi
@@ -13,19 +68,12 @@ country_decisions = {
 			}
 		}
 		allow = {
+			ai = no
 			has_mission = NYDD_FRA_pacify_angloi
 			NOT = {
 				mission_completed = NYDD_FRA_pacify_angloi
 			}
-			british_isles_region = {
-				type = any
-				owner = {
-					NOT = {
-						tag = ROOT
-					}
-					ai = no
-				}
-			}
+			is_at_war = no
 		}
 		provinces_to_highlight = {
 			region = british_isles_region
@@ -61,6 +109,7 @@ country_decisions = {
 			hidden_trigger = {
 				has_country_flag = DD_FRA_BRA_union_flag
 			}
+			is_subject = no
 			event_target:north_fed_leader = {
 				is_in_war = {
 					casus_belli = cb_DD_brother_war

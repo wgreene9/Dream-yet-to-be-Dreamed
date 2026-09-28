@@ -217,3 +217,27 @@ incident_netherlands_left = {
 		}
 	}
 }
+
+incident_join_empire = {
+    event = DD_HRE.21
+	default_option = 0
+
+	can_stop = {
+		always = no
+	}
+
+	0 = {
+		factor = 1
+		modifier = {
+			factor = 4
+			event_target:hre_join_country = {
+				has_country_flag = DD_ENG_64b
+			}
+		}
+	}
+
+
+	1 = {
+		factor = 1
+	}
+}

@@ -146,6 +146,7 @@ ship_boarding = {
 	button_gfx = 4
 }
 
+#DD
 DD_marines_doctrines = {
 	can_select = {
 		is_primitive = no
@@ -182,7 +183,7 @@ wooden_wall = {
 		#NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
 		OR = {
 			culture_group = british
-			primary_culture = anglois
+			#primary_culture = anglois
 			culture = DD_new_english_culture
 			custom_trigger_tooltip = {
 				tooltip = wooden_wall_ttt
@@ -498,7 +499,7 @@ letter_of_marque = {
 		is_primitive = no
 		#NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
 		culture_group = french
-		NOT = { primary_culture = anglois }
+		#NOT = { primary_culture = anglois }
 		NOT = {
 			was_tag = ARA
 		}

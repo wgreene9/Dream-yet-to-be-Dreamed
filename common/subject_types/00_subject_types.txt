@@ -219,10 +219,29 @@ default = {
 				NOT = {
 					has_country_flag = DD_no_subject_debuff_flag_subject
 				}
+				OR = {
+					NOT = {
+						is_subject_of_type = DD_english_subject2
+					}
+					overlord = {
+						has_country_modifier = DD_ENG_46a_modifier
+					}
+				}
+				if = {
+					limit = { 
+						government = republic
+					}
+					NOT = {
+						overlord = {
+							has_country_flag = DD_ENG_rep_subject_no_debuff_flag
+						}
+					}
+				}
 			}
 		}
 		modifier = subject_nation
 	}
+	
 	modifier_overlord = {
 		modifier = DD_NED_49b_modifier
 		trigger = {
@@ -704,6 +723,16 @@ default = {
 		}
 		modifier = DD_NED_50c_modifier3
 	}
+	modifier_subject = {
+		trigger = {
+			overlord = {
+				has_country_flag = DD_ENG_NED_angry_flag
+			}
+			tag = NE9
+		}
+		modifier = DD_ENG_65a_modifier
+	}
+	
 
 	overlord_opinion_modifier = null # If not "null" it will look for a modifier with that name in 00_opinion_modifiers.txt and other files in that directory.
 	subject_opinion_modifier = null
@@ -2606,6 +2635,7 @@ incorporated_vassal = {
 	copy_from = vassal
 	count = vassal
 
+	seize_court_resources = yes
 	takes_diplo_slot = no
 	relative_power_class = 1
 	annex_cost_per_development = 6.0

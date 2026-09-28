@@ -46,6 +46,9 @@ parliamentary_reform = {
 		is_revolutionary = no
 		NOT = { has_government_attribute = is_pirate_republic_reform }
 		NOT = { has_government_attribute = english_parliament }
+		NOT = {
+			has_government_attribute = disable_parliamentary_reform
+		}
 		NOT = { #has a special "senate" themed reform
 			OR = {
 				tag = BYZ
@@ -3031,7 +3034,10 @@ compagnie_dordonnance_reform = {
 	allow_normal_conversion = yes
 	potential = {
 		has_dlc = "Domination"
-		culture_group = french
+		OR = {
+			culture_group = french
+			has_country_flag = DD_ENG_allow_french_reform_flag
+		}
 	}
 	trigger = {
 		if = {
@@ -3045,7 +3051,7 @@ compagnie_dordonnance_reform = {
 	modifiers = {
 		drill_decay_modifier = -0.33
 		army_tradition_decay = -0.005
-		cav_to_inf_ratio = 0.1
+		cav_to_inf_ratio = 0.25
 		global_regiment_cost = -0.05
 	}
 
@@ -3058,10 +3064,14 @@ musketeers_reform = {
 	icon = "musketeers_reform"
 	allow_normal_conversion = yes
 	potential = {
-		has_mission = NYDD_FRA_musketer
+		OR = {
+			has_mission = NYDD_FRA_musketer
+			has_reform = musketeers_reform
+			has_country_flag = DD_ENG_allow_french_reform_flag
+		}
 	}
 	trigger = {
-		mission_completed = NYDD_FRA_musketer
+		#mission_completed = NYDD_FRA_musketer
 		NOT = { current_age = age_of_discovery }
 		# NOT = { current_age = age_of_reformation }
 		if = {
@@ -3102,7 +3112,10 @@ gendarmes_reform = {
 	allow_normal_conversion = yes
 	potential = {
 		has_dlc = "Domination"
-		culture_group = french
+		OR = {
+			culture_group = french
+			has_country_flag = DD_ENG_allow_french_reform_flag
+		}
 	}
 	trigger = {
 		OR = {
@@ -3332,7 +3345,11 @@ professional_navy_reform = {
 	allow_normal_conversion = yes
 	potential = {
 		has_dlc = "Domination"
-		has_unlocked_government_reform = { government_reform = professional_navy_reform }
+		has_country_flag = EN3
+		NOT = {
+			has_country_flag = DD_ENG_northsea_path_flag
+		}
+		# has_unlocked_government_reform = { government_reform = professional_navy_reform }
 	}
 	trigger = {
 		if = {
@@ -3344,10 +3361,10 @@ professional_navy_reform = {
 		}
 	}
 	modifiers = {
-		navy_tradition_decay = -0.01
+		#navy_tradition_decay = -0.01
 		max_flagships = 2
-		siege_blockade_progress = 2
-		naval_morale = 0.1
+		siege_blockade_progress = 1
+		#naval_morale = 0.1
 		sailor_maintenance_modifer = -0.1
 		global_sailors_modifier = 0.25
 	}
@@ -3493,7 +3510,11 @@ allotment_system = {
 			have_had_reform = allotment_system
 		}
 		OR = {
-			primary_culture = swedish
+			culture = swedish
+			culture = svea_sca
+			culture = skane_sca
+			culture = gota_sca
+			culture = norrland_sca
 			primary_culture = finnish
 			primary_culture = norse
 		}

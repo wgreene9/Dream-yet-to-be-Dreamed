@@ -413,6 +413,58 @@ DD_NED_kingdom_reform = {
 		factor = 1
 	}
 }
+#外邦联省
+DD_NED_subject_reform = {
+	icon = "dutch_republic"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = DD_NED_subject_reform
+	}
+	has_term_election = yes
+	duration = 4
+	modifiers = {
+		trade_efficiency = 0.1
+		global_tax_modifier = 0.1
+		global_autonomy = -0.1
+		# has_voc_indiamen = yes
+		# allowed_voc_indiamen_fraction = 0.2
+		#no_stability_loss_on_monarch_death = yes
+	}
+	custom_attributes = {
+		#has_special_tax_for_overlord = yes
+		#has_dutch_election = yes
+	}
+	ai = {
+		factor = 1
+	}
+}
+#专员辖区
+DD_NED_subject_reform2 = {
+	icon = "dutch_republic"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = DD_NED_subject_reform2
+	}
+	has_term_election = yes
+	duration = 4
+	modifiers = {
+		trade_efficiency = 0.1
+		global_tax_modifier = 0.1
+		global_autonomy = -0.1
+		# has_voc_indiamen = yes
+		# allowed_voc_indiamen_fraction = 0.2
+		#no_stability_loss_on_monarch_death = yes
+	}
+	custom_attributes = {
+		#has_special_tax_for_overlord = yes
+		#has_dutch_election = yes
+	}
+	ai = {
+		factor = 1
+	}
+}
 #2
 #推行德意志贵族法
 NYDD_BOH_form_german_noble_reform = {

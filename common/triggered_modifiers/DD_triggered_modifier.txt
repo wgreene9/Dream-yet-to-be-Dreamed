@@ -1,4 +1,29 @@
 
+
+DD_franch_aspect_mil_1_holywar_modifier = {
+	potential = {
+		has_church_aspect = DD_franch_aspect_mil_1_holywar
+	}
+	trigger = {
+		hidden_trigger = {
+			has_church_aspect = DD_franch_aspect_mil_1_holywar
+		}
+		at_war_with_religious_enemy = yes
+	}
+	morale_damage = 0.1
+}
+DD_franch_aspect_mil_3_free_modifier = {
+	potential = {
+		has_church_aspect = DD_franch_aspect_mil_3_free
+	}
+	trigger = {
+		hidden_trigger = {
+			has_church_aspect = DD_franch_aspect_mil_3_free
+		}
+		is_at_war = no
+	}
+	global_tax_modifier = 0.1
+}
 DD_NED_english_friend_trade_modifier = {
 	potential = {
 		has_country_flag = NYDD_NED_united_kingdom_dip_flag

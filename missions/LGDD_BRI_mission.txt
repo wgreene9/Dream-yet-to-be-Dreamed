@@ -26,9 +26,18 @@ EDG_mission_BRI_slot_1 = {
 		}
 
 		trigger = {
-			has_dip_advisor_2 = yes
-			stability = 1
-			172 = { num_of_times_improved = 4 }
+			if = {
+				limit = { 
+					ai = no
+				}
+				has_dip_advisor_2 = yes
+				stability = 1
+				172 = { num_of_times_improved = 4 }
+			}
+			else = {
+				is_year = 1450
+			}
+			
 		}
 
 		effect = {
@@ -78,10 +87,18 @@ EDG_mission_BRI_slot_1 = {
 			}
 		}
 		trigger = {
-			brittany_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
-				num_of_times_improved = 2
+			if = {
+				limit = { 
+					ai = no
+				}
+				brittany_area = {
+					type = all
+					country_or_non_sovereign_subject_holds = ROOT
+					num_of_times_improved = 2
+				}
+			}
+			else = {
+				is_year = 1452
 			}
 		}
 
@@ -358,6 +375,7 @@ EDG_mission_BRI_slot_1 = {
 		trigger = {
 			land_morale = 5
 			culture_group = gaelic
+			tag = FR3
 		}
 
 		effect = {
@@ -710,8 +728,16 @@ EDG_mission_BRI_slot_2 = {
 		}
 
 		trigger = {
-			employed_advisor = {
-				culture = ROOT
+			if = {
+				limit = { 
+					ai = no
+				}
+				employed_advisor = {
+					culture = ROOT
+				}
+			}
+			else = {
+				is_year = 1446
 			}
 		}
 
@@ -746,14 +772,12 @@ EDG_mission_BRI_slot_2 = {
 				limit = {
 					culture_group = gaelic
 				}
-
 				add_country_modifier = {
 					name = EDG_mission_BRI_2_3_modifier
 					duration = 3650
 				}
 			}
 			else = {
-
 				add_country_modifier = {
 					name = EDG_mission_BRI_2_3_modifier_DD
 					duration = 9125
@@ -786,10 +810,6 @@ EDG_mission_BRI_slot_2 = {
 				first_custom_tooltip = EDG_BRI_french_tt_yes
 				first_limit = "culture_group = french "
 				first_effect = "
-				add_country_modifier = {
-					name = DD_mission_BRI_2_4_modifier
-					duration = -1
-				}
 				add_accepted_culture_or_dip_power = {
 					culture = cosmopolitan_french
 					value = 100
@@ -2075,27 +2095,58 @@ EDG_mission_BRI_slot_3 = {
 		}
 
 		trigger = {
-			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-				value = 8
-				OR = {
-					area = flanders_area
-					area = wallonia_area
-					area = brabant_area
-				}
+			flanders_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			wallonia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			brabant_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
 			}
 		}
 
 		effect = {
-			if = {
-				limit = {
-					has_dlc = "Domination"
-				}
-				custom_tooltip = HAB_UNLOCK_COUNCIL_OF_MECHELEN
-				set_country_flag = council_of_mechelen_flag
+		
+			change_ruler_stat = {
+				type = dip
+				amount = 2
 			}
-			else = {
-				change_dip = 2
-				add_dip_power = 100
+			add_dip_power = 100
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_BRI_french_tt_yes
+				first_limit = "culture_group = french "
+				first_effect = "
+				flanders_area = {
+					change_culture = dutch_french
+				}
+				wallonia_area = {
+					change_culture = dutch_french
+				}
+				brabant_area = {
+					change_culture = dutch_french
+				}
+				"
+			}
+
+			custom_tooltip = EDG_SPACE_TT
+			complex_dynamic_effect = {
+				first_custom_tooltip = EDG_BRI_gaelic_tt_yes
+				first_limit = "culture_group = gaelic "
+				first_effect = "
+				flanders_area = {
+					change_culture = belgae_gaelic
+				}
+				wallonia_area = {
+					change_culture = belgae_gaelic
+				}
+				brabant_area = {
+					change_culture = belgae_gaelic
+				}
+				"
 			}
 		}
 	}
@@ -2818,7 +2869,7 @@ EDG_mission_BRI_slot_4 = {
 			EDG_mission_BRI_5_3
 		}
 		provinces_to_highlight = {
-
+			province_id = 183
 		}
 
 		trigger = {
@@ -3942,6 +3993,7 @@ EDG_mission_BRI_slot_5 = {
 		}
 
 		trigger = {
+			tag = BR1
 			culture_group = french
 			num_of_cavalry = 20
 		}
@@ -4017,10 +4069,6 @@ EDG_mission_BRI_slot_5 = {
 
 		trigger = {
 			OR = {
-				custom_trigger_tooltip = {
-					tooltip = emp_mlo_swiss_mercs_trigger_tooltip
-					has_country_flag = emp_mlo_won_war_with_swiss_mercs
-				}
 				num_of_mercenaries = 40
 				full_idea_group = mercenary_ideas
 			}

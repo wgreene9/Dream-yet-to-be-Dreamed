@@ -646,10 +646,14 @@ country_event = {
 	picture = FAMINE_eventPicture
 
 	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		is_part_of_hre = yes
+	}
 
 	option = {
 		name = DD_HRE_13a
-		add_treasury = -500
+		add_treasury = -250
 		custom_tooltip = NYDD_NED_faster_recover_5
 		hidden_effect = {
 			every_country = {
@@ -663,6 +667,15 @@ country_event = {
 					days = 1
 				}
 			}
+			1 = {
+				change_variable = {
+					which = ned_fame_time_var
+					value = -5
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
 		}
 	}
 	# 懒得做
@@ -679,6 +692,9 @@ country_event = {
 	option = {
 		name = DD_HRE_13c
 		add_imperial_influence = -10
+		ai_chance = {
+			factor = 9
+		}
 	}
 }
 #14 帝国决定援助我们
@@ -704,59 +720,36 @@ country_event = {
 	picture = HRE_eventPicture
 
 	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		is_part_of_hre = yes
+	}
 
 	option = {
 		name = DD_HRE_15a
 		ai_chance = {
 			factor = 2
 		}
-		NED = {
+		every_country = {
+			limit = {
+				has_country_flag = incident_netherlands_left_target
+			}
 			country_event = {
 				id = DD_HRE.17
 				days = 1
 			}
 		}
 		custom_tooltip = DD_HRE_15a_tt
-		hidden_effect = {
-			every_country = {
-				limit = {
-					is_part_of_hre = yes
-					
-				}
-				if = {
-					limit = { 
-						any_neighbor_province = {
-							region = low_countries_region
-						}
-					}
-					low_countries_region = {
-						add_claim = PREV
-					}
-				}
-				if = {
-					limit = {
-						government = monarchy
-					}
-					add_casus_belli = {
-						type = cb_claim_personal_union
-						target = NED
-						months = 240
-					}
-				}
-				add_casus_belli = {
-					type = cb_imperial_ban_DD
-					target = NED
-					months = 240
-				}
-			}
-		}
 	}
 	option = {
 		name = DD_HRE_15b
 		ai_chance = {
 			factor = 2
 		}
-		NED = {
+		every_country = {
+			limit = {
+				has_country_flag = incident_netherlands_left_target
+			}
 			country_event = {
 				id = DD_HRE.16
 				days = 1
@@ -776,10 +769,15 @@ country_event = {
 		ai_chance = {
 			factor = 0
 		}
-		add_casus_belli = {
-			type = cb_claim_personal_union
-			target = NED
-			months = 360
+		every_country = {
+			limit = {
+				has_country_flag = incident_netherlands_left_target
+			}
+			reverse_add_casus_belli = {
+				type = cb_claim_personal_union
+				target = root
+				months = 480
+			}
 		}
 	}
 }
@@ -791,9 +789,16 @@ country_event = {
 	picture = HRE_eventPicture
 
 	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		is_part_of_hre = yes
+	}
 
 	option = {
 		name = DD_HRE_16a
+		ai_chance = {
+			factor = 1
+		}
 		add_prestige = -50
 		set_in_empire = yes
 		set_government_rank = 1
@@ -809,6 +814,9 @@ country_event = {
 	}
 	option = {
 		name = DD_HRE_16b
+		ai_chance = {
+			factor = 9
+		}
 		add_prestige_or_monarch_power = {
 			amount = 10
 		}
@@ -836,6 +844,10 @@ country_event = {
 	picture = HRE_eventPicture
 
 	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		is_part_of_hre = yes
+	}
 
 	option = {
 		name = DD_HRE_17a
@@ -844,8 +856,41 @@ country_event = {
 			duration = 3650
 		}
 		custom_tooltip = DD_HRE_17a_tt
+		hidden_effect = {
+			every_country = {
+				limit = {
+					is_part_of_hre = yes
+				}
+				if = {
+					limit = { 
+						any_neighbor_province = {
+							region = low_countries_region
+						}
+					}
+					low_countries_region = {
+						add_claim = PREV
+					}
+				}
+				if = {
+					limit = {
+						government = monarchy
+					}
+					add_casus_belli = {
+						type = cb_claim_personal_union
+						target = ROOT
+						months = 240
+					}
+				}
+				add_casus_belli = {
+					type = cb_imperial_ban_DD
+					target = ROOT
+					months = 240
+				}
+			}
+		}
 	}
 }
+#18  测试
 country_event = {
 	id = DD_HRE.18
 	title = DD_HRE_18_t
@@ -856,39 +901,848 @@ country_event = {
 
 	option = {
 		name = DD_HRE_18a
-
-
+		set_emperor = yes
+		every_elector = {
+			elector = no
+		}
+		every_country = {
+			limit = {
+				has_reform = free_city
+			}
+			change_government = monarchy
+		}
+		every_province = {
+			limit = {
+				is_part_of_hre = yes
+				NOT = {
+					region = italy_region
+				}
+			}
+			set_in_empire = no
+		}
+		balkan_region = {
+			set_in_empire = yes
+		}
+		anatolia_region = {
+			set_in_empire = yes
+		}
+		italy_region = {
+			set_in_empire = yes
+		}
+		egypt_region = {
+			set_in_empire = yes
+		}
+		mashriq_region = {
+			set_in_empire = yes
+		}
+		maghreb_region = {
+			set_in_empire = yes
+		}
+		iberia_region = {
+			set_in_empire = yes
+		}
 	}
 }
+#19 帝国公教大公会议
 country_event = {
 	id = DD_HRE.19
 	title = DD_HRE_19_t
 	desc = DD_HRE_19_d
-	picture = HRE_eventPicture
+	picture = COUNCIL_TRENT_eventPicture
 
 	is_triggered_only = yes
-
+	major = yes
+	major_trigger = {
+		religion = empire_catholic
+	}
+	after = {
+		DD_HRE_council_effect_after = yes
+        country_event = {
+            id = DD_HRE.20
+        }
+	}
+	#驳斥异端
 	option = {
-		name = DD_HRE_19a
+		name = DD_HRE_19a1
+		trigger = {
+			can_choose_council_modifier = { num = a1 type = a }
+		}
+		DD_HRE_council_effect = { num = a1 type = a }
+		#这是一个「教敌」论题，选择了该项，就无法选择其他同类型的议题了。
+	}
+	#宽容异端
+	option = {
+		name = DD_HRE_19a2
+		trigger = {
+			can_choose_council_modifier = { num = a2 type = a }
+		}
+		DD_HRE_council_effect = { num = a2 type = a }
+	}
+	#折中立场
+	option = {
+		name = DD_HRE_19a3
+		trigger = {
+			can_choose_council_modifier = { num = a3 type = a }
+		}
+		DD_HRE_council_effect = { num = a3 type = a }
+	}
 
+	#圣经德语化
+	option = {
+		name = DD_HRE_19b1
+		trigger = {
+			can_choose_council_modifier = { num = b1 type = b }
+		}
+		DD_HRE_council_effect = { num = b1 type = b }
+		#这是一个「教义」论题，选择了该项，就无法选择其他同类型的议题了。
+	}
+	#回归原始教义
+	option = {
+		name = DD_HRE_19b2
+		trigger = {
+			can_choose_council_modifier = { num = b2 type = b }
+		}
+		DD_HRE_council_effect = { num = b2 type = b }
+	}
 
+	#修道院改革
+	option = {
+		name = DD_HRE_19c1
+		trigger = {
+			can_choose_council_modifier = { num = c1 type = c }
+		}
+		DD_HRE_council_effect = { num = c1 type = c }
+		#这是一个「教务」论题，选择了该项，就无法选择其他同类型的议题了。
+	}
+	#取消独身制
+	option = {
+		name = DD_HRE_19c2
+		trigger = {
+			can_choose_council_modifier = { num = c2 type = c }
+		}
+		DD_HRE_council_effect = { num = c2 type = c }
+	}
+	#安抚神职人员
+	option = {
+		name = DD_HRE_19c3
+		trigger = {
+			can_choose_council_modifier = { num = c3 type = c }
+		}
+		DD_HRE_council_effect = { num = c3 type = c }
+	}
+
+	#基督精兵
+	option = {
+		name = DD_HRE_19d1
+		trigger = {
+			can_choose_council_modifier = { num = d1 type = d }
+		}
+		DD_HRE_council_effect = { num = d1 type = d }
+		#这是一个「军事」论题，选择了该项，就无法选择其他同类型的议题了。
+	}
+	#武装修会
+	option = {
+		name = DD_HRE_19d2
+		trigger = {
+			can_choose_council_modifier = { num = d2 type = d }
+		}
+		DD_HRE_council_effect = { num = d2 type = d }
+	}
+	#为神而战
+	option = {
+		name = DD_HRE_19d3
+		trigger = {
+			can_choose_council_modifier = { num = d3 type = d }
+		}
+		DD_HRE_council_effect = { num = d3 type = d }
+	}
+
+	#门户开放
+	option = {
+		name = DD_HRE_19e1
+		trigger = {
+			can_choose_council_modifier = { num = e1 type = e }
+		}
+		DD_HRE_council_effect = { num = e1 type = e }
+		#这是一个「外交」论题，选择了该项，就无法选择其他同类型的议题了。
+	}
+	#帝国优先
+	option = {
+		name = DD_HRE_19e2
+		trigger = {
+			can_choose_council_modifier = { num = e2 type = e }
+		}
+		DD_HRE_council_effect = { num = e2 type = e }
+	}
+	#自由贸易
+	option = {
+		name = DD_HRE_19e3
+		trigger = {
+			can_choose_council_modifier = { num = e3 type = e }
+		}
+		DD_HRE_council_effect = { num = e3 type = e }
 	}
 }
+#20 帝国公教大公会议 2
 country_event = {
 	id = DD_HRE.20
-	title = DD_HRE_20_t
-	desc = DD_HRE_20_d
+    title = DD_HRE_19_t
+	desc = DD_HRE_19_d
+	picture = COUNCIL_TRENT_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		religion = empire_catholic
+	}
+	after = {
+		DD_HRE_council_effect_after = yes
+        DD_HRE_council_effect_after2 = yes
+	}
+	#驳斥异端
+	option = {
+		name = DD_HRE_19a1
+		trigger = {
+			can_choose_council_modifier = { num = a1 type = a }
+		}
+		DD_HRE_council_effect = { num = a1 type = a }
+		#这是一个「教敌」论题，选择了该项，就无法选择其他同类型的议题了。
+	}
+	#宽容异端
+	option = {
+		name = DD_HRE_19a2
+		trigger = {
+			can_choose_council_modifier = { num = a2 type = a }
+		}
+		DD_HRE_council_effect = { num = a2 type = a }
+	}
+	#折中立场
+	option = {
+		name = DD_HRE_19a3
+		trigger = {
+			can_choose_council_modifier = { num = a3 type = a }
+		}
+		DD_HRE_council_effect = { num = a3 type = a }
+	}
+
+	#圣经德语化
+	option = {
+		name = DD_HRE_19b1
+		trigger = {
+			can_choose_council_modifier = { num = b1 type = b }
+		}
+		DD_HRE_council_effect = { num = b1 type = b }
+		#这是一个「教义」论题，选择了该项，就无法选择其他同类型的议题了。
+	}
+	#回归原始教义
+	option = {
+		name = DD_HRE_19b2
+		trigger = {
+			can_choose_council_modifier = { num = b2 type = b }
+		}
+		DD_HRE_council_effect = { num = b2 type = b }
+	}
+
+	#修道院改革
+	option = {
+		name = DD_HRE_19c1
+		trigger = {
+			can_choose_council_modifier = { num = c1 type = c }
+		}
+		DD_HRE_council_effect = { num = c1 type = c }
+		#这是一个「教务」论题，选择了该项，就无法选择其他同类型的议题了。
+	}
+	#取消独身制
+	option = {
+		name = DD_HRE_19c2
+		trigger = {
+			can_choose_council_modifier = { num = c2 type = c }
+		}
+		DD_HRE_council_effect = { num = c2 type = c }
+	}
+	#安抚神职人员
+	option = {
+		name = DD_HRE_19c3
+		trigger = {
+			can_choose_council_modifier = { num = c3 type = c }
+		}
+		DD_HRE_council_effect = { num = c3 type = c }
+	}
+
+	#基督精兵
+	option = {
+		name = DD_HRE_19d1
+		trigger = {
+			can_choose_council_modifier = { num = d1 type = d }
+		}
+		DD_HRE_council_effect = { num = d1 type = d }
+		#这是一个「军事」论题，选择了该项，就无法选择其他同类型的议题了。
+	}
+	#武装修会
+	option = {
+		name = DD_HRE_19d2
+		trigger = {
+			can_choose_council_modifier = { num = d2 type = d }
+		}
+		DD_HRE_council_effect = { num = d2 type = d }
+	}
+	#为神而战
+	option = {
+		name = DD_HRE_19d3
+		trigger = {
+			can_choose_council_modifier = { num = d3 type = d }
+		}
+		DD_HRE_council_effect = { num = d3 type = d }
+	}
+
+	#门户开放
+	option = {
+		name = DD_HRE_19e1
+		trigger = {
+			can_choose_council_modifier = { num = e1 type = e }
+		}
+		DD_HRE_council_effect = { num = e1 type = e }
+		#这是一个「外交」论题，选择了该项，就无法选择其他同类型的议题了。
+	}
+	#帝国优先
+	option = {
+		name = DD_HRE_19e2
+		trigger = {
+			can_choose_council_modifier = { num = e2 type = e }
+		}
+		DD_HRE_council_effect = { num = e2 type = e }
+	}
+	#自由贸易
+	option = {
+		name = DD_HRE_19e3
+		trigger = {
+			can_choose_council_modifier = { num = e3 type = e }
+		}
+		DD_HRE_council_effect = { num = e3 type = e }
+	}
+}
+#21 [From.GetName]请求加入帝国
+country_event = {
+	id = DD_HRE.21
+	title = DD_HRE_21_t
+	desc = DD_HRE_21_d
 	picture = HRE_eventPicture
 
 	is_triggered_only = yes
 
 	option = {
-		name = DD_HRE_20a
+		name = DD_HRE_21a
+		ai_chance = {
+			factor = 5
+			modifier = {
+				factor = 2
+				alliance_with = event_target:hre_join_country
+			}
+			modifier = {
+				factor = 100
+				overlord_of = event_target:hre_join_country
+			}
+			modifier = {
+				factor = 4
+				event_target:hre_join_country = {
+					has_country_flag = DD_ENG_64b
+				}
+			}
+		}
+		event_target:hre_join_country = {
+			set_in_empire = yes
+		}
+		event_target:hre_join_country = {
+			country_event = {
+				id = DD_HRE.22
+				days = 1
+			}
+		}
+	}
+	option = {
+		name = DD_HRE_21b
+		ai_chance = {
+			factor = 5
+			modifier = {
+				factor = 3
+				DD_is_rival_or_enemy = {
+					tag = event_target:hre_join_country
+				}
+			}
+			modifier = {
+				factor = 3
+				NOT = {
+					has_opinion = {
+						who = event_target:hre_join_country
+						value = 0
+					}
+				}
+			}
+			modifier = {
+				factor = 10
+				event_target:hre_join_country = {
+					has_country_flag = DD_ENG_64a
+				}
+			}
+		}
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
+		event_target:hre_join_country = {
+			country_event = {
+				id = DD_HRE.23
+				days = 1
+			}
+		}
+	}
+}
+
+#22 帝国同意了
+country_event = {
+	id = DD_HRE.22
+	title = DD_HRE_22_t
+	desc = DD_HRE_22_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_HRE_22a
+		tooltip = {
+			set_in_empire = yes
+		}
+	}
+}
+
+#23 帝国拒绝了
+country_event = {
+	id = DD_HRE.23
+	title = DD_HRE_23_t
+	desc = DD_HRE_23_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_HRE_23a
+	}
+}
+
+#24
+country_event = {
+	id = DD_HRE.24
+	title = DD_HRE_24_t
+	desc = DD_HRE_24_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_HRE_24a
 
 
 	}
 }
 
+#25
+country_event = {
+	id = DD_HRE.25
+	title = DD_HRE_25_t
+	desc = DD_HRE_25_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_HRE_25a
+
+
+	}
+}
+
+#26
+country_event = {
+	id = DD_HRE.26
+	title = DD_HRE_26_t
+	desc = DD_HRE_26_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_HRE_26a
+
+
+	}
+}
+
+#27
+country_event = {
+	id = DD_HRE.27
+	title = DD_HRE_27_t
+	desc = DD_HRE_27_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_HRE_27a
+
+
+	}
+}
+
+#28
+country_event = {
+	id = DD_HRE.28
+	title = DD_HRE_28_t
+	desc = DD_HRE_28_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_HRE_28a
+
+
+	}
+}
+
+#29
+country_event = {
+	id = DD_HRE.29
+	title = DD_HRE_29_t
+	desc = DD_HRE_29_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_HRE_29a
+
+
+	}
+}
+
+#30
+country_event = {
+	id = DD_HRE.30
+	title = DD_HRE_30_t
+	desc = DD_HRE_30_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_HRE_30a
+
+
+	}
+}
+
+#31
+country_event = {
+	id = DD_HRE.31
+	title = DD_HRE_31_t
+	desc = DD_HRE_31_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_HRE_31a
+
+
+	}
+}
+
+#32
+country_event = {
+	id = DD_HRE.32
+	title = DD_HRE_32_t
+	desc = DD_HRE_32_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_HRE_32a
+
+
+	}
+}
+
+#33
+country_event = {
+	id = DD_HRE.33
+	title = DD_HRE_33_t
+	desc = DD_HRE_33_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_HRE_33a
+
+
+	}
+}
+
+#34
+country_event = {
+	id = DD_HRE.34
+	title = DD_HRE_34_t
+	desc = DD_HRE_34_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_HRE_34a
+
+
+	}
+}
+
+#35
+country_event = {
+	id = DD_HRE.35
+	title = DD_HRE_35_t
+	desc = DD_HRE_35_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_HRE_35a
+
+
+	}
+}
+
+#36
+country_event = {
+	id = DD_HRE.36
+	title = DD_HRE_36_t
+	desc = DD_HRE_36_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_HRE_36a
+
+
+	}
+}
+
+#37
+country_event = {
+	id = DD_HRE.37
+	title = DD_HRE_37_t
+	desc = DD_HRE_37_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_HRE_37a
+
+
+	}
+}
+
+#38
+country_event = {
+	id = DD_HRE.38
+	title = DD_HRE_38_t
+	desc = DD_HRE_38_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_HRE_38a
+
+
+	}
+}
+
+#39
+country_event = {
+	id = DD_HRE.39
+	title = DD_HRE_39_t
+	desc = DD_HRE_39_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_HRE_39a
+
+
+	}
+}
+
+#40
+country_event = {
+	id = DD_HRE.40
+	title = DD_HRE_40_t
+	desc = DD_HRE_40_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_HRE_40a
+
+
+	}
+}
+
+#41
+country_event = {
+	id = DD_HRE.41
+	title = DD_HRE_41_t
+	desc = DD_HRE_41_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_HRE_41a
+
+
+	}
+}
+
+#42
+country_event = {
+	id = DD_HRE.42
+	title = DD_HRE_42_t
+	desc = DD_HRE_42_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_HRE_42a
+
+
+	}
+}
+
+#43
+country_event = {
+	id = DD_HRE.43
+	title = DD_HRE_43_t
+	desc = DD_HRE_43_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_HRE_43a
+
+
+	}
+}
+
+#44
+country_event = {
+	id = DD_HRE.44
+	title = DD_HRE_44_t
+	desc = DD_HRE_44_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_HRE_44a
+
+
+	}
+}
+
+#45
+country_event = {
+	id = DD_HRE.45
+	title = DD_HRE_45_t
+	desc = DD_HRE_45_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_HRE_45a
+
+
+	}
+}
+
+#46
+country_event = {
+	id = DD_HRE.46
+	title = DD_HRE_46_t
+	desc = DD_HRE_46_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_HRE_46a
+
+
+	}
+}
+
+#47
+country_event = {
+	id = DD_HRE.47
+	title = DD_HRE_47_t
+	desc = DD_HRE_47_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_HRE_47a
+
+
+	}
+}
+
+#48
+country_event = {
+	id = DD_HRE.48
+	title = DD_HRE_48_t
+	desc = DD_HRE_48_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_HRE_48a
+
+
+	}
+}
+
+#49
+country_event = {
+	id = DD_HRE.49
+	title = DD_HRE_49_t
+	desc = DD_HRE_49_d
+	picture = HRE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_HRE_49a
+
+
+	}
+}
 #50 宗教战争
 country_event = {
 	id = DD_HRE.50
@@ -1037,6 +1891,22 @@ country_event = {
 				days = 30
 			}
 		}
+		if = {
+			limit = { 
+				KOJ = {
+					exists = yes
+					is_subject = no
+					owns = 379
+					religion = catholic
+				}
+			}
+			KOJ = {
+				country_event = {
+					id = DD_KOJ.20
+					days = 30
+				}
+			}
+		}
 	}
 }
 #51 皇帝凯旋
@@ -1123,7 +1993,7 @@ country_event = {
 		if = {
 			limit = {
 				PAP = {
-					religion = anglican
+					religion = french_catholic
 				}
 			}
 			hidden_effect = {
@@ -1134,13 +2004,13 @@ country_event = {
 						any_country = {
 							is_part_of_hre = yes
 							is_league_leader = yes
-							religion = anglican
+							religion = french_catholic
 						}
 					}
 					random_country = {
 						limit = {
 							is_league_leader = yes
-							religion = anglican
+							religion = french_catholic
 						}
 						set_emperor = yes
 					}
@@ -1151,7 +2021,7 @@ country_event = {
 							is_subject = no
 							NOT = { tag = emperor }
 							government = monarchy
-							religion = anglican
+							religion = french_catholic
 						"
 						scale = total_development
 						1 = yes
@@ -1162,24 +2032,24 @@ country_event = {
 					}
 				}
 				set_hre_heretic_religion = empire_catholic
-				enable_religion = anglican
-				set_hre_religion = anglican
+				enable_religion = french_catholic
+				set_hre_religion = french_catholic
 				#now set it to locked once we've completed the tasks
 				set_hre_religion_locked = yes
 				every_country = {
 					limit = {
 						religion = empire_catholic
 					}
-					change_religion = anglican
+					change_religion = french_catholic
 				}
 				every_province = {
 					limit = {
 						religion = empire_catholic
 					}
-					change_religion = anglican
+					change_religion = french_catholic
 				}
 			}
-			set_hre_religion = anglican
+			set_hre_religion = french_catholic
 		}
 		else = {
 			hidden_effect = {
@@ -1508,6 +2378,7 @@ country_event = {
 		if = {
 			limit = {
 				is_subject = no
+				ai = yes
 			}
 			join_league = empire_catholic
 		}
@@ -1627,6 +2498,7 @@ country_event = {
 		if = {
 			limit = {
 				is_subject = no
+				ai = yes
 			}
 			join_league = catholic
 		}

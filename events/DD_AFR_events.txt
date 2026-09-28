@@ -725,7 +725,12 @@ country_event = {
 			add_ruler_personality = inspiring_leader_personality
 			add_ruler_personality = DD_last_knight_personality
 		}
-		remove_heir = {
+		if = {
+			limit = { 
+				has_heir = yes
+			}
+			remove_heir = {
+			}
 		}
 		add_ruler_modifier = {
 			name = DD_AFR_12a_modifier
@@ -2367,8 +2372,13 @@ country_event = {
 		}
 		FROM = {
 			kill_ruler = yes
-			kill_heir = {
-				allow_new_heir = no
+			if = {
+				limit = { 
+					has_heir = yes
+				}
+				kill_heir = {
+					allow_new_heir = no
+				}
 			}
 			change_tag = KON
 			swap_free_idea_group = yes
@@ -2528,7 +2538,6 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = DD_AFR_51a
-		custom_tooltip = DD_AFR_51a_tt
 		add_yearly_manpower = -2
 		capital_scope = {
 			add_devastation = 25

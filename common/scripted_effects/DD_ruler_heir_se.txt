@@ -730,7 +730,7 @@ EDG_flavor_BRI_mission_30_a_heir_effect = {
 		adm = 3
 		dip = 3
 		mil = 3
-		age = 1
+		age = 5
 		female = yes
 		block_disinherit = yes
 	}
@@ -761,6 +761,16 @@ EDG_flavor_BRI_mission_31_a_regency_effect = {
 	}
 }
 EDG_flavor_BRI_mission_44_a_consert_effect = {
+	define_ruler = {
+		name = "©‹Z I"
+		dynasty = "·V ÷–¯e"
+		adm = 5
+		dip = 5
+		mil = 5
+		female = yes
+		age = 16
+		claim = 100
+	}
 	define_consort = {
 		name = "±ƒeY"
 		dynasty = "·V ÷–i`"
@@ -1664,11 +1674,14 @@ DD_LOM_63a = {
 DD_ENG_7bb = {
 	define_ruler = {
 		name = "KQªRyr III"
-		dynasty = "KQ<Syr—g"
+		dynasty = "KQªRyr—g"
+		culture = yovik_sca
 		adm = 3
 		dip = 2
 		mil = 5
 		age = 20
+		claim = 75
+		change_original_dynasty = yes
 	}
 }
 DD_ENG_7c = {
@@ -1679,26 +1692,34 @@ DD_ENG_7c = {
 		dip = 4
 		mil = 2
 		age = 24
+		claim = 90
+		change_original_dynasty = yes
 	}
 }
 DD_ENG_7d = {
 	define_ruler = {
 		name = "Xb¯eaS I"
 		dynasty = "·V Ž,rGY"
+		culture = tuscan
 		adm = 4
 		dip = 4
 		mil = 4
 		age = 18
+		claim = 100
+		change_original_dynasty = yes
 	}
 }
 DD_ENG_8a = {
 	define_ruler = {
 		name = "¨N)R I"
 		dynasty = "Ñ‘À–±‚"
+		culture = anglois
 		adm = 3
 		dip = 3
 		mil = 4
 		age = 40
+		claim = 85
+		change_original_dynasty = yes
 	}
 
 }
@@ -1746,13 +1767,13 @@ DD_HUN_2d = {
 		claim = 50
 	}
 }
-DD_ENG_1a = {
+DD_ENG_16a = {
 	define_general = {
-		name = "bSaS¯e ¯eTXy·V"
+		name = "bSaS¯e ôu)RS¯e"
 		shock = 4
-		fire = 2
+		fire = 4
 		manuever = 4
-		siege = 2
+		siege = 4
 	}
 }
 DD_PIC_10a = {
@@ -1778,8 +1799,12 @@ DD_PIC_10a2 = {
 }
 DD_ENG_14a = {
 	define_ruler = {
+		name = "TNN I"
 		dynasty = "nfÌ‘ãNàV"
-		max_age = 40
+		age = 32
+		adm = 2
+		dip = 3
+		mil = 3
 	}
 }
 DD_NED_13a = {
@@ -1790,6 +1815,7 @@ DD_NED_13a = {
 		adm = 3
 		dip = 2
 		mil = 5
+        change_original_dynasty = yes
 	}
 }
 DD_NED_4a = {
@@ -1800,6 +1826,7 @@ DD_NED_4a = {
 		adm = 5
 		dip = 6
 		mil = 3
+        change_original_dynasty = yes
 	}
 }
 DD_NED_define_nassau_ruler = {
@@ -1837,6 +1864,7 @@ DD_NED_5a = {
 		dip = 2
 		mil = 3
 		age = 16
+        change_original_dynasty = yes
 	}
 }
 NYDD_NED_navy2_BRB = {
@@ -1863,7 +1891,7 @@ DD_ned_dutch_expedition = {
 }
 NYAB_NED_event_20a = {
 	define_ruler = {
-		name = "¦uð·ƒ·eYS‰vôT…Q9Syr"
+		name = "¦uð ƒ eYS‰vôT…Q9Syr"
 		adm = 4
 		dip = 6
 		mil = 2
@@ -1963,5 +1991,302 @@ DD_NED_112b = {
 		fire = 4
 		manuever = 3
 		siege = 3
+	}
+}
+DD_ENG_6a = {
+	define_ruler = {
+		name = "ñ‚<hpQDd?eÔYXTO"
+		regency = yes
+		adm = 0
+		dip = 0
+		mil = 0
+	}
+}
+DD_ENG_25a = {
+	if = {
+		limit = {
+			government = monarchy
+		}
+		define_ruler = {
+			name = "'YkS I"
+			dynasty = "NS±ƒëX"
+			change_mil = 3
+			change_original_dynasty = yes
+			age = 30
+		}
+	}
+	else = {
+		define_ruler = {
+			name = "'YkS NS±ƒëX"
+			change_mil = 3
+			change_original_dynasty = yes
+			age = 30
+		}
+	}
+}
+DD_ENG_9b = {
+    define_ruler = {
+        name = "¨N)R"
+        dynasty = "‹vÑ‘Il"
+        ADM = 4
+        DIP = 4
+        MIL = 4
+        age = 30
+    }
+}
+DD_ENG_9c = {
+    define_ruler = {
+        name = "tåg·V"
+        dynasty = "<hÉbid9h"
+        ADM = 3
+        DIP = 3
+        MIL = 5
+        age = 48
+    }
+}
+DD_ENG_9d = {
+    define_ruler = {
+        name = "Xblš¯e"
+        dynasty = "Ñž¯e÷^¯e"
+        ADM = 3
+        DIP = 3
+        MIL = 3
+        age = 47
+    }
+}
+DD_ENG_9e = {
+    define_ruler = {
+        name = "¦uð II"
+        dynasty = "·VôuS"
+        ADM = 5
+        DIP = 2
+        MIL = 2
+        age = 45
+    }
+}
+DD_ENG_9f = {
+    define_ruler = {
+        name = "yŠÆY¯e"
+        dynasty = "¯eyrup"
+        ADM = 3
+        DIP = 1
+        MIL = 4
+        age = 44
+    }
+}
+DD_ENG_9g = {
+    define_ruler = {
+        name = "bSaS¯e"
+        dynasty = "ôu)RS¯e"
+        ADM = 4
+        DIP = 4
+        MIL = 5
+        age = 50
+        attach_leader = "bSaS¯e ôu)RS¯e"
+    }
+}
+DD_ENG_37a = {
+    define_advisor = {
+        type = natural_scientist
+        name = "‰‡e·b·V)nîh"
+        skill = 3
+        cost_multiplier = 0.3
+        culture = yovik_sca
+    }
+    define_advisor = {
+        type = statesman
+        name = "ÃW^XS¯efW·b·V)nîh"
+        skill = 3
+        cost_multiplier = 0.3
+        culture = yovik_sca
+    }
+}
+
+DD_nantian_prov_name = {
+	#¨XÞT
+	1348 = {
+		change_province_name = "Ñ‘fwmáS"
+	}
+	1361 = {
+		change_province_name = "™ŸYrwmáS"
+	}
+	4815 = {
+		change_province_name = "^Á"
+		rename_capital = "^Á"
+	}
+	596 = {
+		change_province_name = "¨X±ƒ"
+		rename_capital = "¨X±ƒ"
+	}
+    594 = {
+		change_province_name = "S¦^"
+		rename_capital = "S¦^"
+	}
+	#WSÞT
+	609 = {
+		change_province_name = "WScƒ"
+		rename_capital = "WScƒ"
+	}
+    607 = {
+		change_province_name = "Y7b"
+		rename_capital = "Y7b"
+	}
+	#Ñ‘ÞT
+	622 = {
+		change_province_name = "fÂS"
+		rename_capital = "fÂS"
+	}
+	2673 = {
+		change_province_name = "Ñ‘f"
+		rename_capital = "Ñ‘f"
+	}
+	#-fÞT
+	630 = {
+		change_province_name = "z˜=n"
+		rename_capital = "z˜=n"
+	}
+	#„ÞT
+	4802 = {
+		change_province_name = "„owm"
+		rename_capital = "„owm"
+	}
+	#&OÞT
+	644 = {
+		change_province_name = "&OQr"
+		rename_capital = "&OQr"
+	}
+	648 = {
+		change_province_name = "ƒm"
+		rename_capital = "ƒm"
+	}
+	2695 = {
+		change_province_name = "Nwm±W"
+		rename_capital = "Nwm±W"
+	}
+	635 = {
+		change_province_name = "‰wm±W"
+		rename_capital = "‰wm±W"
+	}
+	#Áp2mŒTì„ÞT
+	2724 = {
+		change_province_name = "ì„‚T"
+		rename_capital = "ì„‚T"
+	}
+	4867 = {
+		change_province_name = "ÁpÞT"
+		rename_capital = "ÁpÞT"
+	}
+	#nmÞT
+	2698 = {
+		change_province_name = "ƒtT"
+		rename_capital = "ƒtT"
+	}
+}
+
+DD_ENG_40a = {
+	define_ruler = {
+		dynasty = "<hÌ‘¬‚"
+		max_age = 40
+		min_age = 20
+		change_original_dynasty = yes
+	}
+}
+DD_NSE_5a = {
+	define_ruler = {
+		dynasty = "ÃW¯eyrÌ‘îh"
+		max_age = 40
+		min_age = 20
+		change_original_dynasty = yes
+	}
+}
+DD_ENG_42a1 = {
+	define_ruler = {
+		name = "¦u?–^ÆY I"
+		dynasty = "¯Q —¨N¯ev–¬‚"
+		culture = swabian
+		adm = 5
+		dip = 3
+		mil = 4
+		age = 40
+		change_original_dynasty = yes
+	}
+}
+DD_ENG_42a2 = {
+	define_ruler = {
+		name = "ZÉ^ I"
+		dynasty = "¯Q —¨N¯ev–¬‚"
+		culture = swabian
+		adm = 4
+		dip = 2
+		mil = 3
+		age = 30
+		change_original_dynasty = yes
+	}
+}
+
+NYDD_ENG_control_hand = {
+	#Mario Cavaradossi
+	define_advisor = {
+		type = artist
+		skill = 3
+		cost_multiplier = 0.33
+		name = "lšÌ‘eY·aSætÉbY‰"
+		culture = tuscan
+	}
+}
+NYDD_ENG_english_bank = {
+	#Vitellio Scarpia
+	define_advisor = {
+		type = treasurer
+		skill = 3
+		cost_multiplier = 0.33
+		name = "ôuðl)ReY·¯eaS®všN"
+		culture = tuscan
+	}
+}
+NYDD_ENG_good_dip = {
+	#Cesare Angelotti
+	define_advisor = {
+		type = statesman
+		skill = 3
+		cost_multiplier = 0.33
+		name = "R(„÷–·‰RpgmÐc"
+		culture = tuscan
+	}
+}
+DD_ENG_62a = {
+	define_ruler = {
+		name = "eY)RV"
+		dynasty = "KQ&OZS"
+		ADM = 4
+		DIP = 4
+		MIL = 5
+		max_age = 40
+		min_age = 30
+	}
+}
+DD_ENG_62b = {
+	spawn_rebels = {
+		type = parliamentarians_rebels
+		size = 3
+		leader = "eY)RV"
+		leader_dynasty = "KQ&OZS"
+	}
+}
+DD_ENG_62c = {
+	define_advisor = {
+		type = army_reformer
+		skill = 3
+		cost_multiplier = 0.33
+		name = "eY)RV·KQ&OZS"
+	}
+}
+DD_colony_12a = {
+	define_ruler = {
+		name = "Vg‰¯e ·V÷–KQ"
+		change_adm = 2
+		change_dip = 2
+		change_mil = 2
+		age = 40
 	}
 }

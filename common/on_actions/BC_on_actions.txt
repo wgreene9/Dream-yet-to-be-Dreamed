@@ -3,7 +3,7 @@ on_monthly_pulse = {
 	if = {
 		limit = {
 			has_country_flag = DD_ERO_bur_Target_holder_flag
-			has_saved_global_event_target = DD_ERO_bur_Target
+			#has_saved_global_event_target = DD_ERO_bur_Target
 		}
 		country_event = {
 			id = DD_SAN.104
@@ -78,56 +78,56 @@ on_province_owner_change = {
 on_carolean_raised = {
 }
 
-on_mercenary_recruited = { #佣兵
-		if = { ##########mod added
-			limit = {
-				ROOT = { mercenary_company = ERO_Arvanites_warrior }#阿瓦奈战士
-			}
-			FROM = {
-				add_army_professionalism = 0.05
-			}
-		}
-		if = { ##########mod added
-			limit = {
-				ROOT = { mercenary_company = ERO_Caucasian_warrior }
-			}
-			FROM = {
-				add_army_professionalism = 0.05
-			}
-		}
-		if = { ##########mod added
-			limit = {
-				ROOT = { mercenary_company = ERO_Dacia_Border_Forces }
-			}
-			FROM = {
-				add_army_professionalism = 0.05
-			}
-		}
-		if = { ##########mod added
-			limit = {
-				ROOT = { mercenary_company = ERO_Magyar_mercenaries }
-			}
-			FROM = {
-				add_army_professionalism = 0.05
-			}
-		}
-		if = { ##########mod added
-			limit = {
-				ROOT = { mercenary_company = ERO_Bohemian_Army }
-			}
-			FROM = {
-				add_army_professionalism = 0.05
-			}
-		}
-		if = { ##########mod added
-			limit = {
-				ROOT = { mercenary_company = ERO_Turcopole_Army }
-			}
-			FROM = {
-				add_army_professionalism = 0.05
-			}
-		}
-}
+# on_mercenary_recruited = { #佣兵
+# 		if = { ##########mod added
+# 			limit = {
+# 				ROOT = { mercenary_company = ERO_Arvanites_warrior }#阿瓦奈战士
+# 			}
+# 			FROM = {
+# 				add_army_professionalism = 0.05
+# 			}
+# 		}
+# 		if = { ##########mod added
+# 			limit = {
+# 				ROOT = { mercenary_company = ERO_Caucasian_warrior }
+# 			}
+# 			FROM = {
+# 				add_army_professionalism = 0.05
+# 			}
+# 		}
+# 		if = { ##########mod added
+# 			limit = {
+# 				ROOT = { mercenary_company = ERO_Dacia_Border_Forces }
+# 			}
+# 			FROM = {
+# 				add_army_professionalism = 0.05
+# 			}
+# 		}
+# 		if = { ##########mod added
+# 			limit = {
+# 				ROOT = { mercenary_company = ERO_Magyar_mercenaries }
+# 			}
+# 			FROM = {
+# 				add_army_professionalism = 0.05
+# 			}
+# 		}
+# 		if = { ##########mod added
+# 			limit = {
+# 				ROOT = { mercenary_company = ERO_Bohemian_Army }
+# 			}
+# 			FROM = {
+# 				add_army_professionalism = 0.05
+# 			}
+# 		}
+# 		if = { ##########mod added
+# 			limit = {
+# 				ROOT = { mercenary_company = ERO_Turcopole_Army }
+# 			}
+# 			FROM = {
+# 				add_army_professionalism = 0.05
+# 			}
+# 		}
+# }
 on_startup = {
 	SAN = { country_event = { id = DD_SAN.0 } }
 	SAN = { country_event = { id = DD_SAN_Personal_event.11 days = 60 } }

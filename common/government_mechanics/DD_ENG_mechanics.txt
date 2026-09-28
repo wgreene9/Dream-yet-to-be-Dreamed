@@ -1,0 +1,228 @@
+DD_ENG_iron_fist_mechanic = {
+	alert_icon_gfx = GFX_alerticons_government_mechanics
+	alert_icon_index = 13
+	available = {
+		#has_dlc = "Domination"
+	}
+
+	powers = {
+		DD_ENG_iron_fist_power = {
+			#gui = DD_TLC_union_gui
+			gui = parliament_vs_monarchy_gov_mech
+			min = -100
+			max = 100
+			is_good = yes
+			#monarch_power = DIP
+			reset_on_new_ruler = yes
+			#base_monthly_growth = -0.1
+			range_modifier = {
+				trigger = {
+					NOT = {
+						mission_completed = NYDD_ENG_death_of_republic
+					}
+					has_government_power = {
+						mechanic_type = DD_ENG_iron_fist_mechanic
+						power_type = DD_ENG_iron_fist_power
+						value = 0.1
+					}
+				}
+				modifier = { 
+					monthly_DD_ENG_iron_fist_power = -0.1
+				}
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = {
+					NOT = {
+						mission_completed = NYDD_ENG_death_of_republic
+					}
+					NOT = {
+						has_government_power = {
+							mechanic_type = DD_ENG_iron_fist_mechanic
+							power_type = DD_ENG_iron_fist_power
+							value = -0.1
+						}
+					}
+				}
+				modifier = { 
+					monthly_DD_ENG_iron_fist_power = 0.1
+				}
+				start_value = -100
+				end_value = 0
+			}
+			scaled_modifier = {
+				modifier = {
+					global_autonomy = -0.1
+					parliament_backing_chance = -0.25
+					parliament_chance_of_decision = 0.25
+					all_estate_influence_modifier = -0.2
+					max_absolutism = 25
+				}
+				start_value = 0
+				end_value = 100
+			}
+			reverse_scaled_modifier = {
+				modifier = {
+					parliament_backing_chance = 0.25
+					parliament_chance_of_decision = -0.25
+					all_estate_influence_modifier = 0.1
+					global_unrest = -4
+				}
+				start_value = -100
+				end_value = 0
+			}
+			range_modifier = {
+				trigger = {
+					great_power_rank = 4
+				}
+				modifier = {
+					monthly_DD_ENG_iron_fist_power = -0.05
+				}
+				start_value = -100
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = {
+					num_of_loans = 5
+				}
+				modifier = {
+					monthly_DD_ENG_iron_fist_power = -0.1
+				}
+				start_value = -100
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = {
+					num_of_loans = 10
+				}
+				modifier = {
+					monthly_DD_ENG_iron_fist_power = -0.1
+				}
+				start_value = -100
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = {
+					num_of_loans = 15
+				}
+				modifier = {
+					monthly_DD_ENG_iron_fist_power = -0.1
+				}
+				start_value = -100
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = {
+					num_of_loans = 20
+				}
+				modifier = {
+					monthly_DD_ENG_iron_fist_power = -0.1
+				}
+				start_value = -100
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = {
+					num_of_loans = 25
+				}
+				modifier = {
+					monthly_DD_ENG_iron_fist_power = -0.1
+				}
+				start_value = -100
+				end_value = 100
+			}
+		}
+	}
+	interactions = {
+		#放松身心
+		DD_ENG_lower_iron_fist = {
+			icon = GFX_DD_MLO_parliament_reduce
+			gui = DD_MLO_parliament_interaction_gui
+			center = no
+			trigger = { 
+				NOT = {
+					has_ruler_modifier = DD_ENG_improve_iron_fist_modifier
+				}
+				NOT = {
+					has_ruler_modifier = DD_ENG_lower_iron_fist_modifier
+				}
+			}
+			effect = {
+				add_ruler_modifier = {
+					name = DD_ENG_lower_iron_fist_modifier
+					duration = 3650
+				}
+			}
+			ai_chance = {
+				factor = 1
+			}
+		}
+		#奋不顾身
+		DD_ENG_happy_iron_fist = {
+			icon = GFX_DD_BOH_dip_action
+			gui = DD_MLO_parliament_interaction_gui
+			center = no
+			trigger = { 
+				NOT = {
+					has_ruler_modifier = DD_ENG_happy_iron_fist_modifier
+				}
+			}
+			effect = {
+				add_ruler_modifier = {
+					name = DD_ENG_happy_iron_fist_modifier
+					duration = -1
+				}
+			}
+			ai_chance = {
+				factor = 1
+			}
+		}
+		#收紧权力
+		DD_ENG_improve_iron_fist = {
+			icon = GFX_DD_MLO_parliament_add
+			gui = DD_MLO_parliament_interaction_gui
+			center = no
+			trigger = { 
+				NOT = {
+					has_ruler_modifier = DD_ENG_improve_iron_fist_modifier
+				}
+				NOT = {
+					has_ruler_modifier = DD_ENG_lower_iron_fist_modifier
+				}
+			}
+			effect = {
+				add_ruler_modifier = {
+					name = DD_ENG_improve_iron_fist_modifier
+					duration = 3650
+				}
+			}
+			ai_chance = {
+				factor = 1
+			}
+		}
+	}
+}
+# DD_TLC_califa_mechanic = {
+# 	alert_icon_gfx = GFX_alerticons_government_mechanics
+# 	alert_icon_index = 13
+# 	available = {
+# 		#has_dlc = "Domination"
+# 	}
+# 	interactions = {
+# 		#组建正信军
+# 		DD_TLC_califa_interaction1 = {
+# 			icon = GFX_system_of_councils_adm_button
+# 			trigger = { 
+                
+#             }
+# 			effect = {
+				
+# 			}
+# 			ai_chance = {
+# 				factor = 1
+# 			}
+# 		}
+# 	}
+	
+# }

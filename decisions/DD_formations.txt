@@ -1,4 +1,83 @@
 country_decisions = {
+	#建立南斯拉夫
+	DD_YU1_nation = {
+		major = yes
+		potential = {
+			tag = CRO
+			NOT = { has_country_flag = formed_YU1_flag }
+		}
+		provinces_to_highlight = {
+			culture_group = south_slavic
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		allow = {
+            tag = CRO
+			is_free_or_tributary_trigger = yes
+            is_at_war = no
+            owns_all_provinces = {
+                culture_group = south_slavic
+            }
+            adm_tech = 10
+		}
+		effect = {
+			add_prestige_or_monarch_power = {
+				amount = 25
+			}
+			custom_tooltip = " "
+			DD_on_change_tag = {
+				tag = YU1
+			}
+			custom_tooltip = " "
+			swap_non_generic_missions = yes
+			on_change_tag_effect = yes
+			remove_non_electors_emperors_from_empire_effect = yes
+			if = {
+				limit = {
+					NOT = {
+						government_rank = 2
+					}
+				}
+				set_government_rank = 2
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			change_government = monarchy
+			add_government_reform = DD_CRO_union_reform
+			set_country_flag = formed_YU1_flag
+			custom_tooltip = " "
+			balkan_region = {
+				add_permanent_claim = ROOT
+			}
+			italy_region = {
+				add_permanent_claim = ROOT
+			}
+			carpathia_region = {
+				add_permanent_claim = ROOT
+			}
+			carinthia_area = {
+				add_permanent_claim = ROOT
+			}
+            add_accepted_culture_or_dip_power = {
+                culture = dalmatian
+                value = 100
+            }
+			hidden_effect = {
+				change_country_color = {
+					color = {
+						175 15 15
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 400
+	}
 	#重建威尔士
 	DD_WLS_nation = {
 		major = yes
@@ -31,6 +110,8 @@ country_decisions = {
 					tag = WL2
 				}
 			}
+            is_at_war = no
+		
 			wales_area = {
 				type = all
 				owned_by = ROOT
@@ -114,6 +195,7 @@ country_decisions = {
 					culture = pontic_greek
 				}
 			}
+            is_at_war = no
 			crimea_area = {
 				type = all
 				is_state = yes
@@ -613,34 +695,38 @@ country_decisions = {
 			france_region = {
 				add_permanent_claim = ROOT
 			}
-			if = {
-				limit = {
-					has_country_flag = DD_FRA_wool_union_part_flag
-				}
-				clr_country_flag = DD_FRA_wool_union_part_flag
-				every_country = {
+			hidden_effect = {
+				if = {
+					limit = {
+						has_country_flag = DD_FRA_wool_union_part_flag
+					}
 					clr_country_flag = DD_FRA_wool_union_part_flag
+					every_country = {
+						clr_country_flag = DD_FRA_wool_union_part_flag
+					}
 				}
 			}
 			custom_tooltip = " "
-			if = {
-				limit = {
-					OR = {
-						culture = provencal_french
-						culture = burgundian
-						culture = gascon
-						culture = limousin_french
-						culture = languedocien_french
-						culture = auvergnat_french
+			hidden_effect = {
+				if = {
+					limit = {
+						OR = {
+							primary_culture = provencal_french
+							primary_culture = burgundian
+							primary_culture = gascon
+							primary_culture = limousin_french
+							primary_culture = languedocien_french
+							primary_culture = auvergnat_french
+						}
+					}
+					country_event = {
+						id = DD_FRA.4
 					}
 				}
-				country_event = {
-					id = DD_FRA.4
-				}
-			}
-			else = {
-				country_event = {
-					id = DD_FRA.3
+				else = {
+					country_event = {
+						id = DD_FRA.3
+					}
 				}
 			}
 		}
@@ -807,6 +893,7 @@ country_decisions = {
 		allow = {
 			mission_completed = NYDD_MOR_unite_taifa
 			is_at_war = no
+			is_free_or_tributary_trigger = yes
 			num_of_owned_provinces_with = {
 				value = 30
 				region = iberia_region
@@ -850,6 +937,9 @@ country_decisions = {
 				province_id = 234		# Wessex
 				province_id = 235		# Kent
 				province_id = 238		# East Anglia
+				province_id = 245
+				province_id = 243
+				province_id = 239
 			}
 			OR = {
 				NOT = { owned_by = ROOT }
@@ -869,6 +959,9 @@ country_decisions = {
 			is_free_or_tributary_trigger = yes
 			is_nomad = no
 			NOT = { exists = ENG }
+			owns_core_province = 245
+			owns_core_province = 243
+			owns_core_province = 239
 			owns_core_province = 237		# Oxfordshire
 			owns_core_province = 234		# Wessex
 			owns_core_province = 235		# Kent
@@ -913,12 +1006,21 @@ country_decisions = {
 			custom_tooltip = " "
 			if = {
 				limit = {
-
 					culture_group = british
 				}
 				country_event = {
 					id = DD_ENG.2
 					days = 1
+				}
+			}
+			
+			if = {
+				limit = { 
+					has_mission = NYDD_ENG_lazarus
+				}
+				country_event = {
+					id = DD_ENG.6
+					days = 30
 				}
 			}
 		}
@@ -1008,6 +1110,11 @@ country_decisions = {
 					change_primary_culture = english
 					set_ruler_culture = english
 				}
+				every_country = {
+					remove_accepted_culture = anglish_british
+					remove_accepted_culture = mercia_british
+					remove_accepted_culture = northumbria_british
+				}
 			}
 		}
 	}
@@ -1057,7 +1164,7 @@ country_decisions = {
 			is_free_or_tributary_trigger = yes
 			is_nomad = no
 			owns_core_province = 237		# Oxfordshire
-			owns_core_province = 234		# Wessex
+			#owns_core_province = 234		# Wessex
 			owns_core_province = 235		# Kent
 			owns_core_province = 238		# East Anglia
 			owns_core_province = 236		# London

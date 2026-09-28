@@ -121,13 +121,18 @@ country_event = {
 		add_prestige_or_monarch_power = {
 			amount = 10
 		}
-		from = {
-			owner = {
-				add_manpower = 5
-				add_country_modifier = {
-					name = DD_ELY_4a_modifier
-					duration = 3650
+		every_known_country = {
+			limit = {
+				OR = {
+					culture = DD_ELY_culture
+					culture = DD_NMC_culture
+					culture = DD_acadia_culture
 				}
+			}
+			add_manpower = 5
+			add_country_modifier = {
+				name = DD_ELY_4a_modifier
+				duration = 3650
 			}
 		}
 	}

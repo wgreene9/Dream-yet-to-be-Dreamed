@@ -69,6 +69,14 @@ country_event = { #众城之女皇（保护）
     picture = SAN_Constantinople_eventPicture
     is_triggered_only = yes
     major = yes
+	major_trigger = {
+		capital_scope = {
+			OR = {
+				region = balkan_region
+				region = anatolia_region
+			}
+		}
+	}
     option = {
         name = DD_SAN.1.a
         add_country_modifier = {
@@ -142,6 +150,9 @@ country_event = { # 正仪的加冕礼
                 name = "SAN_on_start_modifier_half"
                 duration = -1
             }
+			LAT = {
+				override_country_name = LAE
+			}
         }
         custom_tooltip = " "
 		# 抉择路线
@@ -382,7 +393,15 @@ country_event = { #风暴之眼
     desc = DD_SAN.7.d
     picture = STREET_SPEECH_eventPicture
     is_triggered_only = yes
-    major = yes
+    # major = yes
+	# major_trigger = {
+	# 	capital_scope = {
+	# 		OR = {
+	# 			region = balkan_region
+	# 			region = anatolia_region
+	# 		}
+	# 	}
+	# }
 
     option = {
         name = DD_SAN.7.a
@@ -405,7 +424,15 @@ country_event = { #狂潮
     desc = DD_SAN.8.d
     picture = SAN_event_picture1
     is_triggered_only = yes
-    major = yes
+    # major = yes
+	# major_trigger = {
+	# 	capital_scope = {
+	# 		OR = {
+	# 			region = balkan_region
+	# 			region = anatolia_region
+	# 		}
+	# 	}
+	# }
     option = {
         name = DD_SAN.8.a
 
@@ -461,7 +488,15 @@ country_event = { #永夜终明
     desc = DD_SAN.9.d
     picture = ERO_Rome_Triumph_eventPicture
     is_triggered_only = yes
-    major = yes
+    # major = yes
+	# major_trigger = {
+	# 	capital_scope = {
+	# 		OR = {
+	# 			region = balkan_region
+	# 			region = anatolia_region
+	# 		}
+	# 	}
+	# }
     option = {
         name = DD_SAN.9.a
 
@@ -774,7 +809,7 @@ country_event = { #博格米勒派的低语 （伊莲娜·斯特拉提戈普洛�
 		NOT = {
 			war_with = BU1
 		}
-        # has_country_modifier = SAN_revenge_Shadow_of_Backstabber
+        has_country_modifier = SAN_revenge_Shadow_of_Backstabber
         #exists = BU1
 		OR = {
 			any_owned_province = {
@@ -810,6 +845,7 @@ country_event = { #博格米勒派的低语 （伊莲娜·斯特拉提戈普洛�
 			release = BU1
 			BU1 = {
 				NYDD_country_start_effect = yes
+				change_religion = greek_orthodox
 			}
 		}
 		else = {
@@ -990,48 +1026,7 @@ country_event = { # 东正教统一 （斯拉夫 希腊）
 			duration = -1
         }
         custom_tooltip = United_Orthodox_effect
-        hidden_effect = {
-            set_ruler_religion = orthodox
-            if = {
-                limit = {
-                    has_heir = yes
-                    heir_religion = this
-                }
-                set_heir_religion = orthodox
-            }
-            if = {
-                limit = {
-                    has_consort = yes
-                    consort_religion = this
-                }
-                set_consort_religion = orthodox
-            }
-        }
-        change_religion = orthodox
-        custom_tooltip = " "
-        hidden_effect = {
-            every_province = {
-                limit = {
-                    OR = {
-                        religion = rus_orthodox
-                        religion = greek_orthodox
-                    }
-                }
-                change_religion = orthodox
-            }
-            every_country = {
-                limit = {
-                    OR = {
-                        religion = rus_orthodox
-                        religion = greek_orthodox
-                    }
-                }
-                change_religion = orthodox
-                set_ruler_religion = orthodox
-                set_heir_religion = orthodox
-                set_consort_religion = orthodox
-            }
-        }
+        DD_unite_orthodox_effect = yes
 
         ai_chance = {
             factor = 5
@@ -1049,7 +1044,11 @@ country_event = { #正教会权威
 	is_triggered_only = yes
 	major = yes
 	major_trigger = {
-		religion = orthodox
+		OR = {
+			religion = orthodox
+			religion = rus_orthodox
+			religion = greek_orthodox
+		}
 	}
 
 	option = {
@@ -1384,8 +1383,24 @@ country_event = { # 神罗
         ai_chance = {
             factor = 5
         }
-
     }
+	option = {
+		name = DD_SAN.23.b
+		trigger = {
+			is_emperor = yes
+		}
+		highlight = yes
+		dismantle_hre = yes
+		custom_tooltip = " "
+		DD_change_ruler_3_stat = {
+			amount = 1
+		}
+		add_war_exhaustion = -10
+        add_stability_or_adm_power = yes
+		custom_tooltip = " "
+        set_country_flag = revanchism_power_update_effect_hre_flag # 强化神罚之焰（神罗）
+        custom_tooltip = revanchism_power_update_effect_hre
+	}
 	# option = { name = DD_SAN.0.b }
 }
 
@@ -3316,6 +3331,7 @@ country_event = { # 整合文化事件
 
 	option = {
 		name = DD_SAN_62_nevermind
+		clr_country_flag = ERO_integrating_flag
 	}
     option = { # 拉丁文化组
         name = DD_SAN.62.a
@@ -3646,7 +3662,7 @@ country_event = { # 多元路线 失败结局 巴别塔的倒塌
 
         release_all_possible_countries = yes #肢解我国
 		release_all_subjects = yes
-
+		clr_country_flag = ERO_integrating_flag
         ai_chance = {
             factor = 5
         }
@@ -3752,7 +3768,71 @@ country_event = { #低 神罚之焰 事件 II
 		}
 		custom_tooltip = " "
         add_stability = -2
-        every_owned_province = {
+        random_owned_area = {
+            limit = {
+                NOT = {
+                    culture_group = ROOT
+                }
+                OR = {
+                    unrest = 1
+                    nationalism = 1
+                    local_autonomy_above_min = 15
+                }
+            }
+            spawn_rebels = {
+                type = nationalist_rebels
+                size = 2
+            }
+        }
+		random_owned_area = {
+            limit = {
+                NOT = {
+                    culture_group = ROOT
+                }
+                OR = {
+                    unrest = 1
+                    nationalism = 1
+                    local_autonomy_above_min = 15
+                }
+            }
+            spawn_rebels = {
+                type = nationalist_rebels
+                size = 2
+            }
+        }
+		random_owned_area = {
+            limit = {
+                NOT = {
+                    culture_group = ROOT
+                }
+                OR = {
+                    unrest = 1
+                    nationalism = 1
+                    local_autonomy_above_min = 15
+                }
+            }
+            spawn_rebels = {
+                type = nationalist_rebels
+                size = 2
+            }
+        }
+		random_owned_area = {
+            limit = {
+                NOT = {
+                    culture_group = ROOT
+                }
+                OR = {
+                    unrest = 1
+                    nationalism = 1
+                    local_autonomy_above_min = 15
+                }
+            }
+            spawn_rebels = {
+                type = nationalist_rebels
+                size = 2
+            }
+        }
+		random_owned_area = {
             limit = {
                 NOT = {
                     culture_group = ROOT
@@ -4551,6 +4631,31 @@ country_event = { #.审视神罗
         }
 
     }
+	option = {
+        name = DD_SAN.86.b
+		trigger = {
+			is_emperor = yes
+		}
+		highlight = yes
+		dismantle_hre = yes
+		custom_tooltip = " "
+		DD_change_ruler_3_stat = {
+			amount = 1
+		}
+        add_war_exhaustion = -10
+        add_stability_or_adm_power = yes
+        add_country_modifier = {
+            name = ERO_mul_mission_reward_mod4
+            duration = -1
+        }
+        set_country_flag = Convert_convert_Exarchate_to_core_flag # 允许 核心化 将军辖区
+        custom_tooltip = Enable_convert_convert_Exarchate_to_core_tip
+
+        ai_chance = {
+            factor = 5
+        }
+
+    }
 }
 
 country_event = { #.审视 小亚细亚
@@ -4708,7 +4813,7 @@ country_event = { #
         custom_tooltip = revanchism_power_update_effect_4
         tooltip = {
             add_years_of_owned_provinces_manpower = {
-                years = 1
+                years = 0.5
                 trigger = {
                     religion = ROOT
                     culture_group = ROOT
@@ -4758,7 +4863,7 @@ country_event = { # 额外奖励
 		}
 		else = {
 			add_years_of_owned_provinces_manpower = {
-				years = 1
+				years = 0.5
 				trigger = {
 					religion = ROOT
 					culture_group = ROOT
@@ -5210,9 +5315,9 @@ country_event = { #统计官僚化程度
 	}
 	option = {
 		name = "DD_SAN.104.a"
-        ROOT = {
-            save_global_event_target_as = DD_ERO_bur_Target
-        }
+        # ROOT = {
+        #     save_global_event_target_as = DD_ERO_bur_Target
+        # }
 
         ai_chance = {
             factor = 5
@@ -6630,6 +6735,14 @@ country_event = { #拉里萨的围攻
     is_triggered_only = yes
     fire_only_once = yes
     major = yes
+	major_trigger = {
+		capital_scope = {
+			OR = {
+				region = balkan_region
+				region = anatolia_region
+			}
+		}
+	}
     option = {  #答应条件
         name = DD_SAN_Personal_event.2.a
         country_event =  {
@@ -6671,6 +6784,14 @@ country_event = { #殉国
     is_triggered_only = yes
     fire_only_once = yes
     major = yes
+	major_trigger = {
+		capital_scope = {
+			OR = {
+				region = balkan_region
+				region = anatolia_region
+			}
+		}
+	}
     option = {  #放他们走
         name = DD_SAN_Personal_event.3.a
         SSL = {
@@ -6730,6 +6851,14 @@ country_event = { #萨洛尼卡的骑士
     is_triggered_only = yes
     fire_only_once = yes
     major = yes
+	major_trigger = {
+		capital_scope = {
+			OR = {
+				region = balkan_region
+				region = anatolia_region
+			}
+		}
+	}
     option = {  #自刎归天
         name = DD_SAN_Personal_event.4.a
         custom_tooltip = DD_SAN_Personal_event_4_tooltip
@@ -6773,6 +6902,14 @@ country_event = { #萨洛尼卡的骑士 荒诞结局
     is_triggered_only = yes
     fire_only_once = yes
     major = yes
+	major_trigger = {
+		capital_scope = {
+			OR = {
+				region = balkan_region
+				region = anatolia_region
+			}
+		}
+	}
     option = {  #
         name = DD_SAN_Personal_event.5.a
         SSL = {
@@ -6801,6 +6938,14 @@ country_event = { #萨洛尼卡的骑士 荣耀结局
     is_triggered_only = yes
     fire_only_once = yes
     major = yes
+	major_trigger = {
+		capital_scope = {
+			OR = {
+				region = balkan_region
+				region = anatolia_region
+			}
+		}
+	}
     option = {  #
         name = DD_SAN_Personal_event.6.a
         SSL = {

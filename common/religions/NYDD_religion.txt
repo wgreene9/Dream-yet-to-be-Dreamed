@@ -469,7 +469,7 @@ christian = {
 	}
 	greek_orthodox = {
 		color = { 178 127 128 }
-		icon = 45
+		icon = 48
 		country = {
 			stability_cost_modifier = -0.1
 			tolerance_own = 1
@@ -989,6 +989,7 @@ christian = {
 			reformed
 			protestant
 			catholic
+			french_catholic
 		}
 		country = {
 			tolerance_own = 1
@@ -1075,6 +1076,511 @@ christian = {
 		heretic = { BOGOMILIST WALDENSIAN FRATICELLI LOLLARD SOCINIAN }
 
 	}
+	french_catholic = {
+		color = { 135 190 255 }
+		icon = 44
+		allow_female_defenders_of_the_faith = yes
+
+		allowed_center_conversion = {
+			reformed
+			protestant
+			catholic
+			empire_catholic
+		}
+		country = {
+			development_cost = -0.1
+			tolerance_own = 1
+		}
+
+		country_as_secondary = {
+			technology_cost = -0.1
+		}
+
+		uses_judaism_power = yes
+
+		aspects = {
+			DD_franch_aspect_adm_1_king
+			DD_franch_aspect_adm_2_roma
+			DD_franch_aspect_adm_3_election
+			DD_franch_aspect_dip_1_expand
+			DD_franch_aspect_dip_2_reform
+			DD_franch_aspect_dip_3_free
+			DD_franch_aspect_mil_1_holywar
+			DD_franch_aspect_mil_2_kinght
+			DD_franch_aspect_mil_3_free
+		}
+		aspects_name = french_catholic_ASPECTS
+
+		celebrate = {
+			cost = 200
+			potential = {
+			}
+			allow = {
+				OR = {
+					has_church_aspect = DD_franch_aspect_dip_1_expand
+					has_church_aspect = DD_franch_aspect_dip_2_reform
+					has_church_aspect = DD_franch_aspect_dip_3_free
+				}
+			}
+			effect = {
+				if = {
+					limit = {
+						has_church_aspect = DD_franch_aspect_dip_2_reform
+					}
+					custom_tooltip = DD_franch_aspect_dip_2_reform_tt
+					hidden_effect = {
+						every_known_country = {
+							limit = {
+								OR = {
+									religion = protestant
+									religion = reformed
+									religion = anglican
+									religion = hussite
+									religion = empire_catholic
+								}
+							}
+							add_opinion = {
+								who = ROOT
+								modifier = DD_franch_aspect_dip_2_reform_op
+							}
+							reverse_add_opinion = {
+								who = ROOT
+								modifier = DD_franch_aspect_dip_2_reform_op
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						has_church_aspect = DD_franch_aspect_dip_1_expand
+					}
+					random_owned_province = {
+						limit = {
+							religion = ROOT
+							has_tax_building_trigger = yes
+						}
+						add_base_tax = 1
+					}
+				}
+				if = {
+					limit = {
+						has_church_aspect = DD_franch_aspect_dip_3_free
+					}
+					if = {
+						limit = { 
+							stability = 3
+						}
+						add_adm_power = 25
+					}
+					else = {
+						add_stability = 1
+					}
+				}
+			}
+			ai_will_do = {
+				factor = 1
+				modifier = {
+					factor = 0
+					OR = {
+						AND = {
+							NOT = { has_church_aspect = judaism_communities_aspect }
+							NOT = { has_church_aspect = jewish_abrahamic_aspect }
+							NOT = { has_church_aspect = judaism_diplomatic_rabbi_aspect }
+						}
+						AND = {
+							NOT = { has_church_aspect = judaism_yom_kippur_aspect }
+							NOT = { has_church_aspect = judaism_remember_passover_aspect }
+							NOT = { has_church_aspect = judaism_purim_teachings_aspect }
+						}
+					}
+				}
+			}
+		}
+
+		heretic = { PENTECOSTAL PURITAN CONGREGATIONALIST }
+		on_convert = {
+			change_religion = french_catholic
+			add_prestige = -100
+			remove_country_modifier = counter_reformation
+			remove_country_modifier = the_statue_in_restraint_of_appeals
+			remove_country_modifier = revocation_of_restraint_of_appeals
+			remove_country_modifier = bavarian_jesuits
+			remove_country_modifier = the_societas_jesu
+			remove_country_modifier = the_declaration_of_indulgence
+			remove_country_modifier = de_heretico_comburendo
+			remove_country_modifier = the_conventicle_act
+			add_country_modifier = {
+				name = "conversion_zeal"
+				duration = 3650
+			}
+			country_event = {
+				id = DD_FRA.140
+				days = 1
+			}
+		}
+
+		date = 1534.11.3 # act of supremacy
+	}
+	oversea_catholic = {
+		color = { 135 255 255 }
+		icon = 49
+		allow_female_defenders_of_the_faith = yes
+
+        # allowed_conversion = {
+        #     catholic
+        # }
+		allowed_center_conversion = {
+			reformed
+			protestant
+			catholic
+			empire_catholic
+		}
+		country = {
+			tolerance_heathen = 1
+			religious_unity = 0.25
+		}
+
+		country_as_secondary = {
+			tolerance_heathen = 1
+		}
+
+		gurus = {
+			ylsl_zj_1444 = {
+				trigger = {
+                    NOT = {
+                        is_year = 1490
+                    }
+				}
+				chance = {
+					factor = 1000
+				}
+				modifier = {
+					country_admin_power = 1
+				}
+				teachings = {
+					ylsl_zj_1444_adm = {
+						type = ADM
+						cost = 50
+						global_unrest = -1
+					}
+					ylsl_zj_1444_dip = {
+						type = DIP
+						cost = 50
+						production_efficiency = 0.1
+					}
+                    ylsl_zj_1444_dip = {
+						type = MIL
+						cost = 50
+						global_regiment_cost = -0.075
+					}
+				}
+			}
+
+            ylsl_zj_1490 = {
+				trigger = {
+                    is_year = 1490
+                    NOT = {
+                        is_year = 1511
+                    }
+				}
+				chance = {
+					factor = 1000
+				}
+				modifier = {
+					country_admin_power = 1
+				}
+				teachings = {
+					ylsl_zj_1490_adm = {
+						type = ADM
+						cost = 50
+						tolerance_own = 2
+					}
+					ylsl_zj_1490_dip = {
+						type = DIP
+						cost = 50
+						global_missionary_strength = 0.02
+					}
+                    ylsl_zj_1490_mil = {
+						type = MIL
+						cost = 50
+						church_loyalty_modifier = 0.1
+					}
+				}
+			}
+
+            ylsl_zj_1511 = {
+				trigger = {
+                    is_year = 1511
+                    NOT = {
+                        is_year = 1539
+                    }
+				}
+				chance = {
+					factor = 1000
+				}
+				modifier = {
+					country_diplomatic_power = 1
+				}
+				teachings = {
+					ylsl_zj_1511_adm = {
+						type = ADM
+						cost = 50
+						global_unrest = -1
+					}
+					ylsl_zj_1511_dip = {
+						type = DIP
+						cost = 50
+						global_autonomy = -0.1
+					}
+                    ylsl_zj_1511_mil = {
+						type = MIL
+						cost = 50
+						idea_cost = -0.1
+					}
+				}
+			}
+
+            ylsl_zj_1539 = {
+				trigger = {
+                    is_year = 1539
+                    NOT = {
+                        is_year = 1556
+                    }
+				}
+				chance = {
+					factor = 1000
+				}
+				modifier = {
+					country_military_power = 1
+				}
+				teachings = {
+					ylsl_zj_1539_adm = {
+						type = ADM
+						cost = 50
+						yearly_corruption = -0.1
+					}
+					ylsl_zj_1539_dip = {
+						type = DIP
+						cost = 50
+						global_monthly_devastation = -0.1
+					}
+                    ylsl_zj_1539_mil = {
+						type = MIL
+						cost = 50
+						technology_cost = -0.1
+					}
+				}
+			}
+
+            ylsl_zj_1556 = {
+				trigger = {
+                    is_year = 1556
+                    NOT = {
+                        is_year = 1584
+                    }
+				}
+				chance = {
+					factor = 1000
+				}
+				modifier = {
+					country_admin_power = 1
+				}
+				teachings = {
+					ylsl_zj_1556_adm = {
+						type = ADM
+						cost = 50
+						build_cost = -0.1
+					}
+					ylsl_zj_1556_dip = {
+						type = DIP
+						cost = 50
+						religious_unity = 0.15
+					}
+                    ylsl_zj_1556_mil = {
+						type = MIL
+						cost = 50
+						tolerance_of_heretics_capacity = 2
+					}
+				}
+			}
+
+            ylsl_zj_1584 = {
+				trigger = {
+                    is_year = 1584
+                    NOT = {
+                        is_year = 1618
+                    }
+				}
+				chance = {
+					factor = 1000
+				}
+				modifier = {
+					country_diplomatic_power = 1
+				}
+				teachings = {
+					ylsl_zj_1584_adm = {
+						type = ADM
+						cost = 50
+						development_cost = -0.075
+					}
+					ylsl_zj_1584_dip = {
+						type = DIP
+						cost = 50
+						improve_relation_modifier = 0.1
+					}
+                    ylsl_zj_1584_mil = {
+						type = MIL
+						cost = 50
+						manpower_recovery_speed = 0.075
+					}
+				}
+			}
+
+            ylsl_zj_1618 = {
+				trigger = {
+                    is_year = 1618
+                    NOT = {
+                        is_year = 1622
+                    }
+				}
+				chance = {
+					factor = 1000
+				}
+				modifier = {
+					country_military_power = 1
+				}
+				teachings = {
+					ylsl_zj_1618_adm = {
+						type = ADM
+						cost = 50
+						same_religion_advisor_cost = -0.15
+					}
+					ylsl_zj_1618_dip = {
+						type = DIP
+						cost = 50
+						num_accepted_cultures = 2
+					}
+                    ylsl_zj_1618_mil = {
+						type = MIL
+						cost = 50
+						stability_cost_modifier = -0.1
+					}
+				}
+			}
+            
+            ylsl_zj_1622 = {
+				trigger = {
+                    is_year = 1622
+                    NOT = {
+                        is_year = 1635
+                    }
+				}
+				chance = {
+					factor = 1000
+				}
+				modifier = {
+					country_admin_power = 1
+				}
+				teachings = {
+					ylsl_zj_1622_adm = {
+						type = ADM
+						cost = 50
+						tolerance_heathen = 2
+					}
+					ylsl_zj_1622_dip = {
+						type = DIP
+						cost = 50
+						production_efficiency = 0.1
+					}
+                    ylsl_zj_1622_mil = {
+						type = MIL
+						cost = 50
+                        manpower_in_true_faith_provinces = 0.1
+					}
+				}
+			}
+
+            ylsl_zj_1635 = {
+				trigger = {
+                    is_year = 1635
+                    NOT = {
+                        is_year = 1647
+                    }
+				}
+				chance = {
+					factor = 1000
+				}
+				modifier = {
+					country_diplomatic_power = 1
+				}
+				teachings = {
+					ylsl_zj_1635_adm = {
+						type = ADM
+						cost = 50
+						tolerance_heretic = 2
+					}
+					ylsl_zj_1635_dip = {
+						type = DIP
+						cost = 50
+						global_trade_goods_size_modifier = 0.075
+					}
+                    ylsl_zj_1635_mil = {
+						type = MIL
+						cost = 50
+						morale_damage_received = -0.075
+					}
+				}
+			}
+
+            ylsl_zj_1647 = {
+				trigger = {
+                    is_year = 1647
+				}
+				chance = {
+					factor = 1000
+				}
+				modifier = {
+					country_admin_power = 1
+				}
+				teachings = {
+					ylsl_zj_1647_adm = {
+						type = ADM
+						cost = 50
+						missionaries = 1
+					}
+					ylsl_zj_1647_dip = {
+						type = DIP
+						cost = 50
+						diplomats = 1
+					}
+                    ylsl_zj_1647_mil = {
+						type = MIL
+						cost = 50
+						max_absolutism = 10
+					}
+				}
+			}
+		}
+		heretic = { PENTECOSTAL PURITAN CONGREGATIONALIST }
+		on_convert = {
+			change_religion = oversea_catholic
+			add_prestige = -100
+			remove_country_modifier = counter_reformation
+			remove_country_modifier = the_statue_in_restraint_of_appeals
+			remove_country_modifier = revocation_of_restraint_of_appeals
+			remove_country_modifier = bavarian_jesuits
+			remove_country_modifier = the_societas_jesu
+			remove_country_modifier = the_declaration_of_indulgence
+			remove_country_modifier = de_heretico_comburendo
+			remove_country_modifier = the_conventicle_act
+			add_country_modifier = {
+				name = "conversion_zeal"
+				duration = 3650
+			}
+		}
+		date = 1534.11.3 # act of supremacy
+	}
+	
 }
 DD_confucianism_group = {
 
@@ -1134,8 +1640,9 @@ DD_confucianism_group = {
 		color = { 214 229 200 }
 		icon = 9
 		country = {
-			tolerance_heretic = 2
+			tolerance_heretic = -2
 			mil_tech_cost_modifier = -0.1
+			global_missionary_strength = 0.03
 		}
 		country_as_secondary = {
 			mil_tech_cost_modifier = -0.1
@@ -1155,6 +1662,7 @@ DD_confucianism_group = {
 		country = {
 			tolerance_heretic = 2
 			adm_tech_cost_modifier = -0.1
+			global_missionary_strength = -0.02
 		}
 		country_as_secondary = {
 			adm_tech_cost_modifier = -0.1

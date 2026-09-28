@@ -1406,7 +1406,7 @@ DD_RUM_ideas = {
 
 DD_EN3_ideas = {
 	start = {
-		diplomatic_upkeep = 2
+		improve_relation_modifier = 0.15
 		trade_efficiency = 0.1
 	}
 	bonus = {
@@ -3659,6 +3659,496 @@ DD_TIM_ideas = {
 	}
 }
 
+#威塞克斯英格兰
+DD_ENG_ideas_wessex = {
+    start = {
+		infantry_power = 0.10 # agincourt
+		global_unrest = -1 # magna carta, parliament
+	}
+	bonus = {
+		naval_morale = 0.1
+	}
+	trigger = {
+		tag = ENG
+        has_country_flag = DD_ENG_wessex_path_flag
+	}
+	free = yes
+
+	#天佑吾王
+	DD_ENG_ideas_1_monarchy = {
+		global_manpower_modifier = 0.1
+	}
+	#五省遗产
+	DD_ENG_ideas_2 = {
+		production_efficiency = 0.1
+	}
+	#大宪章的启示
+	DD_ENG_ideas_3 = {
+		reform_progress_growth = 0.2
+	}
+	#航海条例，国产垄断
+	DD_ENG_ideas_4 = {
+		trade_efficiency = 0.1
+	}
+	#红衣军
+	DD_ENG_ideas_5 = {
+		fire_damage = 0.1
+	}
+	#权利法案
+	DD_ENG_ideas_6 = {
+		years_of_nationalism = -5
+		num_of_parliament_issues = 1
+	}
+	#威塞克斯的复国者
+	DD_ENG_ideas_7_wessex = {
+        core_creation = -0.1
+	}
+}
+#安茹英格兰
+DD_ENG_ideas_anjou = {
+    start = {
+		infantry_power = 0.10 # agincourt
+		global_unrest = -1 # magna carta, parliament
+	}
+	bonus = {
+		naval_morale = 0.1
+	}
+	trigger = {
+		OR = {
+			tag = ENG
+			tag = EN8
+		}
+        has_country_flag = DD_ENG_anjou_path_flag
+	}
+	free = yes
+
+	#天佑吾王
+	DD_ENG_ideas_1_monarchy = {
+	}
+	#五省遗产
+	DD_ENG_ideas_2 = {
+	}
+	#大宪章的启示
+	DD_ENG_ideas_3 = {
+	}
+	#航海条例，国产垄断
+	DD_ENG_ideas_4 = {
+	}
+	#红衣军
+	DD_ENG_ideas_5 = {
+	}
+	#权利法案
+	DD_ENG_ideas_6 = {
+	}
+	#卷土重来的金雀花
+	DD_ENG_ideas_7_anjou = {
+		land_morale = 0.1
+	}
+}
+#北海英格兰
+DD_ENG_ideas_northsea = {
+    start = {
+		infantry_power = 0.10 # agincourt
+		global_unrest = -1 # magna carta, parliament
+	}
+	bonus = {
+		naval_morale = 0.1
+	}
+	trigger = {
+		tag = ENG
+        has_country_flag = DD_ENG_northsea_path_flag
+	}
+	free = yes
+
+	#天佑吾王
+	DD_ENG_ideas_1_monarchy = {
+	}
+	#五省遗产
+	DD_ENG_ideas_2 = {
+	}
+	#大宪章的启示
+	DD_ENG_ideas_3 = {
+	}
+	#航海条例，国产垄断
+	DD_ENG_ideas_4 = {
+	}
+	#红衣军
+	DD_ENG_ideas_5 = {
+	}
+	#权利法案
+	DD_ENG_ideas_6 = {
+	}
+	#下一位克努特林
+	DD_ENG_ideas_7_northsea = {
+        ship_durability = 0.05
+	}
+}
+#美第奇英格兰
+DD_ENG_ideas_medici = {
+    start = {
+		interest = -1
+		global_unrest = -1 # magna carta, parliament
+	}
+	bonus = {
+		naval_morale = 0.1
+	}
+	trigger = {
+		tag = ENG
+        has_country_flag = DD_ENG_medici_path_flag
+	}
+	free = yes
+
+	#天佑吾王
+	DD_ENG_ideas_1_monarchy = {
+	}
+	#五省遗产
+	DD_ENG_ideas_2 = {
+	}
+	#大宪章的启示
+	DD_ENG_ideas_3 = {
+	}
+	#航海条例，国产垄断
+	DD_ENG_ideas_4 = {
+	}
+	#红衣军
+	DD_ENG_ideas_5 = {
+	}
+	#权利法案
+	DD_ENG_ideas_6 = {
+	}
+	#以美第奇之名
+	DD_ENG_ideas_7_medici = {
+		inflation_reduction = 0.25
+        may_not_reduce_inflation = yes
+	}
+}
+#帝国英格兰
+DD_ENG_ideas_german = {
+    start = {
+		interest = -1
+		global_unrest = -1 # magna carta, parliament
+	}
+	bonus = {
+		naval_morale = 0.1
+	}
+	trigger = {
+		tag = ENG
+        has_country_flag = DD_ENG_german_path_flag
+	}
+	free = yes
+
+	#天佑吾王
+	DD_ENG_ideas_1_monarchy = {
+	}
+	#五省遗产
+	DD_ENG_ideas_2 = {
+	}
+	#大宪章的启示
+	DD_ENG_ideas_3 = {
+	}
+	#航海条例，国产垄断
+	DD_ENG_ideas_4 = {
+	}
+	#红衣军
+	DD_ENG_ideas_5 = {
+	}
+	#权利法案
+	DD_ENG_ideas_6 = {
+	}
+	#霍亨施陶芬的野望
+	DD_ENG_ideas_7_german = {
+		administrative_efficiency = 0.025
+	}
+}
+#共和英格兰，默认
+DD_ENG_ideas_republic = {
+    start = {
+		infantry_power = 0.10 # agincourt
+		global_unrest = -1 # magna carta, parliament
+	}
+	bonus = {
+		naval_morale = 0.1
+	}
+	trigger = {
+		tag = ENG
+        NOT = {
+            has_country_flag = DD_ENG_monarchy_path_flag
+        }
+	}
+	free = yes
+
+	#联合长存
+	DD_ENG_ideas_1_republic = {
+		manpower_recovery_speed = 0.1
+	}
+	#五省遗产
+	DD_ENG_ideas_2 = {
+	}
+	#大宪章的启示
+	DD_ENG_ideas_3 = {
+	}
+	#航海条例，国产垄断
+	DD_ENG_ideas_4 = {
+	}
+	#红衣军
+	DD_ENG_ideas_5 = {
+	}
+	#权利法案
+	DD_ENG_ideas_6 = {
+	}
+	#英格兰永不为奴
+	DD_ENG_ideas_7 = {
+		morale_damage = 0.1
+		morale_damage_received = -0.05
+	}
+}
+
+
+#威塞克斯英格兰
+DD_GBR_ideas_wessex = {
+    start = {
+		infantry_power = 0.15 # agincourt
+		global_unrest = -2 # magna carta, parliament
+	}
+	bonus = {
+		naval_morale = 0.15
+	}
+	trigger = {
+		OR = {
+			tag = GB1
+			tag = GB2
+		}
+        has_country_flag = DD_ENG_wessex_path_flag
+	}
+	free = yes
+
+	#天佑吾王
+	DD_GBR_ideas_1_monarchy = {
+		global_manpower_modifier = 0.15
+	}
+	#五省遗产
+	DD_GBR_ideas_2 = {
+		production_efficiency = 0.15
+	}
+	#大宪章的启示
+	DD_GBR_ideas_3 = {
+		reform_progress_growth = 0.25
+	}
+	#航海条例，国产垄断
+	DD_GBR_ideas_4 = {
+		trade_efficiency = 0.15
+	}
+	#红衣军
+	DD_GBR_ideas_5 = {
+		fire_damage = 0.15
+	}
+	#权利法案
+	DD_GBR_ideas_6 = {
+		years_of_nationalism = -5
+		num_of_parliament_issues = 2
+	}
+	#威塞克斯的复国者
+	DD_GBR_ideas_7_wessex = {
+        core_creation = -0.15
+	}
+}
+#安茹英格兰
+DD_GBR_ideas_anjou = {
+    start = {
+		infantry_power = 0.15 # agincourt
+		global_unrest = -2 # magna carta, parliament
+	}
+	bonus = {
+		naval_morale = 0.15
+	}
+	trigger = {
+		tag = GB3
+        has_country_flag = DD_ENG_anjou_path_flag
+	}
+	free = yes
+
+	#天佑吾王
+	DD_GBR_ideas_1_monarchy = {
+	}
+	#五省遗产
+	DD_GBR_ideas_2 = {
+	}
+	#大宪章的启示
+	DD_GBR_ideas_3 = {
+	}
+	#航海条例，国产垄断
+	DD_GBR_ideas_4 = {
+	}
+	#红衣军
+	DD_GBR_ideas_5 = {
+	}
+	#权利法案
+	DD_GBR_ideas_6 = {
+	}
+	#卷土重来的金雀花
+	DD_GBR_ideas_7_anjou = {
+		land_morale = 0.15
+	}
+}
+#北海英格兰
+DD_GBR_ideas_northsea = {
+    start = {
+		infantry_power = 0.15 # agincourt
+		global_unrest = -2 # magna carta, parliament
+	}
+	bonus = {
+		naval_morale = 0.1
+	}
+	trigger = {
+		tag = GB4
+        has_country_flag = DD_ENG_northsea_path_flag
+	}
+	free = yes
+
+	#天佑吾王
+	DD_GBR_ideas_1_monarchy = {
+	}
+	#五省遗产
+	DD_GBR_ideas_2 = {
+	}
+	#大宪章的启示
+	DD_GBR_ideas_3 = {
+	}
+	#航海条例，国产垄断
+	DD_GBR_ideas_4 = {
+	}
+	#红衣军
+	DD_GBR_ideas_5 = {
+	}
+	#权利法案
+	DD_GBR_ideas_6 = {
+	}
+	#下一位克努特林
+	DD_GBR_ideas_7_northsea = {
+        ship_durability = 0.1
+		colonists = 1
+	}
+}
+#美第奇英格兰
+DD_GBR_ideas_medici = {
+    start = {
+		interest = -2
+		global_unrest = -2 # magna carta, parliament
+	}
+	bonus = {
+		naval_morale = 0.15
+	}
+	trigger = {
+		tag = GB6
+        has_country_flag = DD_ENG_medici_path_flag
+	}
+	free = yes
+
+	#天佑吾王
+	DD_GBR_ideas_1_monarchy = {
+	}
+	#五省遗产
+	DD_GBR_ideas_2 = {
+	}
+	#大宪章的启示
+	DD_GBR_ideas_3 = {
+	}
+	#航海条例，国产垄断
+	DD_GBR_ideas_4 = {
+	}
+	#红衣军
+	DD_GBR_ideas_5 = {
+	}
+	#权利法案
+	DD_GBR_ideas_6 = {
+	}
+	#以美第奇之名
+	DD_GBR_ideas_7_medici = {
+		inflation_reduction = 0.3
+        may_not_reduce_inflation = yes
+	}
+}
+#帝国英格兰
+DD_GBR_ideas_german = {
+    start = {
+		infantry_power = 0.15
+		global_unrest = -2 # magna carta, parliament
+	}
+	bonus = {
+		naval_morale = 0.15
+	}
+	trigger = {
+		tag = GB7
+        has_country_flag = DD_ENG_german_path_flag
+	}
+	free = yes
+
+	#天佑吾王
+	DD_GBR_ideas_1_monarchy = {
+	}
+	#五省遗产
+	DD_GBR_ideas_2 = {
+	}
+	#大宪章的启示
+	DD_GBR_ideas_3 = {
+	}
+	#航海条例，国产垄断
+	DD_GBR_ideas_4 = {
+	}
+	#红衣军
+	DD_GBR_ideas_5 = {
+	}
+	#权利法案
+	DD_GBR_ideas_6 = {
+	}
+	#霍亨施陶芬的野望
+	DD_GBR_ideas_7_german = {
+		administrative_efficiency = 0.05
+	}
+}
+#共和英格兰，默认
+DD_GBR_ideas_republic = {
+    start = {
+		infantry_power = 0.15 # agincourt
+		global_unrest = -2 # magna carta, parliament
+	}
+	bonus = {
+		naval_morale = 0.15
+	}
+	trigger = {
+		tag = GB5
+        NOT = {
+            has_country_flag = DD_ENG_monarchy_path_flag
+        }
+	}
+	free = yes
+
+	#联合长存
+	DD_GBR_ideas_1_republic = {
+		manpower_recovery_speed = 0.15
+	}
+	#五省遗产
+	DD_GBR_ideas_2 = {
+	}
+	#大宪章的启示
+	DD_GBR_ideas_3 = {
+	}
+	#航海条例，国产垄断
+	DD_GBR_ideas_4 = {
+	}
+	#红衣军
+	DD_GBR_ideas_5 = {
+	}
+	#权利法案
+	DD_GBR_ideas_6 = {
+	}
+	#英格兰永不为奴
+	DD_GBR_ideas_7 = {
+		morale_damage = 0.1
+		morale_damage_received = -0.1
+	}
+}
+
 DD_BG_ideas = {
     start = {
 	}
@@ -3683,45 +4173,4 @@ DD_BG_ideas = {
 	}
 	DD_BG_ideas_7 = {
 	}
-}
-TIM_ideas = {
-	start = {
-		diplomatic_upkeep = 1
-		leader_land_shock = 1
-	}
-
-	bonus = {
-		discipline = 0.05
-	}
-
-	trigger = {
-		tag = TIM
-	}
-	free = yes
-
-	timurid_architecture = {
-		prestige = 1
-	}
-	the_mantle_of_the_great_khan = {
-		land_morale = 0.1
-	}
-	unleash_the_tiger = {
-		shock_damage = 0.1
-	}
-	chagatai_literature = {
-		legitimacy = 1
-		devotion = 1
-		republican_tradition = 0.3
-		meritocracy = 1	#For completion's sake
-		horde_unity = 1
-	}
-	timurid_renaissance = {
-		technology_cost = -0.05
-	}
-	riches_of_the_silk_road = {
-		global_own_trade_power = 0.25
-	}
-	reform_the_diwan = {
-		yearly_corruption = -0.1
- 	}
 }

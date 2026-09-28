@@ -26,6 +26,28 @@ declarewar = {
 	#		}
 	#	}
 	#}
+	#封邑禁止宣战
+	
+	condition = {
+		tooltip = AI_CANNOT_DECLARE_WHEN_STABILITY_LOSS
+		potential = {
+			OR = {
+				is_subject_of_type = appanage
+				is_subject_of_type = DD_FRA_appanage2
+			}
+			NOT = {
+				liberty_desire = 33
+			}
+			overlord = {
+				has_country_flag = NYDD_ENG_rebel_subject
+				has_country_flag = DD_ENG_anjou_path_flag
+			} 
+		}
+		allow = {
+			always = no
+		}
+	}
+	#神圣罗马帝国改革，禁止内战
 	condition = {
 		tooltip = DD_HRE_BAN_INTER_WAR
 		potential = {
@@ -40,6 +62,7 @@ declarewar = {
 			always = no
 		}
 	}
+	#埃律西昂的秘密
 	condition = {
 		tooltip = WEST_AFRCIA_CANT_WAR_ELY
 		potential = {
@@ -58,6 +81,7 @@ declarewar = {
 			always = no
 		}
 	}
+	#防止阿尔及尔自行独立
 	condition = {
 		tooltip = ALG_CANT_WAR_AFR
 		potential = {
@@ -71,6 +95,7 @@ declarewar = {
 			always = no
 		}
 	}
+	#阿尔及尔机制，只能宣战特定国家。
 	condition = {
 		tooltip = ALG_CANT_WAR_OTHER
 		potential = {
@@ -99,6 +124,7 @@ declarewar = {
 			always = no
 		}
 	}
+	#原版，防止AI宣战扣稳定
 	condition = {
 		tooltip = AI_CANNOT_DECLARE_WHEN_STABILITY_LOSS
 		potential = {
@@ -114,6 +140,7 @@ declarewar = {
 			}
 		}
 	}
+	#防止德意志邦联国内战
 	condition = {
 		tooltip = AI_CANNOT_DECLARE_WHEN_STABILITY_LOSS
 		potential = {
@@ -129,6 +156,7 @@ declarewar = {
 			always = no
 		}
 	}
+	#防止不长眼的属国宣战宗主国盟友
 	condition = {
 		tooltip = CANNOT_DECLARE_WARS_TO_OVERLORD_ALLY
 		potential = {
@@ -141,6 +169,7 @@ declarewar = {
 			always = no
 		}
 	}
+	#防止属国被人偷吃
 	condition = {
 		tooltip = CANT_NOT_WAR_SUBJECT
 		potential = {
@@ -148,11 +177,18 @@ declarewar = {
 				is_subject = yes
 				OR = {
 					is_subject_of_type = DD_commissaris_subject
+					is_subject_of_type = DD_AFR_subject2
 				}
 			}
 		}
 		allow = {
-			always = no
+			#还是别写注释了。
+			OR = {
+				is_in_coalition = yes
+				FROM = {
+					coalition_target = ROOT
+				}
+			}
 		}
 	}
 
@@ -273,9 +309,7 @@ requestpeace = {
 					FROM = {
 						is_subject_of_type = ERO_Autocephaly_vassal
 					}
-
 				}
-
 				AND = { #是进攻方 且是自治牧首区
 					is_in_war = {
 						casus_belli = cb_Orthodox_Great_War
@@ -296,6 +330,12 @@ requestpeace = {
 				has_country_flag = potential_ERO_Wolve_Pack_member
 				FROM = {
 					has_country_flag = potential_ERO_Wolve_Pack_member
+				}
+			}
+			OR = {
+				has_country_flag = DD_ERO_Feast_of_Wolve_Pack_event_3a_flag
+				FROM = {
+					has_country_flag = DD_ERO_Feast_of_Wolve_Pack_event_3a_flag
 				}
 			}
 		}
@@ -766,30 +806,27 @@ integrationaction = {
 }
 #召唤盟友
 callaction = {
+	#海盗突袭
 	condition = {
 
 		potential = {
-			OR = {
-				AND = {
-					is_in_war = {
-						casus_belli = cb_DD_pirate_raid
-					}
-					NOT = {
-						is_in_war = {
-							casus_belli = cb_DD_pirate_raid
-							duration = 365
-						}
-					}
-					NOT = {
-						FROM = {
-							overlord_of = ROOT
-						}
-					}
-					NOT = {
-						FROM = {
-							is_subject_of = ROOT
-						}
-					}
+			is_in_war = {
+				casus_belli = cb_DD_pirate_raid
+			}
+			NOT = {
+				is_in_war = {
+					casus_belli = cb_DD_pirate_raid
+					duration = 365
+				}
+			}
+			NOT = {
+				FROM = {
+					overlord_of = ROOT
+				}
+			}
+			NOT = {
+				FROM = {
+					is_subject_of = ROOT
 				}
 			}
 		}
@@ -797,6 +834,7 @@ callaction = {
 			always = no
 		}
 	}
+	#匈牙利宣称波西米亚王位
 	condition = {
 		tooltip = DD_BOH_4b_tt
 		potential = {
@@ -823,6 +861,7 @@ callaction = {
 			always = no
 		}
 	}
+	#库曼入侵瓦拉几亚
 	condition = {
 		tooltip = NOTHING
 		potential = {
@@ -840,6 +879,7 @@ callaction = {
 			}
 		}
 	}
+	#伦巴第—佛罗伦萨线，灾难禁止附庸参战
 	condition = {
 		potential = {
 			FROM = {
@@ -851,6 +891,7 @@ callaction = {
 			always = no
 		}
 	}
+	#自治牧首区
 	condition = {
 		potential = {
 			FROM = {
@@ -864,12 +905,13 @@ callaction = {
 			always = no
 		}
 	}
+	#公益同盟战争，防止法兰西拉其他造反的封邑加入。
 	condition = {
 		potential = {
 			FROM = {
 				is_subject_of = ROOT
+				has_country_flag = DD_FRA_part_of_public_union_flag
 			}
-			has_country_flag = DD_FRA_part_of_public_union_flag
 			any_war_enemy_country = {
 				has_country_flag = DD_FRA_part_of_public_union_flag
 			}

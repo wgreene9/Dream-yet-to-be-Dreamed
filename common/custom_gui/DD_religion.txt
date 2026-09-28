@@ -1,0 +1,53 @@
+
+
+
+custom_button = {
+	name = DD_HRE_call_council_gui
+	tooltip = DD_HRE_call_council_gui_tooltip
+	potential = { 
+		ai = no
+		religion = empire_catholic
+	}
+	trigger = { 
+		hidden_trigger = {
+			ai = no
+		}
+		religion = empire_catholic
+		if = {
+			limit = { 
+				hre_size = 1
+			}
+			is_emperor = yes
+		}
+		else = {
+			custom_trigger_tooltip = {
+				tooltip = DD_HRE_call_council_gui_ttt
+				NOT = {
+					any_country = {
+						religion = empire_catholic
+						total_development = ROOT
+					}
+				}
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = DD_HRE_call_council_gui_ttt2
+			OR = {
+				NOT = {
+					has_global_flag = DD_empire_catholic_council_flag
+				}
+				had_global_flag = {
+					flag = DD_empire_catholic_council_flag
+					days = 3650
+				}
+			}
+		}
+	}
+	effect = { 
+		custom_tooltip = DD_HRE_call_council_gui_tt
+		country_event = {
+			id = DD_HRE.19
+		}
+		set_global_flag = DD_empire_catholic_council_flag
+	}
+}

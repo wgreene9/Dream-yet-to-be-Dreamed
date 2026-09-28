@@ -77,6 +77,7 @@ has_adm_advisor = {
 			advisor = natural_scientist
 
 			advisor = fu_city_planner
+			advisor = fu_cartographer
 		}
 	}
 }
@@ -124,6 +125,8 @@ has_adm_advisor_of_level = {
 		master_of_mint = $level$
 		inquisitor = $level$
 		natural_scientist = $level$
+
+		fu_city_planner = $level$
 	}
 }
 
@@ -136,6 +139,8 @@ has_dip_advisor_of_level = {
 		colonial_governor = $level$
 		navigator = $level$
 		spymaster = $level$
+
+		fu_cartographer = $level$
 	}
 }
 
@@ -167,6 +172,8 @@ has_dip_advisor = {
 			advisor = colonial_governor
 			advisor = navigator
 			advisor = spymaster
+
+			advisor = fu_cartographer
 		}
 	}
 }
@@ -182,6 +189,8 @@ has_dip_advisor_2 = {
 			colonial_governor = 2
 			navigator = 2
 			spymaster = 2
+
+			fu_cartographer = 2
 		}
 	}
 }
@@ -197,6 +206,8 @@ has_dip_advisor_3 = {
 			colonial_governor = 3
 			navigator = 3
 			spymaster = 3
+
+			fu_cartographer = 3
 		}
 	}
 }
@@ -555,116 +566,117 @@ industrialized_province_trigger = { #Province Scope
 	}
 }
 
+#节省游戏速度
 was_never_end_game_tag_trigger = {	#Country Scope
-	OR = {
-		NOT = { end_game_tags_blocked = yes }
-		custom_trigger_tooltip = {
-			tooltip = was_never_end_game_tag_trigger_tt
-			AND = {
-				NOT = { was_tag = FRA }
-				NOT = { was_tag = MUG }
-				NOT = { was_tag = PER }
-				NOT = { was_tag = ERS }
-				NOT = { was_tag = TUR }
-				NOT = { was_tag = BYZ }
-				NOT = { was_tag = ROM }
-				NOT = { was_tag = HLR }
-				NOT = { was_tag = RUM }
-				NOT = { was_tag = QNG }
-				NOT = { was_tag = RUS }
-				NOT = { was_tag = PLC }
-				NOT = { was_tag = JAP }
-				NOT = { was_tag = YUA }
-				NOT = { was_tag = HIN }
-				NOT = { was_tag = BHA }
-				NOT = { was_tag = ARB }
-				NOT = { was_tag = PAP }
-				NOT = { was_tag = SPA }
-				NOT = { was_tag = GBR }
-				NOT = { was_tag = AVE }
-				NOT = { was_tag = ITA }
-				NOT = { was_tag = GER }
-				NOT = { was_tag = MNG }
-				NOT = { was_tag = MGE }
-				NOT = { was_tag = SYN }
-				NOT = { was_tag = ADU }
-				NOT = { was_tag = LOT }
-				NOT = { was_tag = USA }
-				NOT = { was_tag = CAN }
-				NOT = { was_tag = BRZ }
-				NOT = { was_tag = AUS }
-				NOT = { was_tag = MEX }
-				NOT = { was_tag = ETH }
-				NOT = { was_tag = AKS }
-				NOT = { was_tag = GZI }
-				NOT = { was_tag = RZI }
-				NOT = { was_tag = SCA }
-				NOT = { tag = FRA }
-				NOT = { tag = MUG }
-				NOT = { tag = PER }
-				NOT = { tag = ERS }
-				NOT = { tag = TUR }
-				NOT = { tag = BYZ }
-				NOT = { tag = ROM }
-				NOT = { tag = HLR }
-				NOT = { tag = RUM }
-				NOT = { tag = QNG }
-				NOT = { tag = RUS }
-				NOT = { tag = PLC }
-				NOT = { tag = JAP }
-				NOT = { tag = YUA }
-				NOT = { tag = HIN }
-				NOT = { tag = BHA }
-				NOT = { tag = ARB }
-				NOT = { tag = PAP }
-				NOT = { tag = SPA }
-				NOT = { tag = GBR }
-				NOT = { tag = AVE }
-				NOT = { tag = ITA }
-				NOT = { tag = GER }
-				NOT = { tag = MNG }
-				NOT = { tag = MGE }
-				NOT = { tag = SYN }
-				NOT = { tag = ADU }
-				NOT = { tag = LOT }
-				NOT = { tag = USA }
-				NOT = { tag = CAN }
-				NOT = { tag = BRZ }
-				NOT = { tag = AUS }
-				NOT = { tag = MEX }
-				NOT = { tag = ETH }
-				NOT = { tag = AKS }
-				NOT = { tag = GZI }
-				NOT = { tag = RZI }
-				NOT = { tag = SCA }
-			}
-		}
-	}
+	# OR = {
+	# 	NOT = { end_game_tags_blocked = yes }
+	# 	custom_trigger_tooltip = {
+	# 		tooltip = was_never_end_game_tag_trigger_tt
+	# 		AND = {
+	# 			NOT = { was_tag = FRA }
+	# 			NOT = { was_tag = MUG }
+	# 			NOT = { was_tag = PER }
+	# 			NOT = { was_tag = ERS }
+	# 			NOT = { was_tag = TUR }
+	# 			NOT = { was_tag = BYZ }
+	# 			NOT = { was_tag = ROM }
+	# 			NOT = { was_tag = HLR }
+	# 			NOT = { was_tag = RUM }
+	# 			NOT = { was_tag = QNG }
+	# 			NOT = { was_tag = RUS }
+	# 			NOT = { was_tag = PLC }
+	# 			NOT = { was_tag = JAP }
+	# 			NOT = { was_tag = YUA }
+	# 			NOT = { was_tag = HIN }
+	# 			NOT = { was_tag = BHA }
+	# 			NOT = { was_tag = ARB }
+	# 			NOT = { was_tag = PAP }
+	# 			NOT = { was_tag = SPA }
+	# 			NOT = { was_tag = GBR }
+	# 			NOT = { was_tag = AVE }
+	# 			NOT = { was_tag = ITA }
+	# 			NOT = { was_tag = GER }
+	# 			NOT = { was_tag = MNG }
+	# 			NOT = { was_tag = MGE }
+	# 			NOT = { was_tag = SYN }
+	# 			NOT = { was_tag = ADU }
+	# 			NOT = { was_tag = LOT }
+	# 			NOT = { was_tag = USA }
+	# 			NOT = { was_tag = CAN }
+	# 			NOT = { was_tag = BRZ }
+	# 			NOT = { was_tag = AUS }
+	# 			NOT = { was_tag = MEX }
+	# 			NOT = { was_tag = ETH }
+	# 			NOT = { was_tag = AKS }
+	# 			NOT = { was_tag = GZI }
+	# 			NOT = { was_tag = RZI }
+	# 			NOT = { was_tag = SCA }
+	# 			NOT = { tag = FRA }
+	# 			NOT = { tag = MUG }
+	# 			NOT = { tag = PER }
+	# 			NOT = { tag = ERS }
+	# 			NOT = { tag = TUR }
+	# 			NOT = { tag = BYZ }
+	# 			NOT = { tag = ROM }
+	# 			NOT = { tag = HLR }
+	# 			NOT = { tag = RUM }
+	# 			NOT = { tag = QNG }
+	# 			NOT = { tag = RUS }
+	# 			NOT = { tag = PLC }
+	# 			NOT = { tag = JAP }
+	# 			NOT = { tag = YUA }
+	# 			NOT = { tag = HIN }
+	# 			NOT = { tag = BHA }
+	# 			NOT = { tag = ARB }
+	# 			NOT = { tag = PAP }
+	# 			NOT = { tag = SPA }
+	# 			NOT = { tag = GBR }
+	# 			NOT = { tag = AVE }
+	# 			NOT = { tag = ITA }
+	# 			NOT = { tag = GER }
+	# 			NOT = { tag = MNG }
+	# 			NOT = { tag = MGE }
+	# 			NOT = { tag = SYN }
+	# 			NOT = { tag = ADU }
+	# 			NOT = { tag = LOT }
+	# 			NOT = { tag = USA }
+	# 			NOT = { tag = CAN }
+	# 			NOT = { tag = BRZ }
+	# 			NOT = { tag = AUS }
+	# 			NOT = { tag = MEX }
+	# 			NOT = { tag = ETH }
+	# 			NOT = { tag = AKS }
+	# 			NOT = { tag = GZI }
+	# 			NOT = { tag = RZI }
+	# 			NOT = { tag = SCA }
+	# 		}
+	# 	}
+	# }
 }
 
-
+#节省
 was_never_german_regional_tag_trigger = {	#Country Scope
-	NOT = { was_tag = BRA }
-	NOT = { was_tag = PRU }
-	NOT = { was_tag = POM }
-	NOT = { was_tag = SAX }
-	NOT = { was_tag = BAV }
-	NOT = { was_tag = HAB }
-	NOT = { was_tag = SWA }
-	NOT = { was_tag = FKN }
-	NOT = { was_tag = WES }
-	NOT = { was_tag = HAN }
+	# NOT = { was_tag = BRA }
+	# NOT = { was_tag = PRU }
+	# NOT = { was_tag = POM }
+	# NOT = { was_tag = SAX }
+	# NOT = { was_tag = BAV }
+	# NOT = { was_tag = HAB }
+	# NOT = { was_tag = SWA }
+	# NOT = { was_tag = FKN }
+	# NOT = { was_tag = WES }
+	# NOT = { was_tag = HAN }
 
-	NOT = { tag = BRA }
-	NOT = { tag = PRU }
-	NOT = { tag = POM }
-	NOT = { tag = SAX }
-	NOT = { tag = BAV }
-	NOT = { tag = HAB }
-	NOT = { tag = SWA }
-	NOT = { tag = FKN }
-	NOT = { tag = WES }
-	NOT = { tag = HAN }
+	# NOT = { tag = BRA }
+	# NOT = { tag = PRU }
+	# NOT = { tag = POM }
+	# NOT = { tag = SAX }
+	# NOT = { tag = BAV }
+	# NOT = { tag = HAB }
+	# NOT = { tag = SWA }
+	# NOT = { tag = FKN }
+	# NOT = { tag = WES }
+	# NOT = { tag = HAN }
 }
 
 
@@ -2393,6 +2405,27 @@ is_not_free_merc_company = {
 		NOT = { mercenary_company = merc_lisowczyk }
 		NOT = { mercenary_company = merc_ita_lost_legions }
 		NOT = { mercenary_company = merc_keshig }
+
+		#NYDD
+		NOT = { mercenary_company = ERO_Arvanites_warrior }
+		NOT = { mercenary_company = ERO_Caucasian_warrior }
+		NOT = { mercenary_company = ERO_Dacia_Border_Forces }
+		NOT = { mercenary_company = ERO_Magyar_mercenaries }
+		NOT = { mercenary_company = ERO_Bohemian_Army }
+		NOT = { mercenary_company = ERO_Turcopole_Army }
+
+		NOT = { mercenary_company = DD_LOM_investigation_agent }
+		NOT = { mercenary_company = DD_NED_empire_knight_merc }
+		NOT = { mercenary_company = DD_ML2_merc_1 }
+		NOT = { mercenary_company = DD_ML2_merc_2 }
+		NOT = { mercenary_company = DD_ML2_merc_3 }
+		NOT = { mercenary_company = DD_ML2_merc_4 }
+		NOT = { mercenary_company = DD_ML2_merc_5 }
+		NOT = { mercenary_company = DD_ML2_merc_6 }
+		NOT = { mercenary_company = DD_ML2_merc_7 }
+		NOT = { mercenary_company = DD_ML2_merc_8 }
+		NOT = { mercenary_company = DD_ML2_merc_9 }
+		NOT = { mercenary_company = DD_ML2_merc_10 }
 	}
 }
 

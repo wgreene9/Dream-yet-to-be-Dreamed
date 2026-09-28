@@ -1,0 +1,93 @@
+#
+DD_ENG_civil_war = {
+	potential = {
+		has_country_flag = EN3
+		NOT = {
+			has_country_flag = DD_ENG_republic_path_flag
+		}
+		NOT = {
+			has_country_flag = DD_ENG_civil_war_had_flag
+		}
+	}
+
+	can_start = {
+		NOT = {
+			current_age = age_of_discovery
+		}
+		NOT = {
+			stability = 1
+		}
+		has_parliament = yes
+		
+	}
+
+	can_stop = {
+		OR = {
+			has_parliament = no
+			stability = 3
+		}
+	}
+
+	progress = {
+		modifier = {
+			factor = 1
+			always = yes
+		}
+		modifier = {
+			factor = 0.5
+			average_unrest = 0
+		}
+		
+		modifier = {
+			factor = 1
+			NOT = {
+				stability = 0
+			}
+		}
+		modifier = {
+			factor = -0.5
+			has_regency = yes
+		}
+		modifier = {
+			factor = -0.5
+			stability = 1
+		}
+		modifier = {
+			factor = -0.5
+			stability = 2
+		}
+	}
+
+	can_end = {
+		NOT = {
+			num_of_rebel_armies = 1
+		}
+		NOT = {
+			num_of_rebel_controlled_provinces = 1
+		}
+		stability = 1
+	}
+
+	modifier = {
+		stability_cost_modifier = 0.25
+		global_unrest = 10
+	}
+	on_monthly = {
+		random_events = {
+			1000 = 0
+			100 = english_civil_war.2 # Self-denying Ordinance and New Model Army
+			100 = english_civil_war.3 # New Model Army
+			100 = english_civil_war.4 # Treaty with the Scots
+			100 = english_civil_war.5 # Treaty with the Scots
+			100 = english_civil_war.6 # The Rebellion in Wales
+			100 = english_civil_war.7 # The Rebellion in Wales
+			100 = english_civil_war.8 # The Rebellion in Ireland
+			100 = english_civil_war.9 # The Rebellion in Ireland
+			100 = english_civil_war.10 # Pride's Purge
+		}
+	}
+
+	on_start = DD_ENG.61
+	on_end = DD_ENG.63
+}
+

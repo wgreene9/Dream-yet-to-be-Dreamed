@@ -1203,9 +1203,16 @@ country_event = {
 	option = {
 		name = DD_LOM_26a
 		custom_tooltip = DD_LOM_26a_tt
-		add_country_modifier = {
-			name = DD_LOM_26a_modifier
-			duration = -1
+		if = {
+			limit = { 
+				NOT = {
+					has_country_flag = DD_LOM_empire_pai_path_flag
+				}
+			}
+			add_country_modifier = {
+				name = DD_LOM_26a_modifier
+				duration = -1
+			}
 		}
 	}
 	immediate = {
@@ -1231,7 +1238,9 @@ country_event = {
 	option = {
 		name = DD_LOM_27a
 
-		change_tag = MLO
+		DD_on_change_tag = {
+			tag = MLO
+		}
 		swap_free_idea_group = yes
 		hidden_effect = {
 			DD_LOM_boom_empire_path = yes
@@ -1254,6 +1263,7 @@ country_event = {
 			days = 30
 			random = 30
 		}
+		DD_LOM_remove_1st_debuff = yes
 	}
 
 }
@@ -1268,7 +1278,9 @@ country_event = {
 
 	option = {
 		name = DD_LOM_28a
-		change_tag = LAN
+		DD_on_change_tag = {
+			tag = LAN
+		}
 		swap_free_idea_group = yes
 		hidden_effect = {
 			DD_LOM_boom_empire_path = yes
@@ -1299,6 +1311,7 @@ country_event = {
 			days = 30
 			random = 30
 		}
+		DD_LOM_remove_1st_debuff = yes
 	}
 
 }

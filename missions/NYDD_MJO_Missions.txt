@@ -9,6 +9,12 @@ NYDD_MJO_mission_1 = {
 				was_tag = MJO
 			}
 		}
+		OR = {
+			is_subject = no
+			overlord = {
+				has_country_flag = DD_ENG_allow_MJO_mission_flag
+			}
+		}
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
@@ -152,6 +158,7 @@ NYDD_MJO_mission_1 = {
 				}
 			}
 			num_accepted_cultures = 2
+			is_subject = no
 		}
 		provinces_to_highlight = {
 			region = iberia_region
@@ -328,6 +335,12 @@ NYDD_MJO_mission_2 = {
 			AND = {
 				tag = EN9
 				was_tag = MJO
+			}
+		}
+		OR = {
+			is_subject = no
+			overlord = {
+				has_country_flag = DD_ENG_allow_MJO_mission_flag
 			}
 		}
 		NOT = { map_setup = map_setup_random }
@@ -698,6 +711,12 @@ NYDD_MJO_mission_3 = {
 				was_tag = MJO
 			}
 		}
+		OR = {
+			is_subject = no
+			overlord = {
+				has_country_flag = DD_ENG_allow_MJO_mission_flag
+			}
+		}
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
@@ -709,18 +728,26 @@ NYDD_MJO_mission_3 = {
 
 		}
 		trigger = {
-			capital_scope = {
-				privateer_power = {
-					share = 5
-					country = ROOT
+			if = {
+				limit = { 
+					ai = no
+				}
+				capital_scope = {
+					privateer_power = {
+						share = 5
+						country = ROOT
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = NYDD_ML1_control_sea_ttt
+					check_variable = {
+						which = num_of_raided_coasts
+						value = 5
+					}
 				}
 			}
-			custom_trigger_tooltip = {
-				tooltip = NYDD_ML1_control_sea_ttt
-				check_variable = {
-					which = num_of_raided_coasts
-					value = 5
-				}
+			else = {
+				is_year = 1446
 			}
 		}
 		provinces_to_highlight = {
@@ -762,14 +789,20 @@ NYDD_MJO_mission_3 = {
 			NYDD_MJO_control_sea
 		}
 		trigger = {
-			navy_size_percentage = 0.8
-			num_of_admirals = 2
+			if = {
+				limit = { 
+					ai = no
+				}
+				navy_size_percentage = 0.8
+				num_of_admirals = 2
+			}
+			else = {
+				is_year = 1450
+			}
 		}
 		provinces_to_highlight = {
-
 		}
 		effect = {
-
 			add_yearly_sailors = 5
 			add_country_modifier = {
 				name = NYDD_MJO_build_navy_modifier
@@ -874,6 +907,7 @@ NYDD_MJO_mission_3 = {
 			NYDD_MJO_south_france
 		}
 		trigger = {
+			is_subject = no
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 				value = 20
 				OR = {
@@ -890,9 +924,9 @@ NYDD_MJO_mission_3 = {
 			}
 			OR = {
 				NOT = {
-					exists = FRA
+					exists = FR2
 				}
-				overlord_of = FRA
+				overlord_of = FR2
 			}
 		}
 		provinces_to_highlight = {
@@ -924,6 +958,7 @@ NYDD_MJO_mission_3 = {
 			NYDD_MJO_back_to_motherland
 		}
 		trigger = {
+			is_subject = no
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 				value = 10
 				OR = {
@@ -1002,6 +1037,12 @@ NYDD_MJO_mission_4 = {
 			AND = {
 				tag = EN9
 				was_tag = MJO
+			}
+		}
+		OR = {
+			is_subject = no
+			overlord = {
+				has_country_flag = DD_ENG_allow_MJO_mission_flag
 			}
 		}
 		NOT = { map_setup = map_setup_random }
@@ -1215,6 +1256,12 @@ NYDD_MJO_mission_5 = {
 			AND = {
 				tag = EN9
 				was_tag = MJO
+			}
+		}
+		OR = {
+			is_subject = no
+			overlord = {
+				has_country_flag = DD_ENG_allow_MJO_mission_flag
 			}
 		}
 		NOT = { map_setup = map_setup_random }

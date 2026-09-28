@@ -68,11 +68,13 @@ country_event = {
 
 	option = {
 		name = DD_MJO_3a
-		change_tag = EN9
-
+		DD_on_change_tag = {
+			tag = EN9
+		}
 		custom_tooltip = DD_MJO_3a_tt
-		change_primary_culture = DD_new_english_culture
-		set_ruler_culture = DD_new_english_culture
+		DD_change_primary_culture = {
+			culture = DD_new_english_culture
+		}
 		hidden_effect = {
 			change_country_color = {
 				color = {
@@ -88,6 +90,7 @@ country_event = {
 			iberia_region = {
 				limit = {
 					has_owner_accepted_culture = yes
+					country_or_subject_holds = ROOT
 				}
 				change_culture = DD_new_english_culture
 			}
@@ -158,11 +161,7 @@ country_event = {
 	picture = SHIP_SAILING_eventPicture
 
 	is_triggered_only = yes
-	immediate = {
-		hidden_effect = {
-			play_sound = TMHCR
-		}
-	}
+	
 	option = {
 		name = DD_MJO_6a
 		custom_tooltip = DD_MJO_6a_tt
@@ -249,7 +248,7 @@ country_event = {
 		name = DD_MJO_8a
 		hidden_effect = {
 			every_province = {
-				remove_core = FRA
+				remove_core = FR2
 			}
 			every_province = {
 				limit = {
@@ -266,33 +265,33 @@ country_event = {
 						area = lorraine_area
 					}
 				}
-				add_core = FRA
+				add_core = FR2
 				if = {
 					limit = {
 						NOT = {
 							owned_by = ROOT
 						}
 						NOT = {
-							owned_by = FRA
+							owned_by = FR2
 						}
 					}
 					cede_province = ROOT
 				}
 			}
 		}
-		release = FRA
+		release = FR2
 		create_subject = {
 			subject_type = DD_english_subject
-			subject = FRA
+			subject = FR2
 		}
 		hidden_effect = {
-			FRA = {
+			FR2 = {
 				add_historical_friend = ROOT
 				change_government = republic
 				add_government_reform = merchants_reform
 				change_religion = ROOT
 			}
-			add_historical_friend = FRA
+			add_historical_friend = FR2
 		}
 	}
 }
@@ -983,12 +982,13 @@ country_event = {
 	is_triggered_only = yes
 	fire_only_once = yes
 	trigger = {
-		OR = {
-			tag = MJO
-			was_tag = MJO
-		}
 		236 = {
 			country_or_non_sovereign_subject_holds = ROOT
+		}
+	}
+	immediate = {
+		hidden_effect = {
+			play_sound = TMHCR
 		}
 	}
 	option = {

@@ -4,7 +4,13 @@ VAL_spain_missions_slot_1_normal = {
 	ai = yes
 	has_country_shield = yes
 	potential = {
-		tag = VAL
+		OR = {
+			tag = VAL
+			AND = {
+				was_tag = VAL
+				tag = SP4
+			}
+		}
 		NOT = {
 			has_country_flag = DD_VAL_aragon_flag
 		}
@@ -84,7 +90,13 @@ VAL_spain_missions_slot_1_aragon = {
 	ai = yes
 	has_country_shield = yes
 	potential = {
-		tag = VAL
+		OR = {
+			tag = VAL
+			AND = {
+				was_tag = VAL
+				tag = SP4
+			}
+		}
 		has_country_flag = DD_VAL_aragon_flag
 	}
 
@@ -158,7 +170,15 @@ VAL_spain_missions_slot_1_2 = {
 	generic = no
 	ai = yes
 	has_country_shield = yes
-	potential = { tag = VAL }
+	potential = {
+		OR = {
+			tag = VAL
+			AND = {
+				was_tag = VAL
+				tag = SP4
+			}
+		}
+	}
 
 	VAL_spain_missions_6 = {
 		icon = mission_expel_the_moriscos
@@ -203,7 +223,15 @@ VAL_spain_missions_slot_2 = {
 	generic = no
 	ai = yes
 	has_country_shield = yes
-	potential = { tag = VAL }
+	potential = {
+		OR = {
+			tag = VAL
+			AND = {
+				was_tag = VAL
+				tag = SP4
+			}
+		}
+	}
 
 	VAL_spain_missions_1 = {
 		icon = GFX_DD_VAL_Rodrigo_Borgia
@@ -382,6 +410,7 @@ VAL_spain_missions_slot_2 = {
 		}
 
 		trigger = {
+			tag = SP4
 			iberia_region = {
 				type = all
 				country_or_non_sovereign_subject_holds = ROOT
@@ -441,7 +470,15 @@ VAL_spain_missions_slot_3 = {
 	generic = no
 	ai = yes
 	has_country_shield = yes
-	potential = { tag = VAL }
+	potential = {
+		OR = {
+			tag = VAL
+			AND = {
+				was_tag = VAL
+				tag = SP4
+			}
+		}
+	}
 
 	VAL_trade_missions_1 = {
 		icon = mission_high_income
@@ -492,7 +529,15 @@ VAL_spain_missions_slot_4 = {
 	generic = no
 	ai = yes
 	has_country_shield = yes
-	potential = { tag = VAL }
+	potential = {
+		OR = {
+			tag = VAL
+			AND = {
+				was_tag = VAL
+				tag = SP4
+			}
+		}
+	}
 
 	VAL_trade_missions_2 = {
 		icon = mission_dominate_home_trade_node
@@ -645,7 +690,15 @@ VAL_spain_missions_slot_5 = {
 	generic = no
 	ai = yes
 	has_country_shield = yes
-	potential = { tag = VAL }
+	potential = {
+		OR = {
+			tag = VAL
+			AND = {
+				was_tag = VAL
+				tag = SP4
+			}
+		}
+	}
 
 	VAL_expansion_missions_1 = {
 		icon = mission_establish_high_seas_navy
@@ -758,7 +811,15 @@ VAL_admin_missions_slot_4 = {
 	generic = no
 	ai = yes
 	has_country_shield = yes
-	potential = { tag = VAL }
+	potential = {
+		OR = {
+			tag = VAL
+			AND = {
+				was_tag = VAL
+				tag = SP4
+			}
+		}
+	}
 
 	VAL_religion_missions_1 = {
 		icon = mission_religious
@@ -845,7 +906,15 @@ VAL_rome_missions_slot_1 = {
 	generic = no
 	ai = yes
 	has_country_shield = yes
-	potential = { tag = VAL }
+	potential = {
+		OR = {
+			tag = VAL
+			AND = {
+				was_tag = VAL
+				tag = SP4
+			}
+		}
+	}
 
 	VAL_expansion_missions_6 = {
 		icon = mission_galleys_in_port
@@ -1085,7 +1154,15 @@ VAL_rome_missions_slot_2 = {
 	generic = no
 	ai = yes
 	has_country_shield = yes
-	potential = { tag = VAL }
+	potential = {
+		OR = {
+			tag = VAL
+			AND = {
+				was_tag = VAL
+				tag = SP4
+			}
+		}
+	}
 
 	VAL_expansion_missions_4 = {
 		icon = mission_sea_battles
@@ -1548,7 +1625,15 @@ VAL_rome_missions_slot_3 = {
 	generic = no
 	ai = yes
 	has_country_shield = yes
-	potential = { tag = VAL }
+	potential = {
+		OR = {
+			tag = VAL
+			AND = {
+				was_tag = VAL
+				tag = SP4
+			}
+		}
+	}
 
 	VAL_expansion_missions_16 = {
 		icon = mission_assemble_an_army
@@ -1806,7 +1891,15 @@ VAL_rome_missions_slot_4 = {
 	generic = no
 	ai = yes
 	has_country_shield = yes
-	potential = { tag = VAL }
+	potential = {
+		OR = {
+			tag = VAL
+			AND = {
+				was_tag = VAL
+				tag = SP4
+			}
+		}
+	}
 
 	VAL_expansion_missions_9 = {
 		icon = all_bases_covered
@@ -1988,7 +2081,15 @@ VAL_rome_missions_slot_5 = {
 	generic = no
 	ai = yes
 	has_country_shield = yes
-	potential = { tag = VAL }
+	potential = {
+		OR = {
+			tag = VAL
+			AND = {
+				was_tag = VAL
+				tag = SP4
+			}
+		}
+	}
 
 	VAL_religion_missions_3 = {
 		icon = influence_the_church
@@ -2207,7 +2308,15 @@ VAL_dev_missions_slot_1 = {
 	generic = no
 	ai = yes
 	has_country_shield = yes
-	potential = { tag = VAL }
+	potential = {
+		OR = {
+			tag = VAL
+			AND = {
+				was_tag = VAL
+				tag = SP4
+			}
+		}
+	}
 
 	VAL_trade_missions_4 = {
 		icon = mission_valencian_silk
@@ -2339,7 +2448,15 @@ VAL_dev_missions_slot_2 = {
 	generic = no
 	ai = yes
 	has_country_shield = yes
-	potential = { tag = VAL }
+	potential = {
+		OR = {
+			tag = VAL
+			AND = {
+				was_tag = VAL
+				tag = SP4
+			}
+		}
+	}
 
 	VAL_trade_missions_5 = {
 		icon = mission_guilds_of_barcelona
@@ -2425,7 +2542,15 @@ VAL_admin_missions_slot_5 = {
 	generic = no
 	ai = yes
 	has_country_shield = yes
-	potential = { tag = VAL }
+	potential = {
+		OR = {
+			tag = VAL
+			AND = {
+				was_tag = VAL
+				tag = SP4
+			}
+		}
+	}
 
 	VAL_admin_missions_2 = {
 		icon = catholic_volunteers

@@ -1,0 +1,140 @@
+country_decisions = {
+	
+	DD_ENG_rep_choose_ideal = {
+		major = yes
+		potential = {
+			has_country_flag = DD_ENG_allow_choose_ideal_flag
+		}
+		allow = {
+			hidden_trigger = {
+				has_country_flag = DD_ENG_allow_choose_ideal_flag
+			}
+			custom_trigger_tooltip = {
+				tooltip = DD_ENG_rep_choose_ideal_ttt
+				NOT = {
+					has_ruler_flag = DD_ENG_has_choose_ideal_flag
+				}
+			}
+		}
+		effect = {
+			set_ruler_flag = DD_ENG_has_choose_ideal_flag
+			country_event = {
+				id = DD_ENG.83
+			}
+			DD_event_preview = yes
+			custom_tooltip = DD_ENG_rep_choose_ideal_tt
+		}
+	}
+	DD_ENG_release_SW1 = {
+		major = yes
+		potential = {
+			has_country_flag = DD_ENG_allow_release_SW1_flag
+			NOT = {
+				has_country_flag = DD_ENG_release_SW1
+			}
+		}
+		allow = {
+			hidden_trigger = {
+				has_country_flag = DD_ENG_allow_release_SW1_flag
+			}
+			owns_all_provinces = {
+				OR = {
+					culture = svea_sca
+					culture = gota_sca
+					culture = norrland_sca
+					culture = swedish
+				}
+			}
+			1 = {
+				owned_by = ROOT
+				religion = ROOT
+			}
+			num_of_owned_provinces_with = {
+				value = 15
+				religion = ROOT
+				OR = {
+					culture = svea_sca
+					culture = gota_sca
+					culture = norrland_sca
+					culture = swedish
+				}
+			}
+			NOT = {
+				exists = SW1
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				culture = svea_sca
+				culture = gota_sca
+				culture = norrland_sca
+				culture = swedish
+			}
+			OR = {
+				NOT = {
+					owned_by = ROOT
+				}
+				NOT = {
+					religion = ROOT
+				}
+			}
+		}
+		effect = {
+			set_country_flag = DD_ENG_release_SW1
+			hidden_effect = {
+				every_province = {
+					limit = {
+						OR = {
+							culture = svea_sca
+							culture = gota_sca
+							culture = norrland_sca
+							culture = swedish
+						}
+					}
+					add_core = SW1
+				}
+				if = {
+					limit = { 
+						NOT = {
+							has_global_flag = DD_SWE_unite_culture
+						}
+					}
+					DD_culture_integrate_effect = {
+						old = "
+						OR = {
+							culture = svea_sca
+							culture = gota_sca
+							culture = norrland_sca
+						}
+						"
+						new = swedish
+					}
+				}
+			}
+			release = SW1
+			SW1 = {
+				NYDD_country_start_effect = yes
+			}
+			create_subject = {
+				subject_type = DD_english_subject3
+				subject = SW1
+			}
+			custom_tooltip = DD_ENG_release_SW1_tt
+			hidden_effect = {
+				every_province = {
+					limit = {
+						country_or_non_sovereign_subject_holds = ROOT
+						OR = {
+							culture = svea_sca
+							culture = gota_sca
+							culture = norrland_sca
+							culture = swedish
+						}
+					}
+					cede_province = SW1
+					add_core = SW1
+				}
+			}
+		}
+	}
+}

@@ -1280,12 +1280,12 @@ country_event = {
 	# 		}
 	# 	}
 	# }
-	after = {
-		country_event = {
-			id = DD_BRA.199
-			days = 1
-		}
-	}
+	# after = {
+	# 	country_event = {
+	# 		id = DD_BRA.199
+	# 		days = 1
+	# 	}
+	# }
 	option = {
 		name = DD_BRA_19a
 		trigger = {
@@ -5469,33 +5469,69 @@ country_event = {
 
 	}
 }
-#103
+#103 局势升级
 country_event = {
 	id = DD_BRA.103
 	title = DD_BRA_103_t
 	desc = DD_BRA_103_d
-	picture = BATTLE_eventPicture
+	picture = HRE_eventPicture
 
 	is_triggered_only = yes
+	major = yes
+	trigger = {
+		DD_german_war_or_northfed_exist = yes
+	}
 	option = {
 		name = DD_BRA_103a
-
+        custom_tooltip = DD_BRA_103a_tt
+        hidden_effect = {
+            1 = {
+                change_variable = {
+                    which = german_nervous_var_monthly
+                    value = 0.1
+                }
+            }
+        }
 	}
 }
-#104
+#104 吕贝克港大爆炸
 country_event = {
 	id = DD_BRA.104
 	title = DD_BRA_104_t
 	desc = DD_BRA_104_d
-	picture = BATTLE_eventPicture
+	picture = REVOLUTION_eventPicture
 
 	is_triggered_only = yes
+    major = yes
+    fire_only_once = yes
+    trigger = {
+        DD_german_war_or_northfed_exist = yes
+        45 = {
+            owner = {
+                OR = {
+                    tag = BRA
+                    is_subject_of_type = DD_german_fed_subject
+                }
+            }
+        }
+    }
 	option = {
 		name = DD_BRA_104a
-
+		45 = {
+			add_devastation = 50
+			add_base_tax = -2
+            add_base_production = -2
+            owner = {
+                add_years_of_income = -1
+            }
+		}
+        custom_tooltip = " "
+        DD_change_german_nervous = {
+            amount = 50
+        }
 	}
 }
-#105
+#105 马嘶剑鸣雷根河
 country_event = {
 	id = DD_BRA.105
 	title = DD_BRA_105_t
@@ -5503,36 +5539,96 @@ country_event = {
 	picture = BATTLE_eventPicture
 
 	is_triggered_only = yes
+    major = yes
+    fire_only_once = yes
+    trigger = {
+        DD_german_war_or_northfed_exist = yes
+    }
 	option = {
 		name = DD_BRA_105a
-		add_government_power = {
-			mechanic_type = cultural_unity_mechanic
-			power_type = cultural_unity
-			value = 100
-		}
+		add_stability = -2
+        DD_change_german_nervous = {
+            amount = 50
+        }
 	}
 }
-#106
+#106 德意志商业战争
 country_event = {
 	id = DD_BRA.106
 	title = DD_BRA_106_t
 	desc = DD_BRA_106_d
-	picture = BATTLE_eventPicture
+	picture = ANGRY_MOB_eventPicture
 
 	is_triggered_only = yes
+    major = yes
+    fire_only_once = yes
+    trigger = {
+        DD_german_war_or_northfed_exist = yes
+    }
+
 	option = {
 		name = DD_BRA_106a
-
+        every_country = {
+            limit = {
+                OR = {
+                    is_part_of_hre = yes
+                    is_subject_of_type = DD_german_fed_subject
+                    tag = BRA
+                }
+            }
+            add_country_modifier = {
+                name = DD_BRA_106a_modifier
+                duration = 3650
+            }
+        }
+        DD_change_german_nervous = {
+            amount = 50
+        }
 	}
 }
-#107
+#107 随机抽取上述事件用，考虑到开局直接判定可能不能随局势发生。
 country_event = {
 	id = DD_BRA.107
-	title = DD_BRA_107_t
-	desc = DD_BRA_107_d
-	picture = BATTLE_eventPicture
-
 	is_triggered_only = yes
+    hidden = yes
+    immediate = {
+        random_list = {
+            1 = {
+                BRA = {
+                    country_event = {
+                        id = DD_BRA.104
+                    }
+                }
+                modifier = {
+                    factor = 0
+                    NOT = {
+                        45 = {
+                            owner = {
+                                OR = {
+                                    tag = BRA
+                                    is_subject_of_type = DD_german_fed_subject
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            1 = {
+                emperor = {
+                    country_event = {
+                        id = DD_BRA.105
+                    }
+                }
+            }
+            1 = {
+                BRA = {
+                    country_event = {
+                        id = DD_BRA.106
+                    }
+                }
+            }
+        }
+    }
 	option = {
 		name = DD_BRA_107a
 
@@ -6419,7 +6515,13 @@ country_event = {
 			has_country_flag = DD_GER_allow_integrate_swedish
 			owns_all_provinces = {
 				continent = europe
-				culture = swedish
+				OR = {
+					culture = swedish
+					culture = svea_sca
+					culture = skane_sca
+					culture = gota_sca
+					culture = norrland_sca
+				}
 			}
 		}
 		DD_GER_start_integrating = { culture = swedish }

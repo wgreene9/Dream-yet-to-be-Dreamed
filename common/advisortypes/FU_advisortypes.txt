@@ -2,6 +2,17 @@
 fu_city_planner = {
 	monarch_power = ADM
 
+	skill_scaled_modifier = {
+		trigger = {
+            culture_group = scandinavian
+			owner = {
+				mission_completed = NYDD_ENG_accept_norse
+			}
+		}
+		modifier = {
+			adm_advisor_cost = -0.05
+		}
+	}
 	# Bonus
 	build_cost = -0.1
 
@@ -143,10 +154,22 @@ fu_city_planner = {
 }
 
 fu_cartographer = {
-	monarch_power = ADM
+	monarch_power = DIP
 
+	skill_scaled_modifier = {
+		trigger = {
+            culture_group = scandinavian
+			owner = {
+				mission_completed = NYDD_ENG_accept_norse
+			}
+		}
+		modifier = {
+			dip_advisor_cost = -0.05
+		}
+	}
 	# Bonus
 	naval_attrition = -0.2
+	range = 0.25
 
 	skill_scaled_modifier = {
 		modifier = {

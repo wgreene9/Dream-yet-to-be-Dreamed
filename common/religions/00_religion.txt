@@ -1726,6 +1726,28 @@ muslim = {
 
 			manpower_in_true_faith_provinces = 0.1
 		}
+		tayyibi_school = {
+			potential_invite_scholar = {
+				always = no
+			}
+
+			# THIS = Nation wanting to invite the scholar, FROM = Nation that follows that school
+			can_invite_scholar = {
+				always = no
+			}
+
+			# THIS = Nation wanting to invite the scholar, FORM = Nation that sends scholar
+			on_invite_scholar = {
+
+			}
+
+			# If you don't set this it will expand on_invite_scholar effect which might be super big
+			invite_scholar_modifier_display = zaidi_scholar_modifier
+
+			picture = "GFX_icon_muslim_school_hanbali"
+
+			global_heretic_missionary_strength = 0.02
+		}
 	}
 
 	sunni = {
@@ -1998,6 +2020,7 @@ dharmic = {
 
 		date = 1499.01.01
 
+		#全局唯一
 		gurus = {
 			guru_nanak = {
 				trigger = {

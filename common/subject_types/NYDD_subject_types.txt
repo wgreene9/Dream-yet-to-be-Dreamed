@@ -1,4 +1,42 @@
 
+DD_FRA_ally_subject = {
+	copy_from = vassal
+
+	# Graphics:
+	sprite = GFX_icon_FRA_subject
+	diplomacy_overlord_sprite = GFX_icon_FRA_subject_lead
+	diplomacy_subject_sprite = GFX_icon_FRA_subject_am
+
+	# Properties:
+	pays_overlord = 0.2
+	forcelimit_to_overlord = 0.2
+	manpower_to_overlord = 0.2
+	sailors_to_overlord = 0.2
+	base_liberty_desire = -10.0
+	relative_power_class = 1
+	takes_diplo_slot = no
+	can_be_annexed = no
+	can_be_integrated = yes
+	liberty_desire_development_ratio = 0.15
+	can_be_co_belligerented = yes
+
+	joins_overlords_wars = no
+	must_accept_cta_from_overlord = yes
+	favors_cost_to_join_defensive_wars = 20
+	favors_cost_to_join_offensive_wars = 20
+	can_gain_favors = yes
+	place_relative_on_throne = no
+
+
+	# Subject Interactions:
+	scutage = no
+	subsidize_armies = yes
+	can_release_in_peace = yes
+	send_officers = yes
+
+	# Modifiers:
+
+}
 DD_NED_subject = {
 	copy_from = DD_FRA_ally_subject
 
@@ -16,6 +54,10 @@ DD_NED_subject = {
 	can_gain_favors = yes
 	divert_trade = yes
 	can_use_claims = yes
+	grant_province = yes
+	grant_core_claim = yes
+
+	enforce_religion = yes
 
 	# Subject Interactions:
 	subsidize_armies = yes
@@ -326,6 +368,8 @@ DD_commissaris_subject = {
 	can_have_subjects_of_other_types = yes
 	overlord_protects_external = yes
 	place_relative_on_throne = no
+	can_be_annexed = no
+	can_be_integrated = yes
 
 	relative_power_class = 1
 
@@ -344,6 +388,45 @@ DD_commissaris_subject = {
 			has_country_flag = DD_BRA_66a
 		}
 		modifier = DD_BRA_66a_modifier
+	}
+	modifier_overlord = {
+		trigger = {
+			has_country_flag = DD_NED_FRA_subject_flag
+		}
+		modifier = DD_NED_50b_modifier
+	}
+	modifier_overlord = {
+		trigger = {
+			has_country_flag = DD_NED_FRA_subject_flag
+			num_of_owned_provinces_with = {
+				value = 40
+				region = france_region
+			}
+		}
+		modifier = DD_NED_50b_modifier
+	}
+	modifier_overlord = {
+		trigger = {
+			overlord = {
+				has_country_flag = DD_NED_50a
+			}
+			capital_scope = {
+				region = france_region
+			}
+		}
+		modifier = DD_NED_50a_modifier
+	}
+	modifier_overlord = {
+		trigger = {
+			overlord = {
+				has_country_flag = DD_NED_50a
+			}
+			capital_scope = {
+				region = france_region
+			}
+			total_development = 100
+		}
+		modifier = DD_NED_50a_modifier
 	}
 }
 EDG_BRI_march = {
@@ -388,44 +471,7 @@ EDG_BRI_march = {
 		}
 	}
 }
-DD_FRA_ally_subject = {
-	copy_from = vassal
 
-	# Graphics:
-	sprite = GFX_icon_FRA_subject
-	diplomacy_overlord_sprite = GFX_icon_FRA_subject_lead
-	diplomacy_subject_sprite = GFX_icon_FRA_subject_am
-
-	# Properties:
-	pays_overlord = 0.2
-	forcelimit_to_overlord = 0.2
-	manpower_to_overlord = 0.2
-	sailors_to_overlord = 0.2
-	base_liberty_desire = -10.0
-	relative_power_class = 1
-	takes_diplo_slot = no
-	can_be_annexed = no
-	can_be_integrated = yes
-	liberty_desire_development_ratio = 0.15
-	can_be_co_belligerented = yes
-
-	joins_overlords_wars = no
-	must_accept_cta_from_overlord = yes
-	favors_cost_to_join_defensive_wars = 20
-	favors_cost_to_join_offensive_wars = 20
-	can_gain_favors = yes
-	place_relative_on_throne = no
-
-
-	# Subject Interactions:
-	scutage = no
-	subsidize_armies = yes
-	can_release_in_peace = yes
-	send_officers = yes
-
-	# Modifiers:
-
-}
 DD_german_fed_subject = {
 	copy_from = default
 	annex_cost_per_development = 5
@@ -950,7 +996,6 @@ DD_zongdu_muslim_subject = {
 	base_liberty_desire = -10.0
 	relative_power_class = 1
 	takes_diplo_slot = no
-	has_colonial_parent = yes
 
 	# Subject Interactions:
 	scutage = yes
@@ -1111,9 +1156,9 @@ DD_english_subject = {
 	copy_from = vassal
 
 	# Graphics:
-	sprite = GFX_icon_vassal
-	diplomacy_overlord_sprite = GFX_diplomacy_leadvassal
-	diplomacy_subject_sprite = GFX_diplomacy_amvassal
+	sprite = GFX_icon_DD_english_subject
+	diplomacy_overlord_sprite = GFX_icon_DD_english_subject_lead
+	diplomacy_subject_sprite = GFX_icon_DD_english_subject_am
 
 	# Properties:
 	pays_overlord = 0.2
@@ -1123,7 +1168,6 @@ DD_english_subject = {
 	base_liberty_desire = -10.0
 	relative_power_class = 1
 	takes_diplo_slot = no
-	has_colonial_parent = yes
 
 	# Subject Interactions:
 	scutage = yes
@@ -1141,6 +1185,165 @@ DD_english_subject = {
 			}
 		}
 		modifier = DD_MJO_7a_modifier2
+	}
+}
+DD_english_subject2 = {
+	copy_from = vassal
+
+	# Graphics:
+	sprite = GFX_icon_DD_english_subject2
+	diplomacy_overlord_sprite = GFX_icon_DD_english_subject2_lead
+	diplomacy_subject_sprite = GFX_icon_DD_english_subject2_am
+
+	# Properties:
+	pays_overlord = 0.2
+	forcelimit_to_overlord = 0.2
+	manpower_to_overlord = 0.2
+	sailors_to_overlord = 0.2
+	base_liberty_desire = -10.0
+	relative_power_class = 1
+	takes_diplo_slot = no
+
+	# Subject Interactions:
+	scutage = yes
+	subsidize_armies = yes
+	fortify_march = yes
+	replace_governor = yes
+	can_release_in_peace = yes
+	send_officers = yes
+	max_government_rank = 2
+
+	# Modifiers:
+	modifier_subject = {
+		trigger = {
+			overlord = {
+				has_country_modifier = DD_ENG_46a_modifier
+			}
+		}
+		modifier = DD_ENG_46a_modifier2
+	}
+	modifier_subject = {
+		trigger = {
+			overlord = {
+				has_country_modifier = NYDD_ENG_beyond_two_countries_modifier
+			}
+		}
+		modifier = NYDD_ENG_beyond_two_countries_modifier
+	}
+	modifier_overlord = {
+		trigger = {
+			num_of_cities = 10
+			overlord = {
+				has_country_modifier = NYDD_ENG_beyond_two_countries_modifier
+			}
+		}
+		modifier = NYDD_ENG_beyond_two_countries_modifier2
+	}
+}
+DD_english_subject3 = {
+	copy_from = vassal
+
+	# Graphics:
+	sprite = GFX_icon_DD_english_subject3
+	diplomacy_overlord_sprite = GFX_icon_DD_english_subject3_lead
+	diplomacy_subject_sprite = GFX_icon_DD_english_subject3_am
+
+	# Properties:
+	pays_overlord = 0.2
+	forcelimit_to_overlord = 0.2
+	manpower_to_overlord = 0.2
+	sailors_to_overlord = 0.2
+	base_liberty_desire = -10.0
+	relative_power_class = 1
+	takes_diplo_slot = no
+
+	# Subject Interactions:
+	scutage = yes
+	subsidize_armies = yes
+	fortify_march = yes
+	replace_governor = yes
+	can_release_in_peace = yes
+	send_officers = yes
+	max_government_rank = 2
+	has_overlords_ruler = yes
+	# Modifiers:
+	modifier_overlord = {
+		trigger = {
+			overlord = {
+				has_country_modifier = DD_ENG_56d_modifier
+			}
+		}
+		modifier = DD_ENG_56d_modifier2
+	}
+	modifier_overlord = {
+		trigger = {
+			overlord = {
+				has_country_modifier = DD_ENG_56d_modifier
+			}
+			total_development = 200
+		}
+		modifier = DD_ENG_56d_modifier3
+	}
+	modifier_overlord = {
+		trigger = {
+			overlord = {
+				has_country_modifier = DD_ENG_56d_modifier
+			}
+		}
+		modifier = DD_ENG_56d_modifier2
+	}
+	modifier_overlord = {
+		trigger = {
+			overlord = {
+				has_country_modifier = DD_ENG_56d_modifier
+			}
+			total_development = 200
+		}
+		modifier = DD_ENG_56d_modifier3
+	}
+	modifier_subject = {
+		modifier = NYDD_ENG_north_sea_union_modifier
+		trigger = {
+			OR = {
+				AND = {
+					overlord = {
+						has_country_flag = DD_ENG_DAN_and_NOR_is_part_of_union_flag
+					}
+					OR = {
+						tag = DAN
+						tag = NOR
+					}
+				}
+				AND = {
+					overlord = {
+						has_country_flag = DD_ENG_release_SW1
+					}
+					tag = SW1
+				}
+			}
+		}
+	}
+	modifier_subject = {
+		modifier = NYDD_ENG_country_road_modifier2
+		trigger = {
+			OR = {
+				AND = {
+					overlord = {
+						has_country_flag = DD_ENG_DAN_and_NOR_is_part_of_union_flag
+					}
+					OR = {
+						tag = DAN
+						tag = NOR
+					}
+				}
+				AND = {
+					overlord = {
+						has_country_flag = DD_ENG_release_SW1
+					}
+					tag = SW1
+				}
+			}
+		}
 	}
 }
 

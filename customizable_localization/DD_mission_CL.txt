@@ -1,4 +1,167 @@
 
+#英格兰
+#任务 联合的王国
+defined_text = {
+	name = NYDD_ENG_unite_kingdom_title
+	random = no
+
+	text = {
+		trigger = {
+			has_country_flag = DD_ENG_stay_away_ireland_flag
+			OR = {
+				has_country_flag = DD_ENG_stand_with_scott_flag_fake
+				has_country_flag = DD_ENG_stay_away_with_scott_flag
+			}
+		}
+		localisation_key = NYDD_ENG_unite_kingdom_title1
+	}
+
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = NYDD_ENG_unite_kingdom_title2
+	}
+}
+defined_text = {
+	name = NYDD_ENG_unite_kingdom_desc
+	random = no
+
+	text = {
+		trigger = {
+			has_country_flag = DD_ENG_stay_away_ireland_flag
+			OR = {
+				has_country_flag = DD_ENG_stand_with_scott_flag_fake
+				has_country_flag = DD_ENG_stay_away_with_scott_flag
+			}
+		}
+		localisation_key = NYDD_ENG_unite_kingdom_desc1
+	}
+
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = NYDD_ENG_unite_kingdom_desc2
+	}
+}
+#任务 策反封邑
+defined_text = {
+	name = NYDD_ENG_rebel_subject_title
+	random = no
+
+	text = {
+		trigger = {
+			mission_completed = NYDD_ENG_new_king
+			NOT = {
+				has_country_flag = NYDD_ENG_rebel_subject
+			}
+		}
+		localisation_key = NYDD_ENG_rebel_subject_title1
+	}
+
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = NYDD_ENG_rebel_subject_title2
+	}
+}
+defined_text = {
+	name = NYDD_ENG_rebel_subject_desc
+	random = no
+
+	text = {
+		trigger = {
+			mission_completed = NYDD_ENG_new_king
+			NOT = {
+				has_country_flag = NYDD_ENG_rebel_subject
+			}
+		}
+		localisation_key = NYDD_ENG_rebel_subject_desc1
+	}
+
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = NYDD_ENG_rebel_subject_desc2
+	}
+}
+#任务 南方再分治
+defined_text = {
+	name = NYDD_ENG_divide_south_title
+	random = no
+
+	text = {
+		trigger = {
+			has_country_flag = DD_ENG_anjou_path_flag
+		}
+		localisation_key = NYDD_ENG_divide_south_title1
+	}
+
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = NYDD_ENG_divide_south_title2
+	}
+}
+defined_text = {
+	name = NYDD_ENG_divide_south_desc
+	random = no
+
+	text = {
+		trigger = {
+			has_country_flag = DD_ENG_anjou_path_flag
+		}
+		localisation_key = NYDD_ENG_divide_south_desc1
+	}
+
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = NYDD_ENG_divide_south_desc2
+	}
+}
+#任务 鸢尾花的谢幕
+defined_text = {
+	name = NYDD_ENG_end_of_france_title
+	random = no
+
+	text = {
+		trigger = {
+			has_country_flag = DD_ENG_anjou_path_flag
+		}
+		localisation_key = NYDD_ENG_end_of_france_title1
+	}
+
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = NYDD_ENG_end_of_france_title2
+	}
+}
+defined_text = {
+	name = NYDD_ENG_end_of_france_desc
+	random = no
+
+	text = {
+		trigger = {
+			has_country_flag = DD_ENG_anjou_path_flag
+		}
+		localisation_key = NYDD_ENG_end_of_france_desc1
+	}
+
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = NYDD_ENG_end_of_france_desc2
+	}
+}
 #法兰西
 #title
 defined_text = {

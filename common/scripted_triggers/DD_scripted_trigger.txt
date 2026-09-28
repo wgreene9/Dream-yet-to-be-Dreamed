@@ -1,4 +1,123 @@
 
+is_cursader_tag = {
+	OR = {
+		tag = LAE
+		tag = LAT
+		tag = SSL
+		tag = ATH
+		tag = MOE
+		#十字军国家
+		tag = KOJ
+		tag = ATI
+		tag = ADS
+		tag = DLB
+		tag = AFR
+		tag = XLN
+		tag = MOT
+		tag = FEZ
+		tag = CAJ
+		tag = RUM
+		tag = FEO
+	}
+}
+is_england_prov = {
+	OR = {
+		area = wessex_area
+		area = home_counties_area
+		area = east_midlands_area
+		area = west_midlands_area
+		area = yorkshire_area
+		area = scottish_marches_area
+		area = east_anglia_area
+	}
+}
+is_golden_age = {
+    OR = {
+        has_had_golden_age = yes
+        in_golden_age = yes
+    }
+}
+is_or_was_FRA = {
+    custom_trigger_tooltip = {
+        tooltip = NYDD_ENG_claim_france_ttt
+        has_country_flag = FRA
+    }
+}
+can_choose_council_modifier = {
+	NOT = { has_country_modifier = DD_HRE_19$num$_modifier  }
+	NOT = { has_country_flag = DD_choose_council_modifier_$type$ }
+	NOT = {
+		1 = {
+			check_variable = {
+				19$num$_modifier = 1
+			}
+		}
+	}
+}
+is_java_prov = {
+	OR = {
+		area = banten_area
+		area = west_java_area
+		area = central_java_area
+		area = surabaya_area
+		area = east_java_area
+		area = lesser_sunda_islands_area
+	}
+}
+is_jinzhou_prov = {
+	OR = {
+		area = south_sumatra_area
+		area = minangkabau_area
+		area = jambi_area
+		area = central_sumatra_area
+		area = batak_area
+		area = north_sumatra_area
+	}
+}
+is_malaya_prov = {
+	OR = {
+		area = johor_area
+		area = malaya_area
+		area = malacca_area
+		area = north_malaya_area
+		area = tenasserim_area
+	}
+}
+is_sulaweixi_prov = {
+	OR = {
+		area = sulawesi_area
+		area = south_sulawesi_area
+		area = makassar_area
+	}
+}
+
+is_luozhou_prov = {
+	OR = {
+		area = sabah_area
+		area = brunei_area
+		area = kalimantan_area
+		area = banjar_area
+		area = kutai_area
+	}
+}
+
+is_lvsong_prov = {
+	OR = {
+		area = luzon_area
+		area = southern_luzon_area
+		area = visayas_area
+		area = palawan_area 
+		area = mindanao_area
+		area = west_mindanao_area
+	}
+}
+is_scottland_prov = {
+	OR = {
+		area = highlands_area
+		area = lowlands_area
+		area = kingdom_of_the_isles_area
+	}
+}
 is_NED_tag = {
 	hidden_trigger = {
 		OR = {
@@ -394,9 +513,15 @@ DD_GER_can_integrate_a_culture = {
 			has_country_flag = DD_GER_allow_integrate_Nordseedeutsch_germanic
 			owns_all_provinces = {
 				continent = europe
+				
 				OR = {
 					culture = danish
+					culture = jutland_sca
 					culture = swedish
+					culture = svea_sca
+					culture = skane_sca
+					culture = gota_sca
+					culture = norrland_sca
 					culture = icelandic
 					culture = norwegian
 					culture = Danemark_germanic
@@ -416,7 +541,10 @@ DD_GER_can_integrate_a_culture = {
 			has_country_flag = DD_GER_allow_integrate_danish
 			owns_all_provinces = {
 				continent = europe
-				culture = danish
+				OR = {
+					culture = danish
+					culture = jutland_sca
+				}
 			}
 		}
 		AND = {
@@ -438,7 +566,13 @@ DD_GER_can_integrate_a_culture = {
 			has_country_flag = DD_GER_allow_integrate_swedish
 			owns_all_provinces = {
 				continent = europe
-				culture = swedish
+				OR = {
+					culture = swedish
+					culture = svea_sca
+					culture = skane_sca
+					culture = gota_sca
+					culture = norrland_sca
+				}
 			}
 		}
 	}
@@ -830,6 +964,7 @@ has_dip_advisor_4 = {
 			navigator = 4
 			spymaster = 4
 
+			fu_cartographer = 4
 		}
 	}
 }
@@ -845,6 +980,7 @@ has_dip_advisor_5 = {
 			navigator = 5
 			spymaster = 5
 
+			fu_cartographer = 5
 		}
 	}
 }

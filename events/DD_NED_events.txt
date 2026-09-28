@@ -47,6 +47,7 @@ country_event = {
 		trigger = {
 			tag = HOL
 		}
+		custom_tooltip = DD_NED_1a_ttHOL
 		custom_tooltip = DD_NED_1a_tt
 		tooltip = {
 			add_country_modifier = {
@@ -72,6 +73,7 @@ country_event = {
 		trigger = {
 			tag = BRB
 		}
+		custom_tooltip = DD_NED_1b_ttBRB
 		custom_tooltip = DD_NED_1a_tt
 		tooltip = {
 			add_country_modifier = {
@@ -375,13 +377,13 @@ country_event = {
 				add_ruler_personality = cruel_personality
 				add_ruler_personality = just_personality
 				add_ruler_personality = naive_personality
-				FLA = {
-					grant_independence = yes
-				}
-				create_subject = {
-					subject_type = vassal
-					subject = FLA
-				}
+				# FLA = {
+				# 	grant_independence = yes
+				# }
+				# create_subject = {
+				# 	subject_type = vassal
+				# 	subject = FLA
+				# }
             }
 		}
 		else = {
@@ -395,10 +397,10 @@ country_event = {
 						}
 					}
 					DD_NED_5a = yes
-					create_subject = {
-						subject_type = vassal
-						subject = FLA
-					}
+					# create_subject = {
+					# 	subject_type = vassal
+					# 	subject = FLA
+					# }
 				}
 			}
 		}
@@ -568,6 +570,11 @@ country_event = {
 	picture = VILLAGE_BURNING_eventPicture
 
 	is_triggered_only = yes
+	trigger = {
+		NOT = {
+			has_country_modifier = DD_NED_12a_modifier
+		}
+	}
 	immediate = {
 		hidden_effect = {
 			set_variable = {
@@ -586,22 +593,22 @@ country_event = {
 				BRB = {
 					grant_independence = yes
 				}
-				FLA = {
-                    grant_independence = yes
-					set_country_flag = DD_NED_choose_support_BRB
-					add_country_modifier = {
-						name = DD_NED_12a_modifier
-						duration = 3650
-					}
-				}
-				NE6 = {
-                    grant_independence = yes
-					set_country_flag = DD_NED_choose_support_HOL
-					add_country_modifier = {
-						name = DD_NED_12a_modifier
-						duration = 3650
-					}
-				}
+				# FLA = {
+                #     grant_independence = yes
+				# 	set_country_flag = DD_NED_choose_support_BRB
+				# 	add_country_modifier = {
+				# 		name = DD_NED_12a_modifier
+				# 		duration = 3650
+				# 	}
+				# }
+				# NE6 = {
+                #     grant_independence = yes
+				# 	set_country_flag = DD_NED_choose_support_HOL
+				# 	add_country_modifier = {
+				# 		name = DD_NED_12a_modifier
+				# 		duration = 3650
+				# 	}
+				# }
 				HOL = {
 					declare_war_with_cb = {
 						casus_belli = cb_civil_war_triggered_DD
@@ -760,11 +767,6 @@ country_event = {
 			set_country_flag = DD_NED_mission2_flag
 			swap_non_generic_missions = yes
 			DD_NED_complete_1_mission = yes
-			# HOL = {
-			# 	set_country_flag = DD_NED_mission2_flag
-			# 	swap_non_generic_missions = yes
-			# 	DD_NED_complete_1_mission = yes
-			# }
 			every_country = {
 				limit = {
 					has_country_modifier = DD_NED_1a_modifier
@@ -773,6 +775,26 @@ country_event = {
 				# every_neighbor_country = {
 				# 	add_truce_with = PREV
 				# }
+			}
+			if = {
+				limit = {
+					tag = BRB
+				}
+				HOL = {
+					country_event = {
+						id = DD_NED.12
+					}
+				}
+			}
+			if = {
+				limit = {
+					tag = HOL
+				}
+				BRB = {
+					country_event = {
+						id = DD_NED.12
+					}
+				}
 			}
 		}
 	}
@@ -852,7 +874,7 @@ country_event = {
 		}
 		set_ruler_flag = DD_NED_hdlk
         set_ruler_flag = DD_NED_nassau_ruler
-
+		set_country_flag = DD_NED_hdlk_country
 		hidden_effect = {
 			add_ruler_personality = DD_NED_forever_personality
 			add_ruler_personality = inspiring_leader_personality
@@ -879,30 +901,32 @@ country_event = {
 		trigger = {
 			has_country_flag = HOL
 		}
-		#如果玩家的亨德里克不小心死翘翘了，这里给他补一个。
+		
 		DD_on_change_tag = {
 			tag = NE8
 		}
 		swap_free_idea_group = yes
 		custom_tooltip = " "
-		if = {
-			limit = {
-				NOT = {
-					has_ruler_flag = DD_NED_hdlk
-				}
-			}
-			DD_NED_13a = yes
-			set_ruler_flag = DD_NED_hdlk
-            set_ruler_flag = DD_NED_nassau_ruler
-			hidden_effect = {
-				add_ruler_personality = DD_NED_forever_personality
-				add_ruler_personality = inspiring_leader_personality
-				add_ruler_personality = bold_fighter_personality
-			}
-		}
-		set_country_flag = DD_NED_hdlk_country
+		#如果玩家的亨德里克不小心死翘翘了，这里给他补一个。
+		#已发现罪恶的人用来卡bug，移除
+		# if = {
+		# 	limit = {
+		# 		NOT = {
+		# 			has_ruler_flag = DD_NED_hdlk
+		# 		}
+		# 	}
+		# 	DD_NED_13a = yes
+		# 	set_ruler_flag = DD_NED_hdlk
+        #     set_ruler_flag = DD_NED_nassau_ruler
+		# 	hidden_effect = {
+		# 		add_ruler_personality = DD_NED_forever_personality
+		# 		add_ruler_personality = inspiring_leader_personality
+		# 		add_ruler_personality = bold_fighter_personality
+		# 	}
+		# }
 		change_government = monarchy
 		add_government_reform = DD_NED_united_province_reform
+		set_government_rank = 2
 		hidden_effect = {
 			#防止有人赖着不死
 			country_event = {
@@ -910,9 +934,25 @@ country_event = {
 				days = 3650
 				random = 3650
 			}
-			freeze_government_power = {
-				mechanic_type = DD_NED_election_mechanic
-				power_type = DD_NED_republican_vs_monarchy
+			if = {
+				limit = { 
+					has_country_modifier = DD_NED_16a_modifier
+				}
+				add_government_power = {
+					mechanic_type = DD_NED_election_mechanic
+					power_type = DD_NED_republican_vs_monarchy
+					value = -100
+				}
+				freeze_government_power = {
+					mechanic_type = DD_NED_election_mechanic
+					power_type = DD_NED_republican_vs_monarchy
+				}
+			}
+			else = {
+				freeze_government_power = {
+					mechanic_type = DD_NED_election_mechanic
+					power_type = DD_NED_republican_vs_monarchy
+				}
 			}
 		}
 	}
@@ -927,6 +967,7 @@ country_event = {
 			tag = NE9
 		}
 		swap_free_idea_group = yes
+		set_government_rank = 2
 		custom_tooltip = " "
 		hidden_effect = {
             change_country_color = {
@@ -934,6 +975,7 @@ country_event = {
 					225 237 85
 				}
             }
+
 		}
 		if = {
 			limit = { 
@@ -1020,13 +1062,14 @@ country_event = {
 				}
 				emperor = {
 					country_event = {
-						id = DD_HRE.16
+						id = DD_HRE.15
 					}
 				}
 			}
 			else = {
 				set_imperial_incident = incident_netherlands_left
 			}
+            set_country_flag = incident_netherlands_left_target
 		}
 	}
 }
@@ -1038,13 +1081,23 @@ country_event = {
 	picture = BAD_WITH_MONARCH_eventPicture
 
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			add_country_modifier = {
+				name = DD_NED_16a_modifier
+				duration = -1
+			}
+		}
+	}
 	option = {
 		name = DD_NED_16a
 		
 		remove_country_modifier = DD_NED_2a_modifier
-		add_country_modifier = {
-			name = DD_NED_16a_modifier
-			duration = -1
+		tooltip = {
+			add_country_modifier = {
+				name = DD_NED_16a_modifier
+				duration = -1
+			}
 		}
 		if = {
 			limit = {
@@ -1070,6 +1123,17 @@ country_event = {
 							add_province_modifier = {
 								name = DD_NED_42a_modifier
 								duration = 1825
+							}
+						}
+						if = {
+							limit = { 
+								ROOT = {
+									ai = yes
+								}
+							}
+							random = {
+								chance = 50
+								add_core = ROOT
 							}
 						}
 					}
@@ -1106,12 +1170,15 @@ country_event = {
 	picture = KING_SICK_IN_BED_eventPicture
 
 	is_triggered_only = yes
+	fire_only_once = yes
     trigger = {
-        has_ruler_flag = DD_NED_hdlk
+        #has_ruler_flag = DD_NED_hdlk
+		NOT = {
+			has_country_flag = DD_NED_mission3_flag
+		}
     }
 	option = {
 		name = DD_NED_17a
-		
 		if = {
 			limit = {
 				has_ruler_flag = DD_NED_hdlk
@@ -1119,13 +1186,16 @@ country_event = {
 			tooltip = {
 				kill_ruler = yes
 			}
-			define_ruler = {
-				change_adm = 1
-				change_dip = 1
-				change_mil = 1
-			}
 		}
+		clr_country_flag = DD_NED_hdlk_country
 		add_stability = -1
+		define_ruler = {
+			change_adm = 1
+			change_dip = 1
+			change_mil = 1
+			min_age = 40
+			max_age = 60
+		}
 		set_ruler_flag = DD_NED_republic_ruler
 		hidden_effect = {
 			DD_NED_define_nassau_ruler_exiled = yes
@@ -1136,7 +1206,7 @@ country_event = {
 			set_government_power = {
 				mechanic_type = DD_NED_election_mechanic
 				power_type = DD_NED_republican_vs_monarchy
-				value = 1
+				value = 10
 			}
 		}
 		remove_country_modifier = DD_NED_16a_modifier
@@ -1216,16 +1286,36 @@ country_event = {
 					has_country_flag = DD_NED_choose_support_BRB
 				}
 			}
-            every_subject_country = {
-				limit = {
-					has_country_flag = DD_NED_choose_support_BRB
+			custom_tooltip = DD_NED_16a_tt
+			tooltip = {
+				add_province_modifier = {
+					name = DD_NED_42a_modifier
+					duration = 1825
 				}
-				every_owned_province = {
-					cede_province = ROOT
-					hidden_effect = {
-						add_province_modifier = {
-							name = DD_NED_42a_modifier
-							duration = 1825
+			}
+            hidden_effect = {
+				every_subject_country = {
+					limit = {
+						has_country_flag = DD_NED_choose_support_BRB
+					}
+					every_owned_province = {
+						cede_province = ROOT
+						hidden_effect = {
+							add_province_modifier = {
+								name = DD_NED_42a_modifier
+								duration = 1825
+							}
+						}
+						if = {
+							limit = { 
+								ROOT = {
+									ai = yes
+								}
+							}
+							random = {
+								chance = 50
+								add_core = ROOT
+							}
 						}
 					}
 				}
@@ -1522,7 +1612,7 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = DD_NED_28a
-
+		
 	}
 }
 #29 饥荒结束
@@ -1534,9 +1624,19 @@ country_event = {
 
 	is_triggered_only = yes
 	fire_only_once = yes
+	
 	trigger = {
+		has_global_flag = DD_NED_fame_start_flag
 		NOT = {
 			has_global_flag = DD_NED_fame_end_flag
+		}
+		NOT = {
+			1 = {
+				check_variable = {
+					which = ned_fame_time_var
+					value = 1
+				}
+			}
 		}
 	}
 	option = {
@@ -1984,23 +2084,22 @@ country_event = {
 			}
 		}
 		hidden_effect = {
-            if = {
-                limit = { 
-                    war_with = FLA
-                }
-                FLA = {
-                    every_owned_province = {
-                        cede_province = ROOT
-                        add_province_modifier = {
-                            name = DD_NED_42a_modifier
-                            duration = 1825
-                        }
-                    }
-                }
-            }
-			every_country = {
+            # if = {
+            #     limit = { 
+            #         war_with = FLA
+            #     }
+            #     FLA = {
+            #         every_owned_province = {
+            #             cede_province = ROOT
+            #             add_province_modifier = {
+            #                 name = DD_NED_42a_modifier
+            #                 duration = 1825
+            #             }
+            #         }
+            #     }
+            # }
+			every_war_enemy_country = {
 				limit = {
-					war_with = ROOT
 					OR = {
 						has_country_flag = DD_NED_choose_support_BRB
 						#tag = BRB
@@ -2011,6 +2110,17 @@ country_event = {
 					add_province_modifier = {
 						name = DD_NED_42a_modifier
 						duration = 1825
+					}
+					if = {
+						limit = { 
+							ROOT = {
+								ai = yes
+							}
+						}
+						random = {
+							chance = 50
+							add_core = ROOT
+						}
 					}
 				}
 			}
@@ -2023,32 +2133,43 @@ country_event = {
 					}
 				}
 			}
-            while = {
-                limit = { 
-                    any_war_enemy_country = {
-                        OR = {
-                            has_country_flag = DD_NED_choose_support_BRB
-                            tag = BRB
-                        }
-                    }
-                }
-                every_country = {
-                    limit = {
-                        war_with = ROOT
-                        OR = {
-                            has_country_flag = DD_NED_choose_support_BRB
-                            tag = BRB
-                        }
-                    }
-                    every_owned_province = {
-                        cede_province = ROOT
-                        add_province_modifier = {
-                            name = DD_NED_42a_modifier
-                            duration = 1825
-                        }
-                    }
-                }
-            }
+            # while = {
+            #     limit = { 
+            #         any_war_enemy_country = {
+            #             OR = {
+            #                 has_country_flag = DD_NED_choose_support_BRB
+            #                 tag = BRB
+            #             }
+            #         }
+            #     }
+            #     every_country = {
+            #         limit = {
+            #             war_with = ROOT
+            #             OR = {
+            #                 has_country_flag = DD_NED_choose_support_BRB
+            #                 tag = BRB
+            #             }
+            #         }
+            #         every_owned_province = {
+            #             cede_province = ROOT
+            #             add_province_modifier = {
+            #                 name = DD_NED_42a_modifier
+            #                 duration = 1825
+            #             }
+			# 			if = {
+			# 				limit = { 
+			# 					ROOT = {
+			# 						ai = yes
+			# 					}
+			# 				}
+			# 				random = {
+			# 					chance = 50
+			# 					add_core = ROOT
+			# 				}
+			# 			}
+            #         }
+            #     }
+            # }
 			every_country = {
 				limit = {
 					has_country_flag = DD_NED_choose_support_HOL
@@ -2060,6 +2181,14 @@ country_event = {
 					}
 				}
 				add_liberty_desire = -50
+			}
+			every_war_enemy_country = {
+				limit = {
+					is_in_war = {
+						casus_belli = cb_civil_war_triggered_DD
+					}
+				}
+				white_peace = ROOT
 			}
 		}
 		custom_tooltip = DD_NED_42a_tt2
@@ -2087,7 +2216,7 @@ country_event = {
 			}
 		}
 		hidden_effect = {
-			every_country = {
+			every_war_enemy_country = {
 				limit = {
 					war_with = ROOT
 					OR = {
@@ -2101,6 +2230,17 @@ country_event = {
 						name = DD_NED_42a_modifier
 						duration = 1825
 					}
+					if = {
+						limit = { 
+							ROOT = {
+								ai = yes
+							}
+						}
+						random = {
+							chance = 50
+							add_core = ROOT
+						}
+					}
 				}
 			}
             HOL = {
@@ -2112,32 +2252,43 @@ country_event = {
 					}
 				}
             }
-            while = {
-                limit = { 
-                    any_war_enemy_country = {
-                        OR = {
-                            has_country_flag = DD_NED_choose_support_HOL
-                            tag = HOL
-                        }
-                    }
-                }
-                every_country = {
-                    limit = {
-                        war_with = ROOT
-                        OR = {
-                            has_country_flag = DD_NED_choose_support_HOL
-                            tag = HOL
-                        }
-                    }
-                    every_owned_province = {
-                        cede_province = ROOT
-                        add_province_modifier = {
-                            name = DD_NED_42a_modifier
-                            duration = 1825
-                        }
-                    }
-                }
-            }
+            # while = {
+            #     limit = { 
+            #         any_war_enemy_country = {
+            #             OR = {
+            #                 has_country_flag = DD_NED_choose_support_HOL
+            #                 tag = HOL
+            #             }
+            #         }
+            #     }
+            #     every_country = {
+            #         limit = {
+            #             war_with = ROOT
+            #             OR = {
+            #                 has_country_flag = DD_NED_choose_support_HOL
+            #                 tag = HOL
+            #             }
+            #         }
+            #         every_owned_province = {
+            #             cede_province = ROOT
+            #             add_province_modifier = {
+            #                 name = DD_NED_42a_modifier
+            #                 duration = 1825
+            #             }
+			# 			if = {
+			# 				limit = { 
+			# 					ROOT = {
+			# 						ai = yes
+			# 					}
+			# 				}
+			# 				random = {
+			# 					chance = 50
+			# 					add_core = ROOT
+			# 				}
+			# 			}
+            #         }
+            #     }
+            # }
 			every_country = {
 				limit = {
 					has_country_flag = DD_NED_choose_support_BRB
@@ -2149,6 +2300,14 @@ country_event = {
 					}
 				}
 				add_liberty_desire = -50
+			}
+			every_war_enemy_country = {
+				limit = {
+					is_in_war = {
+						casus_belli = cb_civil_war_triggered_DD
+					}
+				}
+				white_peace = ROOT
 			}
 		}
 		custom_tooltip = DD_NED_42a_tt2
@@ -2168,8 +2327,18 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = DD_NED_44a
-		add_ruler_modifier = {
-			name = DD_NED_44a_modifier
+		if = {
+			limit = { 
+				has_ruler_flag = DD_NED_hdlk
+			}
+			add_ruler_modifier = {
+				name = DD_NED_44a_modifier
+			}
+		}
+		else = {
+			add_prestige_or_monarch_power = {
+				amount = 25
+			}
 		}
 		DD_change_ruler_3_stat = {
 			amount = 1
@@ -2303,10 +2472,9 @@ country_event = {
 			add_historical_friend = ROOT
 			DD_remove_subject_opinion = yes
 		}
-		create_subject = {
-			subject_type = incorporated_vassal
-			subject = ENG
-		}
+        DD_NED_release_subject = {
+            tag = ENG
+        }
 		ENG = {
 			set_country_flag = DD_NED_english_trader_modifier_flag
 			DD_change_primary_culture = {
@@ -2393,10 +2561,9 @@ country_event = {
 			add_historical_friend = ROOT
 			DD_remove_subject_opinion = yes
 		}
-		create_subject = {
-			subject_type = incorporated_vassal
-			subject = ENG
-		}
+        DD_NED_release_subject = {
+            tag = ENG
+        }
 		hidden_effect = {
 			every_province = {
 				limit = {
@@ -2483,8 +2650,15 @@ country_event = {
 	option = {
 		name = DD_NED_50a
 		set_country_flag = DD_NED_50a
-		custom_tooltip = DD_NED_50a_tt
-		
+        if = {
+            limit = { 
+                has_country_flag = BRB
+            }
+            custom_tooltip = DD_NED_50a_tt_BRB
+        }
+        else = {
+            custom_tooltip = DD_NED_50a_tt
+        }
 		every_subject_country = {
 			limit = {
 				capital_scope = {
@@ -2618,6 +2792,7 @@ country_event = {
 		FR2 = {
 			set_country_flag = DD_NED_FRA_subject_flag
             add_historical_friend = ROOT
+			NYDD_country_start_effect = yes
 		}
         add_historical_friend = FR2
 		custom_tooltip = " "
@@ -3319,7 +3494,7 @@ country_event = {
 				}
 			}
 		}
-		add_years_of_income = 5
+		add_years_of_income = 2
 	}
 	option = {
 		name = DD_NED_59b
@@ -3850,17 +4025,24 @@ country_event = {
 #65 第二次南北战争
 country_event = {
 	id = DD_NED.65
-	title = DD_NED_66_t
+	title = DD_NED_65_t
 	desc = DD_NED_66_d2
 	picture = BATTLE_eventPicture
 
 	is_triggered_only = yes
+	trigger = {
+		OR = {
+			is_subject_of = SWA
+			is_subject = no
+		}
+	}
 	option = {
-		name = DD_NED_66a
+		name = DD_NED_65a
 		trigger = {
 			has_country_flag = BRB
 			is_subject = yes
 		}
+        DD_NED_remove_SWA_modifier_when_free = yes
 		if = {
 			limit = { 
 				is_subject = yes
@@ -3884,6 +4066,7 @@ country_event = {
 			custom_tooltip = " "
 			add_stability = -1
 			grant_independence = yes
+            custom_tooltip = " "
 			every_war_enemy_country = {
 				limit = {
 					NOT = {
@@ -3899,13 +4082,25 @@ country_event = {
 				}
 				white_peace = ROOT
 			}
+            hidden_effect = {
+                ROOT = {
+                    if = {
+                        limit = { 
+                            NOT = {
+                                prestige = 0
+                            }
+                        }
+                        set_prestige_to_zero = yes
+                    }
+                }
+            }
             change_government = monarchy
             add_government_reform = DD_NED_kingdom_reform
 		}
 		else = {
 			DD_join_2nd_german_war = yes
 		}
-	}	
+	}
 	option = {
 		name = DD_NED_65b
 		trigger = {
@@ -3931,7 +4126,15 @@ country_event = {
 	picture = HRE_eventPicture
 
 	is_triggered_only = yes
-
+	trigger = {
+		is_subject = no
+	}
+	trigger = {
+		is_subject = no
+		NOT = {
+			war_with = event_target:north_fed_leader
+		}
+	}
 	# option = {
 	# 	name = DD_NED_66a
 	# 	trigger = {
@@ -3985,6 +4188,10 @@ country_event = {
 		name = DD_NED_66c
 		trigger = {
 			is_subject = no
+			OR = {
+				ai = no
+				war_with = event_target:north_fed_leader
+			}
 		}
 		add_stability = -1
 		clr_country_flag = DD_NED_war_with_north_fed_leader_flag
@@ -4514,6 +4721,16 @@ country_event = {
 	
 	option = {
 		name = DD_NED_80a
+		1148 = {
+			discover_country = ROOT
+		}
+		1147 = {
+			discover_country = ROOT
+		}
+		1453 = {
+			discover_country = ROOT
+		}
+		custom_tooltip = " "
 		country_event = {
 			id = DD_NED.81
 			days = 30
@@ -4533,6 +4750,22 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = DD_NED_81a
+		1616 = {
+			discover_country = ROOT
+		}
+		1248 = {
+			discover_country = ROOT
+		}
+		1614 = {
+			discover_country = ROOT
+		}
+		572 = {
+			discover_country = ROOT
+		}
+		4407 = {
+			discover_country = ROOT
+		}
+		custom_tooltip = " "
 		country_event = {
 			id = DD_NED.82
 			days = 30
@@ -4550,6 +4783,28 @@ country_event = {
 	option = {
 		name = DD_NED_82a
 		add_treasury = 500
+		1613 = {
+			discover_country = ROOT
+		}
+		1349 = {
+			discover_country = ROOT
+		}
+		1348 = {
+			discover_country = ROOT
+		}
+		1361 = {
+			discover_country = ROOT
+		}
+		569 = {
+			discover_country = ROOT
+		}
+		567 = {
+			discover_country = ROOT
+		}
+		4841 = {
+			discover_country = ROOT
+		}
+		custom_tooltip = " "
 		country_event = {
 			id = DD_NED.85
 			days = 30
@@ -4566,7 +4821,7 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = DD_NED_83a
-
+		
 	}
 }
 #84 写不出来了
@@ -5268,7 +5523,7 @@ country_event = {
 		set_global_flag = DD_afrika_germanic_appear_flag
 	}
 }
-#100
+#100 尼德兰国务委员会
 country_event = {
 	id = DD_NED.100
 	title = DD_NED_100_t
@@ -5281,7 +5536,7 @@ country_event = {
 		add_government_reform = NYAB_NED_staten2
 	}
 	option = {
-		name = DD_NED_100a
+		name = DD_NED_100b
 		add_stability_or_adm_power = yes
 	}
 }
@@ -5543,7 +5798,7 @@ country_event = {
 	}
 }
 
-#110 
+#110 各就各位
 country_event = {
 	id = DD_NED.110
 	title = DD_NED_110_t
@@ -5551,8 +5806,12 @@ country_event = {
 	picture = HRE_eventPicture
 
 	is_triggered_only = yes
+	trigger = {
+		is_subject = no
+	}
 	option = {
 		name = DD_NED_110a
+		remove_country_modifier = DD_NED_1a_modifier
 		DD_NED_remove_SWA_modifier_when_free = yes
         if = {
             limit = { 
@@ -5592,7 +5851,7 @@ country_event = {
 	}
 }
 
-#111 成为皇帝
+#111 成为皇帝 行至终点
 country_event = {
 	id = DD_NED.111
 	title = DD_NED_111_t
@@ -5600,11 +5859,31 @@ country_event = {
 	picture = HRE_eventPicture
 
 	is_triggered_only = yes
+    fire_only_once = yes
+    trigger = {
+        NOT = {
+            has_country_modifier = DD_NED_111a_modifier
+        }
+    }
 	option = {
 		name = DD_NED_111a
+		if = {
+			limit = {
+				is_emperor = yes
+				is_part_of_hre = no
+			}
+			set_in_empire = yes
+			custom_tooltip = " "
+		}
 		custom_tooltip = DD_NED_111a_tt
 		set_country_flag = DD_HRE_allow_centralize_path_flag
+		remove_country_modifier = DD_NED_14b_modifier3
 		add_imperial_influence = 50
+        custom_tooltip = " "
+        add_country_modifier = {
+            name = DD_NED_111a_modifier
+            duration = -1
+        }
 	}
 }
 
@@ -5627,7 +5906,7 @@ country_event = {
     }
 }
 
-#113
+#113 香料枯竭 过度开采
 country_event = {
 	id = DD_NED.113
 	title = DD_NED_113_t
@@ -5660,7 +5939,7 @@ country_event = {
 	}
 }
 
-#114 
+#114 随机事件触发
 country_event = {
 	id = DD_NED.114
 	is_triggered_only = yes
@@ -5808,5 +6087,6 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = DD_NED_120a
+		
 	}
 }
