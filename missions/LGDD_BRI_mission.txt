@@ -1673,26 +1673,41 @@ EDG_mission_BRI_slot_3 = {
 			complete_mission = EDG_mission_BRI_5_3
 			complete_mission = EDG_mission_BRI_4_4
 			custom_tooltip = " "
-			complex_dynamic_effect = {
-				first_custom_tooltip = EDG_BRI_french_tt_yes
-				first_limit = "culture_group = french "
-				first_effect = "
-				if = {
-					limit = {
-						NOT = {
-							has_global_flag = DD_FRA_untie_war_flag
-						}
+			# complex_dynamic_effect = {
+			# 	first_custom_tooltip = EDG_BRI_french_tt_yes
+			# 	first_limit = "culture_group = french "
+			# 	first_effect = "
+			# 	if = {
+			# 		limit = {
+			# 			NOT = {
+			# 				has_global_flag = DD_FRA_untie_war_flag
+			# 			}
+			# 		}
+			# 		custom_tooltip = DD_FRA_2a_tt
+			# 		set_global_flag = DD_FRA_untie_war_flag
+			# 	}
+			# 	else = {
+			# 		change_ruler_stat = {
+			# 			type = adm
+			# 			amount = 1
+			# 		}
+			# 	}
+			# 	"
+			# }
+			if = {
+				limit = {
+					NOT = {
+						has_global_flag = DD_FRA_untie_war_flag
 					}
-					custom_tooltip = DD_FRA_2a_tt
-					set_global_flag = DD_FRA_untie_war_flag
 				}
-				else = {
-					change_ruler_stat = {
-						type = adm
-						amount = 1
-					}
+				custom_tooltip = DD_FRA_2a_tt
+				set_global_flag = DD_FRA_untie_war_flag
+			}
+			else = {
+				change_ruler_stat = {
+					type = adm
+					amount = 1
 				}
-				"
 			}
 		}
 	}
@@ -2919,6 +2934,23 @@ EDG_mission_BRI_slot_4 = {
 				}
 				"
 			}
+			if = {
+				limit = {
+					NOT = {
+						has_global_flag = DD_FRA_untie_war_flag
+					}
+				}
+				custom_tooltip = DD_FRA_2a_tt
+				set_global_flag = DD_FRA_untie_war_flag
+				set_country_flag = DD_ARA.64.a.flag
+			}
+			else = {
+				change_ruler_stat = {
+					type = adm
+					amount = 1
+				}
+			}
+			
 		}
 	}
 

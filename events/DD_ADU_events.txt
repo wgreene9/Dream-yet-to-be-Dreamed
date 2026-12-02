@@ -184,7 +184,6 @@ country_event = {
 					}
 				}
 			}
-
 		}
 		custom_tooltip = DD_ADU_3d_tt
 		custom_tooltip = DD_ADU_3d_tt2
@@ -244,6 +243,9 @@ country_event = {
 		if = {
 			limit = {
 				has_global_flag = DD_ADU_ally_flag
+                NOT = {
+                    has_country_flag = TLT
+                }
 			}
 			custom_tooltip = DD_ADU_5a_tt2
 			set_country_flag = DD_ADU_allow_control_taifa_flag
@@ -1223,15 +1225,19 @@ country_event = {
 		custom_tooltip = " "
 		if = {
 			limit = {
-				OR = {
-					exists = BDH
-					exists = SEW
-					exists = GRA
-				}
-
+                any_country = {
+                    exists = yes
+                    OR = {
+						tag = BDH
+						tag = SEW
+						tag = GRA
+					}
+                    is_subject = no
+                }
 			}
 			every_country = {
 				limit = {
+                    is_subject = no
 					OR = {
 						tag = BDH
 						tag = SEW

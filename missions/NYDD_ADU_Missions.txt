@@ -190,6 +190,10 @@ NYDD_ADU_mission_1 = {
 				if = {
 					limit = {
 						has_global_flag = DD_ADU_ally_flag
+						has_country_flag = DD_ADU_3d_flag
+						NOT = {
+							has_country_flag = TLT
+						}
 					}
 					custom_tooltip = DD_ADU_5a_tt2
 					set_country_flag = DD_ADU_allow_control_taifa_flag

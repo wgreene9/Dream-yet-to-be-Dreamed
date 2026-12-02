@@ -8859,7 +8859,19 @@ country_event = { # 都拉其翁（城市）
         }
         custom_tooltip = ERO_Arvanites_warrior_enable_effect_tooltip
         set_country_flag = enable_ERO_Arvanites_warrior_flag
-        custom_tooltip = DD_ERO_recover_events_8_tooltip
+		#这个事件因为并不在主线里，不一定能触发显示后续的前瞻，索性这里移除前瞻。
+        # if = {
+		# 	limit = {
+		# 		has_government_mechanic = ERO_revanchism_power_mechanic # 希腊化路线的奖励
+		# 	}
+		# 	custom_tooltip = ERO_Arvanites_integrate_tooltip
+		# }
+		# else_if = {
+		# 	limit = {
+		# 		has_government_mechanic = ERO_Rome_Pax_mechanic # 多元路线的奖励
+		# 	}
+		# 	custom_tooltip = ERO_Arvanites_mul_integrate_tooltip
+		# }
         ai_chance = {
             factor = 5
         }

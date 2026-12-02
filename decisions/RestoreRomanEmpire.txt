@@ -81,7 +81,16 @@ country_decisions = {
 				limit = {
 					has_government_attribute = use_caliph_title
 				}
-				override_country_name = ROMA_CALIPH
+				if = {
+					limit = {
+						has_country_flag = TLT
+					}
+					override_country_name = UMA_ROMA_CALIPH
+				}
+				else = {
+					override_country_name = ROMA_CALIPH
+				}
+				
 			}
 			#on_change_tag_effect = yes
 			118 = {

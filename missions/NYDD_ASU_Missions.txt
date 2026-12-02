@@ -201,9 +201,14 @@ NYDD_ASU_mission_3 = {
 		icon = mission_pol_negotiate_nunciature
 		position = 2
 		trigger = {
-			estate_loyalty = {
-				estate = estate_church
-				loyalty = 60
+			if = {
+				limit = { 
+					has_estate = estate_church
+				}
+				estate_loyalty = {
+					estate = estate_church
+					loyalty = 60
+				}
 			}
 			OR = {
 				PAP = {
@@ -2289,9 +2294,14 @@ NYDD_LON_mission2_3_branch = {
 				country_or_non_sovereign_subject_holds = ROOT
 			}
 			accepted_culture = andalucian
-			estate_loyalty = {
-				estate = estate_muslim
-				loyalty = 50
+			if = {
+				limit = { 
+					has_estate = estate_muslim
+				}
+				estate_loyalty = {
+					estate = estate_muslim
+					loyalty = 50
+				}
 			}
 			estate_loyalty = {
 				estate = estate_church
@@ -2533,9 +2543,14 @@ NYDD_LON_mission2_4_branch = {
 		icon = mission_livonian_intervention
 		position = 7
 		trigger = {
-			estate_loyalty = {
-				estate = estate_muslim
-				loyalty = 50
+			if = {
+				limit = { 
+					has_estate = estate_muslim
+				}
+				estate_loyalty = {
+					estate = estate_muslim
+					loyalty = 50
+				}
 			}
 			NOT = {
 				num_of_estate_privileges = {

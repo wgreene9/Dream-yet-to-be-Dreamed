@@ -111,6 +111,12 @@ country_event = {
 		clr_country_flag = DD_ASU_normal_path_flag
 		clr_country_flag = DD_ASU_CAS_path_flag
 		set_heir_flag = DD_ASU_afangsuo_flag
+		hidden_effect = {
+			every_province = {
+				remove_core = LON
+			}
+			#因为之后要变身，这里直接移除，防止一些情况下出现。
+		}
 	}
 	option = {
 		name = DD_ASU_2c
@@ -126,6 +132,12 @@ country_event = {
 		clr_country_flag = DD_ASU_normal_path_flag
 		clr_country_flag = DD_ASU_LON_path_flag
 		set_heir_flag = DD_ASU_enlike_flag
+		hidden_effect = {
+			every_province = {
+				remove_core = CAS
+			}
+			#因为之后要变身，这里直接移除，防止一些情况下出现。
+		}
 	}
 	after = {
 		country_event = {
@@ -595,6 +607,7 @@ country_event = {
 					tag = SEW
 					tag = GRA
 				}
+				is_subject = no
 			}
 			country_event = {
 				id = DD_ASU.6
@@ -609,6 +622,7 @@ country_event = {
 					tag = CAS
 					tag = ASU
 				}
+				is_subject = no
 			}
 			complete_mission = NYDD_ASU_noble_support
 			complete_mission = NYDD_ASU_gaelicia
@@ -650,13 +664,24 @@ country_event = {
 	immediate = {
 		hidden_effect = {
 			set_global_flag = DD_ASU_civil_war_flag
-			GAL = {
-				grant_independence = yes
+			if = {
+				limit = { 
+					overlord_of = GAL
+				}
+				GAL = {
+					grant_independence = yes
+				}
 			}
 			if = {
 				limit = {
 					NOT = {
 						has_country_flag = DD_ASU_LON_path_flag
+					}
+					NOT = {
+						exists = LON
+					}
+					any_owned_province = {
+						is_core = LON
 					}
 				}
 				release = LON
@@ -677,6 +702,12 @@ country_event = {
 				limit = {
 					NOT = {
 						has_country_flag = DD_ASU_CAS_path_flag
+					}
+					NOT = {
+						exists = CAS
+					}
+					any_owned_province = {
+						is_core = CAS
 					}
 				}
 				release = CAS
@@ -736,7 +767,15 @@ country_event = {
 			limit = {
 				has_country_flag = DD_ASU_CAS_path_flag
 			}
-			change_tag = CAS
+			if = {
+				limit = { 
+					exists = CAS
+				}
+				inherit = CAS
+			}
+			DD_on_change_tag = {
+				tag = CAS
+			}
 			change_primary_culture = castillian
 			change_government = monarchy
 			add_government_reform = NYDD_CAS_kingdom_reform
@@ -747,7 +786,15 @@ country_event = {
 			limit = {
 				has_country_flag = DD_ASU_LON_path_flag
 			}
-			change_tag = LON
+			if = {
+				limit = { 
+					exists = LON
+				}
+				inherit = LON
+			}
+			DD_on_change_tag = {
+				tag = LON
+			}
 			change_primary_culture = leonese
 			change_government = monarchy
 			add_government_reform = NYDD_LON_kingdom_reform
@@ -827,6 +874,12 @@ country_event = {
 			limit = {
 				has_country_flag = DD_ASU_CAS_path_flag
 			}
+			if = {
+				limit = { 
+					exists = CAS
+				}
+				inherit = CAS
+			}
 			DD_on_change_tag = {
 				tag = CAS
 			}
@@ -838,6 +891,12 @@ country_event = {
 		else_if = {
 			limit = {
 				has_country_flag = DD_ASU_LON_path_flag
+			}
+			if = {
+				limit = { 
+					exists = LON
+				}
+				inherit = LON
 			}
 			DD_on_change_tag = {
 				tag = LON

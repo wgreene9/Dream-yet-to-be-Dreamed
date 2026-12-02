@@ -523,7 +523,9 @@ DD_ADU_give_all_province_to_subject = {
 					is_subject_of = ROOT
 					is_subject_of_type = DD_zongdu_muslim_subject
 				}
-				has_country_flag = DD_ADU_integrate_MGB_into_one_flag
+				ROOT = {
+					has_country_flag = DD_ADU_integrate_MGB_into_one_flag
+				}
 			}
 			DD_add_core = { TAG = MGB }
 			cede_province = MGB
@@ -612,7 +614,7 @@ DD_ADU_give_all_province_to_subject = {
 					is_subject_of = ROOT
 					is_subject_of_type = DD_zongdu_muslim_subject
 				}
-				FROM = {
+				ROOT = {
 					has_country_flag = DD_ADU_balkan_belong_RUM_flag
 				}
 			}
@@ -4630,7 +4632,7 @@ DD_BRA_readd_german_settle_modifier = {
 			limit = {
 				has_province_flag = DD_german_settle_modifier_small
 			}
-			add_province_modifier = {
+			add_permanent_province_modifier = {
 				name = DD_german_settle_modifier_small
 				duration = -1
 			}
@@ -4640,7 +4642,7 @@ DD_BRA_readd_german_settle_modifier = {
 			limit = {
 				has_province_flag = DD_german_settle_modifier_medium
 			}
-			add_province_modifier = {
+			add_permanent_province_modifier = {
 				name = DD_german_settle_modifier_medium
 				duration = -1
 			}
@@ -4650,7 +4652,7 @@ DD_BRA_readd_german_settle_modifier = {
 			limit = {
 				has_province_flag = DD_german_settle_modifier_big
 			}
-			add_province_modifier = {
+			add_permanent_province_modifier = {
 				name = DD_german_settle_modifier_big
 				duration = -1
 			}

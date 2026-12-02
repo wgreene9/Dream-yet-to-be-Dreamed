@@ -47,7 +47,7 @@ custom_button = {
 				duration = -1
 			}
 		}
-		set_permanent_province_flag = DD_ADU_adm_center_prov_flag
+		set_province_flag = DD_ADU_adm_center_prov_flag
 		custom_tooltip = " "
 		add_province_triggered_modifier = DD_ADU_adm_center
 		custom_tooltip = desc_DD_ADU_adm_center
@@ -170,7 +170,7 @@ custom_button = {
 				add_local_autonomy = -25
 			}
 		}
-		set_permanent_province_flag = DD_ADU_adm_center_unrest_button_flag
+		set_province_flag = DD_ADU_adm_center_unrest_button_flag
 	}
 }
 custom_button = {
@@ -217,7 +217,7 @@ custom_button = {
 				days = 9125
 			}
 		}
-		set_permanent_province_flag = DD_ADU_adm_center_religion_button_flag
+		set_province_flag = DD_ADU_adm_center_religion_button_flag
 	}
 }
 custom_button = {
@@ -257,6 +257,7 @@ custom_button = {
 				duration = -1
 			}
 		}
+		set_province_flag = DD_ADU_adm_center_better_button_flag
 		hidden_effect = {
 			region = {
 				limit = { 
@@ -271,7 +272,6 @@ custom_button = {
 			DD_ADU_add_region_reward_remove = yes
 			DD_ADU_add_region_reward = yes
 		}
-		set_province_flag = DD_ADU_adm_center_better_button_flag
 	}
 }
 custom_button = {
@@ -300,7 +300,7 @@ custom_button = {
 			name = DD_ADU_adm_center_defense_button_modifier
 			duration = -1
 		}
-		set_permanent_province_flag = DD_ADU_adm_center_defense_button_flag
+		set_province_flag = DD_ADU_adm_center_defense_button_flag
 	}
 }
 
@@ -732,7 +732,7 @@ custom_button = {
 				}
 			}
 			custom_tooltip = DD_ADU_lock_province_tt1
-			set_permanent_province_flag = DD_ADU_lock_province_flag
+			set_province_flag = DD_ADU_lock_province_flag
 		}
 		else = {
 			clr_province_flag = DD_ADU_lock_province_flag

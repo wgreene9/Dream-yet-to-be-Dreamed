@@ -841,6 +841,10 @@ country_event = {
 	picture = POPE_PREACHING_eventPicture
 
 	is_triggered_only = yes
+	major = yes
+	trigger = {
+		religion = catholic
+	}
 
 	option = {
 		name = DD_KOJ_20a
@@ -913,9 +917,13 @@ country_event = {
 	}
 	option = {
 		name = DD_KOJ_20b
+		trigger = {
+			ai = no
+		}
 		ai_chance = {
 			factor = 1
 		}
+		
 		add_papal_influence = 10
 	}
 }
@@ -928,6 +936,7 @@ country_event = {
 	picture = POPE_PREACHING_eventPicture
 
 	is_triggered_only = yes
+	
 	trigger = {
 		religion = catholic
 	}

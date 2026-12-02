@@ -152,6 +152,8 @@ NYDD_BDH_aimier_reform = {
 		OR = {
 			tag = BDH
 			was_tag = BDH
+            has_reform = NYDD_BDH_aimier_reform
+            have_had_reform = NYDD_BDH_aimier_reform
 		}
 	}
 	modifiers = {
@@ -177,6 +179,8 @@ NYDD_SEW_taifa_reform = {
 		OR = {
 			tag = SEW
 			was_tag = SEW
+            has_reform = NYDD_SEW_taifa_reform
+            have_had_reform = NYDD_SEW_taifa_reform
 		}
 	}
 	modifiers = {
@@ -202,6 +206,8 @@ NYDD_GRA_taifa_reform = {
 		OR = {
 			tag = GRA
 			was_tag = GRA
+            has_reform = NYDD_GRA_taifa_reform
+            have_had_reform = NYDD_GRA_taifa_reform
 		}
 	}
 	modifiers = {
@@ -227,6 +233,8 @@ NYDD_TLT_taifa_reform = {
 		OR = {
 			tag = TLT
 			was_tag = TLT
+            has_reform = NYDD_GRA_taifa_reform
+            have_had_reform = NYDD_GRA_taifa_reform
 		}
 	}
 	modifiers = {
@@ -248,10 +256,13 @@ NYDD_BDH_ADU_reform = {
 	allow_normal_conversion = yes
 	lock_level_when_selected = yes
 	potential = {
-		AND = {
-			tag = ADU
-			was_tag = BDH
-		}
+		OR = {
+            AND = {
+                tag = ADU
+                was_tag = BDH
+            }
+            has_reform = NYDD_BDH_ADU_reform
+        }
 	}
 	modifiers = {
 		global_unrest = 4
@@ -280,10 +291,13 @@ NYDD_SEW_ADU_reform = {
 	allow_normal_conversion = yes
 	lock_level_when_selected = yes
 	potential = {
-		AND = {
-			tag = ADU
-			was_tag = SEW
-		}
+		OR = {
+            AND = {
+                tag = ADU
+                was_tag = SEW
+            }
+            has_reform = NYDD_SEW_ADU_reform
+        }
 	}
 	modifiers = {
 		tolerance_heathen = 1
@@ -309,10 +323,13 @@ NYDD_GRA_ADU_reform = {
 	allow_normal_conversion = yes
 	lock_level_when_selected = yes
 	potential = {
-		AND = {
-			tag = ADU
-			was_tag = GRA
-		}
+		OR = {
+            AND = {
+                tag = ADU
+                was_tag = GRA
+            }
+            has_reform = NYDD_GRA_ADU_reform
+        }
 	}
 	modifiers = {
 		missionaries = 1
@@ -339,10 +356,13 @@ NYDD_TLT_ADU_reform = {
 	allow_normal_conversion = yes
 	lock_level_when_selected = yes
 	potential = {
-		AND = {
-			tag = ADU
-			was_tag = TLT
-		}
+		OR = {
+            AND = {
+                tag = ADU
+                was_tag = TLT
+            }
+            has_reform = NYDD_TLT_ADU_reform
+        }
 	}
 	modifiers = {
 		missionaries = 1

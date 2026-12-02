@@ -3014,6 +3014,24 @@ DD_on_startup_effect_once = {
 	DD_start_prov_name_change = yes
 	DD_change_history = yes
 	DD_nantian_prov_name = yes
+	#大家强烈要求的debuff
+	BIH = {
+		#在接纳文艺复兴后移除
+		add_country_modifier = {
+			name = DD_BIH_debuff
+			duration = -1
+		}
+	}
+	JIG = {
+		add_country_modifier = {
+			name = DD_BIH_debuff
+			duration = -1
+		}
+	}
+	YUE = {
+		set_country_flag = DD_ban_common_chinese_mission_flag
+		swap_non_generic_missions = yes
+	}
 	SWA = {
 		DD_use_mul_mission_gui = yes
 		country_event = {
@@ -4441,7 +4459,7 @@ DD_on_siege_won_province_effect = {
 				area = picardy_area
 			}
 			NOT = {
-				has_province_flag = NYDD_ENG_calai_modifier3
+				has_province_flag = NYDD_ENG_calai_modifier3_flag
 			}
 		}
 		add_province_modifier = {
@@ -8366,7 +8384,7 @@ DD_on_any_built_effect = {
 			add_prosperity = 20
 			add_random_development = 1
 			clr_province_flag = NYDD_NED_great_city_prov
-			set_permanent_province_flag = NYDD_NED_great_city_prov
+			set_province_flag = NYDD_NED_great_city_prov
 		}
 		if = {
 			limit = {
@@ -8773,6 +8791,16 @@ DD_on_new_age_effect = {
 }
 #接纳思潮
 DD_on_institution_embracement_effect = {
+	if = {
+		limit = { 
+			has_country_modifier = DD_BIH_debuff
+		}
+		remove_country_modifier = DD_BIH_debuff
+		add_country_modifier = {
+			name = DD_BIH_debuff2
+			duration = 3650
+		}
+	}
 	if = {
 		limit = { 
 			has_country_flag = EN3
