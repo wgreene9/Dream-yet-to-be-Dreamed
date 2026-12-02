@@ -4128,9 +4128,6 @@ country_event = {
 	is_triggered_only = yes
 	trigger = {
 		is_subject = no
-	}
-	trigger = {
-		is_subject = no
 		NOT = {
 			war_with = event_target:north_fed_leader
 		}
@@ -5884,6 +5881,13 @@ country_event = {
             name = DD_NED_111a_modifier
             duration = -1
         }
+		if = {
+			limit = { 
+				has_global_flag = evangelical_union_happened
+				hre_religion_locked = yes
+			}
+			set_hre_religion_treaty = yes
+		}
 	}
 }
 

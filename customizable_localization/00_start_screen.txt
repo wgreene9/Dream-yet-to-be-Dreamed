@@ -538,6 +538,16 @@ defined_text = {
 	}
 	#Country Specific:
 	text = {
+        localisation_key = string_start_DD_zhuyu
+        trigger = {
+			OR = {
+				has_reform = NYDD_JIG_master_reform
+				has_reform = NYDD_JIG_mil_subject_reform
+				has_reform = NYDD_JIG_subject_reform
+			}
+        }
+    }
+	text = {
         localisation_key = string_start_DD_heishui
         trigger = {
 			OR = {

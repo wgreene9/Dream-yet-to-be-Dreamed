@@ -1,0 +1,74 @@
+custom_button = {
+	name = DD_CRN_mine_gui
+	tooltip = DD_CRN_mine_gui_tooltip
+	potential = {
+		FROM = {
+			has_country_flag = NYDD_CRN_mine_master
+		}
+		owned_by = FROM
+        region = british_isles_region
+	}
+	trigger = {
+        hidden_trigger = {
+            FROM = {
+                has_country_flag = NYDD_CRN_mine_master
+            }
+        }
+        is_state = yes
+		FROM = {
+            is_state_core = ROOT
+			if = {
+                limit = { 
+                    mission_completed = NYDD_CRN_improve_mine
+                }
+                treasury = 250
+            }
+            else = {
+                treasury = 500
+            }
+		}
+		custom_trigger_tooltip = {
+            tooltip = DD_CRN_mine_gui_ttt
+            NOT = {
+                has_province_flag = DD_CRN_try_mine_flag
+            }
+        }
+        NOT = {
+            has_province_modifier = DD_CRN_collapse_modifier
+        }
+	}
+	effect = {
+		custom_tooltip = DD_CRN_mine_gui_tt
+		FROM = {
+			if = {
+                limit = { 
+                    mission_completed = NYDD_CRN_improve_mine
+                }
+                add_treasury = -250
+            }
+            else = {
+                add_treasury = -500
+            }
+            hidden_effect = {
+                change_variable = {
+                    which = crn_mine_times
+                    value = 1
+                }
+            }
+		}
+        custom_tooltip = " "
+        tooltip = {
+            DD_CRN_mine_effect = yes
+        }
+        hidden_effect = {
+            random_country = {
+                limit = {
+                    ai = yes
+                }
+                country_event = {
+                    id = DD_CRN.16
+                }
+            }
+        }
+	}
+}

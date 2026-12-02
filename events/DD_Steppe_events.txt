@@ -1,0 +1,389 @@
+namespace = DD_steppe
+
+#东欧大草的预设事件，先写在这里，以后再迁移，或许不迁移。
+
+#1 入主晋宫
+country_event = {
+	id = DD_steppe.1
+	title = DD_steppe_1_t
+	desc = DD_steppe_1_d
+	picture = HORDE_ON_HORSEBACK_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = DD_steppe_1a
+		add_power_projection = {
+			type = mission_rewards_power_projection
+			amount = 50
+		}
+		
+	}
+
+}
+#2 马上汗王 
+country_event = {
+	id = DD_steppe.2
+	title = DD_steppe_2_t
+	desc = DD_steppe_2_d
+	picture = MONGOL_BANNERS_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_steppe_2a
+		ai_chance = {
+			factor = 2
+		}
+		DD_steppe_2a = yes
+		define_ruler_to_general = {
+			fire = 3
+			shock = 5
+			manuever = 5
+			siege = 3
+		}
+		add_ruler_personality = strict_personality
+		add_ruler_personality = bold_fighter_personality
+		add_ruler_personality = inspiring_leader_personality
+	}
+	option = {
+		name = DD_steppe_2b
+		ai_chance = {
+			factor = 1
+		}
+		DD_steppe_2b = yes
+		
+	}
+}
+#3 殖民神秘西伯利亚
+country_event = {
+	id = DD_steppe.3
+	is_triggered_only = yes
+	hidden = yes
+	immediate = {
+		1072 = {
+			add_siberian_construction = 1
+		}
+	}
+
+	option = {
+		name = DD_steppe_3a
+
+	}
+}
+#4 越星文化分裂
+country_event = {
+	id = DD_steppe.4
+	title = DD_steppe_4_t
+	desc = DD_steppe_4_d
+	picture = CULTURE_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	trigger = {
+		OR = {
+			tag = YUX
+			was_tag = YUX
+		}
+		culture_group = DD_zhuyu_cg
+		any_owned_province = {
+			culture_group = DD_zhuyu_cg
+			OR = {
+				area = kara_area
+				area = central_siberia_area
+				province_id = 1780
+				province_id = 1080
+			}
+		}
+	}
+
+	option = {
+		name = DD_steppe_4a
+		if = {
+			limit = { 
+				ai = yes
+			}
+			custom_tooltip = DD_steppe_4a
+			custom_tooltip = " "
+		}
+		DD_change_primary_culture = {
+			culture = yuexing_zy
+		}
+		every_owned_province = {
+			limit = {
+				culture_group = DD_zhuyu_cg
+				OR = {
+					area = kara_area
+					area = central_siberia_area
+					province_id = 1780
+					province_id = 1080
+				}
+			}
+			change_culture = yuexing_zy
+			hidden_effect = {
+				change_original_culture = yuexing_zy
+			}
+		}
+	}
+}
+#5 苍陵文化分裂 
+province_event = {
+	id = DD_steppe.5
+	title = DD_steppe_5_t
+	desc = DD_steppe_5_d
+	picture = CULTURE_eventPicture
+
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = DD_steppe_5a
+		if = {
+			limit = { 
+				owner = {
+					ai = yes
+				}
+			}
+			custom_tooltip = DD_steppe_5a
+			custom_tooltip = " "
+		}
+		every_country = {
+			limit = {
+				culture = qushui_zy
+				capital_scope = {
+					OR = {
+						area = kazakhstan_area
+						area = syr_darya_area
+						area = ishim_area
+						area = aqmola_area
+						province_id = 2441
+						province_id = 1966
+						province_id = 4689
+					}
+					NOT = {
+						province_id = 4686
+					}
+				}
+			}
+			DD_change_primary_culture = {
+				culture = cangling_zy
+			}
+		}
+		every_province = {
+			limit = {
+				culture = qushui_zy
+				OR = {
+					area = kazakhstan_area
+					area = syr_darya_area
+					area = ishim_area
+					area = aqmola_area
+					province_id = 2441
+					province_id = 1966
+					province_id = 4689
+				}
+				NOT = {
+					province_id = 4686
+				}
+			}
+			change_culture = cangling_zy
+			hidden_effect = {
+				change_original_culture = cangling_zy
+			}
+		}
+	}
+}
+#6
+country_event = {
+	id = DD_steppe.6
+	title = DD_steppe_6_t
+	desc = DD_steppe_6_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_steppe_6a
+
+	}
+}
+#7
+country_event = {
+	id = DD_steppe.7
+	title = DD_steppe_7_t
+	desc = DD_steppe_7_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_steppe_7a
+
+	}
+}
+#8
+country_event = {
+	id = DD_steppe.8
+	title = DD_steppe_8_t
+	desc = DD_steppe_8_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_steppe_8a
+
+	}
+}
+#9
+country_event = {
+	id = DD_steppe.9
+	title = DD_steppe_9_t
+	desc = DD_steppe_9_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_steppe_9a
+
+	}
+}
+#10
+country_event = {
+	id = DD_steppe.10
+	title = DD_steppe_10_t
+	desc = DD_steppe_10_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_steppe_10a
+
+	}
+}
+#11
+country_event = {
+	id = DD_steppe.11
+	title = DD_steppe_11_t
+	desc = DD_steppe_11_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_steppe_11a
+
+	}
+}
+#12
+country_event = {
+	id = DD_steppe.12
+	title = DD_steppe_12_t
+	desc = DD_steppe_12_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_steppe_12a
+
+	}
+}
+#13
+country_event = {
+	id = DD_steppe.13
+	title = DD_steppe_13_t
+	desc = DD_steppe_13_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_steppe_13a
+
+	}
+}
+#14
+country_event = {
+	id = DD_steppe.14
+	title = DD_steppe_14_t
+	desc = DD_steppe_14_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_steppe_14a
+
+	}
+}
+#15
+country_event = {
+	id = DD_steppe.15
+	title = DD_steppe_15_t
+	desc = DD_steppe_15_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_steppe_15a
+
+	}
+}
+#16
+country_event = {
+	id = DD_steppe.16
+	title = DD_steppe_16_t
+	desc = DD_steppe_16_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_steppe_16a
+
+	}
+}
+#17
+country_event = {
+	id = DD_steppe.17
+	title = DD_steppe_17_t
+	desc = DD_steppe_17_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_steppe_17a
+
+	}
+}
+#18
+country_event = {
+	id = DD_steppe.18
+	title = DD_steppe_18_t
+	desc = DD_steppe_18_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_steppe_18a
+
+	}
+}
+#19
+country_event = {
+	id = DD_steppe.19
+	title = DD_steppe_19_t
+	desc = DD_steppe_19_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_steppe_19a
+
+	}
+}
+#20
+country_event = {
+	id = DD_steppe.20
+	title = DD_steppe_20_t
+	desc = DD_steppe_20_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_steppe_20a
+
+	}
+}

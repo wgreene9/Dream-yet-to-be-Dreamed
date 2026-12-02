@@ -258,6 +258,7 @@ NYDD_ENG_mission_4_branch_anjou = {
 		position = 4
 		trigger = {
             stability = 2
+			mission_completed = NYDD_ENG_rule_britain
 			num_of_owned_provinces_with = {
                 culture_group = british
 				NOT = { local_autonomy_above_min = 10 }
@@ -279,6 +280,18 @@ NYDD_ENG_mission_4_branch_anjou = {
             # OR = {
             #     accepted_culture = cosmopolitan_french
             # }
+			custom_trigger_tooltip = {
+				tooltip = NYDD_ENG_unite_culture_ttt
+				british_isles_region = {
+					type = all
+					OR = {
+						NOT = {
+							culture_group = british
+						}
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+				}
+			}
 		}
         provinces_to_highlight = {
             OR = {
@@ -613,7 +626,7 @@ NYDD_ENG_mission_5_branch_anjou = {
 		icon = mission_the_angevin_age
 		position = 5
 		trigger = {
-            is_golden_age = yes
+            DD_is_golden_age = yes
             government_rank = 3
             total_own_and_non_tributary_subject_development = 1000
 		}
@@ -2765,7 +2778,7 @@ NYDD_ENG_mission_4_branch_german = {
 			}
 			add_accepted_culture_or_dip_power = {
 				culture = swabian
-				dip_reward = yes
+				value = 100
 			}
 			custom_tooltip = " "
 			palestine_area = {
@@ -3182,6 +3195,7 @@ NYDD_ENG_mission_1_conquer = {
 			scottish_marches_area = {
 				add_permanent_claim = ROOT
 			}
+			custom_tooltip = " "
 			if = {
 				limit = { 
 					NOT = {
@@ -3289,6 +3303,9 @@ NYDD_ENG_mission_1_conquer = {
 		icon = mission_rb_invade_england
 		position = 4
 		trigger = {
+			234 = {
+				country_or_subject_holds = ROOT
+			}
 			wessex_area = {
 				type = all
                 if = {
@@ -3593,7 +3610,7 @@ NYDD_ENG_mission_1_conquer = {
 				hidden_effect = {
 					random_subject_country = {
 						limit = {
-							is_subject_of_type = tributary_state
+							#is_subject_of_type = tributary_state
 							capital_scope = {
 								is_ireland_province_group = yes
 							}
@@ -3604,7 +3621,7 @@ NYDD_ENG_mission_1_conquer = {
 					}
 					every_subject_country = {
 						limit = {
-							is_subject_of_type = tributary_state
+							#is_subject_of_type = tributary_state
 							capital_scope = {
 								is_ireland_province_group = yes
 							}
@@ -4280,27 +4297,25 @@ NYDD_ENG_mission_2_conquer = {
                 amount = 1
             }
             custom_tooltip = " "
-			
-            if = {
-                limit = { 
-                    has_country_flag = DD_ENG_northsea_path_flag
-                }
-                custom_tooltip = DD_ENG_northsea_path_ttyes
-                hidden_effect = {
-                    every_owned_province = {
-                        limit = {
-                            has_province_modifier = DD_viking_settement_modifier
-                        }
-                        remove_province_modifier = DD_viking_settement_modifier
-                        add_base_tax = 2
-                        set_permanent_province_flag = DD_viking_settement_modifier_was
-                    }
-                }
-            }
-            else = {
-                custom_tooltip = DD_ENG_northsea_path_ttno
-            }
-            custom_tooltip = NYDD_ENG_stop_strom_tt
+			if = {
+				limit = { 
+					has_country_flag = DD_ENG_northsea_path_flag
+				}
+				custom_tooltip = DD_ENG_northsea_path_ttyes
+				country_event = {
+					id = DD_ENG.82
+				}
+			}
+			else = {
+				custom_tooltip = DD_ENG_northsea_path_ttno
+				tooltip = {
+					country_event = {
+						id = DD_ENG.82
+					}
+				}
+			}
+			DD_event_preview = yes
+			custom_tooltip = NYDD_ENG_rule_britain_tt3
 		}
 	}
 	NYDD_ENG_rule_britain = {
@@ -4383,24 +4398,25 @@ NYDD_ENG_mission_2_conquer = {
             }
             custom_tooltip = NYDD_ENG_rule_britain_tt2
 			if = {
-				limit = { 
-					has_country_flag = DD_ENG_northsea_path_flag
-				}
-				custom_tooltip = DD_ENG_northsea_path_ttyes
-				country_event = {
-					id = DD_ENG.82
-				}
-			}
-			else = {
-				custom_tooltip = DD_ENG_northsea_path_ttno
-				tooltip = {
-					country_event = {
-						id = DD_ENG.82
-					}
-				}
-			}
-			DD_event_preview = yes
-			custom_tooltip = NYDD_ENG_rule_britain_tt3
+                limit = { 
+                    has_country_flag = DD_ENG_northsea_path_flag
+                }
+                custom_tooltip = DD_ENG_northsea_path_ttyes
+                hidden_effect = {
+                    every_owned_province = {
+                        limit = {
+                            has_province_modifier = DD_viking_settement_modifier
+                        }
+                        remove_province_modifier = DD_viking_settement_modifier
+                        add_base_tax = 2
+                        set_permanent_province_flag = DD_viking_settement_modifier_was
+                    }
+                }
+            }
+            else = {
+                custom_tooltip = DD_ENG_northsea_path_ttno
+            }
+            custom_tooltip = NYDD_ENG_stop_strom_tt
 		}
 	}
     NYDD_ENG_bloody_crusader = {
@@ -5160,6 +5176,42 @@ NYDD_ENG_mission_3_conquer = {
                     custom_tooltip = NYDD_ENG_brittany_ally_tt
                     set_country_flag = NYDD_ENG_brittany_ally
                     BRI = {
+						if = {
+							limit = { 
+								ai = yes
+								any_ally = {
+									culture_group = french
+									NOT = {
+										tag = ROOT
+									}
+									NOT = {
+										historical_friend_with = BRI
+									}
+								}
+							}
+							every_ally = {
+								limit = {
+									culture_group = french
+									NOT = {
+										tag = ROOT
+									}
+									NOT = {
+										historical_friend_with = BRI
+									}
+								}
+								break_alliance = BRI
+								hidden_effect = {
+									add_opinion = {
+										who = BRI
+										modifier = insulted_tribe
+									}
+									reverse_add_opinion = {
+										who = BRI
+										modifier = insulted_tribe
+									}
+								}
+							}
+						}
                         set_country_flag = NYDD_ENG_brittany_ally_BRI
                     }
                 }
@@ -5274,17 +5326,33 @@ NYDD_ENG_mission_3_conquer = {
 					always = no
 				}
 			}
-			custom_trigger_tooltip = {
-				tooltip = NYDD_ENG_brave_heart_ttt
-				LOI = {
+			if = {
+				limit = { 
 					NOT = {
-						num_of_owned_provinces_with = {
-							value = 3
-							region = british_isles_region
+						has_country_flag = DD_ENG_northsea_path_flag
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = NYDD_ENG_brave_heart_ttt
+					LOI = {
+						NOT = {
+							num_of_owned_provinces_with = {
+								value = 3
+								region = british_isles_region
+							}
 						}
 					}
 				}
 			}
+			else = {
+				OR = {
+					NOT = {
+						exists = LOI
+					}
+					overlord_of = LOI
+				}
+			}
+			
 			if = {
 				limit = { 
 					has_country_flag = DD_ENG_stand_with_scott_flag
@@ -5434,8 +5502,20 @@ NYDD_ENG_mission_3_conquer = {
                     name = NYDD_ENG_brave_heart_modifier
                     duration = 9125
                 }
-				custom_tooltip = NYDD_ENG_brave_heart_tt3
-				
+				if = {
+					limit = { 
+						culture_group = british
+					}
+					custom_tooltip = NYDD_ENG_brave_heart_tt3
+					DD_culture_integrate_effect = {
+						old = "
+						OR = {
+							culture = alba_gaelic
+						}
+						"
+						new = scottish
+					}
+				}
 			}
 			# if = {
 			# 	limit = { 
@@ -5508,6 +5588,9 @@ NYDD_ENG_mission_3_conquer = {
 						}
 					}
 					NOT = {
+						exists = NE8
+					}
+					NOT = {
 						overlord_of = NE9
 					}
 				}
@@ -5547,6 +5630,9 @@ NYDD_ENG_mission_3_conquer = {
 							exists = yes
 							has_country_flag = NYDD_NED_english_ally
 						}
+					}
+					NOT = {
+						exists = NE9
 					}
 					NOT = {
 						overlord_of = NE8
@@ -5631,10 +5717,24 @@ NYDD_ENG_mission_3_conquer = {
 							exists = yes
 							has_country_flag = NYDD_NED_english_ally
 						}
-						reverse_add_casus_belli = {
-							type = cb_claim_personal_union
-							target = ROOT
-							months = 480
+						if = {
+							limit = { 
+								ROOT = {
+									government = republic
+								}
+							}
+							reverse_add_casus_belli = {
+								type = cb_vassalize_mission
+								target = ROOT
+								months = 480
+							}
+						}
+						else = {
+							reverse_add_casus_belli = {
+								type = cb_claim_personal_union
+								target = ROOT
+								months = 480
+							}
 						}
 					}
 					custom_tooltip = " "
@@ -5889,11 +5989,24 @@ NYDD_ENG_mission_3_conquer = {
             NYDD_ENG_normandy
 		}
 		effect = {
+			if = {
+				limit = { 
+					has_country_flag = DD_NED_english_ally_flag
+					NOT = {
+						mission_completed = NYDD_ENG_together_toward_victory
+					}
+				}
+				low_countries_region = {
+					add_permanent_claim = ROOT
+				}
+				custom_tooltip = " "
+			}
             country_event = {
                 id = DD_ENG.60
             }
             DD_event_preview = yes
             tooltip = {
+				custom_tooltip = DD_ENG_60a_tt
                 add_country_modifier = {
                     name = NYDD_ENG_salvation_modifier
                     duration = -1
@@ -5942,7 +6055,7 @@ NYDD_ENG_mission_3_conquer = {
 			monthly_adm = 12
 			monthly_dip = 12
 			monthly_mil = 12
-			is_golden_age = yes
+			DD_is_golden_age = yes
 		}
 		required_missions = {
             NYDD_ENG_salvation
@@ -6653,6 +6766,17 @@ NYDD_ENG_mission_5_conquer = {
 			province_id = 87
 		}
 		effect = {
+			if = {
+				limit = { 
+					NOT = {
+						has_country_flag = DD_NED_english_ally_flag
+					}
+				}
+				low_countries_region = {
+					add_permanent_claim = ROOT
+				}
+				custom_tooltip = " "
+			}
 			custom_tooltip = NYDD_ENG_calai_tt
 			tooltip = {
 				add_province_modifier = {
@@ -6962,9 +7086,15 @@ NYDD_ENG_mission_5_conquer = {
                     }
                 }
             }
-            estate_loyalty = {
-                estate = estate_nobles
-                loyalty = 70
+            OR = {
+                estate_loyalty = {
+                    estate = estate_nobles
+                    loyalty = 70
+                }
+                estate_loyalty = {
+                    estate = estate_nobles
+                    higher_than_influence = yes
+                }
             }
 		}
 		required_missions = {

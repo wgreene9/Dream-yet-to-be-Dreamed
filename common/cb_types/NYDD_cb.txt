@@ -1,4 +1,35 @@
 
+cb_free_trade_DD = {
+	valid_for_subject = no
+
+	prerequisites = {
+		has_country_flag = allow_cb_free_trade_DD_flag
+		OR = {
+			has_casus_belli = {
+				type = cb_trade_conflict
+				target = FROM
+			}
+			has_casus_belli = {
+				type = cb_trade_conflict_triggered
+				target = FROM
+			}
+			has_casus_belli = {
+				type = cb_trade_league_conflict
+				target = FROM
+			}
+			has_casus_belli = {
+				type = cb_trade_war
+				target = FROM
+			}
+			has_casus_belli = {
+				type = cb_trade_war_triggered
+				target = FROM
+			}
+		}
+	}
+
+	war_goal = cb_free_trade_DD_wg
+}
 cb_ENG_conquer_ireland_DD = {
 	valid_for_subject = no
     prerequisites = {

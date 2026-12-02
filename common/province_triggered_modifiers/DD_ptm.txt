@@ -1,3 +1,38 @@
+
+
+NYDD_ADU_west_lighthouse_ptm = {
+	potential = {
+		owner = {
+			has_country_flag = NYDD_ADU_west_lighthouse_ptm_flag
+		}
+	}
+
+	trigger = {
+		owner = {
+			OR = {
+				is_ahead_of_time_in_technology = { tech = adm }
+				is_ahead_of_time_in_technology = { tech = dip }
+				is_ahead_of_time_in_technology = { tech = mil }
+			}
+		}
+		controlled_by = owner
+	}
+
+	yearly_innovativeness = 0.25
+	institution_growth = 6
+	global_prosperity_growth = 1
+
+	#Province scope
+	on_activation = {
+
+	}
+
+	on_deactivation = {
+
+	}
+
+}
+
 NYDD_LOM_latin_empire_modifier_triggered = {
 	potential = {
 	}
@@ -71,7 +106,7 @@ DD_VLD_death_modifier = {
 			devastation = 10
 		}
 	}
-	local_monthly_devastation = 0.1
+	local_monthly_devastation = 2
 	on_activation = {
 	}
 	on_deactivation = {
@@ -190,13 +225,13 @@ DD_ALG_peace_time_ptm = {
 	}
 }
 DD_ADU_adm_center = {
-
 	potential = {
 		owner = {
 			mission_completed = NYDD_ADU_claim_andalus
 		}
 	}
 	allowed_num_of_buildings = 1
+	local_governing_cost_increase = 10
 	trigger = {
 		owner = {
 			mission_completed = NYDD_ADU_claim_andalus
@@ -206,24 +241,14 @@ DD_ADU_adm_center = {
 		has_tax_building_trigger = yes
 		has_trade_building_trigger = yes
 		has_production_building_trigger = yes
+		controlled_by = owner
+		is_state = yes
 	}
 	on_activation = {
-        region = {
-			limit = {
-				owner = {
-					mission_completed = NYDD_ADU_claim_andalus
-				}
-			}
-			add_province_modifier = {
-				name = DD_ADU_adm_center_modifier
-				duration = -1
-			}
-		}
+		DD_ADU_add_region_reward = yes
     }
     on_deactivation = {
-		region = {
-			remove_province_modifier = DD_ADU_adm_center_modifier
-		}
+		DD_ADU_add_region_reward_remove = yes
 	}
 }
 AFR_north_africa_autonomy_ptm = {

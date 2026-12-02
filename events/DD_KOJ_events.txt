@@ -601,6 +601,9 @@ country_event = {
 	option = {
 		name = DD_KOJ_11a
 		custom_tooltip = DD_KOJ_11a_tt
+		ai_chance = {
+			factor = 1
+		}
 		if = {
 			limit = {
 				SIC = {
@@ -625,6 +628,9 @@ country_event = {
 	}
 	option = {
 		name = DD_KOJ_11b
+		ai_chance = {
+			factor = 2
+		}
 		custom_tooltip = DD_KOJ_11b_tt
 		set_country_flag = DD_KOJ_choose_knight_flag
 		DD_KOJ_11b = yes
@@ -967,6 +973,16 @@ country_event = {
 						change_religion = oversea_catholic
 					}
 				}
+			}
+		}
+		if = {
+			limit = { 
+				tag = AFR
+				mission_completed = NYDD_AFR_church_my
+			}
+			capital_scope = {
+				custom_tooltip = will_become_a_religious_center
+				add_reform_center = oversea_catholic
 			}
 		}
 	}

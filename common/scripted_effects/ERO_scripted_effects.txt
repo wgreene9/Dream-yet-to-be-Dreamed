@@ -387,40 +387,47 @@ ERO_integrate_culture = {
 				culture = $selected_culture$
 			}
 			change_culture = $changed_culture$
+			change_original_culture = $changed_culture$
 		}
-		if = {
-			limit = {
-				ruler_culture = $selected_culture$
+		every_country = {
+			
+			if = {
+				limit = {
+					ruler_culture = $selected_culture$
+				}
+				set_ruler_culture = $changed_culture$
 			}
-			set_ruler_culture = $changed_culture$
-		}
-
-		if = {
-			limit = {
-				has_heir = yes
-				heir_culture = $selected_culture$
+	
+			if = {
+				limit = {
+					has_heir = yes
+					heir_culture = $selected_culture$
+				}
+				set_heir_culture = $changed_culture$
 			}
-			set_heir_culture = $changed_culture$
-		}
-		if = {
-			limit = {
-				has_consort = yes
-				consort_culture = $selected_culture$
+			if = {
+				limit = {
+					has_consort = yes
+					consort_culture = $selected_culture$
+				}
+				set_consort_culture = $changed_culture$
 			}
-			set_consort_culture = $changed_culture$
 		}
 		if = {
 			limit = {
 				accepted_culture = $selected_culture$
 			}
 			remove_accepted_culture = $selected_culture$
+			add_accepted_culture = $changed_culture$
 		}
 		every_country = {
-			limit = {
-				primary_culture = $selected_culture$
+			if = {
+				limit = {
+					primary_culture = $selected_culture$
+				}
+				change_primary_culture = $changed_culture$
+				set_ruler_culture = $changed_culture$
 			}
-			change_primary_culture = $changed_culture$
-			set_ruler_culture = $changed_culture$
 			if = {
 				limit = {
 					has_heir = yes

@@ -550,6 +550,20 @@ country_event = {
 					}
 				}
 			}
+			every_country = {
+				limit = {
+					is_part_of_hre = no
+					is_subject = no
+					capital_scope = {
+						region = north_german_region
+					}
+					culture_group = germanic
+				}
+				country_event = {
+					id = DD_BRA.98
+					days = 1
+				}
+			}
 		}
 	}
 }
@@ -6485,7 +6499,10 @@ country_event = {
 			has_country_flag = DD_GER_allow_integrate_danish
 			owns_all_provinces = {
 				continent = europe
-				culture = danish
+				OR = {
+					culture = danish
+					culture = jutland_sca
+				}
 			}
 		}
 		DD_GER_start_integrating = { culture = danish }

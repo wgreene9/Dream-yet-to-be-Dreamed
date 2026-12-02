@@ -1,0 +1,1642 @@
+
+NYDD_CRN_mission_1 = {
+	slot = 1
+	generic = no
+	potential = {
+		is_subject = no
+		OR = {
+			tag = CRN
+			was_tag = CRN
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_CRN_old_miner = {
+		icon = mission_sw_torquoise_mining
+		position = 2
+		required_missions = {
+			NYDD_CRN_estate
+		}
+		trigger = {
+            233 = {
+                owned_by = ROOT
+                base_production = 10
+            }
+		}
+		provinces_to_highlight = {
+			province_id = 233
+		}
+		effect = {
+            set_country_flag = on_manufactory_built_1dev_flag
+            custom_tooltip = NYDD_CRN_old_miner_tt
+            tooltip = {
+                add_province_modifier = {
+                    name = NYDD_CRN_old_miner_modifier2
+                    duration = -1
+                }
+            }
+            custom_tooltip = NYDD_CRN_old_miner_tt2
+            tooltip = {
+                add_province_modifier = {
+                    name = NYDD_CRN_old_miner_modifier1
+                    duration = -1
+                }
+            }
+            hidden_effect = {
+                every_owned_province = {
+                    limit = {
+                        OR = {
+                            trade_goods = iron
+                            trade_goods = copper
+                        }
+                    }
+                    if = {
+                        limit = { 
+                            has_manufactory_trigger = yes
+                        }
+                        add_province_modifier = {
+                            name = NYDD_CRN_old_miner_modifier2
+                            duration = -1
+                        }
+                    }
+                    if = {
+                        limit = { 
+                            has_production_building_trigger = yes
+                        }
+                        add_province_modifier = {
+                            name = NYDD_CRN_old_miner_modifier1
+                            duration = -1
+                        }
+                    }
+                    
+                }
+                every_owned_province = {
+                    limit = {
+                        has_manufactory_trigger = yes
+                    }
+                    add_base_production = 1
+                }
+            }
+		}
+	}
+	NYDD_CRN_mine_master = {
+		icon = mission_kon_anzikus_copper
+		position = 3
+		required_missions = {
+			NYDD_CRN_old_miner
+		}
+		trigger = {
+            num_of_owned_provinces_with = {
+                value = 10
+                region = british_isles_region
+                has_production_building_trigger = yes
+            }
+            num_of_owned_provinces_with = {
+                value = 5
+                OR = {
+                    has_province_modifier = NYDD_CRN_old_miner_modifier1
+                    has_province_modifier = NYDD_CRN_old_miner_modifier2
+                }
+            }
+		}
+		provinces_to_highlight = {
+			OR = {
+                trade_goods = iron
+                trade_goods = copper
+            }
+            owned_by = ROOT
+            NOT = {
+                OR = {
+                    has_province_modifier = NYDD_CRN_old_miner_modifier1
+                    has_province_modifier = NYDD_CRN_old_miner_modifier2
+                }
+            }
+		}
+		effect = {
+			set_country_flag = NYDD_CRN_mine_master
+			custom_tooltip = NYDD_CRN_mine_master_tt
+            custom_tooltip = NYDD_CRN_mine_master_tt2
+            hidden_effect = {
+                set_variable = {
+                    which = crn_mine_times
+                    value = 0
+                }
+                every_owned_province = {
+                    if = {
+                        limit = { 
+                            has_province_modifier = NYDD_CRN_old_miner_modifier1
+                        }
+                        remove_province_modifier = NYDD_CRN_old_miner_modifier1
+                        add_province_modifier = {
+                            name = NYDD_CRN_old_miner_modifier3
+                            duration = -1
+                        }
+                    }
+                    if = {
+                        limit = { 
+                            has_province_modifier = NYDD_CRN_old_miner_modifier2
+                        }
+                        remove_province_modifier = NYDD_CRN_old_miner_modifier2
+                        add_province_modifier = {
+                            name = NYDD_CRN_old_miner_modifier4
+                            duration = -1
+                        }
+                    }
+                }
+            }
+		}
+	}
+	NYDD_CRN_improve_mine = {
+		icon = mission_war_chest
+		position = 4
+		required_missions = {
+			NYDD_CRN_mine_master
+		}
+		trigger = {
+            num_of_owned_provinces_with = {
+                value = 10
+                has_manufactory_trigger = yes
+                region = british_isles_region
+            }
+            OR = {
+                adm_tech = 17
+                #已经勘探了20次矿脉
+                if = {
+                    limit = { 
+                        check_variable = {
+                            crn_mine_times = 1
+                        }
+                    }
+                    custom_trigger_tooltip = {
+                        tooltip = NYDD_CRN_improve_mine_ttt
+                        check_variable = {
+                            crn_mine_times = 20
+                        }
+                    }
+                }
+                else = {
+                    custom_trigger_tooltip = {
+                        tooltip = NYDD_CRN_improve_mine_ttt2
+                        check_variable = {
+                            crn_mine_times = 20
+                        }
+                    }
+                }
+            }
+		}
+        provinces_to_highlight = {
+            region = british_isles_region
+            owned_by = ROOT
+            has_manufactory_trigger = no
+        }
+		effect = {
+			add_country_modifier = {
+                name = NYDD_CRN_improve_mine_modifier
+                duration = -1
+            }
+            custom_tooltip = NYDD_CRN_improve_mine_tt
+            hidden_effect = {
+                every_owned_province = {
+                    limit = {
+                        NOT = {
+                            has_province_modifier = DD_CRN_stone_modifier
+                        }
+                        NOT = {
+                            has_province_modifier = DD_CRN_unprofitable_vein_modifier
+                        }
+                        has_province_flag = DD_CRN_try_mine_flag
+                    }
+                    add_base_production = 1
+                }
+                every_owned_province = {
+                    limit = {
+                        has_province_modifier = DD_CRN_unprofitable_vein_modifier
+                    }
+                    remove_province_modifier = DD_CRN_unprofitable_vein_modifier
+                    clr_province_flag = DD_CRN_try_mine_flag
+                }
+            }
+		}
+	}
+	NYDD_CRN_gaul_reborn = {
+		icon = the_gallic_wars
+		position = 5
+		required_missions = {
+			NYDD_CRN_britanny
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 30
+				region = france_region
+			}
+		}
+		provinces_to_highlight = {
+			region = france_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+            add_country_modifier = {
+                name = NYDD_CRN_gaul_reborn_modifier5
+                duration = -1
+            }
+            france_region = {
+                limit = {
+                    owned_by = ROOT
+                }
+                add_nationalism = -10
+                add_local_autonomy = -20
+            }
+            custom_tooltip = " "
+			if = {
+				limit = { 
+					culture_group = british
+				}
+				custom_tooltip = NYDD_CRN_british_ttyes
+				set_country_flag = NYDD_CRN_gaul_reborn
+			}
+			else = {
+				custom_tooltip = NYDD_CRN_british_ttno
+			}
+			custom_tooltip = NYDD_CRN_gaul_reborn_tt
+            if = {
+                limit = { 
+                    has_ruler_flag = DD_CRN_arthur
+                }
+                custom_tooltip = NYDD_CRN_arthur_ttyes
+            }
+            else = {
+                custom_tooltip = NYDD_CRN_arthur_ttno
+            }
+            custom_tooltip = NYDD_CRN_gaul_reborn_tt3
+            TT_DD_divider = yes
+			if = {
+				limit = { 
+					culture_group = gaelic
+				}
+				custom_tooltip = NYDD_CRN_gaelic_ttyes
+				set_country_flag = DD_CRN_integrate_france_flag
+			}
+			else = {
+				custom_tooltip = NYDD_CRN_gaelic_ttno
+			}
+			custom_tooltip = NYDD_CRN_gaul_reborn_tt2
+            if = {
+                limit = { 
+                    has_ruler_flag = DD_CRN_arthur
+                }
+                custom_tooltip = NYDD_CRN_arthur_ttyes
+            }
+            else = {
+                custom_tooltip = NYDD_CRN_arthur_ttno
+            }
+            custom_tooltip = NYDD_CRN_gaul_reborn_tt4
+		}
+	}
+
+}
+NYDD_CRN_mission_2 = {
+	slot = 2
+	generic = no
+	potential = {
+		is_subject = no
+		OR = {
+			tag = CRN
+			was_tag = CRN
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_CRN_estate = {
+		icon = adjust_the_general_means
+		position = 1
+		trigger = {
+			estate_loyalty = {
+				estate = all
+				loyalty = 51
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_CRN_estate_modifier
+				duration = 9125
+			}
+			add_years_of_estate_land_income = 1
+            custom_tooltip = " "
+            if = {
+                limit = { 
+                    has_ruler_flag = DD_CRN_arthur
+                }
+                custom_tooltip = NYDD_CRN_arthur_ttyes
+                add_years_of_estate_land_income = 1
+            }
+            else = {
+                custom_tooltip = NYDD_CRN_arthur_ttno
+                tooltip = {
+                    add_years_of_estate_land_income = 1
+                }
+            }
+		}
+	}
+	NYDD_CRN_normandy = {
+		icon = mission_rb_take_gibraltar
+		position = 3
+		required_missions = {
+			NYDD_CRN_indepent
+		}
+		trigger = {
+			normandy_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			area = normandy_area
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			add_country_modifier = {
+                name = NYDD_CRN_normandy_modifier
+                duration = 9125
+            }
+			france_region = {
+				add_permanent_claim = ROOT
+			}
+            custom_tooltip = " "
+            if = {
+                limit = { 
+                    has_ruler_flag = DD_CRN_arthur
+                }
+                custom_tooltip = NYDD_CRN_arthur_ttyes
+                country_event = {
+                    id = DD_CRN.10
+                }
+                
+            }
+            else = {
+                custom_tooltip = NYDD_CRN_arthur_ttno
+                tooltip = {
+                    country_event = {
+                        id = DD_CRN.10
+                    }
+                }
+            }
+            DD_event_preview = yes
+            tooltip = {
+                change_ruler_stat = {
+                    type = mil
+                    amount = 1
+                }
+            }
+		}
+	}
+	NYDD_CRN_britanny = {
+		icon = mission_rb_conquer_brittany
+		position = 4
+		required_missions = {
+			NYDD_CRN_normandy
+			NYDD_CRN_culture
+		}
+		trigger = {
+			brittany_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			area = brittany_area
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+            add_country_modifier = {
+                name = NYDD_CRN_britanny_modifier
+                duration = 9125
+            }
+            brittany_area = {
+                change_culture = briton
+            }
+			low_countries_region = {
+				add_permanent_claim = ROOT
+			}
+            custom_tooltip = " "
+            if = {
+                limit = { 
+                    has_ruler_flag = DD_CRN_arthur
+                }
+                custom_tooltip = NYDD_CRN_arthur_ttyes
+                change_ruler_stat = {
+                    amount = 1
+                    type = dip
+                }
+            }
+            else = {
+                custom_tooltip = NYDD_CRN_arthur_ttno
+                tooltip = {
+                    change_ruler_stat = {
+                        amount = 1
+                        type = dip
+                    }
+                }
+            }
+		}
+	}
+	NYDD_CRN_netherland = {
+		icon = ned_in_flanders_fields
+		position = 5
+		required_missions = {
+			NYDD_CRN_britanny
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 12
+				region = low_countries_region
+			}
+		}
+		provinces_to_highlight = {
+			region = low_countries_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			if = {
+				limit = { 
+					culture_group = british
+				}
+				custom_tooltip = NYDD_CRN_british_ttyes
+				add_country_modifier = {
+					name = NYDD_CRN_netherland_modifier
+					duration = -1
+				}
+				define_advisor = {
+					type = trader
+					skill = 3
+					cost_multiplier = 0.33
+					culture = dutch
+				}
+				add_accepted_culture_or_dip_power = {
+					culture = dutch
+					value = 100
+				}
+			}
+			else = {
+				custom_tooltip = NYDD_CRN_british_ttno
+				tooltip = {
+					add_country_modifier = {
+						name = NYDD_CRN_netherland_modifier
+						duration = -1
+					}
+					define_advisor = {
+						type = trader
+						skill = 3
+						cost_multiplier = 0.33
+						culture = dutch
+					}
+					add_accepted_culture_or_dip_power = {
+						culture = dutch
+						value = 100
+					}
+				}
+			}
+			custom_tooltip = " "
+			if = {
+				limit = { 
+					culture_group = gaelic
+				}
+				custom_tooltip = NYDD_CRN_gaelic_ttyes
+				set_country_flag = DD_CRN_integrate_netherland_flag
+				custom_tooltip = NYDD_CRN_netherland_tt
+				add_country_modifier = {
+					name = NYDD_CRN_netherland_modifier2
+					duration = -1
+				}
+				define_advisor = {
+					type = grand_captain
+					skill = 3
+					cost_multiplier = 0.33
+					culture = belgae_gaelic
+				}
+				add_accepted_culture_or_dip_power = {
+					culture = belgae_gaelic
+					value = 100
+				}
+			}
+			else = {
+				custom_tooltip = NYDD_CRN_gaelic_ttno
+				tooltip = {
+					custom_tooltip = NYDD_CRN_netherland_tt
+					add_country_modifier = {
+						name = NYDD_CRN_netherland_modifier2
+						duration = -1
+					}
+					define_advisor = {
+						type = grand_captain
+						skill = 3
+						cost_multiplier = 0.33
+						culture = belgae_gaelic
+					}
+					add_accepted_culture_or_dip_power = {
+						culture = belgae_gaelic
+						value = 100
+					}
+				}
+			}
+            TT_DD_divider = yes
+            if = {
+                limit = { 
+                    has_ruler_flag = DD_CRN_arthur
+                }
+                custom_tooltip = NYDD_CRN_arthur_ttyes
+                236 = {
+                    add_trade_modifier = {
+                        who = ROOT
+                        duration = -1
+                        power = 50
+                        key = NYDD_CRN_netherland_TRADE
+                    }
+                }
+            }
+            else = {
+                custom_tooltip = NYDD_CRN_arthur_ttno
+                tooltip = {
+                    236 = {
+                        add_trade_modifier = {
+                            who = ROOT
+                            duration = -1
+                            power = 50
+                            key = NYDD_CRN_netherland_TRADE
+                        }
+                    }
+                }
+            }
+		}
+	}
+	NYDD_CRN_great_sea = {
+		icon = mission_rb_grow_the_channel
+		position = 6
+		required_missions = {
+			NYDD_CRN_netherland
+			NYDD_CRN_gaul_reborn
+			NYDD_CRN_pradain
+		}
+		trigger = {
+			is_great_power = yes
+			OR = {
+				num_of_colonists = 1
+				has_institution = new_world_i
+				num_of_heavy_ship = 20
+                num_of_owned_provinces_with = {
+                    value = 10
+                    has_shipyard_building_trigger = yes
+                }
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_CRN_great_sea_modifier
+				duration = -1
+			}
+			custom_tooltip = NYDD_CRN_great_sea_tt
+			hidden_effect = {
+				random_owned_province = {
+					limit = {
+						region = british_isles_region
+						has_port = yes
+					}
+					add_or_upgrade_shipyard_building = yes
+				}
+				random_owned_province = {
+					limit = {
+						region = british_isles_region
+						has_port = yes
+					}
+					add_or_upgrade_shipyard_building = yes
+				}
+				random_owned_province = {
+					limit = {
+						region = british_isles_region
+						has_port = yes
+					}
+					add_or_upgrade_shipyard_building = yes
+				}
+				random_owned_province = {
+					limit = {
+						region = british_isles_region
+						has_port = yes
+					}
+					add_or_upgrade_shipyard_building = yes
+				}
+				random_owned_province = {
+					limit = {
+						region = british_isles_region
+						has_port = yes
+					}
+					add_or_upgrade_shipyard_building = yes
+				}
+			}
+			if = {
+				limit = { 
+					has_ruler_flag = DD_CRN_arthur
+				}
+				custom_tooltip = NYDD_CRN_arthur_ttyes
+                if = {
+                    limit = { 
+                        capital_scope = {
+                            has_port = yes
+                        }
+                    }
+                    capital_scope = {
+                        NYDD_CRN_great_sea = yes
+                    }
+                    
+                }
+                else = {
+                    random_owned_province = {
+                        limit = {
+                            has_port = yes
+                            region = british_isles_region
+                        }
+                        NYDD_CRN_great_sea = yes
+                    }
+                }
+			}
+			else = {
+				custom_tooltip = NYDD_CRN_arthur_ttno
+				tooltip = {
+                    if = {
+                        limit = { 
+                            capital_scope = {
+                                has_port = yes
+                            }
+                        }
+                        capital_scope = {
+                            NYDD_CRN_great_sea = yes
+                        }
+                        
+                    }
+                    else = {
+                        random_owned_province = {
+                            limit = {
+                                has_port = yes
+                                region = british_isles_region
+                            }
+                            NYDD_CRN_great_sea = yes
+                        }
+                    }
+                }
+			}
+		}
+	}
+
+}
+NYDD_CRN_mission_3 = {
+	slot = 3
+	generic = no
+	potential = {
+		is_subject = no
+		OR = {
+			tag = CRN
+			was_tag = CRN
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_CRN_army = {
+		icon = mission_build_up_to_force_limit
+		position = 1
+		trigger = {
+			capital_scope = {
+				controlled_by = ROOT
+			}
+			num_of_generals = 1
+			OR = {
+				is_monarch_leader = yes
+				national_focus = MIL
+				has_mil_advisor = yes
+				has_wartaxes = yes
+			}
+		}
+		
+		effect = {
+			add_country_modifier = {
+				name = NYDD_CRN_army_modifier
+				duration = 3650
+			}
+			add_estate_loyalty = {
+				estate = all
+				loyalty = 10
+			}
+			custom_tooltip = " "
+			if = {
+				limit = { 
+					is_monarch_leader = yes
+				}
+				custom_tooltip = NYDD_CRN_army_ttyes
+				add_army_tradition_or_mil_power = {
+					amount = 10
+				}
+			}
+			else = {
+				tooltip = {
+					custom_tooltip = NYDD_CRN_army_ttno
+					add_army_tradition_or_mil_power = {
+						amount = 10
+					}
+				}
+			}
+		}
+	}
+	NYDD_CRN_indepent = {
+		icon = mission_rb_unite_the_clans
+		position = 2
+		required_missions = {
+			NYDD_CRN_army
+		}
+		trigger = {
+            is_at_war = no
+			owns_core_province = 233
+			owns_core_province = 4373
+			is_subject = no
+			OR = {
+				army_size = 10
+				army_size_percentage = 0.9
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 233
+				province_id = 4373
+			}
+			NOT = {
+				OR = {
+					owned_by = ROOT
+					is_core = ROOT
+				}
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_CRN_indepent_modifier
+				duration = 9125
+			}
+			normandy_area = {
+				add_permanent_claim = ROOT
+			}
+            brittany_area = {
+                add_permanent_claim = ROOT
+            }
+			wessex_area = {
+				add_permanent_claim = ROOT
+			}
+			home_counties_area = {
+				add_permanent_claim = ROOT
+			}
+			east_anglia_area = {
+				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
+			if = {
+				limit = { 
+					has_ruler_flag = DD_CRN_arthur
+				}
+				custom_tooltip = NYDD_CRN_arthur_ttyes
+                country_event = {
+                    id = DD_CRN.13
+                }
+			}
+			else = {
+				tooltip = {
+					custom_tooltip = NYDD_CRN_arthur_ttno
+                    country_event = {
+                        id = DD_CRN.13
+                    }
+				}
+			}
+            DD_event_preview = yes
+            tooltip = {
+                DD_change_ruler_3_stat = {
+					amount = 1
+				}
+            }
+            hidden_effect = {
+                if = {
+                    limit = { 
+                        owns = 234
+                        alliance_with = EN3
+                    }
+                    country_event = {
+                        id = DD_CRN.15
+                        days = 30
+                    }
+                    EN3 = {
+                        country_event = {
+                            id = DD_CRN.15
+                            days = 30
+                        }
+                    }
+                }
+            }
+		}
+	}
+	NYDD_CRN_culture = {
+		icon = mission_rb_rein_in_the_highland_clans
+		position = 3
+		required_missions = {
+			NYDD_CRN_indepent
+		}
+		trigger = {
+			num_accepted_cultures = 1
+            has_adm_advisor = yes
+		}
+		effect = {
+			country_event = {
+				id = DD_CRN.2
+			}
+			DD_event_preview = yes
+			custom_tooltip = NYDD_CRN_culture_tt
+		}
+	}
+	NYDD_CRN_pradain = {
+		icon = mission_dragon_throne
+		position = 5
+		required_missions = {
+			NYDD_CRN_culture
+		}
+		trigger = {
+			is_at_war = no
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 40
+				region = british_isles_region
+			}
+            wessex_area = {
+                type = all
+                culture_group = ROOT
+            }
+			if = {
+				limit = { 
+					culture_group = british
+				}
+				calc_true_if = {
+					amount = 2
+					accepted_culture = mercia_british
+					accepted_culture = anglish_british
+					accepted_culture = northumbria_british
+					accepted_culture = wessex_british
+					accepted_culture = welsh
+				}
+			}
+			else_if = {
+				limit = { 
+					culture_group = gaelic
+				}
+				num_of_owned_provinces_with = {
+					value = 5
+					culture = ROOT
+				}
+			}
+		}
+		provinces_to_highlight = {
+			region = british_isles_region
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			country_event = {
+				id = DD_CRN.3
+			}
+			DD_event_preview = yes
+			custom_tooltip = NYDD_CRN_pradain_tt
+		}
+	}
+	NYDD_CRN_light_of_ireland = {
+		icon = mission_rb_conquer_the_highlands
+		position = 6
+		required_missions = {
+			NYDD_CRN_pradain
+		}
+		trigger = {
+			owns_all_provinces = {
+				is_ireland_province_group = yes
+			}
+		}
+		provinces_to_highlight = {
+			is_ireland_province_group = yes
+			NOT = {
+				country_or_subject_holds = ROOT
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_CRN_light_of_ireland_modifier
+				duration = -1
+			}
+			add_accepted_culture_or_dip_power = {
+				culture = irish
+				free = yes
+			}
+			custom_tooltip = " "
+            if = {
+                limit = { 
+                    has_ruler_flag = DD_CRN_arthur
+                }
+                custom_tooltip = NYDD_CRN_arthur_ttyes
+                add_papal_influence = 50
+                add_church_power = 100
+                add_fervor = 50
+                add_ruler_modifier = {
+                    name = NYDD_CRN_light_of_ireland_modifier2
+                    duration = -1
+                }
+            }
+            else = {
+                custom_tooltip = NYDD_CRN_arthur_ttno
+                tooltip = {
+                    add_papal_influence = 50
+                    add_church_power = 100
+                    add_fervor = 50
+                    add_ruler_modifier = {
+                        name = NYDD_CRN_light_of_ireland_modifier2
+                        duration = -1
+                    }
+                }
+            }
+			
+		}
+	}
+	NYDD_CRN_beginning_of_union = {
+		icon = mission_rb_rule_britannia_irish_version
+		position = 7
+		required_missions = {
+			NYDD_CRN_great_sea
+			NYDD_CRN_light_of_ireland
+			NYDD_CRN_scott
+		}
+		trigger = {
+            british_isles_region = {
+                type = all
+                country_or_non_sovereign_subject_holds = ROOT
+            } 
+            owns_all_provinces = {
+                culture_group = gaelic
+            }
+            
+		}
+		provinces_to_highlight = {
+			OR = {
+                culture_group = gaelic
+                region = british_isles_region
+            }
+            NOT = {
+                country_or_non_sovereign_subject_holds = ROOT
+            }
+		}
+		effect = {
+			country_event = {
+				id = DD_CRN.9
+			}
+			DD_event_preview = yes
+			if = {
+				limit = { 
+					culture_group = british
+					mission_completed = NYDD_CRN_pradain
+				}
+				custom_tooltip = NYDD_CRN_beginning_of_union_tt
+			}
+			else = {
+				custom_tooltip = NYDD_CRN_beginning_of_union_tt2
+			}
+		}
+	}
+}
+NYDD_CRN_mission_4 = {
+	slot = 4
+	generic = no
+	potential = {
+		is_subject = no
+		OR = {
+			tag = CRN
+			was_tag = CRN
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_CRN_help = {
+		icon = mission_diplomatic_relation
+		position = 1
+		trigger = {
+			OR = {
+				EN3 = {
+					has_improved_25_relation = yes
+				}
+				NOT = {
+					exists = EN3
+				}
+			}
+		}
+		provinces_to_highlight = {
+			owned_by = EN3
+		}
+		effect = {
+			if = {
+				limit = { 
+					NOT = {
+						exists = EN3
+					}
+				}
+				add_dip_power = 100
+			}
+			else = {
+				add_country_modifier = {
+					name = NYDD_CRN_help_modifier
+					duration = 3650
+				}
+				custom_tooltip = NYDD_CRN_help_tt
+			}
+		}
+	}
+	NYDD_CRN_wessex = {
+		icon = mission_fire_of_london
+		position = 3
+		required_missions = {
+			NYDD_CRN_indepent
+		}
+		trigger = {
+			wessex_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			area = wessex_area
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			custom_tooltip = NYDD_CRN_wessex_tt
+			tooltip = {
+				add_local_autonomy = -25
+				add_nationalism = -20
+				add_province_modifier = {
+					name = NYDD_CRN_wessex_modifier
+					duration = 9125
+				}
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						culture = anglois
+					}
+					add_local_autonomy = -25
+					add_nationalism = -20
+					add_province_modifier = {
+						name = NYDD_CRN_wessex_modifier
+						duration = 9125
+					}
+				}
+			}
+			scottish_marches_area = {
+				add_permanent_claim = ROOT
+			}
+			yorkshire_area = {
+				add_permanent_claim = ROOT
+			}
+			west_midlands_area = {
+				add_permanent_claim = ROOT
+			}
+			east_midlands_area = {
+				add_permanent_claim = ROOT
+			}
+			wales_area = {
+				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
+			if = {
+				limit = { 
+					has_ruler_flag = DD_CRN_arthur
+				}
+				custom_tooltip = NYDD_CRN_arthur_ttyes
+				4373 = {
+					change_culture = ROOT
+				}
+				wessex_area = {
+					add_nationalism = -20
+					add_local_autonomy = -25
+				}
+			}
+			else = {
+				custom_tooltip = NYDD_CRN_arthur_ttno
+				tooltip = {
+					4373 = {
+						change_culture = ROOT
+					}
+					wessex_area = {
+						add_nationalism = -20
+						add_local_autonomy = -25
+					}
+				}
+			}
+		}
+	}
+	NYDD_CRN_london = {
+		icon = mission_rb_scottish_conquer_london
+		position = 4
+		required_missions = {
+			NYDD_CRN_wessex
+			NYDD_CRN_culture
+		}
+		trigger = {
+			owns_all_provinces = {
+				is_english_5_prov = yes
+			}
+		}
+		provinces_to_highlight = {
+			is_english_5_prov = yes
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+            british_isles_region = {
+                add_permanent_claim = ROOT
+            }
+            custom_tooltip = " "
+			add_country_modifier = {
+				name = NYDD_CRN_london_modifier
+				duration = 9125
+			}
+			add_accepted_culture_or_dip_power = {
+				culture = anglish_british
+				value = 100
+			}
+			custom_tooltip = " "
+			if = {
+				limit = { 
+					has_ruler_flag = DD_CRN_arthur
+				}
+				custom_tooltip = NYDD_CRN_arthur_ttyes
+                country_event = {
+                    id = DD_CRN.11
+                }
+			}
+			else = {
+				custom_tooltip = NYDD_CRN_arthur_ttno
+				tooltip = {
+					country_event = {
+                        id = DD_CRN.11
+                    }
+				}
+			}
+            DD_event_preview = yes
+            tooltip = {
+                change_ruler_stat = {
+                    type = adm
+                    amount = 1
+                }
+                add_accepted_culture_or_dip_power = {
+					culture = anglish_british
+					free = yes
+				}
+            }
+		}
+	}
+	NYDD_CRN_end_of_denelaw = {
+		icon = mission_rb_into_england
+		position = 5
+		required_missions = {
+			NYDD_CRN_london
+		}
+		trigger = {
+			scottish_marches_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			yorkshire_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			west_midlands_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			east_midlands_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = scottish_marches_area
+				area = yorkshire_area
+				area = west_midlands_area
+				area = east_midlands_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_CRN_end_of_denelaw_modifier
+				duration = 9125
+			}
+			TT_NYDD_owns_province_get_tt = yes
+			tooltip = {
+				add_nationalism = -10
+				add_province_modifier = {
+					name = NYDD_CRN_end_of_denelaw_modifier2
+					duration = 18250
+				}
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						OR = {
+							area = scottish_marches_area
+							area = yorkshire_area
+							area = west_midlands_area
+							area = east_midlands_area
+						}
+					}
+					add_nationalism = -10
+					add_province_modifier = {
+						name = NYDD_CRN_end_of_denelaw_modifier2
+						duration = 18250
+					}
+				}
+			}
+			if = {
+				limit = { 
+					has_ruler_flag = DD_CRN_arthur
+				}
+				custom_tooltip = NYDD_CRN_arthur_ttyes
+				hidden_effect = {
+					remove_country_modifier = NYDD_CRN_end_of_denelaw_modifier
+					add_country_modifier = {
+						name = NYDD_CRN_end_of_denelaw_modifier
+						duration = 14600
+					}
+				}
+			}
+			else = {
+				custom_tooltip = NYDD_CRN_arthur_ttno
+			}
+			custom_tooltip = NYDD_CRN_end_of_denelaw_tt
+		}
+	}
+	NYDD_CRN_scott = {
+		icon = mission_rb_conquer_the_isles
+		position = 6
+		required_missions = {
+			NYDD_CRN_end_of_denelaw
+			NYDD_CRN_pradain
+			NYDD_CRN_wales
+		}
+		trigger = {
+			owns_all_provinces = {
+				is_scottland_prov = yes
+			}
+		}
+		provinces_to_highlight = {
+			is_scottland_prov = yes
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			TT_NYDD_owns_province_get_tt = yes
+			tooltip = {
+				add_nationalism = -10
+			}
+			hidden_effect = {
+				every_province = {
+					limit = {
+						is_scottland_prov = yes
+					}
+					add_nationalism = -10
+				}
+			}
+			custom_tooltip = " "
+			add_country_modifier = {
+				name = NYDD_CRN_scott_modifier
+				duration = -1
+			}
+			if = {
+				limit = { 
+					culture_group = british
+				}
+				custom_tooltip = NYDD_CRN_british_ttyes
+				custom_tooltip = DD_ENG_80c_tt
+				DD_culture_integrate_effect = {
+					old = "
+					OR = {
+						culture = alba_gaelic
+						culture = highland_scottish
+					}
+					"
+					new = scottish
+				}
+			}
+			else = {
+				custom_tooltip = NYDD_CRN_british_ttno
+				tooltip = {
+					custom_tooltip = DD_ENG_80c_tt
+				}
+			}
+			if = {
+				limit = { 
+					culture_group = gaelic
+				}
+				custom_tooltip = NYDD_CRN_gaelic_ttyes
+				if = {
+					limit = { 
+						any_owned_province = {
+							culture = scottish
+						}
+					}
+					every_owned_province = {
+						limit = {
+							culture = scottish
+						}
+						change_culture = alba_gaelic
+					}
+					custom_tooltip = " "
+				}
+				add_accepted_culture_or_dip_power = {
+					culture = alba_gaelic
+					free = yes
+				}
+				add_accepted_culture_or_dip_power = {
+					culture = highland_scottish
+					free = yes
+				}
+			}
+			else = {
+				custom_tooltip = NYDD_CRN_gaelic_ttno
+				tooltip = {
+					if = {
+						limit = { 
+							any_owned_province = {
+								culture = scottish
+							}
+						}
+						every_owned_province = {
+							limit = {
+								culture = scottish
+							}
+							change_culture = alba_gaelic
+						}
+						custom_tooltip = " "
+					}
+					add_accepted_culture_or_dip_power = {
+						culture = alba_gaelic
+						free = yes
+					}
+					add_accepted_culture_or_dip_power = {
+						culture = highland_scottish
+						free = yes
+					}
+				}
+			}
+            custom_tooltip = " "
+			TT_DD_divider = yes
+			if = {
+				limit = { 
+					has_ruler_flag = DD_CRN_arthur
+				}
+				custom_tooltip = NYDD_CRN_arthur_ttyes
+			}
+			else = {
+				custom_tooltip = NYDD_CRN_arthur_ttno
+			}
+			custom_tooltip = NYDD_CRN_scott_tt
+		}
+	}
+
+}
+NYDD_CRN_mission_5 = {
+	slot = 5
+	generic = no
+	potential = {
+		is_subject = no
+		OR = {
+			tag = CRN
+			was_tag = CRN
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	NYDD_CRN_longbow = {
+		icon = mission_assemble_an_army
+		position = 2
+		required_missions = {
+			NYDD_CRN_help
+		}
+		trigger = {
+            land_maintenance = 1
+            num_of_infantry = 20
+		}
+		effect = {
+			add_country_modifier = {
+                name = NYDD_CRN_longbow_modifier0
+                duration = -1
+            }
+            custom_tooltip = NYDD_CRN_longbow_tt
+			tooltip = {
+				add_government_reform = NYDD_ENG_longbow_reform
+			}
+			hidden_effect = {
+				country_event = {
+					id = DD_CRN.7
+					days = 3650
+				}
+			}
+		}
+	}
+	NYDD_CRN_keep_training = {
+		icon = fra_refine_bombards
+		position = 3
+		required_missions = {
+			NYDD_CRN_longbow
+		}
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 10
+				has_manpower_building_trigger = yes
+			}
+			num_of_owned_provinces_with = {
+				value = 10
+				has_forcelimit_building_trigger = yes
+			}
+		}
+		provinces_to_highlight = {
+			owned_by = ROOT
+			OR = {
+				has_manpower_building_trigger = no
+				has_forcelimit_building_trigger = no
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_CRN_keep_training_modifier
+				duration = -1
+			}
+			custom_tooltip = NYDD_CRN_keep_training_tt
+		
+		}
+	}
+	NYDD_CRN_use_gun = {
+		icon = mission_landsknecht_soldier
+		position = 4
+		required_missions = {
+			NYDD_CRN_keep_training
+		}
+		trigger = {
+			num_of_regiments_at_full_drill = 20
+			has_mil_advisor_3 = yes
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_CRN_use_gun_modifier
+				duration = -1
+			}
+			custom_tooltip = NYDD_CRN_use_gun_tt
+			hidden_effect = {
+				if = {
+					limit = { 
+						has_country_modifier = NYDD_CRN_longbow_modifier9
+					}
+					remove_country_modifier = NYDD_CRN_longbow_modifier9
+					add_country_modifier = {
+						name = NYDD_CRN_longbow_modifier10
+						duration = -1
+					}
+					country_event = {
+						id = DD_CRN.7
+						days = 1825
+					}
+				}
+			}
+		}
+	}
+	NYDD_CRN_wales = {
+		icon = mission_rb_conquer_wales
+		position = 5
+		required_missions = {
+			NYDD_CRN_london
+		}
+		trigger = {
+			wales_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			area = wales_area
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			wales_area = {
+				add_prosperity = 100
+			}
+			custom_tooltip = " "
+			if = {
+				limit = { 
+					culture_group = british
+				}
+				custom_tooltip = NYDD_CRN_british_ttyes
+				wales_area = {
+					add_province_modifier = {
+						name = NYDD_CRN_wales_modifier
+						duration = -1
+					}
+				}
+			}
+			else = {
+				custom_tooltip = NYDD_CRN_british_ttno
+				tooltip = {
+					wales_area = {
+						add_province_modifier = {
+							name = NYDD_CRN_wales_modifier
+							duration = -1
+						}
+					}
+				}
+			}
+			if = {
+				limit = { 
+					culture_group = gaelic
+				}
+				custom_tooltip = NYDD_CRN_gaelic_ttyes
+				wales_area = {
+					change_culture = cymru
+					add_province_modifier = {
+						name = NYDD_CRN_wales_modifier2
+						duration = -1
+					}
+                    hidden_effect = {
+                        change_original_culture = cymru
+                        if = {
+                            limit = { 
+                                owner = {
+                                    primary_culture = welsh
+                                }
+                            }
+                            owner = {
+                                DD_change_primary_culture = {
+                                    culture = cymru
+                                }
+                            }
+                        }
+                    }
+				}
+			}
+			else = {
+				custom_tooltip = NYDD_CRN_gaelic_ttno
+				tooltip = {
+					wales_area = {
+						change_culture = cymru
+						add_province_modifier = {
+							name = NYDD_CRN_wales_modifier2
+							duration = -1
+						}
+					}
+				}
+			}
+			TT_DD_divider = yes
+			if = {
+				limit = { 
+					has_ruler_flag = DD_CRN_arthur
+				}
+				custom_tooltip = NYDD_CRN_arthur_ttyes
+				add_ruler_modifier = {
+					name = NYDD_CRN_wales_modifier3
+					duration = -1
+				}
+			}
+			else = {
+				custom_tooltip = NYDD_CRN_arthur_ttno
+				tooltip = {
+					add_ruler_modifier = {
+						name = NYDD_CRN_wales_modifier3
+						duration = -1
+					}
+				}
+			}
+		}
+	}
+
+}   

@@ -1014,7 +1014,6 @@ DD_zongdu_muslim_subject = {
 				has_government_attribute = ADU_zongdu_gov
 			}
 		}
-
 	}
 	modifier_subject = {
 		trigger = {
@@ -1024,32 +1023,55 @@ DD_zongdu_muslim_subject = {
 		}
 		modifier = DD_ML1_10a_modifier
 	}
-	modifier_overlord = {
+	# modifier_overlord = {
+	# 	trigger = {
+	# 		tag = ML1
+	# 		overlord = {
+	# 			has_country_flag = DD_ADU_23b
+	# 		}
+	# 	}
+	# 	modifier = DD_ADU_23b_modifier
+	# }
+	# modifier_overlord = {
+	# 	trigger = {
+	# 		tag = ML1
+	# 		overlord = {
+	# 			has_country_flag = DD_ADU_23c
+	# 		}
+	# 	}
+	# 	modifier = DD_ADU_23c_modifier
+	# }
+    modifier_overlord = {
 		trigger = {
-			tag = ML1
+            if = {
+                limit = { 
+                    capital_scope = {
+                        region = maghreb_region
+                    }
+                }
+                NOT = {
+                    overlord = {
+                        mission_completed = NYDD_ADU_untie_north_africa
+                    }
+                }
+            }
+        
 			overlord = {
-				has_country_flag = DD_ADU_23b
+				has_country_flag = DD_ADU_decentralize_flag
+                NOT = {
+                    mission_completed = NYDD_ADU_virtory_eagle
+                }
 			}
 		}
-		modifier = DD_ADU_23b_modifier
+		modifier = DD_ADU_zongdu_subject_debuff
 	}
-	modifier_overlord = {
-		trigger = {
-			tag = ML1
-			overlord = {
-				has_country_flag = DD_ADU_23c
-			}
-		}
-		modifier = DD_ADU_23c_modifier
-	}
+
 	modifier_overlord = {
 		trigger = {
 			tag = MGB
+			total_development = 1000
 			overlord = {
-				has_country_flag = DD_ADU_decentralize_flag
-				NOT = {
-					has_country_flag = DD_ADU_MGB_reward_flag
-				}
+				has_country_flag = DD_ADU_integrate_MGB_into_one_flag
 			}
 		}
 		modifier = DD_ADU_release_MGB_modifier
@@ -1057,26 +1079,61 @@ DD_zongdu_muslim_subject = {
 	modifier_overlord = {
 		trigger = {
 			tag = MGB
+			total_development = 800
 			overlord = {
-				has_country_flag = DD_ADU_MGB_reward_flag
+				has_country_flag = DD_ADU_integrate_MGB_into_one_flag
 			}
 		}
-		modifier = DD_ADU_release_MGB_modifier2
+		modifier = DD_ADU_release_MGB_modifier
 	}
 	modifier_overlord = {
 		trigger = {
 			tag = MGB
+			total_development = 600
+			overlord = {
+				has_country_flag = DD_ADU_integrate_MGB_into_one_flag
+			}
+		}
+		modifier = DD_ADU_release_MGB_modifier
+	}
+	modifier_overlord = {
+		trigger = {
+			tag = MGB
+			total_development = 400
+			overlord = {
+				has_country_flag = DD_ADU_integrate_MGB_into_one_flag
+			}
+		}
+		modifier = DD_ADU_release_MGB_modifier
+	}
+	modifier_overlord = {
+		trigger = {
+			capital_scope = {
+				region = maghreb_region
+			}
+			total_development = 200
 			overlord = {
 				has_country_flag = DD_ADU_decentralize_flag
 			}
 		}
-		modifier = DD_ADU_release_MGB_modifier3
+		modifier =	DD_ADU_release_MGB_modifier		
+	}
+	modifier_subject = {
+		trigger = {
+			capital_scope = {
+				region = maghreb_region
+			}
+			overlord = {
+				has_country_flag = DD_ADU_decentralize_flag
+			}
+		}
+		modifier = DD_ADU_release_MGB_modifier3		
 	}
 	modifier_overlord = {
 		trigger = {
 			tag = EGY
 			overlord = {
-				has_country_flag = DD_ADU_decentralize_flag
+				has_country_flag = allow_DD_ADU_release_EGY_flag
 			}
 		}
 		modifier = DD_ADU_release_EGY_modifier
@@ -1085,7 +1142,6 @@ DD_zongdu_muslim_subject = {
 		trigger = {
 			tag = EGY
 			overlord = {
-				has_country_flag = DD_ADU_decentralize_flag
 				mission_completed = NYDD_ADU_recover_egy
 			}
 		}
@@ -1094,18 +1150,86 @@ DD_zongdu_muslim_subject = {
 	modifier_overlord = {
 		trigger = {
 			tag = ITL
+            total_development = 400
 			overlord = {
 				has_country_flag = DD_ADU_ITL_buff_flag
 			}
 		}
 		modifier = DD_ADU_release_ITL_modifier
 	}
-
+    modifier_overlord = {
+		trigger = {
+			tag = ITL
+            total_development = 200
+			overlord = {
+				has_country_flag = DD_ADU_ITL_buff_flag
+			}
+		}
+		modifier = DD_ADU_release_ITL_modifier
+	}
+	modifier_overlord = {
+		trigger = {
+			tag = ITL
+			overlord = {
+				has_country_flag = DD_ADU_ITL_buff_flag2
+			}
+		}
+		modifier = DD_ADU_release_ITL_modifier2
+	}
+    modifier_overlord = {
+		trigger = {
+			tag = ITL
+            118 = {
+                owned_by = ROOT
+                has_great_project = {
+                    type = stpeters_cathedral
+                    tier = 1
+                }
+            }
+			overlord = {
+				has_country_flag = DD_ADU_ITL_buff_flag
+			}
+		}
+		modifier = DD_ADU_118_subject_modifier1
+	}
+    modifier_overlord = {
+		trigger = {
+			tag = ITL
+            118 = {
+                owned_by = ROOT
+                has_great_project = {
+                    type = stpeters_cathedral
+                    tier = 2
+                }
+            }
+			overlord = {
+				has_country_flag = DD_ADU_ITL_buff_flag
+			}
+		}
+		modifier = DD_ADU_118_subject_modifier2
+	}
+    modifier_overlord = {
+		trigger = {
+			tag = ITL
+            118 = {
+                owned_by = ROOT
+                has_great_project = {
+                    type = stpeters_cathedral
+                    tier = 3
+                }
+            }
+			overlord = {
+				has_country_flag = DD_ADU_ITL_buff_flag
+			}
+		}
+		modifier = DD_ADU_118_subject_modifier3
+	}
+    
 	modifier_overlord = {
 		trigger = {
 			tag = SP6
 			overlord = {
-				has_country_flag = DD_ADU_decentralize_flag
+				has_country_flag = allow_DD_ADU_release_SP6_flag
 			}
 		}
 		modifier = DD_ADU_release_SP6_modifier
@@ -1113,20 +1237,115 @@ DD_zongdu_muslim_subject = {
 	modifier_overlord = {
 		trigger = {
 			tag = ARB
+            total_development = 400
 			overlord = {
 				has_country_flag = DD_ADU_ARB_buff_flag
 			}
 		}
 		modifier = DD_ADU_release_ARB_modifier
 	}
+    modifier_overlord = {
+		trigger = {
+			tag = ARB
+            total_development = 200
+			overlord = {
+				has_country_flag = DD_ADU_ARB_buff_flag
+			}
+		}
+		modifier = DD_ADU_release_ARB_modifier
+	}
+    modifier_overlord = {
+		trigger = {
+			tag = ARB
+            owns = 385
+            385 = {
+                has_great_project = {
+                    type = kaaba
+                    tier = 1
+                }
+            }
+			overlord = {
+				has_country_flag = DD_ADU_42a
+			}
+		}
+		modifier = DD_ADU_kaaba_subject_modifier1
+	}
+    modifier_overlord = {
+		trigger = {
+			tag = ARB
+            owns = 385
+            385 = {
+                has_great_project = {
+                    type = kaaba
+                    tier = 2
+                }
+            }
+			overlord = {
+				has_country_flag = DD_ADU_42a
+			}
+		}
+		modifier = DD_ADU_kaaba_subject_modifier2
+	}
+    modifier_overlord = {
+		trigger = {
+			tag = ARB
+            owns = 385
+            385 = {
+                has_great_project = {
+                    type = kaaba
+                    tier = 3
+                }
+            }
+			overlord = {
+				has_country_flag = DD_ADU_42a
+			}
+		}
+		modifier = DD_ADU_kaaba_subject_modifier3
+	}
+    modifier_overlord = {
+		trigger = {
+			tag = ARB
+            owns = 385
+            385 = {
+                OR = {
+                    has_great_project = {
+                        type = kaaba
+                        tier = 2
+                    }
+                    has_great_project = {
+                        type = kaaba
+                        tier = 3
+                    }
+                }
+            }
+			overlord = {
+				has_country_flag = DD_ADU_42b
+			}
+		}
+		modifier = DD_ADU_kaaba_subject_modifier4
+	}
 	modifier_overlord = {
 		trigger = {
-			tag = RUM
+			tag = RUM 
+            total_development = 400
 			overlord = {
-				has_country_flag = DD_ADU_decentralize_flag
-				NOT = {
-					has_country_flag = DD_ADU_balkan_belong_RUM_flag
-				}
+				has_country_flag = allow_DD_ADU_release_RUM_flag
+                NOT = {
+                    has_country_flag = DD_ADU_balkan_belong_RUM_flag
+                }
+			}
+		}
+		modifier = DD_ADU_release_RUM_modifier
+	}
+    modifier_overlord = {
+		trigger = {
+			tag = RUM 
+            total_development = 200
+			overlord = {
+				has_country_flag = allow_DD_ADU_release_RUM_flag
+                NOT = {
+                    has_country_flag = DD_ADU_balkan_belong_RUM_flag
+                }
 			}
 		}
 		modifier = DD_ADU_release_RUM_modifier
@@ -1134,21 +1353,142 @@ DD_zongdu_muslim_subject = {
 	modifier_overlord = {
 		trigger = {
 			tag = RUM
+            total_development = 800
 			overlord = {
-				has_country_flag = DD_ADU_decentralize_flag
+				has_country_flag = allow_DD_ADU_release_RUM_flag
 				has_country_flag = DD_ADU_balkan_belong_RUM_flag
 			}
 		}
 		modifier = DD_ADU_release_RUM_modifier2
 	}
-	modifier_overlord = {
+    modifier_overlord = {
+		trigger = {
+			tag = RUM
+            total_development = 600
+			overlord = {
+				has_country_flag = allow_DD_ADU_release_RUM_flag
+				has_country_flag = DD_ADU_balkan_belong_RUM_flag
+			}
+		}
+		modifier = DD_ADU_release_RUM_modifier2
+	}
+    modifier_overlord = {
+		trigger = {
+			tag = RUM
+            total_development = 400
+			overlord = {
+				has_country_flag = allow_DD_ADU_release_RUM_flag
+				has_country_flag = DD_ADU_balkan_belong_RUM_flag
+			}
+		}
+		modifier = DD_ADU_release_RUM_modifier2
+	}
+    modifier_overlord = {
+		trigger = {
+			tag = RUM
+            total_development = 200
+			overlord = {
+				has_country_flag = allow_DD_ADU_release_RUM_flag
+				has_country_flag = DD_ADU_balkan_belong_RUM_flag
+			}
+		}
+		modifier = DD_ADU_release_RUM_modifier2
+	}
+    modifier_overlord = {
+		trigger = {
+			tag = CST
+            total_development = 400
+			overlord = {
+				has_country_flag = DD_ADU_41a
+				NOT = {
+                    has_country_flag = DD_ADU_balkan_belong_RUM_flag
+                }
+			}
+		}
+		modifier = DD_ADU_release_CST_modifier
+	}
+    modifier_overlord = {
+		trigger = {
+			tag = CST
+            total_development = 200
+			overlord = {
+				has_country_flag = DD_ADU_41a
+                NOT = {
+                    has_country_flag = DD_ADU_balkan_belong_RUM_flag
+                }
+			}
+		}
+		modifier = DD_ADU_release_CST_modifier
+	}
+    
+	modifier_subject = {
 		trigger = {
 			tag = PER
 			overlord = {
 				has_country_flag = allow_DD_ADU_release_PER_flag
 			}
 		}
+		modifier = DD_ADU_release_PER_modifier2
+	}
+	modifier_overlord = {
+		trigger = {
+			tag = PER
+            total_development = 800
+			overlord = {
+				has_country_flag = allow_DD_ADU_release_PER_flag2
+			}
+		}
 		modifier = DD_ADU_release_PER_modifier
+	}
+    modifier_overlord = {
+		trigger = {
+			tag = PER
+            total_development = 600
+			overlord = {
+				has_country_flag = allow_DD_ADU_release_PER_flag2
+			}
+		}
+		modifier = DD_ADU_release_PER_modifier
+	}
+    modifier_overlord = {
+		trigger = {
+			tag = PER
+            total_development = 400
+			overlord = {
+				has_country_flag = allow_DD_ADU_release_PER_flag2
+			}
+		}
+		modifier = DD_ADU_release_PER_modifier
+	}
+    modifier_overlord = {
+		trigger = {
+			tag = PER
+            total_development = 200
+			overlord = {
+				has_country_flag = allow_DD_ADU_release_PER_flag2
+			}
+		}
+		modifier = DD_ADU_release_PER_modifier
+	}
+	modifier_overlord = {
+		trigger = {
+			tag = GEO
+            total_development = 200
+			overlord = {
+				mission_completed = NYDD_ADU_cross_mountains
+			}
+		}
+		modifier = DD_ADU_release_GEO_modifier
+	}
+	modifier_overlord = {
+		trigger = {
+			tag = GEO
+            total_development = 400
+			overlord = {
+				mission_completed = NYDD_ADU_cross_mountains
+			}
+		}
+		modifier = DD_ADU_release_GEO_modifier
 	}
 }
 
@@ -1750,4 +2090,49 @@ DD_conquer_subject = {
 	sailors_to_overlord = 0.0
 
 	modifier_subject = clear
+}
+
+DD_zhuyu_subject = {
+	copy_from = vassal
+
+	sprite = GFX_icon_diplomacy_mongolian_tribe
+	diplomacy_overlord_sprite = GFX_icon_diplomacy_mongolian_tribe_lead
+	diplomacy_subject_sprite = GFX_icon_diplomacy_mongolian_tribe_amvasasl
+
+	relative_power_class = 1
+	can_send_tribute = yes
+	overlord_protects_external = yes
+	takes_diplo_slot = no
+    can_be_integrated = yes
+    can_be_annexed = no
+
+	pays_overlord = 0.1
+	forcelimit_to_overlord = 0.1
+	manpower_to_overlord = 0.1
+	sailors_to_overlord = 0.1
+	base_liberty_desire = 50
+
+	joins_overlords_wars = no
+	can_gain_favors = yes
+	favors_cost_to_join_defensive_wars = 10
+	favors_cost_to_join_offensive_wars = 20
+	must_accept_cta_from_overlord = yes
+	
+	modifier_subject = clear
+	modifier_overlord = clear
+	can_fight = {
+		same_overlord = DD_zhuyu_subject
+		same_overlord = tributary_state
+		independent_nations = yes
+	}
+	can_ally = {
+		same_overlord = DD_zhuyu_subject
+		same_overlord = tributary_state
+		independent_nations = yes
+	}
+	can_rival = {
+		same_overlord = DD_zhuyu_subject
+		same_overlord = tributary_state
+		independent_nations = yes
+	}
 }

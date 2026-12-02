@@ -427,6 +427,7 @@ christian = {
 			diplomats_of_the_reformation_aspect
 			icons_of_the_church_aspect
 			spread_the_book_of_common_prayer
+			DD_king_walk_around_country
 		}
 		aspects_name = ANGLICAN_ASPECTS
 
@@ -446,10 +447,7 @@ christian = {
 				name = "conversion_zeal"
 				duration = 3650
 			}
-			country_event = {
-				id = DD_FRA.140
-				days = 1
-			}
+			
 		}
 
 		date = 1534.11.3 # act of supremacy
@@ -572,10 +570,8 @@ christian = {
 			remove_country_modifier = the_declaration_of_indulgence
 			remove_country_modifier = de_heretico_comburendo
 			remove_country_modifier = the_conventicle_act
-
 			if = {
 				limit = {
-					has_country_flag = reformation_money
 					NOT = {
 						calc_true_if = {
 							all_province = {
@@ -583,6 +579,13 @@ christian = {
 								is_reformation_center = yes
 							}
 							amount = 3
+						}
+					}
+					NOT = {
+						1 = {
+							check_variable = {
+								protestant_reform_center_var = 2
+							}
 						}
 					}
 				}
@@ -596,42 +599,27 @@ christian = {
 						change_religion = protestant
 						add_reform_center = protestant
 					}
+					1 = {
+						change_variable = {
+							which = protestant_reform_center_var
+							value = 1
+						}
+					}
 				}
 				custom_tooltip = CENTER_OF_REFORMATION_POSSIBLE
 			}
+
 			if = {
-				limit = {
+				limit = { 
 					NOT = { has_country_flag = reformation_money }
-					NOT = {
-						calc_true_if = {
-							all_province = {
-								religion = protestant
-								is_reformation_center = yes
-							}
-							amount = 3
-						}
-					}
 				}
 				add_years_of_income = 1.0
-				hidden_effect = {
-					random_owned_province = {
-						limit = {
-							can_have_center_of_reformation_trigger = {
-								RELIGION = protestant
-							}
-						}
-						change_religion = protestant
-						add_reform_center = protestant
-					}
-				}
-				custom_tooltip = CENTER_OF_REFORMATION_POSSIBLE
+				set_country_flag = reformation_money
 			}
-
 			add_country_modifier = {
 				name = "conversion_zeal"
 				duration = 3650
 			}
-			set_country_flag = reformation_money
 			every_known_country = {
 				limit = {
 					reverse_has_opinion_modifier = {
@@ -690,10 +678,8 @@ christian = {
 			remove_country_modifier = the_declaration_of_indulgence
 			remove_country_modifier = de_heretico_comburendo
 			remove_country_modifier = the_conventicle_act
-
 			if = {
 				limit = {
-					has_country_flag = reformation_money
 					NOT = {
 						calc_true_if = {
 							all_province = {
@@ -703,7 +689,16 @@ christian = {
 							amount = 3
 						}
 					}
+					NOT = {
+						1 = {
+							check_variable = {
+								which = reformed_reform_center_var
+								value = 2
+							}
+						}
+					}
 				}
+				
 				hidden_effect = {
 					random_owned_province = {
 						limit = {
@@ -713,42 +708,28 @@ christian = {
 						}
 						change_religion = reformed
 						add_reform_center = reformed
+					}
+					1 = {
+						change_variable = {
+							which = reformed_reform_center_var
+							value = 1
+						}
 					}
 				}
 				custom_tooltip = CENTER_OF_REFORMATION_POSSIBLE
 			}
 			if = {
-				limit = {
-					NOT = { has_country_flag = reformation_money }
+				limit = { 
 					NOT = {
-						calc_true_if = {
-							all_province = {
-								religion = reformed
-								is_reformation_center = yes
-							}
-							amount = 3
-						}
+						has_country_flag = reformation_money
 					}
 				}
 				add_years_of_income = 1.0
-				hidden_effect = {
-					random_owned_province = {
-						limit = {
-							can_have_center_of_reformation_trigger = {
-								RELIGION = reformed
-							}
-						}
-						change_religion = reformed
-						add_reform_center = reformed
-					}
-				}
-				custom_tooltip = CENTER_OF_REFORMATION_POSSIBLE
 			}
 			add_country_modifier = {
 				name = "conversion_zeal"
 				duration = 3650
 			}
-			set_country_flag = "reformation_money"
 			every_known_country = {
 				limit = {
 					reverse_has_opinion_modifier = {
@@ -1748,6 +1729,53 @@ muslim = {
 
 			global_heretic_missionary_strength = 0.02
 		}
+		#安达卢斯
+		cordoba_school = {
+			potential_invite_scholar = {
+				always = no
+			}
+
+			# THIS = Nation wanting to invite the scholar, FROM = Nation that follows that school
+			can_invite_scholar = {
+				always = no
+			}
+
+			# THIS = Nation wanting to invite the scholar, FORM = Nation that sends scholar
+			on_invite_scholar = {
+
+			}
+
+			# If you don't set this it will expand on_invite_scholar effect which might be super big
+			invite_scholar_modifier_display = maliki_scholar_modifier
+
+			picture = "GFX_icon_muslim_school_maliki"
+
+			development_cost = -0.1
+			development_cost_modifier = -0.05
+		}
+		salamanca_school = {
+			potential_invite_scholar = {
+				always = no
+			}
+
+			# THIS = Nation wanting to invite the scholar, FROM = Nation that follows that school
+			can_invite_scholar = {
+				always = no
+			}
+
+			# THIS = Nation wanting to invite the scholar, FORM = Nation that sends scholar
+			on_invite_scholar = {
+
+			}
+
+			# If you don't set this it will expand on_invite_scholar effect which might be super big
+			invite_scholar_modifier_display = maliki_scholar_modifier
+
+			picture = "GFX_icon_muslim_school_maliki"
+
+			development_cost = -0.1
+			tolerance_heathen = 2
+		}
 	}
 
 	sunni = {
@@ -1756,6 +1784,10 @@ muslim = {
 		allowed_center_conversion = {
 			ibadi
 			shiite
+			catholic
+			protestant
+			french_catholic
+			oversea_catholic
 		}
 		country = {
 			cav_to_inf_ratio = 0.10
@@ -1768,7 +1800,9 @@ muslim = {
 		province = {
 			local_missionary_strength = -0.02
 		}
-
+		will_get_center = {
+			always = yes
+		}
 		heretic = { BEKTASHI AHMADI ZIKRI YAZIDI }
 
 		uses_piety = yes				# Uses piety mechanics

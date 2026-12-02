@@ -1,4 +1,1274 @@
+DD_ADU_add_region_reward_remove = {
+	remove_province_modifier = DD_ADU_adm_center_reward_modifier_maghreb1
+	remove_province_modifier = DD_ADU_adm_center_reward_modifier_maghreb2
+	remove_province_modifier = DD_ADU_adm_center_defense_button_modifier
+	remove_province_modifier = DD_ADU_adm_center_reward_modifier_anatolia1
+	remove_province_modifier = DD_ADU_adm_center_reward_modifier_anatolia2
+	remove_province_modifier = DD_ADU_adm_center_reward_modifier_balkan1
+	remove_province_modifier = DD_ADU_adm_center_reward_modifier_balkan2
+	remove_province_modifier = DD_ADU_adm_center_reward_modifier_persia1
+	remove_province_modifier = DD_ADU_adm_center_reward_modifier_persia2
+	remove_province_modifier = DD_ADU_adm_center_reward_modifier_persia3
+	remove_province_modifier = DD_ADU_adm_center_reward_modifier_persia4
+	remove_province_modifier = DD_ADU_adm_center_reward_modifier_france1
+	remove_province_modifier = DD_ADU_adm_center_reward_modifier_france2
+	region = {
+		remove_province_modifier = DD_ADU_adm_center_modifier
+		remove_province_modifier = DD_ADU_adm_center_modifier2
+		remove_province_modifier = DD_ADU_adm_center_reward_modifier_arabia1
+		remove_province_modifier = DD_ADU_adm_center_reward_modifier_arabia2
+		remove_province_modifier = DD_ADU_adm_center_reward_modifier_arabia3
+		remove_province_modifier = DD_ADU_adm_center_reward_modifier_arabia4
+	}
+}
+DD_ADU_add_region_reward = {
+	#任务奖励
+	if = {
+		limit = { 
+			region = caucasia_region
+			owner = {
+				mission_completed = NYDD_ADU_cross_mountains
+			}
+		}
+		if = {
+			limit = { 
+				has_province_flag = DD_ADU_adm_center_better_button_flag
+			}
+			add_province_modifier = {
+				name = DD_ADU_adm_center_reward_modifier_caucasia2
+				duration = -1
+			}
+		}
+		else = {
+			add_province_modifier = {
+				name = DD_ADU_adm_center_reward_modifier_caucasia1
+				duration = -1
+			}
+		}
+	}
+	if = {
+		limit = { 
+			region = france_region
+			owner = {
+				has_country_flag = allow_DD_ADU_release_SP6_flag
+			}
+		}
+		if = {
+			limit = { 
+				has_province_flag = DD_ADU_adm_center_better_button_flag
+			}
+			add_province_modifier = {
+				name = DD_ADU_adm_center_reward_modifier_france2
+				duration = -1
+			}
+		}
+		else = {
+			add_province_modifier = {
+				name = DD_ADU_adm_center_reward_modifier_france1
+				duration = -1
+			}
+		}
+	}
+	if = {
+		limit = { 
+			region = persia_region
+			owner = {
+				mission_completed = NYDD_ADU_accept_horde
+			}
+		}
+		if = {
+			limit = { 
+				has_province_flag = DD_ADU_adm_center_better_button_flag
+			}
+			add_province_modifier = {
+				name = DD_ADU_adm_center_reward_modifier_persia4
+				duration = -1
+			}
+		}
+		else = {
+			add_province_modifier = {
+				name = DD_ADU_adm_center_reward_modifier_persia3
+				duration = -1
+			}
+		}
+	}
+	if = {
+		limit = { 
+			region = persia_region
+			owner = {
+				mission_completed = NYDD_ADU_great_conquer_again
+			}
+		}
+		if = {
+			limit = { 
+				has_province_flag = DD_ADU_adm_center_better_button_flag
+			}
+			add_province_modifier = {
+				name = DD_ADU_adm_center_reward_modifier_persia2
+				duration = -1
+			}
+		}
+		else = {
+			add_province_modifier = {
+				name = DD_ADU_adm_center_reward_modifier_persia1
+				duration = -1
+			}
+		}
+	}
+	if = {
+		limit = { 
+			region = egypt_region
+			owner = {
+				has_country_flag = NYDD_ADU_recover_egy
+			}
+		}
+		if = {
+			limit = { 
+				has_province_flag = DD_ADU_adm_center_better_button_flag
+			}
+			region = {
+				limit = {
+					owner = {
+						mission_completed = NYDD_ADU_claim_andalus
+					}
+				}
+				add_province_modifier = {
+					name = DD_ADU_adm_center_reward_modifier_egypt2
+					duration = -1
+				}
+			}
+			
+		}
+		else = {
+			region = {
+				limit = {
+					owner = {
+						mission_completed = NYDD_ADU_claim_andalus
+					}
+				}
+				add_province_modifier = {
+					name = DD_ADU_adm_center_reward_modifier_egypt1
+					duration = -1
+				}
+			}
+		}
+	}
+	if = {
+		limit = { 
+			region = balkan_region
+			owner = {
+				has_country_flag = DD_ADU_41a
+			}
+		}
+		if = {
+			limit = { 
+				has_province_flag = DD_ADU_adm_center_better_button_flag
+			}
+			add_province_modifier = {
+				name = DD_ADU_adm_center_reward_modifier_balkan2
+				duration = -1
+			}
+		}
+		else = {
+			add_province_modifier = {
+				name = DD_ADU_adm_center_reward_modifier_balkan1
+				duration = -1
+			}
+		}
+	}
+	if = {
+		limit = { 
+			region = anatolia_region
+			owner = {
+				mission_completed = NYDD_ADU_invade_anatolia
+			}
+		}
+		if = {
+			limit = { 
+				has_province_flag = DD_ADU_adm_center_better_button_flag
+			}
+			add_province_modifier = {
+				name = DD_ADU_adm_center_reward_modifier_anatolia2
+				duration = -1
+			}
+		}
+		else = {
+			add_province_modifier = {
+				name = DD_ADU_adm_center_reward_modifier_anatolia1
+				duration = -1
+			}
+		}
+	}
+	if = {
+		limit = { 
+			region = arabia_region
+			owner = {
+				has_country_flag = DD_ADU_42b
+			}
+		}
+		if = {
+			limit = { 
+				has_province_flag = DD_ADU_adm_center_better_button_flag
+			}
+			region = {
+				limit = {
+					owner = {
+						mission_completed = NYDD_ADU_claim_andalus
+					}
+				}
+				add_province_modifier = {
+					name = DD_ADU_adm_center_reward_modifier_arabia4
+					duration = -1
+				}
+			}
+		}
+		else = {
+			region = {
+				limit = {
+					owner = {
+						mission_completed = NYDD_ADU_claim_andalus
+					}
+				}
+				add_province_modifier = {
+					name = DD_ADU_adm_center_reward_modifier_arabia3
+					duration = -1
+				}
+			}
+		}
+	}
+	if = {
+		limit = { 
+			region = italy_region
+			owner = {
+				mission_completed = NYDD_ADU_north_italy
+			}
+		}
+		if = {
+			limit = { 
+				has_province_flag = DD_ADU_adm_center_better_button_flag
+			}
+			add_province_modifier = {
+				name = DD_ADU_adm_center_reward_modifier_italy2
+				duration = -1
+			}
+		}
+		else = {
+			add_province_modifier = {
+				name = DD_ADU_adm_center_reward_modifier_italy1
+				duration = -1
+			}
+		}
+	}
+	if = {
+		limit = { 
+			region = arabia_region
+			owner = {
+				has_country_flag = DD_ADU_ARB_buff_flag2
+			}
+		}
+		if = {
+			limit = { 
+				has_province_flag = DD_ADU_adm_center_better_button_flag
+			}
+			region = {
+				limit = {
+					owner = {
+						mission_completed = NYDD_ADU_claim_andalus
+					}
+				}
+				add_province_modifier = {
+					name = DD_ADU_adm_center_reward_modifier_arabia2
+					duration = -1
+				}
+			}
+			
+		}
+		else = {
+			region = {
+				limit = {
+					owner = {
+						mission_completed = NYDD_ADU_claim_andalus
+					}
+				}
+				add_province_modifier = {
+					name = DD_ADU_adm_center_reward_modifier_arabia1
+					duration = -1
+				}
+			}
+		}
+	}
+	if = {
+		limit = { 
+			region = maghreb_region
+			owner = {
+				mission_completed = NYDD_ADU_untie_north_africa
+			}
+		}
+		if = {
+			limit = { 
+				has_province_flag = DD_ADU_adm_center_better_button_flag
+			}
+			add_province_modifier = {
+				name = DD_ADU_adm_center_reward_modifier_maghreb2
+				duration = -1
+			}
+		}
+		else = {
+			add_province_modifier = {
+				name = DD_ADU_adm_center_reward_modifier_maghreb1
+				duration = -1
+			}
+		}
+	}
 
+	#正常的效果
+	if = {
+		limit = { 
+			has_province_flag = DD_ADU_adm_center_defense_button_flag
+		}
+		add_province_modifier = {
+			name = DD_ADU_adm_center_defense_button_modifier
+			duration = -1
+		}
+	}
+	if = {
+		limit = { 
+			has_province_flag = DD_ADU_adm_center_better_button_flag
+		}
+		region = {
+			limit = {
+				owner = {
+					mission_completed = NYDD_ADU_claim_andalus
+				}
+			}
+			add_province_modifier = {
+				name = DD_ADU_adm_center_modifier2
+				duration = -1
+			}
+		}
+	}
+	else = {
+		region = {
+			limit = {
+				owner = {
+					mission_completed = NYDD_ADU_claim_andalus
+				}
+			}
+			add_province_modifier = {
+				name = DD_ADU_adm_center_modifier
+				duration = -1
+			}
+		}
+	}
+}
+
+DD_ADU_release_zongdu2 = {
+	hidden_effect = {
+		if = {
+			limit = {
+				NOT = {
+					exists = $TAG$
+				}
+			}
+			FROM = {
+				every_province = {
+					remove_core = $TAG$
+				}
+				$TAG$ = {
+					add_core = ROOT
+					ROOT = {
+						cede_province = PREV
+						remove_core = FROM
+					}
+				}
+				#release = $TAG$
+				create_subject = {
+					subject_type = DD_zongdu_muslim_subject
+					subject = $TAG$
+				}
+				hidden_effect = {
+					$TAG$ = {
+						change_government = republic
+						add_government_reform = NYDD_ADU_zongdu_reform
+						add_republican_tradition = 100
+						NYDD_country_start_effect = yes
+						change_religion = FROM
+						kill_ruler = yes
+						while = {
+							limit = { 
+								NOT = {
+									adm_tech = FROM
+								}
+							}
+							add_adm_tech = 1
+						}
+						while = {
+							limit = { 
+								NOT = {
+									dip_tech = FROM
+								}
+							}
+							add_dip_tech = 1
+						}
+						while = {
+							limit = { 
+								NOT = {
+									mil_tech = FROM
+								}
+							}
+							add_mil_tech = 1
+						}
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				$TAG$ = {
+					is_subject_of = FROM
+				}
+			}
+			$TAG$ = {
+				if = {
+					limit = {
+						FROM = {
+							is_state_core = ROOT
+						}
+					}
+					ROOT = {
+						add_core = $TAG$
+						remove_core = FROM
+					}
+				}
+				else_if = {
+					limit = {
+						FROM = {
+							is_territorial_core = ROOT
+						}
+						NOT = {
+							is_core = ROOT
+						}
+					}
+					ROOT = {
+						add_territorial_core = $TAG$
+						remove_core = FROM
+					}
+				}
+				ROOT = {
+					cede_province = PREV
+				}
+			}
+			if = {
+				limit = { 
+					NOT = {
+						$TAG$ = {
+							is_subect_of_type = DD_zongdu_muslim_subject
+						}
+					}
+				}
+				FROM = {
+					create_subject = {
+						subject_type = DD_zongdu_muslim_subject
+						subject = $TAG$
+					}
+				}
+				$TAG$ = {
+					change_government = republic
+					add_government_reform = NYDD_ADU_zongdu_reform
+					add_republican_tradition = 100
+					NYDD_country_start_effect = yes
+					change_religion = FROM
+					kill_ruler = yes
+					while = {
+						limit = { 
+							NOT = {
+								adm_tech = FROM
+							}
+						}
+						add_adm_tech = 1
+					}
+					while = {
+						limit = { 
+							NOT = {
+								dip_tech = FROM
+							}
+						}
+						add_dip_tech = 1
+					}
+					while = {
+						limit = { 
+							NOT = {
+								mil_tech = FROM
+							}
+						}
+						add_mil_tech = 1
+					}
+				}
+			}
+		}
+	}
+}
+DD_ADU_give_all_province_to_subject = {
+	every_owned_province = {
+		limit = {
+			NOT = {
+				has_province_flag = DD_ADU_lock_province_flag
+			}
+			controlled_by = ROOT
+		}
+		if = {
+			limit = { 
+				region = maghreb_region
+				MGB = {
+					is_subject_of = ROOT
+					is_subject_of_type = DD_zongdu_muslim_subject
+				}
+				has_country_flag = DD_ADU_integrate_MGB_into_one_flag
+			}
+			DD_add_core = { TAG = MGB }
+			cede_province = MGB
+		}
+		else_if = {
+			limit = { 
+				is_morocco_prov = yes
+				MOR = {
+					is_subject_of = ROOT
+					is_subject_of_type = DD_zongdu_muslim_subject
+				}
+			}
+			DD_add_core = { TAG = MOR }
+			cede_province = MOR
+		}
+		else_if = {
+			limit = { 
+				is_algiers_prov = yes
+				TLC = {
+					is_subject_of = ROOT
+					is_subject_of_type = DD_zongdu_muslim_subject
+				}
+			}
+			DD_add_core = { TAG = TLC }
+			cede_province = TLC
+		}
+		else_if = {
+			limit = { 
+				is_tunisia_prov = yes
+				TUN = {
+					is_subject_of = ROOT
+					is_subject_of_type = DD_zongdu_muslim_subject
+				}
+			}
+			DD_add_core = { TAG = TUN }
+			cede_province = TUN
+		}
+		else_if = {
+			limit = { 
+				region = egypt_region
+				EGY = {
+					is_subject_of = ROOT
+					is_subject_of_type = DD_zongdu_muslim_subject
+				}
+			}
+			DD_add_core = { TAG = EGY }
+			cede_province = EGY
+		}
+		else_if = {
+			limit = { 
+				is_syria_prov = yes
+				SYR = {
+					is_subject_of = ROOT
+					is_subject_of_type = DD_zongdu_muslim_subject
+				}
+			}
+			DD_add_core = { TAG = SYR }
+			cede_province = SYR
+		}
+		else_if = {
+			limit = { 
+				is_iraq_prov = yes
+				IRQ = {
+					is_subject_of = ROOT
+					is_subject_of_type = DD_zongdu_muslim_subject
+				}
+			}
+			DD_add_core = { TAG = IRQ }
+			cede_province = IRQ
+		}
+		else_if = {
+			limit = { 
+				region = anatolia_region
+				RUM = {
+					is_subject_of = ROOT
+					is_subject_of_type = DD_zongdu_muslim_subject
+				}
+			}
+			DD_add_core = { TAG = RUM }
+			cede_province = RUM
+		}
+		else_if = {
+			limit = { 
+				region = balkan_region
+				RUM = {
+					is_subject_of = ROOT
+					is_subject_of_type = DD_zongdu_muslim_subject
+				}
+				FROM = {
+					has_country_flag = DD_ADU_balkan_belong_RUM_flag
+				}
+			}
+			DD_add_core = { TAG = RUM }
+			cede_province = RUM
+		}
+		else_if = {
+			limit = { 
+				region = balkan_region
+				CST = {
+					is_subject_of = ROOT
+					is_subject_of_type = DD_zongdu_muslim_subject
+				}
+			}
+			DD_add_core = { TAG = CST }
+			cede_province = CST
+		}
+		else_if = {
+			limit = { 
+				is_sicily_prov = yes
+				SIM = {
+					is_subject_of = ROOT
+					is_subject_of_type = DD_zongdu_muslim_subject
+				}
+			}
+			DD_add_core = { TAG = SIM }
+			cede_province = SIM
+		}
+		else_if = {
+			limit = { 
+				region = italy_region
+				NOT = {
+					is_sicily_prov = yes
+				}
+				ITL = {
+					is_subject_of = ROOT
+					is_subject_of_type = DD_zongdu_muslim_subject
+				}
+			}
+			DD_add_core = { TAG = ITL }
+			cede_province = ITL
+		}
+		else_if = {
+			limit = { 
+				region = france_region
+				SP6 = {
+					is_subject_of = ROOT
+					is_subject_of_type = DD_zongdu_muslim_subject
+				}
+			}
+			DD_add_core = { TAG = SP6 }
+			cede_province = SP6
+		}
+		else_if = {
+			limit = { 
+				region = caucasia_region
+				GEO = {
+					is_subject_of = ROOT
+					is_subject_of_type = DD_zongdu_muslim_subject
+				}
+			}
+			DD_add_core = { TAG = GEO }
+			cede_province = GEO
+		}
+		else_if = {
+			limit = { 
+				region = arabia_region
+				ARB = {
+					is_subject_of = ROOT
+					is_subject_of_type = DD_zongdu_muslim_subject
+				}
+			}
+			DD_add_core = { TAG = ARB }
+			cede_province = ARB
+		}
+		else_if = {
+			limit = { 
+				OR = {
+					region = persia_region
+					region = khorasan_region
+				}
+				PER = {
+					is_subject_of = ROOT
+					is_subject_of_type = DD_zongdu_muslim_subject
+				}
+			}
+			DD_add_core = { TAG = PER }
+			cede_province = PER
+		}
+	}
+}
+DD_ADU_give_province_to_subject = {
+	hidden_effect = {
+		if = {
+			limit = { 
+				region = maghreb_region
+				FROM = {
+					has_country_flag = DD_ADU_integrate_MGB_into_one_flag
+				}
+			}
+			DD_ADU_release_zongdu2 = {
+				TAG = MGB
+			}
+			MGB = {
+				override_country_name = Ifriqiya
+			}
+		}
+		else_if = {
+			limit = { 
+				is_morocco_prov = yes
+			}
+			DD_ADU_release_zongdu2 = {
+				TAG = MOR
+			}
+		}
+		else_if = {
+			limit = { 
+				is_algiers_prov = yes
+			}
+			DD_ADU_release_zongdu2 = {
+				TAG = TLC
+			}
+		}
+		else_if = {
+			limit = { 
+				is_tunisia_prov = yes
+			}
+			DD_ADU_release_zongdu2 = {
+				TAG = TUN
+			}
+		}
+		else_if = {
+			limit = { 
+				region = egypt_region
+			}
+			DD_ADU_release_zongdu2 = {
+				TAG = EGY
+			}
+			EGY = {
+				override_country_name = MISIR_NAME
+			}
+		}
+		else_if = {
+			limit = { 
+				is_syria_prov = yes
+			}
+			DD_ADU_release_zongdu2 = {
+				TAG = SYR
+			}
+		}
+		else_if = {
+			limit = { 
+				is_iraq_prov = yes
+			}
+			DD_ADU_release_zongdu2 = {
+				TAG = IRQ
+			}
+		}
+		else_if = {
+			limit = { 
+				region = anatolia_region
+			}
+			DD_ADU_release_zongdu2 = {
+				TAG = RUM
+			}
+			if = {
+				limit = { 
+					NOT = {
+						FROM = {
+							has_country_flag = DD_ADU_balkan_belong_RUM_flag
+						}
+					}
+				}
+				RUM = {
+					override_country_name = ANATOLIA_NAME
+				}
+			}
+		}
+		else_if = {
+			limit = { 
+				region = balkan_region
+				FROM = {
+					has_country_flag = DD_ADU_balkan_belong_RUM_flag
+				}
+			}
+			DD_ADU_release_zongdu2 = {
+				TAG = RUM
+			}
+		}
+		else_if = {
+			limit = { 
+				region = balkan_region
+				FROM = {
+					NOT = {
+						has_country_flag = DD_ADU_balkan_belong_RUM_flag
+					}
+				}
+			}
+			DD_ADU_release_zongdu2 = {
+				TAG = CST
+			}
+			CST = {
+				override_country_name = ROMINIA_NAME
+			}
+		}
+		else_if = {
+			limit = { 
+				is_sicily_prov = yes
+			}
+			DD_ADU_release_zongdu2 = {
+				TAG = SIM
+			}
+		}
+		else_if = {
+			limit = { 
+				region = italy_region
+				is_sicily_prov = no
+			}
+			DD_ADU_release_zongdu2 = {
+				TAG = ITL
+			}
+		}
+		else_if = {
+			limit = { 
+				region = france_region
+			}
+			DD_ADU_release_zongdu2 = {
+				TAG = SP6
+			}
+			if = {
+				limit = {
+					culture_group = adulusian_cg
+				}
+				SP6 = {
+					change_primary_culture = franja
+					set_ruler_culture = franja
+				}
+			}
+			else = {
+				SP6 = {
+					change_primary_culture = cosmopolitan_french
+					set_ruler_culture = cosmopolitan_french
+				}
+			}
+		}
+		else_if = {
+			limit = { 
+				region = caucasia_region
+			}
+			DD_ADU_release_zongdu2 = {
+				TAG = GEO
+			}
+			GEO = {
+				override_country_name = GURJISTAN_NAME
+			}
+		}
+		else_if = {
+			limit = { 
+				region = arabia_region
+			}
+			DD_ADU_release_zongdu2 = {
+				TAG = ARB
+			}
+		}
+		else_if = {
+			limit = { 
+				OR = {
+					region = persia_region
+					region = khorasan_region
+				}
+			}
+			DD_ADU_release_zongdu2 = {
+				TAG = PER
+			}
+		}
+	
+	}
+}
+#注意 这里的只是展示概率，真正的随机得另外写事件。
+#后注：突然懒得写真随机了，每个省份就给一次机会凑合过吧。反正是小玩具。
+#再注：无言了，每个省份居然不是单独算的。
+DD_CRN_mine_effect = {
+	random_list = {
+		5 = { 
+			add_province_modifier = {	
+				name = DD_CRN_gold_modifier	
+				duration = -1 
+			}	
+			modifier = {
+				factor = 2
+				is_scottland_prov = yes
+			}
+			modifier = {
+				factor = 10
+				OR = {
+					area = wales_area
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					has_terrain = mountain
+					has_terrain = highlands
+				}
+			}
+			modifier = {
+				factor = 1.5
+				has_terrain = hills
+			}
+			modifier = {
+				factor = 0.75
+				is_flatland = yes
+			}
+		}
+		6 = { 
+			add_province_modifier = {	
+				name = DD_CRN_silver_modifier	
+				duration = -1 
+			}	
+			modifier = {
+				factor = 10
+				OR = {
+					area = wales_area
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					has_terrain = mountain
+					has_terrain = highlands
+				}
+			}
+			modifier = {
+				factor = 1.5
+				has_terrain = hills
+			}
+			modifier = {
+				factor = 0.75
+				is_flatland = yes
+			}
+		}
+		11 = { 
+			add_province_modifier = {	
+				name = DD_CRN_lead_modifier	
+				duration = -1 
+			}	
+			modifier = {
+				factor = 2
+				is_scottland_prov = yes
+			}
+			modifier = {
+				factor = 5
+				OR = {
+					area = wales_area
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					has_terrain = mountain
+					has_terrain = highlands
+				}
+			}
+			modifier = {
+				factor = 1.5
+				has_terrain = hills
+			}
+			modifier = {
+				factor = 0.75
+				is_flatland = yes
+			}
+		}
+		10 = { 
+			add_province_modifier = {	
+				name = DD_CRN_tin_modifier	
+				duration = -1 
+			}	
+			modifier = {
+				factor = 5
+				OR = {
+					area = wessex_area
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					has_terrain = mountain
+					has_terrain = highlands
+				}
+			}
+			modifier = {
+				factor = 1.5
+				has_terrain = hills
+			}
+			modifier = {
+				factor = 0.75
+				is_flatland = yes
+			}
+		}
+		12 = { 
+			add_province_modifier = {	
+				name = DD_CRN_copper_modifier	
+				duration = -1 
+			}
+			modifier = {
+				factor = 5
+				OR = {
+					area = wessex_area
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					has_terrain = mountain
+					has_terrain = highlands
+				}
+			}
+			modifier = {
+				factor = 1.5
+				has_terrain = hills
+			}
+			modifier = {
+				factor = 0.75
+				is_flatland = yes
+			}
+		}
+		8 = { 
+			add_province_modifier = {	
+				name = DD_CRN_iron_modifier	
+				duration = -1 
+			}	
+			modifier = {
+				factor = 5
+				OR = {
+					area = scottish_marches_area
+					area = yorkshire_area
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					has_terrain = mountain
+					has_terrain = highlands
+				}
+			}
+			modifier = {
+				factor = 1.5
+				has_terrain = hills
+			}
+			modifier = {
+				factor = 0.75
+				is_flatland = yes
+			}
+		}
+		10 = { 
+			add_province_modifier = {	
+				name = DD_CRN_stone_modifier	
+				duration = -1 
+			}	
+			modifier = {
+				factor = 2
+				OR = {
+					has_terrain = mountain
+					has_terrain = highlands
+					has_terrain = hills
+				}
+			}
+			modifier = {
+				factor = 1.5
+			}
+		}
+		20 = { 
+			add_province_modifier = {	
+				name = DD_CRN_unprofitable_vein_modifier	
+				duration = -1 
+			}	
+			modifier = {
+				factor = 2
+				is_flatland = yes
+			}
+			modifier = {
+				factor = 0.5
+				owner = {
+					mission_completed = NYDD_CRN_improve_mine
+				}
+			}
+		}
+		20 = { 
+			add_province_modifier = {	
+				name = DD_CRN_collapse_modifier	
+				duration = 1825
+			}	
+			modifier = {
+				factor = 2
+				OR = {
+					has_terrain = mountain
+					has_terrain = highlands
+					has_terrain = hills
+				}
+			}
+			modifier = {
+				factor = 0.5
+				owner = {
+					mission_completed = NYDD_CRN_improve_mine
+				}
+			}
+		}
+	}
+	if = {
+		limit = { 
+			owner = {
+				mission_completed = NYDD_CRN_improve_mine
+			}
+			NOT = {
+				OR = {
+					has_province_modifier = DD_CRN_collapse_modifier
+					has_province_modifier = DD_CRN_unprofitable_vein_modifier
+					has_province_modifier = DD_CRN_stone_modifier
+				}
+			}
+		}
+		add_base_production = 1
+	}
+}
+DD_update_lowbow_modifier = {
+	if = {
+		limit = { 
+			has_country_modifier = NYDD_CRN_longbow_modifier0
+		}
+		remove_country_modifier = NYDD_CRN_longbow_modifier0
+		add_country_modifier = {
+			name = NYDD_CRN_longbow_modifier1
+			duration = -1
+		}
+	}
+	else_if = {
+		limit = { 
+			has_country_modifier = NYDD_CRN_longbow_modifier1
+		}
+		remove_country_modifier = NYDD_CRN_longbow_modifier1
+		add_country_modifier = {
+			name = NYDD_CRN_longbow_modifier2
+			duration = -1
+		}
+	}
+	else_if = {
+		limit = { 
+			has_country_modifier = NYDD_CRN_longbow_modifier2
+		}
+		remove_country_modifier = NYDD_CRN_longbow_modifier2
+		add_country_modifier = {
+			name = NYDD_CRN_longbow_modifier3
+			duration = -1
+		}
+	}
+	else_if = {
+		limit = { 
+			has_country_modifier = NYDD_CRN_longbow_modifier3
+		}
+		remove_country_modifier = NYDD_CRN_longbow_modifier3
+		add_country_modifier = {
+			name = NYDD_CRN_longbow_modifier4
+			duration = -1
+		}
+	}
+	else_if = {
+		limit = { 
+			has_country_modifier = NYDD_CRN_longbow_modifier4
+		}
+		remove_country_modifier = NYDD_CRN_longbow_modifier4
+		add_country_modifier = {
+			name = NYDD_CRN_longbow_modifier5
+			duration = -1
+		}
+	}
+	else_if = {
+		limit = { 
+			has_country_modifier = NYDD_CRN_longbow_modifier5
+		}
+		remove_country_modifier = NYDD_CRN_longbow_modifier5
+		add_country_modifier = {
+			name = NYDD_CRN_longbow_modifier6
+			duration = -1
+		}
+	}
+	else_if = {
+		limit = { 
+			has_country_modifier = NYDD_CRN_longbow_modifier6
+		}
+		remove_country_modifier = NYDD_CRN_longbow_modifier6
+		add_country_modifier = {
+			name = NYDD_CRN_longbow_modifier7
+			duration = -1
+		}
+	}
+	else_if = {
+		limit = { 
+			has_country_modifier = NYDD_CRN_longbow_modifier7
+		}
+		remove_country_modifier = NYDD_CRN_longbow_modifier7
+		add_country_modifier = {
+			name = NYDD_CRN_longbow_modifier8
+			duration = -1
+		}
+	}
+	else_if = {
+		limit = { 
+			has_country_modifier = NYDD_CRN_longbow_modifier8
+		}
+		remove_country_modifier = NYDD_CRN_longbow_modifier8
+		add_country_modifier = {
+			name = NYDD_CRN_longbow_modifier9
+			duration = -1
+		}
+	}
+	else_if = {
+		limit = { 
+			has_country_modifier = NYDD_CRN_longbow_modifier10
+		}
+		remove_country_modifier = NYDD_CRN_longbow_modifier10
+		add_country_modifier = {
+			name = NYDD_CRN_longbow_modifier11
+			duration = -1
+		}
+	}
+	else_if = {
+		limit = { 
+			has_country_modifier = NYDD_CRN_longbow_modifier11
+		}
+		remove_country_modifier = NYDD_CRN_longbow_modifier11
+		add_country_modifier = {
+			name = NYDD_CRN_longbow_modifier12
+			duration = -1
+		}
+	}
+	else_if = {
+		limit = { 
+			has_country_modifier = NYDD_CRN_longbow_modifier12
+		}
+		remove_country_modifier = NYDD_CRN_longbow_modifier12
+		add_country_modifier = {
+			name = NYDD_CRN_longbow_modifier13
+			duration = -1
+		}
+	}
+	else_if = {
+		limit = { 
+			has_country_modifier = NYDD_CRN_longbow_modifier13
+		}
+		remove_country_modifier = NYDD_CRN_longbow_modifier13
+		add_country_modifier = {
+			name = NYDD_CRN_longbow_modifier14
+			duration = -1
+		}
+	}
+}
 # DD_apply_join_empire_effect = {
 # 	if = {
 # 		limit = { 
@@ -5395,11 +6665,21 @@ FEZ_zunwang = {
 }
 DD_add_core = {
 	if = {
-		limit = {
-			is_core = ROOT
+		limit = { 
+			is_state_core = owner
 		}
-		remove_core = ROOT
-		add_core = PREV
+		add_core = $TAG$
+		remove_core = owner
+	}
+	else_if = {
+		limit = { 
+			NOT = {
+				is_core = $TAG$
+			}
+			is_territorial_core = owner
+		}
+		add_territorial_core = $TAG$
+		remove_core = owner
 	}
 }
 
@@ -7149,21 +8429,7 @@ NYDD_add_mana_scaled_on_monarch_skill = {
 		add_mil_power = 20
 	}
 }
-#加核心，别用，有bug，懒得改。
-NYDD_add_core_effect = {
-	hidden_effect = {
-		if = {
-			limit = {
-				owner = {
-					is_subject_of = ROOT
-				}
-				is_core = owner
-			}
-			add_core = PREV
-			remove_core = owner
-		}
-	}
-}
+
 #释放一个国家。变量 tag
 NYDD_release_a_country_effect = {
 	if = {

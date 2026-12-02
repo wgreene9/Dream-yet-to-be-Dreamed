@@ -785,6 +785,16 @@ country_event = {
 			has_country_flag = DD_ADU_14_flag
 		}
 		iberia_region = {
+			religion = sunni
+			NOT = {
+				owned_by = ROOT
+			}
+			owner = {
+				religion_group = christian
+				war_with = ROOT
+			}
+		}
+		iberia_region = {
 			type = all
 			OR = {
 				NOT = {
@@ -1174,6 +1184,10 @@ country_event = {
 				create_alliance = ROOT
 
 				set_ruler_flag = TLT_start_ruler
+				country_event = {
+					id = DD_ADU.81
+					days = 1
+				}
 			}
 		}
 		switch_tag = TLT
@@ -1430,7 +1444,7 @@ country_event = {
 				change_religion = ROOT
 			}
 			create_subject = {
-				subject_type = DD_zongdu_muslim_subject
+				subject_type = incorporated_vassal
 				subject = ML1
 			}
 			set_country_flag = DD_ADU_23b
@@ -1450,6 +1464,12 @@ country_event = {
 				has_country_flag = TLT
 			}
 		}
+		ML1 = {
+			add_country_modifier = {
+				name = DD_ADU_23c_modifier2
+				duration = -1
+			}
+		}
 		custom_tooltip = DD_ADU_23b_tt
 		hidden_effect = {
 			baleares_area = {
@@ -1461,10 +1481,20 @@ country_event = {
 				override_country_name = ML1_NAME1
 				change_government = republic
 				add_government_reform = NYDD_ML1_navy_reform
-					change_religion = ROOT
+				change_religion = ROOT
+				set_country_flag = DD_no_subject_debuff_flag_subject
+				capital_scope = {
+					build_to_forcelimit = {
+						heavy_ship = 0.25
+						galley = 0.5
+					}
+					caravel_light = ML1
+					caravel_light = ML1
+					caravel_light = ML1
+				}
 			}
 			create_subject = {
-				subject_type = DD_zongdu_muslim_subject
+				subject_type = incorporated_vassal
 				subject = ML1
 			}
 			set_country_flag = DD_ADU_23c
@@ -1691,11 +1721,19 @@ country_event = {
 		name = DD_ADU_27a
 		custom_tooltip = DD_ADU_27a_tt
 		set_country_flag = DD_ADU_decentralize_flag
+		add_country_modifier = {
+			name = DD_ADU_27a_modifier
+			duration = -1
+		}
 	}
 	option = {
 		name = DD_ADU_27b
 		custom_tooltip = DD_ADU_27b_tt
 		set_country_flag = DD_ADU_centralize_flag
+		add_country_modifier = {
+			name = DD_ADU_27a_modifier2
+			duration = -1
+		}
 	}
 	after = {
 		if = {
@@ -1722,18 +1760,45 @@ country_event = {
 		name = DD_ADU_28a
 		if = {
 			limit = {
+				has_country_modifier = DD_ADU_7a_modifier
+			}
+			custom_tooltip = DD_ADU_28a_tt3
+			add_country_modifier = {
+				name = DD_ADU_7a_modifier3
+				duration = -1
+			}
+			custom_tooltip = DD_ADU_28a_tt7
+			hidden_effect = {
+				extend_country_modifier = {
+					name = DD_ADU_7a_modifier
+					duration = 9125
+				}
+			}
+		}
+		else = {
+			add_country_modifier = {
+				name = DD_ADU_7a_modifier2
+				duration = -1
+			}
+		}
+		if = {
+			limit = {
 				has_country_flag = DD_ADU_decentralize_flag
 			}
 			custom_tooltip = DD_ADU_28a_tt
 			set_country_flag = allow_DD_ADU_release_MGB_flag
 			custom_tooltip = DD_ADU_28a_tt5
-			if = {
-				limit = {
-					has_country_modifier = DD_ADU_7a_modifier
-				}
-				custom_tooltip = DD_ADU_28a_tt3
-				custom_tooltip = DD_ADU_28a_tt4
-				set_country_flag = DD_ADU_MGB_reward_flag
+			# if = {
+			# 	limit = {
+			# 		has_country_modifier = DD_ADU_7a_modifier
+			# 	}
+			# 	custom_tooltip = DD_ADU_28a_tt3
+			# 	custom_tooltip = DD_ADU_28a_tt4
+			# 	set_country_flag = DD_ADU_MGB_reward_flag
+			# }
+			country_event = {
+				id = DD_ADU.61
+				days = 1
 			}
 		}
 		else = {
@@ -1756,26 +1821,34 @@ country_event = {
 			# 	}
 			# }
 			# TT_NYDD_modifier_affect_future_province_tt = yes
-			341 = {
-				add_province_triggered_modifier = DD_ADU_adm_center
-				custom_tooltip = desc_DD_ADU_adm_center
-			}
-			if = {
-				limit = {
-					has_country_modifier = DD_ADU_7a_modifier
+			# 341 = {
+			# 	add_province_triggered_modifier = DD_ADU_adm_center
+			# 	custom_tooltip = desc_DD_ADU_adm_center
+			# }
+			custom_tooltip = DD_ADU_28a_tt6
+			hidden_effect = {
+				maghreb_region = {
+					limit = {
+						has_active_triggered_province_modifier = DD_ADU_adm_center
+					}
+					if = {
+                        limit = { 
+                            has_province_flag = DD_ADU_adm_center_better_button_flag
+                        }
+                        add_province_modifier = {
+                            name = DD_ADU_adm_center_reward_modifier_maghreb2
+                            duration = -1
+                        }
+                    }
+                    else = {
+                        add_province_modifier = {
+                            name = DD_ADU_adm_center_reward_modifier_maghreb1
+                            duration = -1
+                        }
+                    }
 				}
-				custom_tooltip = DD_ADU_28a_tt3
-				add_country_modifier = {
-					name = DD_ADU_7a_modifier2
-					duration = -1
-				}
 			}
-			else = {
-				add_country_modifier = {
-					name = DD_ADU_7a_modifier2
-					duration = 9125
-				}
-			}
+			
 		}
 
 	}
@@ -2045,6 +2118,8 @@ country_event = {
 	option = {
 		name = DD_ADU_36a
 		118 = {
+            add_or_upgrade_tax_building = yes
+            custom_tooltip = " "
 			change_culture = ROOT
 			DD_add_religious_center_effect = {
 				religion = sunni
@@ -2055,19 +2130,14 @@ country_event = {
 				has_country_flag = DD_ADU_decentralize_flag
 			}
 			custom_tooltip = DD_ADU_36a_tt
-			set_country_flag = allow_DD_ADU_release_ITL_flag
-			if = {
-				limit = {
-					mission_completed = NYDD_ADU_north_italy
-				}
-				custom_tooltip = DD_ADU_release_ITL_tt
-				set_country_flag = DD_ADU_ITL_buff_flag
-			}
+			set_country_flag = DD_ADU_ITL_buff_flag
 		}
 		else = {
 			118 = {
-				add_province_triggered_modifier = DD_ADU_adm_center
-				custom_tooltip = desc_DD_ADU_adm_center
+                add_province_modifier = {
+                    name = DD_ADU_36a_modifier
+                    duration = -1
+                }
 			}
 		}
 	}
@@ -2229,35 +2299,67 @@ country_event = {
 	id = DD_ADU.41
 	title = DD_ADU_41_t
 	desc = DD_ADU_41_d
-	picture = CONSTANTINOPLE_eventPicture
+	picture = DEVLET_I_RUM_eventPicture
 
 	is_triggered_only = yes
 	option = {
 		name = DD_ADU_41a
 		trigger = {
-
 		}
+        set_country_flag = DD_ADU_41a
 		151 = {
 			change_religion = ROOT
-			add_devastation = 50
-			add_base_manpower = -2
-			add_base_production = -2
-			add_base_tax = -2
+			# add_devastation = 50
+			# add_base_manpower = -1
+			# add_base_production = -1
+			# add_base_tax = -1
 			change_culture = ROOT
 		}
-		add_country_modifier = {
-			name = DD_ADU_41a_modifier
-			duration = 9125
-		}
-
-		if = {
-			limit = {
-				has_country_flag = DD_ADU_centralize_flag
-			}
-			148 = {
-				add_province_triggered_modifier = DD_ADU_adm_center
-				custom_tooltip = desc_DD_ADU_adm_center
-			}
+        if = {
+            limit = { 
+                culture_group = iberian
+            }
+            add_country_modifier = {
+                name = DD_ADU_41a_modifier
+                duration = -1
+            }
+        }
+        else = {
+            add_country_modifier = {
+                name = DD_ADU_41a_modifier2
+                duration = -1
+            }
+        }
+        if = {
+            limit = { 
+                has_country_flag = DD_ADU_decentralize_flag
+            }
+            custom_tooltip = DD_ADU_41a_tt2
+        }
+		else = {
+			custom_tooltip = DD_ADU_41a_tt
+            hidden_effect = {
+                italy_region = {
+                    limit = {
+                        has_active_triggered_province_modifier = DD_ADU_adm_center
+                    }
+                    if = {
+                        limit = { 
+                            has_province_flag = DD_ADU_adm_center_better_button_flag
+                        }
+                        add_province_modifier = {
+                            name = DD_ADU_adm_center_reward_modifier_balkan2
+                            duration = -1
+                        }
+                    }
+                    else = {
+                        add_province_modifier = {
+                            name = DD_ADU_adm_center_reward_modifier_balkan1
+                            duration = -1
+                        }
+                    }
+                }
+            }
 		}
 
 	}
@@ -2271,11 +2373,19 @@ country_event = {
 		if = {
 			limit = {
 				overlord_of = RUM
-				has_country_flag = DD_ADU_release_RUM
 			}
 			hidden_effect = {
 				RUM = {
 					restore_country_name = yes
+					set_country_flag = DD_ADU_balkan_belong_RUM_flag_subject
+                    if = {
+                        limit = { 
+                            CST = {
+                                is_subject_of = ROOT
+                            }
+                        }
+                        inherit = CST
+                    }
 				}
 			}
 			balkan_region = {
@@ -2315,55 +2425,89 @@ country_event = {
 			}
 			custom_tooltip = DD_ADU_42a_tt
 		}
-		set_country_flag = DD_ADU_42a
-		medina_area = {
-			limit = {
-				owned_by = ROOT
-			}
-			add_province_modifier = {
-				name = DD_ADU_42a_modifier
-				duration = -1
-			}
-		}
-		mecca_area = {
-			limit = {
-				owned_by = ROOT
-			}
-			add_province_modifier = {
-				name = DD_ADU_42a_modifier
-				duration = -1
-			}
-		}
-		385 = {
-			DD_add_great_project = {
-				type = kaaba
-			}
-		}
+        add_country_modifier = {
+            name = DD_ADU_42a_modifier
+            duration = -1
+        }
+		# medina_area = {
+		# 	limit = {
+		# 		owned_by = ROOT
+		# 	}
+		# 	add_province_modifier = {
+		# 		name = DD_ADU_42a_modifier
+		# 		duration = -1
+		# 	}
+		# }
+		# mecca_area = {
+		# 	limit = {
+		# 		owned_by = ROOT
+		# 	}
+		# 	add_province_modifier = {
+		# 		name = DD_ADU_42a_modifier
+		# 		duration = -1
+		# 	}
+		# }
+        
 		custom_tooltip = " "
+		set_country_flag = DD_ADU_42a
 		custom_tooltip = DD_ADU_42a_tt2
 	}
 	option = {
 		name = DD_ADU_42b
-		medina_area = {
-			limit = {
-				country_or_non_sovereign_subject_holds = ROOT
-			}
-			add_province_modifier = {
-				name = DD_ADU_42b_modifier
-				duration = -1
-			}
-		}
-		mecca_area = {
-			limit = {
-				country_or_non_sovereign_subject_holds = ROOT
-			}
-			add_province_modifier = {
-				name = DD_ADU_42b_modifier
-				duration = -1
-			}
-		}
+        if = {
+            limit = { 
+                has_country_flag = DD_ADU_centralize_flag
+            }
+            custom_tooltip = DD_ADU_42b_tt
+            hidden_effect = {
+                arabia_region = {
+                    limit = {
+                        has_active_triggered_province_modifier = DD_ADU_adm_center
+                    }
+                    if = {
+                        limit = { 
+                            has_province_flag = DD_ADU_adm_center_better_button_flag
+                        }
+                        region = {
+                            add_province_modifier = {
+                                name = DD_ADU_adm_center_reward_modifier_arabia4
+                                duration = -1
+                            }
+                        }
+                        
+                    }
+                    else = {
+                        region = { 
+                            add_province_modifier = {
+                                name = DD_ADU_adm_center_reward_modifier_arabia3
+                                duration = -1
+                            }
+                        }
+                    }
+                }
+            }
+        }
+		# medina_area = {
+		# 	limit = {
+		# 		country_or_non_sovereign_subject_holds = ROOT
+		# 	}
+		# 	add_province_modifier = {
+		# 		name = DD_ADU_42b_modifier
+		# 		duration = -1
+		# 	}
+		# }
+		# mecca_area = {
+		# 	limit = {
+		# 		country_or_non_sovereign_subject_holds = ROOT
+		# 	}
+		# 	add_province_modifier = {
+		# 		name = DD_ADU_42b_modifier
+		# 		duration = -1
+		# 	}
+		# }
 		set_country_flag = DD_ADU_42b
 		custom_tooltip = DD_ADU_42a_tt3
+        
 	}
 }
 #_43 永别了，法蒂玛
@@ -2376,15 +2520,16 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = DD_ADU_43a
-		if = {
-			limit = {
-				has_country_flag = DD_ADU_decentralize_flag
-			}
-			custom_tooltip = DD_ADU_43a_tt
-		}
-		set_country_flag = DD_ADU_43a
+		# if = {
+		# 	limit = {
+		# 		has_country_flag = DD_ADU_decentralize_flag
+		# 	}
+		# 	custom_tooltip = DD_ADU_43a_tt
+		# }
+		#set_country_flag = DD_ADU_43a
 		custom_tooltip = DD_ADU_43a_tt2
 		tooltip = {
+            change_religion = ROOT
 			add_local_autonomy = -25
 			add_nationalism = -10
 			add_province_modifier = {
@@ -2403,6 +2548,7 @@ country_event = {
 						area = hadramut_area
 					}
 				}
+                change_religion = ROOT
 				add_local_autonomy = -25
 				add_nationalism = -10
 				add_province_modifier = {
@@ -2440,7 +2586,6 @@ country_event = {
 				}
 			}
 		}
-
 	}
 }
 #_44 再创世的荣光
@@ -2484,29 +2629,6 @@ country_event = {
 	}
 	option = {
 		name = DD_ADU_45c
-		custom_tooltip = DD_SEL_rise_tt
-		hidden_effect = {
-			every_country = {
-				limit = {
-					culture_group = turkish_cg
-
-				}
-				DD_change_primary_culture = {
-					culture = turkish
-				}
-			}
-			every_province = {
-				limit = {
-					culture_group = turkish_cg
-				}
-				change_culture = turkish
-				change_original_culture = turkish
-			}
-		}
-		add_accepted_culture_or_dip_power = {
-			culture = turkish
-			free = yes
-		}
 		add_country_modifier = {
 			name = DD_ADU_45c_modifier
 			duration = -1
@@ -2577,30 +2699,143 @@ country_event = {
 		}
 	}
 }
-#_48
+#_48 基督徒诉求
 country_event = {
 	id = DD_ADU.48
 	title = DD_ADU_48_t
 	desc = DD_ADU_48_d
-	picture = BATTLE_eventPicture
+	picture = VILLAGE_RAIDED_eventPicture
 
 	is_triggered_only = yes
+	trigger = {
+		OR = {
+			NOT = {
+				has_country_flag = DD_ADU_48a
+			}
+			had_country_flag = {
+				flag = DD_ADU_48a
+				days = 365
+			}
+		}
+	}
+	immediate = {
+		hidden_effect = {
+			clr_country_flag = DD_ADU_48a
+			set_country_flag = DD_ADU_48a
+		}
+	}
 	option = {
 		name = DD_ADU_48a
-
+		add_piety = 0.1
+		add_estate_loyalty = {
+			estate = estate_church
+			loyalty = -10
+		}
+		add_disaster_progress = {
+			value = 10
+			disaster = DD_ADU_religiou_war_cold
+		}
+	}
+	option = {
+		name = DD_ADU_48b
+		add_years_of_income = 0.25
+		add_disaster_progress = {
+			value = 10
+			disaster = DD_ADU_religiou_war_hot
+		}
+	}
+	option = {
+		name = DD_ADU_48c
+		add_years_of_income = -0.25
+		add_mil_power = -50
+		add_disaster_progress = {
+			value = -20
+			disaster = DD_ADU_religiou_war_cold
+		}
+		add_disaster_progress = {
+			value = -20
+			disaster = DD_ADU_religiou_war_hot
+		}
 	}
 }
-#_49
+#_49 刺杀未遂
 country_event = {
 	id = DD_ADU.49
 	title = DD_ADU_49_t
 	desc = DD_ADU_49_d
-	picture = BATTLE_eventPicture
+	picture = ASSASSINATION_eventPicture
 
 	is_triggered_only = yes
+	trigger = {
+		OR = {
+			NOT = {
+				has_country_flag = DD_ADU_49a
+			}
+			had_country_flag = {
+				flag = DD_ADU_49a
+				days = 365
+			}
+		}
+	}
+	immediate = {
+		hidden_effect = {
+			clr_country_flag = DD_ADU_49a
+			set_country_flag = DD_ADU_49a
+		}
+	}
+	
 	option = {
 		name = DD_ADU_49a
-
+		random_owned_province = {
+			limit = {
+				religion = catholic
+			}
+			anti_tax_rebels = 2
+		}
+		add_disaster_progress = {
+			value = 10
+			disaster = DD_ADU_religiou_war_hot
+		}
+	}
+	option = {
+		name = DD_ADU_49b
+		add_estate_loyalty = {
+			estate = estate_nobles
+			loyalty = -10
+		}
+		add_disaster_progress = {
+			value = 10
+			disaster = DD_ADU_religiou_war_cold
+		}
+	}
+	option = {
+		name = DD_ADU_49c
+		add_estate_loyalty = {
+			estate = estate_dhimmi
+			loyalty = -20
+		}
+		add_disaster_progress = {
+			value = -5
+			disaster = DD_ADU_religiou_war_cold
+		}
+		add_disaster_progress = {
+			value = -5
+			disaster = DD_ADU_religiou_war_hot
+		}
+	}
+	option = {
+		name = DD_ADU_49d
+		add_adm_power = -25
+		add_dip_power = -25
+		add_mil_power = -25
+		add_disaster_progress = {
+			value = -20
+			disaster = DD_ADU_religiou_war_cold
+		}
+		add_disaster_progress = {
+			value = -20
+			disaster = DD_ADU_religiou_war_hot
+		}
 	}
 }
 
@@ -2616,6 +2851,7 @@ country_event = {
 		name = DD_ADU_50a
 		custom_tooltip = DD_ADU_50a_tt
 		add_stability = -1
+        set_country_flag = DD_ADU_start_religiou_war_flag
 	}
 	after = {
 		country_event = {
@@ -2721,7 +2957,7 @@ country_event = {
 	is_triggered_only = yes
 	immediate = {
 		hidden_effect = {
-			add_stability = -1
+			add_stability = -2
 			set_country_flag = DD_ADU_religiou_war_end
 			set_country_flag = DD_ADU_religiou_war_hot
 			random_owned_area = {
@@ -2740,6 +2976,7 @@ country_event = {
 				}
 				anti_tax_rebels = 2
 			}
+            
 			if = {
 				limit = {
 					has_country_flag = DD_ADU_angry_noble_flag
@@ -2758,7 +2995,7 @@ country_event = {
 		name = DD_ADU_53a
 		custom_tooltip = DD_ADU_53a_tt
 		tooltip = {
-			add_stability = -1
+			add_stability = -2
 			set_country_flag = DD_ADU_religiou_war_end
 			set_country_flag = DD_ADU_religiou_war_hot
 			random_owned_area = {
@@ -2815,11 +3052,22 @@ country_event = {
 			has_estate_privilege = estate_dhimmi_guaranteed_autonomy
 		}
 	}
+	immediate = {
+		hidden_effect = {
+			clr_country_flag = DD_ADU_54a
+			set_country_flag = DD_ADU_54a
+		}
+	}
 	option = {
 		name = DD_ADU_54a
 		custom_tooltip = DD_ADU_54a_tt
 		add_estate_dhimmi_loyalty_effect = yes
 		set_estate_privilege = estate_dhimmi_guaranteed_autonomy
+		custom_tooltip = " "
+		add_disaster_progress = {
+			value = 5
+			disaster = DD_ADU_religiou_war_cold
+		}
 	}
 	option = {
 		name = DD_ADU_54b
@@ -2891,11 +3139,11 @@ country_event = {
 		custom_tooltip = " "
 		custom_tooltip = DD_ADU_55b_tt2
 		add_disaster_progress = {
-			value = -5
+			value = -10
 			disaster = DD_ADU_religiou_war_hot
 		}
 		add_disaster_progress = {
-			value = -5
+			value = -10
 			disaster = DD_ADU_religiou_war_cold
 		}
 		set_country_flag = DD_ADU_angry_noble_flag
@@ -2926,6 +3174,16 @@ country_event = {
 		add_disaster_progress = {
 			value = -10
 			disaster = DD_ADU_religiou_war_hot
+		}
+	}
+	option = {
+		name = DD_ADU_56c
+		custom_tooltip = DD_ADU_56c_tt
+		set_country_flag = DD_ADU_56c
+		add_estate_church_loyalty_effect = yes
+		add_disaster_progress = {
+			value = 10
+			disaster = DD_ADU_religiou_war_cold
 		}
 	}
 }
@@ -3005,59 +3263,113 @@ province_event = {
 		DD_andulusi_culture_change_effect = yes
 	}
 }
-#_61
+#_61 伊弗里奇耶总督区
 country_event = {
 	id = DD_ADU.61
 	title = DD_ADU_61_t
 	desc = DD_ADU_61_d
-	picture = BATTLE_eventPicture
+	picture = ADVISOR_eventPicture
 
 	is_triggered_only = yes
 	option = {
 		name = DD_ADU_61a
-
+		custom_tooltip = DD_ADU_61a_tt
+		set_country_flag = DD_ADU_integrate_MGB_into_one_flag
+		if = {
+			limit = { 
+				any_subject_country = {
+					is_subject_of_type = DD_zongdu_muslim_subject
+					capital_scope = {
+						region = maghreb_region
+					}
+				}
+			}
+			random_subject_country = {
+				limit = {
+					is_subject_of_type = DD_zongdu_muslim_subject
+					capital_scope = {
+						region = maghreb_region
+					}
+				}
+				change_tag = MGB
+				MGB = {
+					override_country_name = Ifriqiya
+					hidden_effect = {
+						swap_free_idea_group = yes
+					}
+				}
+			}
+			hidden_effect = {
+				every_subject_country = {
+					limit = {
+						is_subject_of_type = DD_zongdu_muslim_subject
+						capital_scope = {
+							region = maghreb_region
+						}
+					}
+					MGB = {
+						inherit = PREV
+					}
+				}
+			}
+		}
 	}
+	option = {
+		name = DD_ADU_61b
+		add_stability_or_adm_power = yes
+	}
+
 }
-#_62
+#_62 图莱图菈
 country_event = {
 	id = DD_ADU.62
 	title = DD_ADU_62_t
 	desc = DD_ADU_62_d
-	picture = BATTLE_eventPicture
+	picture = GREAT_BUILDING_eventPicture
 
 	is_triggered_only = yes
+	fire_only_once = yes
 	option = {
 		name = DD_ADU_62a
-
+		add_adm_power = 50
+		add_innovativeness_or_monarch_power = {
+			amount = 5
+		}
 	}
 }
-#_63
+#_63 莱昂
 country_event = {
 	id = DD_ADU.63
 	title = DD_ADU_63_t
 	desc = DD_ADU_63_d
-	picture = BATTLE_eventPicture
+	picture = SIEGE_eventPicture
 
 	is_triggered_only = yes
+	fire_only_once = yes
 	option = {
 		name = DD_ADU_63a
-
+		add_adm_power = 50
+		add_yearly_manpower = 1
 	}
 }
-#_64
+#_64 卡斯蒂利亚
 country_event = {
 	id = DD_ADU.64
 	title = DD_ADU_64_t
 	desc = DD_ADU_64_d
-	picture = BATTLE_eventPicture
+	picture = FORT_eventPicture
 
 	is_triggered_only = yes
+	fire_only_once = yes
 	option = {
-		name = DD_ADU_64a
-
+		name = DD_ADU_64a	
+		add_mil_power = 50
+		add_army_tradition_or_mil_power = {
+			amount = 10
+		}
 	}
 }
-#_65
+#_65 潘普洛纳
 country_event = {
 	id = DD_ADU.65
 	title = DD_ADU_65_t
@@ -3065,12 +3377,14 @@ country_event = {
 	picture = BATTLE_eventPicture
 
 	is_triggered_only = yes
+	fire_only_once = yes
 	option = {
 		name = DD_ADU_65a
-
+		add_dip_power = 50
+		add_years_of_income = 0.5
 	}
 }
-#_66
+#_66 阿斯图里亚斯
 country_event = {
 	id = DD_ADU.66
 	title = DD_ADU_66_t
@@ -3078,117 +3392,199 @@ country_event = {
 	picture = BATTLE_eventPicture
 
 	is_triggered_only = yes
+	fire_only_once = yes
 	option = {
 		name = DD_ADU_66a
-
+		add_mil_power = 50
+		add_prestige_or_monarch_power = {
+			amount = 25
+		}
 	}
 }
-#_67
+#_67 圣地亚哥
 country_event = {
 	id = DD_ADU.67
 	title = DD_ADU_67_t
 	desc = DD_ADU_67_d
-	picture = BATTLE_eventPicture
+	picture = WESTERNISATION_eventPicture
 
 	is_triggered_only = yes
+	fire_only_once = yes
 	option = {
 		name = DD_ADU_67a
-
+		add_piety = 0.25
+		add_prestige_or_monarch_power = {
+			amount = 25
+		}
 	}
 }
-#_68
+#_68 巴塞罗那
 country_event = {
 	id = DD_ADU.68
 	title = DD_ADU_68_t
 	desc = DD_ADU_68_d
-	picture = BATTLE_eventPicture
+	picture = SHIP_SAILING_eventPicture
 
 	is_triggered_only = yes
+	fire_only_once = yes
 	option = {
 		name = DD_ADU_68a
-
+		add_years_of_income = 1
+		add_dip_power = 50
 	}
 }
-#_69
+#_69 萨拉曼卡
 country_event = {
 	id = DD_ADU.69
 	title = DD_ADU_69_t
 	desc = DD_ADU_69_d
-	picture = BATTLE_eventPicture
+	picture = UNIVERSITY_eventPicture
 
 	is_triggered_only = yes
+	fire_only_once = yes
 	option = {
 		name = DD_ADU_69a
-
+		add_adm_power = 25
+		add_dip_power = 25
+		add_mil_power = 25
+		216 = {
+			change_religion = ROOT
+		}
 	}
 }
 
-#_70 伊比利亚的阴霾
+#_70 里斯本
 country_event = {
 	id = DD_ADU.70
 	title = DD_ADU_70_t
 	desc = DD_ADU_70_d
-	picture = BATTLE_eventPicture
+	picture = GREAT_BUILDING_eventPicture
 
 	is_triggered_only = yes
+	fire_only_once = yes
 	option = {
 		name = DD_ADU_70a
-
+		add_sailors = 2000
+		add_dip_power = 50
 	}
 }
-#_71
+#_71 科尔多瓦
 country_event = {
 	id = DD_ADU.71
 	title = DD_ADU_71_t
 	desc = DD_ADU_71_d
-	picture = BATTLE_eventPicture
+	picture = ARTWORK_eventPicture
 
 	is_triggered_only = yes
+	fire_only_once = yes
 	option = {
 		name = DD_ADU_71a
-
+		add_adm_power = 50
+		add_innovativeness_or_monarch_power = {
+			amount = 5
+		}
 	}
 }
-#_72
+#_72 直布罗陀巨岩
 country_event = {
 	id = DD_ADU.72
 	title = DD_ADU_72_t
 	desc = DD_ADU_72_d
-	picture = BATTLE_eventPicture
+	picture = SHIP_SAILING_eventPicture
 
 	is_triggered_only = yes
+	fire_only_once = yes
 	option = {
 		name = DD_ADU_72a
-
+		add_mil_power = 50
+		add_navy_tradition = 15
 	}
 }
-#_73
+#_73 学派之争
 country_event = {
 	id = DD_ADU.73
 	title = DD_ADU_73_t
 	desc = DD_ADU_73_d
-	picture = BATTLE_eventPicture
+	picture = RELIGION_eventPicture
 
 	is_triggered_only = yes
 	option = {
 		name = DD_ADU_73a
-
+		set_religious_school = {
+			group = muslim
+			school = cordoba_school
+		}
+		225 = {
+			if = {
+				limit = { 
+					NOT = {
+						has_great_project = {
+							type = DD_cordoba_chruch
+							tier = 3
+						}
+					}
+				}
+				add_great_project_tier = {
+					type = DD_cordoba_chruch
+					tier = 1
+				}
+			}
+			else = {
+				add_base_tax = 5
+			}
+		}
+	}
+	option = {
+		name = DD_ADU_73b
+		set_religious_school = {
+			group = muslim
+			school = salamanca_school
+		}
+		216 = {
+			if = {
+				limit = { 
+					NOT = {
+						has_great_project = {
+							type = DD_salamanca_colloge
+							tier = 3
+						}
+					}
+				}
+				add_great_project_tier = {
+					type = DD_salamanca_colloge
+					tier = 1
+				}
+			}
+			else = {
+				add_base_tax = 5
+			}
+		}
+	}
+	option = {
+		name = DD_ADU_73c
+		add_stability_or_adm_power = yes
+		add_country_modifier = {
+			name = DD_ADU_73c_modifier
+			duration = -1
+		}
 	}
 }
-#_74
+#_74 巴西任务奖励
 country_event = {
 	id = DD_ADU.74
-	title = DD_ADU_74_t
-	desc = DD_ADU_74_d
-	picture = BATTLE_eventPicture
-
+	hidden = yes
 	is_triggered_only = yes
-	option = {
-		name = DD_ADU_74a
-
+	immediate = {
+		remove_country_modifier = NYDD_ADU_brazil_modifier
+		add_country_modifier = {
+			name = NYDD_ADU_brazil_modifier
+			duration = -1
+		}
 	}
+	option = {
+	}	
 }
-#_75
+#_75 疲惫的圣战
 country_event = {
 	id = DD_ADU.75
 	title = DD_ADU_75_t
@@ -3196,87 +3592,252 @@ country_event = {
 	picture = BATTLE_eventPicture
 
 	is_triggered_only = yes
+	trigger = {
+		OR = {
+			NOT = {
+				has_country_flag = DD_ADU_75a
+			}
+			had_country_flag = {
+				flag = DD_ADU_75a
+				days = 1825
+			}
+		}
+		NOT = {
+			has_country_flag = DD_ADU_75b
+		}
+	}
 	option = {
 		name = DD_ADU_75a
-
+		add_war_exhaustion = 4
+		clr_country_flag = DD_ADU_75a
+		set_country_flag = DD_ADU_75a
+		set_country_flag = DD_ADU_75a_had
+	}	
+	option = {
+		name = DD_ADU_75b
+		trigger = {
+			hidden_trigger = {
+				has_country_flag = DD_ADU_75a_had
+			}
+		}
+		highlight = yes
+		custom_tooltip = DD_ADU_75b_tt
+		add_war_exhaustion = 2
+		clr_country_flag = DD_ADU_75a
+		set_country_flag = DD_ADU_75a
+		set_country_flag = DD_ADU_75b
 	}
 }
-#_76
+#_76 躁动
 country_event = {
 	id = DD_ADU.76
 	title = DD_ADU_76_t
 	desc = DD_ADU_76_d
-	picture = BATTLE_eventPicture
+	picture = BAD_WITH_MONARCH_eventPicture
 
 	is_triggered_only = yes
+	trigger = {
+		has_country_flag = DD_ADU_75a_had
+		OR = {
+			NOT = {
+				has_country_flag = DD_ADU_76a
+			}
+			had_country_flag = {
+				flag = DD_ADU_76a
+				days = 1825
+			}
+		}
+		NOT = {
+			has_country_flag = DD_ADU_76b
+		}
+	}
 	option = {
 		name = DD_ADU_76a
-
+		add_years_of_income = -0.2
+		clr_country_flag = DD_ADU_76a
+		set_country_flag = DD_ADU_76a
+		set_country_flag = DD_ADU_76a_had
+	}
+	option = {
+		name = DD_ADU_76b
+		trigger = {
+			hidden_trigger = {
+				has_country_flag = DD_ADU_76a_had
+			}
+		}
+		custom_tooltip = DD_ADU_75b_tt
+		add_years_of_income = -0.1
+		clr_country_flag = DD_ADU_76a
+		set_country_flag = DD_ADU_76a
+		set_country_flag = DD_ADU_76b
 	}
 }
-#_77
+#_77 绝望
 country_event = {
 	id = DD_ADU.77
 	title = DD_ADU_77_t
 	desc = DD_ADU_77_d
-	picture = BATTLE_eventPicture
+	picture = PRAYING_eventPicture
 
 	is_triggered_only = yes
+	trigger = {
+		has_country_flag = DD_ADU_76a_had
+		OR = {
+			NOT = {
+				has_country_flag = DD_ADU_77a
+			}
+			had_country_flag = {
+				flag = DD_ADU_77a
+				days = 1825
+			}
+		}
+		NOT = {
+			has_country_flag = DD_ADU_77b
+		}
+	}
 	option = {
 		name = DD_ADU_77a
-
+		add_yearly_manpower = -1
+		clr_country_flag = DD_ADU_77a
+		set_country_flag = DD_ADU_77a
+		set_country_flag = DD_ADU_77a_had
+	}
+	option = {
+		name = DD_ADU_77b
+		trigger = {
+			hidden_trigger = {
+				has_country_flag = DD_ADU_77a_had
+			}
+		}
+		custom_tooltip = DD_ADU_75b_tt
+		add_yearly_manpower = -0.5
+		clr_country_flag = DD_ADU_77a
+		set_country_flag = DD_ADU_77a
+		set_country_flag = DD_ADU_77b
 	}
 }
-#_78
+#_78 牺牲
 country_event = {
 	id = DD_ADU.78
 	title = DD_ADU_78_t
 	desc = DD_ADU_78_d
-	picture = BATTLE_eventPicture
+	picture = DEATH_OF_HEIR_eventPicture
 
 	is_triggered_only = yes
+	trigger = {
+		has_country_flag = DD_ADU_77a_had
+		OR = {
+			NOT = {
+				has_country_flag = DD_ADU_78a
+			}
+			had_country_flag = {
+				flag = DD_ADU_78a
+				days = 1825
+			}
+		}
+		NOT = {
+			has_country_flag = DD_ADU_78b
+		}
+	}
 	option = {
 		name = DD_ADU_78a
-
+		add_stability = -1
+		clr_country_flag = DD_ADU_78a
+		set_country_flag = DD_ADU_78a
+		set_country_flag = DD_ADU_78a_had
+	}
+	option = {
+		name = DD_ADU_78b
+		trigger = {
+			hidden_trigger = {
+				has_country_flag = DD_ADU_78a_had
+			}
+		}
+		custom_tooltip = DD_ADU_75b_tt
+		add_stability = -2
+		clr_country_flag = DD_ADU_78a
+		set_country_flag = DD_ADU_78a
+		set_country_flag = DD_ADU_78b
 	}
 }
-#_79
+#_79 终归于寂
 country_event = {
 	id = DD_ADU.79
 	title = DD_ADU_79_t
 	desc = DD_ADU_79_d
-	picture = BATTLE_eventPicture
+	picture = PRAYER_IN_MOSQUE_eventPicture
 
 	is_triggered_only = yes
+	fire_only_once = yes
+    trigger = {
+        has_country_flag = DD_ADU_78b
+		NOT = {
+			has_country_modifier = DD_ADU_79a_modifier
+		}
+		NOT = {
+			has_country_modifier = DD_ADU_79b_modifier
+		}
+    }
 	option = {
 		name = DD_ADU_79a
-
+        highlight = yes
+        add_country_modifier = {
+            name = DD_ADU_79a_modifier
+            duration = -1
+        }
+	}
+    option = {
+		name = DD_ADU_79b
+        highlight = yes
+        custom_tooltip = DD_ADU_79b_tt
+        add_country_modifier = {
+            name = DD_ADU_79b_modifier
+            duration = -1
+        }
 	}
 }
-#_80 伊比利亚的阴霾
+#_80 终抵未抵
 country_event = {
 	id = DD_ADU.80
 	title = DD_ADU_80_t
 	desc = DD_ADU_80_d
-	picture = BATTLE_eventPicture
+	picture = REFORM_eventPicture
 
 	is_triggered_only = yes
+    immediate = {
+        hidden_effect = {
+            set_country_flag = DD_ADU_religiou_war_end
+            set_country_flag = DD_ADU_religiou_war_end_cold
+            set_country_flag = DD_ADU_religiou_war_end_hot
+        }
+    }
 	option = {
 		name = DD_ADU_80a
-
+        custom_tooltip = DD_ADU_80a_tt
+        add_stability_or_adm_power = yes
+        add_country_modifier = {
+            name = NYDD_ADU_ture_teach_modifier3
+            duration = 9125
+        }
 	}
 }
-#_81
+#_81 法提赫
 country_event = {
 	id = DD_ADU.81
 	title = DD_ADU_81_t
 	desc = DD_ADU_81_d
-	picture = BATTLE_eventPicture
+	picture = CONQUEST_eventPicture
 
 	is_triggered_only = yes
 	option = {
 		name = DD_ADU_81a
-
+		add_ruler_modifier = {
+			name = DD_ADU_81a_modifier
+			duration = -1
+		}
+		DD_add_ruler_personality = {
+			personality = legendary_conqueror_personality
+		}
 	}
 }
 #_82
@@ -3331,20 +3892,23 @@ country_event = {
 
 	}
 }
-#_86
-country_event = {
+#_86 改革中心消失
+province_event = {
 	id = DD_ADU.86
 	title = DD_ADU_86_t
 	desc = DD_ADU_86_d
-	picture = BATTLE_eventPicture
+	picture = RELIGION_eventPicture
 
 	is_triggered_only = yes
+    immediate = {
+        remove_reform_center = sunni
+    }
 	option = {
 		name = DD_ADU_86a
 
 	}
 }
-#_87
+#_87 分地
 country_event = {
 	id = DD_ADU.87
 	title = DD_ADU_87_t
@@ -3352,6 +3916,12 @@ country_event = {
 	picture = BATTLE_eventPicture
 
 	is_triggered_only = yes
+	hidden = yes
+	immediate = {
+		hidden_effect = {
+			DD_ADU_give_all_province_to_subject = yes
+		}
+	}
 	option = {
 		name = DD_ADU_87a
 
@@ -3367,7 +3937,27 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = DD_ADU_88a
-
+		add_adm_power = 100
+		hidden_effect = {
+			every_country = {
+				limit = {
+					capital_scope = {
+						OR = {
+							region = iberia_region
+							region = italy_region
+							region = maghreb_region
+							region = egypt_region
+							region = mashriq_region
+							region = balkan_region
+							region = anatolia_region
+						}
+					}
+				}
+				ROOT = {
+					inherit = PREV
+				}
+			}
+		}
 	}
 }
 #_89

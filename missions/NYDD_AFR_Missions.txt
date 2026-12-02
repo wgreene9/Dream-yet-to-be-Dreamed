@@ -500,15 +500,10 @@ NYDD_AFR_mission_2 = {
 				}
 				DD_event_preview = yes
 				tooltip = {
-					add_yearly_manpower = 2
+					add_yearly_manpower = 5
 					add_country_modifier = {
-						name = DD_AFR_60a_modifier
+						name = DD_AFR_7a_modifier
 						duration = 3650
-					}
-					add_casus_belli = {
-						type = cb_crusade_pheasants
-						target = ADU
-						months = 240
 					}
 				}
 			}
@@ -1547,6 +1542,7 @@ NYDD_AFR_mission_3 = {
 				estate = estate_church
 				higher_than_influence = yes
 			}
+			religious_unity = 0.75
 			OR = {
 				custom_trigger_tooltip = {
 					tooltip = NYDD_AFR_church_my_ttt
@@ -1567,6 +1563,24 @@ NYDD_AFR_mission_3 = {
 			}
 		}
 		effect = {
+			if = {
+				limit = { 
+					religion = catholic
+				}
+				capital_scope = {
+					DD_add_catholic_center_effect = yes
+				}
+			}
+			else_if = {
+				limit = { 
+					religion = oversea_catholic
+				}
+				capital_scope = {
+					change_religion = ROOT
+					custom_tooltip = will_become_a_religious_center
+					add_reform_center = oversea_catholic
+				}
+			}
 			change_estate_land_share = {
 				estate = estate_church
 				share = -0.1
@@ -1643,6 +1657,7 @@ NYDD_AFR_mission_3 = {
 				duration = -1
 			}
 			custom_tooltip = flavor_gbr.109.a.tt
+			
 		}
 	}
 	NYDD_AFR_mordern_country = {
@@ -1718,9 +1733,13 @@ NYDD_AFR_mission_4 = {
 				}
 			}
 			else = {
-				343 = {
-					num_of_units_in_province = {
-						amount = 20
+				custom_trigger_tooltip = {
+					tooltip = NYDD_AFR_morocco_ttt
+					343 = {
+						num_of_units_in_province = {
+							amount = 20
+							who = ROOT
+						}
 					}
 				}
 			}
@@ -1739,12 +1758,30 @@ NYDD_AFR_mission_4 = {
 		}
 		provinces_to_highlight = {
 			OR = {
-				area = northern_morocco_area
-				area = marrekesh_area
-				area = western_morocco_area
-			}
-			NOT = {
-				country_or_non_sovereign_subject_holds = ROOT
+				AND = {
+					OR = {
+						area = northern_morocco_area
+						area = marrekesh_area
+						area = western_morocco_area
+					}
+					NOT = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+				}
+				AND = {
+					ROOT = {
+						NOT = {
+							overlord_of = FEZ
+						}
+					}
+					province_id = 343
+					NOT = {
+						num_of_units_in_province = {
+							amount = 20
+							who = ROOT
+						}
+					}
+				}
 			}
 		}
 		effect = {

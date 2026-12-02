@@ -1743,8 +1743,10 @@ DD_FEZ_3_branch = {
 
 		trigger = {
 			stability = 3
-			NOT = {
-				average_unrest = 2
+			all_owned_province = {
+				NOT = {
+					unrest = 1
+				}
 			}
 			legitimacy = 100
 			custom_trigger_tooltip = {

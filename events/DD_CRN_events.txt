@@ -1,0 +1,1024 @@
+namespace = DD_CRN
+
+#1 复活吧，康沃尔小弟
+country_event = {
+	id = DD_CRN.1
+	title = DD_CRN_1_t
+	desc = DD_CRN_1_d
+	picture = FALUN_COPPER_MINE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_CRN_1a
+		add_manpower = 2
+		add_army_tradition_or_mil_power = {
+			amount = 10
+		}
+		add_country_modifier = {
+			name = DD_CRN_1a_modifier
+			duration = 3650
+		}
+	}
+}
+#2 身份认同
+country_event = {
+	id = DD_CRN.2
+	title = DD_CRN_2_t
+	desc = DD_CRN_2_d
+	picture = SIEGE_PRAGUE_CASTLE_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_CRN_2a
+		DD_change_primary_culture = {
+			culture = dunnonia
+		}
+		custom_tooltip = DD_CRN_2a_tt
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					culture = cornish
+				}
+				change_culture = dunnonia
+				change_original_culture = dunnonia
+			}
+			every_country = {
+				limit = {
+					primary_culture = cornish
+				}
+				DD_change_primary_culture = {
+					culture = dunnonia
+				}
+			}
+		}
+		add_country_modifier = {
+			name = DD_CRN_2a_modifier
+			duration = -1
+		}
+	}
+	option = {
+		name = DD_CRN_2b
+		add_stability_or_adm_power = yes
+		custom_tooltip = " "
+		add_country_modifier = {
+			name = DD_CRN_2b_modifier
+			duration = -1
+		}
+	}
+}
+#3 普里代因
+country_event = {
+	id = DD_CRN.3
+	title = DD_CRN_3_t
+	desc = DD_CRN_3_d
+	picture = CONQUEST_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_CRN_3a
+		custom_tooltip = DD_CRN_3a_tt3
+		hidden_effect = {
+			DD_CRN_3a = yes
+		}
+		if = {
+			limit = { 
+				NOT = {
+					government_rank = 3
+				}
+			}
+			set_government_rank = 2
+		}
+		DD_on_change_tag = {
+			tag = GB8
+		}
+		swap_free_idea_group = yes
+		custom_tooltip = " "
+		if = {
+			limit = { 
+				culture_group = gaelic
+			}
+			set_country_flag = DD_CRN_3a_gaelic
+			custom_tooltip = DD_CRN_3a_tt
+			tooltip = {
+				add_province_modifier = {
+					name = DD_CRN_3a_modifier
+					duration = -1
+				}
+			}
+			custom_tooltip = DD_CRN_3a_tt2
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						region = british_isles_region
+						NOT = {
+							culture_group = ROOT
+						}
+					}
+					add_province_modifier = {
+						name = DD_CRN_3a_modifier
+						duration = -1
+					}
+				}
+			}
+			change_government = monarchy
+			add_government_reform = NYDD_CRN_monarchy_reform_2
+		}
+		else = {
+			set_country_flag = DD_CRN_3a_british
+			add_country_modifier = {
+				name = DD_CRN_3a_modifier2
+				duration = -1
+			}
+			change_government = monarchy
+			add_government_reform = NYDD_CRN_monarchy_reform_1
+		}
+	}
+	after = {
+		if = {
+			limit = { 
+				has_ruler_flag = DD_CRN_arthur
+			}
+			country_event = {
+				id = DD_CRN.12
+				days = 10
+			}	
+		}
+	}
+}
+#4 忘恩负义
+country_event = {
+	id = DD_CRN.4
+	title = DD_CRN_4_t
+	desc = DD_CRN_4_d
+	picture = BAD_WITH_MONARCH_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = DD_CRN_4a
+		remove_country_modifier = NYDD_CRN_help_modifier
+		add_country_modifier = {
+			name = DD_CRN_4a_modifier
+			duration = 1825
+		}
+		add_stability = -1
+	}
+}
+#5 凯尔特线自动洗文化 比尔及
+country_event = {
+	id = DD_CRN.5
+	is_triggered_only = yes
+    hidden = yes
+    trigger = {
+        has_country_flag = DD_CRN_integrate_netherland_flag
+        any_owned_province = {
+            region = low_countries_region
+            DD_normal_culture_trigger = yes
+        }
+    }
+	option = {
+		name = DD_CRN_5a
+        random_owned_province = {
+            limit = {
+                region = low_countries_region
+                DD_normal_culture_trigger = yes
+            }
+            if = {
+                limit = {
+                    region = low_countries_region
+                }
+                change_culture = belgae_gaelic
+            }
+        }
+	}
+}
+#6 凯尔特线自动洗文化 高卢
+country_event = {
+	id = DD_CRN.6
+	hidden = yes
+	is_triggered_only = yes
+    trigger = {
+        has_country_flag = DD_CRN_integrate_france_flag
+        any_owned_province = {
+            region = france_region
+            NOT = {
+                area = brittany_area
+            }
+            DD_normal_culture_trigger = yes
+        }
+    }
+	option = {
+		name = DD_CRN_6a
+        random_owned_province = {
+            limit = {
+                region = france_region
+                DD_normal_culture_trigger = yes
+            }
+            if = {
+                limit = {
+                    area = brittany_area
+                }
+                change_culture = briton
+            }
+            else = {
+                change_culture = gaul
+            }
+        }
+	}
+}
+#7 长弓竞赛
+country_event = {
+	id = DD_CRN.7
+	title = DD_CRN_7_t
+	desc = DD_CRN_7_d
+	picture = MILITARY_CAMP_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		NOT = {
+			has_country_modifier = NYDD_CRN_longbow_modifier9
+		}
+        NOT = {
+            has_country_modifier = NYDD_CRN_longbow_modifier14
+        }
+	}
+	option = {
+		name = DD_CRN_7a
+		DD_update_lowbow_modifier = yes
+	}
+	after = {
+		if = {
+            limit = { 
+                mission_completed = NYDD_CRN_keep_training
+            }
+            country_event = {
+                id = DD_CRN.8
+                days = 1825
+            }
+        }
+        else = {
+            country_event = {
+                id = DD_CRN.8
+                days = 3650
+            }
+        }
+	}
+}
+#8 长弓竞赛 2
+country_event = {
+	id = DD_CRN.8
+	title = DD_CRN_7_t
+	desc = DD_CRN_7_d
+	picture = MILITARY_CAMP_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		NOT = {
+			has_country_modifier = NYDD_CRN_longbow_modifier9
+		}
+        NOT = {
+            has_country_modifier = NYDD_CRN_longbow_modifier14
+        }
+	}
+	option = {
+		name = DD_CRN_7a
+		DD_update_lowbow_modifier = yes
+	}
+	after = {
+        if = {
+            limit = { 
+                mission_completed = NYDD_CRN_keep_training
+            }
+            country_event = {
+                id = DD_CRN.7
+                days = 1825
+            }
+        }
+        else = {
+            country_event = {
+                id = DD_CRN.7
+                days = 3650
+            }
+        }
+	}
+}
+#9 凯尔特联盟
+country_event = {
+	id = DD_CRN.9
+	title = DD_CRN_9_t
+	desc = {
+		trigger = {
+			culture_group = british
+		}
+		desc = DD_CRN_9_d
+	}
+	desc = DD_CRN_9_d2
+	picture = {
+		trigger = {
+			culture_group = british
+		}
+		picture = VILLAGE_BURNING_eventPicture
+	}
+	picture = FEAST_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CRN_9a
+		trigger = {
+			culture_group = gaelic
+		}
+		custom_tooltip = DD_CRN_9a_tt
+		add_country_modifier = {
+			name = DD_CRN_9a_modifier
+			duration = -1
+		}
+		if = {
+			limit = { 
+				NOT = {
+					government_rank = 3
+				}
+			}
+			set_government_rank = 3
+            custom_tooltip = " "
+		}
+        if = {
+            limit = { 
+                ruler_has_personality = immortal_personality
+            }
+            remove_ruler_personality = immortal_personality
+        }
+	}
+	option = {
+		name = DD_CRN_9b
+		trigger = {
+			culture_group = british
+		}
+		custom_tooltip = DD_CRN_9a_tt
+		add_country_modifier = {
+			name = DD_CRN_9b_modifier
+			duration = -1
+		}
+		if = {
+			limit = { 
+				NOT = {
+					government_rank = 3
+				}
+			}
+			set_government_rank = 3
+            custom_tooltip = " "
+		}
+        if = {
+            limit = { 
+                ruler_has_personality = immortal_personality
+            }
+            remove_ruler_personality = immortal_personality
+        }
+	}
+}
+#10 回味
+country_event = {
+	id = DD_CRN.10
+	title = DD_CRN_10_t
+	desc = DD_CRN_10_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CRN_10a
+		remove_ruler_personality = babbling_buffoon_personality
+		add_ruler_personality = conqueror_personality
+		custom_tooltip = " "
+		change_ruler_stat = {
+			type = mil
+			amount = 1
+		}
+	}
+}
+#11 新生
+country_event = {
+	id = DD_CRN.11
+	title = DD_CRN_11_t
+	desc = DD_CRN_11_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CRN_11a
+		remove_ruler_personality = greedy_personality
+		add_ruler_personality = just_personality
+		custom_tooltip = " "
+		change_ruler_stat = {
+			type = adm
+			amount = 1
+		}
+		add_accepted_culture_or_dip_power = {
+			culture = anglish_british
+			free = yes
+		}
+	}
+    after = {
+        country_event = {
+            id = DD_CRN.17
+            days = 3
+            random = 7
+        }
+    }
+}
+#12 守护
+country_event = {
+	id = DD_CRN.12
+	title = DD_CRN_12_t
+	desc = DD_CRN_12_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CRN_12a
+		if = {
+			limit = { 
+				ruler_has_personality = conqueror_personality
+			}
+			remove_ruler_personality = conqueror_personality
+			add_ruler_personality = legendary_conqueror_personality
+			custom_tooltip = " "
+		}
+		DD_change_ruler_3_stat = {
+			amount = 1
+		}
+	}
+}
+#13 野心
+country_event = {
+	id = DD_CRN.13
+	title = DD_CRN_13_t
+	desc = DD_CRN_13_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CRN_13a
+		add_ruler_modifier = {
+			name = DD_CRN_13a_modifier
+			duration = -1
+		}
+		remove_ruler_personality = naive_personality
+		add_ruler_personality = DD_ambitiou_personality
+		custom_tooltip = " "
+		DD_change_ruler_3_stat = {
+			amount = 1
+		}
+	}
+}
+#14 世界
+country_event = {
+	id = DD_CRN.14
+	title = DD_CRN_14_t
+	desc = {
+		trigger = {
+			mission_completed = NYDD_CRN_beginning_of_union
+		}
+		desc = DD_CRN_14_d3
+	}
+	desc = {
+		trigger = {
+			mission_completed = NYDD_CRN_pradain
+		}
+		desc = DD_CRN_14_d2
+	}
+	desc = DD_CRN_14_d
+	picture = DEATH_OF_HEIR_eventPicture
+
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = DD_CRN_14a
+		if = {
+			limit = { 
+				mission_completed = NYDD_CRN_beginning_of_union
+			}
+			add_splendor = 1000
+		}
+		else_if = {
+			limit = { 
+				mission_completed = NYDD_CRN_pradain
+			}
+			add_splendor = 500
+		}
+		else = {
+			add_splendor = 200
+		}
+	}	
+}
+#15 反目成仇
+country_event = {
+	id = DD_CRN.15
+	title = DD_CRN_15_t
+	desc = DD_CRN_15_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	trigger = {
+		NOT = {
+			has_country_flag = DD_CRN_15a
+		}
+	}
+
+	option = {
+		name = DD_CRN_15a
+		set_country_flag = DD_CRN_15a
+		if = {
+			limit = { 
+				tag = CRN
+			}
+			add_historical_rival = EN3
+			EN3 = {
+				add_historical_rival = EN3
+				add_opinion = {
+					who = ROOT
+					modifier = insulted_tribe
+				}
+			}
+			remove_country_modifier = NYDD_CRN_help_modifier
+			if = {
+				limit = { 
+					NOT = {
+						mission_completed = NYDD_CRN_help
+					}
+				}
+				complete_mission = NYDD_CRN_help
+			}
+			break_alliance = EN3
+		}
+		else = {
+			tooltip = {
+				CRN = {
+					add_historical_rival = ROOT
+				}
+				ROOT = {
+					add_historical_rival = CRN
+					add_opinion = {
+						who = CRN
+						modifier = insulted_tribe
+					}
+				}
+				CRN = {
+					remove_country_modifier = NYDD_CRN_help_modifier
+				}
+			}
+		}
+	
+	}
+}
+#16 挖矿随机事件，因为懂的都懂
+country_event = {
+	id = DD_CRN.16
+	hidden = yes
+	is_triggered_only = yes
+	after = {
+		FROM = {
+			if = {
+				limit = { 
+					NOT = {
+						has_province_modifier = DD_CRN_collapse_modifier
+					}
+				}
+				set_province_flag = DD_CRN_try_mine_flag
+			}
+			if = {
+				limit = { 
+					owner = {
+						mission_completed = NYDD_CRN_improve_mine
+					}
+					NOT = {
+						OR = {
+							has_province_modifier = DD_CRN_collapse_modifier
+							has_province_modifier = DD_CRN_unprofitable_vein_modifier
+							has_province_modifier = DD_CRN_stone_modifier
+						}
+					}
+				}
+				add_base_production = 1
+			}
+		}
+	}
+	#金
+	option = {
+		ai_chance = {
+			factor = 5
+			modifier = {
+				factor = 2
+				FROM = {
+					is_scottland_prov = yes
+				}
+			}
+			modifier = {
+				factor = 10
+				FROM = {
+					OR = {
+						area = wales_area
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				FROM = {
+					OR = {
+						has_terrain = mountain
+						has_terrain = highlands
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				FROM = {
+					has_terrain = hills
+				}
+			}
+			modifier = {
+				factor = 0.75
+				FROM = {
+					is_flatland = yes
+				}
+			}
+		}
+		FROM = {
+			add_province_modifier = {	
+				name = DD_CRN_gold_modifier	
+				duration = -1 
+			}	
+		}
+	}
+	#银
+	option = {
+		ai_chance = {
+			factor = 6
+			modifier = {
+				factor = 2
+				FROM = {
+					is_scottland_prov = yes
+				}
+			}
+			modifier = {
+				factor = 10
+				FROM = {
+					OR = {
+						area = wales_area
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				FROM = {
+					OR = {
+						has_terrain = mountain
+						has_terrain = highlands
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				FROM = {
+					has_terrain = hills
+				}
+			}
+			modifier = {
+				factor = 0.75
+				FROM = {
+					is_flatland = yes
+				}
+			}
+		}
+		FROM = {
+			add_province_modifier = {	
+				name = DD_CRN_silver_modifier	
+				duration = -1 
+			}	
+		}
+	}
+	#铅
+	option = {
+		ai_chance = {
+			factor = 11
+			modifier = {
+				factor = 2
+				FROM = {
+					is_scottland_prov = yes
+				}
+			}
+			modifier = {
+				factor = 5
+				FROM = {
+					OR = {
+						area = wales_area
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				FROM = {
+					OR = {
+						has_terrain = mountain
+						has_terrain = highlands
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				FROM = {
+					has_terrain = hills
+				}
+			}
+			modifier = {
+				factor = 0.75
+				FROM = {
+					is_flatland = yes
+				}
+			}
+		}
+		FROM = {
+			add_province_modifier = {	
+				name = DD_CRN_lead_modifier	
+				duration = -1 
+			}	
+		}
+	}
+	#锡
+	option = {
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 5
+				FROM = {
+					OR = {
+						area = wessex_area
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				FROM = {
+					OR = {
+						has_terrain = mountain
+						has_terrain = highlands
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				FROM = {
+					has_terrain = hills
+				}
+			}
+			modifier = {
+				factor = 0.75
+				FROM = {
+					is_flatland = yes
+				}
+			}
+		}
+		FROM = {
+			add_province_modifier = {	
+				name = DD_CRN_tin_modifier	
+				duration = -1 
+			}	
+		}
+	}
+	#铜
+	option = {
+		ai_chance = {
+			factor = 12
+			modifier = {
+				factor = 5
+				FROM = {
+					OR = {
+						area = wessex_area
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				FROM = {
+					OR = {
+						has_terrain = mountain
+						has_terrain = highlands
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				FROM = {
+					has_terrain = hills
+				}
+			}
+			modifier = {
+				factor = 0.75
+				FROM = {
+					is_flatland = yes
+				}
+			}
+		}
+		FROM = {
+			add_province_modifier = {	
+				name = DD_CRN_copper_modifier	
+				duration = -1 
+			}	
+		}
+	}
+	#铁
+	option = {
+		ai_chance = {
+			factor = 8
+			modifier = {
+				factor = 5
+				FROM = {
+					OR = {
+						area = scottish_marches_area
+						area = yorkshire_area
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				FROM = {
+					OR = {
+						has_terrain = mountain
+						has_terrain = highlands
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				FROM = {
+					has_terrain = hills
+				}
+			}
+			modifier = {
+				factor = 0.75
+				FROM = {
+					is_flatland = yes
+				}
+			}
+		}
+		FROM = {
+			add_province_modifier = {	
+				name = DD_CRN_iron_modifier	
+				duration = -1 
+			}	
+		}
+	}
+	#石头
+	option = {
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 2
+				FROM = {
+					OR = {
+						has_terrain = mountain
+						has_terrain = highlands
+						has_terrain = hills
+					}
+				}
+			}
+		}
+		FROM = {
+			add_province_modifier = {	
+				name = DD_CRN_stone_modifier	
+				duration = -1 
+			}	
+		}
+	}
+	#贫瘠
+	option = {
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 2
+				FROM = {
+					is_flatland = yes
+				}
+			}
+			modifier = {
+				factor = 0.5
+				FROM = {
+					owner = {
+						mission_completed = NYDD_CRN_improve_mine
+					}
+				}
+			}
+		}
+		FROM = {
+			add_province_modifier = {	
+				name = DD_CRN_unprofitable_vein_modifier	
+				duration = -1 
+			}	
+		}
+	}
+	#塌方
+	option = {
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 2
+				FROM = {
+					OR = {
+						has_terrain = mountain
+						has_terrain = highlands
+						has_terrain = hills
+					}
+				}
+			}
+			modifier = {
+				factor = 0.5
+				FROM = {
+					owner = {
+						mission_completed = NYDD_CRN_improve_mine
+					}
+				}
+			}
+		}
+		FROM = {
+			add_province_modifier = {	
+				name = DD_CRN_collapse_modifier	
+				duration = 1825
+			}	
+		}
+	}
+}
+#17 承担天命
+country_event = {
+	id = DD_CRN.17
+	title = DD_CRN_17_t
+	desc = DD_CRN_17_d
+	picture = CONQUEST_eventPicture
+    trigger = {
+        ironman = no
+        has_ruler_flag = DD_CRN_arthur
+    }
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CRN_17a
+        if = {
+            limit = { 
+                ruler_has_personality = just_personality
+            }
+            remove_ruler_personality = just_personality
+        }
+        else_if = {
+            limit = { 
+                ruler_has_personality = conqueror_personality
+            }
+            remove_ruler_personality = conqueror_personality
+        }
+        add_ruler_personality = immortal_personality
+	}
+    option = {
+		name = DD_CRN_17b
+        add_prestige_or_monarch_power = {
+            amount = 10
+        }
+    }
+}
+#18
+country_event = {
+	id = DD_CRN.18
+	title = DD_CRN_18_t
+	desc = DD_CRN_18_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CRN_18a
+
+	}
+}
+#19
+country_event = {
+	id = DD_CRN.19
+	title = DD_CRN_19_t
+	desc = DD_CRN_19_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CRN_19a
+
+	}
+}
+#20
+country_event = {
+	id = DD_CRN.20
+	title = DD_CRN_20_t
+	desc = DD_CRN_20_d
+	picture = BATTLE_eventPicture
+
+	is_triggered_only = yes
+	option = {
+		name = DD_CRN_20a
+
+	}
+}

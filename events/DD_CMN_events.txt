@@ -19,6 +19,7 @@ country_event = {
 
 	option = {
 		name = DD_CMN_1a
+		set_country_flag = DD_CMN_1a_CMN
 		WAL = {
 			set_country_flag = DD_CMN_1a
 		}
@@ -82,32 +83,127 @@ country_event = {
 		}
 	}
 }
-#3
+#3 犁庭扫穴
 country_event = {
 	id = DD_CMN.3
 	title = DD_CMN_3_t
 	desc = DD_CMN_3_d
-	picture = BATTLE_eventPicture
+	picture = VILLAGE_BURNING_eventPicture
 
-	is_triggered_only = yes
+	trigger = {
+		has_country_flag = DD_CMN_1a
+		war_score_against = {
+			who = CMN
+			value = 75
+		}
+		CMN = {
+			capital_scope = {
+				NOT = {
+					controlled_by = CMN
+				}
+			}
+		}
+	}
+	fire_only_once = yes
+	mean_time_to_happen = {
+		days = 1
+	}
+	immediate = {
+		hidden_effect = {
+			set_country_flag = DD_cant_not_sent_peace_flag
+		}
+	}
+	after = {
+		clr_country_flag = DD_CMN_1a
+		clr_country_flag = DD_cant_not_sent_peace_flag
+	}
 
 	option = {
 		name = DD_CMN_3a
-
+		white_peace = CMN
+		CMN = {
+			add_stability = -1
+			kill_ruler = yes
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						OR = {
+							culture = moldavian
+							area = moldavia_area
+						}
+					}
+					change_culture = moldavian
+					change_original_culture = moldavian
+					add_core = MOL
+					cede_province = ROOT
+				}
+			}
+		}
+		release = MOL
+		create_subject = {
+			subject_type = vassal
+			subject = MOL
+		}
+		set_global_flag = DD_WAL_win_CMN_war_flag
+		MOL = {
+			add_liberty_desire = -50
+			hidden_effect = {
+				change_government = monarchy
+				add_government_reform = autocracy_reform
+				DD_CMN_3a = yes
+				NYDD_country_start_effect = yes
+				change_religion = ROOT
+			}
+		}
 	}
 }
-#4
+#4 雷雨将至
 country_event = {
 	id = DD_CMN.4
 	title = DD_CMN_4_t
 	desc = DD_CMN_4_d
-	picture = BATTLE_eventPicture
+	picture = VILLAGE_BURNING_eventPicture
 
-	is_triggered_only = yes
+	trigger = {
+		has_country_flag = DD_CMN_1a_CMN
+		war_score_against = {
+			who = WAL
+			value = 75
+		}
+		WAL = {
+			capital_scope = {
+				NOT = {
+					controlled_by = WAL
+				}
+			}
+		}
+	}
+	fire_only_once = yes
+	mean_time_to_happen = {
+		days = 1
+	}
+	immediate = {
+		hidden_effect = {
+			set_country_flag = DD_cant_not_sent_peace_flag
+		}
+	}
+	after = {
+		clr_country_flag = DD_CMN_1a_CMN
+		clr_country_flag = DD_cant_not_sent_peace_flag
+	}
 
 	option = {
 		name = DD_CMN_4a
-
+		white_peace = WAL
+		add_treasury = 500
+		wallachia_area = {
+			limit = {
+				owned_by = WAL
+			}
+			cede_province = ROOT
+			add_devastation = 25
+		}
+		set_global_flag = DD_CMN_win_WAL_war_flag
 	}
 }
 #5

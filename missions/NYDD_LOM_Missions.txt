@@ -5300,9 +5300,15 @@ NYDD_LOM_mission_common_1_inside = {
 				has_shipyard_building_trigger = yes
 			}
 			112 = {
-				has_great_project = {
-					type = venetian_arsenal_gp
-					tier = 2
+				OR = {
+					has_great_project = {
+						type = venetian_arsenal_gp
+						tier = 2
+					}
+					has_great_project = {
+						type = venetian_arsenal_gp
+						tier = 3
+					}
 				}
 			}
 		}
@@ -6651,9 +6657,15 @@ NYDD_LOM_mission_common_4_inside = {
 				owned_by = ROOT
 				num_of_times_improved = 10
 				has_fort_building_trigger = yes
-				has_great_project = {
-					type = malta_forts
-					tier = 2
+				OR = {
+					has_great_project = {
+						type = malta_forts
+						tier = 2
+					}
+					has_great_project = {
+						type = malta_forts
+						tier = 3
+					}
 				}
 			}
 		}

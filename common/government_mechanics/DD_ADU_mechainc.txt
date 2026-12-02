@@ -72,6 +72,24 @@ DD_BDH_mechanic = {
 					}
 				}
 			}
+			scaled_modifier = {
+				modifier = { 
+					morale_damage = 0.1
+					morale_damage_received = -0.1
+				}
+				trigger = {
+					mission_completed = NYDD_ADU_mil_reform 
+				}
+			}
+			scaled_modifier = {
+				modifier = { 
+					fire_damage = 0.1
+					shock_damage = 0.1
+				}
+				trigger = {
+					mission_completed = NYDD_ADU_mil_reform2
+				}
+			}
 			
 		}
 	}
@@ -270,6 +288,7 @@ DD_SEW_mechanic = {
 					name = DD_SEW_efficient_tax_farming_modifier
 					duration = 7300
 				}
+				
 				if = {
 					limit = {
 						has_country_flag = DD_ADU_decentralize_flag
@@ -281,6 +300,16 @@ DD_SEW_mechanic = {
 				}
 				else = {
 					add_years_of_income = 1
+				}
+				if = {
+					limit = { 
+						mission_completed = NYDD_ADU_modernlize
+					}
+					custom_tooltip = NYDD_ADU_modernlize_due_to
+					add_country_modifier = {
+						name = DD_SEW_efficient_tax_farming_modifier2
+						duration = 3650
+					}
 				}
 			}
 			ai_chance = {
@@ -377,7 +406,7 @@ DD_SEW_mechanic = {
 				}
 				if = {
 					limit = {
-						has_government_attribute = new_iqta
+						has_government_attribute = old_iqta
 					}
 					custom_tooltip = DD_due_to_gov_reform_tt
 					if = {
@@ -408,7 +437,16 @@ DD_SEW_mechanic = {
 					}
 				}
 				
-				
+				if = {
+					limit = { 
+						mission_completed = NYDD_ADU_modernlize
+					}
+					custom_tooltip = NYDD_ADU_modernlize_due_to
+					add_country_modifier = {
+						name = DD_SEW_efficient_tax_farming_modifier2
+						duration = 3650
+					}
+				}
 			}
 			ai_chance = {
 				factor = 2
@@ -536,6 +574,16 @@ DD_SEW_mechanic = {
 						has_government_attribute = new_iqta
 					}
 					add_stability_or_adm_power = yes
+				}
+				if = {
+					limit = { 
+						mission_completed = NYDD_ADU_modernlize
+					}
+					custom_tooltip = NYDD_ADU_modernlize_due_to
+					add_country_modifier = {
+						name = DD_SEW_efficient_tax_farming_modifier2
+						duration = 3650
+					}
 				}
 			}
 			ai_chance = {
@@ -715,9 +763,27 @@ DD_ADU_caliph_mechanic = {
 						id = DD_ADU.100
 					}
 				}
+                hidden_effect = {
+                    if = {
+                        limit = { 
+                            check_variable = {
+                                adu_fatewa_var = 0
+                            }
+                        }
+                        change_variable = {
+                            which = adu_fatewa_var
+                            value = 1
+                        }
+                    }
+                    else = {
+                        set_variable = {
+                            adu_fatewa_var = 1
+                        }
+                    }
+                }
 			}
 			ai_chance = {
-				
+				factor = 1
 			}
 		}
 		DD_ADU_caliph_interaction_tax = {
@@ -746,18 +812,14 @@ DD_ADU_caliph_mechanic = {
 					every_country = {
 						limit = {
 							religion_group = muslim
-						}
-						if = {
-							limit = {
-								school_opinion = {
-									who = ROOT
-									opinion = -1
-								}
-							}
-							add_opinion = {
+							school_opinion = {
 								who = ROOT
-								modifier = DD_ADU_caliph_school_opm1
+								opinion = -1
 							}
+						}
+						add_opinion = {
+							who = ROOT
+							modifier = DD_ADU_caliph_school_opm1
 						}
 					}
 				}

@@ -955,14 +955,14 @@ DD_ML1_9b_modifier = {
 }
 DD_ML1_10a_modifier = {
 	global_heretic_missionary_strength = 0.03
-	monthly_piety_accelerator = 0.01
+	monthly_piety_accelerator = 0.001
 	global_autonomy = -0.1
 }
 DD_ML1_11a_modifier = {
 	all_power_cost = -0.05
 	republican_tradition = 1
 }
-#伊萨维——诺斯海盗
+#伊维萨——诺斯海盗
 
 
 #安达卢斯
@@ -986,6 +986,7 @@ NYDD_ADU_annex_taifa_modifier3 = {
 }
 NYDD_ADU_annex_taifa_modifier4 = {
 	monthly_militarized_society = 0.25
+    monthly_DD_BDH_mil = 0.25
 }
 NYDD_ADU_unite_andalus_modifier2 = {
 	leader_land_shock = 1
@@ -1037,13 +1038,25 @@ DD_ADU_23c_modifier = {
 	max_admiral_maneuver = 1
 	leader_naval_manuever = 1
 }
+DD_ADU_23c_modifier2 = {
+    naval_forcelimit = 20
+    naval_maintenance_modifier = -0.75
+    naval_morale = 0.25
+    land_forcelimit = -6
+    has_caravel = yes
+	allowed_caravel_fraction = 0.2
+}
 DD_ADU_7a_modifier = {
 	movement_speed = 0.1
 	core_creation = -0.1
 }
 DD_ADU_7a_modifier2 = {
-	cavalry_cost = -0.1
+	land_attrition = -0.1
 	governing_capacity_modifier = 0.1
+}
+DD_ADU_7a_modifier3 = {
+	land_attrition = -0.15
+	governing_capacity_modifier = 0.15
 }
 DD_ADU_28a_modifier = {
 	local_governing_cost = -0.25
@@ -1157,7 +1170,6 @@ DD_ADU_37a_modifier = {
 NYDD_ADU_recover_egy_modifier = {
 	local_build_cost = -0.1
 	local_build_time = -0.1
-	trade_goods_size_modifier = 0.1
 }
 NYDD_ADU_recover_egy_modifier2 = {
 	build_cost = -0.2
@@ -1165,26 +1177,48 @@ NYDD_ADU_recover_egy_modifier2 = {
 	development_cost = -0.2
 	global_trade_goods_size_modifier = 0.2
 }
-DD_ADU_adm_center_modifier = {
-	local_governing_cost = -0.25
-	local_state_maintenance_modifier = -0.5
-	local_tax_modifier = 0.1
-	local_production_efficiency = 0.1
-	local_manpower_modifier = 0.1
-}
+
 NYDD_ADU_integrate_arabia_modifier2 = {
 	trade_efficiency = 0.1
 	manpower_in_accepted_culture_provinces = 0.1
 }
-NYDD_ADU_integrate_arabia_modifier = {
+NYDD_ADU_control_twoholyland_modifier = {
+    local_great_project_upgrade_time = -0.25
+    local_great_project_upgrade_cost = -0.25
+}
+NYDD_ADU_control_twoholyland_modifier2 = {
+    legitimacy = 2
+}
+NYDD_ADU_reward_turks_modifier2 = {
+    is_mamluks_modifier = yes
+    infantry_power = 0.25
+}
+NYDD_ADU_cross_mountains_modifier2 = {
+    allowed_mamluks_fraction = 0.2
+    has_mamluks = yes
+}
+DD_ADU_adm_center_reward_modifier_arabia1 = {
 	local_prosperity_growth = 0.5
 	local_friendly_movement_speed = 0.1
 	local_hostile_movement_speed = -0.1
 }
+DD_ADU_adm_center_reward_modifier_arabia2 = {
+	local_prosperity_growth = 1
+	local_friendly_movement_speed = 0.2
+	local_hostile_movement_speed = -0.2
+}
+DD_ADU_adm_center_reward_modifier_arabia3 = {
+	min_local_autonomy = -7.5
+	local_production_efficiency = 0.075
+}
+DD_ADU_adm_center_reward_modifier_arabia4 = {
+	min_local_autonomy = -15
+	local_production_efficiency = 0.15
+}
 DD_ADU_42a_modifier = {
-	min_local_autonomy = 100
-	local_defensiveness = 0.25
-	local_unrest = -5
+	global_tax_modifier = -0.1
+	tolerance_own = 1
+	monthly_piety_accelerator = 0.001
 }
 DD_ADU_42b_modifier = {
 	local_unrest = 5
@@ -1192,7 +1226,8 @@ DD_ADU_42b_modifier = {
 	local_manpower_modifier = 0.25
 }
 DD_ADU_43a_modifier = {
-	local_missionary_strength = 0.05
+	local_manpower_modifier = 0.25
+	local_production_efficiency = 0.25
 	religion = yes
 }
 DD_ADU_43b_modifier = {
@@ -1201,6 +1236,10 @@ DD_ADU_43b_modifier = {
 }
 NYDD_ADU_kill_fadima_modifier = {
 	global_missionary_strength = 0.02
+}
+NYDD_ADU_kill_fadima_modifier2 = {
+    missionary_maintenance_cost = -0.5
+    same_religion_advisor_cost = -0.1
 }
 NYDD_ADU_dream_italyya_modifier = {
 	years_of_nationalism = -5
@@ -1217,7 +1256,7 @@ DD_ADU_45a_modifier = {
 	can_recruit_janissaries = yes
 }
 DD_ADU_45b_modifier = {
-	cavalry_power = 0.15
+	cavalry_shock = 0.5
 }
 DD_ADU_45c_modifier = {
 	merc_leader_army_tradition = 0.25
@@ -1228,6 +1267,9 @@ NYDD_ADU_old_dream_modifier = {
 	galley_power = 0.15
 }
 DD_ADU_41a_modifier = {
+	all_power_cost = -0.05
+}
+DD_ADU_41a_modifier2 = {
 	diplomatic_reputation = 2
 }
 NYDD_ADU_syria_modifier = {
@@ -1262,7 +1304,9 @@ NYDD_ADU_islam_iberia_modifier = {
 
 #属国
 DD_ADU_release_MGB_modifier = {
-	cavalry_power = 0.15
+	cavalry_power = 0.10
+	cavalry_cost = -0.1
+	cav_to_inf_ratio = 0.1
 }
 DD_ADU_release_MGB_modifier2 = {
 	cavalry_power = 0.25
@@ -1276,22 +1320,39 @@ DD_ADU_release_EGY_modifier = {
 	global_trade_goods_size_modifier = 0.1
 }
 DD_ADU_release_ITL_modifier = {
-	overextension_impact_modifier = -0.2
+	overextension_impact_modifier = -0.1
+}
+DD_ADU_release_ITL_modifier2 = {
+	technology_cost = -0.1
+	idea_cost = -0.1
 }
 DD_ADU_release_SP6_modifier = {
-	administrative_efficiency = 0.05
+	warscore_cost_vs_other_religion = -0.1
 }
 DD_ADU_release_ARB_modifier = {
-	tolerance_own = 2
+	tolerance_own = 1
+	warscore_cost_vs_other_religion = -0.05
 }
 DD_ADU_release_RUM_modifier = {
-	discipline = 0.025
+	cavalry_fire = 0.2
+	cavalry_shock = 0.2
+	cav_to_inf_ratio = 0.1
 }
 DD_ADU_release_RUM_modifier2 = {
 	discipline = 0.05
 }
+DD_ADU_release_CST_modifier = {
+	infantry_power = 0.1
+}
 DD_ADU_release_PER_modifier = {
+	global_missionary_strength = 0.01
+}
+DD_ADU_release_PER_modifier2 = {
 	missionaries = 1
+	global_missionary_strength = 0.05
+}
+DD_ADU_release_GEO_modifier = {
+    fire_damage_received = -0.075
 }
 DD_ADU_46a_modifier = {
 	shock_damage_received = -0.1
@@ -1302,13 +1363,32 @@ NYDD_ADU_great_conquer_again_modifier = {
 	religion = yes
 }
 NYDD_ADU_accept_horde_modifier = {
-	cav_to_inf_ratio = 0.5
 	cavalry_fire = 0.5
+    missionaries = 1
+    missionary_maintenance_cost = -0.5
+}
+NYDD_ADU_accept_horde_modifier2 = {
+    warscore_cost_vs_other_religion = -0.1
+    warscore_from_battles_modifier = 1
 }
 DD_ADU_12a_modifier = {
 	land_morale = 0.1
 	land_forcelimit = 5
 	land_maintenance_modifier = -0.25
+}
+NYDD_ADU_north_italy_modifier2 = {
+    interest = -1
+    merchants = 1
+}
+NYDD_ADU_develop_south_modifier2 = {
+    center_of_trade_upgrade_cost = -0.5
+    mercantilism_cost = -0.5
+}
+DD_ADU_27a_modifier = {
+	liberty_desire_from_subject_development = -0.33
+}
+DD_ADU_27a_modifier2 = {
+	governing_cost = -0.05
 }
 #政府改革
 NYDD_ASU_autonomy_reform_modifier = {
@@ -1323,14 +1403,32 @@ DD_BDH_interaction_2_modifier = {
 DD_SEW_efficient_tax_farming_modifier = {
 	global_tax_modifier = 0.2
 	global_autonomy = -0.1
+	vassal_income = 0.1
 }
 DD_SEW_land_acquisition_modifier = {
 	global_manpower_modifier = 0.1
 	core_creation = -0.05
+	vassal_manpower_bonus = 0.1
 }
 DD_SEW_lenient_taxation_modifier = {
 	global_unrest = -4
 	stability_cost_modifier = -0.25
+	reduced_liberty_desire = 20
+}
+DD_SEW_efficient_tax_farming_modifier2 = {
+	global_tax_modifier = 0.1
+	global_autonomy = -0.05
+	vassal_income = 0.05
+}
+DD_SEW_land_acquisition_modifier2 = {
+	global_manpower_modifier = 0.05
+	core_creation = -0.025
+	vassal_manpower_bonus = 0.05
+}
+DD_SEW_lenient_taxation_modifier2 = {
+	global_unrest = -2
+	stability_cost_modifier = -0.125
+	reduced_liberty_desire = 10
 }
 DD_ADU_caliph_interaction_fatewa_modifier = {
 	advisor_cost = -0.15
@@ -1366,9 +1464,327 @@ DD_ADU_100e_modifier = {
 	tolerance_of_heathens_capacity = 1
 }
 DD_ADU_100f_modifier = {
-	monthly_piety_accelerator = 0.005
+	monthly_piety_accelerator = 0.003
 	diplomatic_reputation = 2
 }
+
+DD_ADU_adm_center_modifier = {
+	statewide_governing_cost = -0.25
+	local_governing_cost = -0.15
+	local_state_maintenance_modifier = -0.25
+	local_tax_modifier = 0.1
+	local_production_efficiency = 0.1
+	local_manpower_modifier = 0.1
+}
+DD_ADU_adm_center_modifier2 = {
+	statewide_governing_cost = -0.5
+	local_governing_cost = -0.3
+	local_state_maintenance_modifier = -0.5
+	local_tax_modifier = 0.2
+	local_production_efficiency = 0.2
+	local_manpower_modifier = 0.2
+}
+DD_ADU_adm_center_defense_button_modifier = {
+	fort_level = 2
+	local_defensiveness = 0.25
+	local_defender_dice_roll_bonus = 1
+}
+DD_ADU_set_adm_center_button_modifier = {
+	province_trade_power_value = 1
+	picture = "monarch_admin_power"
+}
+DD_ADU_adm_center_reward_modifier_maghreb1 = {
+    cavalry_cost = -0.15
+    cavalry_power = 0.15
+    cav_to_inf_ratio = 0.15
+}
+DD_ADU_adm_center_reward_modifier_maghreb2 = {
+    cavalry_cost = -0.3
+    cavalry_power = 0.3
+    cav_to_inf_ratio = 0.3
+}
+DD_ADU_zongdu_subject_debuff = {
+	governing_capacity = -25
+}
+NYDD_ADU_holy_city_modifier = {
+	tolerance_own = 1
+	missionaries = 1
+}
+DD_ADU_36a_modifier = {
+	local_governing_cost_increase = -10
+	local_development_cost_modifier = -0.1
+	local_build_cost = -0.2
+	local_build_time = -0.2
+}
+DD_ADU_118_subject_modifier1 = {
+	tolerance_own = 1
+	monthly_piety_accelerator = 0.001
+}
+DD_ADU_118_subject_modifier2 = {
+	tolerance_own = 2
+	monthly_piety_accelerator = 0.002
+}
+DD_ADU_118_subject_modifier3 = {
+	tolerance_own = 3
+	monthly_piety_accelerator = 0.003
+}
+NYDD_ADU_invade_italy_modifier2 = {
+	global_ship_cost = -0.1
+	global_ship_recruit_speed = -0.1
+}
+DD_ADU_adm_center_reward_modifier_italy1 = {
+	administrative_efficiency = 0.025
+}
+DD_ADU_adm_center_reward_modifier_italy2 = {
+	administrative_efficiency = 0.05
+}
+DD_ADU_kaaba_subject_modifier1 = {
+	prestige = 0.25
+	religious_unity = 0.1
+	tolerance_own = 1
+}
+DD_ADU_kaaba_subject_modifier2 = {
+	prestige = 0.5
+	religious_unity = 0.15
+	warscore_cost_vs_other_religion = -0.05
+	tolerance_own = 2
+}
+DD_ADU_kaaba_subject_modifier3 = {
+	prestige = 1
+	religious_unity = 0.25
+	warscore_cost_vs_other_religion = -0.1
+	tolerance_own = 3
+}
+DD_ADU_kaaba_subject_modifier4 = {
+	missionaries = 1
+}
+DD_ADU_adm_center_reward_modifier_anatolia1 = {
+	cavalry_fire = 0.25
+	cavalry_shock = 0.25
+	cav_to_inf_ratio = 0.1	
+} 
+DD_ADU_adm_center_reward_modifier_anatolia2 = {
+	cavalry_fire = 0.5
+	cavalry_shock = 0.5
+	cav_to_inf_ratio = 0.2
+} 
+DD_ADU_adm_center_reward_modifier_balkan1 = {
+	core_creation = -0.05
+	governing_capacity_modifier = 0.1
+}
+DD_ADU_adm_center_reward_modifier_balkan2 = {
+	core_creation = -0.1
+	governing_capacity_modifier = 0.2
+}
+NYDD_ADU_invade_anatolia_modifier = {
+	province_warscore_cost = -0.1
+	shock_damage = 0.1
+}
+NYDD_ADU_destory_HSN_modifier = {
+	land_morale = 0.1
+}
+DD_ADU_adm_center_reward_modifier_egypt1 = {
+    trade_goods_size_modifier = 0.075
+}
+DD_ADU_adm_center_reward_modifier_egypt2 = {
+    trade_goods_size_modifier = 0.15
+}
+DD_ADU_adm_center_reward_modifier_persia1 = {
+	global_missionary_strength = 0.02
+}
+DD_ADU_adm_center_reward_modifier_persia2 = {
+	global_missionary_strength = 0.04
+}
+DD_ADU_adm_center_reward_modifier_persia3 = {
+	land_morale = 0.1
+}
+DD_ADU_adm_center_reward_modifier_persia4 = {
+	land_morale = 0.2
+}
+DD_ADU_adm_center_reward_modifier_france1 = {
+    artillery_power = 0.1
+}
+DD_ADU_adm_center_reward_modifier_france2 = {
+    artillery_power = 0.2
+}
+DD_ADU_adm_center_reward_modifier_caucasia1 = {
+    siege_ability = 0.1
+}
+DD_ADU_adm_center_reward_modifier_caucasia2 = {
+    siege_ability = 0.2
+}
+DD_ADU_73c_modifier = {
+    development_cost = -0.1
+}
+NYDD_ADU_develop_north_modifier = {
+    local_development_cost = -0.1
+    trade_goods_size_modifier = 0.1
+}
+NYDD_ADU_develop_north_modifier2 = {
+    global_manpower_modifier = 0.1
+    land_forcelimit_modifier = 0.1
+}
+NYDD_ADU_develop_north_modifier3 = {
+    local_development_cost = -0.05
+}
+NYDD_ADU_develop_south_modifier = {
+    trade_value_modifier = 0.1
+    province_trade_power_modifier = 0.25
+}
+NYDD_ADU_south_africa_modifier = {
+    trade_range_modifier = 0.25
+    range = 0.1
+    province_trade_power_modifier = 0.5
+}
+DD_ADU_release_HIN_modifier = {
+    merchants = 2
+    trade_steering = 0.25
+}
+NYDD_ADU_india_modifier = {
+    trade_company_investment_cost = -0.1
+    trade_company_governing_cost = -0.1
+}
+NYDD_ADU_caribbean_modifier = {
+    colony_development_boost = 1
+    colonist_placement_chance = 0.1
+}
+NYDD_ADU_mexico_modifier = {
+	treasure_fleet_income = 1
+	trade_steering = 0.2
+	global_tax_income = 60
+}
+NYDD_ADU_brazil_modifier = {
+	build_cost = -0.1
+	build_time = -0.1
+}
+NYDD_ADU_new_granda_modifier = {
+	colonists = 1
+	global_colonial_growth = 25
+}
+NYDD_ADU_inca_modifier = {
+	missionaries = 1
+	global_missionary_strength = 0.05
+	missionary_maintenance_cost = -0.5
+}
+NYDD_ADU_inca_modifier2 = {
+	local_missionary_strength = 0.05
+	local_missionary_maintenance_cost = -0.5
+	religion = yes
+}
+NYDD_ADU_east_asia_trade_modifier = {
+	trade_company_investment_cost = -0.1
+	trade_range_modifier = 1
+	min_autonomy_in_territories = -0.1
+}
+NYDD_ADU_golden_centery_modifier = {
+    all_power_cost = -0.05
+    max_absolutism_effect = 0.25
+    max_absolutism = 25
+}
+NYDD_ADU_goods_modifier_silk = {
+    trade_goods_size = 1
+    trade_value_modifier = 0.25
+    trade_efficiency = 0.05
+}
+NYDD_ADU_goods_modifier_wine = {
+    trade_goods_size = 2
+    province_trade_power_modifier = 0.1
+    production_efficiency = 0.1
+}
+NYDD_ADU_goods_modifier_naval = {
+    local_ship_cost = -0.5
+    ship_recruit_speed = -0.5
+    global_ship_cost = -0.1
+}
+NYDD_ADU_goods_modifier_iron = {
+    local_regiment_cost = -0.25
+    regiment_recruit_speed = -0.25
+    artillery_fire = 0.25
+}
+NYDD_ADU_city_work_modifier = {
+    allowed_num_of_buildings = 1
+    allowed_num_of_manufactories = 1
+    local_prosperity_growth = 1
+}
+NYDD_ADU_ture_teach_modifier = {
+	dhimmi_loyalty_modifier = 0.1
+	dhimmi_influence_modifier = 0.1
+	dhimmi_privilege_slots = 1
+	tolerance_heathen = 2
+}
+NYDD_ADU_ture_teach_modifier2 = {
+	tolerance_own = 2
+	global_missionary_strength = 0.02
+	church_loyalty_modifier = 0.1
+	dhimmi_influence_modifier = -0.1
+}
+NYDD_ADU_ture_teach_modifier3 = {
+	all_estate_loyalty_equilibrium = 0.05
+	global_unrest = -1
+	administrative_efficiency = 0.06
+}
+DD_ADU_79a_modifier = {
+	extra_manpower_at_religious_war = yes
+}
+DD_ADU_79b_modifier = {
+	tolerance_own = 2
+}
+NYDD_ADU_recover_egy_modifier3 = {
+	has_mamluks = yes
+	allowed_mamluks_fraction = 0.1
+}
+NYDD_ADU_mil_reform_modifier = {
+	yearly_army_professionalism = 0.005
+	monthly_DD_BDH_mil = 0.25
+	army_tradition_decay = -0.01
+}
+NYDD_ADU_mil_reform2_modifier = {
+	army_tradition_decay = -0.01
+	mil_advisor_cost = -0.25
+	mil_tech_cost_modifier = -0.1
+}
+NYDD_ADU_mil_reform2_modifier2 = {
+	discipline = 0.05
+}
+NYDD_ADU_mil_reform3_modifier = {
+	artillery_barrage_cost = -0.5
+	artillery_level_modifier = 1
+	artillery_fire = 1
+}
+NYDD_ADU_old_day_pass_modifier = {
+	build_cost = -0.1
+	build_time = -0.1
+	great_project_upgrade_cost = -0.1
+	great_project_upgrade_time = -0.1
+}
+NYDD_ADU_modernlize_modifier = {
+	adm_advisor_cost = -0.25
+	mil_tech_cost_modifier = -0.1
+	governing_capacity_modifier = 0.1
+}
+NYDD_ADU_modernlize_modifier2 = {
+	administrative_efficiency = 0.025
+}
+NYDD_ADU_empower_trader_modifier = {
+    merchants = 2
+    justify_trade_conflict_cost = -0.5
+    ignore_coring_distance = yes
+}
+NYDD_ADU_power_modifier = {
+    monthly_piety_accelerator = 0.001
+    church_loyalty_modifier = 0.1
+    monthly_DD_ADU_caliph_power = 0.1
+}
+NYDD_ADU_law_modifier = {
+    monthly_DD_ADU_caliph_power = 0.1
+    reform_progress_growth = 0.25
+}
+DD_ADU_81a_modifier = {
+    land_forcelimit = 5
+    land_morale = 0.1
+    land_maintenance_modifier = -0.25
+}
+#安达卢斯结束
 
 #加利西亚，大洋之歌
 DD_GAL_3a_modifier = {
@@ -1427,7 +1843,7 @@ NYDD_GAL_our_duty_modifier = {
 	development_cost = -0.2
 }
 
-#伊萨维
+#伊维萨
 NYDD_ML2_no_way_escape_modifier = {
 	coast_raid_range = 3
 	privateer_efficiency = 0.25

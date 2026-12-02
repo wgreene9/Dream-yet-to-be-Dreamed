@@ -1,4 +1,54 @@
 #1
+#普里代因王座 不列颠路线
+NYDD_CRN_monarchy_reform_1 = {
+	icon = "DD_CRN_monarchy"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_CRN_monarchy_reform_1
+	}
+	modifiers = {
+		legitimacy = 1
+		culture_conversion_time = -0.1
+		culture_conversion_cost = -0.1
+		manpower_in_own_culture_provinces = 0.5
+		same_culture_advisor_cost = -0.25
+		global_autonomy = -0.1
+	}
+	custom_attributes = {
+		can_seize_crownland_of_single_estates = yes
+		increase_nobles_loyalty_per_culture_conversion = yes
+		free_religious_culture = yes
+	}
+	maintain_dynasty = yes
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#普里代因王座 凯尔特路线
+NYDD_CRN_monarchy_reform_2 = {
+	icon = "DD_CRN_monarchy"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_CRN_monarchy_reform_2
+	}
+	modifiers = {
+		legitimacy = 1
+		governing_capacity_modifier = 0.25
+		min_autonomy_in_territories = -0.1
+		relation_with_other_culture = 10
+		relation_with_same_culture_group = 25
+		relation_with_same_culture = 50
+	}
+	custom_attributes = {
+		seizing_land_no_rebels = yes
+	}
+	maintain_dynasty = yes
+	ai = {
+		factor = 0.5 #generic
+	}
+}
 #英格兰自治市
 NYDD_ENG_union_reform = {
 	icon = "fiqh_laws"
@@ -474,6 +524,44 @@ NYDD_ENG_old_noble_rep_reform = {
 		factor = 0.5 #generic
 	}
 }
+# 矿业协会
+NYDD_CRN_mine_noble_reform = {
+	icon = "landscape"
+	allow_normal_conversion = yes
+	potential = {
+		OR = {
+			tag = CRN
+			was_tag = CRN
+		}
+	}
+	modifiers = {
+		nobles_loyalty_modifier = 0.1
+		production_efficiency = 0.1
+		development_cost = -0.1
+	}
+	custom_attributes = {
+		iron_and_copper_25 = yes
+	}
+	effect = {
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					OR = {
+						trade_goods = iron
+						trade_goods = copper
+					}
+				}
+				add_province_modifier = {
+					name = NYDD_CRN_mine_noble_reform_modifier
+					duration = -1
+				}
+			}
+		}
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
 #3
 # 不列颠至上
 NYDD_ENG_centralize_reform = {
@@ -591,7 +679,10 @@ NYDD_ENG_longbow_reform = {
 	allow_normal_conversion = yes
 	lock_level_when_selected = yes
 	potential = {
-		has_country_flag = EN3
+		OR = {
+			has_country_flag = EN3
+			mission_completed = NYDD_CRN_longbow
+		}
 		NOT = {
 			has_country_flag = DD_ENG_northsea_path_flag
 		}

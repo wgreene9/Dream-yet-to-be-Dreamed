@@ -119,60 +119,60 @@ country_event = {
 			}
 		}
 	}
-	option = {
-		name = DD_LAT_2b
-		ai_chance = {
-			factor = 15
-		}
-		trigger = {
-			exists = BUL
-			NOT = {
-				war_with = BUL
-			}
-			NOT = {
-				BUL = {
-					has_country_flag = DD_refuse_CST_request_flag
-				}
-			}
-		}
-		BUL = {
-			country_event = {
-				id = DD_LAT.3
-				days = 1
-				random = 1
-			}
-		}
-	}
-	option = {
-		name = DD_LAT_2c
-		ai_chance = {
-			factor = 25
-		}
-		trigger = {
-			exists = FEO
-			NOT = {
-				war_with = FEO
-			}
-			NOT = {
-				FEO = {
-					has_country_flag = DD_refuse_CST_request_flag
-				}
-			}
-		}
-		FEO = {
-			country_event = {
-				id = DD_LAT.3
-				days = 1
-				random = 1
-			}
-		}
-	}
+	# option = {
+	# 	name = DD_LAT_2b
+	# 	ai_chance = {
+	# 		factor = 15
+	# 	}
+	# 	trigger = {
+	# 		exists = BUL
+	# 		NOT = {
+	# 			war_with = BUL
+	# 		}
+	# 		NOT = {
+	# 			BUL = {
+	# 				has_country_flag = DD_refuse_CST_request_flag
+	# 			}
+	# 		}
+	# 	}
+	# 	BUL = {
+	# 		country_event = {
+	# 			id = DD_LAT.3
+	# 			days = 1
+	# 			random = 1
+	# 		}
+	# 	}
+	# }
+	# option = {
+	# 	name = DD_LAT_2c
+	# 	ai_chance = {
+	# 		factor = 25
+	# 	}
+	# 	trigger = {
+	# 		exists = FEO
+	# 		NOT = {
+	# 			war_with = FEO
+	# 		}
+	# 		NOT = {
+	# 			FEO = {
+	# 				has_country_flag = DD_refuse_CST_request_flag
+	# 			}
+	# 		}
+	# 	}
+	# 	FEO = {
+	# 		country_event = {
+	# 			id = DD_LAT.3
+	# 			days = 1
+	# 			random = 1
+	# 		}
+	# 	}
+	# }
 	option = {
 		name = DD_LAT_2d
 		ai_chance = {
 			factor = 25
 			modifier = {  ########额外权重
-				factor = 50
+				factor = 500
 				historical_friend_with = SAN
 			}
 		}

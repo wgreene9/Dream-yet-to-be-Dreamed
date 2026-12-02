@@ -729,8 +729,10 @@ NYDD_ALG_mission_3 = {
 		trigger = {
 			has_institution = renaissance
 			republican_tradition = 90
-			NOT = {
-				average_unrest = 1
+			all_owned_province = {
+				NOT = {
+					unrest = 0
+				}
 			}
 			if = {
 				limit = {

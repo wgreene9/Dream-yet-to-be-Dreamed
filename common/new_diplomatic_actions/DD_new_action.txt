@@ -2201,6 +2201,7 @@ DD_ADU_control_BDH = {
 		}
 		from = {
 			tag = BDH
+			is_subject = no
 		}
 		NOT = {
 			has_country_flag = DD_ADU_control_BDH_flag
@@ -2255,6 +2256,7 @@ DD_ADU_control_SEW = {
 		}
 		from = {
 			tag = SEW
+			is_subject = no
 		}
 		NOT = {
 			has_country_flag = DD_ADU_control_SEW_flag
@@ -2312,6 +2314,7 @@ DD_ADU_control_GRA = {
 		}
 		from = {
 			tag = GRA
+			is_subject = no
 		}
 		NOT = {
 			has_country_flag = DD_ADU_control_GRA_flag
@@ -2514,6 +2517,9 @@ DD_make_raid_cb = {
 		hidden_trigger = {
 			has_country_flag = DD_allow_make_raid_cb_flag
 		}
+		FROM = {
+			is_subject = no
+		}
 	}
 	is_allowed = {
 		hidden_trigger = {
@@ -2528,13 +2534,15 @@ DD_make_raid_cb = {
 							range = ROOT
 						}
 					}
+					NOT = {
+						is_neighbor_of = ROOT
+					}
 				}
 			}
 			custom_trigger_tooltip = {
 				tooltip = DD_make_raid_cb_ttt1
 				always = no
 			}
-
 		}
 		if = {
 			limit = {

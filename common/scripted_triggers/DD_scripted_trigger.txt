@@ -1,4 +1,405 @@
 
+
+DD_ADU_zongdu_trigger = {
+	if = {
+		limit = { 
+			region = maghreb_region
+			FROM = {
+				has_country_flag = DD_ADU_integrate_MGB_into_one_flag
+			}
+		}
+		OR = {
+			NOT = {
+				exists = MGB
+			}
+			MGB = {
+				is_subject_of = FROM
+			}
+		}
+	}
+	else_if = {
+		limit = { 
+			is_morocco_prov = yes
+		}
+		OR = {
+			NOT = {
+				exists = MOR
+			}
+			MOR = {
+				is_subject_of = FROM
+			}
+		}
+	}
+	else_if = {
+		limit = { 
+			is_algiers_prov = yes
+		}
+		OR = {
+			NOT = {
+				exists = TLC
+			}
+			TLC = {
+				is_subject_of = FROM
+			}
+		}
+	}
+	else_if = {
+		limit = { 
+			is_tunisia_prov = yes
+		}
+		OR = {
+			NOT = {
+				exists = TUN
+			}
+			TUN = {
+				is_subject_of = FROM
+			}
+		}
+	}
+	else_if = {
+		limit = { 
+			region = egypt_region
+		}
+		OR = {
+			NOT = {
+				exists = EGY
+			}
+			EGY = {
+				is_subject_of = FROM
+			}
+		}
+	}
+	else_if = {
+		limit = { 
+			is_syria_prov = yes
+		}
+		OR = {
+			NOT = {
+				exists = SYR
+			}
+			SYR = {
+				is_subject_of = FROM
+			}
+		}
+	}
+	else_if = {
+		limit = { 
+			is_iraq_prov = yes
+		}
+		OR = {
+			NOT = {
+				exists = IRQ
+			}
+			IRQ = {
+				is_subject_of = FROM
+			}
+		}
+	}
+	else_if = {
+		limit = { 
+			OR = {
+				region = anatolia_region
+				AND = {
+					region = balkan_region
+					FROM = {
+						has_country_flag = DD_ADU_balkan_belong_RUM_flag
+					}
+				}
+			}
+		}
+		OR = {
+			NOT = {
+				exists = RUM
+			}
+			RUM = {
+				is_subject_of = FROM
+			}
+		}
+	}
+	else_if = {
+		limit = { 
+			region = balkan_region
+		}
+		OR = {
+			NOT = {
+				exists = CST
+			}
+			CST = {
+				is_subject_of = FROM
+			}
+		}
+	}
+	else_if = {
+		limit = { 
+			is_sicily_prov = yes
+		}
+		OR = {
+			NOT = {
+				exists = SIM
+			}
+			SIM = {
+				is_subject_of = FROM
+			}
+		}
+	}
+	else_if = {
+		limit = { 
+			region = italy_region
+			is_sicily_prov = no
+		}
+		OR = {
+			NOT = {
+				exists = ITL
+			}
+			ITL = {
+				is_subject_of = FROM
+			}
+		}
+	}
+	else_if = {
+		limit = { 
+			region = france_region
+		}
+		OR = {
+			NOT = {
+				exists = SP6
+			}
+			SP6 = {
+				is_subject_of = FROM
+			}
+		}
+	}
+	
+	else_if = {
+		limit = { 
+			region = caucasia_region
+		}
+		OR = {
+			NOT = {
+				exists = GEO
+			}
+			GEO = {
+				is_subject_of = FROM
+			}
+		}
+	}
+	else_if = {
+		limit = { 
+			region = arabia_region
+		}
+		OR = {
+			NOT = {
+				exists = ARB
+			}
+			ARB = {
+				is_subject_of = FROM
+			}
+		}
+	}
+	else_if = {
+		limit = { 
+			OR = {
+				region = persia_region
+				region = khorasan_region
+			}
+		}
+		OR = {
+			NOT = {
+				exists = PER
+			}
+			PER = {
+				is_subject_of = FROM
+			}
+		}
+	}
+}
+DD_ADU_possible_region = {
+	OR = {
+		region = france_region
+		region = italy_region
+		region = balkan_region
+		region = maghreb_region
+		superregion = near_east_superregion
+		superregion = persia_superregion
+	}
+}
+DD_ADU_possible_zongdu = {
+	OR = {
+		AND = {
+			region = maghreb_region
+			MGB = {
+				is_subject_of = FROM
+				is_subject_of_type = DD_zongdu_muslim_subject
+			}
+		}
+		AND = {
+			is_morocco_prov = yes
+			MOR = {
+				is_subject_of = FROM
+				is_subject_of_type = DD_zongdu_muslim_subject
+			}
+		}
+		AND = {
+			is_algiers_prov = yes
+			TLC = {
+				is_subject_of = FROM
+				is_subject_of_type = DD_zongdu_muslim_subject
+			}
+		}
+		AND = {
+			is_tunisia_prov = yes
+			TUN = {
+				is_subject_of = FROM
+				is_subject_of_type = DD_zongdu_muslim_subject
+			}
+		}
+		AND = {
+			region = egypt_region
+			EGY = {
+				is_subject_of = FROM
+				is_subject_of_type = DD_zongdu_muslim_subject
+			}
+		}
+		AND = {
+			is_syria_prov = yes
+			SYR = {
+				is_subject_of = FROM
+				is_subject_of_type = DD_zongdu_muslim_subject
+			}
+		}
+		AND = {
+			is_iraq_prov = yes
+			IRQ = {
+				is_subject_of = FROM
+				is_subject_of_type = DD_zongdu_muslim_subject
+			}
+		}
+		AND = {
+			region = anatolia_region
+			RUM = {
+				is_subject_of = FROM
+				is_subject_of_type = DD_zongdu_muslim_subject
+			}
+		}
+		AND = {
+			region = balkan_region
+			CST = {
+				is_subject_of = FROM
+				is_subject_of_type = DD_zongdu_muslim_subject
+			}
+		}
+		AND = {
+			is_sicily_prov = yes
+			SIM = {
+				is_subject_of = FROM
+				is_subject_of_type = DD_zongdu_muslim_subject
+			}
+		}
+		AND = {
+			region = italy_region
+			ITL = {
+				is_subject_of = FROM
+				is_subject_of_type = DD_zongdu_muslim_subject
+			}
+		}
+		AND = {
+			region = france_region
+			SP6 = {
+				is_subject_of = FROM
+				is_subject_of_type = DD_zongdu_muslim_subject
+			}
+		}
+		AND = {
+			region = arabia_region
+			ARB = {
+				is_subject_of = FROM
+				is_subject_of_type = DD_zongdu_muslim_subject
+			}
+		}
+		AND = {
+			region = caucasia_region
+			GEO = {
+				is_subject_of = FROM
+				is_subject_of_type = DD_zongdu_muslim_subject
+			}
+		}
+		AND = {
+			OR = {
+				region = persia_region
+				region = khorasan_region
+			}
+			PER = {
+				is_subject_of = FROM
+				is_subject_of_type = DD_zongdu_muslim_subject
+			}
+		}
+	}
+}
+is_sicily_prov = {
+	OR = {
+		area = sicily_area
+		area = western_sicily_area
+		area = naples_area
+		area = calabria_area
+		area = apulia_area
+	}
+}
+is_iraq_prov = {
+	OR = {
+		area = al_jazira_area
+		area = iraq_arabi_area
+		area = basra_area
+	}
+}
+is_syria_prov = {
+	OR = {
+		area = syria_area
+		area = aleppo_area
+		area = trans_jordan_area
+		area = palestine_area
+		area = syrian_desert_area
+	}
+}
+is_tunisia_prov = {
+	OR = {
+		area = tunisia_area
+		area = north_saharan_area
+		area = djerba_area
+		area = fezzan_area
+		area = tripolitania_area
+	}
+}
+is_algiers_prov = {
+	OR = {
+		area = algiers_area
+		area = barbary_coast_area
+		area = hautes_plaines_area
+		area = kabylia_area
+		area = ouled_nail_area
+	}
+}
+is_morocco_prov = {
+	OR = {
+		area = northern_morocco_area
+		area = southern_morocco_area
+		area = western_morocco_area
+		area = marrekesh_area
+		area = sus_area
+		area = tafilalt_area
+	}
+}
+DD_normal_culture_trigger = {
+	NOT = {
+		nationalism = 1
+	}
+	NOT = {
+		unrest = 0
+	}
+	NOT = {
+		culture_group = ROOT
+	}
+	religion = ROOT
+}
 is_cursader_tag = {
 	OR = {
 		tag = LAE
@@ -31,7 +432,7 @@ is_england_prov = {
 		area = east_anglia_area
 	}
 }
-is_golden_age = {
+DD_is_golden_age = {
     OR = {
         has_had_golden_age = yes
         in_golden_age = yes
@@ -625,6 +1026,7 @@ is_north_italy_prov = {
 		area = liguria_area
 		area = piedmont_area
 		area = emilia_romagna_area
+		
 	}
 }
 is_south_italy_prov = {
@@ -806,7 +1208,7 @@ DD_ADU_has_active_adm_center = {
 DD_ADU_S_for_mecca = {
 	if = {
 		limit = {
-			ROOT = {
+			owner = {
 				has_country_flag = DD_ADU_42a
 			}
 		}
@@ -821,7 +1223,7 @@ DD_ADU_S_for_mecca = {
 DD_ADU_S_for_yemen = {
 	if = {
 		limit = {
-			ROOT = {
+			owner = {
 				has_country_flag = DD_ADU_43a
 			}
 		}

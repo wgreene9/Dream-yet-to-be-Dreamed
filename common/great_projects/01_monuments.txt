@@ -258,15 +258,13 @@ stonehenge = {
 			province_is_or_accepts_religion_group = {
 				religion_group = pagan
 			}
-			AND = {
-				OR = {
-					culture = roman
-					culture = anglois
-					culture = english
-				}
-				province_is_or_accepts_culture = yes
-			}
+			culture_group = british
+			culture_group = gaelic
+			culture_group = french
+			culture = west_saxons
+			culture = englalond_sca
 		}
+		province_is_or_accepts_culture = yes
 	}
 
 	#what to do when it's built
@@ -285,15 +283,13 @@ stonehenge = {
 			province_is_or_accepts_religion_group = {
 				religion_group = pagan
 			}
-			AND = {
-				OR = {
-					culture = roman
-					culture = anglois
-					culture = english
-				}
-				province_is_or_accepts_culture = yes
-			}
+			culture_group = british
+			culture_group = gaelic
+			culture_group = french
+			culture = west_saxons
+			culture = englalond_sca
 		}
+		province_is_or_accepts_culture = yes
 	}
 
 	#can our country upgrade it?
@@ -302,15 +298,13 @@ stonehenge = {
 			province_is_or_accepts_religion_group = {
 				religion_group = pagan
 			}
-			AND = {
-				OR = {
-					culture = roman
-					culture = anglois
-					culture = english
-				}
-				province_is_or_accepts_culture = yes
-			}
+			culture_group = british
+			culture_group = gaelic
+			culture_group = french
+			culture = west_saxons
+			culture = englalond_sca
 		}
+		province_is_or_accepts_culture = yes
 	}
 
 	#can our country keep it or is it destroyed when we get hold of it?
@@ -507,8 +501,11 @@ tower_of_london = {
 	#can our country use it?
 	can_use_modifiers_trigger = {
 		OR = {
-			culture_group = french
 			culture_group = british
+			culture_group = gaelic
+			culture_group = french
+			culture = west_saxons
+			culture = englalond_sca
 		}
 		province_is_or_accepts_culture = yes
 	}
@@ -516,8 +513,11 @@ tower_of_london = {
 	#can our country upgrade it?
 	can_upgrade_trigger = {
 		OR = {
-			culture_group = french
 			culture_group = british
+			culture_group = gaelic
+			culture_group = french
+			culture = west_saxons
+			culture = englalond_sca
 		}
 		province_is_or_accepts_culture = yes
 	}
@@ -1028,16 +1028,11 @@ parthenon = {
 			province_is_or_accepts_religion_group = {
 				religion_group = pagan
 			}
-			AND = {
-				OR = {
-					culture_group = byzantine
-					culture_group = ERO_rome_group
-					culture = athenian
-					culture = roman
-				}
-				province_is_or_accepts_culture = yes
-			}
+			culture_group = byzantine
+			culture_group = ERO_rome_group
+			culture = athenian
 		}
+		province_is_or_accepts_culture = yes
 	}
 
 	#what to do when it's built
@@ -1065,16 +1060,11 @@ parthenon = {
 			province_is_or_accepts_religion_group = {
 				religion_group = pagan
 			}
-			AND = {
-				OR = {
-					culture_group = byzantine
-					culture_group = ERO_rome_group
-					culture = athenian
-					culture = roman
-				}
-				province_is_or_accepts_culture = yes
-			}
+			culture_group = byzantine
+			culture_group = ERO_rome_group
+			culture = athenian
 		}
+		province_is_or_accepts_culture = yes
 	}
 
 	#can our country upgrade it?
@@ -1083,16 +1073,11 @@ parthenon = {
 			province_is_or_accepts_religion_group = {
 				religion_group = pagan
 			}
-			AND = {
-				OR = {
-					culture_group = byzantine
-					culture_group = ERO_rome_group
-					culture = athenian
-					culture = roman
-				}
-				province_is_or_accepts_culture = yes
-			}
+			culture_group = byzantine
+			culture_group = ERO_rome_group
+			culture = athenian
 		}
+		province_is_or_accepts_culture = yes
 	}
 
 	#can our country keep it or is it destroyed when we get hold of it?
@@ -1626,7 +1611,6 @@ petra = {
 		OR = {
 			culture = al_suryah_arabic
 			culture = bedouin_arabic
-			culture = roman
 		}
 		province_is_or_accepts_culture = yes
 
@@ -1647,7 +1631,6 @@ petra = {
 		OR = {
 			culture = al_suryah_arabic
 			culture = bedouin_arabic
-			culture = roman
 		}
 		province_is_or_accepts_culture = yes
 	}
@@ -1657,7 +1640,6 @@ petra = {
 		OR = {
 			culture = al_suryah_arabic
 			culture = bedouin_arabic
-			culture = roman
 		}
 		province_is_or_accepts_culture = yes
 	}
@@ -2021,7 +2003,6 @@ kremlin = {
 		OR = {
 			culture_group = east_slavic
 			culture_group = slavic
-			culture = roman
 		}
 		province_is_or_accepts_culture = yes
 	}
@@ -2041,7 +2022,6 @@ kremlin = {
 		OR = {
 			culture_group = east_slavic
 			culture_group = slavic
-			culture = roman
 		}
 		province_is_or_accepts_culture = yes
 	}
@@ -2051,7 +2031,6 @@ kremlin = {
 		OR = {
 			culture_group = east_slavic
 			culture_group = slavic
-			culture = roman
 		}
 		province_is_or_accepts_culture = yes
 	}
@@ -2967,8 +2946,25 @@ stpeters_cathedral = {
 
 	#can we build it?
 	build_trigger = {
-		province_is_or_accepts_religion_group = {
-			religion_group = christian
+		if = {
+			limit = { 
+				owner = {
+					has_country_flag = NYDD_ADU_roma
+				}
+			}
+			OR = {
+				province_is_or_accepts_religion_group = {
+					religion_group = christian
+				}
+				province_is_or_accepts_religion_group = {
+					religion_group = muslim
+				}
+			}
+		}
+		else = {
+			province_is_or_accepts_religion_group = {
+				religion_group = christian
+			}
 		}
 	}
 
@@ -2984,15 +2980,49 @@ stpeters_cathedral = {
 
 	#can our country use it?
 	can_use_modifiers_trigger = {
-		province_is_or_accepts_religion_group = {
-			religion_group = christian
+		if = {
+			limit = { 
+				owner = {
+					has_country_flag = NYDD_ADU_roma
+				}
+			}
+			OR = {
+				province_is_or_accepts_religion_group = {
+					religion_group = christian
+				}
+				province_is_or_accepts_religion_group = {
+					religion_group = muslim
+				}
+			}
+		}
+		else = {
+			province_is_or_accepts_religion_group = {
+				religion_group = christian
+			}
 		}
 	}
 
 	#can our country upgrade it?
 	can_upgrade_trigger = {
-		province_is_or_accepts_religion_group = {
-			religion_group = christian
+		if = {
+			limit = { 
+				owner = {
+					has_country_flag = NYDD_ADU_roma
+				}
+			}
+			OR = {
+				province_is_or_accepts_religion_group = {
+					religion_group = christian
+				}
+				province_is_or_accepts_religion_group = {
+					religion_group = muslim
+				}
+			}
+		}
+		else = {
+			province_is_or_accepts_religion_group = {
+				religion_group = christian
+			}
 		}
 	}
 
@@ -3057,6 +3087,22 @@ stpeters_cathedral = {
 		#what effects happen when this tier is achieved
 		on_upgraded = {
 		}
+		conditional_modifier = {
+			tooltip_potential = {
+				owner = {
+					has_mission = NYDD_ADU_roma
+				}
+			}
+			trigger = { 
+				owner = {
+					mission_completed = NYDD_ADU_roma
+				}
+			}
+			modifier = { 
+				tolerance_own = 1
+				monthly_piety_accelerator = 0.001
+			}
+		}
 	}
 
 	tier_2 = {
@@ -3092,6 +3138,22 @@ stpeters_cathedral = {
 					estate = estate_church
 					loyalty = 15
 				}
+			}
+		}
+		conditional_modifier = {
+			tooltip_potential = {
+				owner = {
+					has_mission = NYDD_ADU_roma
+				}
+			}
+			trigger = { 
+				owner = {
+					mission_completed = NYDD_ADU_roma
+				}
+			}
+			modifier = { 
+				tolerance_own = 2
+				monthly_piety_accelerator = 0.002
 			}
 		}
 	}
@@ -3130,6 +3192,22 @@ stpeters_cathedral = {
 					estate = estate_church
 					loyalty = 20
 				}
+			}
+		}
+		conditional_modifier = {
+			tooltip_potential = {
+				owner = {
+					has_mission = NYDD_ADU_roma
+				}
+			}
+			trigger = { 
+				owner = {
+					mission_completed = NYDD_ADU_roma
+				}
+			}
+			modifier = { 
+				tolerance_own = 3
+				monthly_piety_accelerator = 0.003
 			}
 		}
 	}
@@ -6342,8 +6420,8 @@ temple_of_confucius = {
 	#can we build it?
 	build_trigger = {
 		OR = {
-			province_is_or_accepts_religion = {
-				religion = confucianism
+			province_is_or_accepts_religion_group = {
+				religion_group = DD_confucianism_group
 			}
 			has_owner_harmonized_religion = yes
 		}
@@ -6362,8 +6440,8 @@ temple_of_confucius = {
 	#can our country use it?
 	can_use_modifiers_trigger = {
 		OR = {
-			province_is_or_accepts_religion = {
-				religion = confucianism
+			province_is_or_accepts_religion_group = {
+				religion_group = DD_confucianism_group
 			}
 			has_owner_harmonized_religion = yes
 		}
@@ -6372,8 +6450,8 @@ temple_of_confucius = {
 	#can our country upgrade it?
 	can_upgrade_trigger = {
 		OR = {
-			province_is_or_accepts_religion = {
-				religion = confucianism
+			province_is_or_accepts_religion_group = {
+				religion_group = DD_confucianism_group
 			}
 			has_owner_harmonized_religion = yes
 		}
@@ -7098,14 +7176,11 @@ pyramid_of_cheops = {
 			province_is_or_accepts_religion_group = {
 				religion_group = pagan
 			}
-			AND = {
-				OR = {
-					culture_group = turko_semitic
-					culture = roman
-				}
-				province_is_or_accepts_culture = yes
-			}
+			culture_group = ERO_rome_group
+			culture_group = turko_semitic
+			culture_group = DD_haiwai_cg
 		}
+		province_is_or_accepts_culture = yes
 	}
 
 	#what to do when it's built
@@ -7124,13 +7199,9 @@ pyramid_of_cheops = {
 			province_is_or_accepts_religion_group = {
 				religion_group = pagan
 			}
-			AND = {
-				OR = {
-					culture_group = turko_semitic
-					culture = roman
-				}
-				province_is_or_accepts_culture = yes
-			}
+			culture_group = ERO_rome_group
+			culture_group = turko_semitic
+			culture_group = DD_haiwai_cg
 			custom_trigger_tooltip = {
 				tooltip = DD_has_enable_ttt
 				owner = {
@@ -7138,6 +7209,7 @@ pyramid_of_cheops = {
 				}
 			}
 		}
+		province_is_or_accepts_culture = yes
 	}
 
 	#can our country upgrade it?
@@ -7146,13 +7218,9 @@ pyramid_of_cheops = {
 			province_is_or_accepts_religion_group = {
 				religion_group = pagan
 			}
-			AND = {
-				OR = {
-					culture_group = turko_semitic
-					culture = roman
-				}
-				province_is_or_accepts_culture = yes
-			}
+			culture_group = ERO_rome_group
+			culture_group = turko_semitic
+			culture_group = DD_haiwai_cg
 			custom_trigger_tooltip = {
 				tooltip = DD_has_enable_ttt
 				owner = {
@@ -7160,6 +7228,7 @@ pyramid_of_cheops = {
 				}
 			}
 		}
+		province_is_or_accepts_culture = yes
 	}
 
 	#can our country keep it or is it destroyed when we get hold of it?
@@ -9187,7 +9256,6 @@ versailles = {
 	#can we build it?
 	build_trigger = {
 		OR = {
-			culture = roman
 			culture_group = french
 			culture = DD_SP7_french
 			culture = frank_french
@@ -9213,7 +9281,6 @@ versailles = {
 	#can our country use it?
 	can_use_modifiers_trigger = {
 		OR = {
-			culture = roman
 			culture_group = french
 			culture = DD_SP7_french
 			culture = frank_french
@@ -9229,7 +9296,6 @@ versailles = {
 	#can our country upgrade it?
 	can_upgrade_trigger = {
 		OR = {
-			culture = roman
 			culture_group = french
 			culture = DD_SP7_french
 			culture = frank_french
@@ -9462,10 +9528,7 @@ el_escorial = {
 			}
 			always = no
 		}
-		OR = {
-			culture = roman
-			culture_group = iberian
-		}
+		culture_group = iberian
 		province_is_or_accepts_culture = yes
 
 	}
@@ -9482,19 +9545,13 @@ el_escorial = {
 
 	#can our country use it?
 	can_use_modifiers_trigger = {
-		OR = {
-			culture = roman
-			culture_group = iberian
-		}
+		culture_group = iberian
 		province_is_or_accepts_culture = yes
 	}
 
 	#can our country upgrade it?
 	can_upgrade_trigger = {
-		OR = {
-			culture = roman
-			culture_group = iberian
-		}
+		culture_group = iberian
 		province_is_or_accepts_culture = yes
 	}
 
@@ -10040,7 +10097,7 @@ kaaba = {
 
 		#what modifiers are added to the country when we have this project here on this tier
 		country_modifiers = {
-			prestige = 0.1
+			prestige = 0.25
 			religious_unity = 0.1
 		}
 		conditional_modifier = {
@@ -10083,10 +10140,24 @@ kaaba = {
 		}
 		conditional_modifier = {
 			tooltip_potential = {
-				has_province_modifier = DD_ADU_42a_modifier
+				owner = {
+					OR = {
+						has_country_modifier = DD_ADU_42a_modifier
+						overlord = {
+							has_country_modifier = DD_ADU_42a_modifier
+						}
+					}
+				}
 			}
 			trigger = {
-				has_province_modifier = DD_ADU_42a_modifier
+				owner = {
+					OR = {
+						has_country_modifier = DD_ADU_42a_modifier
+						overlord = {
+							has_country_modifier = DD_ADU_42a_modifier
+						}
+					}
+				}
 			}
 			modifier = {
 				tolerance_own = 1
@@ -10119,7 +10190,7 @@ kaaba = {
 
 		#what modifiers are added to the country when we have this project here on this tier
 		country_modifiers = {
-			prestige = 0.25
+			prestige = 0.5
 			religious_unity = 0.15
 			warscore_cost_vs_other_religion = -0.05
 		}
@@ -10163,10 +10234,24 @@ kaaba = {
 		}
 		conditional_modifier = {
 			tooltip_potential = {
-				has_province_modifier = DD_ADU_42a_modifier
+				owner = {
+					OR = {
+						has_country_modifier = DD_ADU_42a_modifier
+						overlord = {
+							has_country_modifier = DD_ADU_42a_modifier
+						}
+					}
+				}
 			}
 			trigger = {
-				has_province_modifier = DD_ADU_42a_modifier
+				owner = {
+					OR = {
+						has_country_modifier = DD_ADU_42a_modifier
+						overlord = {
+							has_country_modifier = DD_ADU_42a_modifier
+						}
+					}
+				}
 			}
 			modifier = {
 				tolerance_own = 2
@@ -10213,7 +10298,7 @@ kaaba = {
 
 		#what modifiers are added to the country when we have this project here on this tier
 		country_modifiers = {
-			prestige = 0.5
+			prestige = 1
 			religious_unity = 0.25
 			warscore_cost_vs_other_religion = -0.1
 		}
@@ -10258,10 +10343,24 @@ kaaba = {
 		}
 		conditional_modifier = {
 			tooltip_potential = {
-				has_province_modifier = DD_ADU_42a_modifier
+				owner = {
+					OR = {
+						has_country_modifier = DD_ADU_42a_modifier
+						overlord = {
+							has_country_modifier = DD_ADU_42a_modifier
+						}
+					}
+				}
 			}
 			trigger = {
-				has_province_modifier = DD_ADU_42a_modifier
+				owner = {
+					OR = {
+						has_country_modifier = DD_ADU_42a_modifier
+						overlord = {
+							has_country_modifier = DD_ADU_42a_modifier
+						}
+					}
+				}
 			}
 			modifier = {
 				tolerance_own = 3
@@ -12755,9 +12854,11 @@ erdene_zuu = {
 
 	can_upgrade_trigger = {
 		OR = {
-			AND = {
+			province_is_or_accepts_religion_group = {
+				religion_group = DD_confucianism_group
+			}
+			province_is_or_accepts_religion = {
 				religion = tengri_pagan_reformed
-				has_owner_religion = yes
 			}
 			province_is_buddhist_or_accepts_buddhism = yes
 		}
@@ -13379,23 +13480,21 @@ gyeongbok_palace = {
 
 	build_trigger = {
 		OR = {
-			AND = {
-				OR = {
-					culture = korean_new
-					culture = korean
-				}
-				province_is_or_accepts_culture = yes
-				OR = {
-					province_is_or_accepts_religion = {
-						religion = confucianism
-					}
-					has_owner_harmonized_religion = yes
-				}
+			province_is_or_accepts_religion_group = {
+				religion_group = DD_confucianism_group
 			}
+			has_owner_harmonized_religion = yes
 			owner = {
 				custom_trigger_tooltip = {
 					tooltip = enable_korean_palace_tt
 					has_country_flag = enable_korean_palace_flag
+				}
+			}
+			AND = {
+				province_is_or_accepts_culture = yes
+				OR = {
+					culture_group = east_asian
+					culture_group = korean_g
 				}
 			}
 		}
@@ -13409,23 +13508,21 @@ gyeongbok_palace = {
 
 	can_use_modifiers_trigger = {
 		OR = {
-			AND = {
-				OR = {
-					culture = korean_new
-					culture = korean
-				}
-				province_is_or_accepts_culture = yes
-				OR = {
-					province_is_or_accepts_religion = {
-						religion = confucianism
-					}
-					has_owner_harmonized_religion = yes
-				}
+			province_is_or_accepts_religion_group = {
+				religion_group = DD_confucianism_group
 			}
+			has_owner_harmonized_religion = yes
 			owner = {
 				custom_trigger_tooltip = {
 					tooltip = enable_korean_palace_tt
 					has_country_flag = enable_korean_palace_flag
+				}
+			}
+			AND = {
+				province_is_or_accepts_culture = yes
+				OR = {
+					culture_group = east_asian
+					culture_group = korean_g
 				}
 			}
 		}
@@ -13433,23 +13530,21 @@ gyeongbok_palace = {
 
 	can_upgrade_trigger = {
 		OR = {
-			AND = {
-				OR = {
-					culture = korean_new
-					culture = korean
-				}
-				province_is_or_accepts_culture = yes
-				OR = {
-					province_is_or_accepts_religion = {
-						religion = confucianism
-					}
-					has_owner_harmonized_religion = yes
-				}
+			province_is_or_accepts_religion_group = {
+				religion_group = DD_confucianism_group
 			}
+			has_owner_harmonized_religion = yes
 			owner = {
 				custom_trigger_tooltip = {
 					tooltip = enable_korean_palace_tt
 					has_country_flag = enable_korean_palace_flag
+				}
+			}
+			AND = {
+				province_is_or_accepts_culture = yes
+				OR = {
+					culture_group = east_asian
+					culture_group = korean_g
 				}
 			}
 		}
@@ -15256,12 +15351,7 @@ qhapaq_nam = {
 	type = monument
 
 	build_trigger = {
-		OR = {
-			culture_group = andean_group
-			culture = cara
-			culture = chachapoyan
-		}
-		province_is_or_accepts_culture = yes
+		
 	}
 
 	on_built = {
@@ -15272,20 +15362,56 @@ qhapaq_nam = {
 
 	can_use_modifiers_trigger = {
 		OR = {
-			culture_group = andean_group
-			culture = cara
-			culture = chachapoyan
+			owner = {
+				custom_trigger_tooltip = {
+					tooltip = DD_has_enable_ttt
+					has_country_flag = qhapaq_nam
+				}
+			}
+			owner = {
+				overlord = {
+					custom_trigger_tooltip = {
+						tooltip = DD_has_enable_ttt
+						has_country_flag = qhapaq_nam
+					}
+				}
+			}
+			AND = {
+				province_is_or_accepts_culture = yes
+				OR = {
+					culture_group = andean_group
+					culture = cara
+					culture = chachapoyan
+				}
+			}
 		}
-		province_is_or_accepts_culture = yes
 	}
 
 	can_upgrade_trigger = {
 		OR = {
-			culture_group = andean_group
-			culture = cara
-			culture = chachapoyan
+			owner = {
+				custom_trigger_tooltip = {
+					tooltip = DD_has_enable_ttt
+					has_country_flag = qhapaq_nam
+				}
+			}
+			owner = {
+				overlord = {
+					custom_trigger_tooltip = {
+						tooltip = DD_has_enable_ttt
+						has_country_flag = qhapaq_nam
+					}
+				}
+			}
+			AND = {
+				province_is_or_accepts_culture = yes
+				OR = {
+					culture_group = andean_group
+					culture = cara
+					culture = chachapoyan
+				}
+			}
 		}
-		province_is_or_accepts_culture = yes
 	}
 
 	keep_trigger = {
@@ -15321,6 +15447,9 @@ qhapaq_nam = {
 			local_friendly_movement_speed = 0.15
 			regiment_recruit_speed = -0.25
 		}
+		region_modifier = {
+			local_friendly_movement_speed = 0.1
+		}
 		country_modifiers = {
 			yearly_authority = 0.1
 			monthly_divine_authority = 0.05
@@ -15343,6 +15472,9 @@ qhapaq_nam = {
 		area_modifier = {
 			local_friendly_movement_speed = 0.33
 			regiment_recruit_speed = -0.5
+		}
+		region_modifier = {
+			local_friendly_movement_speed = 0.15
 		}
 		country_modifiers = {
 			yearly_authority = 0.2
@@ -15367,6 +15499,9 @@ qhapaq_nam = {
 			local_friendly_movement_speed = 0.5
 			regiment_recruit_speed = -0.75
 		}
+		region_modifier = {
+			local_friendly_movement_speed = 0.2
+		}
 		country_modifiers = {
 			yearly_authority = 0.3
 			monthly_divine_authority = 0.15
@@ -15375,17 +15510,17 @@ qhapaq_nam = {
 		}
 		on_upgraded = {
 		}
-		conditional_modifier = {
-			trigger = {
-				owner = {
-					mission_completed = INC_qhapaq_nam
-				}
-			}
-			modifier = {
-				envoy_travel_time = -0.5
-				state_maintenance_modifier = -0.2
-			}
-		}
+		# conditional_modifier = {
+		# 	trigger = {
+		# 		owner = {
+		# 			mission_completed = INC_qhapaq_nam
+		# 		}
+		# 	}
+		# 	modifier = {
+		# 		envoy_travel_time = -0.5
+		# 		state_maintenance_modifier = -0.2
+		# 	}
+		# }
 	}
 }
 
@@ -17167,18 +17302,12 @@ ulm_minster_great_project = {
 	}
 
 	can_use_modifiers_trigger = {
-		OR = {
-			culture_group = germanic
-			culture = roman
-		}
+		culture_group = germanic
 		province_is_or_accepts_culture = yes
 	}
 
 	can_upgrade_trigger = {
-		OR = {
-			culture_group = germanic
-			culture = roman
-		}
+		culture_group = germanic
 		province_is_or_accepts_culture = yes
 	}
 
@@ -17395,7 +17524,6 @@ winter_palace = {
 		OR = {
 			culture_group = east_slavic
 			culture_group = slavic
-			culture = roman
 		}
 		province_is_or_accepts_culture = yes
 	}
@@ -17410,7 +17538,6 @@ winter_palace = {
 		OR = {
 			culture_group = east_slavic
 			culture_group = slavic
-			culture = roman
 		}
 		province_is_or_accepts_culture = yes
 	}
@@ -17419,7 +17546,6 @@ winter_palace = {
 		OR = {
 			culture_group = east_slavic
 			culture_group = slavic
-			culture = roman
 		}
 		province_is_or_accepts_culture = yes
 	}
@@ -18715,8 +18841,9 @@ edinburgh_castle = {
 		OR = {
 			culture_group = british
 			culture_group = gaelic
+			culture = skotland_sca
 			culture = anglois
-			culture = roman
+			culture = island_sca
 		}
 		province_is_or_accepts_culture = yes
 	}
@@ -18731,8 +18858,9 @@ edinburgh_castle = {
 		OR = {
 			culture_group = british
 			culture_group = gaelic
+			culture = skotland_sca
 			culture = anglois
-			culture = roman
+			culture = island_sca
 		}
 		province_is_or_accepts_culture = yes
 	}
@@ -18741,8 +18869,9 @@ edinburgh_castle = {
 		OR = {
 			culture_group = british
 			culture_group = gaelic
+			culture = skotland_sca
 			culture = anglois
-			culture = roman
+			culture = island_sca
 		}
 		province_is_or_accepts_culture = yes
 	}

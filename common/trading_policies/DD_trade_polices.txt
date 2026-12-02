@@ -39,3 +39,44 @@ DD_NED_trader_in_power = {
 	center_of_reformation = yes
 	button_gfx = GFX_Trading_Policy_Max_Profit
 }
+DD_free_trade_tp = {
+	potential = {
+		ROOT = {
+			has_country_flag = DD_free_trade_tp_flag
+		}
+	}
+	can_select = {
+		FROM = {
+			has_trader = ROOT
+		}
+		FROM = {
+			trade_share = { country = ROOT share = 25 }
+		}
+	}
+	can_maintain = {
+		FROM = { 
+			has_trader = ROOT 
+		}
+		FROM = {
+			trade_share = { country = ROOT share = 20 }
+		}
+	}
+
+	trade_power = {
+		duration = -1
+		power_modifier = 0.05
+		key = maximize_profits
+	}
+	countries_with_merchant_modifier = {
+		spy_offence = 0.15
+		improve_relation_modifier = 0.1
+	}
+	node_province_modifier = {
+		siege_ability = 0.05
+		artillery_levels_available_vs_fort= 1
+	}
+
+	show_alert = yes
+	#center_of_reformation = yes
+	button_gfx = GFX_Trading_Policy_Max_Profit
+}

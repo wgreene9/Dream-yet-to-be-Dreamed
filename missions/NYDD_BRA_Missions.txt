@@ -2172,7 +2172,7 @@ NYDD_BRA_mission2_1 = {
 				province_trade_power = 50
 				has_great_project = {
 					type = kiel_canal
-					tier = 2
+					tier = 3
 				}
 			}
 		}
@@ -2920,10 +2920,19 @@ NYDD_BRA_mission2_3 = {
 				has_tax_building_trigger = yes
 				has_courthouse_building_trigger = yes
 				development = 30
-				has_great_project = {
-					type = brandenburg_gate
-					tier = 2
-				}
+				custom_trigger_tooltip = {
+                    tooltip = NYDD_BRA_build_brandenbrug_gate_ttt
+                    OR = {
+                        has_great_project = {
+                            type = brandenburg_gate
+                            tier = 2
+                        }
+                        has_great_project = {
+                            type = brandenburg_gate
+                            tier = 3
+                        }
+                    }
+                }
 			}
 		}
 		provinces_to_highlight = {

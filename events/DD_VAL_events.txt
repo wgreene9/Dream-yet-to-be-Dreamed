@@ -191,7 +191,10 @@ country_event = { # 灾难事件触发器(吞并)
 
 	option = {
 		name = val_events.31.aa
-		VAL = {
+		every_country = {
+			limit = {
+				has_disaster = VAL_disasters_1
+			}
 			country_event = {
 				id = val_events.32
 			}
@@ -241,7 +244,6 @@ country_event = { # 灾难事件(吞并)
 				name = VAL_modifier_19
 				duration = 7300
 			}
-
 		}
 	}
 }
@@ -773,7 +775,10 @@ country_event = { # 切萨雷 波吉亚
 
 	trigger = {
 		AND = {
-			tag = VAL
+			OR = {
+				tag = VAL
+				was_tag = VAL
+			}
 			OR = {
 				has_reform = DD_VAL_valencia_monarch
 				has_reform = DD_VAL_valencia_monarch_reformed

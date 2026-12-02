@@ -1918,6 +1918,15 @@ guiTypes = {
 					clicksound = close_window
 				}
 			}
+			#康沃尔勘探矿脉
+			guiButtonType =	{
+				name ="DD_CRN_mine_gui"
+				scripted = yes
+				position = { x= 490 y = 35 }
+				quadTextureSprite ="GFX_DD_CRN_mine"
+				clicksound = close_window
+				Orientation = "UPPER_LEFT"
+			}
 			#设立水晶工坊
 			guiButtonType =	{
 				name ="DD_BOH_set_glass_workshop_gui"
@@ -3127,6 +3136,233 @@ guiTypes = {
 
 
 				#NYDD 
+				#安达 设立行政中心
+				
+				guiButtonType =	{
+					name ="DD_ADU_set_adm_center_button"
+					scripted = yes
+					position = { x= 30 y = 380 }
+					quadTextureSprite ="GFX_DD_ADU_set_adm_center"
+					clicksound = close_window
+				}
+				iconType =	{
+					name ="DD_ADU_set_adm_center_icon"
+					scripted = yes
+					position = { x= 30 y = 380 }
+					quadTextureSprite ="GFX_DD_ADU_set_adm_center"
+				}
+				#移除中心
+				guiButtonType =	{
+					name ="DD_ADU_remove_adm_center_button"
+					scripted = yes
+					position = { x= 90 y = 380 }
+					quadTextureSprite ="GFX_DD_NED_company_cancel_button"
+					clicksound = close_window
+				}
+
+				#四个互动
+				guiButtonType =	{
+					name ="DD_ADU_adm_center_unrest_button"
+					scripted = yes
+					position = { x= 130 y = 405 }
+					quadTextureSprite ="GFX_DD_NED_com_care_local"
+					clicksound = close_window
+				}
+				guiButtonType =	{
+					name ="DD_ADU_adm_center_religion_button"
+					scripted = yes
+					position = { x= 175 y = 405 }
+					quadTextureSprite ="GFX_DD_ADU_adm_center_religion"
+					clicksound = close_window
+				}
+				guiButtonType =	{
+					name ="DD_ADU_adm_center_better_button"
+					scripted = yes
+					position = { x= 220 y = 405 }
+					quadTextureSprite ="GFX_DD_ADU_adm_center_better"
+					clicksound = close_window
+				}
+				guiButtonType =	{
+					name ="DD_ADU_adm_center_defense_button"
+					scripted = yes
+					position = { x= 265 y = 407 }
+					quadTextureSprite ="GFX_DD_NED_com_improve_fort"
+					clicksound = close_window
+				}
+				#安达 设立总督区
+				#设立
+				# guiButtonType =	{
+				# 	name ="DD_ADU_zongdu_shield_gui"
+				# 	scripted = yes
+				# 	position = { x= 30 y = 370 }
+				# 	quadTextureSprite ="GFX_DD_ADU_zongdu_shield"
+				# 	clicksound = close_window
+				# }
+				
+				#名字 代入感
+				iconType =	{
+					name ="DD_ADU_zongdu_name_gui"
+					scripted = yes
+					position = { x= 115 y = 370 }
+					quadTextureSprite ="GFX_DD_ADU_zongdu_name"
+				}
+				instantTextBoxType = {
+					name ="DD_ADU_zongdu_name_empty"
+					scripted = yes
+					position = { x= 190 y = 380 }
+					textureFile = ""
+					font = "vic_18"
+					maxWidth = 150
+					maxHeight = 50
+					format = left
+					fixedsize = yes
+					scripted = yes
+					alwaystransparent = yes
+				}
+				#四个互动
+				guiButtonType =	{
+					name ="DD_ADU_set_zongdu_or_give_prov_button"
+					scripted = yes
+					position = { x= 130 y = 405 }
+					quadTextureSprite ="GFX_DD_NED_com_support_dev"
+					clicksound = close_window
+				}
+				guiButtonType =	{
+					name ="DD_ADU_give_all_province_to_subject_button"
+					scripted = yes
+					position = { x= 175 y = 405 }
+					quadTextureSprite ="GFX_DD_NED_com_care_local"
+					clicksound = close_window
+				}
+				guiButtonType =	{
+					name ="DD_ADU_lock_province_button"
+					scripted = yes
+					position = { x= 218 y = 402 }
+					quadTextureSprite ="GFX_DD_ADU_lock_buttons"
+					clicksound = close_window
+				}
+				guiButtonType =	{
+					name ="DD_ADU_seize_province_from_subject_button"
+					scripted = yes
+					position = { x= 265 y = 402 }
+					quadTextureSprite ="GFX_DD_ADU_seize_land"
+					clicksound = close_window
+				}
+				#所有行省的图标，增加代入感。
+				guiButtonType =	{
+					name ="DD_ADU_zongdu_shield_MGB"
+					scripted = yes
+					position = { x= 30 y = 370 }
+					quadTextureSprite ="GFX_DD_ADU_zongdu_shield"
+					clicksound = close_window
+				}
+				guiButtonType =	{
+					name ="DD_ADU_zongdu_shield_MOR"
+					scripted = yes
+					position = { x= 30 y = 370 }
+					quadTextureSprite ="GFX_DD_ADU_zongdu_shield"
+					clicksound = close_window
+				}
+				guiButtonType =	{
+					name ="DD_ADU_zongdu_shield_TLC"
+					scripted = yes
+					position = { x= 30 y = 370 }
+					quadTextureSprite ="GFX_DD_ADU_zongdu_shield"
+					clicksound = close_window
+				}
+				guiButtonType =	{
+					name ="DD_ADU_zongdu_shield_TUN"
+					scripted = yes
+					position = { x= 30 y = 370 }
+					quadTextureSprite ="GFX_DD_ADU_zongdu_shield"
+					clicksound = close_window
+				}
+				guiButtonType =	{
+					name ="DD_ADU_zongdu_shield_EGY"
+					scripted = yes
+					position = { x= 30 y = 370 }
+					quadTextureSprite ="GFX_DD_ADU_zongdu_shield"
+					clicksound = close_window
+				}
+				guiButtonType =	{
+					name ="DD_ADU_zongdu_shield_SYR"
+					scripted = yes
+					position = { x= 30 y = 370 }
+					quadTextureSprite ="GFX_DD_ADU_zongdu_shield"
+					clicksound = close_window
+				}
+				guiButtonType =	{
+					name ="DD_ADU_zongdu_shield_IRQ"
+					scripted = yes
+					position = { x= 30 y = 370 }
+					quadTextureSprite ="GFX_DD_ADU_zongdu_shield"
+					clicksound = close_window
+				}
+				guiButtonType =	{
+					name ="DD_ADU_zongdu_shield_RUM"
+					scripted = yes
+					position = { x= 30 y = 370 }
+					quadTextureSprite ="GFX_DD_ADU_zongdu_shield"
+					clicksound = close_window
+				}
+				guiButtonType =	{
+					name ="DD_ADU_zongdu_shield_CST"
+					scripted = yes
+					position = { x= 30 y = 370 }
+					quadTextureSprite ="GFX_DD_ADU_zongdu_shield"
+					clicksound = close_window
+				}
+				guiButtonType =	{
+					name ="DD_ADU_zongdu_shield_SIM"
+					scripted = yes
+					position = { x= 30 y = 370 }
+					quadTextureSprite ="GFX_DD_ADU_zongdu_shield"
+					clicksound = close_window
+				}
+				guiButtonType =	{
+					name ="DD_ADU_zongdu_shield_ITL"
+					scripted = yes
+					position = { x= 30 y = 370 }
+					quadTextureSprite ="GFX_DD_ADU_zongdu_shield"
+					clicksound = close_window
+				}
+				guiButtonType =	{
+					name ="DD_ADU_zongdu_shield_SP6"
+					scripted = yes
+					position = { x= 30 y = 370 }
+					quadTextureSprite ="GFX_DD_ADU_zongdu_shield"
+					clicksound = close_window
+				}
+				guiButtonType =	{
+					name ="DD_ADU_zongdu_shield_GEO"
+					scripted = yes
+					position = { x= 30 y = 370 }
+					quadTextureSprite ="GFX_DD_ADU_zongdu_shield"
+					clicksound = close_window
+				}
+				guiButtonType =	{
+					name ="DD_ADU_zongdu_shield_ARB"
+					scripted = yes
+					position = { x= 30 y = 370 }
+					quadTextureSprite ="GFX_DD_ADU_zongdu_shield"
+					clicksound = close_window
+				}
+				guiButtonType =	{
+					name ="DD_ADU_zongdu_shield_PER"
+					scripted = yes
+					position = { x= 30 y = 370 }
+					quadTextureSprite ="GFX_DD_ADU_zongdu_shield"
+					clicksound = close_window
+				}
+
+				#空缺 没招了，看看这样能不能覆盖
+				guiButtonType =	{
+					name ="DD_ADU_zongdu_shield_empty_gui"
+					scripted = yes
+					position = { x= 30 y = 370 }
+					quadTextureSprite ="GFX_DD_ADU_zongdu_shield"
+					clicksound = close_window
+				}
 				#设立尼德兰公司
 				guiButtonType =	{
 					name ="DD_NED_VOC_company_button"

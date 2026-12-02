@@ -1,0 +1,195 @@
+defined_text = {
+	name = DD_ADU_Getzoongdu_name
+	random = no
+	text = {
+		trigger = {
+			region = maghreb_region
+			MGB = {
+				
+				is_subject_of_type = DD_zongdu_muslim_subject
+			}
+		}
+		localisation_key = MGB
+	}
+	text = {
+		trigger = {
+			is_morocco_prov = yes
+			MOR = {
+				
+				is_subject_of_type = DD_zongdu_muslim_subject
+			}
+		}
+		localisation_key = MOR
+	}
+	
+	text = {
+		trigger = {
+			is_algiers_prov = yes
+			TLC = {
+				
+				is_subject_of_type = DD_zongdu_muslim_subject
+			}
+		}
+		localisation_key = TLC
+	}
+	
+	text = {
+		trigger = {
+			is_tunisia_prov = yes
+			TUN = {
+				
+				is_subject_of_type = DD_zongdu_muslim_subject
+			}
+		}
+		localisation_key = TUN
+	}
+	
+	text = {
+		trigger = {
+			region = egypt_region
+			EGY = {
+				
+				is_subject_of_type = DD_zongdu_muslim_subject
+			}
+		}
+		localisation_key = EGY
+	}
+	
+	text = {
+		trigger = {
+			is_syria_prov = yes
+			SYR = {
+				
+				is_subject_of_type = DD_zongdu_muslim_subject
+			}
+		}
+		localisation_key = SYR
+	}
+	
+	text = {
+		trigger = {
+			is_iraq_prov = yes
+			IRQ = {
+				
+				is_subject_of_type = DD_zongdu_muslim_subject
+			}
+		}
+		localisation_key = IRQ
+	}
+	
+	text = {
+		trigger = {
+			region = anatolia_region
+			RUM = {
+				is_subject_of_type = DD_zongdu_muslim_subject
+				NOT = {
+					has_country_flag = DD_ADU_balkan_belong_RUM_flag_subject
+				}
+			}
+			any_country = {
+				has_country_flag = DD_ADU_balkan_belong_RUM_flag
+			}
+		}
+		localisation_key = ANATOLIA_NAME
+	}
+	text = {
+		trigger = {
+			OR = {
+				region = anatolia_region
+				region = balkan_region
+			}
+			RUM = {
+				has_country_flag = DD_ADU_balkan_belong_RUM_flag_subject
+				is_subject_of_type = DD_zongdu_muslim_subject
+			}
+		}
+		localisation_key = RUM
+	}
+	
+	text = {
+		trigger = {
+			region = balkan_region
+			CST = {
+				
+				is_subject_of_type = DD_zongdu_muslim_subject
+			}
+		}
+		localisation_key = CST
+	}
+	
+	text = {
+		trigger = {
+			is_sicily_prov = yes
+			SIM = {
+				
+				is_subject_of_type = DD_zongdu_muslim_subject
+			}
+		}
+		localisation_key = SIM
+	}
+	
+	text = {
+		trigger = {
+			region = italy_region
+			is_sicily_prov = no
+			ITL = {
+				
+				is_subject_of_type = DD_zongdu_muslim_subject
+			}
+		}
+		localisation_key = ITL
+	}
+	
+	text = {
+		trigger = {
+			region = france_region
+			SP6 = {
+				
+				is_subject_of_type = DD_zongdu_muslim_subject
+			}
+		}
+		localisation_key = SP6
+	}
+	
+	text = {
+		trigger = {
+			region = caucasia_region
+			GEO = {
+				
+				is_subject_of_type = DD_zongdu_muslim_subject
+			}
+		}
+		localisation_key = GEO
+	}
+	
+	text = {
+		trigger = {
+			region = arabia_region
+			ARB = {
+				
+				is_subject_of_type = DD_zongdu_muslim_subject
+			}
+		}
+		localisation_key = ARB
+	}
+	
+	text = {
+		trigger = {
+			OR = {
+				region = persia_region
+				region = khorasan_region
+			}
+			PER = {
+				
+				is_subject_of_type = DD_zongdu_muslim_subject
+			}
+		}
+		localisation_key = PER
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = DD_ADU_zongdu_name_empty_no
+	}
+}

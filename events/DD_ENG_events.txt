@@ -493,6 +493,9 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = DD_ENG_10a
+		trigger = {
+			ai = no
+		}
 		every_subject_country = {
 			limit = {
 				OR = {
@@ -667,6 +670,7 @@ country_event = {
 	}
 	option = {
 		name = DD_ENG_14a
+		set_global_flag = DD_ENG_support_CRN_rebel_flag_CRN
 		mil_power_cost = 50
 		custom_tooltip = DD_ENG_14a_tt
 		FRA = {
@@ -711,12 +715,35 @@ country_event = {
 		create_alliance = CRN
 		join_all_defensive_wars_of = CRN
 		set_country_flag = DD_ENG_support_CRN_rebel_flag_3
+		custom_tooltip = DD_ENG_15a_tt
 	}
 	option = {
 		name = DD_ENG_15b
 		add_country_modifier = {
 			name = DD_ENG_15b_modifier
 			duration = 3650
+		}
+	}
+	option = {
+		name = DD_ENG_15c
+		trigger = {
+			ai = no
+		}
+		highlight = yes
+		create_alliance = CRN
+		join_all_defensive_wars_of = CRN
+		set_country_flag = DD_ENG_support_CRN_rebel_flag_3
+		custom_tooltip = " "
+		switch_tag = CRN
+		custom_tooltip = " "
+		custom_tooltip = DD_ENG_15c_tt
+		hidden_effect = {
+			CRN = {
+				country_event = {
+					id = DD_CRN.1
+					days = 3
+				}
+			}
 		}
 	}
 }
@@ -1147,7 +1174,12 @@ country_event = {
 					limit = {
 						has_country_flag = DD_ENG_stand_with_scott_flag
 					}
+					create_subject = {
+						subject_type = vassal
+						subject = SCO
+					}
 					SCO = {
+						grant_independence = yes
 						create_alliance = PREV
 						add_opinion = {
 							who = PREV
@@ -1174,6 +1206,7 @@ country_event = {
 					limit = {
 						has_country_flag = DD_ENG_stand_with_scott_flag_fake
 					}
+					
 					create_subject = {
 						subject_type = vassal
 						subject = SCO
@@ -1188,7 +1221,12 @@ country_event = {
 					limit = {
 						has_country_flag = DD_ENG_stand_with_scott_flag
 					}
+					create_subject = {
+						subject_type = vassal
+						subject = SCO
+					}
 					SCO = {
+						grant_independence = yes
 						create_alliance = PREV
 						add_opinion = {
 							who = PREV
@@ -1522,6 +1560,8 @@ country_event = {
 			duration = -1
 		}
 		custom_tooltip = DD_ENG_33a_tt
+		set_country_flag = DD_FRA_spread_anglois_flag
+		set_country_flag = DD_ENG_spread_anglois_flag
 		DD_change_primary_culture = {
 			culture = anglois
 		}
@@ -2134,7 +2174,10 @@ country_event = {
 					}
 					if = {
 						limit = { 
-							culture = irish
+							OR = {
+								culture = irish
+								culture = hibernian_british
+							}
 						}
 						change_culture = irland_sca
 					}
@@ -2150,12 +2193,21 @@ country_event = {
 					}
 				}
 				every_subject_country = {
-					DD_change_primary_culture = {
-						culture = noroland_british
+					limit = {
+						OR = {
+							primary_culture = irish
+							primary_culture = hibernian_british
+							primary_culture = scottish
+							primary_culture = alba_gaelic
+							primary_culture = highland_scottish
+						}
 					}
 					if = {
 						limit = { 
-							culture = irish
+							OR = {
+								primary_culture = irish
+								primary_culture = hibernian_british
+							}
 						}
 						DD_change_primary_culture = {
 							culture = irland_sca
@@ -2164,9 +2216,9 @@ country_event = {
 					else_if = {
 						limit = { 
 							OR = {
-								culture = scottish
-								culture = alba_gaelic
-								culture = highland_scottish
+								primary_culture = scottish
+								primary_culture = alba_gaelic
+								primary_culture = highland_scottish
 							}
 						}
 						DD_change_primary_culture = {
@@ -2208,20 +2260,22 @@ country_event = {
 					if = {
 						limit = { 
 							OR = {
-								culture = island_sca
-								culture = yovik_sca
+								primary_culture = island_sca
+								primary_culture = yovik_sca
 							}
 						}
 						DD_change_primary_culture = {
 							culture = nord_british
 						}
 					}
-					else = {
+					else_if = {
+						limit = {
+							culture_group = scandinavian
+						}
 						DD_change_primary_culture = {
 							culture = noroland_british
 						}
 					}
-					
 				}
 			}
 			add_accepted_culture_or_dip_power = {
@@ -2583,6 +2637,9 @@ country_event = {
 			limit = { 
 				has_country_flag = DD_ENG_stay_away_ireland_flag
 				culture_group = british
+				any_province = {
+					culture = irish
+				}
 			}
 			custom_tooltip = DD_ENG_47a_tt1
 			custom_tooltip = DD_ENG_81c_tt
@@ -2605,6 +2662,12 @@ country_event = {
 					has_country_flag = DD_ENG_stay_away_with_scott_flag
 				}
 				culture_group = british
+				any_province = {
+					OR = {
+						culture = alba_gaelic
+						culture = highland_scottish
+					}
+				}
 			}
 			custom_tooltip = DD_ENG_47a_tt2
 			custom_tooltip = DD_ENG_80c_tt
@@ -3121,6 +3184,11 @@ country_event = {
 				duration = -1
 			}
             change_culture = yovik_sca
+			add_base_tax = 1
+			add_permanent_province_modifier = {
+				name = DD_viking_settement_modifier
+				duration = -1
+			}
 		}
 		custom_tooltip = DD_ENG_55a_tt
 	}
@@ -3238,12 +3306,12 @@ country_event = {
 		}
 		hidden_effect = {
 			remove_country_modifier = DD_ENG_18a_modifier
+			add_country_modifier = {
+				name = DD_ENG_56d_modifier
+				duration = -1
+			}
 		}
 		custom_tooltip = DD_ENG_56d_tt2
-		add_country_modifier = {
-			name = DD_ENG_56d_modifier
-			duration = -1
-		}
 		custom_tooltip = DD_ENG_56d_tt
 	}
 }
@@ -4204,6 +4272,9 @@ country_event = {
     }
     option = {
 		name = DD_ENG_80c
+		trigger = {
+			culture_group = british
+		}
         change_ruler_stat = {
             type = mil
             amount = 1
@@ -4230,6 +4301,9 @@ country_event = {
     }
     option = {
 		name = DD_ENG_80d
+		trigger = {
+			culture_group = british
+		}
         change_ruler_stat = {
             type = dip
             amount = 1
@@ -4303,6 +4377,9 @@ country_event = {
     }
     option = {
         name = DD_ENG_81c
+		trigger = {
+			culture_group = british
+		}
         change_ruler_stat = {
             type = adm
             amount = 1
@@ -4349,6 +4426,13 @@ country_event = {
     option = {
 		name = DD_ENG_82b
         custom_tooltip = DD_ENG_82b_tt
+		tooltip = {
+			add_base_tax = 1
+			add_permanent_province_modifier = {
+				name = DD_viking_settement_modifier
+				duration = -1
+			}
+		}
         hidden_effect = {
             every_province = {
                 limit = {
@@ -4356,6 +4440,11 @@ country_event = {
                     culture = highland_scottish
                 }
                 change_culture = island_sca
+				add_base_tax = 1
+				add_permanent_province_modifier = {
+					name = DD_viking_settement_modifier
+					duration = -1
+				}
             }
         }
         add_accepted_culture_or_dip_power = {
@@ -4492,10 +4581,21 @@ country_event = {
 	}
     option = {
 		name = DD_ENG_83f
-        add_ruler_modifier = {
-            name = DD_ENG_83f_modifier
-            duration = -1
-        }
+		trigger = {
+			NOT = {
+				has_ruler_modifier = DD_ENG_happy_iron_fist_modifier
+			}
+		}
+		if = {
+			limit = { 
+				has_ruler_modifier = DD_ENG_happy_iron_fist_modifier
+			}
+			remove_country_modifier = DD_ENG_happy_iron_fist_modifier
+			add_ruler_modifier = {
+				name = DD_ENG_83f_modifier
+				duration = -1
+			}
+		}
 	}
 }
 
@@ -4543,17 +4643,114 @@ country_event = {
 	}
 }
 
-#85
+#85 不列颠教会
 country_event = {
 	id = DD_ENG.85
 	title = DD_ENG_85_t
 	desc = DD_ENG_85_d
-	picture = BATTLE_eventPicture
+	picture = ANGLICAN_SERMON_eventPicture
 
 	is_triggered_only = yes
 	option = {
 		name = DD_ENG_85a
-
+		hidden_effect = {
+			every_subject_country = {
+				limit = {
+					religion = ROOT
+				}
+				change_religion = anglican
+				capital_scope = {
+					change_religion = anglican
+				}
+			}
+		}
+		enable_religion = anglican
+		change_religion = anglican
+		if = {
+			limit = {
+				capital_scope = {
+					can_have_center_of_reformation_trigger = {
+						RELIGION = anglican
+					}
+				}
+			}
+			capital_scope = {
+				change_religion = anglican
+				add_reform_center = anglican
+				add_permanent_province_modifier = {
+					name = "religious_zeal_at_conv"
+					duration = 9000
+				}
+			}
+		}
+		else = {
+			random_owned_province = {
+				limit = {
+					can_have_center_of_reformation_trigger = {
+						RELIGION = anglican
+					}
+				}
+				change_religion = anglican
+				add_reform_center = anglican
+				add_permanent_province_modifier = {
+					name = "religious_zeal_at_conv"
+					duration = 9000
+				}
+			}
+		}
+		random_owned_province = {
+			limit = {
+				religion = catholic
+			}
+			change_religion = anglican
+			add_permanent_province_modifier = {
+				name = "religious_zeal_at_conv"
+				duration = 9000
+			}
+		}
+		add_country_modifier = {
+			name = "conversion_zeal"
+			duration = 3650
+		}
+		add_years_of_income = 1
+		if = {
+			limit = {
+				religion = catholic
+			}
+			reverse_add_opinion = { who = PAP modifier = opinion_upset_pope }
+		}
+		every_country = {
+			limit = {
+				NOT = {
+					is_subject_of = ROOT
+				}
+				capital_scope = {
+					OR = {
+						region = france_region
+						region = low_countries_region
+						region = british_isles_region
+					}
+				}
+				religion_group = christian
+			}
+			add_opinion = {
+				who = ROOT
+				modifier = "anglican_evangelism_opinion"
+			}
+		}
+		add_country_modifier = {
+			name = "anglican_evangelism"
+			duration = 3650
+		}
+	}
+	option = {
+		name = DD_ENG_85b
+		trigger = {
+			ai = no
+		}
+		add_prestige_or_monarch_power = {
+			amount = 10
+		}
 	}
 }
 

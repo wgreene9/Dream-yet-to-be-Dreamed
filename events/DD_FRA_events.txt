@@ -3493,6 +3493,16 @@ country_event = {
 	}
 	after = {
 		clr_country_flag = DD_FRA_inherit_appanage_unlock
+		if = {
+			limit = { 
+				overlord_of = NED
+			}
+			NED = {
+				DD_change_primary_culture = {
+					culture = dutch_french
+				}
+			}
+		}
 	}
 
 	option = {
@@ -4036,6 +4046,18 @@ country_event = {
 	}
 	after = {
 		clr_country_flag = DD_FRA_inherit_appanage_unlock
+		if = {
+			limit = { 
+				SWI = {
+					is_subject_of = ROOT
+				}
+			}
+			SWI = {
+				DD_change_primary_culture = {
+					culture = swiss_french
+				}
+			}
+		}
 	}
 	option = {
 		name = DD_FRA_51a
@@ -4259,6 +4281,16 @@ country_event = {
 	}
 	after = {
 		clr_country_flag = DD_FRA_inherit_appanage_unlock
+		if = {
+			limit = { 
+				overlord_of = SP8
+			}
+			SP8 = {
+				DD_change_primary_culture = {
+					culture = DD_SP7_french
+				}
+			}
+		}
 	}
 	option = {
 		name = DD_FRA_53a
@@ -4717,6 +4749,12 @@ country_event = {
 						has_country_flag = DD_FRA_spread_anglois_flag_scotland
 					}
 				}
+				AND = {
+					region = british_isles_region
+					owner = {
+						has_country_flag = DD_ENG_spread_anglois_flag
+					}
+				}
 			}
 			OR = {
 				NOT = {
@@ -4750,6 +4788,12 @@ country_event = {
 						}
 						owner = {
 							has_country_flag = DD_FRA_spread_anglois_flag_scotland
+						}
+					}
+					AND = {
+						region = british_isles_region
+						owner = {
+							has_country_flag = DD_ENG_spread_anglois_flag
 						}
 					}
 				}
@@ -7910,9 +7954,10 @@ country_event = {
 			if = {
 				limit = {
 					ai = yes
-					NOT = {
-						any_subject_country = {
-							ai = no
+					france_region = {
+						type = all
+						owner = {
+							ai = yes
 						}
 					}
 				}
@@ -7927,6 +7972,12 @@ country_event = {
 					infantry = ROOT
 					infantry = ROOT
 					infantry = ROOT
+				}
+				add_treasury = 500
+				add_manpower = 10
+				add_country_modifier = {
+					name = DD_FRA_115a_modifier
+					duration = 1825
 				}
 			}
 			declare_war_with_cb = {
@@ -9328,6 +9379,9 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = DD_FRA_146a
+		trigger = {
+			ai = no
+		}
 		every_subject_country = {
 			limit = {
 				has_country_flag = DD_FRA_loser_public_union_flag

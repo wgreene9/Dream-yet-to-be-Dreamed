@@ -1,0 +1,250 @@
+country_decisions = {
+	
+	DD_JIG_control_all_subject = {
+		major = yes
+		potential = {
+			OR = {
+				tag = JIG
+				tag = BIH
+			}
+			NOT = {
+				has_country_flag = DD_JIG_control_all_subject
+			}
+		}
+		allow = {
+			hidden_trigger = {
+				OR = {
+					tag = JIG
+					tag = BIH
+				}
+			}
+			if = {
+				limit = { 
+					tag = JIG
+				}
+				OR = {
+					war_score_against = {
+						who = BIH
+						value = 90
+					}
+					has_won_war_against = {
+						who = BIH
+						max_years_since = 1
+					}
+					AND = {
+						is_at_war = no
+						NOT = {
+							exists = BIH
+						}
+						owns = 466
+					}
+				}
+			}
+			else = {
+				OR = {
+					war_score_against = {
+						who = JIG
+						value = 90
+					}
+					has_won_war_against = {
+						who = JIG
+						max_years_since = 1
+					}
+					AND = {
+						is_at_war = no
+						NOT = {
+							exists = JIG
+						}
+						owns = 466
+					}
+				}
+			}
+			
+		}
+		effect = {
+			set_country_flag = DD_JIG_control_all_subject
+			if = {
+				limit = { 
+					JIG = {
+						exists = yes
+						war_with = ROOT
+					}
+				}
+				white_peace = JIG
+				inherit = JIG
+				hidden_effect = {
+					every_province = {
+						remove_core = JIG
+					}
+				}
+			}
+			if = {
+				limit = { 
+					tag = BIH
+				}
+				set_country_flag = BIH_become_JIG
+				override_country_name = JIG
+				set_government_rank = 3
+				change_government = monarchy
+				add_government_reform = NYDD_JIG_master_reform
+			}
+			every_subject_country = {
+				limit = {
+					OR = {
+						has_reform = NYDD_JIG_mil_subject_reform
+						has_reform = NYDD_JIG_subject_reform
+					}
+				}
+				ROOT = {
+					create_subject = {
+						subject_type = DD_zhuyu_subject
+						subject = PREV
+					}
+				}
+				if = {
+					limit = { 
+						ROOT = {
+							tag = BIH
+						}
+					}
+					add_liberty_desire = -50
+				}
+			}
+		}
+	}
+	DD_JIG_nation = {
+		major = yes
+		potential = {
+			culture_group = DD_zhuyu_cg
+			OR = {
+				has_reform = NYDD_JIG_mil_subject_reform
+				has_reform = NYDD_JIG_subject_reform
+			}
+			NOT = {
+				tag = JIG
+			}
+			NOT = {
+				tag = BIH
+			}
+			NOT = { has_country_flag = formed_JIG_flag }
+		}
+		provinces_to_highlight = {
+			OR = {
+				culture_group = DD_zhuyu_cg
+				AND = {
+					owned_by = BIH
+					owner = {
+						has_country_flag = BIH_become_JIG
+					}
+				}
+				owned_by = JIG
+			}
+			NOT = {
+				owned_by = ROOT
+			}
+		}
+		allow = {
+			culture_group = DD_zhuyu_cg
+			OR = {
+				has_reform = NYDD_JIG_mil_subject_reform
+				has_reform = NYDD_JIG_subject_reform
+			}
+			owns_core_province = 466
+			is_free_or_tributary_trigger = yes
+            is_at_war = no
+			NOT = {
+				exists = JIG
+			}
+			if = {
+				limit = { 
+					BIH = {
+						has_country_flag = BIH_become_JIG
+					}
+				}
+				NOT = {
+					exists = BIH
+				}
+			}
+			num_of_owned_provinces_with = {
+				value = 20
+				culture_group = DD_zhuyu_cg
+			}
+		} 
+		effect = {
+			set_government_rank = 3
+			add_prestige_or_monarch_power = {
+				amount = 100
+			}
+			if = {
+				limit = { 
+					tag = BIH
+				}
+				override_country_name = JIG
+			}
+			else = {
+				DD_on_change_tag = {
+					tag = JIG
+				}
+				swap_free_idea_group = yes
+				on_change_tag_effect = yes
+			}
+			custom_tooltip = " "
+			change_government = monarchy
+			add_government_reform = NYDD_JIG_master_reform
+			swap_non_generic_missions = yes
+			remove_non_electors_emperors_from_empire_effect = yes
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			set_country_flag = formed_JIG_flag
+			custom_tooltip = " "
+			russia_region = {
+				add_permanent_claim = ROOT
+			}
+			ruthenia_region = {
+				add_permanent_claim = ROOT
+			}
+			ural_region = {
+				add_permanent_claim = ROOT
+			}
+			crimea_region = {
+				add_permanent_claim = ROOT
+			}
+			caucasia_region = {
+				add_permanent_claim = ROOT
+			}
+			central_asia_region = {
+				add_permanent_claim = ROOT
+			}
+			custom_tooltip = " "
+			country_event = {
+				id = DD_steppe.1
+			}
+			hidden_effect = {
+				if = {
+					limit = { 
+						BIH = {
+							has_country_flag = BIH_become_JIG
+						}
+					}
+					BIH = {
+						restore_country_name = yes
+						clr_country_flag = BIH_become_JIG
+					}
+				}
+				every_country = {
+					limit = {
+						has_reform = NYDD_JIG_master_reform
+					}
+					add_government_reform = NYDD_JIG_subject_reform
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 400
+	}
+	
+}

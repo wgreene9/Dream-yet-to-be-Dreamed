@@ -1,4 +1,204 @@
 country_decisions = {
+	
+	DD_ADU_release_HIN = {
+		major = yes
+		potential = {
+			has_country_flag = allow_DD_ADU_release_HIN_flag
+			NOT = {
+				has_country_flag = DD_ADU_release_HIN
+			}
+		}
+		provinces_to_highlight = {
+			superregion = india_superregion
+			NOT = {
+				owned_by = ROOT
+			}
+		}
+		allow = {
+			hidden_trigger = {
+				has_country_flag = allow_DD_ADU_release_HIN_flag
+			}
+			OR = {
+				NOT = {
+					exists = HIN
+				}
+				overlord_of = HIN
+			}
+			is_at_war = no
+			num_of_owned_provinces_with = {
+				value = 20
+				superregion = india_superregion
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = DD_ADU_release_HIN_modifier
+				duration = -1
+			}
+			set_country_flag = DD_ADU_release_HIN
+			hidden_effect = {
+				if = {
+					limit = {
+						NOT = {
+							exists = HIN
+						}
+					}
+					every_province = {
+						limit = {
+							NOT = {
+								superregion = india_superregion
+							}
+						}
+						remove_core = HIN
+					}
+					random_owned_province = {
+						limit = {
+							superregion = india_superregion
+						}
+						add_core = HIN
+						remove_core = ROOT
+					}
+					every_owned_province = {
+						limit = {
+							superregion = india_superregion
+							is_core = ROOT
+							DD_ADU_S_for_mecca = yes
+							DD_ADU_S_for_yemen = yes
+						}
+						add_core = HIN
+						remove_core = ROOT
+					}
+				}
+			}
+			release = HIN
+			create_subject = {
+				subject_type = commercial_enterprise
+				subject = HIN
+			}
+			hidden_effect = {
+				HIN = {
+					change_government = republic
+					add_government_reform = trade_company_government
+					add_republican_tradition = 100
+					NYDD_country_start_effect = yes
+					change_religion = ROOT
+					define_ruler = {
+						change_dip = 4
+					}
+				}
+				every_owned_province = {
+					limit = {
+						superregion = india_superregion
+					}
+					cede_province = HIN
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	DD_ADU_capital_225 = {
+		major = yes
+		potential = {
+			has_country_flag = DD_ADU_capital_225
+			225 = {
+				owned_by = ROOT
+				NOT = {
+					is_capital_of = ROOT
+				}
+			}
+		}
+		allow = {
+			hidden_trigger = {
+				has_country_flag = DD_ADU_capital_225
+			}
+			225 = {
+				owned_by = ROOT
+				controlled_by = ROOT
+				is_state_core = ROOT
+				is_state = yes
+			}
+			is_at_war = no
+		}
+		provinces_to_highlight = {
+			province_id = 225
+		}
+		effect = {
+			set_capital = 225
+			225 = {
+				add_base_3_development = {
+					amount = 1
+				}
+			}
+			clr_country_flag = DD_ADU_capital_225
+		}
+	}
+	DD_iberia_expal_pirate = {
+		major = yes
+		potential = {
+			capital_scope = {
+				region = iberia_region
+				NOT = {
+					area = baleares_area
+				}
+			}
+			baleares_area = {
+				owned_by = ROOT
+				NOT = {
+					culture_group = ROOT
+				}
+			}
+			NOT = {
+				has_global_flag = DD_iberia_expal_pirate
+			}
+			NOT = {
+				has_government_attribute = is_pirate_republic_reform
+			}
+			NOT = {
+				tag = MJO
+			}
+		}
+		allow = {
+			capital_scope = {
+				region = iberia_region
+			}
+			dip_power_cost = 50
+			baleares_area = {
+				type = all
+				owned_by = ROOT
+				is_core = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			area = baleares_area
+			NOT = {
+				AND = {
+					owned_by = ROOT
+					is_core = ROOT
+				}
+			}
+		}
+		effect = {
+			set_global_flag = DD_iberia_expal_pirate
+			dip_power_cost = 50
+			baleares_area = {
+				if = {
+					limit = { 
+						ROOT = {
+							culture_group = iberian
+						}
+					}
+					change_culture = malueka_iberian
+				}
+				else = {
+					change_culture = ROOT
+				}
+				change_religion = ROOT
+				add_local_autonomy = -25
+			}
+		}
+	}
 	DD_VAL_form_SP4 = {
 		major = yes
 		potential = {
@@ -382,410 +582,411 @@ country_decisions = {
 			set_country_flag = DD_ASU_ai_form_SPA
 		}
 	}
-	DD_ADU_release_MGB = {
-		major = yes
-		potential = {
-			has_country_flag = allow_DD_ADU_release_MGB_flag
-			NOT = {
-				has_country_flag = DD_ADU_release_MGB
-			}
-		}
-		provinces_to_highlight = {
-			region = maghreb_region
-			NOT = {
-				owned_by = ROOT
-			}
-		}
-		allow = {
-			hidden_trigger = {
-				has_country_flag = allow_DD_ADU_release_MGB_flag
-			}
-			OR = {
-				NOT = {
-					exists = MGB
-				}
-				overlord_of = MGB
-			}
-			if = {
-				limit = {
-					culture_group = maghrebi
-				}
-				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-					value = 40
-					region = maghreb_region
-				}
-			}
-			else = {
-				num_of_owned_provinces_with = {
-					value = 40
-					region = maghreb_region
-				}
-			}
+	# 已有特殊UI代替，无需决议释放。
+	# DD_ADU_release_MGB = {
+	# 	major = yes
+	# 	potential = {
+	# 		has_country_flag = allow_DD_ADU_release_MGB_flag
+	# 		NOT = {
+	# 			has_country_flag = DD_ADU_release_MGB
+	# 		}
+	# 	}
+	# 	provinces_to_highlight = {
+	# 		region = maghreb_region
+	# 		NOT = {
+	# 			owned_by = ROOT
+	# 		}
+	# 	}
+	# 	allow = {
+	# 		hidden_trigger = {
+	# 			has_country_flag = allow_DD_ADU_release_MGB_flag
+	# 		}
+	# 		OR = {
+	# 			NOT = {
+	# 				exists = MGB
+	# 			}
+	# 			overlord_of = MGB
+	# 		}
+	# 		if = {
+	# 			limit = {
+	# 				culture_group = maghrebi
+	# 			}
+	# 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+	# 				value = 40
+	# 				region = maghreb_region
+	# 			}
+	# 		}
+	# 		else = {
+	# 			num_of_owned_provinces_with = {
+	# 				value = 40
+	# 				region = maghreb_region
+	# 			}
+	# 		}
 
-		}
-		effect = {
-			custom_tooltip = DD_ADU_release_MGB_tt
-			set_country_flag = DD_ADU_release_MGB
-			if = {
-				limit = {
-					NOT = {
-						exists = MGB
-					}
-					culture_group = maghrebi
-					any_subject_country = {
-						culture_group = maghrebi
-						capital_scope = {
-							region = maghreb_region
-						}
-					}
-				}
-				random_subject_country = {
-					limit = {
-						culture_group = maghrebi
-						capital_scope = {
-							region = maghreb_region
-						}
-					}
-					change_tag = MGB
-				}
-				every_subject_country = {
-					limit = {
-						culture_group = maghrebi
-						capital_scope = {
-							region = maghreb_region
-						}
-						NOT = {
-							tag = MGB
-						}
-					}
-					MGB = {
-						inherit = PREV
-					}
-				}
-				hidden_effect = {
-					every_owned_province = {
-						limit = {
-							region = maghreb_region
-						}
-						add_core = MGB
-						cede_province = MGB
-						remove_core = ROOT
-					}
-				}
-				create_subject = {
-					subject_type = DD_zongdu_muslim_subject
-					subject = MGB
-				}
-			}
-			else = {
-				DD_ADU_release_zongdu = {
-					TAG = MGB
-					REGION = maghreb_region
-				}
-			}
-			MGB = {
-				override_country_name = Ifriqiya
-			}
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	DD_ADU_release_EGY = {
-		major = yes
-		potential = {
-			has_country_flag = allow_DD_ADU_release_EGY_flag
-			NOT = {
-				has_country_flag = DD_ADU_release_EGY
-			}
-		}
-		provinces_to_highlight = {
-			region = egypt_region
-			NOT = {
-				owned_by = ROOT
-			}
-		}
-		allow = {
-			hidden_trigger = {
-				has_country_flag = allow_DD_ADU_release_EGY_flag
-			}
-			OR = {
-				NOT = {
-					exists = EGY
-				}
-				overlord_of = EGY
-			}
-			num_of_owned_provinces_with = {
-				value = 20
-				region = egypt_region
-			}
-		}
-		effect = {
-			set_country_flag = DD_ADU_release_EGY
-			DD_ADU_release_zongdu = {
-				TAG = EGY
-				REGION = egypt_region
-			}
-			EGY = {
-				override_country_name = MISIR_NAME
-			}
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	DD_ADU_release_ITL = {
-		major = yes
-		potential = {
-			has_country_flag = allow_DD_ADU_release_ITL_flag
-			NOT = {
-				has_country_flag = DD_ADU_release_ITL
-			}
-		}
-		provinces_to_highlight = {
-			region = italy_region
-			NOT = {
-				owned_by = ROOT
-			}
-		}
-		allow = {
-			hidden_trigger = {
-				has_country_flag = allow_DD_ADU_release_ITL_flag
-			}
-			OR = {
-				NOT = {
-					exists = ITL
-				}
-				overlord_of = ITL
-			}
-			num_of_owned_provinces_with = {
-				value = 20
-				region = italy_region
-			}
+	# 	}
+	# 	effect = {
+	# 		custom_tooltip = DD_ADU_release_MGB_tt
+	# 		set_country_flag = DD_ADU_release_MGB
+	# 		if = {
+	# 			limit = {
+	# 				NOT = {
+	# 					exists = MGB
+	# 				}
+	# 				culture_group = maghrebi
+	# 				any_subject_country = {
+	# 					culture_group = maghrebi
+	# 					capital_scope = {
+	# 						region = maghreb_region
+	# 					}
+	# 				}
+	# 			}
+	# 			random_subject_country = {
+	# 				limit = {
+	# 					culture_group = maghrebi
+	# 					capital_scope = {
+	# 						region = maghreb_region
+	# 					}
+	# 				}
+	# 				change_tag = MGB
+	# 			}
+	# 			every_subject_country = {
+	# 				limit = {
+	# 					culture_group = maghrebi
+	# 					capital_scope = {
+	# 						region = maghreb_region
+	# 					}
+	# 					NOT = {
+	# 						tag = MGB
+	# 					}
+	# 				}
+	# 				MGB = {
+	# 					inherit = PREV
+	# 				}
+	# 			}
+	# 			hidden_effect = {
+	# 				every_owned_province = {
+	# 					limit = {
+	# 						region = maghreb_region
+	# 					}
+	# 					add_core = MGB
+	# 					cede_province = MGB
+	# 					remove_core = ROOT
+	# 				}
+	# 			}
+	# 			create_subject = {
+	# 				subject_type = DD_zongdu_muslim_subject
+	# 				subject = MGB
+	# 			}
+	# 		}
+	# 		else = {
+	# 			DD_ADU_release_zongdu = {
+	# 				TAG = MGB
+	# 				REGION = maghreb_region
+	# 			}
+	# 		}
+	# 		MGB = {
+	# 			override_country_name = Ifriqiya
+	# 		}
+	# 	}
+	# 	ai_will_do = {
+	# 		factor = 1
+	# 	}
+	# }
+	# DD_ADU_release_EGY = {
+	# 	major = yes
+	# 	potential = {
+	# 		has_country_flag = allow_DD_ADU_release_EGY_flag
+	# 		NOT = {
+	# 			has_country_flag = DD_ADU_release_EGY
+	# 		}
+	# 	}
+	# 	provinces_to_highlight = {
+	# 		region = egypt_region
+	# 		NOT = {
+	# 			owned_by = ROOT
+	# 		}
+	# 	}
+	# 	allow = {
+	# 		hidden_trigger = {
+	# 			has_country_flag = allow_DD_ADU_release_EGY_flag
+	# 		}
+	# 		OR = {
+	# 			NOT = {
+	# 				exists = EGY
+	# 			}
+	# 			overlord_of = EGY
+	# 		}
+	# 		num_of_owned_provinces_with = {
+	# 			value = 20
+	# 			region = egypt_region
+	# 		}
+	# 	}
+	# 	effect = {
+	# 		set_country_flag = DD_ADU_release_EGY
+	# 		DD_ADU_release_zongdu = {
+	# 			TAG = EGY
+	# 			REGION = egypt_region
+	# 		}
+	# 		EGY = {
+	# 			override_country_name = MISIR_NAME
+	# 		}
+	# 	}
+	# 	ai_will_do = {
+	# 		factor = 1
+	# 	}
+	# }
+	# DD_ADU_release_ITL = {
+	# 	major = yes
+	# 	potential = {
+	# 		has_country_flag = allow_DD_ADU_release_ITL_flag
+	# 		NOT = {
+	# 			has_country_flag = DD_ADU_release_ITL
+	# 		}
+	# 	}
+	# 	provinces_to_highlight = {
+	# 		region = italy_region
+	# 		NOT = {
+	# 			owned_by = ROOT
+	# 		}
+	# 	}
+	# 	allow = {
+	# 		hidden_trigger = {
+	# 			has_country_flag = allow_DD_ADU_release_ITL_flag
+	# 		}
+	# 		OR = {
+	# 			NOT = {
+	# 				exists = ITL
+	# 			}
+	# 			overlord_of = ITL
+	# 		}
+	# 		num_of_owned_provinces_with = {
+	# 			value = 20
+	# 			region = italy_region
+	# 		}
 
-		}
-		effect = {
-			if = {
-				limit = {
-					mission_completed = NYDD_ADU_north_italy
-				}
-				custom_tooltip = DD_ADU_release_ITL_tt
-				set_country_flag = DD_ADU_ITL_buff_flag
-			}
-			set_country_flag = DD_ADU_release_ITL
-			DD_ADU_release_zongdu = {
-				TAG = ITL
-				REGION = italy_region
-			}
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	DD_ADU_release_SP6 = {
-		major = yes
-		potential = {
-			has_country_flag = allow_DD_ADU_release_SP6_flag
-			NOT = {
-				has_country_flag = DD_ADU_release_SP6
-			}
-		}
-		provinces_to_highlight = {
-			region = france_region
-			NOT = {
-				owned_by = ROOT
-			}
-		}
-		allow = {
-			hidden_trigger = {
-				has_country_flag = allow_DD_ADU_release_SP6_flag
-			}
-			OR = {
-				NOT = {
-					exists = SP6
-				}
-				overlord_of = SP6
-			}
-			num_of_owned_provinces_with = {
-				value = 30
-				region = france_region
-			}
+	# 	}
+	# 	effect = {
+	# 		if = {
+	# 			limit = {
+	# 				mission_completed = NYDD_ADU_north_italy
+	# 			}
+	# 			custom_tooltip = DD_ADU_release_ITL_tt
+	# 			set_country_flag = DD_ADU_ITL_buff_flag
+	# 		}
+	# 		set_country_flag = DD_ADU_release_ITL
+	# 		DD_ADU_release_zongdu = {
+	# 			TAG = ITL
+	# 			REGION = italy_region
+	# 		}
+	# 	}
+	# 	ai_will_do = {
+	# 		factor = 1
+	# 	}
+	# }
+	# DD_ADU_release_SP6 = {
+	# 	major = yes
+	# 	potential = {
+	# 		has_country_flag = allow_DD_ADU_release_SP6_flag
+	# 		NOT = {
+	# 			has_country_flag = DD_ADU_release_SP6
+	# 		}
+	# 	}
+	# 	provinces_to_highlight = {
+	# 		region = france_region
+	# 		NOT = {
+	# 			owned_by = ROOT
+	# 		}
+	# 	}
+	# 	allow = {
+	# 		hidden_trigger = {
+	# 			has_country_flag = allow_DD_ADU_release_SP6_flag
+	# 		}
+	# 		OR = {
+	# 			NOT = {
+	# 				exists = SP6
+	# 			}
+	# 			overlord_of = SP6
+	# 		}
+	# 		num_of_owned_provinces_with = {
+	# 			value = 30
+	# 			region = france_region
+	# 		}
 
-		}
-		effect = {
-			custom_tooltip = DD_ADU_release_SP6_tt
-			set_country_flag = DD_ADU_release_SP6
-			DD_ADU_release_zongdu = {
-				TAG = SP6
-				REGION = france_region
-			}
-			hidden_effect = {
-				if = {
-					limit = {
-						culture_group = adulusian_cg
-					}
-					SP6 = {
-						change_primary_culture = franja
-						set_ruler_culture = franja
-					}
-				}
-				else = {
-					SP6 = {
-						change_primary_culture = cosmopolitan_french
-						set_ruler_culture = cosmopolitan_french
-					}
-				}
-			}
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	DD_ADU_release_ARB = {
-		major = yes
-		potential = {
-			has_country_flag = allow_DD_ADU_release_ARB_flag
-			NOT = {
-				has_country_flag = DD_ADU_release_ARB
-			}
-		}
-		provinces_to_highlight = {
-			region = arabia_region
-			NOT = {
-				owned_by = ROOT
-			}
-		}
-		allow = {
-			hidden_trigger = {
-				has_country_flag = allow_DD_ADU_release_ARB_flag
-			}
-			OR = {
-				NOT = {
-					exists = ARB
-				}
-				overlord_of = ARB
-			}
-			num_of_owned_provinces_with = {
-				value = 20
-				region = arabia_region
-			}
-		}
-		effect = {
-			if = {
-				limit = {
-					mission_completed = NYDD_ADU_integrate_arabia
-				}
-				custom_tooltip = DD_ADU_release_ARB_tt
-				set_country_flag = DD_ADU_ARB_buff_flag
-			}
-			set_country_flag = DD_ADU_release_ARB
-			DD_ADU_release_zongdu = {
-				TAG = ARB
-				REGION = arabia_region
-			}
+	# 	}
+	# 	effect = {
+	# 		custom_tooltip = DD_ADU_release_SP6_tt
+	# 		set_country_flag = DD_ADU_release_SP6
+	# 		DD_ADU_release_zongdu = {
+	# 			TAG = SP6
+	# 			REGION = france_region
+	# 		}
+	# 		hidden_effect = {
+	# 			if = {
+	# 				limit = {
+	# 					culture_group = adulusian_cg
+	# 				}
+	# 				SP6 = {
+	# 					change_primary_culture = franja
+	# 					set_ruler_culture = franja
+	# 				}
+	# 			}
+	# 			else = {
+	# 				SP6 = {
+	# 					change_primary_culture = cosmopolitan_french
+	# 					set_ruler_culture = cosmopolitan_french
+	# 				}
+	# 			}
+	# 		}
+	# 	}
+	# 	ai_will_do = {
+	# 		factor = 1
+	# 	}
+	# }
+	# DD_ADU_release_ARB = {
+	# 	major = yes
+	# 	potential = {
+	# 		has_country_flag = allow_DD_ADU_release_ARB_flag
+	# 		NOT = {
+	# 			has_country_flag = DD_ADU_release_ARB
+	# 		}
+	# 	}
+	# 	provinces_to_highlight = {
+	# 		region = arabia_region
+	# 		NOT = {
+	# 			owned_by = ROOT
+	# 		}
+	# 	}
+	# 	allow = {
+	# 		hidden_trigger = {
+	# 			has_country_flag = allow_DD_ADU_release_ARB_flag
+	# 		}
+	# 		OR = {
+	# 			NOT = {
+	# 				exists = ARB
+	# 			}
+	# 			overlord_of = ARB
+	# 		}
+	# 		num_of_owned_provinces_with = {
+	# 			value = 20
+	# 			region = arabia_region
+	# 		}
+	# 	}
+	# 	effect = {
+	# 		if = {
+	# 			limit = {
+	# 				mission_completed = NYDD_ADU_integrate_arabia
+	# 			}
+	# 			custom_tooltip = DD_ADU_release_ARB_tt
+	# 			set_country_flag = DD_ADU_ARB_buff_flag
+	# 		}
+	# 		set_country_flag = DD_ADU_release_ARB
+	# 		DD_ADU_release_zongdu = {
+	# 			TAG = ARB
+	# 			REGION = arabia_region
+	# 		}
 
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	DD_ADU_release_RUM = {
-		major = yes
-		potential = {
-			has_country_flag = allow_DD_ADU_release_RUM_flag
-			NOT = {
-				has_country_flag = DD_ADU_release_RUM
-			}
-		}
-		provinces_to_highlight = {
-			region = anatolia_region
-			NOT = {
-				owned_by = ROOT
-			}
-		}
-		allow = {
-			hidden_trigger = {
-				has_country_flag = allow_DD_ADU_release_RUM_flag
-			}
-			OR = {
-				NOT = {
-					exists = RUM
-				}
-				overlord_of = RUM
-			}
-			num_of_owned_provinces_with = {
-				value = 20
-				region = anatolia_region
-			}
-		}
-		effect = {
-			custom_tooltip = DD_ADU_release_RUM_tt
-			set_country_flag = DD_ADU_release_RUM
-			DD_ADU_release_zongdu = {
-				TAG = RUM
-				REGION = anatolia_region
-			}
-			if = {
-				limit = {
-					has_country_flag = DD_ADU_balkan_belong_RUM_flag
-				}
-				DD_ADU_release_zongdu = {
-					TAG = RUM
-					REGION = balkan_region
-				}
-			}
-			else = {
-				RUM = {
-					override_country_name = ANATOLIA_NAME
-				}
-			}
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
-	DD_ADU_release_PER = {
-		major = yes
-		potential = {
-			has_country_flag = allow_DD_ADU_release_PER_flag
-			NOT = {
-				has_country_flag = DD_ADU_release_PER
-			}
-		}
-		provinces_to_highlight = {
-			region = persia_region
-			NOT = {
-				owned_by = ROOT
-			}
-		}
-		allow = {
-			hidden_trigger = {
-				has_country_flag = allow_DD_ADU_release_PER_flag
-			}
-			OR = {
-				NOT = {
-					exists = PER
-				}
-				overlord_of = PER
-			}
-			num_of_owned_provinces_with = {
-				value = 20
-				region = persia_region
-			}
-		}
-		effect = {
-			custom_tooltip = DD_ADU_release_PER_tt
-			set_country_flag = DD_ADU_release_PER
-			DD_ADU_release_zongdu = {
-				TAG = PER
-				REGION = persia_region
-			}
+	# 	}
+	# 	ai_will_do = {
+	# 		factor = 1
+	# 	}
+	# }
+	# DD_ADU_release_RUM = {
+	# 	major = yes
+	# 	potential = {
+	# 		has_country_flag = allow_DD_ADU_release_RUM_flag
+	# 		NOT = {
+	# 			has_country_flag = DD_ADU_release_RUM
+	# 		}
+	# 	}
+	# 	provinces_to_highlight = {
+	# 		region = anatolia_region
+	# 		NOT = {
+	# 			owned_by = ROOT
+	# 		}
+	# 	}
+	# 	allow = {
+	# 		hidden_trigger = {
+	# 			has_country_flag = allow_DD_ADU_release_RUM_flag
+	# 		}
+	# 		OR = {
+	# 			NOT = {
+	# 				exists = RUM
+	# 			}
+	# 			overlord_of = RUM
+	# 		}
+	# 		num_of_owned_provinces_with = {
+	# 			value = 20
+	# 			region = anatolia_region
+	# 		}
+	# 	}
+	# 	effect = {
+	# 		custom_tooltip = DD_ADU_release_RUM_tt
+	# 		set_country_flag = DD_ADU_release_RUM
+	# 		DD_ADU_release_zongdu = {
+	# 			TAG = RUM
+	# 			REGION = anatolia_region
+	# 		}
+	# 		if = {
+	# 			limit = {
+	# 				has_country_flag = DD_ADU_balkan_belong_RUM_flag
+	# 			}
+	# 			DD_ADU_release_zongdu = {
+	# 				TAG = RUM
+	# 				REGION = balkan_region
+	# 			}
+	# 		}
+	# 		else = {
+	# 			RUM = {
+	# 				override_country_name = ANATOLIA_NAME
+	# 			}
+	# 		}
+	# 	}
+	# 	ai_will_do = {
+	# 		factor = 1
+	# 	}
+	# }
+	# DD_ADU_release_PER = {
+	# 	major = yes
+	# 	potential = {
+	# 		has_country_flag = allow_DD_ADU_release_PER_flag
+	# 		NOT = {
+	# 			has_country_flag = DD_ADU_release_PER
+	# 		}
+	# 	}
+	# 	provinces_to_highlight = {
+	# 		region = persia_region
+	# 		NOT = {
+	# 			owned_by = ROOT
+	# 		}
+	# 	}
+	# 	allow = {
+	# 		hidden_trigger = {
+	# 			has_country_flag = allow_DD_ADU_release_PER_flag
+	# 		}
+	# 		OR = {
+	# 			NOT = {
+	# 				exists = PER
+	# 			}
+	# 			overlord_of = PER
+	# 		}
+	# 		num_of_owned_provinces_with = {
+	# 			value = 20
+	# 			region = persia_region
+	# 		}
+	# 	}
+	# 	effect = {
+	# 		custom_tooltip = DD_ADU_release_PER_tt
+	# 		set_country_flag = DD_ADU_release_PER
+	# 		DD_ADU_release_zongdu = {
+	# 			TAG = PER
+	# 			REGION = persia_region
+	# 		}
 
-		}
-		ai_will_do = {
-			factor = 1
-		}
-	}
+	# 	}
+	# 	ai_will_do = {
+	# 		factor = 1
+	# 	}
+	# }
 	DD_ADU_romadream_british = {
 		major = yes
 		potential = {

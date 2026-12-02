@@ -1032,6 +1032,11 @@ country_decisions = {
 			}
 			custom_tooltip = " "
 			DD_FRA_sprit_peace = yes
+			RHL = {
+				DD_change_primary_culture = {
+					culture = rhinland_french
+				}
+			}
 		}
 	}
 	DD_FRA_SPA_help = {
@@ -1170,6 +1175,7 @@ country_decisions = {
 			dip_power_cost = 50
 			catalonia_area = {
 				add_core = CAT
+				change_culture = DD_ARA_french
 				hidden_effect = {
 					remove_core = ROOT
 					remove_province_modifier = NYDD_FRA_restore_march_modifier
@@ -1192,6 +1198,11 @@ country_decisions = {
 				add_province_modifier = {
 					name = NYDD_FRA_restore_march_modifier2
 					duration = -1
+				}
+			}
+			CAT = {
+				DD_change_primary_culture = {
+					culture = DD_ARA_french
 				}
 			}
 		}

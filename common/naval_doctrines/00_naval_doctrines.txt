@@ -182,6 +182,8 @@ wooden_wall = {
 		is_primitive = no
 		#NOT = { has_country_flag = unlock_norwegian_naval_doctrine }
 		OR = {
+			#因为英格兰路线会变成各种文化组，因此在此始终解锁。
+			has_country_flag = EN3
 			culture_group = british
 			#primary_culture = anglois
 			culture = DD_new_english_culture

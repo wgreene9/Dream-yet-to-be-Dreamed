@@ -258,9 +258,19 @@ NYDD_FRA_mission_1_1 = {
 		}
 		trigger = {
 			236 = {
-				has_great_project = {
-					type = tower_of_london
-					tier = 1
+				OR = {
+					has_great_project = {
+						type = tower_of_london
+						tier = 1
+					}
+					has_great_project = {
+						type = tower_of_london
+						tier = 2
+					}
+					has_great_project = {
+						type = tower_of_london
+						tier = 3
+					}
 				}
 			}
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
@@ -2836,9 +2846,15 @@ NYDD_FRA_mission_2_2 = {
 		trigger = {
 			mission_completed = NYDD_FRA_england
 			236 = {
-				has_great_project = {
-					type = tower_of_london
-					tier = 1
+				OR = {
+					has_great_project = {
+						type = tower_of_london
+						tier = 2
+					}
+					has_great_project = {
+						type = tower_of_london
+						tier = 3
+					}
 				}
 			}
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
@@ -7401,9 +7417,22 @@ NYDD_FRA_mission_5_2 = {
 		}
 		trigger = {
 			183 = {
-				has_great_project = {
-					type = DD_paris_colloge
-					tier = 1
+				custom_trigger_tooltip = {
+					tooltip = NYDD_FRA_college_ttt
+					OR = {
+						has_great_project = {
+							type = DD_paris_colloge
+							tier = 1
+						}
+						has_great_project = {
+							type = DD_paris_colloge
+							tier = 2
+						}
+						has_great_project = {
+							type = DD_paris_colloge
+							tier = 3
+						}
+					}
 				}
 			}
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {

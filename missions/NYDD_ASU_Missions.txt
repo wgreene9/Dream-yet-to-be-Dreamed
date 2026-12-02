@@ -4541,6 +4541,7 @@ NYDD_ASU_mission3_branch_italy_5 = {
 				limit = {
 					overlord_of = PAP
 					is_papal_controller = no
+					religion = catholic
 				}
 				custom_tooltip = NYDD_ASU_protech_roma_ttyes1
 				hidden_effect = {
@@ -7950,11 +7951,7 @@ DD_SPA_mission_common_3 = {
 				}
 				490 = {
 					country_or_non_sovereign_subject_holds = ROOT
-					OR = {
-						has_building = temple
-						has_building = cathedral
-					}
-
+					has_tax_building_trigger = yes
 				}
 			}
 			else = {
@@ -7964,11 +7961,11 @@ DD_SPA_mission_common_3 = {
 			}
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 				value = 5
+				is_city = yes
 				OR = {
 					area = hispaniola_area
 					area = dominica_area
 				}
-				is_city = yes
 			}
 		}
 		effect = {
@@ -9061,6 +9058,12 @@ DD_SPA_mission_common_5 = {
 					has_great_project = {
 						type = DD_salamanca_colloge
 						tier = 2
+					}
+				}
+				216 = {
+					has_great_project = {
+						type = DD_salamanca_colloge
+						tier = 3
 					}
 				}
 				216 = { # school of salamanca

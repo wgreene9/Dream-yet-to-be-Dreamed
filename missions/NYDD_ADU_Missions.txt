@@ -261,6 +261,7 @@ NYDD_ADU_mission_1 = {
 			}
 		}
 		effect = {
+            
 			custom_tooltip = NYDD_ADU_islam_iberia_tt1
 			tooltip = {
 				add_local_autonomy = -50
@@ -338,7 +339,7 @@ NYDD_ADU_mission_1 = {
 			DD_event_preview_option2 = yes
 			tooltip = {
 				create_subject = {
-					subject_type = DD_zongdu_muslim_subject
+					subject_type = incorporated_vassal
 					subject = ML1
 				}
 			}
@@ -477,12 +478,16 @@ NYDD_ADU_mission_1 = {
 			}
 		}
 		effect = {
+			custom_tooltip = NYDD_ADU_roma_tt
+			set_country_flag = NYDD_ADU_roma
 			country_event = {
 				id = DD_ADU.36
 			}
 			DD_event_preview = yes
 			tooltip = {
 				118 = {
+					add_or_upgrade_tax_building = yes
+					custom_tooltip = " "
 					change_culture = ROOT
 					DD_add_religious_center_effect = {
 						religion = sunni
@@ -493,22 +498,37 @@ NYDD_ADU_mission_1 = {
 						has_country_flag = DD_ADU_decentralize_flag
 					}
 					custom_tooltip = DD_ADU_36a_tt
-					set_country_flag = allow_DD_ADU_release_ITL_flag
-					if = {
-						limit = {
-							mission_completed = NYDD_ADU_north_italy
-						}
-						custom_tooltip = DD_ADU_release_ITL_tt
-						set_country_flag = DD_ADU_ITL_buff_flag
-					}
+					set_country_flag = DD_ADU_ITL_buff_flag
 				}
 				else = {
 					118 = {
-						add_province_triggered_modifier = DD_ADU_adm_center
-						custom_tooltip = desc_DD_ADU_adm_center
+						add_province_modifier = {
+							name = DD_ADU_36a_modifier
+							duration = -1
+						}
 					}
 				}
 			}
+            TT_DD_divider = yes
+            if = {
+                limit = { 
+                    has_country_flag = SEW
+                }
+                custom_tooltip = NYDD_ADU_was_yes_SEW
+                custom_tooltip = NYDD_ADU_north_italy_tt
+				hidden_effect = {
+					every_country = {
+						add_aggressive_expansion = {
+							who = ROOT
+							value = -50
+						}
+					}
+				}
+            }
+            else = {
+                custom_tooltip = NYDD_ADU_was_no_SEW
+                custom_tooltip = NYDD_ADU_north_italy_tt
+            }
 		}
 	}
 	NYDD_ADU_dream_italyya = {
@@ -531,6 +551,31 @@ NYDD_ADU_mission_1 = {
 			}
 		}
 		effect = {
+			DD_change_ruler_3_stat = {
+				amount = 1
+			}
+			if = {
+				limit = { 
+					culture_group = iberian
+				}
+				italy_region = {
+					limit = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					add_nationalism = -10
+					add_local_autonomy = -20
+				}
+			}
+			else = {
+				italy_region = {
+					limit = {
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					add_nationalism = -5
+					add_local_autonomy = -10
+				}
+			}
+			custom_tooltip = " "
 			if = {
 				limit = {
 					culture_group = iberian
@@ -557,6 +602,10 @@ NYDD_ADU_mission_1 = {
 					culture_group = maghrebi
 				}
 				custom_tooltip = DD_ADU_maghrebi_path_ttyes
+				add_country_modifier = {
+					name = NYDD_ADU_dream_italyya_modifier
+					duration = 18250
+				}
 				if = {
 					limit = {
 						has_country_flag = DD_ADU_tolerance_flag
@@ -570,6 +619,12 @@ NYDD_ADU_mission_1 = {
 			}
 			else = {
 				custom_tooltip = DD_ADU_maghrebi_path_ttno
+				tooltip = {
+					add_country_modifier = {
+						name = NYDD_ADU_dream_italyya_modifier
+						duration = 18250
+					}
+				}
 				if = {
 					limit = {
 						has_country_flag = DD_ADU_tolerance_flag
@@ -592,9 +647,11 @@ NYDD_ADU_mission_1 = {
 			}
 			else = {
 				custom_tooltip = DD_ADU_andalusi_path_ttno
-				add_country_modifier = {
-					name = NYDD_ADU_dream_italyya_modifier
-					duration = -1
+				tooltip = {
+					add_country_modifier = {
+						name = NYDD_ADU_dream_italyya_modifier
+						duration = -1
+					}
 				}
 			}
 		}
@@ -630,6 +687,11 @@ NYDD_ADU_mission_1 = {
 			}
 		}
 		effect = {
+			add_accepted_culture_or_dip_power = {
+				culture = yemeni_culture
+				free = yes
+			}
+            custom_tooltip = " "
 			add_country_modifier = {
 				name = NYDD_ADU_kill_fadima_modifier
 				duration = -1
@@ -640,34 +702,48 @@ NYDD_ADU_mission_1 = {
 			DD_event_preview = yes
 			DD_event_preview_option1 = yes
 			tooltip = {
-				if = {
-					limit = {
-						has_country_flag = DD_ADU_decentralize_flag
-					}
-					custom_tooltip = DD_ADU_43a_tt
-				}
-				set_country_flag = DD_ADU_43a
 				custom_tooltip = DD_ADU_43a_tt2
-				tooltip = {
-					add_local_autonomy = -25
-					add_nationalism = -10
-					add_province_modifier = {
-						name = DD_ADU_43a_modifier
-						duration = -1
-					}
-				}
+                tooltip = {
+                    change_religion = ROOT
+                    add_local_autonomy = -25
+                    add_nationalism = -10
+                    add_province_modifier = {
+                        name = DD_ADU_43a_modifier
+                        duration = -1
+                    }
+                }
 			}
 			DD_event_preview_option2 = yes
 			tooltip = {
 				custom_tooltip = DD_ADU_43a_tt2
-				tooltip = {
-					add_nationalism = -20
-					add_province_modifier = {
-						name = DD_ADU_43b_modifier
-						duration = -1
-					}
-				}
+                tooltip = {
+                    add_nationalism = -20
+                    add_province_modifier = {
+                        name = DD_ADU_43b_modifier
+                        duration = -1
+                    }
+                }
 			}
+            TT_DD_divider = yes
+            if = {
+                limit = { 
+                    has_country_flag = GRA
+                }
+                custom_tooltip = NYDD_ADU_was_yes_GRA
+                add_country_modifier = {
+                    name = NYDD_ADU_kill_fadima_modifier2
+                    duration = -1
+                }
+            }
+            else = {
+                custom_tooltip = NYDD_ADU_was_no_GRA
+                tooltip = {
+                    add_country_modifier = {
+                        name = NYDD_ADU_kill_fadima_modifier2
+                        duration = -1
+                    }
+                }
+            }
 		}
 	}
 	NYDD_ADU_integrate_arabia = {
@@ -677,25 +753,9 @@ NYDD_ADU_mission_1 = {
 			NYDD_ADU_kill_fadima
 		}
 		trigger = {
-			if = {
-				limit = {
-					has_country_flag = DD_ADU_decentralize_flag
-				}
-				overlord_of = ARB
-				ARB = {
-					NOT = {
-						liberty_desire = 20
-					}
-				}
-				ARB = {
-					has_support_loyalists = yes
-				}
-			}
-			else = {
-				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-					value = 40
-					region = arabia_region
-				}
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 40
+				region = arabia_region
 			}
 		}
 		provinces_to_highlight = {
@@ -729,10 +789,6 @@ NYDD_ADU_mission_1 = {
 				culture = omani_culture
 				free = yes
 			}
-			add_accepted_culture_or_dip_power = {
-				culture = yemeni_culture
-				free = yes
-			}
 			custom_tooltip = " "
 			if = {
 				limit = {
@@ -742,17 +798,64 @@ NYDD_ADU_mission_1 = {
 				set_country_flag = DD_ADU_ARB_buff_flag
 			}
 			else = {
-				arabia_region = {
-					limit = {
-						country_or_non_sovereign_subject_holds = ROOT
-					}
+				custom_tooltip = NYDD_ADU_integrate_arabia_tt
+				set_country_flag = DD_ADU_ARB_buff_flag2
+				tooltip = {
 					add_province_modifier = {
-						name = NYDD_ADU_integrate_arabia_modifier
+						name = DD_ADU_adm_center_reward_modifier_arabia1
 						duration = -1
 					}
 				}
-				TT_NYDD_modifier_affect_future_province_tt = yes
+				custom_tooltip = NYDD_ADU_integrate_arabia_tt2
+				hidden_effect = {
+					if = {
+						limit = { 
+							arabia_region = {
+								owned_by = ROOT
+								has_active_triggered_province_modifier = DD_ADU_adm_center
+							}
+						}
+						if = {
+							limit = { 
+								arabia_region = {
+									has_province_flag = DD_ADU_adm_center_better_button_flag
+								}
+							}
+							arabia_region = {
+								limit = {
+									owned_by = ROOT
+								}
+								add_province_modifier = {
+									name = DD_ADU_adm_center_reward_modifier_arabia2
+									duration = -1
+								}
+							}
+						}
+						else = {
+							arabia_region = {
+								limit = {
+									owned_by = ROOT
+								}
+								add_province_modifier = {
+									name = DD_ADU_adm_center_reward_modifier_arabia1
+									duration = -1
+								}
+							}
+						}
+					}
+				}
+				# arabia_region = {
+				# 	limit = {
+				# 		country_or_non_sovereign_subject_holds = ROOT
+				# 	}
+				# 	add_province_modifier = {
+				# 		name = NYDD_ADU_integrate_arabia_modifier
+				# 		duration = -1
+				# 	}
+				# }
+				# TT_NYDD_modifier_affect_future_province_tt = yes
 			}
+            
 		}
 	}
 }
@@ -1069,6 +1172,23 @@ NYDD_ADU_mission_2 = {
 				duration = 9125
 			}
 			custom_tooltip = NYDD_ADU_invade_italy_tt
+			if = {
+				limit = {
+					culture_group = iberian
+				}
+				custom_tooltip = DD_ADU_latin_path_ttyes
+				add_country_modifier = {
+					name = NYDD_ADU_invade_italy_modifier2
+					duration = 3650
+				}
+			}
+			else = {
+				custom_tooltip = DD_ADU_latin_path_ttno
+				add_country_modifier = {
+					name = NYDD_ADU_invade_italy_modifier2
+					duration = 3650
+				}
+			}
 		}
 	}
 	NYDD_ADU_north_italy = {
@@ -1109,19 +1229,49 @@ NYDD_ADU_mission_2 = {
 					has_country_flag = DD_ADU_decentralize_flag
 				}
 				custom_tooltip = DD_ADU_release_ITL_tt
-				set_country_flag = DD_ADU_ITL_buff_flag
+				set_country_flag = DD_ADU_ITL_buff_flag2
 			}
 			else = {
-				italy_region = {
-					limit = {
-						country_or_non_sovereign_subject_holds = ROOT
-					}
-					add_local_autonomy = -25
-					add_province_modifier = {
-						name = NYDD_ADU_north_italy_modifier
-						duration = -1
+				custom_tooltip = NYDD_ADU_north_italy_tt2
+				hidden_effect = {
+					if = {
+						limit = { 
+							italy_region = {
+								has_active_triggered_province_modifier = DD_ADU_adm_center
+							}
+						}
+						italy_region = {
+							limit = {
+								has_active_triggered_province_modifier = DD_ADU_adm_center
+							}
+							if = {
+								limit = { 
+									has_province_flag = DD_ADU_adm_center_better_button_flag
+								}
+								add_province_modifier = {
+									name = DD_ADU_adm_center_reward_modifier_italy2
+									duration = -1
+								}
+							}
+							else = {
+								add_province_modifier = {
+									name = DD_ADU_adm_center_reward_modifier_italy1
+									duration = -1
+								}
+							}
+						}
 					}
 				}
+				# italy_region = {
+				# 	limit = {
+				# 		country_or_non_sovereign_subject_holds = ROOT
+				# 	}
+				# 	add_local_autonomy = -25
+				# 	add_province_modifier = {
+				# 		name = NYDD_ADU_north_italy_modifier
+				# 		duration = -1
+				# 	}
+				# }
 			}
 			if = {
 				limit = {
@@ -1142,6 +1292,23 @@ NYDD_ADU_mission_2 = {
 				custom_tooltip = DD_ADU_latin_path_ttno
 				custom_tooltip = NYDD_ADU_north_italy_tt
 			}
+            if = {
+                limit = { 
+                    has_country_flag = SEW
+                }
+                custom_tooltip = NYDD_ADU_was_yes_SEW
+                add_country_modifier = {
+                    name = NYDD_ADU_north_italy_modifier2
+                    duration = -1
+                }
+            }
+            else = {
+                custom_tooltip = NYDD_ADU_was_no_SEW
+                add_country_modifier = {
+                    name = NYDD_ADU_north_italy_modifier2
+                    duration = -1
+                }
+            }
 		}
 	}
 	NYDD_ADU_control_twoholyland = {
@@ -1170,19 +1337,12 @@ NYDD_ADU_mission_2 = {
 			}
 		}
 		effect = {
-			if = {
-				limit = {
-					has_country_flag = DD_ADU_decentralize_flag
-				}
-				custom_tooltip = NYDD_ADU_control_twoholyland_tt
-				set_country_flag = allow_DD_ADU_release_ARB_flag
-			}
-			else = {
-				385 = {
-					add_province_triggered_modifier = DD_ADU_adm_center
-					custom_tooltip = desc_DD_ADU_adm_center
-				}
-			}
+			385 = {
+                DD_add_great_project = {
+                    type = kaaba
+                }
+            }
+            custom_tooltip = " "
 			country_event = {
 				id = DD_ADU.42
 			}
@@ -1195,56 +1355,60 @@ NYDD_ADU_mission_2 = {
 					}
 					custom_tooltip = DD_ADU_42a_tt
 				}
-				set_country_flag = DD_ADU_42a
-				medina_area = {
-					limit = {
-						owned_by = ROOT
-					}
-					add_province_modifier = {
-						name = DD_ADU_42a_modifier
-						duration = -1
-					}
+				add_country_modifier = {
+					name = DD_ADU_42a_modifier
+					duration = -1
 				}
-				mecca_area = {
-					limit = {
-						owned_by = ROOT
-					}
-					add_province_modifier = {
-						name = DD_ADU_42a_modifier
-						duration = -1
-					}
-				}
-				385 = {
-					DD_add_great_project = {
-						type = kaaba
-					}
-				}
+				
 				custom_tooltip = " "
+				set_country_flag = DD_ADU_42a
 				custom_tooltip = DD_ADU_42a_tt2
 			}
 			DD_event_preview_option2 = yes
 			tooltip = {
-				medina_area = {
-					limit = {
-						country_or_non_sovereign_subject_holds = ROOT
+				if = {
+					limit = { 
+						has_country_flag = DD_ADU_centralize_flag
 					}
-					add_province_modifier = {
-						name = DD_ADU_42b_modifier
-						duration = -1
-					}
-				}
-				mecca_area = {
-					limit = {
-						country_or_non_sovereign_subject_holds = ROOT
-					}
-					add_province_modifier = {
-						name = DD_ADU_42b_modifier
-						duration = -1
-					}
+					custom_tooltip = DD_ADU_42b_tt
 				}
 				set_country_flag = DD_ADU_42b
 				custom_tooltip = DD_ADU_42a_tt3
 			}
+            TT_DD_divider = yes
+            if = {
+                limit = { 
+                    has_country_flag = GRA
+                }
+                custom_tooltip = NYDD_ADU_was_yes_GRA
+                385 = {
+                    add_province_modifier = {
+                        name = NYDD_ADU_control_twoholyland_modifier
+                        duration = -1
+                    }
+                }
+            }
+            else = {
+                custom_tooltip = NYDD_ADU_was_no_GRA
+                tooltip = {
+                    385 = {
+                        add_province_modifier = {
+                            name = NYDD_ADU_control_twoholyland_modifier
+                            duration = -1
+                        }
+                    }
+                }
+            }
+            if = {
+                limit = { 
+                    has_country_flag = TLT
+                }
+                custom_tooltip = NYDD_ADU_was_yes_TLT
+                add_country_modifier = {
+                    name = NYDD_ADU_control_twoholyland_modifier2
+                    duration = -1
+                }
+            }
 		}
 	}
 	NYDD_ADU_reward_turks = {
@@ -1279,6 +1443,29 @@ NYDD_ADU_mission_2 = {
 			}
 		}
 		effect = {
+			custom_tooltip = DD_SEL_rise_tt
+			hidden_effect = {
+				every_country = {
+					limit = {
+						culture_group = turkish_cg
+					}
+					DD_change_primary_culture = {
+						culture = turkish
+					}
+				}
+				every_province = {
+					limit = {
+						culture_group = turkish_cg
+					}
+					change_culture = turkish
+					change_original_culture = turkish
+				}
+			}
+			add_accepted_culture_or_dip_power = {
+				culture = turkish
+				free = yes
+			}
+			custom_tooltip = " "
 			country_event = {
 				id = DD_ADU.45
 			}
@@ -1298,6 +1485,26 @@ NYDD_ADU_mission_2 = {
 					duration = -1
 				}
 			}
+            TT_DD_divider = yes
+            if = {
+                limit = { 
+                    has_country_flag = BDH
+                }
+                custom_tooltip = NYDD_ADU_was_yes_BDH
+                add_country_modifier = {
+                    name = NYDD_ADU_reward_turks_modifier2
+                    duration = -1
+                }
+            }
+            else = {
+                custom_tooltip = NYDD_ADU_was_no_BDH
+                tooltip = {
+                    add_country_modifier = {
+                        name = NYDD_ADU_reward_turks_modifier2
+                        duration = -1
+                    }
+                }
+            }
 		}
 	}
 	NYDD_ADU_cross_mountains = {
@@ -1323,6 +1530,57 @@ NYDD_ADU_mission_2 = {
 				name = NYDD_ADU_cross_mountains_modifier
 				duration = -1
 			}
+            if = {
+				limit = {
+					has_country_flag = DD_ADU_decentralize_flag
+				}
+				custom_tooltip = NYDD_ADU_cross_mountains_tt1
+			}
+			else = {
+				custom_tooltip = NYDD_ADU_cross_mountains_tt2
+                hidden_effect = {
+					caucasia_region = {
+						limit = {
+							has_active_triggered_province_modifier = DD_ADU_adm_center
+						}
+						if = {
+                            limit = { 
+                                has_province_flag = DD_ADU_adm_center_better_button_flag
+                            }
+                            add_province_modifier = {
+                                name = DD_ADU_adm_center_reward_modifier_caucasia2
+                                duration = -1
+                            }
+                        }
+                        else = {
+                            add_province_modifier = {
+                                name = DD_ADU_adm_center_reward_modifier_caucasia1
+                                duration = -1
+                            }
+                        }
+					}
+				}
+			}
+            TT_DD_divider = yes
+            if = {
+                limit = { 
+                    has_country_flag = BDH
+                }
+                custom_tooltip = NYDD_ADU_was_yes_BDH
+                add_country_modifier = {
+                    name = NYDD_ADU_cross_mountains_modifier2
+                    duration = -1
+                }
+            }
+            else = {
+                custom_tooltip = NYDD_ADU_was_no_BDH
+                tooltip = {
+                    add_country_modifier = {
+                        name = NYDD_ADU_cross_mountains_modifier2
+                        duration = -1
+                    }
+                }
+            }
 		}
 	}
 }
@@ -1849,41 +2107,40 @@ NYDD_ADU_mission_3 = {
 			tooltip = {
 				if = {
 					limit = {
-						has_country_flag = DD_ADU_decentralize_flag
+						has_country_modifier = DD_ADU_7a_modifier
 					}
-					custom_tooltip = DD_ADU_28a_tt
-					set_country_flag = allow_DD_ADU_release_MGB_flag
-					custom_tooltip = DD_ADU_28a_tt5
-					if = {
-						limit = {
-							has_country_modifier = DD_ADU_7a_modifier
-						}
-						custom_tooltip = DD_ADU_28a_tt3
-						custom_tooltip = DD_ADU_28a_tt4
-						set_country_flag = DD_ADU_MGB_reward_flag
+					custom_tooltip = DD_ADU_28a_tt3
+					add_country_modifier = {
+						name = DD_ADU_7a_modifier3
+						duration = -1
 					}
-				}
-				else = {
-					341 = {
-						add_province_triggered_modifier = DD_ADU_adm_center
-						custom_tooltip = desc_DD_ADU_adm_center
-					}
-					if = {
-						limit = {
-							has_country_modifier = DD_ADU_7a_modifier
-						}
-						custom_tooltip = DD_ADU_28a_tt3
-						add_country_modifier = {
-							name = DD_ADU_7a_modifier2
-							duration = -1
-						}
-					}
-					else = {
-						add_country_modifier = {
-							name = DD_ADU_7a_modifier2
+					custom_tooltip = DD_ADU_28a_tt7
+					hidden_effect = {
+						extend_country_modifier = {
+							name = DD_ADU_7a_modifier
 							duration = 9125
 						}
 					}
+				}
+				else = {
+					add_country_modifier = {
+						name = DD_ADU_7a_modifier2
+						duration = -1
+					}
+				}
+				if = {
+					limit = {
+						has_country_flag = DD_ADU_decentralize_flag
+					}
+					custom_tooltip = DD_ADU_28a_tt
+					custom_tooltip = DD_ADU_28a_tt5
+					country_event = {
+						id = DD_ADU.61
+						days = 1
+					}
+				}
+				else = {
+					custom_tooltip = DD_ADU_28a_tt6
 				}
 			}
 
@@ -1908,6 +2165,10 @@ NYDD_ADU_mission_3 = {
 			}
 		}
 		effect = {
+			add_country_modifier = {
+				name = NYDD_ADU_holy_city_modifier
+				duration = -1
+			}
 			arabia_region = {
 				add_permanent_claim = ROOT
 			}
@@ -1969,11 +2230,8 @@ NYDD_ADU_mission_3 = {
 		}
 		trigger = {
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-				value = 10
+				value = 12
 				region = anatolia_region
-			}
-			326 = {
-				country_or_non_sovereign_subject_holds = ROOT
 			}
 		}
 		provinces_to_highlight = {
@@ -1983,6 +2241,10 @@ NYDD_ADU_mission_3 = {
 			}
 		}
 		effect = {
+			add_country_modifier = {
+				name = NYDD_ADU_invade_anatolia_modifier
+				duration = 9125
+			}
 			balkan_region = {
 				add_permanent_claim = ROOT
 			}
@@ -1994,16 +2256,16 @@ NYDD_ADU_mission_3 = {
 				limit = {
 					has_country_flag = DD_ADU_decentralize_flag
 				}
-				custom_tooltip = NYDD_ADU_invade_anatolia_tt
+				custom_tooltip = DD_ADU_release_RUM_tt
 				set_country_flag = allow_DD_ADU_release_RUM_flag
 			}
 			else = {
-				326 = {
-					add_province_triggered_modifier = DD_ADU_adm_center
-					custom_tooltip = desc_DD_ADU_adm_center
-				}
+				# 326 = {
+				# 	add_province_triggered_modifier = DD_ADU_adm_center
+				# 	custom_tooltip = desc_DD_ADU_adm_center
+				# }
+				custom_tooltip = NYDD_ADU_invade_anatolia_tt2
 			}
-
 		}
 	}
 	NYDD_ADU_virtory_eagle = {
@@ -2024,12 +2286,18 @@ NYDD_ADU_mission_3 = {
 			}
 		}
 		provinces_to_highlight = {
-
 		}
 		effect = {
-
-			custom_tooltip = NYDD_MOR_golden_centry_tt
-			set_country_flag = halve_hegemony_requirements
+            DD_halve_hegemony_effect = yes
+			if = {
+				limit = { 
+					has_country_flag = DD_ADU_decentralize_flag
+				}
+				custom_tooltip = NYDD_ADU_virtory_eagle_tt_decen
+			}
+			else = {
+				custom_tooltip = NYDD_ADU_virtory_eagle_tt_cen
+			}
 			if = {
 				limit = {
 					OR = {
@@ -2041,20 +2309,22 @@ NYDD_ADU_mission_3 = {
 					name = ARB_united_islam_upgraded
 					duration = -1
 				}
-				custom_tooltip = NYDD_ADU_virtory_eagle_tt1
-				set_country_flag = DD_ADU_ture_fatewa_flag
+				# custom_tooltip = NYDD_ADU_virtory_eagle_tt1
+				# set_country_flag = DD_ADU_ture_fatewa_flag
 			}
 			else_if = {
 				limit = {
 					has_country_flag = SEW
 				}
 				custom_tooltip = NYDD_ADU_virtory_eagle_tt2
+                set_country_flag = DD_ADU_can_switch_iqta_flag
 			}
 			else_if = {
 				limit = {
 					has_country_flag = BDH
 				}
 				custom_tooltip = NYDD_ADU_virtory_eagle_tt3
+                set_country_flag = DD_ADU_BDH_push_mil_army_flag
 			}
 		}
 	}
@@ -2481,6 +2751,10 @@ NYDD_ADU_mission_4 = {
 			}
 		}
 		effect = {
+			add_country_modifier = {
+				name = NYDD_ADU_destory_HSN_modifier
+				duration = 9125
+			}
 			mashriq_region = {
 				add_permanent_claim = ROOT
 			}
@@ -2521,6 +2795,7 @@ NYDD_ADU_mission_4 = {
 					}
 					cede_province = ROOT
 				}
+				custom_tooltip = " "
 				if = {
 					limit = {
 						has_country_flag = DD_ADU_religious_flag
@@ -2638,14 +2913,13 @@ NYDD_ADU_mission_4 = {
 			NYDD_ADU_destory_HSN
 		}
 		trigger = {
-			num_of_owned_provinces_with = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 				value = 20
 				region = egypt_region
 				NOT = {
 					devastation = 5
 				}
 				num_of_buildings_in_province = 1
-				is_core = ROOT
 			}
 		}
 		provinces_to_highlight = {
@@ -2664,23 +2938,36 @@ NYDD_ADU_mission_4 = {
 			}
 		}
 		effect = {
-			if = {
-				limit = {
-					has_government_attribute = use_caliph_title
-					government = monarchy
-					OR = {
-						reform_level = 4
-						has_reform = NYDD_ADU_law_reform
-					}
+            custom_tooltip = NYDD_MOR_suyishi_tt
+			set_country_flag = DD_allow_suyishi_flag
+			4316 = {
+				add_province_modifier = {
+					name = NYDD_MOR_suyishi_modifier
+					duration = -1
 				}
-				add_government_reform = NYDD_ADU_law_reform2
 			}
+            add_mercantilism_or_monarch_power = {
+                amount = 10
+            }
+			#移动到后续作为新任务奖励
+			# if = {
+			# 	limit = {
+			# 		has_government_attribute = use_caliph_title
+			# 		government = monarchy
+			# 		OR = {
+			# 			reform_level = 4
+			# 			has_reform = NYDD_ADU_law_reform
+			# 		}
+			# 	}
+			# 	add_government_reform = NYDD_ADU_law_reform2
+			# }
 			custom_tooltip = " "
 			if = {
 				limit = {
 					has_country_flag = DD_ADU_decentralize_flag
 				}
-				custom_tooltip = NYDD_ADU_recover_egy_tt
+				#custom_tooltip = NYDD_ADU_recover_egy_tt
+				custom_tooltip = DD_ADU_release_EGY_tt
 				set_country_flag = allow_DD_ADU_release_EGY_flag
 				custom_tooltip = NYDD_ADU_recover_egy_tt2
 			}
@@ -2689,6 +2976,7 @@ NYDD_ADU_mission_4 = {
 					culture = al_misr_arabic
 					free = yes
 				}
+                custom_tooltip = " "
 				egypt_region = {
 					limit = {
 						country_or_non_sovereign_subject_holds = ROOT
@@ -2701,9 +2989,63 @@ NYDD_ADU_mission_4 = {
 				}
 				TT_NYDD_modifier_affect_future_province_tt = yes
 
-				361 = {
-					add_province_triggered_modifier = DD_ADU_adm_center
-					custom_tooltip = desc_DD_ADU_adm_center
+                custom_tooltip = NYDD_ADU_recover_egy_tt3
+                set_country_flag = NYDD_ADU_recover_egy
+                hidden_effect = {
+                    egypt_region = {
+                        limit = {
+                            has_active_triggered_province_modifier = DD_ADU_adm_center
+                        }
+                        if = {
+                            limit = { 
+                                has_province_flag = DD_ADU_adm_center_better_button_flag
+                            }
+                            region = {
+                                limit = {
+                                    owner = {
+                                        mission_completed = NYDD_ADU_claim_andalus
+                                    }
+                                }
+                                add_province_modifier = {
+                                    name = DD_ADU_adm_center_reward_modifier_egypt2
+                                    duration = -1
+                                }
+                            }
+                        }
+                        else = {
+                            region = {
+                                limit = {
+                                    owner = {
+                                        mission_completed = NYDD_ADU_claim_andalus
+                                    }
+                                }
+                                add_province_modifier = {
+                                    name = DD_ADU_adm_center_reward_modifier_egypt1
+                                    duration = -1
+                                }
+                            }
+                        }
+                    }
+                }
+			}
+
+			if = {
+				limit = { 
+					has_country_flag = BDH
+				}
+				custom_tooltip = NYDD_ADU_was_yes_BDH
+				add_country_modifier = {
+					name = NYDD_ADU_recover_egy_modifier3
+					duration = -1
+				}
+			}
+			else = {
+				custom_tooltip = NYDD_ADU_was_no_BDH
+				tooltip = {
+					add_country_modifier = {
+						name = NYDD_ADU_recover_egy_modifier3
+						duration = -1
+					}
 				}
 			}
 		}
@@ -2731,6 +3073,7 @@ NYDD_ADU_mission_4 = {
 				add_or_upgrade_courthouse_building = yes
 				add_or_upgrade_tax_building = yes
 			}
+            custom_tooltip = " "
 			if = {
 				limit = {
 					has_country_flag = DD_ADU_decentralize_flag
@@ -2772,7 +3115,7 @@ NYDD_ADU_mission_4 = {
 			NYDD_ADU_invade_anatolia
 		}
 		trigger = {
-			148 = {
+			151 = {
 				country_or_non_sovereign_subject_holds = ROOT
 			}
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
@@ -2808,25 +3151,31 @@ NYDD_ADU_mission_4 = {
 			tooltip = {
 				151 = {
 					change_religion = ROOT
-					add_devastation = 50
-					add_base_manpower = -2
-					add_base_production = -2
-					add_base_tax = -2
 					change_culture = ROOT
 				}
-				add_country_modifier = {
-					name = DD_ADU_41a_modifier
-					duration = 9125
-				}
-
 				if = {
-					limit = {
-						has_country_flag = DD_ADU_centralize_flag
+					limit = { 
+						culture_group = iberian
 					}
-					148 = {
-						add_province_triggered_modifier = DD_ADU_adm_center
-						custom_tooltip = desc_DD_ADU_adm_center
+					add_country_modifier = {
+						name = DD_ADU_41a_modifier
+						duration = -1
 					}
+				}
+				else = {
+					add_country_modifier = {
+						name = DD_ADU_41a_modifier2
+						duration = -1
+					}
+				}
+				if = {
+					limit = { 
+						has_country_flag = DD_ADU_decentralize_flag
+					}
+					custom_tooltip = DD_ADU_41a_tt2
+				}
+				else = {
+					custom_tooltip = DD_ADU_41a_tt
 				}
 			}
 		}
@@ -2838,41 +3187,20 @@ NYDD_ADU_mission_4 = {
 			NYDD_ADU_great_conquer_again
 		}
 		trigger = {
-			if = {
-				limit = {
-					has_country_flag = DD_ADU_decentralize_flag
-				}
-				OR = {
-					overlord_of = PER
-					calc_true_if = {
-						amount = 2
-						accepted_culture = persian
-						accepted_culture = azerbaijani
-						accepted_culture = astrakhani
-						accepted_culture = khazak
-						accepted_culture = persian
-					}
-				}
-			}
-			else = {
-				calc_true_if = {
-					amount = 2
-					accepted_culture = persian
-					accepted_culture = azerbaijani
-					accepted_culture = astrakhani
-					accepted_culture = khazak
-					accepted_culture = khorasani
-				}
-			}
-			num_of_cavalry = 20
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-				value = 20
-				region = persia_region
+				value = 40
 				religion = ROOT
+				OR = {
+					region = persia_region
+					region = khorasan_region
+				}
 			}
 		}
 		provinces_to_highlight = {
-			region = persia_region
+			OR = {
+				region = persia_region
+				region = khorasan_region
+			}
 			OR = {
 				NOT = {
 					country_or_non_sovereign_subject_holds = ROOT
@@ -2887,6 +3215,49 @@ NYDD_ADU_mission_4 = {
 				name = NYDD_ADU_accept_horde_modifier
 				duration = -1
 			}
+            if = {
+                limit = { 
+                    has_country_flag = DD_ADU_decentralize_flag
+                }
+                custom_tooltip = NYDD_ADU_accept_horde_tt1
+                set_country_flag = allow_DD_ADU_release_PER_flag2
+            }
+            else = {	
+				custom_tooltip = NYDD_ADU_accept_horde_tt3
+				hidden_effect = {
+					persia_region = {
+						limit = {
+							has_active_triggered_province_modifier = DD_ADU_adm_center
+						}
+						if = {
+							limit = { 
+								has_province_flag = DD_ADU_adm_center_better_button_flag
+							}
+							add_province_modifier = {
+								name = DD_ADU_adm_center_reward_modifier_persia4
+								duration = -1
+							}
+						}
+						else = {
+							add_province_modifier = {
+								name = DD_ADU_adm_center_reward_modifier_persia3
+								duration = -1
+							}
+						}
+					}
+				}
+            }
+            TT_DD_divider = yes
+            if = {
+                limit = { 
+                    has_country_flag = TLT
+                }
+                custom_tooltip = NYDD_ADU_was_yes_TLT
+                add_country_modifier = {
+                    name = NYDD_ADU_accept_horde_modifier2
+                    duration = -1
+                }
+            }
 		}
 	}
 }
@@ -3106,10 +3477,10 @@ NYDD_ADU_mission_5 = {
 			NYDD_ADU_claim_andalus
 		}
 		trigger = {
-			num_of_owned_provinces_with = {
-				value = 5
-				region = france_region
-			}
+            num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+                value = 5
+                region = france_region
+            }
 		}
 		provinces_to_highlight = {
 			region = france_region
@@ -3135,7 +3506,7 @@ NYDD_ADU_mission_5 = {
 		}
 		trigger = {
 
-			num_of_owned_provinces_with = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 				value = 20
 				region = france_region
 			}
@@ -3231,6 +3602,39 @@ NYDD_ADU_mission_5 = {
 			}
 		}
 		effect = {
+            if = {
+				limit = {
+					has_country_flag = DD_ADU_decentralize_flag
+				}
+				custom_tooltip = NYDD_ADU_sword_of_islam_tt2
+			}
+			else = {
+				custom_tooltip = NYDD_ADU_sword_of_islam_tt4
+                hidden_effect = {
+					france_region = {
+						limit = {
+							has_active_triggered_province_modifier = DD_ADU_adm_center
+						}
+						if = {
+                            limit = { 
+                                has_province_flag = DD_ADU_adm_center_better_button_flag
+                            }
+                            add_province_modifier = {
+                                name = DD_ADU_adm_center_reward_modifier_france2
+                                duration = -1
+                            }
+                        }
+                        else = {
+                            add_province_modifier = {
+                                name = DD_ADU_adm_center_reward_modifier_france1
+                                duration = -1
+                            }
+                        }
+					}
+				}
+			}
+			set_country_flag = allow_DD_ADU_release_SP6_flag
+
 			custom_tooltip = NYDD_MOR_tuer_revege_tt
 			set_country_flag = cb_spread_islam_flag
 			country_event = {
@@ -3274,19 +3678,7 @@ NYDD_ADU_mission_5 = {
 					duration = -1
 				}
 			}
-			if = {
-				limit = {
-					has_country_flag = DD_ADU_decentralize_flag
-				}
-				custom_tooltip = NYDD_ADU_sword_of_islam_tt2
-				set_country_flag = allow_DD_ADU_release_SP6_flag
-			}
-			else = {
-				183 = {
-					add_province_triggered_modifier = DD_ADU_adm_center
-					custom_tooltip = desc_DD_ADU_adm_center
-				}
-			}
+			
 
 			if = {
 				limit = {
@@ -3323,6 +3715,9 @@ NYDD_ADU_mission_5 = {
 				value = 15
 				DD_is_syria_prov = yes
 			}
+            382 = {
+                country_or_non_sovereign_subject_holds = ROOT
+            }
 		}
 		provinces_to_highlight = {
 			DD_is_syria_prov = yes
@@ -3398,6 +3793,7 @@ NYDD_ADU_mission_5 = {
 		effect = {
 			custom_tooltip = NYDD_ADU_reclaim_two_rivers_tt
 			410 = {
+                change_religion = ROOT
 				DD_add_great_project = {
 					type = DD_wisdom_house
 				}
@@ -3406,6 +3802,11 @@ NYDD_ADU_mission_5 = {
 			khorasan_region = {
 				add_permanent_claim = ROOT
 			}
+            custom_tooltip = " "
+            add_accepted_culture_or_dip_power = {
+                culture = al_iraqiya_arabic
+                free = yes
+            }
 		}
 	}
 	NYDD_ADU_great_conquer_again = {
@@ -3417,11 +3818,17 @@ NYDD_ADU_mission_5 = {
 		trigger = {
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 				value = 20
-				region = persia_region
+				OR = {
+                    region = persia_region
+                    region = khorasan_region
+                }
 			}
 		}
 		provinces_to_highlight = {
-			region = persia_region
+			OR = {
+                region = persia_region
+                region = khorasan_region
+            }
 			NOT = {
 				country_or_non_sovereign_subject_holds = ROOT
 			}
@@ -3459,16 +3866,43 @@ NYDD_ADU_mission_5 = {
 				limit = {
 					has_country_flag = DD_ADU_decentralize_flag
 				}
-				custom_tooltip = NYDD_ADU_great_conquer_again_tt2
+				custom_tooltip = DD_ADU_release_PER_tt
 				set_country_flag = allow_DD_ADU_release_PER_flag
 			}
 			else = {
-				416 = {
-					add_province_triggered_modifier = DD_ADU_adm_center
-					custom_tooltip = desc_DD_ADU_adm_center
+				custom_tooltip = NYDD_ADU_accept_horde_tt2
+				hidden_effect = {
+					persia_region = {
+						limit = {
+							has_active_triggered_province_modifier = DD_ADU_adm_center
+						}
+						if = {
+							limit = { 
+								has_province_flag = DD_ADU_adm_center_better_button_flag
+							}
+							add_province_modifier = {
+								name = DD_ADU_adm_center_reward_modifier_persia2
+								duration = -1
+							}
+						}
+						else = {
+							add_province_modifier = {
+								name = DD_ADU_adm_center_reward_modifier_persia1
+								duration = -1
+							}
+						}
+					}
 				}
 			}
-
+            TT_DD_divider = yes
+            if = {
+                limit = { 
+                    has_country_flag = TLT
+                }
+                custom_tooltip = NYDD_ADU_was_yes_TLT
+                custom_tooltip = NYDD_ADU_great_conquer_again_tt2
+                set_country_flag = DD_TLT_mission_5_nationlism_flag
+            }
 		}
 	}
 	NYDD_ADU_cut_the_knife = {
@@ -3487,12 +3921,24 @@ NYDD_ADU_mission_5 = {
 			NOT = {
 				exists = CHG
 			}
+            NOT = {
+                exists = TIM
+            }
+            NOT = {
+                exists = TI1
+            }
+            NOT = {
+                exists = TI2
+            }
 		}
 		provinces_to_highlight = {
 			OR = {
 				owned_by = ILK
 				owned_by = JLR
 				owned_by = TBR
+                owned_by = TIM
+				owned_by = TI1
+				owned_by = TI2
 			}
 			NOT = {
 				country_or_non_sovereign_subject_holds = ROOT
@@ -3532,6 +3978,1838 @@ NYDD_ADU_mission_5 = {
 				}
 				else = {
 					custom_tooltip = NYDD_ADU_cut_the_knife_ttno
+				}
+			}
+            
+		}
+	}
+}
+
+NYDD_ADU_mission_1_2 = {
+	slot = 1
+	generic = no
+    has_country_shield = yes
+	potential = {
+		OR = {
+			tag = BDH
+			tag = SEW
+			tag = GRA
+			tag = TLT
+			tag = ADU
+		}
+		is_subject = no
+		NOT = { map_setup = map_setup_random }
+	}
+    
+    NYDD_ADU_ture_teach = {
+		icon = per_our_religious_direction
+		position = 15
+		required_missions = {
+		}
+		trigger = {
+			mission_completed = NYDD_ADU_unite_andalus
+			custom_trigger_tooltip = {
+				tooltip = NYDD_ADU_ture_teach_ttt
+				has_country_flag = DD_ADU_start_religiou_war_flag
+			}
+			if = {
+				limit = { 
+					had_country_flag = {
+						flag = DD_ADU_start_religiou_war_flag
+						days = 3650
+					}
+					NOT = {
+						has_country_flag = DD_ADU_religiou_war_hot
+					}
+					NOT = {
+						has_country_flag = DD_ADU_religiou_war_cold
+					}
+				}
+				OR = {
+					NOT = {
+						has_disaster = DD_ADU_religiou_war
+					}
+					AND = {
+						NOT = {
+							has_disaster = DD_ADU_religiou_war_cold
+						}
+						NOT = {
+							has_disaster = DD_ADU_religiou_war_hot
+						}
+					}
+				}
+			}
+			else = {
+				NOT = {
+					has_disaster = DD_ADU_religiou_war
+				}
+			}
+		}
+		
+		effect = {
+			if = {
+				limit = { 
+					has_country_flag = DD_ADU_religiou_war_cold
+				}
+				custom_tooltip = NYDD_ADU_ture_teach_ttyes1
+				add_estate_loyalty = {
+					estate = all
+					loyalty = 10
+				}
+				add_country_modifier = {
+					name = NYDD_ADU_ture_teach_modifier
+					duration = 9125
+				}
+			}
+			else = {
+				custom_tooltip = NYDD_ADU_ture_teach_ttno1
+				tooltip = {
+					add_estate_loyalty = {
+						estate = all
+						loyalty = 10
+					}
+					add_country_modifier = {
+						name = NYDD_ADU_ture_teach_modifier
+						duration = 9125
+					}
+				}
+			}
+			if = {
+				limit = { 
+					has_country_flag = DD_ADU_religiou_war_hot
+				}
+				custom_tooltip = NYDD_ADU_ture_teach_ttyes2
+				add_war_exhaustion = -10
+				add_country_modifier = {
+					name = NYDD_ADU_ture_teach_modifier2
+					duration = 9125
+				}
+			}
+			else = {
+				custom_tooltip = NYDD_ADU_ture_teach_ttno2
+				tooltip = {
+					add_war_exhaustion = -10
+					add_country_modifier = {
+						name = NYDD_ADU_ture_teach_modifier2
+						duration = 9125
+					}
+				}
+			}
+			if = {
+				limit = { 
+					had_country_flag = {
+						flag = DD_ADU_start_religiou_war_flag
+						days = 3650
+					}
+					NOT = {
+						has_country_flag = DD_ADU_religiou_war_hot
+					}
+					NOT = {
+						has_country_flag = DD_ADU_religiou_war_cold
+					}
+				}
+				custom_tooltip = NYDD_ADU_ture_teach_ttyes3
+				country_event = {
+					id = DD_ADU.80
+				}
+				DD_event_preview = yes
+				custom_tooltip = NYDD_ADU_ture_teach_tt
+			}
+		}
+	}
+    NYDD_ADU_new_party = {
+		icon = mission_restore_caliphate_of_cordoba
+		position = 16
+		required_missions = {
+            NYDD_ADU_ture_teach
+		}
+		trigger = {
+            has_institution = renaissance
+			216 = {
+                development = 15
+                owned_by = ROOT
+                OR = {
+                    religion = ROOT
+                    has_province_modifier = estate_dhimmi_guaranteed_autonomy_mod
+                }
+                OR = {
+                    has_building = university
+                    has_great_project = {
+                        type = DD_salamanca_colloge
+                        tier = 1
+                    }
+                    has_great_project = {
+                        type = DD_salamanca_colloge
+                        tier = 2
+                    }
+                    has_great_project = {
+                        type = DD_salamanca_colloge
+                        tier = 3
+                    }
+                }
+            }
+            225 = {
+                development = 15
+                owned_by = ROOT
+                OR = {
+                    religion = ROOT
+                    has_province_modifier = estate_dhimmi_guaranteed_autonomy_mod
+                }
+                OR = {
+                    has_building = university
+                    has_great_project = {
+                        type = DD_cordoba_chruch
+                        tier = 1
+                    }
+                    has_great_project = {
+                        type = DD_cordoba_chruch
+                        tier = 2
+                    }
+                    has_great_project = {
+                        type = DD_cordoba_chruch
+                        tier = 3
+                    }
+                }
+            }
+		}
+		provinces_to_highlight = {
+			OR = {
+                province_id = 216
+                province_id = 225
+            }
+            NOT = {
+                AND = {
+                    development = 15
+                    owned_by = ROOT
+                    OR = {
+                        religion = ROOT
+                        has_province_modifier = estate_dhimmi_guaranteed_autonomy_mod
+                    }
+                    OR = {
+                        has_building = university
+                        has_great_project = {
+                            type = DD_cordoba_chruch
+                            tier = 1
+                        }
+                        has_great_project = {
+                            type = DD_cordoba_chruch
+                            tier = 2
+                        }
+                        has_great_project = {
+                            type = DD_cordoba_chruch
+                            tier = 3
+                        }
+                    }
+                }
+            }
+		}
+		effect = {
+            country_event = {
+                id = DD_ADU.73
+            }
+            DD_event_preview = yes
+            custom_tooltip = NYDD_ADU_new_party_tt
+		}
+	}
+    NYDD_ADU_west_lighthouse = {
+		icon = mission_develop_cordoba
+		position = 17
+		required_missions = {
+			NYDD_ADU_new_party
+            NYDD_ADU_develop_south
+		}
+		trigger = {
+			225 = {
+                owned_by = ROOT
+                development = 30
+                has_trade_building_trigger = yes
+                has_tax_building_trigger = yes
+                has_courthouse_building_trigger = yes
+            }
+            OR = {
+				is_ahead_of_time_in_technology = { tech = adm }
+				is_ahead_of_time_in_technology = { tech = dip }
+				is_ahead_of_time_in_technology = { tech = mil }
+			}
+		}
+		provinces_to_highlight = {
+			province_id = 225
+		}
+		effect = {
+            if = {
+                limit = { 
+                    NOT = {
+                        capital = 225
+                    }
+                }
+                custom_tooltip = NYDD_ADU_west_lighthouse_tt
+                set_country_flag = DD_ADU_capital_225
+            }
+            set_country_flag = NYDD_ADU_west_lighthouse_ptm_flag
+            225 = {
+                change_trade_goods = paper
+                add_prosperity = 100
+                add_province_triggered_modifier = NYDD_ADU_west_lighthouse_ptm
+            }
+            custom_tooltip = NYDD_ADU_west_lighthouse_tt2
+		}
+	}
+	NYDD_ADU_develop_north = {
+		icon = mission_pol_breadbasket_europe
+		position = 18
+		required_missions = {
+			NYDD_ADU_west_lighthouse
+		}
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 10
+				num_of_times_improved = 2
+				region = iberia_region
+				OR = {
+					trade_goods = wool
+					trade_goods = livestock
+				}
+			}
+		}
+		provinces_to_highlight = {
+			region = iberia_region
+			OR = {
+				trade_goods = wool
+				trade_goods = livestock
+			}
+			NOT = {
+				num_of_times_improved = 2
+			}
+		}
+		effect = {
+            custom_tooltip = NYDD_ADU_develop_north_tt
+            4553 = {
+                change_trade_goods = wine
+            }
+            custom_tooltip = " "
+			add_country_modifier = {
+				name = NYDD_ADU_develop_north_modifier2
+				duration = -1
+			}
+			TT_NYDD_owns_province_get_tt = yes
+			tooltip = {
+				change_trade_goods = grain
+				add_base_production = 1
+				add_prosperity = 25
+				add_province_modifier = {
+					name = NYDD_ADU_develop_north_modifier
+					duration = 18250
+				}
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						num_of_times_improved = 2
+						region = iberia_region
+						OR = {
+							trade_goods = wool
+							trade_goods = livestock
+						}
+					}
+					change_trade_goods = grain
+					add_base_production = 1
+					add_prosperity = 25
+					add_province_modifier = {
+						name = NYDD_ADU_develop_north_modifier
+						duration = 18250
+					}
+				}
+                iberia_region = {
+                    limit = {
+                        has_terrain = drylands
+                    }
+                    add_permanent_province_modifier = {
+                        name = NYDD_ADU_develop_north_modifier3
+                        duration = -1
+                    }
+                }
+			}
+		}
+	}
+    NYDD_ADU_goods = {
+		icon = mission_valencian_silk
+		position = 19
+		required_missions = {
+			NYDD_ADU_develop_north
+		}
+		trigger = {
+			223 = {
+                has_production_building_trigger = yes
+                development = 20
+                has_manufactory_trigger = yes
+            }
+            220 = {
+                has_production_building_trigger = yes
+                development = 20
+                has_manufactory_trigger = yes
+            }
+            224 = {
+                has_production_building_trigger = yes
+                development = 20
+                has_manufactory_trigger = yes
+            }
+            227 = {
+                has_production_building_trigger = yes
+                development = 20
+                has_manufactory_trigger = yes
+            }
+            219 = {
+                has_production_building_trigger = yes
+                development = 20
+                has_manufactory_trigger = yes
+            }
+            
+		}
+		provinces_to_highlight = {
+			OR = {
+                province_id = 223
+                province_id = 220
+                province_id = 224
+                province_id = 227
+                province_id = 219
+            }
+            NOT = {
+                OR = {
+                    has_production_building_trigger = yes
+                    development = 20
+                    has_manufactory_trigger = yes
+                }
+            }
+		}
+		effect = {
+            223 = {
+                change_trade_goods = silk
+                add_or_upgrade_production_building = yes
+                add_province_modifier = {
+                    name = NYDD_ADU_goods_modifier_silk
+                    duration = -1
+                }
+            }
+            220 = {
+                change_trade_goods = silk
+                add_or_upgrade_production_building = yes
+                add_province_modifier = {
+                    name = NYDD_ADU_goods_modifier_silk
+                    duration = -1
+                }
+            }
+            224 = {
+                add_or_upgrade_production_building = yes
+                add_province_modifier = {
+                    name = NYDD_ADU_goods_modifier_wine
+                    duration = -1
+                }
+            }
+            227 = {
+                change_trade_goods = naval_supplies
+                add_or_upgrade_production_building = yes
+                add_province_modifier = {
+                    name = NYDD_ADU_goods_modifier_naval
+                    duration = -1
+                }
+            }
+            219 = {
+                add_or_upgrade_production_building = yes
+                add_province_modifier = {
+                    name = NYDD_ADU_goods_modifier_iron
+                    duration = -1
+                }
+            }
+		}
+	}
+    NYDD_ADU_city_work = {
+		icon = spa_dominate_sevilla
+		position = 20
+		required_missions = {
+			NYDD_ADU_goods
+		}
+		trigger = {
+            iberia_region = {
+                type = all
+                owned_by = ROOT
+            }
+			num_of_owned_provinces_with = {
+                value = 20
+                region = iberia_region
+                num_of_buildings_in_province = 3
+                development = 20
+            }
+		}
+		provinces_to_highlight = {
+			region = iberia_region
+            NOT = {
+                OR = {
+                    num_of_buildings_in_province = 3
+                    development = 20
+                }
+            }
+		}
+		effect = {
+            iberia_region = {
+                limit = {
+                    owned_by = ROOT
+                }
+                add_province_modifier = {
+                    name = NYDD_ADU_city_work_modifier
+                    duration = -1
+                }
+            }
+            custom_tooltip = NYDD_ADU_city_work_tt
+		}
+	}
+}
+NYDD_ADU_mission_2_2 = {
+	slot = 2
+	generic = no
+    has_country_shield = yes
+	potential = {
+		OR = {
+			tag = BDH
+			tag = SEW
+			tag = GRA
+			tag = TLT
+			tag = ADU
+		}
+		is_subject = no
+		NOT = { map_setup = map_setup_random }
+	}
+    NYDD_ADU_develop_south = {
+		icon = mission_develop_alhambra
+		position = 16
+		required_missions = {
+		}
+		trigger = {
+			mission_completed = NYDD_ADU_unite_andalus
+			num_of_owned_provinces_with = {
+				value = 5
+				region = iberia_region
+				province_has_center_of_trade_of_level = 2
+				has_trade_building_trigger = yes
+				development = 15
+			}
+		}
+		provinces_to_highlight = {
+			region = iberia_region
+			province_has_center_of_trade_of_level = 1
+			NOT = {
+				OR = {
+					province_has_center_of_trade_of_level = 2
+					has_trade_building_trigger = yes
+					development = 15
+				}
+			}
+		}
+		effect = {
+			225 = {
+				NYDD_add_center_of_trade_level2_effect = yes
+			}
+			224 = {
+				NYDD_add_center_of_trade_level2_effect = yes
+			}
+            custom_tooltip = " "
+            224 = {
+                add_trade_modifier = {
+					who = ROOT
+					duration = -1
+					power = 50
+					key = NYDD_ADU_develop_south_TRADE
+				}
+            }
+			custom_tooltip = " "
+			TT_NYDD_owns_province_get_tt = yes
+			tooltip = {
+				add_base_production = 1
+				add_prosperity = 25
+				add_province_modifier = {
+					name = NYDD_ADU_develop_south_modifier
+					duration = 18250
+				}
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						region = iberia_region
+						province_has_center_of_trade_of_level = 2
+						has_trade_building_trigger = yes
+						development = 15
+					}
+					add_base_production = 1
+					add_prosperity = 25
+					add_province_modifier = {
+						name = NYDD_ADU_develop_south_modifier
+						duration = 18250
+					}
+				}
+			}
+            TT_DD_divider = yes
+            if = {
+                limit = { 
+                    has_country_flag = SEW
+                }
+                custom_tooltip = NYDD_ADU_was_yes_SEW
+                add_mercantilism_or_monarch_power = {
+                    amount = 5
+                }
+                add_country_modifier = {
+                    name = NYDD_ADU_develop_south_modifier2
+                    duration = 18250
+                }
+            }
+            else = {
+                custom_tooltip = NYDD_ADU_was_no_SEW
+                tooltip = {
+                    add_mercantilism_or_monarch_power = {
+                        amount = 5
+                    }
+                    add_country_modifier = {
+                        name = NYDD_ADU_develop_south_modifier2
+                        duration = 18250
+                    }
+                }
+            }
+            custom_tooltip = NYDD_ADU_develop_south_tt
+		}
+	}
+    NYDD_ADU_new_granda = {
+		icon = mission_expel_the_moriscos
+		position = 17
+		required_missions = {
+            NYDD_ADU_dark_sea
+		}
+		trigger = {
+			if = {
+				limit = {
+					exists = NW3
+				}
+				OR = {
+					num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+						value = 10
+						is_city = yes
+						region = colombia_region
+					}
+					AND = {
+						alliance_with = NW3
+						NW3 = {
+							subsidised_percent_amount = {
+								value = 0.25
+							}
+						}
+					}
+				}
+			}
+			else = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					value = 5
+					is_city = yes
+					region = colombia_region
+				}
+			}
+		}
+		provinces_to_highlight = {
+			region = colombia_region
+			OR = {
+				NOT = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				is_city = no
+			}
+		}
+		effect = {
+            south_america_superregion = {
+                add_permanent_claim = ROOT
+            }
+            andes_superregion = {
+                add_permanent_claim = ROOT
+            }
+            custom_tooltip = " "
+			add_country_modifier = {
+				name = NYDD_ADU_new_granda_modifier
+				duration = -1
+			}
+			custom_tooltip = NYDD_MOR_new_granada_tt2
+			set_country_flag = DD_colombia_100_flag
+
+			if = {
+				limit = {
+					alliance_with = NW3
+					NW3 = {
+						subsidised_percent_amount = {
+							value = 0.25
+						}
+					}
+				}
+				if = {
+					limit = {
+						NW3 = {
+							num_of_cities = 10
+							ai = yes
+						}
+					}
+					create_subject = {
+						subject_type = self_governing_colony
+						subject = NW3
+					}
+				}
+				else = {
+					NW3 = {
+						set_country_flag = allow_DD_NW3_to_MOR
+					}
+					custom_tooltip = NYDD_MOR_new_granada_tt1
+					set_country_flag = DD_NW3_become_colony_flag
+				}
+			}
+			else = {
+				set_global_flag = NW3
+				custom_tooltip = NYDD_ADU_new_granda_tt
+				hidden_effect = {
+					if = {
+						limit = { 
+							any_province = {
+								region = colombia_region
+								has_port = yes
+								is_empty = yes
+							}
+						}
+						random_province = {
+							limit = {
+								region = colombia_region
+								has_port = yes
+								is_empty = yes
+							}
+							add_siberian_construction = 1
+						}
+						random_province = {
+							limit = {
+								region = colombia_region
+								has_port = yes
+								is_empty = yes
+							}
+							add_siberian_construction = 1
+						}
+						random_province = {
+							limit = {
+								region = colombia_region
+								has_port = yes
+								is_empty = yes
+							}
+							add_siberian_construction = 1
+						}
+						random_province = {
+							limit = {
+								region = colombia_region
+								has_port = yes
+								is_empty = yes
+							}
+							add_siberian_construction = 1
+						}
+						random_province = {
+							limit = {
+								region = colombia_region
+								has_port = yes
+								is_empty = yes
+							}
+							add_siberian_construction = 1
+						}
+					}
+				}
+			}
+            
+		}
+	}
+    NYDD_ADU_brazil = {
+		icon = mission_colonise_brazil
+		position = 18
+		required_missions = {
+            NYDD_ADU_new_granda
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+                value = 10
+                region = brazil_region
+                is_city = yes
+            }
+		}
+		provinces_to_highlight = {
+			region = brazil_region
+			OR = {
+				NOT = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				is_city = no
+			}
+		}
+		effect = {
+            if = {
+                limit = { 
+                    num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+                        value = 30
+                        region = brazil_region
+                        is_city = yes
+                    }
+                }
+                add_country_modifier = {
+                    name = NYDD_ADU_brazil_modifier
+                    duration = -1
+                }
+            }
+            else = {
+                add_country_modifier = {
+                    name = NYDD_ADU_brazil_modifier
+                    duration = 18250
+                }
+                hidden_effect = {
+                    country_event = {
+                        id = DD_ADU.74
+                        days = 18250
+                    }
+                }
+                custom_tooltip = NYDD_ADU_brazil_tt
+            }
+            custom_tooltip = DD_SPA_brazil_tt
+			set_country_flag = DD_brazil_colony_100_flag
+		}
+	}
+    NYDD_ADU_inca = {
+		icon = mission_potosi_silver
+		position = 19
+		required_missions = {
+            NYDD_ADU_brazil
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+                value = 30
+                is_city = yes
+                OR = {
+                    region = peru_region
+                    region = upper_peru_region
+                }
+            }
+		}
+		provinces_to_highlight = {
+			OR = {
+                region = peru_region
+                region = upper_peru_region
+            }
+			OR = {
+				NOT = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				is_city = no
+			}
+		}
+		effect = {
+            custom_tooltip = NYDD_ADU_inca_tt
+            set_country_flag = qhapaq_nam
+            if = {
+                limit = { 
+                    any_subject_country = {
+                        religion = ROOT
+                        capital_scope = {
+                            OR = {
+                                region = peru_region
+                                region = upper_peru_region
+                            }
+                        }
+                    }
+                }
+                every_subject_country = {
+                    limit = {
+                        religion = ROOT
+                        capital_scope = {
+                            OR = {
+                                region = peru_region
+                                region = upper_peru_region
+                            }
+                        }
+                    }
+                    add_country_modifier = {
+                        name = NYDD_ADU_inca_modifier
+                        duration = 18250
+                    }
+                }
+                TT_NYDD_owns_province_get_tt = yes
+                tooltip = {
+                    add_nationalism = -20
+                    add_local_autonomy = -25
+                }
+            }
+            else = {
+                TT_NYDD_owns_province_get_tt = yes
+                tooltip = {
+                    add_nationalism = -20
+                    add_local_autonomy = -25
+                    add_province_modifier = {
+                        name = NYDD_ADU_inca_modifier2
+                        duration = 18250
+                    }
+                }    
+            }
+            hidden_effect = {
+                every_province = {
+                    limit = {
+                        OR = {
+                            region = peru_region
+                            region = upper_peru_region
+                        }
+                    }
+                    add_nationalism = -20
+                    add_local_autonomy = -25
+                }
+            }
+		}
+	}
+}
+NYDD_ADU_mission_3_2 = {
+	slot = 3
+	generic = no
+    has_country_shield = yes
+	potential = {
+		OR = {
+			tag = BDH
+			tag = SEW
+			tag = GRA
+			tag = TLT
+			tag = ADU
+		}
+		is_subject = no
+		NOT = { map_setup = map_setup_random }
+	}
+    
+    NYDD_ADU_caribbean = {
+		icon = explore_caribbean
+		position = 17
+		required_missions = {
+            NYDD_ADU_dark_sea
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 10
+				region = carribeans_region
+				is_city = yes
+			}
+		}
+		provinces_to_highlight = {
+			region = carribeans_region
+			OR = {
+				NOT = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+				is_city = no
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_ADU_caribbean_modifier
+				duration = 9125
+			}
+			custom_tooltip = NYDD_MJO_set_sail_tt
+
+			hidden_effect = {
+				change_variable = {
+					which = colony_var
+					value = 5
+				}
+			}
+            central_america_superregion = {
+                add_permanent_claim = ROOT
+            }
+		}
+	}
+    NYDD_ADU_mexico = {
+		icon = mission_new_kingdom_of_granada
+		position = 18
+		required_missions = {
+			NYDD_ADU_caribbean
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 20
+				region = mexico_region
+			}
+		}
+		provinces_to_highlight = {
+			region = mexico_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+            add_years_of_income = 2
+			add_country_modifier = {
+				name = NYDD_ADU_mexico_modifier
+				duration = 18250
+			}
+			if = {
+				limit = {
+					any_subject_country = {
+						capital_scope = {
+							region = mexico_region
+						}
+						is_colonial_nation = yes
+					}
+				}
+				random_subject_country = {
+					limit = {
+						capital_scope = {
+							region = mexico_region
+						}
+						is_colonial_nation = yes
+					}
+					tooltip = {
+						add_country_modifier = {
+							name = NYDD_MOR_moxico_modifier2
+							duration = -1
+						}
+					}
+				}
+			}
+			else = {
+				custom_tooltip = NYDD_MOR_moxico_tt
+				tooltip = {
+					add_country_modifier = {
+						name = NYDD_MOR_moxico_modifier2
+						duration = -1
+					}
+				}
+			}
+		}
+	}
+    NYDD_ADU_east_am = {
+		icon = mission_corsairs_of_the_north_sea
+		position = 19
+		required_missions = {
+			NYDD_ADU_mexico
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 10
+                is_city = yes
+				colonial_region = colonial_eastern_america
+			}
+		}
+		provinces_to_highlight = {
+			colonial_region = colonial_eastern_america
+			OR = {
+                NOT = {
+                    country_or_non_sovereign_subject_holds = ROOT
+                }
+                is_city = no
+            }
+		}
+		effect = {
+            custom_tooltip = NYDD_ADU_east_am_tt
+			custom_tooltip = NYDD_MJO_east_coast_tt
+			set_country_flag = colonize_east_amei_100_flag
+			hidden_effect = {
+				every_province = {
+					limit = {
+						country_or_non_sovereign_subject_holds = ROOT
+						is_city = no
+						colonial_region = colonial_eastern_america
+					}
+					add_colonysize = 100
+				}
+			}
+			northeast_america_region = {
+				add_permanent_claim = ROOT
+			}
+			southeast_america_region = {
+				add_permanent_claim = ROOT
+			}
+            custom_tooltip = " "
+			custom_tooltip = NYDD_MJO_set_sail_tt
+			hidden_effect = {
+				change_variable = {
+					which = colony_var
+					value = 5
+				}
+			}
+		}
+	}
+    NYDD_ADU_dom_new_world = {
+		icon = mission_corsairs_of_the_north_sea
+		position = 20
+		required_missions = {
+            NYDD_ADU_inca
+            NYDD_ADU_east_am
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 100
+				OR = {
+					continent = north_america
+					continent = south_america
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				continent = north_america
+				continent = south_america
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			greatly_reduce_propagate_religion_requirements = yes
+            custom_tooltip = " "
+			country_event = {
+				id = DD_MOR.47
+			}
+			DD_event_preview = yes
+			tooltip = {
+				add_country_modifier = {
+					name = gbr_new_world_dominance
+					duration = -1
+				}
+				custom_tooltip = gbr_dominiate_new_world_at
+			}
+
+		}
+	}
+    NYDD_ADU_golden_centery = {
+		icon = mission_patronize_art_and_religion
+		position = 21
+		required_missions = {
+            NYDD_ADU_dom_new_world
+            NYDD_ADU_city_work
+            NYDD_ADU_east_asia_trade
+		}
+		trigger = {
+			is_hegemon = yes
+            DD_is_golden_age = yes
+		}
+		provinces_to_highlight = {
+		}
+		effect = {
+			DD_extend_golden_age_or_reset = yes
+            add_country_modifier = {
+                name = NYDD_ADU_golden_centery_modifier
+                duration = -1
+            }
+            add_splendor = 10000
+            custom_tooltip = " "
+            custom_tooltip = flavor_tur.255.a.tt
+            hidden_effect = {
+                every_country = {
+                    limit = {
+                        religion_group = muslim
+                        NOT = { tag = ROOT }
+                    }
+                    custom_tooltip = tur_enable_second_golden_era_decision_tt
+                    set_country_flag = tur_enable_second_golden_era_decision
+                }
+            }
+		}
+	}
+}
+NYDD_ADU_mission_4_2 = {
+	slot = 4
+	generic = no
+    has_country_shield = yes
+	potential = {
+		OR = {
+			tag = BDH
+			tag = SEW
+			tag = GRA
+			tag = TLT
+			tag = ADU
+		}
+		is_subject = no
+		NOT = { map_setup = map_setup_random }
+	}
+    NYDD_ADU_dark_sea = {
+		icon = mission_look_west
+		position = 16
+		required_missions = {
+		}
+		trigger = {
+			num_of_explorers = 1
+			366 = {
+				has_discovered = ROOT
+			}
+			4565 = {
+				has_discovered = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 366
+				province_id = 4565
+			}
+		}
+		effect = {
+            guinea_region = {
+                add_permanent_claim = ROOT
+            }
+            carribeans_region = {
+                add_permanent_claim = ROOT
+            }
+            colombia_region = {
+                add_permanent_claim = ROOT
+            }
+            custom_tooltip = " "
+			add_country_modifier = {
+				name = NYDD_MOR_set_sail_modifier
+				duration = 18250
+			}
+			country_event = {
+				id = DD_MOR.45
+			}
+			DD_event_preview = yes
+			tooltip = {
+				add_years_of_income = -0.1
+				define_explorer = {
+					name = "NAME_OSMAN"
+					shock = 3
+					fire = 3
+					manuever = 6
+					trait = great_explorer_personality
+				}
+			}
+		}
+	}
+    NYDD_ADU_west_africa = {
+		icon = mission_west_african_ports
+		position = 17
+        required_missions = {
+            NYDD_ADU_dark_sea
+        }
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 10
+				region = guinea_region
+			}
+		}
+		provinces_to_highlight = {
+			region = guinea_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+
+			1466 = {
+				add_trade_modifier = {
+					who = ROOT
+					duration = -1
+					power = 50
+					key = NYDD_MOR_west_africa_title
+				}
+			}
+			custom_tooltip = NYDD_MOR_west_africa_tt
+			hidden_effect = {
+				guinea_region = {
+					limit = {
+						province_has_center_of_trade_of_level = 1
+						NOT = {
+							province_has_center_of_trade_of_level = 3
+						}
+					}
+					add_center_of_trade_level = 1
+				}
+			}
+			if = {
+				limit = {
+					1141 = {
+						is_strongest_trade_power = ROOT
+					}
+				}
+				custom_tooltip = NYDD_MOR_west_africa_ttyes
+				add_mercantilism = 3
+				define_advisor = {
+					type = trader
+					cost_multiplier = 0.25
+					skill = 3
+				}
+			}
+			else = {
+				custom_tooltip = NYDD_MOR_west_africa_ttno
+				tooltip = {
+					add_mercantilism = 3
+					define_advisor = {
+						type = trader
+						cost_multiplier = 0.25
+						skill = 3
+					}
+				}
+			}
+		}
+	}
+    NYDD_ADU_south_africa = {
+		icon = mission_retake_ceuta
+		position = 18
+		required_missions = {
+			NYDD_ADU_west_africa
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 5
+				region = south_africa_region
+				is_city = yes
+			}
+			1177 = {
+				owned_by = ROOT
+				has_trade_building_trigger = yes
+			}
+			1177 = {
+				is_strongest_trade_power = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			region = south_africa_region
+			OR = {
+				NOT = {
+					owned_by = ROOT
+				}
+				is_city = no
+			}
+		}
+		effect = {
+			1177 = {
+				NYDD_ADU_south_africa = yes
+				NYDD_add_center_of_trade_level2_effect = yes
+				add_province_modifier = {
+					name = NYDD_ADU_south_africa_modifier
+					duration = -1
+				}
+				add_trade_modifier = {
+					who = ROOT
+					duration = -1
+					power = 50
+					key = NYDD_ADU_south_africa_TRADE
+				}
+			}
+			custom_tooltip = " "
+			east_africa_region = {
+				add_permanent_claim = ROOT
+			}
+			kongo_region = {
+				add_permanent_claim = ROOT
+			}
+			india_superregion = {
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+    NYDD_ADU_east_africa = {
+		icon = mission_african_trade_post
+		position = 19
+		required_missions = {
+			NYDD_ADU_south_africa
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 10
+				region = east_africa_region
+				is_city = yes
+			}
+		}
+		provinces_to_highlight = {
+			region = east_africa_region
+			OR = {
+				is_city = no
+				NOT = {
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = NYDD_MOR_mali_tt
+			set_country_flag = 40_trade_power_for_propogate_religion
+			enable_trading_policy = { policy = maximize_profit_upgraded }
+			enable_trading_policy = { policy = hostile_trading_upgraded }
+			enable_trading_policy = { policy = improve_inland_routes_upgraded }
+			enable_trading_policy = { policy = establish_communities_upgraded }
+			hidden_effect = {
+				disable_trading_policy = { policy = maximize_profit }
+				disable_trading_policy = { policy = hostile_trading }
+				disable_trading_policy = { policy = improve_inland_routes }
+				disable_trading_policy = { policy = establish_communities }
+			}
+		}
+	}
+}
+NYDD_ADU_mission_5_2_BDH = {
+	slot = 5
+	generic = no
+    has_country_shield = yes
+	potential = {
+		OR = {
+			tag = BDH
+			was_tag = BDH
+		}
+		is_subject = no
+		NOT = { map_setup = map_setup_random }
+	}
+    NYDD_ADU_mil_reform = {
+		icon = mission_janissary_soldier
+		position = 15
+		required_missions = {
+		}
+		trigger = {
+            mission_completed = NYDD_ADU_unite_andalus
+			num_of_owned_provinces_with = {
+                value = 10
+                has_manpower_building_trigger = yes
+            }
+		}
+		provinces_to_highlight = {
+			owned_by = ROOT
+            has_manpower_building_trigger = no
+		}
+		effect = {
+            custom_tooltip = NYDD_ADU_mil_reform_tt
+            add_country_modifier = {
+                name = NYDD_ADU_mil_reform_modifier
+                duration = 9125
+            }
+            custom_tooltip = NYDD_ADU_mil_reform_tt2
+            hidden_effect = {
+                for = {
+                    amount = 5
+                    effect = "
+                    random_owned_province = {
+                        limit = {
+                            has_manpower_building_trigger = yes
+                        }
+                        add_or_upgrade_manpower_building = yes
+                        set_province_flag = temp
+                    }
+                    "
+                }
+                every_owned_province = {
+                    clr_province_flag = temp
+                }
+            }
+		}
+	}
+    NYDD_ADU_mil_reform2 = {
+		icon = mission_janissaries
+		position = 16
+		required_missions = {
+            NYDD_ADU_mil_reform
+		}
+		trigger = {
+			army_professionalism = 0.25
+            army_tradition = 75
+            has_mil_advisor_3 = yes
+            num_of_completed_idea_groups_mil = {
+                amount = 1
+            }
+		}
+		provinces_to_highlight = {
+		}
+		effect = {
+            custom_tooltip = NYDD_ADU_mil_reform2_tt
+            add_country_modifier = {
+                name = NYDD_ADU_mil_reform2_modifier
+                duration = -1
+            }
+            define_advisor = {
+                type = commandant
+                skill = 3
+                cost_multiplier = 0.5
+            }
+            custom_tooltip = " "
+            custom_tooltip = NYDD_ADU_mil_reform2_tt2
+            tooltip = {
+                add_country_modifier = {
+                    name = NYDD_ADU_mil_reform2_modifier2
+                    duration = 3650
+                }
+            }
+		}
+	}
+    NYDD_ADU_mil_reform3 = {
+		icon = mission_guns_of_urban
+		position = 17
+		required_missions = {
+			NYDD_ADU_mil_reform2
+		}
+		trigger = {
+            army_size = 50
+            num_of_artillery = 20
+            has_mil_advisor_5 = yes
+			OR = {
+                num_of_artillery = 40
+                artillery_fraction = 0.25
+            }
+            is_ahead_of_time_in_technology = {
+                tech = mil
+            }
+		}
+		provinces_to_highlight = {
+		}
+		effect = {
+            add_country_modifier = {
+                name = NYDD_ADU_mil_reform3_modifier
+                duration = -1
+            }
+            custom_tooltip = NYDD_ADU_mil_reform3_tt
+		}
+	}
+}
+NYDD_ADU_mission_5_2_SEW = {
+	slot = 5
+	generic = no
+    has_country_shield = yes
+	potential = {
+		OR = {
+			tag = SEW
+			was_tag = SEW
+		}
+		is_subject = no
+		NOT = { map_setup = map_setup_random }
+	}
+    NYDD_ADU_old_day_pass = {
+		icon = per_establish_western_defenses
+		position = 15
+		required_missions = {
+		}
+		trigger = {
+			mission_completed = NYDD_ADU_unite_andalus
+            monthly_income = 50
+            num_of_owned_provinces_with = {
+                value = 10
+                has_production_building_trigger = yes
+            }
+            OR = {
+                num_of_allies = 2
+                num_of_subjects = 3
+            }
+		}
+		provinces_to_highlight = {
+			owned_by = ROOT
+            has_production_building_trigger = no
+		}
+		effect = {
+            add_country_modifier = {
+                name = NYDD_ADU_old_day_pass_modifier
+                duration = 9125
+            }
+            custom_tooltip = NYDD_ADU_old_day_pass_tt
+		}
+	}
+    NYDD_ADU_modernlize = {
+		icon = per_language_of_poetry
+		position = 16
+		required_missions = {
+			NYDD_ADU_old_day_pass
+		}
+		trigger = {
+			has_adm_advisor_3 = yes
+            num_of_completed_idea_groups_adm = {
+                amount = 1
+            }
+		}
+		provinces_to_highlight = {
+		}
+		effect = {
+            custom_tooltip = NYDD_ADU_modernlize_tt
+            add_country_modifier = {
+                name = NYDD_ADU_modernlize_modifier
+                duration = -1
+            }
+            custom_tooltip = NYDD_ADU_modernlize_tt2
+            tooltip = {
+                add_country_modifier = {
+                    name = NYDD_ADU_modernlize_modifier2
+                    duration = 3650
+                }
+            }
+		}
+	}
+    NYDD_ADU_empower_trader = {
+		icon = secure_the_republic
+		position = 17
+		required_missions = {
+			NYDD_ADU_modernlize
+		}
+		trigger = {
+			num_of_owned_provinces_with = {
+                value = 30
+                has_trade_building_trigger = yes
+            }
+            num_of_owned_provinces_with = {
+                value = 10
+                province_has_center_of_trade_of_level = 2
+            }
+		}
+		provinces_to_highlight = {
+			has_discovered = ROOT
+            owned_by = ROOT
+            province_has_center_of_trade_of_level = 1
+            NOT = {
+                province_has_center_of_trade_of_level = 2
+            }
+		}
+		effect = {
+            add_country_modifier = {
+                name = NYDD_ADU_empower_trader_modifier
+                duration = -1
+            }
+            custom_tooltip = NYDD_ADU_empower_trader_tt
+            set_country_flag = DD_free_trade_tp_flag
+            set_country_flag = allow_cb_free_trade_DD_flag
+		}
+	}
+}
+NYDD_ADU_mission_5_2_GRA = {
+	slot = 5
+	generic = no
+    has_country_shield = yes
+	potential = {
+		OR = {
+			tag = GRA
+			tag = TLT
+			was_tag = GRA
+			was_tag = TLT
+		}
+		is_subject = no
+		NOT = { map_setup = map_setup_random }
+	}
+    NYDD_ADU_power = {
+		icon = mission_late_ottoman_reforms
+		position = 15
+		required_missions = {
+		}
+		trigger = {
+            mission_completed = NYDD_ADU_unite_andalus
+            if = {
+                limit = { 
+                    has_country_flag = GRA
+                }
+                has_reform = NYDD_GRA_ADU_reform
+            }
+            else_if = {
+                limit = { 
+                    has_country_flag = TLT
+                }
+                has_reform = NYDD_TLT_ADU_reform
+            }
+			prestige = 75
+            has_dip_advisor_3 = yes
+		}
+		provinces_to_highlight = {
+		}
+		effect = {
+            add_government_power = {
+                mechanic_type = DD_ADU_caliph_mechanic
+                power_type = DD_ADU_caliph_power
+                value = 25
+            }
+            if = {
+                limit = { 
+                    piety = 0.01
+                }
+                add_piety = 0.25
+            }
+            else = {
+                add_piety = -0.25
+            }
+            custom_tooltip = " "
+            add_country_modifier = {
+                name = NYDD_ADU_power_modifier
+                duration = 9125
+            }
+            define_advisor = {
+                type = theologian
+                skill = 3
+                cost_multiplier = 0.5
+            }
+		}
+	}
+    NYDD_ADU_law = {
+		icon = per_restore_the_avesta
+		position = 16
+		required_missions = {
+			NYDD_ADU_power
+		}
+		trigger = {
+            has_dip_advisor_3 = yes
+			num_of_owned_provinces_with = {
+				value = 20
+				has_courthouse_building_trigger = yes
+			}
+			OR = {
+				reform_level = 4
+				has_reform = NYDD_ADU_law_reform
+			}
+		}
+		provinces_to_highlight = {
+			owned_by = ROOT
+			has_courthouse_building_trigger = no
+		}
+		effect = {
+            custom_tooltip = NYDD_ADU_law_tt
+            
+			if = {
+				limit = { 
+					government = monarchy
+				}
+				add_government_reform = NYDD_ADU_law_reform2
+			}
+			else = {
+				change_government_reform_progress = 100
+			}
+		}
+	}
+    NYDD_ADU_fatewa = {
+		icon = per_expand_our_influence
+		position = 17
+		required_missions = {
+			NYDD_ADU_law
+		}
+		trigger = {
+			has_government_power = {
+                mechanic_type = DD_ADU_caliph_mechanic
+                power_type = DD_ADU_caliph_power
+                value = 80
+            }
+            custom_trigger_tooltip = {
+                tooltip = NYDD_ADU_fatewa_ttt
+                check_variable = {
+                    adu_fatewa_var = 5
+                }
+            }
+		}
+		provinces_to_highlight = {
+		}
+		effect = {
+            add_country_modifier = {
+                name = NYDD_ADU_law_modifier
+                duration = -1
+            }
+            custom_tooltip = NYDD_ADU_virtory_eagle_tt1
+            set_country_flag = DD_ADU_ture_fatewa_flag
+		}
+	}
+}
+NYDD_ADU_mission_5_2 = {
+	slot = 5
+	generic = no
+    has_country_shield = yes
+	potential = {
+		OR = {
+			tag = BDH
+			tag = SEW
+			tag = GRA
+			tag = TLT
+			tag = ADU
+		}
+		is_subject = no
+		NOT = { map_setup = map_setup_random }
+	}
+    NYDD_ADU_india = {
+		icon = mission_indian_trade_company
+		position = 19
+		required_missions = {
+			NYDD_ADU_south_africa
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 30
+				superregion = india_superregion
+			}
+		}
+		provinces_to_highlight = {
+			superregion = india_superregion
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_ADU_india_modifier
+				duration = -1
+			}
+			custom_tooltip = NYDD_ADU_india_tt
+			set_country_flag = allow_DD_ADU_release_HIN_flag
+			east_indies_superregion = {
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+    NYDD_ADU_east_asia_trade = {
+		icon = mission_trade_with_cathay
+		position = 20
+		required_missions = {
+			NYDD_ADU_india
+            NYDD_ADU_east_africa
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 30
+				superregion = east_indies_superregion
+			}
+            596 = {
+                is_strongest_trade_power = ROOT
+            }
+            1340 = {
+                is_strongest_trade_power = ROOT
+            }
+		}
+		provinces_to_highlight = {
+			OR = {
+                AND = {
+                    has_discovered = ROOT
+                    superregion = east_indies_superregion
+                    NOT = {
+                        country_or_non_sovereign_subject_holds = ROOT
+                    }
+                }
+                AND = {
+                    OR = {
+                        province_id = 596
+                        province_id = 1340
+                    }
+                    NOT = {
+                        is_strongest_trade_power = ROOT
+                    }
+                }
+            }
+		}
+		effect = {
+			add_country_modifier = {
+				name = NYDD_ADU_east_asia_trade_modifier
+				duration = -1
+			}
+            custom_tooltip = ORM_UNLOCK_ARABIC_MERCHANTS_BURGHERS_PRIVILEGE
+            set_country_flag = orm_arabic_merchants_flag
+			custom_tooltip = " "
+			if = {
+				limit = {
+					has_dlc = "Wealth of Nations"
+				}
+				country_event_with_option_insight = {
+					id = flavor_ormoma.2
+					option_1 = "
+						custom_tooltip = ORM_BUFF_ARABIC_MERCHANTS_PRIVILEGE_MERCHANT_BUFF
+					"
+					option_2 = "
+						custom_tooltip = ORM_BUFF_ARABIC_MERCHANTS_PRIVILEGE_LIGHT_SHIPS_BUFF
+					"
+					option_3 = "
+						custom_tooltip = ORM_BUFF_ARABIC_MERCHANTS_PRIVILEGE_DIPLOMATIC_BUFF
+					"
+				}
+			}
+			else = {
+				country_event_with_option_insight = {
+					id = flavor_ormoma.2
+					option_1 = "
+						custom_tooltip = ORM_BUFF_ARABIC_MERCHANTS_PRIVILEGE_MERCHANT_BUFF
+					"
+					option_2 = "
+						custom_tooltip = ORM_BUFF_ARABIC_MERCHANTS_PRIVILEGE_LIGHT_SHIPS_BUFF
+					"
 				}
 			}
 		}

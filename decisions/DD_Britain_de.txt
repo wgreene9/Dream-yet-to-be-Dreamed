@@ -1,5 +1,112 @@
 country_decisions = {
-	
+	DD_CRN_peace_FRA = {
+		major = yes
+		potential = {
+			tag = CRN
+			has_global_flag = DD_ENG_support_CRN_rebel_flag_CRN
+			FRA = {
+				war_with = ROOT
+				wessex_area = {
+					owned_by = FRA
+				}
+			}
+		}
+		provinces_to_highlight = {
+			area = wessex_area
+			owned_by = FRA
+			NOT = {
+				controller = {
+					OR = {
+						tag = ROOT
+						alliance_with = ROOT
+						is_subject_of = ROOT
+						overlord = {
+							alliance_with = ROOT
+						}
+					}
+				}
+			}
+		}
+		allow = {
+			hidden_trigger = {
+				tag = CRN
+			}
+			
+			capital_scope = {
+				controlled_by = ROOT
+			}
+			custom_trigger_tooltip = {
+				tooltip = DD_CRN_peace_FRA_ttt
+				wessex_area = {
+					type = all
+					OR = {
+						NOT = {
+							owned_by = FRA
+						}
+						controller = {
+							OR = {
+								tag = ROOT
+								alliance_with = ROOT
+								is_subject_of = ROOT
+								overlord = {
+									alliance_with = ROOT
+								}
+							}
+						}
+					}
+				}
+			}
+			is_in_war = {
+				attacker_leader = FRA
+				defender_leader = ROOT
+				duration = 730
+			}
+		}
+		effect = {
+			add_prestige_or_monarch_power = {
+				amount = 10
+			}
+			custom_tooltip = DD_CRN_peace_FRA_tt
+			hidden_effect = {
+				wessex_area = {
+					limit = {
+						owned_by = FRA
+					}
+					if = {
+						limit = { 
+							controller = {
+								OR = {
+									tag = ROOT
+									alliance_with = ROOT
+									is_subject_of = ROOT
+									overlord = {
+										alliance_with = ROOT
+									}
+								}
+							}
+						}
+						cede_province = controller
+					}
+				}
+			}
+			white_peace = FRA
+			clr_global_flag = DD_ENG_support_CRN_rebel_flag_CRN
+			if = {
+				limit = { 
+					owns = 234
+					alliance_with = EN3
+				}
+				country_event = {
+					id = DD_CRN.15
+				}
+				EN3 = {
+					country_event = {
+						id = DD_CRN.15
+					}
+				}
+			}
+		}
+	}
 	DD_ENG_rep_choose_ideal = {
 		major = yes
 		potential = {
@@ -46,12 +153,19 @@ country_decisions = {
 				}
 			}
 			1 = {
-				owned_by = ROOT
+				country_or_non_sovereign_subject_holds = ROOT
 				religion = ROOT
 			}
-			num_of_owned_provinces_with = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 				value = 15
 				religion = ROOT
+				owner = {
+					religion = ROOT
+					OR = {
+						culture_group = scandinavian
+						tag = ROOT
+					}		
+				}
 				OR = {
 					culture = svea_sca
 					culture = gota_sca
@@ -72,10 +186,17 @@ country_decisions = {
 			}
 			OR = {
 				NOT = {
-					owned_by = ROOT
+					religion = ROOT
+				
 				}
 				NOT = {
-					religion = ROOT
+					owner = {
+						religion = ROOT
+						OR = {
+							culture_group = scandinavian
+							tag = ROOT
+						}		
+					}
 				}
 			}
 		}
@@ -110,6 +231,16 @@ country_decisions = {
 						new = swedish
 					}
 				}
+				if = {
+					limit = { 
+						NOT = {
+							owns = 1
+						}
+					}
+					1 = {
+						cede_province = ROOT
+					}
+				}
 			}
 			release = SW1
 			SW1 = {
@@ -123,7 +254,13 @@ country_decisions = {
 			hidden_effect = {
 				every_province = {
 					limit = {
-						country_or_non_sovereign_subject_holds = ROOT
+						owner = {
+							religion = ROOT
+							OR = {
+								culture_group = scandinavian
+								tag = ROOT
+							}	
+						}
 						OR = {
 							culture = svea_sca
 							culture = gota_sca

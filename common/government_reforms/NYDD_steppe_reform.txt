@@ -1,0 +1,88 @@
+#1
+#柱域之主
+NYDD_JIG_master_reform = {
+	icon = "chinese_palace"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_JIG_master_reform
+	}
+	modifiers = {
+		global_tax_modifier = -0.1
+		global_institution_spread = -0.25
+		raze_power_gain = -0.25
+		governing_capacity = 100
+		vassal_manpower_bonus = 0.1
+		vassal_forcelimit_bonus = 0.1
+		vassal_income = 0.1
+		allowed_cossack_fraction = 0.1
+		can_recruit_cossacks = yes
+	}
+	custom_attributes = {
+		enables_horde_idea_group = yes
+		enables_aristocratic_idea_group = no
+	}
+	nomad = yes
+	raze_province = yes
+	fixed_rank = 3
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#柱域宗王
+NYDD_JIG_subject_reform = {
+	icon = "chinese_palace"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_JIG_subject_reform
+	}
+	fixed_rank = 2
+	modifiers = {
+		global_tax_modifier = -0.1
+		global_institution_spread = -0.25
+		raze_power_gain = -0.25
+		global_manpower_modifier = 0.1
+		land_forcelimit_modifier = 0.1
+		allowed_cossack_fraction = 0.1
+		can_recruit_cossacks = yes
+	}
+	nomad = yes
+	raze_province = yes
+	custom_attributes = {
+		enables_horde_idea_group = yes
+		enables_aristocratic_idea_group = no
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}
+#柱域世候
+NYDD_JIG_mil_subject_reform = {
+	icon = "chinese_palace"
+	allow_normal_conversion = yes
+	lock_level_when_selected = yes
+	potential = {
+		has_reform = NYDD_JIG_mil_subject_reform
+	}
+	fixed_rank = 1
+	modifiers = {
+		global_tax_modifier = -0.1
+		global_institution_spread = -0.25
+		raze_power_gain = -0.25
+		land_maintenance_modifier = -0.1
+		global_manpower_modifier = 0.1
+		land_forcelimit_modifier = 0.1
+		allowed_cossack_fraction = 0.1
+		can_recruit_cossacks = yes
+	}
+	nomad = yes
+	raze_province = yes
+	custom_attributes = {
+		enables_horde_idea_group = yes
+		enables_aristocratic_idea_group = no
+	}
+	ai = {
+		factor = 0.5 #generic
+	}
+}

@@ -667,7 +667,7 @@ NYDD_ML1_mission_4 = {
 			NYDD_ML1_expand_navy
 		}
 		trigger = {
-			has_leader_with = { admiral = yes total_pips = 12 }
+			has_leader_with = { admiral = yes total_pips = 10 }
 			is_monarch_leader = yes
 			navy_tradition = 50
 			OR = {
@@ -821,12 +821,14 @@ NYDD_ML1_mission_5 = {
 				has_shipyard_building_trigger = yes
 			}
 			has_flagship = yes
-			num_of_admirals_with_traits = 1
-			has_leader_with = {
-				admiral = yes
-				total_pips = 18
-			}
 			navy_size = 100
+			OR = {
+				num_of_admirals_with_traits = 1
+				has_leader_with = {
+					admiral = yes
+					total_pips = 18
+				}
+			}
 		}
 		provinces_to_highlight = {
 			owned_by = ROOT

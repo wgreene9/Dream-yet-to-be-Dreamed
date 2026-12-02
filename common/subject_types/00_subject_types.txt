@@ -241,6 +241,26 @@ default = {
 		}
 		modifier = subject_nation
 	}
+
+
+	modifier_overlord = {
+		trigger = {
+			tag = ML1
+			overlord = {
+				has_country_flag = DD_ADU_23b
+			}
+		}
+		modifier = DD_ADU_23b_modifier
+	}
+	modifier_overlord = {
+		trigger = {
+			tag = ML1
+			overlord = {
+				has_country_flag = DD_ADU_23c
+			}
+		}
+		modifier = DD_ADU_23c_modifier
+	}
 	
 	modifier_overlord = {
 		modifier = DD_NED_49b_modifier
@@ -1425,25 +1445,25 @@ colony = {
 	relative_power_class = 0
 	should_quit_wars_on_activation = yes
 
-	can_fight = {
-		other_overlord = colony
-		other_overlord = crown_colony
-		other_overlord = private_enterprise
-		other_overlord = self_governing_colony
-		neighboring_primitives = yes
-		colonial_region_nations = yes
-	}
-	can_rival = {
-		other_overlord = colony
-		other_overlord = crown_colony
-		other_overlord = private_enterprise
-		other_overlord = self_governing_colony
-		neighboring_primitives = yes
-		colonial_region_nations = yes
-	}
-	can_ally = {
-		neighboring_primitives = yes
-	}
+	# can_fight = {
+	# 	other_overlord = colony
+	# 	other_overlord = crown_colony
+	# 	other_overlord = private_enterprise
+	# 	other_overlord = self_governing_colony
+	# 	neighboring_primitives = yes
+	# 	colonial_region_nations = yes
+	# }
+	# can_rival = {
+	# 	other_overlord = colony
+	# 	other_overlord = crown_colony
+	# 	other_overlord = private_enterprise
+	# 	other_overlord = self_governing_colony
+	# 	neighboring_primitives = yes
+	# 	colonial_region_nations = yes
+	# }
+	# can_ally = {
+	# 	neighboring_primitives = yes
+	# }
 
 	# Subject Interactions:
 	customize_subject = yes
@@ -1545,12 +1565,12 @@ colony = {
 			mission_completed = NYDD_NW1_exploration3
 		}
 	}
-	modifier_overlord = {
-		modifier = large_colonial_nation
-		trigger = {
-			num_of_cities = 10
-		}
-	}
+	# modifier_overlord = {
+	# 	modifier = large_colonial_nation
+	# 	trigger = {
+	# 		num_of_cities = 10
+	# 	}
+	# }
 	modifier_subject = {
 		modifier = new_world_exploitation_modifier
 		trigger = {
@@ -1632,21 +1652,24 @@ crown_colony = {
 	}
 
 	# Modifiers:
-	modifier_overlord = clear
-	modifier_overlord = {
-		modifier = DD_MJO_7a_modifier2
-		trigger = {
-			OR = {
-				has_country_flag = is_angolo_subject_flag
-				is_colonial_nation = yes
-			}
-			overlord = {
-				has_country_modifier = DD_MJO_7a_modifier
-			}
-		}
-	}
+	#modifier_overlord = clear
+	# modifier_overlord = {
+	# 	modifier = DD_MJO_7a_modifier2
+	# 	trigger = {
+	# 		OR = {
+	# 			has_country_flag = is_angolo_subject_flag
+	# 			is_colonial_nation = yes
+	# 		}
+	# 		overlord = {
+	# 			has_country_modifier = DD_MJO_7a_modifier
+	# 		}
+	# 	}
+	# }
 	modifier_overlord = {
 		modifier = crown_colony_overlord
+		trigger = {
+			num_of_cities = 10
+		}
 	}
 
 
@@ -1671,12 +1694,12 @@ crown_colony = {
 		}
 		modifier = subject_nation
 	}
-	modifier_subject = {
-		modifier = ITA_extra_goods_produced_for_colonies
-		trigger = {
-			overlord = { has_country_flag = ITA_trades_to_come_flag }
-		}
-	}
+	# modifier_subject = {
+	# 	modifier = ITA_extra_goods_produced_for_colonies
+	# 	trigger = {
+	# 		overlord = { has_country_flag = ITA_trades_to_come_flag }
+	# 	}
+	# }
 }
 
 private_enterprise = {
@@ -1706,34 +1729,56 @@ private_enterprise = {
 	allow_settlement_growth = no
 	enforce_culture = yes
 
-	# Modifiers:
-	modifier_overlord = clear
-	modifier_overlord = {
-		modifier = DD_MJO_7a_modifier2
-		trigger = {
-			OR = {
-				has_country_flag = is_angolo_subject_flag
-				is_colonial_nation = yes
-			}
-			overlord = {
-				has_country_modifier = DD_MJO_7a_modifier
-			}
-		}
+	can_fight = {
+		other_overlord = colony
+		#other_overlord = crown_colony
+		other_overlord = private_enterprise
+		other_overlord = self_governing_colony
+		neighboring_primitives = yes
+		colonial_region_nations = yes
 	}
+	can_rival = {
+		other_overlord = colony
+		#other_overlord = crown_colony
+		other_overlord = private_enterprise
+		other_overlord = self_governing_colony
+		neighboring_primitives = yes
+		colonial_region_nations = yes
+	}
+	can_ally = {
+		#neighboring_primitives = yes
+	}
+	# Modifiers:
+	#modifier_overlord = clear
+	# modifier_overlord = {
+	# 	modifier = DD_MJO_7a_modifier2
+	# 	trigger = {
+	# 		OR = {
+	# 			has_country_flag = is_angolo_subject_flag
+	# 			is_colonial_nation = yes
+	# 		}
+	# 		overlord = {
+	# 			has_country_modifier = DD_MJO_7a_modifier
+	# 		}
+	# 	}
+	# }
 	modifier_overlord = {
 		modifier = private_enterprise_overlord
+		trigger = {
+			num_of_cities = 10
+		}
 	}
 
 	modifier_subject = {
 		modifier = private_enterprise_subject
 	}
 
-	modifier_subject = {
-		modifier = ITA_extra_goods_produced_for_colonies
-		trigger = {
-			overlord = { has_country_flag = ITA_trades_to_come_flag }
-		}
-	}
+	# modifier_subject = {
+	# 	modifier = ITA_extra_goods_produced_for_colonies
+	# 	trigger = {
+	# 		overlord = { has_country_flag = ITA_trades_to_come_flag }
+	# 	}
+	# }
 }
 
 self_governing_colony = {
@@ -1765,35 +1810,57 @@ self_governing_colony = {
 	press_sailors = no
 	enforce_culture = yes
 
+	can_fight = {
+		other_overlord = colony
+		#other_overlord = crown_colony
+		other_overlord = private_enterprise
+		other_overlord = self_governing_colony
+		neighboring_primitives = yes
+		colonial_region_nations = yes
+	}
+	can_rival = {
+		other_overlord = colony
+		#other_overlord = crown_colony
+		other_overlord = private_enterprise
+		other_overlord = self_governing_colony
+		neighboring_primitives = yes
+		colonial_region_nations = yes
+	}
+	can_ally = {
+		#neighboring_primitives = yes
+	}
 
 	# Modifiers:
-	modifier_overlord = clear
-	modifier_overlord = {
-		modifier = DD_MJO_7a_modifier2
-		trigger = {
-			OR = {
-				has_country_flag = is_angolo_subject_flag
-				is_colonial_nation = yes
-			}
-			overlord = {
-				has_country_modifier = DD_MJO_7a_modifier
-			}
-		}
-	}
+	#modifier_overlord = clear
+	# modifier_overlord = {
+	# 	modifier = DD_MJO_7a_modifier2
+	# 	trigger = {
+	# 		OR = {
+	# 			has_country_flag = is_angolo_subject_flag
+	# 			is_colonial_nation = yes
+	# 		}
+	# 		overlord = {
+	# 			has_country_modifier = DD_MJO_7a_modifier
+	# 		}
+	# 	}
+	# }
 	modifier_overlord = {
 		modifier = self_governing_colony_overlord
+		trigger = {
+			num_of_cities = 10
+		}
 	}
 
 	modifier_subject = {
 		modifier = self_governing_colony_subject
 	}
 
-	modifier_subject = {
-		modifier = ITA_extra_goods_produced_for_colonies
-		trigger = {
-			overlord = { has_country_flag = ITA_trades_to_come_flag }
-		}
-	}
+	# modifier_subject = {
+	# 	modifier = ITA_extra_goods_produced_for_colonies
+	# 	trigger = {
+	# 		overlord = { has_country_flag = ITA_trades_to_come_flag }
+	# 	}
+	# }
 }
 
 

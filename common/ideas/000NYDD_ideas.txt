@@ -1310,7 +1310,7 @@ DD_SEL_ideas = {
 	}
 	SEL_ideas_3 = {#苏菲派学者
 		idea_cost = -0.05
-		monthly_piety_accelerator = 0.005
+		monthly_piety_accelerator = 0.001
 	}
 	SEL_ideas_4 = {#皈依者狂热
 		tolerance_own = 2
@@ -3523,7 +3523,45 @@ DD_AAA_ideas = {
 		tolerance_heathen = 4
 	}
 }
+#穆拉比特
+DD_ML9_ideas = {
+	start = {
+		global_missionary_strength = 0.02
+		manpower_in_true_faith_provinces = 0.2
+	}
+	bonus = {
+		cb_on_religious_enemies = yes
+	}
+	trigger = {
+		tag = ML9
+	}
+	free = yes		#will be added at load.
 
+	DD_ML9_ideas_1 = {
+		morale_damage = 0.1
+		war_exhaustion = -0.1
+	}
+	DD_ML9_ideas_2 = {
+		trade_efficiency = 0.1
+		caravan_power = 0.1
+	}
+	DD_ML9_ideas_3 = {
+		spy_offence = 0.25
+	}
+	DD_ML9_ideas_4 = {
+		technology_cost = -0.1
+	}
+	DD_ML9_ideas_5 = {
+		movement_speed = 0.1
+		cavalry_power = 0.1
+	}
+	DD_ML9_ideas_6 = {
+		province_warscore_cost = -0.1
+	}
+	DD_ML9_ideas_7 = {
+		tolerance_own = 2
+	}
+}
 DD_NED_ideas = {
 	start = {
 		global_sailors_modifier = 0.33
@@ -4148,6 +4186,437 @@ DD_GBR_ideas_republic = {
 		morale_damage_received = -0.1
 	}
 }
+
+
+
+#东欧大草
+DD_JIG_ideas = {
+	start = {
+		global_manpower_modifier = 0.25
+		land_forcelimit_modifier = 0.25
+	}
+	bonus = {
+		own_territory_dice_roll_bonus = 1
+	}
+	trigger = {
+        tag = JIG
+	}
+	free = yes
+
+	DD_JIG_ideas_1 = {
+		discipline = 0.05
+		cavalry_cost = -0.2
+	}
+	DD_JIG_ideas_2 = {
+		core_creation = -0.25
+	}
+	DD_JIG_ideas_3 = {
+		cav_to_inf_ratio = 0.5
+		cavalry_power = 0.2
+	}
+	DD_JIG_ideas_4 = {
+		global_prov_trade_power_modifier = 0.1
+		trade_efficiency = 0.1
+	}
+	DD_JIG_ideas_5 = {
+		manpower_recovery_speed = 0.25
+		land_maintenance_modifier = -0.1
+	}
+	DD_JIG_ideas_6 = {
+		development_cost_modifier = -0.05
+	}
+	DD_JIG_ideas_7 = {
+		tolerance_own = 2
+		global_missionary_strength = 0.02
+	}
+}
+DD_BIH_ideas = {
+    start = {
+		land_forcelimit_modifier = 0.25
+		discipline = 0.05
+	}
+	bonus = {
+		global_manpower_modifier = 0.25
+	}
+	trigger = {
+        tag = BIH
+	}
+	free = yes
+
+	DD_BIH_ideas_1 = {
+		years_of_nationalism = -5
+		core_creation = -0.25
+	}
+	DD_BIH_ideas_2 = {
+		land_morale = 0.2
+	}
+	DD_BIH_ideas_3 = {
+		cav_to_inf_ratio = 0.5
+		cavalry_cost = -0.2
+	}
+	DD_BIH_ideas_4 = {
+		cavalry_shock = 0.5
+	}
+	DD_BIH_ideas_5 = {
+		cavalry_fire = 0.5
+	}
+	DD_BIH_ideas_6 = {
+		administrative_efficiency = 0.05
+	}
+	DD_BIH_ideas_7 = {
+		can_bypass_forts = yes
+		ignore_coring_distance = yes
+	}
+}
+DD_JIG_common_ideas = {
+    start = {
+		land_forcelimit_modifier = 0.1
+		core_creation = -0.1
+	}
+	bonus = {
+		morale_damage = 0.1
+	}
+	trigger = {
+        OR = {
+			has_reform = NYDD_JIG_subject_reform
+		}
+	}
+	free = yes
+
+	DD_JIG_common_ideas_1 = {
+		global_manpower_modifier = 0.15
+	}
+	DD_JIG_common_ideas_2 = {
+		tolerance_own = 1
+		global_missionary_strength = 0.01
+	}
+	DD_JIG_common_ideas_3 = {
+		cav_to_inf_ratio = 0.25
+		cavalry_power = 0.1
+	}
+	DD_JIG_common_ideas_4 = {
+		trade_efficiency = 0.1
+	}
+	DD_JIG_common_ideas_5 = {
+		movement_speed = 0.1
+		leader_land_manuever = 1
+	}
+	DD_JIG_common_ideas_6 = {
+		leader_land_shock = 1
+		leader_land_fire = 1
+	}
+	DD_JIG_common_ideas_7 = {
+		discipline = 0.05
+	}
+}
+DD_JIG_common_mil_ideas = {
+    start = {
+		land_forcelimit_modifier = 0.1
+		core_creation = -0.1
+	}
+	bonus = {
+		morale_damage = 0.1
+	}
+	trigger = {
+        OR = {
+			has_reform = NYDD_JIG_mil_subject_reform
+		}
+	}
+	free = yes
+
+	DD_JIG_common_ideas_1 = {
+	}
+	DD_JIG_common_ideas_2 = {
+	}
+	DD_JIG_common_ideas_3 = {
+	}
+	DD_JIG_common_ideas_4 = {
+	}
+	DD_JIG_common_mil_ideas_5 = {
+		max_general_siege = 1
+		max_general_maneuver = 1
+	}
+	DD_JIG_common_mil_ideas_6 = {
+		max_general_fire = 1
+		max_general_shock = 1
+	}
+	DD_JIG_common_mil_ideas_7 = {
+		discipline = 0.05
+	}
+}
+
+#康沃尔 普里代因
+DD_GB8_ideas = {
+    start = {
+		global_regiment_recruit_speed = -0.15
+		production_efficiency = 0.15
+	}
+	bonus = {
+		land_morale = 0.15
+	}
+	trigger = {
+        tag = GB8
+	}
+	free = yes
+
+	DD_GB8_ideas_1 = {
+		global_unrest = -2
+	}
+	DD_GB8_ideas_2 = {
+		hostile_attrition = 1
+		all_estate_loyalty_equilibrium = 0.1
+	}
+	crn_prayer_book_traditionaliism = {
+		tolerance_own = 2
+	}
+	DD_GB8_ideas_4 = {
+		capture_ship_chance = 0.1
+		privateer_efficiency = 0.25
+	}
+	DD_GB8_ideas_5 = {
+		land_forcelimit_modifier = 0.2
+	}
+	DD_GB8_ideas_6 = {
+		movement_speed = 0.15
+	}
+	DD_GB8_ideas_7 = {
+		prestige_decay = -0.01
+	}
+}
+
+#苏我
+DD_JP1_ideas = {
+    start = {
+		global_tax_modifier = 0.1
+		stability_cost_modifier = -0.15		
+	}
+	bonus = {
+		development_cost = -0.1
+	}
+	trigger = {
+        tag = JP1
+	}
+	free = yes
+
+	DD_JP1_ideas_1 = {
+		core_creation = -0.1
+	}
+	DD_JP1_ideas_2 = {
+		tolerance_own = 2
+	}
+	DD_JP1_ideas_3 = {
+		technology_cost = -0.1
+	}
+	DD_JP1_ideas_4 = {
+		build_cost = -0.1
+		build_time = -0.1
+	}
+	DD_JP1_ideas_5 = {
+		global_autonomy = -0.1
+	}
+	DD_JP1_ideas_6 = {
+		land_morale = 0.15
+	}
+	DD_JP1_ideas_7 = {
+		max_absolutism = 10
+	}
+}
+#太政官
+DD_JP2_ideas = {
+    start = {
+		vassal_manpower_bonus = 0.1
+		global_manpower_modifier = 0.1
+	}
+	bonus = {
+		diplomatic_annexation_cost = -0.1
+	}
+	trigger = {
+        tag = JP2
+	}
+	free = yes
+
+	DD_JP2_ideas_1 = {
+		global_tax_modifier = 0.1
+	}
+	DD_JP2_ideas_2 = {
+		trade_efficiency = 0.1
+		global_prov_trade_power_modifier = 0.1
+	}
+	DD_JP2_ideas_3 = {
+		diplomatic_reputation = 1
+		vassal_income = 0.1
+	}
+	DD_JP2_ideas_4 = {
+		improve_relation_modifier = 0.2
+	}
+	DD_JP2_ideas_5 = {
+		land_forcelimit_modifier = 0.1
+		vassal_forcelimit_bonus = 0.1
+	}
+	DD_JP2_ideas_6 = {
+		development_cost = -0.1
+	}
+	DD_JP2_ideas_7 = {
+		advisor_cost = -0.15
+	}
+}
+
+#明斯克
+DD_MSK_ideas = {
+    start = {
+		defensiveness = 0.1
+		hostile_attrition = 1
+	}
+	bonus = {
+		max_hostile_attrition = 1
+	}
+	trigger = {
+        tag = MSK
+	}
+	free = yes
+
+	DD_MSK_ideas_1 = {
+		trade_steering = 0.15
+	}
+	DD_MSK_ideas_2 = {
+		land_attrition = -0.2
+	}
+	DD_MSK_ideas_3 = {
+		diplomatic_upkeep = 1
+	}
+	DD_MSK_ideas_4 = {
+		church_loyalty_modifier = 0.1
+		yearly_patriarch_authority = 0.01
+	}
+	DD_MSK_ideas_5 = {
+		development_cost_in_primary_culture = -0.2
+	}
+	DD_MSK_ideas_6 = {
+		discipline = 0.05
+	}
+	DD_MSK_ideas_7 = {
+		diplomats = 1
+	}
+}
+#加利奇-沃里尼亚
+DD_VOL_ideas = {
+    start = {
+		missionaries = 1
+		global_missionary_strength = 0.02
+	}
+	bonus = {
+		relation_with_same_religion = 15
+	}
+	trigger = {
+        tag = VOL
+	}
+	free = yes
+
+	DD_VOL_ideas_1 = {
+		papal_influence = 1
+	}
+	DD_VOL_ideas_2 = {
+		morale_damage_received = -0.1
+	}
+	DD_VOL_ideas_3 = {
+		global_trade_goods_size_modifier = 0.1
+	}
+	DD_VOL_ideas_4 = {
+		development_cost_modifier = -0.05
+	}
+	DD_VOL_ideas_5 = {
+		shock_damage = 0.1
+	}
+	DD_VOL_ideas_6 = {
+		tolerance_own = 2
+	}
+	DD_VOL_ideas_7 = {
+		diplomats = 1
+	}
+}
+#霍姆加德
+DD_NOV_ideas = {
+    start = {
+		merc_maintenance_modifier = -0.15
+		diplomatic_reputation = 1
+	}
+
+	bonus = {
+		defensiveness = 0.2
+	}
+	trigger = {
+        tag = NOV
+		religion = norse_pagan_reformed
+	}
+	free = yes
+
+	DD_NOV_ideas_1 = {
+		prestige_from_land = 1
+		army_tradition_from_battle = 1
+	}
+	DD_NOV_ideas_2 = {
+		global_missionary_strength = 0.01
+		tolerance_own = 1
+	}
+	DD_NOV_ideas_3 = {
+		trade_efficiency = 0.2
+		global_ship_trade_power = 0.1
+	}
+	DD_NOV_ideas_4 = {
+		global_manpower_modifier = 0.10
+		discipline = 0.025
+	}
+	DD_NOV_ideas_5 = {
+		may_perform_slave_raid = yes
+		privateer_efficiency = 0.2
+	}
+	DD_NOV_ideas_6 = {
+		governing_capacity_modifier = 0.2
+	}
+	DD_NOV_ideas_7 = {
+		diplomats = 1
+	}
+}
+#莱斯沃斯
+DD_LSW_ideas = {
+    start = {
+        may_perform_slave_raid_on_same_religion = yes
+        legitimacy = 1
+	}
+	bonus = {
+        ship_durability = 0.05
+	}
+	trigger = {
+        tag = LSW
+	}
+	free = yes
+
+	DD_LSW_ideas_1 = {
+        global_ship_cost = -0.1
+        global_ship_recruit_speed = -0.1
+	}
+	DD_LSW_ideas_2 = {
+        sea_repair = yes
+	}
+	DD_LSW_ideas_3 = {
+        own_coast_naval_combat_bonus = 1
+	}
+	DD_LSW_ideas_4 = {
+        own_territory_dice_roll_bonus = 1
+	}
+	DD_LSW_ideas_5 = {
+        sunk_ship_morale_hit_recieved = -0.1
+        morale_damage_received = -0.1
+	}
+	DD_LSW_ideas_6 = {
+        admiral_cost = -0.1
+        general_cost = -0.1
+	}
+	DD_LSW_ideas_7 = {
+        possible_policy = 1
+	}
+}
+
 
 DD_BG_ideas = {
     start = {

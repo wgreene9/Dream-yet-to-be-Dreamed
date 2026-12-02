@@ -1,5 +1,49 @@
 
+#圣公宗新增
 
+DD_king_walk_around_country = {
+	sprite = "GFX_DD_king_walk_around_country"
+	cost = 100
+	potential = {
+		# has_unlocked_church_aspect = {
+		# 	church_aspect = spread_the_book_of_common_prayer
+		# }
+	}
+	trigger = {
+	}
+	effect = {
+		custom_tooltip = DD_king_walk_around_country_tt
+		hidden_effect = {
+			capital_scope = {
+				region = {
+					limit = {
+						owned_by = ROOT
+					}
+					add_local_autonomy = -10
+					if = {
+						limit = { 
+							has_tax_building_trigger = yes
+						}
+						add_local_autonomy = -10
+					}
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 3
+		modifier = {
+			factor = 3
+			average_autonomy_above_min = 50
+		}
+		modifier = {
+			factor = 0
+			NOT = {
+				average_autonomy_above_min = 10
+			}
+		}
+	}
+}
 #高卢教会
 #ADM aspect
 #国王任命
